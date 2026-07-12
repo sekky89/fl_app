@@ -1,0 +1,8 @@
+default_provider = "local"
+
+[providers.local]
+type = "plain"
+
+[secrets]
+AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-jmspgehlzf4atvpg.us.auth0.com" }
+

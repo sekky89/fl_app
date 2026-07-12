@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val auth0domain: String = System.getenv("AUTH0_DOMAIN")
+    ?.takeIf { it.isNotBlank() }
+    ?: throw GradleException(
+        "Environment variable AUTH0_DOMAIN must be set and non-empty."
+    )
+
 android {
     namespace = "com.example.fl_app"
     compileSdk = flutter.compileSdkVersion
@@ -31,6 +37,14 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+
+    defaultConfig {
+        // Add the following line
+        manifestPlaceholders += mapOf(
+            "auth0Domain" to auth0domain,
+            "auth0Scheme" to "https"
+        )
     }
 }
 
