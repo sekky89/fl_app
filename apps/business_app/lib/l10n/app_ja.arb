@@ -58,5 +58,19 @@
   "inventoryDiscardMessage": "この棚に入力した数量は破棄されます。",
   "discard": "破棄",
   "cancel": "キャンセル",
-  "backToEdit": "編集に戻る"
+  "backToEdit": "編集に戻る",
+  "validationLabTitle": "Validation Lab",
+  "validationLabDescription": "次回のログインセッションで使用する決定的fixtureを選択します。進行中の業務データは変化しません。",
+  "validationLabDataProfile": "棚卸データ量",
+  "validationLabProfileSmall": "小規模",
+  "validationLabProfileMedium": "標準",
+  "validationLabProfileLarge": "大量",
+  "validationLabProfileSummary": "{shelves}棚／{products}商品",
+  "@validationLabProfileSummary": {
+    "placeholders": {
+      "shelves": {"type": "int"},
+      "products": {"type": "int"}
+    }
+  },
+  "validationLabPendingNotice": "logout後、次回login時にこの選択を反映します。"
 }

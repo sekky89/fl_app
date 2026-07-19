@@ -5,6 +5,7 @@ import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/core/responsive_content.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,6 +21,15 @@ class MenuScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.menuTitle),
         actions: [
+          if (kDebugMode)
+            Semantics(
+              identifier: MenuAutomationIds.validationLab.value,
+              child: IconButton(
+                tooltip: l10n.validationLabTitle,
+                onPressed: () => context.push('/validation-lab'),
+                icon: const Icon(Icons.science_outlined),
+              ),
+            ),
           IconButton(
             tooltip: l10n.logout,
             onPressed: ref.read(sessionControllerProvider.notifier).logout,

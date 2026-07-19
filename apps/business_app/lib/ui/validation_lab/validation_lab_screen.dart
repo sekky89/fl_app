@@ -1,0 +1,82 @@
+import 'package:design_system/design_system.dart';
+import 'package:fl_app/app/providers/validation_lab_providers.dart';
+import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/ui/core/responsive_content.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class ValidationLabScreen extends ConsumerWidget {
+  const ValidationLabScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final state = ref.watch(validationLabControllerProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.validationLabTitle)),
+      body: Semantics(
+        identifier: ScreenAutomationIds.validationLab.value,
+        container: true,
+        child: ResponsiveContent(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.validationLabDescription, style: Theme.of(context).textTheme.bodyLarge),
+              const SizedBox(height: AppSpacing.large),
+              Text(l10n.validationLabDataProfile, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.dataProfile.value,
+                value: state.pendingDataProfile.name,
+                child: SegmentedButton<InventoryDataProfile>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: InventoryDataProfile.small, label: Text(l10n.validationLabProfileSmall)),
+                    ButtonSegment(value: InventoryDataProfile.medium, label: Text(l10n.validationLabProfileMedium)),
+                    ButtonSegment(value: InventoryDataProfile.large, label: Text(l10n.validationLabProfileLarge)),
+                  ],
+                  selected: {state.pendingDataProfile},
+                  onSelectionChanged: (selection) {
+                    ref.read(validationLabControllerProvider.notifier).selectDataProfile(selection.single);
+                  },
+                ),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              _ProfileSummary(profile: state.pendingDataProfile),
+              if (state.hasPendingChanges) ...[
+                const SizedBox(height: AppSpacing.medium),
+                Semantics(
+                  identifier: ValidationLabAutomationIds.pending.value,
+                  liveRegion: true,
+                  child: Text(l10n.validationLabPendingNotice),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileSummary extends StatelessWidget {
+  const _ProfileSummary({required this.profile});
+
+  final InventoryDataProfile profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final (:shelves, :products) = switch (profile) {
+      InventoryDataProfile.small => (shelves: 2, products: 4),
+      InventoryDataProfile.medium => (shelves: 50, products: 5000),
+      InventoryDataProfile.large => (shelves: 100, products: 5960),
+    };
+    return Semantics(
+      identifier: ValidationLabAutomationIds.dataSummary.value,
+      value: '$shelves/$products',
+      child: Text(l10n.validationLabProfileSummary(shelves, products)),
+    );
+  }
+}

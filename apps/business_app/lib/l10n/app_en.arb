@@ -58,5 +58,19 @@
   "inventoryDiscardMessage": "The quantities entered for this shelf will be discarded.",
   "discard": "Discard",
   "cancel": "Cancel",
-  "backToEdit": "Back to edit"
+  "backToEdit": "Back to edit",
+  "validationLabTitle": "Validation Lab",
+  "validationLabDescription": "Choose deterministic fixtures for the next login session. The active business flow will not change.",
+  "validationLabDataProfile": "Inventory data volume",
+  "validationLabProfileSmall": "Small",
+  "validationLabProfileMedium": "Medium",
+  "validationLabProfileLarge": "Large",
+  "validationLabProfileSummary": "{shelves} shelves / {products} products",
+  "@validationLabProfileSummary": {
+    "placeholders": {
+      "shelves": {"type": "int"},
+      "products": {"type": "int"}
+    }
+  },
+  "validationLabPendingNotice": "This selection will be applied after logout and the next login."
 }

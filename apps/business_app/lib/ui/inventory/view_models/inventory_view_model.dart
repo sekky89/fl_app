@@ -1,6 +1,8 @@
 import 'dart:collection';
 
+import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -77,7 +79,10 @@ final class InventoryState {
 
 typedef InventoryOperationIdFactory = String Function(String flowId);
 
-final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) => FakeInventoryRepository());
+final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) {
+  final profile = ref.watch(validationLabControllerProvider.select((state) => state.activeDataProfile));
+  return FakeInventoryRepository.fromDataset(FixtureInventoryDataset.forProfile(profile));
+});
 
 final inventoryOperationIdFactoryProvider = Provider<InventoryOperationIdFactory>(
   (ref) =>

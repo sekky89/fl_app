@@ -5,6 +5,8 @@ import 'package:fl_app/domain/session/session_configuration_validator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import 'validation_lab_providers.dart';
+
 import '../../ui/workflow/view_models/business_flow_view_model.dart';
 import '../../ui/workflow/view_models/workflow_page_view_model.dart';
 import '../../ui/inventory/view_models/inventory_view_model.dart';
@@ -48,6 +50,7 @@ final class SessionController extends Notifier<SessionState> {
     final generation = ++_generation;
     state = const SessionState.loading();
     try {
+      ref.read(validationLabControllerProvider.notifier).activatePending();
       final configuration = await ref.read(sessionRepositoryProvider).loadConfiguration();
       if (generation != _generation) return;
       final issues = SessionConfigurationValidator.validate(configuration);

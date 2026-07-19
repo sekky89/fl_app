@@ -22,6 +22,7 @@ abstract final class ScreenAutomationIds {
   static const inventoryEdit = AutomationId._('screen.inventory.edit');
   static const inventoryReview = AutomationId._('screen.inventory.review');
   static const inventorySubmit = AutomationId._('screen.inventory.submit');
+  static const validationLab = AutomationId._('screen.validation-lab');
 }
 
 /// Identifiers for the login flow.
@@ -42,6 +43,13 @@ abstract final class MenuAutomationIds {
 
   static const loading = AutomationId._('menu.loading');
   static const error = AutomationId._('menu.error');
+  static const validationLab = AutomationId._('menu.validation-lab');
+}
+
+abstract final class ValidationLabAutomationIds {
+  static const dataProfile = AutomationId._('validation-lab.data-profile');
+  static const dataSummary = AutomationId._('validation-lab.data-summary');
+  static const pending = AutomationId._('validation-lab.pending');
 }
 
 /// Identifiers for the inventory proof-of-concept flow.
@@ -96,6 +104,7 @@ abstract final class AutomationIds {
     ScreenAutomationIds.inventoryEdit,
     ScreenAutomationIds.inventoryReview,
     ScreenAutomationIds.inventorySubmit,
+    ScreenAutomationIds.validationLab,
     LoginAutomationIds.form,
     LoginAutomationIds.submit,
     LoginAutomationIds.loading,
@@ -104,6 +113,10 @@ abstract final class AutomationIds {
     MenuAutomationIds.option,
     MenuAutomationIds.loading,
     MenuAutomationIds.error,
+    MenuAutomationIds.validationLab,
+    ValidationLabAutomationIds.dataProfile,
+    ValidationLabAutomationIds.dataSummary,
+    ValidationLabAutomationIds.pending,
     InventoryAutomationIds.list,
     InventoryAutomationIds.listItem,
     InventoryAutomationIds.scanOpen,

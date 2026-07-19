@@ -179,4 +179,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backToEdit => '編集に戻る';
+
+  @override
+  String get validationLabTitle => 'Validation Lab';
+
+  @override
+  String get validationLabDescription => '次回のログインセッションで使用する決定的fixtureを選択します。進行中の業務データは変化しません。';
+
+  @override
+  String get validationLabDataProfile => '棚卸データ量';
+
+  @override
+  String get validationLabProfileSmall => '小規模';
+
+  @override
+  String get validationLabProfileMedium => '標準';
+
+  @override
+  String get validationLabProfileLarge => '大量';
+
+  @override
+  String validationLabProfileSummary(int shelves, int products) {
+    return '$shelves棚／$products商品';
+  }
+
+  @override
+  String get validationLabPendingNotice => 'logout後、次回login時にこの選択を反映します。';
 }

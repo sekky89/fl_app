@@ -3,11 +3,13 @@ import 'package:fl_app/core/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/ui/startup/startup_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
+import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
 import 'package:fl_app/ui/workflow/workflow_step1_screen.dart';
 import 'package:fl_app/ui/workflow/workflow_step2_screen.dart';
 import 'package:fl_app/ui/workflow/view_models/business_flow_view_model.dart';
 import 'package:fl_app/ui/workflow/view_models/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -38,6 +40,8 @@ RoutingConfig _routingConfigFor(SessionState session) {
   return RoutingConfig(
     routes: <RouteBase>[
       GoRoute(path: '/', builder: (context, state) => const StartupScreen()),
+      if (kDebugMode && session.status == SessionStatus.ready)
+        GoRoute(path: '/validation-lab', builder: (context, state) => const ValidationLabScreen()),
       if (session.status == SessionStatus.ready)
         for (final definition in session.configuration!.routes) _buildRegisteredRoute(definition),
     ],

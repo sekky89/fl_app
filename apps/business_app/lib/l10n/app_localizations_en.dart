@@ -188,4 +188,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToEdit => 'Back to edit';
+
+  @override
+  String get validationLabTitle => 'Validation Lab';
+
+  @override
+  String get validationLabDescription =>
+      'Choose deterministic fixtures for the next login session. The active business flow will not change.';
+
+  @override
+  String get validationLabDataProfile => 'Inventory data volume';
+
+  @override
+  String get validationLabProfileSmall => 'Small';
+
+  @override
+  String get validationLabProfileMedium => 'Medium';
+
+  @override
+  String get validationLabProfileLarge => 'Large';
+
+  @override
+  String validationLabProfileSummary(int shelves, int products) {
+    return '$shelves shelves / $products products';
+  }
+
+  @override
+  String get validationLabPendingNotice => 'This selection will be applied after logout and the next login.';
 }

@@ -415,6 +415,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to edit'**
   String get backToEdit;
+
+  /// No description provided for @validationLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation Lab'**
+  String get validationLabTitle;
+
+  /// No description provided for @validationLabDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose deterministic fixtures for the next login session. The active business flow will not change.'**
+  String get validationLabDescription;
+
+  /// No description provided for @validationLabDataProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory data volume'**
+  String get validationLabDataProfile;
+
+  /// No description provided for @validationLabProfileSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get validationLabProfileSmall;
+
+  /// No description provided for @validationLabProfileMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get validationLabProfileMedium;
+
+  /// No description provided for @validationLabProfileLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get validationLabProfileLarge;
+
+  /// No description provided for @validationLabProfileSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{shelves} shelves / {products} products'**
+  String validationLabProfileSummary(int shelves, int products);
+
+  /// No description provided for @validationLabPendingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This selection will be applied after logout and the next login.'**
+  String get validationLabPendingNotice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
