@@ -11,8 +11,20 @@
 - iOS
 - Android
 - Web
-  - UI、状態遷移、ポータビリティおよびスタブ実装の確認を主目的とする。
+  - iOS／Androidを主対象とし、Webはネイティブ連携を伴わないUI、状態遷移、Dartロジック、ポータビリティおよびスタブ実装を容易に確認するための副次的な実行環境とする。
+  - モバイルとの完全な機能同等性やWeb専用UXを目標とせず、動作確認に必要な最低限を超えるWeb固有実装を行わない。
   - ネイティブ固有機能の品質保証は iOS／Android 実機の integration test で行う。
+
+## 開発ホストOS
+
+- macOSを主要な開発環境とするが、Linuxも正式な開発環境として扱い、Flutter／Dart実装、コード生成、format、analyze、unit／widget test、Web実行、Android開発を支障なく行える状態を維持する。Windowsも将来の開発環境追加を想定し、特定OSへ不要に固定した構成を採用しない。
+- iOSのbuild、署名、Simulator／実機test、App StoreへのuploadはXcodeを必要とするためmacOSで実行する。Linux／Windowsの開発者はiOS以外の共通実装とtestをローカルで完結でき、iOS固有部分はmacOSのCIまたは開発環境で検証できる責任分界とする。
+- 開発者向け操作はOSにかかわらず`mise` taskを共通の入口とし、同じtask名、引数、flavor指定で実行できるようにする。OS固有処理が必要な場合はtask内部で吸収し、利用者へ異なる手順を要求しない。
+- `sh`、`bash`、`open`、`osascript`、`sed`等の特定OS／shell固有コマンドへ共通taskを依存させない。複数OSで必要な非自明な処理はDart製toolingを優先し、OS固有実装が避けられない場合だけ小さなadapterへ分離する。
+- source codeと設定ではOS固有の絶対path、path separator、shell展開、command quotingへ依存せず、Dart／Flutterのpath APIとリポジトリ相対pathを使用する。ファイル名の大文字／小文字、改行コード、実行権限の差もCIで問題化しない構成とする。
+- Flutter、Dart、Java、Ruby、jj、lefthook、fnox等の必要toolとversionは`mise`を中心に再現可能にする。ホストOSごとに導入方法や未対応toolが異なる場合も、代替手段と制約を開発手順へ明記する。
+- format、analyze、unit／widget test、コード生成差分、主要なtooling taskは少なくともmacOSとLinuxで継続的に検証する。Windowsを正式導入する時点で同じquality gateをWindows CIへ追加する。
+- native SDKやpluginを選定・更新する際は、対象アプリplatformだけでなく開発ホストOS上でのdependency解決、コード生成、testへの影響も確認し、iOS SDKが利用できないLinux／Windowsではstubによって共通開発を阻害しないようにする。
 
 ## Flavor／環境管理
 
@@ -34,6 +46,35 @@
 - ログ、CI出力、ビルド成果物へシークレットを出力しない。必要な一時ファイルはジョブ終了時に破棄する。
 - モバイルアプリへ埋め込まれた値は利用者が解析できるため、クライアントシークレットとして扱わない。秘匿が必要な資格情報や認可判断はバックエンド側へ保持する。
 - シークレットの保管先、アクセス権、ローテーション、失効手順、緊急時対応の詳細は別途定義する。
+
+## 多言語化／日時／数値
+
+### 多言語化
+
+- 多言語化は初期要件とし、画面実装の開始時点からFlutter標準の`flutter_localizations`、`intl`、`gen_l10n`を導入する。対応localeとfallback localeは一元管理し、日本語を既定のfallbackとする。初期対応言語の具体的な一覧は画面実装前に確定する。
+- 翻訳sourceはARBで管理し、`gen_l10n`が生成する型付きAPIから参照する。利用者向け文言をWidget、ViewModel、例外、validationへ文字列literalとして散在させない。
+- message IDは表示文言ではなく意味に基づく安定した識別子とし、placeholderの型、説明、複数形、select表現をARB metadataへ記載する。同じ日本語に見えても意味や文脈が異なる文言を安易に共用しない。
+- ViewModel／Repositoryは原則として翻訳済み文字列を保持せず、型付きの状態、error code、message parameterを公開する。Viewが現在localeの文言へ変換し、locale変更時に再取得を伴わず再buildできる構成とする。
+- app固有文言はapp側のlocalizationへ集約する。再利用packageはappの生成localizationへ依存せず、表示文言を引数で受け取るか、package単独で意味が完結する場合のみpackage自身のlocalizationを持つ。
+- 動的メニューの表示名はロードデータから受け取る。route ID／screen ID等の技術識別子と表示名を分離し、ロードデータには対応localeごとの表示名を保持する。現在localeが存在しない場合は定義済みfallback順で解決し、いずれも存在しない設定はSession loading時のvalidation errorとする。
+- localeはApp scopeで管理し、OS localeを初期候補とする。利用者による明示選択を設ける場合はアプリ起動中に即時反映し、選択値を再起動後も保持するかどうかは設定画面の要件と併せて別途決定する。
+- Semanticsのlabel／value、Dialog、SnackBar、validation、エラー画面、通知用文言も翻訳対象とする。`Semantics.identifier`、automation ID、route ID、log event IDはlocaleに依存させない。
+- ARB間のkey／placeholder不一致と生成差分をCIで検出する。widget testでは少なくとも日本語、主要な別locale、長い文言、複数形、fallback、large textを確認し、固定幅や日本語の文字数を前提としたlayoutを避ける。
+
+### 日時
+
+- 初期の業務基準timezoneは日本時間`Asia/Tokyo`とし、端末のlocal timezoneへ暗黙に依存しない。表示、入力、業務日判定、期限判定は明示した業務timezoneを使用する。
+- 日付だけを表す業務値、時刻を伴うlocal date-time、世界上の一時点を表すinstantを同じ`DateTime`の暗黙運用で混在させず、意味が分かる型またはvalue objectで区別する。
+- API通信で日時をUTC、offset付き日時、timezone ID付き日時のどれとして送受信するかはAPI仕様と併せて別途決定する。変換とserializationはAPI client／data層へ閉じ込め、ViewModelやViewへwire formatを公開しない。
+- API仕様確定まではtimezone情報を失う変換を避け、fixtureとcontract testに日跨ぎ、月末、年末年始、端末timezoneが日本以外の場合を含める。日本時間には夏時間がない前提でも、端末timezone変更による表示ずれを検出する。
+- 現在時刻は`DateTime.now()`を各所から直接呼ばず、差し替え可能なclockをApp scopeから供給し、期限、retry、outbox、表示のtestを決定的にする。
+
+### 数値／通貨
+
+- 初期の通貨基準は日本円とし、通貨codeは`JPY`を使用する。表示は`intl`のlocale対応formatterを介し、桁区切り、通貨記号、負数表現を画面ごとに実装しない。
+- 金額を浮動小数点で保持せず、初期のJPYは整数の最小単位で扱う。将来ほかの通貨を追加する場合に備え、金額と通貨codeを分離したvalue objectを使用できる境界を設ける。
+- APIの数値表現、丸め、税計算、上限／下限、入力可能桁数は業務仕様として別途定義する。表示上の丸めと業務計算上の丸めを混同しない。
+- 数値入力はlocale依存の区切り文字と全角入力を考慮し、表示文字列をそのままdomain値として保持しない。parse errorと業務validationを区別して利用者へ翻訳可能なerror codeを返す。
 
 ## パッケージ構成
 
@@ -176,6 +217,18 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - design tokenを経由せず画面ごとに色、余白、文字サイズを直接指定することを避ける。
 - `design_system` の主要Widgetには、通常、loading、disabled、error、長文、大きな文字サイズなどのwidget testを用意する。
 
+### Dialog／BottomSheet／Loadingの階層
+
+- 表示フィードバックは、`design_system` のUI primitive、アプリ共通の `ui/core`、feature固有UIの3階層に分ける。
+- `design_system` は `AppDialog`、`AppConfirmDialog`、`AppErrorDialog`、`AppBottomSheet`、`AppLoadingIndicator`、`AppBlockingOverlay`、`AppSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
+- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Page loading、エラー領域、Semantics等の画面共通動作を担う `AppPageFrame` を提供する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
+- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが型付きの `UiEffect` を一度限りの副作用として公開し、Page scopeのView／`AppPageFrame`が`ref.listen`で受け取って表示する。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
+- Loadingはcomponent、page、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。
+- `MaterialApp.router`付近にApp scopeの `AppOverlayHost` を配置し、認証期限切れ、メンテナンス、強制アップデート、サービス全体停止、致命的な初期化エラー、DB／outbox基盤の継続不能な異常など、アプリ横断で一貫した扱いが必要な通知を表示する。
+- 通信層とRepositoryは例外を共通のエラー型へ変換して上位層へ返し、UIを直接操作しない。画面の取得／送信失敗、validation、業務エラー、outboxの個別失敗は原則としてfeature側で扱い、認証期限切れやサービス全体停止等だけをglobal通知へ昇格する。
+- `AppOverlayHost` は通知の一意なeffect ID、重複排除、優先度、直列表示、background中の保留、logout時のユーザー固有通知破棄を管理し、複数のDialogやOverlayを同時表示しない。
+- 共通FrameとOverlayには安定したSemantics.identifierを付与し、表示、操作、重複抑止、優先度、route遷移中／background復帰時の挙動をwidget testおよびPatrolで検証する。
+
 ## Providerのスコープ設計
 
 ### 基本方針
@@ -190,11 +243,16 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 ### 寿命
 
-- providerの論理的な寿命を、App、Login session、Business flow、Pageの4段階に分ける。
+- providerの論理的な寿命を、App session、Login session、Business flow、Pageの4段階に分ける。
 - App scopeには、環境設定、Router、認証Repository、HTTP client、DB、監視、SDK基盤など、未ログイン時を含めアプリ全体で共有する依存を置く。
+- 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
+- Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
+- App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
 - Login session scopeはログイン成功後に生成し、current user、権限、メニュー、ユーザー依存cacheなどを保持する。logout時にscope全体を破棄する。
 - Business flow scopeはメニューから各業務へ入った時に生成し、その業務配下の小画面間で共有する入力途中データ、選択、スキャン結果、処理状態を保持する。メニューへ戻った時に破棄する。
 - Page scopeは各route pageの表示時に生成し、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態などを保持する。pageをpopした時に破棄する。
+- Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付け、対象がroute treeから外れたときにnested `ProviderScope`ごと自動的にdisposeされる構成とする。
+- 子画面をpushしている間は親のPage scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のPage scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのPage scopeとTree scopeを破棄する。
 - `@riverpod`／code generationのauto-disposeをPage scopeの短命な状態の既定とする。ただし、Navigatorが背面pageを保持するかどうかだけに業務状態の寿命を依存させない。
 - 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。
 - `@Riverpod(keepAlive: true)` は、対応するscopeが存在する間は維持する根拠がある状態に限定する。scope自体が破棄された場合はkeepAliveでも破棄される。
@@ -208,9 +266,12 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - Login session、Business flowなどroute subtreeと寿命が一致する状態は、`ShellRoute`等の親routeが構築するnested `ProviderScope`で保持する。
 - Business flowのscope wrapperは、業務IDまたはflow instance IDをoverrideし、それに依存するViewModelを同じscopeで生成する。子routeへ遷移しても親Shellが存在する間は状態を保持する。
 - Page scopeは原則としてpage内でwatchするauto-dispose providerで表現する。同じpageを複数積む場合や明確な一括破棄境界が必要な場合は、page instance ID付きproviderまたはpage固有のnested `ProviderScope`を使用する。
+- 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`とTree scope wrapperへ変換する。具体的なprovider名やoverride実装をロードデータへ含めない。
+- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作によって遷移元を順にpopした結果、業務Shellがroute treeから削除されたことをTree scopeの破棄条件とする。Tree scopeをroot `ProviderScope`やLogin session scopeへ退避して延命しない。
 - entity IDや検索条件を渡すだけの用途では、nested scopeより引数付きproviderを優先する。
 - scoped providerを導入する場合は `dependencies` を明示し、依存するproviderまで含めたscope境界を設計・テストする。
 - Dialog／Overlay／Router shellをまたぐときに、意図した`ProviderScope`が継承されるかをwidget testで確認する。
+- Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰について、Tree scopeとPage scopeが意図した時点でdisposeされ、`ref.onDispose`による通信、Stream、Timer等のcancelが実行されることをwidget testで確認する。
 - provider overrideをサービスロケータのように各画面へ多用せず、環境差、テスト差、明確なsubtree差に用途を限定する。
 - Riverpod 3では非表示Widgetのlistenerが`TickerMode`に基づいてpauseされる。pause／resumeは処理負荷の制御として利用し、業務データを保持する保証は明示したscope寿命で与える。
 
@@ -220,7 +281,7 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - `build`中にAPI呼び出し、provider更新、画面遷移を直接実行しない。
 - 画面全体で大きなStateをwatchせず、`select`、局所的なConsumer、Widget分割によって更新範囲を限定する。
 - ViewModel同士を相互参照させない。共有処理はRepository／UseCaseへ移し、必要な一方向の依存だけをproviderで表現する。
-- providerの状態遷移は `ProviderObserver` で観測可能にするが、token、個人情報、認識したraw dataなどをログへ出さない。
+- providerの状態遷移は`ProviderObserver`で観測可能にする。debugのローカルTalkerログでは状態値も記録し、release telemetryには状態値を送らない。
 
 ### テスト
 
@@ -249,21 +310,57 @@ Native Launch Screen（flutter_native_splash）
 - `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
 - `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
 - Native Launch Screenの直後にFlutterのSplash／Bootstrap画面を表示し、環境設定、ローカルDB、認証セッション復元、最低限必要なSDKの初期化を非同期で行う。
+- OSによるプロセス終了後は、業務Navigator stack、Navigation Intent／UiEffect、App scopeのFilter条件、Page scope、Business flowのTree scope、入力途中状態を復元しない。Flutterのstate restorationを業務画面の復元には使用せず、再起動時はSplashからbootstrapをやり直す。
+- Auth0 Credentials Managerに有効な認証セッションが残っている場合も、Session loadingでユーザー情報、メニュー定義、route graphを再取得し、以前の業務画面ではなく最初のMenuを表示する。
+- SQLiteのoutboxはプロセス終了後も維持し、bootstrap完了後に状態を復元して、認証と通信が利用可能になった時点でpending操作の自動送信を再開する。
 - Native Launch ScreenとFlutter Splashの背景色、ロゴ位置を合わせ、切り替え時の白画面や視覚的なjumpを抑える。
 - `dev`、`stg`、`prod`ごとに `flutter_native_splash-<flavor>.yaml` を用意し、`dart run flutter_native_splash:create --all-flavors`で生成する。ロゴ、背景色、Android 12以降の設定を各flavorで明示する。
 - Splash完了後、認証セッションがなければLogin、復元できればSession loadingへ遷移する。
 - Login成功後はSession loadingでユーザー情報、権限、メニュー定義などを取得し、Login session scopeを構築してからMenuを表示する。
 - Splash、Login、Session loadingから次画面への遷移はreplace／redirectとして扱い、システムbackで過去の起動画面へ戻らないようにする。
 - 認証期限切れまたはlogout時はBusiness flowとLogin session scopeを破棄し、Loginへredirectする。
+- 認証期限切れ時は動的route graphを固定ルートだけの状態へ戻し、業務Navigator stack、未処理のNavigation Intent、Page scope、Business flow scope、Login session scopeを破棄してLoginへ遷移する。App scopeは維持する。
+- 再ログイン後はSession loadingでメニューとroute graphを再取得し、期限切れ前の業務画面やroute parameterへ自動復帰しない。
 - Menuから業務画面へ入るroute subtreeは `ShellRoute`を基本とし、親にBusiness flow scopeを配置する。小画面へのpush中も親Shellを保持する。
 - BottomNavigationBarなど複数branchのNavigator stackを保持する要件がある場合のみ `StatefulShellRoute`を使用する。
 - 初期化失敗時は無限Splashにせず、再試行可能なエラー状態、オフライン継続可否、致命的エラーの終了導線を定義する。
+
+### 動的な業務ルーティング
+
+- 業務ルートの path、親子関係、遷移可能な画面構成、メニューからの遷移先は、Login 後にロードするデータに基づいて可変とする。
+- アプリが実装済みの画面と builder は screen ID をキーとする静的 registry へ登録し、ロードデータから任意の Dart コードや未知の Widget を生成しない。ロードデータは registry 上の画面を組み合わせて route graph を構築するために使用する。
+- route設定データはschema versionを持ち、アプリが対応するversionだけを受け入れる。route ID、screen ID、path、親子関係、表示方法、scope種別などの具体的なschemaは設計工程で定義する。
+- 動的な route graph は `GoRouter.routingConfig` と `RoutingConfig` を用いて反映し、固定ルートと同じ Router 配下で管理する。動的ルートにも必要な ShellRoute と Business flow scope wrapper を構築する。
+- route graph は Login 後の Session loading でメニュー定義とともに一度だけ取得・検証し、Login session scope にimmutableな設定 snapshot と version を保持する。取得または検証に失敗した場合は Menu を表示せず、再試行可能な設定エラーとして扱う。
+- Login session中はroute graphとメニュー定義を再取得・更新せず、同じin-memory snapshotを使用する。次回の取得はlogout後の再ログイン、認証期限切れ後の再認証、またはLogin session全体を明示的に再初期化する場合に限定する。
+- `GoRouter.routingConfig` は固定の起動／認証ルートへ、Session loadingで構築した業務route graphを一度反映するために使用し、操作中のhot update機構としては使用しない。logout／認証期限切れ時は業務route graphを破棄して固定ルートだけへ戻す。
+- route graph のロード時に、未知の screen ID、重複する route name／path、存在しない親、循環、到達不能な画面、不正な初期画面を検証する。開発・テストでは fail-fast し、fixture を用いた自動テストで設定不備をバグとして検出する。
+- 未知のroute ID、必須parameter不足、型変換失敗は通常の業務エラーとして扱わず、開発・設定上の不具合としてassert、route validator、fixture test、CIで事前に検出する。本番専用の詳細な復旧UIは作り込まない。
+- release buildでは想定外のNavigation Intent／route parameter不整合によってアプリ全体をcrashさせない最小限のguardを設け、遷移を実行せず現在画面を維持して診断情報だけを記録する。
+- Session loadingで取得したメニュー／route graphのvalidationに失敗した場合は利用者が遭遇し得る起動エラーとして扱い、Menuへ進めず、設定の再取得とlogoutを選択できる汎用エラー画面を表示する。前回の設定snapshotは永続化しないため、未検証または古いgraphへfallbackしない。
+- 利用者向けには設定の内部構造やscreen IDを表示せず、再試行案内と問い合わせ用の非機密なerror IDを提示する。開発／stgではvalidationの詳細を出力し、本番ではconfig version、error ID、検証項目を監視ログへ記録する。
+- 画面遷移はロード・検証済みの menu／route model を起点とし、任意の文字列 path を UI 層へ散在させない。未知の route へ利用者が直接遷移する利用形態は初期要件に含めない。
+- route経由で受け渡す値はpath parameterとquery parameterに限定する。必須の識別子はpath、任意の表示条件やfilterはqueryを基本とし、Router境界で型変換とvalidationを行う。
+- 親画面から子画面へ引き継ぐ具体的な業務データや入力状態は、routeの`extra`や任意のMapへ格納せず、Business flow scopeまたはPage scopeのproviderを介して共有する。route parameterには共有状態を特定するために必要な安定したIDだけを含める。
+- 子画面で選択・編集した具体的な業務データはTree／Page scopeのproviderを更新し、戻り先の画面が同じproviderを監視して反映する。Navigatorの戻り値へ業務modelや任意のMapを格納しない。
+- `push<T>`の戻り値を使用する場合は、確定、キャンセル、削除等の画面制御に必要な小さなsealed class／enumに限定する。戻る操作自体は通常の`pop`とし、業務データのsource of truthはscope内のproviderに維持する。
+- 画面遷移の要求はsealed class等で表現した型付きのNavigation Intentとし、route ID、型付きpath parameter、型付きquery parameterを保持する。任意の文字列pathや`Map<String, dynamic>`をViewModelから直接渡さない。
+- ViewModelはNavigation Intentを一度限りのUI副作用として公開し、View側の`ref.listen`が動的route graph上のpathへ解決して`GoRouter`を実行する。ViewModelへ`BuildContext`、`GoRouter`、Navigator keyを渡さない。
+- `build`中に画面遷移を実行せず、各Navigation Intentに一意なeffect IDを持たせるなど、rebuildやlistener再登録によって同じ遷移を複数回実行しない仕組みを設ける。
+- 同一Navigator stackへ同じscreen IDを複数積む構成は原則として採用しない。現在のstack上に存在するscreenへの重複pushを検出し、同一intentの無視、既存画面への復帰、設定エラーのいずれかとしてrouteの用途に応じて処理する。
+- 同一screenを異なる対象について複数積む必要が生じた機能だけを例外とし、page instance ID、Page key、provider family／scopeの分離、back時の破棄を個別に設計する。初期構成では汎用的な複数instance対応を前提にしない。
+- Back操作は原則としてNavigator stackをpopし、固定のMenu routeへ直接遷移せず遷移元の画面へ戻る。Androidのsystem back、iOSのback gesture、AppBarの戻る操作で同じstackと離脱規則を使用する。
+- Business flowのrootから戻った結果として最初のMenuが再表示された場合に、業務用ShellRouteとTree scopeを破棄する。「Menuへ戻る」専用操作は基本フローに含めず、必要な業務だけ例外として明示する。
+- 離脱確認、処理中のBack抑止、カメラ／音声等の停止は各画面またはBusiness flowの要件として定義し、動的route設定から任意の処理を実行させない。
+- 動的route graphは通常のPageと必要なfullscreen dialogを対象とする。一般的なDialog／BottomSheet／Snackbar／Loadingはrouteとして動的定義せず、design systemと各画面の`AppPageFrame`／`UiEffect`で管理する。
+- 初期実装のクライアント側制御は、ロードデータに基づくメニューおよび route の表示・非表示までとし、詳細なクライアント認可モデルは設けない。
+- Deep Link／Universal Link／App Link から業務ルートへ直接遷移する機能は初期検討対象外とする。
 
 ## データモデルとコード生成
 
 - `freezed` と `freezed_annotation` を利用する。
 - JSON シリアライズには `json_serializable` を利用する。
-- ルーティングには `go_router` と `go_router_builder` を利用する。
+- ルーティングには `go_router` を利用する。`go_router_builder` による型安全な生成は Splash、Login、Session loading、Menu、エラー画面などの固定ルートに使用し、業務ルートはロードデータから実行時に構築する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。
@@ -273,6 +370,7 @@ Native Launch Screen（flutter_native_splash）
 - HTTP 通信は非同期 I/O として実行し、通信処理自体を一律に background isolate へ移さない。
 - Dio の `FusedTransformer` を利用し、大規模 JSON の UTF-8／JSON デコードを background isolate へ移す。
 - isolate へ切り替えるレスポンスサイズの閾値は設定可能にし、初期値は Dio 標準の 50 KiB とする。
+- debugではDio transformerへ渡るgzip等の展開後body byte数を計測し、isolate切替の判断に使用する。`Content-Length`は圧縮、chunked transfer、Webのheader公開条件で一致しない可能性があるため参考値として併記する。
 - 閾値を下げる場合は、実機で isolate 起動・データ転送コストを含めて計測する。
 - JSON から OpenAPI 生成モデルへの変換は別の CPU 処理として計測し、必要な場合のみ isolate 化する。
 - タイムアウト、キャンセル、リトライ、認証更新、エラーマッピングの責務を API package 内に集約する。
@@ -280,6 +378,35 @@ Native Launch Screen（flutter_native_splash）
 - retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
 - 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。
 - online の即時送信と offline queue からの再送で同じ retry policy とエラー分類を利用し、経路によって再試行判断が変わらないようにする。
+
+## エラー処理と観測性
+
+- App scope／Login session scopeの構築に必要な環境設定、認証状態、ユーザー情報、メニュー／route graph、必須SDK、必須DB等を確定できない場合は先へ進めず、Splash／Session loading上で再試行可能なエラー画面を表示する。
+- Analytics、Crash Reportingの送信、Haptic Feedback、推奨更新情報、補助的な監視設定等の縮退可能な依存は、初期化に失敗しても該当機能を無効化してアプリ起動を継続する。outbox送信や補助ログ送信等の回復可能な処理は状態を公開しながらbackgroundで再試行する。
+- Native releaseのクラッシュ／非fatal例外／ANRの一次解析基盤としてFirebase Crashlyticsを採用する。AndroidはGoogle Play ConsoleのAndroid Vitals、iOSはApp Store Connect／Xcodeのクラッシュ・ハング情報を併用し、SDK初期化前やplatform固有の問題を補完する。
+- `FlutterError.onError` と `PlatformDispatcher.instance.onError` をbootstrapで設定し、Flutter framework内の未処理例外と非同期の未処理例外を自動収集する。開発中の例外表示を失わず、debugではconsole、releaseではCrashlyticsへ適切に転送する。
+- アプリ固有のlogger／telemetry interfaceを定義し、debug consoleとCrashlyticsの実装を差し替え可能にする。ViewModel、Repository、routing、outboxから特定ベンダーのSDKを直接呼び出さない。
+- 開発中の診断ログ基盤にはTalkerを採用する。`kDebugMode`によるコンパイル時分岐の内側でのみ初期化し、releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
+- Talker導入後に一度だけrelease buildのsize analysisと成果物を確認し、Talkerの到達可能codeやnative pluginが含まれないことを検証する。仕組みを確認した後はpackage構成や初期化条件を変更しない限り、毎回のCI gateにはしない。
+- RiverpodはTalkerの`ProviderObserver`連携によりproviderの生成、更新、破棄、失敗とstate／errorの実値をdebugで自動記録する。既定では全providerを対象とし、実測でログ量または性能上の問題が確認された高頻度providerだけを例外的にfilterする。
+- Routerは`NavigatorObserver`でpush／popを自動記録する。ログ対象は固定のroute ID／screen IDに限定し、route arguments、location、path parameter、query parameterを記録しない。
+- debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。
+- Dioのデコード前streamを数え、transportによるgzip等の展開後かつUTF-8／JSONデコード前のresponse body byte数を出力する。取得可能な場合は`Content-Length`と`Content-Encoding`も併記し、通信量とデコード対象サイズを区別する。
+- outboxのenqueue／送信開始／再試行／成功／恒久失敗、認証遷移、動的route設定のvalidation等、業務上意味のある境界イベントだけはアプリ側で明示的に記録する。個々のViewに`print`やlogger呼び出しを散在させない。
+- `print`／`debugPrint`の直接利用とlogging層以外からのTalker直接参照を禁止し、既存lintで検出できない規則はcustom lintまたはreview skillで補完する。
+- 明示ログのevent名は`領域.対象.結果`を基本とする固定の技術識別子とし、operation ID／flow IDを相関付ける。文字列を各Viewへ散在させず、logging層の型または共通catalogで管理する。
+- debugでは共通performance loggerにより同期／非同期処理を計測し、Talkerへ経過時間を記録すると同時にDart Timelineへtraceを出す。API、response decode、OpenAPI model変換、音声開始、scanner開始／終了、outbox送信を主な計測境界とし、初期slow thresholdは100 ms、音声開始は観測事象に合わせ250 msも明示的な評価点とする。
+- アプリが生成するbackground isolateは共通runner経由で起動し、operation名を付けて例外を親isolateのloggerへ転送してからrethrowする。SDKやpackageが内部生成するisolateはFuture／callbackへ返るerrorを各adapter境界で記録し、長寿命isolateを直接生成する場合はerror portも接続する。
+- debugでは利用SDKが提供するnative loggingを有効にし、iOSはXcode Console／Console.app、AndroidはLogcatで確認可能にする。SDKがlog callbackを提供する場合はTalkerへ中継し、アプリ独自のSwift／Kotlin処理は共通MethodChannel／EventChannel adapterからlevel、category、messageを送る。OSや第三者SDKのnative log全体を無理に横取りせず、callbackを提供しないものはplatform consoleを一次情報とする。
+- crash reportには、flavor、アプリversion／build number、Flutter version、OTA release／patch、route ID、screen ID、route config version、flow instance ID、operation ID、error分類等の非機密contextをcustom key／breadcrumbとして付与する。
+- debugのTalkerログは認証情報、API payload、画像認識値等を含み得る機密な開発データとして扱い、開発端末内のconsoleとin-memory historyに限定する。CI log、テスト成果物、ファイルexport、問い合わせ添付、外部ログサービスへ自動転送しない。
+- releaseのCrashlytics／platform telemetryにはtoken、認証情報、個人情報、画像認識値、raw image、API payload、任意のpath／query parameterを送らない。識別子を付与する場合も個人を特定しない安定した技術識別子に限定する。
+- releaseではすべてのdebug logを外部送信せず、重要な状態遷移、warning、error、crash解析に必要な直近breadcrumbだけを保持する。ログ量、重複、samplingを制御し、ログ送信失敗によって業務処理を失敗させない。
+- CrashlyticsはflavorごとのFirebase project／設定ファイルを用意した時点で`AppLogger`のrelease adapterとして接続し、`FlutterError.onError`をfatal、`PlatformDispatcher.instance.onError`をfatal、捕捉済みの回復可能な例外をnon-fatalとして記録する。同一例外の重複送信を避け、初期化失敗時はNo-opへ縮退する。
+- Firebase Analyticsによる自動breadcrumbは利用目的、収集データ、同意要件を確認してから追加し、Crashlytics導入の必須条件とはしない。初期実装ではアプリ固有loggerから必要最小限のbreadcrumbを明示的に記録する。
+- CI／FastlaneでiOSのdSYMと、難読化／`--split-debug-info`を使用する場合のFlutter／Android debug symbolを対応するreleaseへアップロードし、各flavorのrelease buildでtest crashがsymbolicateされることを確認する。
+- Datadogは本稼働アプリでの採用候補とするが、本PoCにはSDK、adapter、RUM、ログ送信、分散traceを導入しない。本PoCの観測性はCrashlyticsとplatform標準情報に限定する。
+- WebはCrashlyticsの対象とせず、debug consoleとテスト結果による確認に限定する。
 
 ## 認証
 
@@ -306,7 +433,7 @@ Native Launch Screen（flutter_native_splash）
 - 通信断、timeout、サーバーの一時障害などの再試行可能なエラーと、validation、権限不足、対象データ消失など再送だけでは解決しない恒久エラーを分類する。恒久エラーは自動再送せず、利用者が判断可能なエラー種別と対処方法を上位層へ公開する。
 - API から取得した読み取りデータは、初期実装では Repository のメモリキャッシュだけに保持し、SQLite へ永続化しない。アプリ終了後のオフライン表示が必要になった場合に、TTL、容量、更新検知、整合性、削除条件を含めて永続キャッシュを再検討する。
 - 初期実装では完全な offline-first framework を導入せず、Drift 上に必要最小限の outbox と同期処理を実装する。読み取りモデル全体のローカル化、双方向同期、複雑な競合解決が必要になった場合は専用基盤を再評価する。
-- Native と Web で同じ Repository interface を維持し、Drift の保存実装と migration を各対象プラットフォームでテストする。Web に必要な SQLite WASM／worker はビルド成果物として明示的に管理する。
+- Native と Web で同じ Repository interface を維持するが、永続outboxとDrift migrationの品質保証はiOS／Androidを主対象とする。WebではUI・状態遷移の確認に必要なstub／in-memory実装を使用し、SQLite WASM／worker等のWeb専用永続化基盤は初期実装に含めない。
 - キューの追加と関連するローカル状態の更新は可能な範囲で同一 transaction とし、アプリ終了やクラッシュによる中途半端な状態を避ける。
 - 未送信キューが残っている状態でユーザーが logout／ユーザー切替を開始した場合は、未送信件数と破棄されることを確認画面に表示し、操作の中止または未送信データを破棄して続行する選択肢を提供する。
 - logout／ユーザー切替を続行する場合は、そのユーザーの未送信キューとユーザー固有 cache を削除してから Login session scope と認証情報を破棄する。未送信データを別ユーザーへ引き継がず、次回ログインまで暗黙に保持しない。
@@ -389,10 +516,14 @@ Native Launch Screen（flutter_native_splash）
 
 ## Web とプラットフォーム依存
 
+- Webはモバイル開発の補助環境とし、ネイティブ連携を伴わない範囲の画面確認、状態遷移、スタブによる業務フロー確認を主目的とする。
 - プラットフォーム固有機能は共通インターフェースと実装 package に分離する。
 - `dart:io` と `dart:js_interop` の実装は conditional import／export で切り替える。
 - `kIsWeb` による実行時分岐だけに依存せず、Web のコンパイル対象から `dart:io` を除外する。
 - Native SDK の Web 実装には、実処理を模擬するスタブまたは Fake を使用する。
+- カメラ、画像認識、音声、Haptic Feedback、secure storage、background処理、永続outbox等は、Webでモバイル相当の実装を作り込まず、no-op、stub、in-memory実装のいずれかでinterfaceと画面フローを確認可能にする。
+- Web専用のoffline対応、browser storage、route復元、Deep Link、SEO、PWA、push通知、詳細なbrowser互換性対応は初期要件に含めない。
+- browser reload／Back等は基本的なsmoke testに留め、モバイルと同等の画面・scope復元を保証しない。
 - Web build を CI で実行し、プラットフォーム固有 import の混入を検出する。
 
 ## 音声再生
@@ -412,6 +543,17 @@ Native Launch Screen（flutter_native_splash）
 - 音声再生自体を一律に background isolate へ移す方針とはしない。ネイティブ側で main thread をブロックしている場合、Dart isolate の変更だけでは解決しないためである。
 - ライブラリ比較は同一音源、同一端末、release build、初回／2 回目以降、ローカル／ネットワークの条件を揃えて行う。
 - バックグラウンド再生が必要な場合は、OS のメディアサービス、通知、ロック画面操作、割り込み、音声出力先変更へ対応する。
+
+## 振動／Haptic Feedback
+
+- 初期実装は外部pluginを追加せず、Flutter SDKの `HapticFeedback` を使用する。selection、light／medium／heavy impact、success、warning、error等の意味ベースで利用し、任意の振動時間や波形をfeatureへ直接指定させない。
+- UI層に `HapticFeedbackService` 等の抽象interfaceと意味を表すenumを定義し、Flutter SDKへの依存を実装側へ閉じ込める。ViewModelはplatform APIを直接呼ばず、必要な場合は型付き`UiEffect`として触覚フィードバックの意図をViewへ通知する。
+- design systemのButtonや選択UIは共通の触覚token／policyを使用し、画像認識では認識途中のframeごとではなく、重複排除後に読み取りが確定した時点でsuccess／warning／errorを通知する。
+- 短時間に同じ通知が連続しないようdebounce／rate limitを設け、音声再生や画面遷移と同時に発火する場合も不要な多重呼び出しを避ける。background中や画面破棄後には実行しない。
+- Haptic Feedbackは補助的な表現とし、成功、警告、エラーを振動だけで伝えず、視覚表示および必要に応じて音声と組み合わせる。端末非対応、OS設定、platform差異、呼び出し失敗によって業務処理を失敗させない。
+- Webではno-op実装を使用し、Nativeと同じinterfaceを維持する。unit／widget testではfakeを注入して意味と呼び出し回数を検証し、実際の振動有無と体感はiOS／Android実機で確認する。
+- 精密なduration、amplitude、反復pattern、platform間で近似した複合patternが要件化した場合に限り、SPM対応、Android権限、最低OS、Web対応、保守状況を確認して `haptic_feedback` または `vibration` の採用を再評価する。
+- 画像認識、音声再生、Haptic Feedbackを同時に使用する実機シナリオで、Flutter UI isolateとiOS main threadのframe drop／freezeを計測する。
 
 ## 画像認識
 
@@ -472,3 +614,6 @@ Native Launch Screen（flutter_native_splash）
 - すべての画面・業務機能の実装
 - 計測根拠のない全面的な isolate 化
 - Native／asset 変更を含む OTA patch
+- Deep Link／Universal Link／App Link による業務画面への直接遷移
+- クライアント側で完結する詳細な業務認可モデル
+- Datadog SDK／RUM／分散traceの導入

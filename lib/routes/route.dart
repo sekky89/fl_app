@@ -1,3 +1,4 @@
+import 'package:fl_app/core/logging/app_logging.dart';
 import 'package:fl_app/screens/home.dart';
 import 'package:fl_app/screens/todo.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,13 @@ part 'route.g.dart';
 
 @riverpod
 GoRouter router(Ref ref) {
-  return GoRouter(initialLocation: "/home", debugLogDiagnostics: true, routes: $appRoutes);
+  final navigatorObservers = ref.watch(navigatorObserversProvider);
+  return GoRouter(
+    initialLocation: "/home",
+    debugLogDiagnostics: true,
+    observers: navigatorObservers,
+    routes: $appRoutes,
+  );
 }
 
 @TypedStatefulShellRoute<MainRouteShellData>(
