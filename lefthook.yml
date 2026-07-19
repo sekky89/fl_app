@@ -1,8 +1,15 @@
+glob_matcher: doublestar
+
 pre-push:
   commands:
     format:
       priority: 1
-      run: mise exec -- dart format --output=none --set-exit-if-changed .
+      glob: "**/*.dart"
+      exclude:
+        - "**/*.g.dart"
+        - "**/*.freezed.dart"
+        - "**/*.drift.dart"
+      run: mise exec -- dart format --output=none --set-exit-if-changed {all_files}
     analyze:
       priority: 2
       run: mise exec -- flutter analyze

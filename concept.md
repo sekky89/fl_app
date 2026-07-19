@@ -156,7 +156,7 @@
 - `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
 - `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。業務機能は置かない。
 - `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
-- `routing`: route定義、redirect、ShellRoute、routeごとのscope wrapperを配置する。
+- `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
 - `domain`: 複数ViewModel／Repositoryから利用する業務モデルと、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
@@ -176,8 +176,13 @@
   - Repository: アプリケーションデータの source of truth
   - Service: API、ローカル DB、ネイティブ SDK など外部システムとの接続
   - UseCase: 複数 Repository をまたぐ複雑な業務処理に限り導入
+- 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
+- Repositoryは上位層へabstract interfaceを公開し、実装class、DB、API client、SDK固有型を隠蔽する。Repositoryを対象データのsource of truthおよび状態変更の唯一の入口とし、View／ViewModel／UseCaseからServiceを直接更新しない。
+- Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
+- データ更新は `View → ViewModel → Repository → Service`、状態通知は `Service → Repository → ViewModel → View` の単方向データフローを基本とする。UseCaseを使用する場合はViewModelとRepositoryの間に置く。層を飛び越えた更新、ViewからRepository／Serviceへの直接書き込み、ServiceからViewModel／UIへの直接通知を行わない。
 - Riverpod と `riverpod_generator` を利用する。
 - ViewModel は `Notifier`／`AsyncNotifier` を基本とし、画面の状態を不変な State として公開する。
+- Flutter公式Architecture GuideのCommand patternは別のCommand classを必須とせず、ViewModelの型付きmethod、実行中／成功／失敗を表すimmutable state、必要に応じた`UiEffect`の組み合わせで実現する。Viewはmethodを呼ぶだけとし、非同期処理や重複実行制御をViewへ持たせない。
 - 永続化すべき状態や業務状態を Widget 内へ保持しない。
 - ディレクトリ構成はFlutter公式の例に合わせ、`ui`をfeature単位、`data`／`domain`を責務・型単位で整理するハイブリッド構成とする。
 
@@ -238,7 +243,10 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - 注文、商品、ユーザー権限など特定featureの業務判断
 - 特定画面の遷移や副作用
 
-- 色のコントラスト、文字拡大時のlayout、screen readerの読み上げ順、focus移動、tap target、keyboard／switch操作、motion低減等のアクセシビリティ要件は、UI／UX設計の一部としてデザイナーが検討するため現時点では詳細化を保留する。既存のSemantics／automation ID方針は自動テスト可能性を確保する最低限の技術方針であり、最終的なアクセシビリティ仕様や適合基準を代替するものではない。デザイン方針確定後にdesign token、共通Widget、受け入れtestへ反映する。
+- アクセシビリティの詳細仕様はUI／UX設計で具体化するが、初期実装から最低限のtechnical baselineを適用する。Material等の標準Widgetが持つSemanticsを壊さず、主要操作をVoiceOver／TalkBackから識別・実行可能にし、tap targetを原則48×48 logical pixel以上とする。大きなtext／display scaleでも主要な情報と操作を失わず、色やHapticだけで状態を伝えず、Form errorには修正可能な案内を表示する。
+- contrast、読み上げ順、focus移動、keyboard／switch操作、motion低減、画像説明等の最終基準はデザイナーと別途定義し、design token、共通Widget、受け入れtestへ反映する。Semantics／automation ID方針は自動テスト可能性を確保する最低限の技術方針であり、最終的なアクセシビリティ仕様を代替しない。
+- モバイル中心でもphone／tablet、回転、split view、safe area、software keyboard、text scaleの差へ対応し、固定pixel幅だけを前提とした画面を作らない。compact／medium等のlayout breakpointとresponsive primitiveはdesign systemへ集約し、主要Form、Menu、scanner画面をiOS／Androidの代表的な画面幅で確認する。
+- Webは同じresponsive primitiveで基本操作が成立する範囲までとし、Web専用UXやモバイルとの完全なlayout同一性は求めない。
 
 - 共有Widgetは値とcallbackを引数で受けるpresentational componentを基本とし、providerを直接watchするcontainer Widgetと分離する。
 - アプリ固有の複合WidgetではRiverpod利用を許容するが、provider依存を公開APIから判別できる命名・配置とし、再利用可能な見た目部分は分離する。
@@ -266,8 +274,10 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 - アプリ起動時にroot `ProviderScope`を1つ構築し、App scopeとしてアプリ終了まで維持する。
 - `ProviderContainer`を直接作るのは、unit test、Dart-only entrypoint、UIツリーから独立した処理など、状態コンテナを分離する明確な理由がある場合に限定する。
-- Routerは画面階層からRiverpodのscopeを自動生成しない。route subtreeとproviderの寿命を対応させる箇所には、scope wrapperとoverrideを明示的に配置する。
-- nested `ProviderScope`を置くだけでは、すべてのproviderが自動的に別インスタンスになるわけではない。subtree固有の状態はscoped providerとして定義し、その境界でoverrideする。
+- App、Login session、Business flow、Pageというscope名は業務上の論理的な寿命を表し、それぞれにmutable stateを保持するnested `ProviderScope`／`ProviderContainer`を必ず作ることを意味しない。
+- Login session、Business flow、Pageの状態は、安定した`sessionId`、`flowInstanceId`、`pageInstanceId`等をkeyにしたprovider familyとauto-disposeを基本とする。route subtreeのhostが必要なfamilyをwatchし、最後のlistenerが外れた時点でdisposeできる構成にする。
+- nested `ProviderScope`は、現在のcontext ID、flavor／stub／事前初期化済み実装の注入など、明確なsubtree差が必要な場合に限定する。mutableなViewModel／業務state一式をoverrideして寿命管理する用途には使用しない。
+- familyのkeyは型付きのimmutable valueとし、安定した`==`／`hashCode`を持たせる。業務model全体や可変collectionをkeyへ使用しない。
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
 - `app/providers`には、環境設定、事前初期化済みSDK、package実装の結線など、composition rootとして必要なproviderだけを置く。
 - ViewModel providerは対応するfeatureの `ui/<feature>/view_models`、Repository providerはdata境界、外部SDK providerは所有packageへ配置する。
@@ -279,30 +289,30 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
 - Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
-- Login session scopeはログイン成功後に生成し、current user、権限、メニュー、ユーザー依存cacheなどを保持する。logout時にscope全体を破棄する。
-- Business flow scopeはメニューから各業務へ入った時に生成し、その業務配下の小画面間で共有する入力途中データ、選択、スキャン結果、処理状態を保持する。メニューへ戻った時に破棄する。
-- Page scopeは各route pageの表示時に生成し、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態などを保持する。pageをpopした時に破棄する。
-- Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付け、対象がroute treeから外れたときにnested `ProviderScope`ごと自動的にdisposeされる構成とする。
+- Login session scopeはログイン成功後の`sessionId`をkeyとするprovider／Repository stateとしてcurrent user、権限、メニュー、ユーザー依存cache等を保持する。logout／認証期限切れ時は対応familyと依存cacheを明示的にinvalidateし、別ユーザーへ引き継がない。
+- Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとするauto-dispose familyで、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態を保持する。業務用`ShellRoute`のhostがflow中だけwatchし、メニューへ戻ってShellが外れた時にdisposeする。
+- Page scopeは各route pageの`pageInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。pageをpopして最後のlistenerが外れた時にdisposeする。
+- Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。route hostのwatchとkey付きproviderによって関係を明示する。
 - 子画面をpushしている間は親のPage scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のPage scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのPage scopeとTree scopeを破棄する。
-- `@riverpod`／code generationのauto-disposeをPage scopeの短命な状態の既定とする。ただし、Navigatorが背面pageを保持するかどうかだけに業務状態の寿命を依存させない。
+- `@riverpod`／code generationのauto-disposeをBusiness flow／Pageの短命な状態の既定とする。Business flow host等、必要な期間だけwatchを維持する所有者を明示し、偶発的なWidgetのwatch状態だけに業務stateの寿命を依存させない。
 - 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。
-- `@Riverpod(keepAlive: true)` は、対応するscopeが存在する間は維持する根拠がある状態に限定する。scope自体が破棄された場合はkeepAliveでも破棄される。
+- `@Riverpod(keepAlive: true)` はApp scopeまたはRepositoryのcache等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Page stateを安易にkeepAliveにしない。
 - APIレスポンスの一時cacheは無条件にkeepAliveにせず、Repository側のcache方針、`ref.keepAlive()`、明示的な有効期限のいずれかで寿命を定義する。
 - Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
-- logout時はLogin session scopeを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。rootに残る認証Repository内のtokenも明示的に消去する。
+- logout／認証期限切れ時はLogin session、Business flow、Pageに対応するfamilyを明示的にinvalidateし、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。rootに残る認証Repository内のtokenも明示的に消去する。
+- Business flowの終了時は該当`flowInstanceId`と配下の`pageInstanceId`に対応するproviderを明示的にinvalidateする。auto-disposeを通常の破棄経路、明示invalidateをsession／flow teardown時の安全網とする。
 
 ### Scopeとoverride
 
 - flavor、テスト、スタブ、Fake、事前初期化済み依存の差し替えにはroot `ProviderScope.overrides`を使用する。
-- Login session、Business flowなどroute subtreeと寿命が一致する状態は、`ShellRoute`等の親routeが構築するnested `ProviderScope`で保持する。
-- Business flowのscope wrapperは、業務IDまたはflow instance IDをoverrideし、それに依存するViewModelを同じscopeで生成する。子routeへ遷移しても親Shellが存在する間は状態を保持する。
-- Page scopeは原則としてpage内でwatchするauto-dispose providerで表現する。同じpageを複数積む場合や明確な一括破棄境界が必要な場合は、page instance ID付きproviderまたはpage固有のnested `ProviderScope`を使用する。
-- 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`とTree scope wrapperへ変換する。具体的なprovider名やoverride実装をロードデータへ含めない。
-- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作によって遷移元を順にpopした結果、業務Shellがroute treeから削除されたことをTree scopeの破棄条件とする。Tree scopeをroot `ProviderScope`やLogin session scopeへ退避して延命しない。
-- entity IDや検索条件を渡すだけの用途では、nested scopeより引数付きproviderを優先する。
-- scoped providerを導入する場合は `dependencies` を明示し、依存するproviderまで含めたscope境界を設計・テストする。
-- Dialog／Overlay／Router shellをまたぐときに、意図した`ProviderScope`が継承されるかをwidget testで確認する。
-- Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰について、Tree scopeとPage scopeが意図した時点でdisposeされ、`ref.onDispose`による通信、Stream、Timer等のcancelが実行されることをwidget testで確認する。
+- Login session、Business flow、Pageのmutable stateはID付きfamilyで表現し、route側は対応IDの発行、受け渡し、hostでのwatch、終了時invalidateを担当する。
+- Business flow hostは`flowInstanceId`付きproviderをwatchし、子routeへ遷移しても親Shellが存在する間は同じstateを維持する。具体的な業務dataは同じkeyのfamilyから参照し、root providerへ退避して延命しない。
+- Page scopeはpage内でwatchする`pageInstanceId`付きauto-dispose providerで表現する。同一screenを複数積む例外機能でもkeyによってinstanceを分離する。
+- 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`、flow ID、hostへ変換する。具体的なprovider名、override実装、mutable stateをロードデータへ含めない。
+- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作で業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。終了時に該当flow／page familyをinvalidateする。
+- entity IDや検索条件を渡す用途では引数付きproviderを使用し、値を渡すためだけのnested scopeを作らない。
+- context ID等のscoped providerを例外的に導入する場合は`dependencies`を明示し、`riverpod_lint`で不足を検出する。Dialog／Overlay／Router shellをまたぐ利用では意図したoverrideが継承されることをwidget testで確認する。
+- Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰、logoutについて、対応familyが意図した時点でdispose／invalidateされ、`ref.onDispose`による通信、Stream、Timer等のcancelが実行されることをwidget testで確認する。
 - provider overrideをサービスロケータのように各画面へ多用せず、環境差、テスト差、明確なsubtree差に用途を限定する。
 - Riverpod 3では非表示Widgetのlistenerが`TickerMode`に基づいてpauseされる。pause／resumeは処理負荷の制御として利用し、業務データを保持する保証は明示したscope寿命で与える。
 
@@ -361,7 +371,7 @@ Native Launch Screen（flutter_native_splash）
 - 業務ルートの path、親子関係、遷移可能な画面構成、メニューからの遷移先は、Login 後にロードするデータに基づいて可変とする。
 - アプリが実装済みの画面と builder は screen ID をキーとする静的 registry へ登録し、ロードデータから任意の Dart コードや未知の Widget を生成しない。ロードデータは registry 上の画面を組み合わせて route graph を構築するために使用する。
 - route設定データはschema versionを持ち、アプリが対応するversionだけを受け入れる。route ID、screen ID、path、親子関係、表示方法、scope種別などの具体的なschemaは設計工程で定義する。
-- 動的な route graph は `GoRouter.routingConfig` と `RoutingConfig` を用いて反映し、固定ルートと同じ Router 配下で管理する。動的ルートにも必要な ShellRoute と Business flow scope wrapper を構築する。
+- 動的な route graph は `GoRouter.routingConfig` と `RoutingConfig` を用いて反映し、固定ルートと同じ Router 配下で管理する。動的ルートにも必要なShellRoute、flow ID、Business flow providerをwatchするlifecycle hostを構築する。
 - route graph は Login 後の Session loading でメニュー定義とともに一度だけ取得・検証し、Login session scope にimmutableな設定 snapshot と version を保持する。取得または検証に失敗した場合は Menu を表示せず、再試行可能な設定エラーとして扱う。
 - Login session中はroute graphとメニュー定義を再取得・更新せず、同じin-memory snapshotを使用する。次回の取得はlogout後の再ログイン、認証期限切れ後の再認証、またはLogin session全体を明示的に再初期化する場合に限定する。
 - `GoRouter.routingConfig` は固定の起動／認証ルートへ、Session loadingで構築した業務route graphを一度反映するために使用し、操作中のhot update機構としては使用しない。logout／認証期限切れ時は業務route graphを破棄して固定ルートだけへ戻す。
@@ -543,6 +553,15 @@ Native Launch Screen（flutter_native_splash）
 - SPM 非対応の Flutter plugin を採用する場合のみ CocoaPods の利用を個別に検討する。
 - 新規 plugin の選定時に、SPM 対応、最低 iOS バージョン、Privacy Manifest、ライセンスを確認する。
 
+## 依存関係管理／Architecture Decision
+
+- DependabotまたはRenovateを用いて、Pub package、GitHub Actions、Bundler、Gradle、SwiftPMの更新を継続的に検出する。利用するbotと更新頻度はCI導入時に一つへ統一する。
+- dependencyのmajor updateは自動mergeせず、migration note、最低OS、SPM、Privacy Manifest、権限、ライセンス、native binary／asset、release sizeへの影響を確認する。
+- Flutter、Riverpod、go_router、Drift、認証、画像認識、audio、OTA等の基盤dependencyを更新した場合は、関連するarchitecture contract test、Web build、対象native buildを実行する。
+- Riverpod本体、`flutter_riverpod`、`riverpod_annotation`、`riverpod_generator`、`riverpod_lint`等、互換versionを揃える必要があるpackage群は個別更新せず、一組としてdependency解決とcode generationを検証する。
+- dynamic routing、Provider lifecycle、debugでのsecret logging、outbox、SwiftPM only、OTA後付け等、一般的なdefaultから外れる重要判断は小さなArchitecture Decision Record（ADR）へ残す。
+- ADRには背景、採用案、却下案、影響、検証方法、再評価条件を記載する。`concept.md`は現在の全体方針、ADRは判断理由と変更履歴を担い、内容が変わった場合は双方を同じ変更で更新する。
+
 ## Web とプラットフォーム依存
 
 - Webはモバイル開発の補助環境とし、ネイティブ連携を伴わない範囲の画面確認、状態遷移、スタブによる業務フロー確認を主目的とする。
@@ -557,6 +576,9 @@ Native Launch Screen（flutter_native_splash）
 
 ## 音声再生
 
+- 主用途は画像認識の読み取り確定時に鳴らす短い検出音とする。画像認識SDKが低遅延のsound／vibration feedbackを提供する場合はSDK adapterからその機能を優先して使用し、アプリ側プレイヤーとの二重再生を避ける。
+- SDK非依存の検出音、スタブ、および低遅延比較検証には`flutter_soloud`を使用する。app scopeで一度初期化し、短い非圧縮WAVをメモリへ事前ロードして再利用する。読み取りのたびにengine、player、音源を生成・破棄しない。
+- AudioSessionは`audio_session`を介してapp scopeの単一policyとして管理する。画像認識SDKと音声engineの双方が設定を上書きし得るため、全native plugin初期化後に用途、silent mode、他音声とのmix／duck、割り込み復帰方針を適用し、featureから直接再設定しない。
 - iOS で音声再生開始時に約 250 ms のメインスレッドブロックが観測されているため、解消または許容値まで短縮することを PoC の評価項目とする。
 - 原因を利用ライブラリだけに限定せず、以下を個別に計測する。
   - Flutter から platform channel を呼び出す処理
@@ -611,7 +633,8 @@ Native Launch Screen（flutter_native_splash）
 - ViewModel、UseCase、Repository の unit test
 - 主要画面と状態遷移の widget test
 - API、認証、画像認識スタブの contract test
-- 再現可能な E2E／integration test には Patrol を使用し、iOS／Android の権限、認証 WebView、通知、background 復帰などのネイティブ連携を検証する。
+- Flutter SDKの`integration_test`をE2E／integration testの基礎とし、app bootstrapとnative操作を必要としない主要smoke flowはFlutter標準toolingだけでも実行可能にする。
+- Patrolは`integration_test`を補完するnative E2E層として使用し、iOS／Androidの権限、認証WebView、通知、background復帰、camera／audio割り込み等のネイティブ連携を検証する。Patrol固有Bindingと起動処理を業務app構築処理から分離する。
 - 開発中の AI エージェントによる探索、smoke test、画面操作、スクリーンショット、ログ確認には Marionette／Marionette MCP を使用する。
 - Patrol テストの実行、監視、スクリーンショット、native tree の確認を AI エージェントから行うため、Patrol MCP も利用する。
 - `marionette_mcp` と `patrol_mcp` はアプリの依存へ含めず、利用する開発者が各自の環境へ global に導入し、使用する AI ツールへ MCP server として登録する。
@@ -631,6 +654,7 @@ Native Launch Screen（flutter_native_splash）
 - Semantics の付与漏れはレビューだけに依存せず、共有 Widget の API 制約、Analyzer Plugin、widget test の順で可能な限り機械的に検出する。
 - 主要な操作用共有 Widget と動的表示用共有 Widget は automation ID を必須引数とし、コンパイル時に指定漏れを防ぐ。識別子は型付きの共通カタログから選択し、画面ごとの文字列リテラルや動的生成を避ける。
 - Dart の公式 Analyzer Plugin をプロジェクト内で管理し、UI 層からの未許可な生の操作 Widget の使用、automation ID の欠落、識別子への文字列補間などを検出対象とする。例外を認める場合は ignore と理由をコード上へ明記する。
+- `riverpod_lint`を新しい公式Analyzer Plugin形式で導入し、family parameter、scoped providerのdependencies、providerの誤用を`flutter analyze`とIDEで検出する。Riverpod本体、annotation、generator、lintの互換versionを一組として更新する。
 - Analyzer だけでは判断できない識別子の重複、実際の Semantics tree への反映、重要な状態の存在は widget test で検証し、`flutter analyze` とテストを pre-push／CI の品質ゲートに含める。
 - Review Skill には、新規画面の画面識別子、主要操作、重要な表示値、非同期状態、エラー状態の網羅と、lint 抑制理由の妥当性を確認するチェックリストを持たせる。Review Skill は機械検査を補完するものとし、唯一の品質ゲートにはしない。
 - Web build と主要画面の smoke test

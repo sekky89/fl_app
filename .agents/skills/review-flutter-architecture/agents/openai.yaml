@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter Architecture Review"
+  short_description: "責務、依存、状態寿命、ルーティングの設計適合性をレビューする"
+  default_prompt: "Use $review-flutter-architecture to review this design against the repository concept."

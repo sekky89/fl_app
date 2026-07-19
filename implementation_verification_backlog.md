@@ -1,0 +1,326 @@
+# 実装・検証バックログと機械的ガード方針
+
+## 目的
+
+`concept.md` と本セッションで合意した内容を、実装可能な作業単位と検証項目へ落とし込む。
+
+本書は設計の source of truth ではない。方針は `concept.md` を正とし、本書は進捗管理と品質ゲート設計に使用する。
+
+## 現状の要約
+
+| 状態 | 項目 |
+| --- | --- |
+| 実装済み | `mise`／`fnox`／`jj`／`lefthook` の基本設定、120文字format、pre-pushのformat／analyze／test、Flutter SPM有効化、flavor別splash設定ファイル、Talkerの基本adapter、Dio response byte計測、performance logger、isolate runner |
+| 一部実装 | flavor用taskとfnox profile、Auth0依存、go_router／Riverpod／Freezed、debug logging |
+| 未実装 | native flavor、アーキテクチャ構成、scope、動的routing、多言語化、API生成、Drift outbox、認証フロー、design system、画像認識stub、音声／Haptic、Crashlytics、CI／Fastlane、Patrol、Analyzer Plugin |
+| 要修正 | `mise run debug:web` が`sh`とmacOSの`open`へ依存、現状のnative build taskが未定義flavorを指定、画面文言が文字列literal、route／provider構成がPoC初期状態のまま |
+
+## 優先順位
+
+- P0: 後続実装の前提、または現在のtaskが正しく動かないもの
+- P1: アーキテクチャPoCの中核
+- P2: 横断基盤および主要な業務フローの検証
+- P3: 配布、実機性能、運用を含む完成度確認
+- Deferred: 方針だけ保持し、必要になった時点で着手
+
+## 実装バックログ
+
+### P0: Tooling、flavor、品質ゲート
+
+- [ ] Androidに`dev`／`stg`／`prod` product flavorを追加し、application ID、表示名、icon、Auth0 callbackを分離する。
+- [ ] iOSに`dev`／`stg`／`prod`のScheme／Build Configurationを追加し、bundle identifier、表示名、icon、Auth0 callbackを分離する。
+- [ ] flavor名、fnox profile、native設定の対応表を一元化し、存在しない組み合わせとprodの暗黙選択を拒否する。
+- [ ] `mise run debug`、`debug:web`、`build:ios`、`build:android`、`build:web`、`clean`をmacOS／Linuxで共通の入口として動作させる。
+- [ ] `debug:web`の`sh`／`open`依存を除去し、Dart製toolingまたはOS別の小さなadapterで既定ブラウザを開く。Windows追加を阻害しない形にする。
+- [ ] fnoxの必須値をbuild前にfail-fastで検証し、値をDart定数へ埋め込む必要があるものとnative build設定だけに必要なものを区別する。
+- [ ] `analysis_options.yaml`へstrict modeと合意済みの標準lintを追加する。
+- [ ] 新Analyzer Plugin形式の`riverpod_lint`を追加し、Riverpod関連packageを互換versionの一組として固定する。
+- [ ] CIを追加し、format、analyze、unit／widget test、code generation差分、Web buildを実行する。
+- [ ] DependabotまたはRenovateを選定し、Pub、Actions、Bundler、Gradle、SwiftPMのdependency更新を検出する。
+- [ ] macOS／Linux CIの責任範囲を分け、共通処理がLinuxでも通ることを保証する。
+- [ ] Pub workspace化のタイミングを決め、`apps/business_app`と`packages/*`へ段階的に移行する。
+- [ ] ADRの配置とtemplateを用意し、dynamic routing、Provider lifecycle、debug secret logging、outbox、SwiftPM only、OTA後付けの判断を記録する。
+
+### P1: アプリ骨格と状態管理
+
+- [ ] `bootstrap`、`app`、`config`、`routing`、`ui`、`domain`、`data`へ現行コードを再配置する。
+- [ ] Native Launch Screenの直後にFlutter Splashを置き、環境設定、DB、認証復元、必須SDKの初期化状態を管理する。
+- [ ] Splash → Login／Session loading → Menuの固定routeを型安全に実装し、起動画面へbackできないことを保証する。
+- [ ] App scopeのroot providerと、Login session／Business flow／Pageのtyped ID付きfamilyを実装する。nested `ProviderScope`はcontext ID／実装注入へ限定する。
+- [ ] Business flow／Pageのroute hostが対応familyを必要な期間だけwatchし、通常離脱ではauto-disposeされる構成にする。
+- [ ] logout、認証期限切れ、業務rootからMenuへのpopで対応session／flow／page familyを明示invalidateする。
+- [ ] Filter状態の所有scopeを選べる構造を用意し、App scopeの値もアプリ再起動後には復元しない。
+- [ ] ViewModelを`Notifier`／`AsyncNotifier`とimmutable stateで構成し、業務状態をWidget stateへ置かない。
+- [ ] View／ViewModelの基本1対1、単方向データフロー、abstract Repository、stateless Serviceの境界を代表featureで実証する。
+- [ ] ViewModel method＋submission state＋`UiEffect`をCommand相当として実装し、Viewに非同期制御を持たせない。
+- [ ] `UiEffect`と型付きNavigation Intentを実装し、Dialog、Snackbar、遷移、Haptic等の一度限りの副作用を重複実行しない。
+- [ ] `design_system`、`ui/core`、feature固有Widgetの3階層を作り、`AppPageFrame`と`AppOverlayHost`を実装する。
+- [ ] global通知の重複排除、優先度、直列表示、background保留、logout時破棄を実装する。
+
+### P1: 動的routing
+
+- [ ] route configのschemaを、version、route ID、screen ID、path、親子関係、表示方法、scope種別を含むimmutable modelとして定義する。
+- [ ] 実装済み画面だけを登録する静的screen registryを作る。
+- [ ] menu／route config validatorを作り、未知screen、重複、親欠落、循環、到達不能、不正初期画面、parameter不整合を検出する。
+- [ ] Session loadingで一度だけ取得・検証し、Login session scopeへimmutable snapshotとして保持する。
+- [ ] `GoRouter.routingConfig`へ固定routeと動的業務routeを合成し、Business flowごとの`ShellRoute`、flow ID、family lifecycle hostを構築する。
+- [ ] logout／認証期限切れ時に動的graph、stack、intent、session／flow／page scopeを一括破棄する。
+- [ ] path／query parameterの型変換をRouter境界に集約し、具体的な業務データはscope provider経由で共有する。
+- [ ] 同一screenの重複pushを検出し、route用途ごとの処理を定義する。
+- [ ] releaseで不正intentをcrashさせず、現在画面を維持して安全な診断情報を記録する。
+
+### P1: 多言語化、日時、数値
+
+- [ ] `flutter_localizations`、`intl`、`gen_l10n`、`l10n.yaml`、日本語／英語ARBを導入する。
+- [ ] 日本語端末は日本語、それ以外は英語へfallbackするlocale resolverをApp scopeへ実装する。
+- [ ] 端末locale変更を実行中に反映し、ViewModel／Repositoryには翻訳済み文字列ではなくerror codeとparameterを保持する。
+- [ ] 動的menuの日本語／英語名とfallbackをvalidatorへ組み込む。
+- [ ] Semantics、validation、native permission文言、アプリ表示名を日本語／英語へ対応させる。
+- [ ] `DateTime.now()`を置換可能なClockへ集約し、instant、local date-time、date-onlyを区別する。
+- [ ] JPYを整数の最小単位で扱うMoney境界とlocale対応formatterを用意する。
+
+### P2: FormとUI品質
+
+- [ ] Flutter標準FormとRiverpodによる型付きForm Stateの共通パターンを1画面で実証する。
+- [ ] value、error code、field dirty、form dirty／valid、submission stateを実装する。
+- [ ] 入力中validation、server validationのfield mapping、最初のerrorへのscroll／focusを実装する。
+- [ ] 送信中のbutton非活性とspinner、ViewModel側の二重実行拒否、完了awaitを実装する。
+- [ ] `PopScope`でAppBar back、system back、iOS gesture、router popのdirty離脱確認を統一する。
+- [ ] 認証期限切れ、強制更新、致命的session破棄はdirty dialogで阻害しない。
+- [ ] 共有操作Widgetと動的表示Widgetに型付きautomation IDを必須化し、Keyと`Semantics.identifier`へ反映する。
+- [ ] 主要画面、操作、表示値、非同期状態、errorへ安定したSemanticsを付与する。
+- [ ] VoiceOver／TalkBack、48×48 tap target、大きなtext／display scale、色以外の状態表現を最低accessibility baselineとして共通Widgetへ反映する。
+- [ ] compact／medium breakpointをdesign systemへ集約し、phone／tablet、回転、split view、keyboard、safe areaを代表画面で確認する。
+
+### P2: API、decode、retry
+
+- [ ] OpenAPI生成packageとDio clientを作り、timeout、cancel、認証更新、error mappingを集約する。
+- [ ] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
+- [ ] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
+- [ ] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
+- [ ] operation ID／idempotency keyとserver側保証を前提に、onlineとoutbox再送で同じpolicyを使う。
+- [ ] `BackgroundTransformer`等の代替thresholdを下げる場合、実機計測でisolate起動／転送コストとの差を評価する。
+
+### P2: 認証、ローカルDB、offline outbox
+
+- [ ] Auth0を`auth` packageへ閉じ込め、Native／WebのRepository interfaceを揃える。
+- [ ] Auth0 Credentials Managerでsession復元／logoutを行い、tokenを独自保存しない。
+- [ ] Drift DB、schema migration、transaction、outbox repositoryを実装する。
+- [ ] operation ID、idempotency key、user、payload、schema、retry policy ID、時刻、試行回数、次回時刻、状態を保存する。
+- [ ] pending／sending／failed／cancelled、件数、最終同期、再試行可否を公開する状態確認interfaceを実装する。
+- [ ] online復帰、次回起動、foreground復帰で自動送信し、成功時はevent通知後にrecordを削除する。
+- [ ] retryable／permanent／conflictを分類し、最大試行後もfailedとして保持する。
+- [ ] logout／ユーザー切替時に未送信件数と破棄を確認し、続行時はuser固有queue／cacheを削除する。
+- [ ] outboxの件数／容量上限、追加失敗、DB破損時の復旧方針を具体化する。
+- [ ] iCloud Backup／Android Auto Backupからoutbox DBを除外する。
+- [ ] Webには永続化を作り込まず、in-memory outbox stubを実装する。
+
+### P2: 画像認識、音声、Haptic
+
+- [ ] 画像認識のstart／stop／pause／resume／result stream／disposeを持つinterfaceと共通result modelを作る。
+- [ ] 成功、認識なし、重複、複数候補、timeout、権限拒否、利用不可、SDK errorを再現するstubを作る。
+- [ ] Webでfixtureを選択／再生できるstub UIを作る。
+- [ ] camera permission、lifecycle、画面破棄、追加読取停止、resource解放をViewModelとadapterで管理する。
+- [ ] 音声player／AudioSession adapterを作り、初期化、prepare、play開始、停止、破棄を計測可能にする。
+- [ ] `HapticFeedbackService`、意味ベースのenum、Web no-op、test fakeを作る。
+- [ ] 画像認識確定時の音声／Hapticの重複抑止、debounce、background／dispose後の無効化を実装する。
+
+### P2: Loggingと例外処理
+
+- [ ] Talkerのadapterを実際のRouter、Dio、provider、outbox、authへ接続する。
+- [ ] route logを固定route ID／screen IDだけにし、runtime type fallbackを廃止する。
+- [ ] event catalog、operation ID／flow IDの相関、performance計測境界を型付きで定義する。
+- [ ] debugでproviderのstate／error実値、Dioのheader／body／URL、native SDK logを確認できるようにする。
+- [ ] background isolateとnative adapterの例外を親loggerへ集約する。
+- [ ] Crashlytics adapter、fatal／non-fatal分類、重複排除、初期化失敗時No-opを実装する。
+- [ ] release telemetryへ送るerrorとcontextを正規化し、token、payload、認識値、raw image、path／queryを除外する。
+
+### P3: CI/CD、配布、更新
+
+- [ ] GitHub ActionsとFastlaneを導入し、BundlerでFastlaneを固定する。
+- [ ] flavor、bundle ID／application ID、署名、Store app、trackの対応を一元化して事前検証する。
+- [ ] build／uploadと審査提出／公開を分離し、prodはGitHub Environment等で保護する。
+- [ ] dSYMとFlutter／Android debug symbolをreleaseへ対応付けてuploadする。
+- [ ] Firebase Remote Configによる必須／推奨更新とメンテナンス状態を実装する。
+- [ ] OTA abstractionの境界だけ先に設計し、Shorebird updater自体は基本機能とStore配布後に追加する。
+- [ ] OTA導入時にrelease／patch／track、署名、段階配信、rollback、監査をCIへ追加する。
+
+### Deferred
+
+- [ ] 本番画像認識SDKのadapterと実機性能評価。
+- [ ] Shorebirdの実導入。
+- [ ] 永続read cache、offline-first framework、双方向同期。
+- [ ] Web専用UX、PWA、browser storage、Deep Link。
+- [ ] 詳細なアクセシビリティ基準とdesign tokenへの反映。
+- [ ] Windowsを正式対象にしたCI。構造上の対応可能性はP0から維持する。
+
+## 検証バックログ
+
+### 自動化して継続実行する検証
+
+- [ ] 全packageのformat、analyze、unit／widget／contract test。
+- [ ] code generation後に`jj diff`が空であること。
+- [ ] 日本語／英語ARBのkey、placeholder、metadata、未翻訳、生成差分。
+- [ ] Web buildにより`dart:io`やnative-only pluginの共通層への混入を検出する。
+- [ ] flavor定義、fnox profile、application ID、bundle ID、表示名、icon、callback URLの対応整合性。
+- [ ] route config validatorの正常系、未知screen、重複、循環、到達不能、parameter不正、locale名欠落fixture。
+- [ ] scopeの生成／dispose回数をobserverで検証し、子画面pop、業務root離脱、logout、認証期限切れを網羅する。
+- [ ] Formのvalidation、dirty、二重送信、error focus、離脱確認、強制session破棄。
+- [ ] Semantics identifierの存在、screen内重複、動的value、loading／error状態。
+- [ ] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。
+- [ ] API client／認証／画像認識／Hapticの共通contract testをnative fakeとWeb stubへ適用する。
+- [ ] Flutter標準`integration_test`でapp bootstrapと主要smoke flowを実行できる状態を維持する。
+- [ ] Patrolでpermission、Auth0 WebView、background復帰、認証期限切れ、camera／audio割り込みを検証する。
+
+### 導入時または変更時に実施する検証
+
+- [ ] `mise` taskをmacOS／Linuxで実行し、引数転送とfnox profile選択を確認する。
+- [ ] dev／stg／prodを同一端末へ同時installし、API／Auth0／icon／表示名が混ざらないことを確認する。
+- [ ] iOS pluginがSPMだけで解決され、iOS `Podfile`なしでbuildできることを確認する。
+- [ ] splash生成後に各flavorのnative launch画面とFlutter Splashの切替を確認する。
+- [ ] Talker導入条件を変更した時はrelease size analysisと成果物を調べ、到達可能codeやnative componentが混入しないことを確認する。
+- [ ] Crashlyticsのtest crashとnon-fatalが各flavorでsymbolicateされ、release telemetryに機密値がないことを確認する。
+- [ ] outbox DBがiCloud Backup／Android Auto Backupへ含まれないことをrelease buildで確認する。
+- [ ] OTA導入後はStore binaryとpatch互換性、rollback、native／asset変更のpatch拒否を確認する。
+
+### 実機・計測が必要な検証
+
+- [ ] iOS音声開始時の約250 ms blockを、Dart TimelineとInstrumentsでDart UI isolate／iOS main threadへ切り分ける。
+- [ ] 同一端末、release build、初回／再生2回目、local／network、player再利用有無で音声libraryを比較する。
+- [ ] scanner単独、audio単独、Haptic単独、同時実行でframe time、hang、RNA／freeze report、memory、発熱を比較する。
+- [ ] `FusedTransformer`の50 KiBと候補thresholdについて、decode時間、isolate起動／転送、UI frameへの影響を比較する。
+- [ ] 画像認識SDK導入後にcamera起動、読取時間、frame drop、background復帰、resource解放をiOS／Androidで確認する。
+- [ ] 大規模ListView／Sliverのlazy buildとdispose、rebuild範囲、scroll時memoryをDevToolsで確認する。
+
+## 機械的ガードの設計
+
+### 1. 標準Analyzer／lintで直ちに防ぐ
+
+`flutter_lints`を基礎に、少なくとも以下を明示的に有効化する。Dartのstrict modeは暗黙の`dynamic`混入を抑えるため、monorepo移行前に導入する。
+
+| 設定／lint | 防ぐもの |
+| --- | --- |
+| `strict-casts`／`strict-inference`／`strict-raw-types` | API payloadやroute parameterでの暗黙dynamic、raw generic |
+| `avoid_print` | `print`／一部の直接console出力の混入 |
+| `discarded_futures`／`unawaited_futures` | 送信処理などの意図しないfire-and-forget |
+| `use_build_context_synchronously` | await後に破棄済みcontextを使う遷移／Dialog |
+| `cancel_subscriptions`／`close_sinks` | StreamSubscription／sinkの解放漏れ |
+| `avoid_dynamic_calls` | `dynamic`経由の実行時error |
+| `depend_on_referenced_packages`／`implementation_imports` | 未宣言依存、他packageの`src`直接参照 |
+| `always_use_package_imports` | `lib`内の相対importによる境界の曖昧化 |
+| `document_ignores`／`unnecessary_ignore` | 根拠のないlint抑制、不要になった抑制 |
+| `prefer_const_constructors`／`prefer_const_declarations` | 不要なWidget／値の再生成 |
+| `use_key_in_widget_constructors` | Widget identityの指定漏れ |
+| `avoid_web_libraries_in_flutter` | Flutter共通コードへの不適切なWeb library依存 |
+
+`discarded_futures`と`unawaited_futures`は補完関係にある。意図したbackground処理だけ`unawaited(...)`とし、失敗通知責務をコード上で明示する。
+
+### 2. API設計でコンパイル時に防ぐ
+
+lintより確実なものは型とconstructorで防ぐ。
+
+- 主要な共有Button、入力、動的表示Widgetの`automationId`を`required`にする。
+- automation ID、route ID、screen ID、log event ID、retry policy IDを文字列ではなく型付きcatalogにする。
+- Navigation Intent、UiEffect、AppError、Form error、retry policyをsealed class／enumで表す。
+- ViewModelが受け取る依存をRepository／Service interfaceに限定し、Dio、GoRouter、BuildContext、native SDK型を公開APIへ出さない。
+- Clock、UUID、Haptic、image recognition、audio、outbox、loggerをprovider override可能なinterfaceにする。
+- user入力、route parameter、API DTO、domain valueを別型にし、`Map<String, dynamic>`を境界外へ持ち出さない。
+
+### 3. プロジェクト内Analyzer Pluginで防ぐ
+
+Dart 3.10以降の新Analyzer Pluginは、workspace rootの`analysis_options.yaml`から複数pluginを設定でき、`flutter analyze`とIDEの両方へcustom diagnosticを出せる。旧`analyzer.plugins`形式ではなくトップレベル`plugins`形式を使用する。
+
+最初は誤検知が少なく価値の高い規則だけを実装する。
+
+#### 第1段階: error扱い
+
+- UI層以外からの`showDialog`、`showModalBottomSheet`、`ScaffoldMessenger`直接利用。
+- ViewModel／data／domainからの`BuildContext`、`Navigator`、`GoRouter`参照。
+- logging package外からの`Talker`、`print`、`debugPrint`直接利用。
+- Clock実装とtest以外からの`DateTime.now()`直接利用。
+- Haptic adapter外からの`HapticFeedback`直接利用。
+- API package外からの`Dio`、画像認識package外からの本番SDK型参照。
+- route定義／resolver外からの文字列pathによる`go`／`push`。
+- `Semantics.identifier`またはautomation IDへの文字列補間、非const文字列、表示値の流用。
+- `ui/<feature>`同士の直接import、`design_system`からapp／Riverpod／Repositoryへの逆依存。
+- `lib`配下の`utils`／`helpers`／`common`など禁止した所有者不明directoryへの新規配置。
+
+#### 第2段階: warningから開始
+
+- feature画面での生の主要操作Widget利用。design system wrapperへ移行できる範囲を測ってからerror化する。
+- 利用者向けWidget propertyの文字列literal。`Text`だけでなくlabel、hint、tooltip、Semantics labelを対象にし、test／debug／技術IDを除外する。
+- design token外の`Color`、文字size、余白literal。業務上の例外が多いため初期はwarningとする。
+- `StatefulWidget`／`ConsumerStatefulWidget`。禁止せず、許容するController／Focus／Animation等の理由をannotationまたはコメントで確認する。
+- `@Riverpod(keepAlive: true)`。所有scopeと寿命理由のdocumentationを要求し、一律禁止しない。
+- `ref.watch`で大きなstate全体を監視する候補。静的解析だけではrebuild負荷を確定できないため、診断は助言に留める。
+
+公式Analyzer Pluginはcustom diagnostic、quick fix、assistを提供できるため、規則が安定した後にautomation ID wrapperへの置換やl10n key作成補助をquick fixとして追加できる。
+
+### 4. 構造検査toolで防ぐ
+
+AST一個だけでは判断しづらいリポジトリ全体の整合性は、`tooling/quality`のDart CLIへ集約し、`mise run check`から実行する。`sh`を量産しない。
+
+- package／directory間import graphと循環依存。
+- 生成コード実行後の差分。
+- ARB key／placeholder／metadata／未翻訳。
+- flavor、fnox、native ID、Scheme、product flavor、icon、callback URLの対応。
+- source／asset／設定内のシークレット候補とコミット禁止file。
+- iOS `Podfile`の不在とSPM設定、Web build対象へのnative-only import。
+- route registryとfixtureのscreen ID対応。
+- automation ID catalogの重複と未使用。
+- 禁止directory名、絶対path、OS固有shell commandの共通taskへの混入。
+
+### 5. Widget／contract／integration testで防ぐ
+
+静的解析では実際のWidget treeやlifecycleを保証できないため、以下はテストを品質ゲートにする。
+
+- Semantics tree上のidentifier存在、重複、label／value／enabled／selected状態。
+- scopeとproviderの生成／dispose、subscription／camera／audio resource解放。
+- rebuild後のUiEffect／Navigation Intent重複実行。
+- route graphの到達可能性とback stack。
+- dirty form、error focus、global overlayの優先度と直列化。
+- outboxとretryの状態遷移、transaction、再起動、logout境界。
+- native permission、WebView、camera、audio、background復帰はPatrol。
+
+### 6. Review Skillに残すもの
+
+以下は機械判定の誤検知が大きいため、project-local Review Skillのチェックリストで補完する。
+
+- 状態のscope選択が業務上の寿命と一致しているか。
+- StatefulWidgetがUI lifecycleに限定されているか。
+- 共通Widgetへの昇格が利用回数ではなく責務と変更理由に基づくか。
+- UseCase、package、global overlayを過剰に追加していないか。
+- Semanticsへ公開する状態がテストに必要十分で、機密値や内部計算を漏らしていないか。
+- retry、idempotency、offline時のUXが対象操作の業務意味と一致するか。
+- lint ignoreに具体的な理由と狭い適用範囲があるか。
+- native SDK、SPM、Privacy Manifest、最低OS、license、release sizeへの影響を確認したか。
+
+Review Skillは`flutter analyze`やtestの代替にせず、CI結果と差分を読んで意味上の妥当性だけを確認する。
+
+## 推奨する導入順
+
+1. strict modeと標準lintを追加し、現行コードをcleanにする。
+2. P0のnative flavorとcross-platform taskを完成させる。
+3. app骨格、scope、l10n、design systemの最小実装を作る。
+4. automation IDを必須にする共有WidgetとSemantics test helperを先に作る。
+5. route validator、動的routing、Formの代表画面を実装する。
+6. API／retry／Drift outboxを実装し、再起動を含むcontract testを作る。
+7. 画像認識stub、audio、Hapticを組み合わせた代表業務フローを作る。
+8. 実装中に繰り返し発生した違反だけをAnalyzer Pluginへ昇格する。
+9. Patrol／CI／Fastlane／Crashlyticsを接続し、実機性能を計測する。
+10. 基本機能とStore配布確立後にOTAを追加する。
+
+## 判断
+
+最初から大規模なcustom lint一式を作るのは過剰である。標準lint、型付きAPI、testで大半を防ぎ、プロジェクト固有で繰り返し発生する違反だけを新Analyzer Pluginへ追加するのが妥当である。
+
+特にSemanticsは、identifierの動的生成をAnalyzerで禁止し、共有Widgetのrequired引数で付与漏れを減らし、実tree上の存在と重複をwidget testで確認する3層構成が最も確実である。
+
+## 参考
+
+- [Dart: Analyzer plugins](https://dart.dev/tools/analyzer-plugins)
+- [Dart: Customizing static analysis](https://dart.dev/tools/analysis)
+- [Dart: Linter rules](https://dart.dev/tools/linter-rules)
+- [Dart: discarded_futures](https://dart.dev/tools/linter-rules/discarded_futures)
+- [Dart: unawaited_futures](https://dart.dev/tools/linter-rules/unawaited_futures)
+- [Dart: document_ignores](https://dart.dev/tools/linter-rules/document_ignores)

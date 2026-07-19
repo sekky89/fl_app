@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter Feature Development"
+  short_description: "Flutterコンセプトに準拠した機能変更を安全に実装する"
+  default_prompt: "Use $develop-flutter-feature to implement this Flutter change according to the repository concept."

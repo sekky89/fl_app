@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter Quality Review"
+  short_description: "テスト戦略、実行時品質、アクセシビリティ不足をレビューする"
+  default_prompt: "Use $review-flutter-quality to review test coverage and runtime quality risks."

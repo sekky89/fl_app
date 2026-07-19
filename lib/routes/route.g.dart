@@ -102,4 +102,4 @@ final class RouterProvider extends $FunctionalProvider<GoRouter, GoRouter, GoRou
   }
 }
 
-String _$routerHash() => r'1d01a5bd765a671187879f6226f6b49abe1eac80';
+String _$routerHash() => r'88d28f3dd3a9b130e0ad109c7bfcc966c89b3a9f';

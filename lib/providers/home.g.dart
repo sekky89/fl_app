@@ -52,11 +52,11 @@ abstract class _$HomeState extends $Notifier<HomeStateModel> {
   HomeStateModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<HomeStateModel, HomeStateModel>;
     final element =
         ref.element
             as $ClassProviderElement<AnyNotifier<HomeStateModel, HomeStateModel>, HomeStateModel, Object?, Object?>;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
