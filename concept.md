@@ -51,22 +51,32 @@
 
 ### 多言語化
 
-- 多言語化は初期要件とし、画面実装の開始時点からFlutter標準の`flutter_localizations`、`intl`、`gen_l10n`を導入する。対応localeとfallback localeは一元管理し、日本語を既定のfallbackとする。初期対応言語の具体的な一覧は画面実装前に確定する。
-- 翻訳sourceはARBで管理し、`gen_l10n`が生成する型付きAPIから参照する。利用者向け文言をWidget、ViewModel、例外、validationへ文字列literalとして散在させない。
+- 多言語化は初期要件とし、画面実装の開始時点からFlutter標準の`flutter_localizations`、`intl`、`gen_l10n`を導入する。初期対応言語は日本語`ja`と英語`en`とし、未対応言語に対するfallbackは英語とする。
+- 翻訳sourceはARBで管理し、日本語ARBを原文および`gen_l10n`のtemplateとする。リポジトリ管理する`l10n.yaml`に入力先、生成先、template locale、未翻訳一覧等の生成条件を集約する。生成された型付きAPIから参照し、利用者向け文言をWidget、ViewModel、例外、validationへ文字列literalとして散在させない。
+- localeはBCP 47のlanguage／script／regionを保持できる形で扱い、`ja`と`ja-JP`、将来の`zh-Hans`と`zh-Hant`等を単純なlanguage codeだけで同一視しない。対応localeの正規化と照合は共通resolverへ集約する。
+- 初期実装ではアプリ独自の言語選択を設けず、端末の優先言語設定へ追従する。端末で選択されている言語のlanguage codeが`ja`なら日本語を使用し、それ以外は英語を使用する。regionが異なる`ja-*`は日本語、`en-*`は英語として扱い、未対応のOS localeでも起動不能にしない。
 - message IDは表示文言ではなく意味に基づく安定した識別子とし、placeholderの型、説明、複数形、select表現をARB metadataへ記載する。同じ日本語に見えても意味や文脈が異なる文言を安易に共用しない。
 - ViewModel／Repositoryは原則として翻訳済み文字列を保持せず、型付きの状態、error code、message parameterを公開する。Viewが現在localeの文言へ変換し、locale変更時に再取得を伴わず再buildできる構成とする。
 - app固有文言はapp側のlocalizationへ集約する。再利用packageはappの生成localizationへ依存せず、表示文言を引数で受け取るか、package単独で意味が完結する場合のみpackage自身のlocalizationを持つ。
-- 動的メニューの表示名はロードデータから受け取る。route ID／screen ID等の技術識別子と表示名を分離し、ロードデータには対応localeごとの表示名を保持する。現在localeが存在しない場合は定義済みfallback順で解決し、いずれも存在しない設定はSession loading時のvalidation errorとする。
-- localeはApp scopeで管理し、OS localeを初期候補とする。利用者による明示選択を設ける場合はアプリ起動中に即時反映し、選択値を再起動後も保持するかどうかは設定画面の要件と併せて別途決定する。
+- 動的メニューの表示名はロードデータから受け取る。route ID／screen ID等の技術識別子と表示名を分離し、ロードデータには日本語と英語の表示名を保持する。日本語表示時に日本語名が欠けている場合は英語へfallbackし、英語名が存在しない設定はSession loading時のvalidation errorとする。
+- APIや動的設定から返る業務エラーは安定したerror codeと型付きparameterを基本とし、アプリ側で翻訳する。サーバーだけが内容を決定できる文言は対応localeまたはlocale別文言集合を明示して返し、未分類のserver messageを翻訳sourceとして恒常的に利用しない。
+- API requestには解決済みlocaleに対応する`Accept-Language`を付与する。locale依存のresponseをcacheする場合はlocaleをcache keyへ含め、端末言語の変更時に異なる言語のresponseを再利用しない。日本語／英語を同時に保持する動的メニューはlocale変更だけで再取得しない。
+- 解決済みlocaleはApp scopeで管理する。OSの言語設定がアプリ実行中に変更された場合はFlutterのlocale変更通知を受けて日本語／英語を再解決し、アプリの再起動や再ログインを要求せず画面全体へ反映する。
 - Semanticsのlabel／value、Dialog、SnackBar、validation、エラー画面、通知用文言も翻訳対象とする。`Semantics.identifier`、automation ID、route ID、log event IDはlocaleに依存させない。
-- ARB間のkey／placeholder不一致と生成差分をCIで検出する。widget testでは少なくとも日本語、主要な別locale、長い文言、複数形、fallback、large textを確認し、固定幅や日本語の文字数を前提としたlayoutを避ける。
+- iOSの`InfoPlist.strings`、Androidのlocale別resource等を使用し、アプリ表示名、カメラ等のpermission説明、OSが表示するnative文言も対応localeへ翻訳する。Auth0等の外部画面やnative SDKが表示するUIも、対応localeの指定方法とfallbackをadapter境界で管理する。
+- 左右方向を示す余白、配置、iconは`EdgeInsetsDirectional`、`AlignmentDirectional`、`Directionality`等を使用し、RTL localeを構造上排除しない。実際にRTL言語を対象とする場合は、文字方向、戻るicon、数値、画像内文字を実機とgolden testで確認する。
+- fontは各対応言語のglyph、太さ、記号を表示できるfallback構成とし、翻訳による文字数増加、改行、CJKと欧文のbaseline、large textを考慮する。画像へ利用者向け文言を埋め込まず、やむを得ない場合はlocale別assetとして管理する。
+- 日本語IMEの未確定文字列を入力途中で破壊しないよう、TextInputFormatter、即時validation、文字置換はcomposing rangeを考慮する。文字数制限や切り詰めはUTF-16 code unitではなく利用者が認識するgrapheme clusterを基準とし、絵文字や結合文字でも不正に分割しない。
+- 一覧の並び順、検索、大小文字比較をUnicode code pointの単純比較へ依存させない。業務上の順序をAPIが返す場合はその順序を優先し、client側で並べ替える場合は対象localeと業務上の正規化規則を明示してtestする。
+- 日本語原文、英語翻訳、業務レビューの責任者と更新手順を定義する。機械翻訳は英訳の下訳に利用できるが、その結果だけでrelease確定せず、人による意味、業務用語、placeholder、画面文脈の確認を必須とする。
+- 日本語／英語ARB間のkey／placeholder不一致、英語の未翻訳key、生成差分をCIでerrorとして検出し、英訳が揃わない変更を完了扱いにしない。widget testでは日本語、英語、擬似的な長文、複数形、英語fallback、large textを確認し、固定幅や日本語の文字数を前提としたlayoutを避ける。
 
 ### 日時
 
-- 初期の業務基準timezoneは日本時間`Asia/Tokyo`とし、端末のlocal timezoneへ暗黙に依存しない。表示、入力、業務日判定、期限判定は明示した業務timezoneを使用する。
+- 日時の表示と入力に使用するtimezoneは端末設定から取得し、端末のlocal timezoneを初期の基準とする。固定の`Asia/Tokyo`をアプリへ埋め込まず、端末timezoneが変わった場合はforeground復帰等の適切な境界で再取得して以後の表示へ反映する。
 - 日付だけを表す業務値、時刻を伴うlocal date-time、世界上の一時点を表すinstantを同じ`DateTime`の暗黙運用で混在させず、意味が分かる型またはvalue objectで区別する。
 - API通信で日時をUTC、offset付き日時、timezone ID付き日時のどれとして送受信するかはAPI仕様と併せて別途決定する。変換とserializationはAPI client／data層へ閉じ込め、ViewModelやViewへwire formatを公開しない。
-- API仕様確定まではtimezone情報を失う変換を避け、fixtureとcontract testに日跨ぎ、月末、年末年始、端末timezoneが日本以外の場合を含める。日本時間には夏時間がない前提でも、端末timezone変更による表示ずれを検出する。
+- API仕様確定まではtimezone情報を失う変換を避け、fixtureとcontract testに日跨ぎ、月末、年末年始、UTC offsetの正負、夏時間の切替、実行中の端末timezone変更を含める。
 - 現在時刻は`DateTime.now()`を各所から直接呼ばず、差し替え可能なclockをApp scopeから供給し、期限、retry、outbox、表示のtestを決定的にする。
 
 ### 数値／通貨
@@ -208,6 +218,8 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - Riverpod providerや特定ViewModelの直接参照
 - 注文、商品、ユーザー権限など特定featureの業務判断
 - 特定画面の遷移や副作用
+
+- 色のコントラスト、文字拡大時のlayout、screen readerの読み上げ順、focus移動、tap target、keyboard／switch操作、motion低減等のアクセシビリティ要件は、UI／UX設計の一部としてデザイナーが検討するため現時点では詳細化を保留する。既存のSemantics／automation ID方針は自動テスト可能性を確保する最低限の技術方針であり、最終的なアクセシビリティ仕様や適合基準を代替するものではない。デザイン方針確定後にdesign token、共通Widget、受け入れtestへ反映する。
 
 - 共有Widgetは値とcallbackを引数で受けるpresentational componentを基本とし、providerを直接watchするcontainer Widgetと分離する。
 - アプリ固有の複合WidgetではRiverpod利用を許容するが、provider依存を公開APIから判別できる命名・配置とし、再利用可能な見た目部分は分離する。
