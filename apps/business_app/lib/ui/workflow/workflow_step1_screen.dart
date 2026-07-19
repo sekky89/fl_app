@@ -71,11 +71,13 @@ class _WorkflowStep1ScreenState extends ConsumerState<WorkflowStep1Screen> {
                   separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
                   itemBuilder: (context, index) {
                     final shelf = state.shelves[index];
+                    void selectShelf() => _selectShelf(shelf.id);
                     return Semantics(
                       identifier: InventoryAutomationIds.listItem.value,
                       label: shelf.name,
                       value: l10n.inventoryShelfLocations(shelf.locationCount),
                       button: true,
+                      onTap: selectShelf,
                       child: Card(
                         child: ListTile(
                           minTileHeight: 76,
@@ -83,7 +85,7 @@ class _WorkflowStep1ScreenState extends ConsumerState<WorkflowStep1Screen> {
                           title: Text(shelf.name),
                           subtitle: Text(l10n.inventoryShelfLocations(shelf.locationCount)),
                           trailing: const Icon(Icons.chevron_right),
-                          onTap: () => _selectShelf(shelf.id),
+                          onTap: selectShelf,
                         ),
                       ),
                     );

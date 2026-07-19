@@ -1,0 +1,156 @@
+import 'dart:async';
+
+import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
+import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
+import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image_recognition/image_recognition.dart';
+
+void main() {
+  test('adapts each recognition event and applies it to its flow ViewModel once', () async {
+    final session = FixtureImageRecognitionSession();
+    final container = _container(session);
+    addTearDown(container.dispose);
+    await _prepareCounting(container, 'flow-1');
+    final provider = inventoryRecognitionControllerProvider('flow-1');
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+    final controller = container.read(provider.notifier);
+
+    await controller.start();
+    final token = session.activeRunToken!;
+    final result = RecognitionResult(
+      id: 'recognition-1',
+      capturedAt: DateTime.utc(2026, 7, 20),
+      values: const [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: '490000000001')],
+    );
+
+    expect(session.emitResult(result, runToken: token), isTrue);
+    expect(container.read(provider), isA<InventoryRecognitionAcceptedState>());
+    expect(container.read(inventoryViewModelProvider('flow-1')).lines.first.countedQuantity, 1);
+
+    expect(session.emitResult(result, runToken: token), isTrue);
+    final rejected = container.read(provider) as InventoryRecognitionRejectedState;
+    expect(rejected.adapterReason, InventoryRecognitionRejection.duplicateEventId);
+    expect(container.read(inventoryViewModelProvider('flow-1')).lines.first.countedQuantity, 1);
+  });
+
+  test('reports inventory and recognition failures as finite states', () async {
+    final session = FixtureImageRecognitionSession();
+    final container = _container(session);
+    addTearDown(container.dispose);
+    await _prepareCounting(container, 'flow-2');
+    final provider = inventoryRecognitionControllerProvider('flow-2');
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+    final controller = container.read(provider.notifier);
+    await controller.start();
+    final token = session.activeRunToken!;
+
+    session.emitResult(
+      RecognitionResult(
+        id: 'unknown-product',
+        capturedAt: DateTime.utc(2026, 7, 20),
+        values: const [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: 'not-on-shelf')],
+      ),
+      runToken: token,
+    );
+    final rejected = container.read(provider) as InventoryRecognitionRejectedState;
+    expect(rejected.inventoryResult, InventoryActionResult.unknownProduct);
+
+    const failure = RecognitionFailure(
+      kind: RecognitionFailureKind.interrupted,
+      message: 'camera interrupted',
+      isRetryable: true,
+    );
+    session.emitFailure(failure, runToken: token);
+    expect((container.read(provider) as InventoryRecognitionFailureState).failure, failure);
+  });
+
+  test('stops, disposes, and ignores callbacks from a superseded run', () async {
+    final session = _TrackingSession();
+    final container = _container(session);
+    await _prepareCounting(container, 'flow-3');
+    final provider = inventoryRecognitionControllerProvider('flow-3');
+    final subscription = container.listen(provider, (_, _) {});
+    final controller = container.read(provider.notifier);
+
+    await controller.start();
+    final staleToken = session.delegate.activeRunToken!;
+    await controller.stop();
+    await controller.start();
+    expect(
+      session.delegate.emitResult(
+        RecognitionResult(
+          id: 'stale',
+          capturedAt: DateTime.utc(2026, 7, 20),
+          values: const [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: '490000000001')],
+        ),
+        runToken: staleToken,
+      ),
+      isFalse,
+    );
+    expect(container.read(inventoryViewModelProvider('flow-3')).lines.first.countedQuantity, isNull);
+
+    subscription.close();
+    container.dispose();
+    await session.disposed;
+    expect(session.stopCalls, 2);
+    expect(session.disposeCalls, 1);
+  });
+}
+
+ProviderContainer _container(ImageRecognitionSession session) => ProviderContainer(
+  overrides: [
+    inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
+    inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => session),
+  ],
+);
+
+Future<void> _prepareCounting(ProviderContainer container, String flowId) async {
+  final provider = inventoryViewModelProvider(flowId);
+  final subscription = container.listen(provider, (_, _) {});
+  addTearDown(subscription.close);
+  final viewModel = container.read(provider.notifier);
+  await viewModel.loadShelves();
+  await viewModel.selectShelf('shelf-a-01');
+}
+
+final class _TrackingSession implements ImageRecognitionSession {
+  final delegate = FixtureImageRecognitionSession();
+  final _disposed = Completer<void>();
+  int stopCalls = 0;
+  int disposeCalls = 0;
+
+  Future<void> get disposed => _disposed.future;
+
+  @override
+  Stream<RecognitionFailure> get failures => delegate.failures;
+
+  @override
+  Stream<RecognitionResult> get results => delegate.results;
+
+  @override
+  RecognitionSessionState get state => delegate.state;
+
+  @override
+  Stream<RecognitionSessionState> get states => delegate.states;
+
+  @override
+  Future<void> start() => delegate.start();
+
+  @override
+  Future<void> stop() async {
+    stopCalls++;
+    await delegate.stop();
+  }
+
+  @override
+  Future<void> dispose() async {
+    disposeCalls++;
+    await delegate.dispose();
+    _disposed.complete();
+  }
+}
