@@ -10,10 +10,43 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | `mise`／`fnox`／`jj`／`lefthook` の基本設定、120文字format、pre-pushのformat／analyze／test、Flutter SPM有効化、flavor別splash設定ファイル、Talkerの基本adapter、Dio response byte計測、performance logger、isolate runner |
-| 一部実装 | flavor用taskとfnox profile、Auth0依存、go_router／Riverpod／Freezed、debug logging |
-| 未実装 | native flavor、アーキテクチャ構成、scope、動的routing、多言語化、API生成、Drift outbox、認証フロー、design system、画像認識stub、音声／Haptic、Crashlytics、CI／Fastlane、Patrol、Analyzer Plugin |
-| 要修正 | `mise run debug:web` が`sh`とmacOSの`open`へ依存、現状のnative build taskが未定義flavorを指定、画面文言が文字列literal、route／provider構成がPoC初期状態のまま |
+| 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、online復帰outbox同期、Crashlytics境界、Patrol smoke、実機performance計測、form server error、API実transport接続 |
+| 未実装 | nativeのdev／stg／prod定義、fnox値のDart runtime注入、Firebase／Store実設定、CI／Fastlane、Analyzer Plugin、FusedTransformer比較、OTA実装、本番画像認識SDK |
+| 要修正 | `debug:web`の`sh`／`open`依存、生成APIの`expectedVersion`と棚卸domain値の契約不一致、macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
+
+## 2026-07-20 棚卸結果
+
+### この区切りで自動検証可能になったもの
+
+- `mise run verify:poc`でanalyze、全package test、Web build、OpenAPI／Codex設定検証を連続実行できる。
+- Login session／Business flow／Page scopeの子pop、flow終了、logout、認証期限切れとdispose回数をwidget testで確認できる。
+- route graphの未知screen、重複、循環、親欠落、到達不能、日英locale欠落と設定エラー画面のretry／logoutを確認できる。
+- formのclient validation、最初のerrorへのscroll／focus、dirty離脱、強制session teardown、二重submit抑止を確認できる。
+- 棚卸submitの即時成功とdurable queue保存、codec、idempotency、outbox replayを同じ分類とpolicyで確認できる。
+- Drift schema v1→v2 migration、再起動復元、user分離、failed保持、manual retry、確認後discardを確認できる。
+- debug Outbox画面でpending／failed／同期状態、failure code、再試行可否をSemanticsから確認できる。
+- 画像認識fixtureのpermission、pause／resume、late callback抑止、重複ScanResult排除を確認できる。
+- Validation Labでfeedbackなし／audioのみ／Hapticのみ／同時実行を選び、状態とelapsed timeをSemanticsとTimelineから確認できる。
+- 2,000件級一覧のlazy build、末尾到達、大文字表示、日英fallback、主要automation IDをwidget testで確認できる。
+- macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
+
+### 次に契約または実装が必要なもの
+
+- `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
+- OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixture transportを生成API adapterへ置換する。
+- Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
+- outbox enqueueと関連ローカル更新のtransaction一貫性、アプリ再起動後の自動同期、foreground復帰をintegration testへ追加する。
+- `FusedTransformer`のthreshold切替とdecode benchmark harnessを追加する。
+- Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
+- macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
+
+### 外部環境／実機待ち
+
+- iOS release実機でscanner／audio／Haptic単独・同時条件のTimeline、Instruments、Hangs、memory baselineを取得する。
+- Android実機でpermission、background復帰、audio interruptionとframe／memoryを計測する。
+- Auth0 tenant、Firebase project、署名、Store credentialを用いたWebView、Crashlytics symbolication、配布を確認する。
+- 本番画像認識SDK導入後に認識精度、camera lifecycle、resource解放を確認する。
 
 ## 優先順位
 

@@ -374,6 +374,12 @@ abstract class AppLocalizations {
   /// **'Inventory count submitted.'**
   String get inventorySubmitSuccess;
 
+  /// No description provided for @inventorySubmitQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Submission was queued.'**
+  String get inventorySubmitQueued;
+
   /// No description provided for @inventorySubmitFailure.
   ///
   /// In en, this message translates to:
@@ -500,6 +506,72 @@ abstract class AppLocalizations {
   /// **'This selection will be applied after logout and the next login.'**
   String get validationLabPendingNotice;
 
+  /// No description provided for @validationLabFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner feedback probe'**
+  String get validationLabFeedbackTitle;
+
+  /// No description provided for @validationLabFeedbackDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Trigger one deterministic scan decision and measure its feedback latency.'**
+  String get validationLabFeedbackDescription;
+
+  /// No description provided for @validationLabFeedbackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No feedback'**
+  String get validationLabFeedbackNone;
+
+  /// No description provided for @validationLabFeedbackAudioOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio only'**
+  String get validationLabFeedbackAudioOnly;
+
+  /// No description provided for @validationLabFeedbackHapticOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic only'**
+  String get validationLabFeedbackHapticOnly;
+
+  /// No description provided for @validationLabFeedbackAudioAndHaptic.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio and Haptic'**
+  String get validationLabFeedbackAudioAndHaptic;
+
+  /// No description provided for @validationLabFeedbackRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run feedback probe'**
+  String get validationLabFeedbackRun;
+
+  /// No description provided for @validationLabFeedbackIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Probe ready'**
+  String get validationLabFeedbackIdle;
+
+  /// No description provided for @validationLabFeedbackRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Probe running'**
+  String get validationLabFeedbackRunning;
+
+  /// No description provided for @validationLabFeedbackCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Probe completed'**
+  String get validationLabFeedbackCompleted;
+
+  /// No description provided for @validationLabFeedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Probe failed'**
+  String get validationLabFeedbackFailed;
+
   /// No description provided for @logoutPendingTitle.
   ///
   /// In en, this message translates to:
@@ -523,6 +595,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The unsent updates could not be checked or discarded.'**
   String get logoutQueueError;
+
+  /// No description provided for @outboxLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbox status'**
+  String get outboxLabTitle;
+
+  /// No description provided for @outboxLabDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect and control updates stored for the current login session.'**
+  String get outboxLabDescription;
+
+  /// No description provided for @outboxPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending: {count}'**
+  String outboxPendingCount(int count);
+
+  /// No description provided for @outboxFailedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed: {count}'**
+  String outboxFailedCount(int count);
+
+  /// No description provided for @outboxSynchronizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronization in progress'**
+  String get outboxSynchronizing;
+
+  /// No description provided for @outboxIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronization idle'**
+  String get outboxIdle;
+
+  /// No description provided for @outboxFailedOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed updates'**
+  String get outboxFailedOperations;
+
+  /// No description provided for @outboxNoFailures.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no failed updates.'**
+  String get outboxNoFailures;
+
+  /// No description provided for @outboxOperationSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {attempts} attempts'**
+  String outboxOperationSummary(String type, int attempts);
+
+  /// No description provided for @outboxFailureCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure code: {code}'**
+  String outboxFailureCode(String code);
+
+  /// No description provided for @outboxRetryOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry update'**
+  String get outboxRetryOperation;
+
+  /// No description provided for @outboxDiscardOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard update'**
+  String get outboxDiscardOperation;
+
+  /// No description provided for @outboxDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this failed update?'**
+  String get outboxDiscardTitle;
+
+  /// No description provided for @outboxDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The stored update will be deleted after confirmation.'**
+  String get outboxDiscardMessage;
+
+  /// No description provided for @outboxLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbox status could not be loaded.'**
+  String get outboxLoadError;
+
+  /// No description provided for @outboxActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The outbox operation could not be completed.'**
+  String get outboxActionError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

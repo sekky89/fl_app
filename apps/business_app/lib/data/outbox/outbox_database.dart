@@ -15,6 +15,8 @@ class OutboxEntries extends Table {
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get nextAttemptAt => dateTime().nullable()();
   TextColumn get failureClassification => text().nullable()();
+  TextColumn get failureCause => text().nullable()();
+  TextColumn get failureCode => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {operationId};
@@ -25,5 +27,16 @@ class OutboxDatabase extends _$OutboxDatabase {
   OutboxDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (migrator) => migrator.createAll(),
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.addColumn(outboxEntries, outboxEntries.failureCause);
+        await migrator.addColumn(outboxEntries, outboxEntries.failureCode);
+      }
+    },
+  );
 }

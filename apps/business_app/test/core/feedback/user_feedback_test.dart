@@ -1,0 +1,69 @@
+import 'package:fl_app/core/feedback/user_feedback.dart';
+import 'package:fl_app/core/feedback/flutter_user_feedback.dart';
+import 'package:fl_app/core/feedback/user_feedback_factory.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('Web-compatible no-op feedback implements the complete lifecycle', () async {
+    const audio = NoOpAudioFeedbackService();
+    const haptic = NoOpHapticFeedbackService();
+
+    await audio.initialize();
+    for (final cue in AudioFeedbackCue.values) {
+      await audio.play(cue);
+    }
+    for (final cue in HapticFeedbackCue.values) {
+      await haptic.perform(cue);
+    }
+    await audio.dispose();
+  });
+
+  test('unsupported Web selects no-op adapters without initializing native plugins', () async {
+    final services = createUserFeedbackServices(web: true);
+
+    expect(services.audio, isA<NoOpAudioFeedbackService>());
+    expect(services.haptic, isA<NoOpHapticFeedbackService>());
+    await services.audio.initialize();
+    await services.audio.play(AudioFeedbackCue.scanAccepted);
+    await services.haptic.perform(HapticFeedbackCue.scanAccepted);
+    await services.audio.dispose();
+  });
+
+  test('generated cues are valid, distinct mono PCM WAV files', () {
+    final tones = {for (final cue in AudioFeedbackCue.values) cue: buildFeedbackTone(cue)};
+
+    for (final bytes in tones.values) {
+      expect(String.fromCharCodes(bytes.take(4)), 'RIFF');
+      expect(String.fromCharCodes(bytes.skip(8).take(4)), 'WAVE');
+      expect(bytes.length, greaterThan(44));
+    }
+    expect(tones.values.map(Object.hashAll).toSet(), hasLength(AudioFeedbackCue.values.length));
+  });
+
+  test('rate limiter suppresses only the repeated semantic cue inside its interval', () async {
+    var now = DateTime.utc(2026, 7, 20);
+    final delegate = _RecordingAudioFeedbackService();
+    final service = RateLimitedAudioFeedbackService(delegate, now: () => now);
+
+    await service.play(AudioFeedbackCue.scanAccepted);
+    await service.play(AudioFeedbackCue.scanAccepted);
+    await service.play(AudioFeedbackCue.warning);
+    now = now.add(const Duration(milliseconds: 180));
+    await service.play(AudioFeedbackCue.scanAccepted);
+
+    expect(delegate.cues, [AudioFeedbackCue.scanAccepted, AudioFeedbackCue.warning, AudioFeedbackCue.scanAccepted]);
+  });
+}
+
+final class _RecordingAudioFeedbackService implements AudioFeedbackService {
+  final cues = <AudioFeedbackCue>[];
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> play(AudioFeedbackCue cue) async => cues.add(cue);
+
+  @override
+  Future<void> dispose() async {}
+}

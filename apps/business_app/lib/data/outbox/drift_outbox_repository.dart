@@ -3,10 +3,12 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
+import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 
 import 'outbox_database.dart';
+import 'outbox_status_mapping.dart';
 
-final class DriftOutboxRepository implements OutboxRepository {
+final class DriftOutboxRepository implements OutboxRepository, OutboxStatusRepository {
   const DriftOutboxRepository(this._database);
 
   final OutboxDatabase _database;
@@ -64,12 +66,16 @@ final class DriftOutboxRepository implements OutboxRepository {
     required String operationId,
     required DateTime nextAttemptAt,
     OutboxFailureClassification classification = OutboxFailureClassification.retryable,
+    OutboxFailureCause? cause,
+    String? failureCode,
   }) => _updateFailure(
     userId: userId,
     operationId: operationId,
     state: OutboxOperationState.pending,
     classification: classification,
     nextAttemptAt: Value(nextAttemptAt),
+    cause: cause,
+    failureCode: failureCode,
   );
 
   @override
@@ -77,12 +83,16 @@ final class DriftOutboxRepository implements OutboxRepository {
     required String userId,
     required String operationId,
     required OutboxFailureClassification classification,
+    OutboxFailureCause? cause,
+    String? failureCode,
   }) => _updateFailure(
     userId: userId,
     operationId: operationId,
     state: OutboxOperationState.failed,
     classification: classification,
     nextAttemptAt: const Value(null),
+    cause: cause,
+    failureCode: failureCode,
   );
 
   Future<void> _updateFailure({
@@ -91,6 +101,8 @@ final class DriftOutboxRepository implements OutboxRepository {
     required OutboxOperationState state,
     required OutboxFailureClassification classification,
     required Value<DateTime?> nextAttemptAt,
+    required OutboxFailureCause? cause,
+    required String? failureCode,
   }) async {
     final statement = _database.update(_database.outboxEntries)
       ..where((entry) => entry.userId.equals(userId) & entry.operationId.equals(operationId));
@@ -100,6 +112,8 @@ final class DriftOutboxRepository implements OutboxRepository {
         attempts: _database.outboxEntries.attempts + const Constant(1),
         nextAttemptAt: nextAttemptAt.present ? Constant(nextAttemptAt.value) : const Constant(null),
         failureClassification: Constant(classification.name),
+        failureCause: Constant(cause?.name),
+        failureCode: Constant(failureCode),
       ),
     );
   }
@@ -123,6 +137,78 @@ final class DriftOutboxRepository implements OutboxRepository {
   Future<int> deleteForUser(String userId) =>
       (_database.delete(_database.outboxEntries)..where((entry) => entry.userId.equals(userId))).go();
 
+  @override
+  Stream<OutboxQueueStatus> watchStatus(String userId) {
+    final query = _database.select(_database.outboxEntries)..where((entry) => entry.userId.equals(userId));
+    return query.watch().map((rows) {
+      var pending = 0;
+      var failed = 0;
+      var synchronizing = false;
+      for (final row in rows) {
+        switch (OutboxOperationState.values.byName(row.state)) {
+          case OutboxOperationState.pending:
+            pending++;
+          case OutboxOperationState.sending:
+            synchronizing = true;
+          case OutboxOperationState.failed:
+            failed++;
+          case OutboxOperationState.cancelled:
+            break;
+        }
+      }
+      return OutboxQueueStatus(pendingCount: pending, failedCount: failed, isSynchronizing: synchronizing);
+    });
+  }
+
+  @override
+  Future<List<FailedOutboxOperation>> loadFailed({required String userId, int? limit}) async {
+    if (limit != null && limit <= 0) throw ArgumentError.value(limit, 'limit', 'must be positive');
+    final query = _database.select(_database.outboxEntries)
+      ..where((entry) => entry.userId.equals(userId) & entry.state.equals(OutboxOperationState.failed.name))
+      ..orderBy([
+        (entry) => OrderingTerm(expression: entry.createdAt),
+        (entry) => OrderingTerm(expression: entry.operationId),
+      ]);
+    if (limit != null) query.limit(limit);
+    return List.unmodifiable((await query.get()).map(_toDomain).map(toFailedOutboxOperation));
+  }
+
+  @override
+  Future<void> retryFailed({required String userId, required String operationId}) async {
+    final query = _database.select(_database.outboxEntries)
+      ..where((entry) => entry.userId.equals(userId) & entry.operationId.equals(operationId));
+    final row = await query.getSingleOrNull();
+    if (row == null || !canRetryFailedOutboxOperation(_toDomain(row))) return;
+    final statement = _database.update(_database.outboxEntries)
+      ..where(
+        (entry) =>
+            entry.userId.equals(userId) &
+            entry.operationId.equals(operationId) &
+            entry.state.equals(OutboxOperationState.failed.name),
+      );
+    await statement.write(
+      const OutboxEntriesCompanion(
+        state: Value('pending'),
+        attempts: Value(0),
+        nextAttemptAt: Value(null),
+        failureClassification: Value(null),
+        failureCause: Value(null),
+        failureCode: Value(null),
+      ),
+    );
+  }
+
+  @override
+  Future<void> discardFailed({required String userId, required String operationId}) async {
+    await (_database.delete(_database.outboxEntries)..where(
+          (entry) =>
+              entry.userId.equals(userId) &
+              entry.operationId.equals(operationId) &
+              entry.state.equals(OutboxOperationState.failed.name),
+        ))
+        .go();
+  }
+
   bool _isJsonValue(String source) {
     try {
       jsonDecode(source);
@@ -145,6 +231,8 @@ final class DriftOutboxRepository implements OutboxRepository {
     createdAt: operation.createdAt,
     nextAttemptAt: Value(operation.nextAttemptAt),
     failureClassification: Value(operation.failureClassification?.name),
+    failureCause: Value(operation.failureCause?.name),
+    failureCode: Value(operation.failureCode),
   );
 
   OutboxOperation _toDomain(OutboxEntry row) => OutboxOperation(
@@ -162,5 +250,7 @@ final class DriftOutboxRepository implements OutboxRepository {
     failureClassification: row.failureClassification == null
         ? null
         : OutboxFailureClassification.values.byName(row.failureClassification!),
+    failureCause: row.failureCause == null ? null : OutboxFailureCause.values.byName(row.failureCause!),
+    failureCode: row.failureCode,
   );
 }

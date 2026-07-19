@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class WorkflowStep2Screen extends ConsumerWidget {
+class WorkflowStep2Screen extends ConsumerStatefulWidget {
   const WorkflowStep2Screen({
     required this.workflowId,
     required this.flowInstanceId,
@@ -24,11 +24,27 @@ class WorkflowStep2Screen extends ConsumerWidget {
   final String step1ItemId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WorkflowStep2Screen> createState() => _WorkflowStep2ScreenState();
+}
+
+class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
+  final _fieldKeys = <String, GlobalKey>{};
+  final _focusNodes = <String, FocusNode>{};
+
+  @override
+  void dispose() {
+    for (final node in _focusNodes.values) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final inventoryProvider = inventoryViewModelProvider(flowInstanceId.value);
+    final inventoryProvider = inventoryViewModelProvider(widget.flowInstanceId.value);
     final inventory = ref.watch(inventoryProvider);
-    final pageId = PageInstanceId(flowInstanceId: flowInstanceId, value: 'count-$step1ItemId');
+    final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'count-${widget.step1ItemId}');
     final pageState = ref.watch(workflowPageViewModelProvider(pageId));
 
     return PopScope(
@@ -95,6 +111,8 @@ class WorkflowStep2Screen extends ConsumerWidget {
                         itemBuilder: (context, index) {
                           final line = inventory.lines[index];
                           return _InventoryLineCard(
+                            fieldKey: _fieldKeys.putIfAbsent(line.product.id, GlobalKey.new),
+                            focusNode: _focusNodes.putIfAbsent(line.product.id, FocusNode.new),
                             line: line,
                             onChanged: (value) {
                               ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: true);
@@ -115,7 +133,7 @@ class WorkflowStep2Screen extends ConsumerWidget {
   }
 
   Future<void> _openScanner(BuildContext context, WidgetRef ref, PageInstanceId pageId) async {
-    final inventoryProvider = inventoryViewModelProvider(flowInstanceId.value);
+    final inventoryProvider = inventoryViewModelProvider(widget.flowInstanceId.value);
     final state = ref.read(inventoryProvider);
     final line = state.lines.firstWhere(
       (candidate) => candidate.countedQuantity == null,
@@ -126,7 +144,7 @@ class WorkflowStep2Screen extends ConsumerWidget {
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => InventoryScanSheet(
-        flowInstanceId: flowInstanceId.value,
+        flowInstanceId: widget.flowInstanceId.value,
         productCode: line.product.code,
         onAccepted: () => ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: true),
       ),
@@ -134,21 +152,50 @@ class WorkflowStep2Screen extends ConsumerWidget {
   }
 
   void _review(BuildContext context, WidgetRef ref) {
-    final inventoryProvider = inventoryViewModelProvider(flowInstanceId.value);
-    if (ref.read(inventoryProvider.notifier).beginReview() != InventoryActionResult.accepted) return;
+    final inventoryProvider = inventoryViewModelProvider(widget.flowInstanceId.value);
+    if (ref.read(inventoryProvider.notifier).beginReview() != InventoryActionResult.accepted) {
+      _focusFirstInvalidField(ref.read(inventoryProvider));
+      return;
+    }
     final configuration = ref.read(sessionControllerProvider).configuration!;
     context.push(
       resolveScreenLocation(configuration, 'inventory_review', {
-        'workflowId': workflowId,
-        'flowInstanceId': flowInstanceId.value,
+        'workflowId': widget.workflowId,
+        'flowInstanceId': widget.flowInstanceId.value,
       }),
     );
+  }
+
+  void _focusFirstInvalidField(InventoryState inventory) {
+    final invalidLine = inventory.lines.where((line) {
+      final quantity = line.countedQuantity;
+      return quantity == null || quantity < 0;
+    }).firstOrNull;
+    if (invalidLine == null) return;
+    final productId = invalidLine.product.id;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final fieldContext = _fieldKeys[productId]?.currentContext;
+      if (fieldContext != null) {
+        // Keep the validation summary above the field visible where possible,
+        // including narrow screens with a large text scale.
+        await Scrollable.ensureVisible(fieldContext, alignment: 0.85);
+      }
+      if (mounted) _focusNodes[productId]?.requestFocus();
+    });
   }
 }
 
 class _InventoryLineCard extends StatelessWidget {
-  const _InventoryLineCard({required this.line, required this.onChanged});
+  const _InventoryLineCard({
+    required this.fieldKey,
+    required this.focusNode,
+    required this.line,
+    required this.onChanged,
+  });
 
+  final GlobalKey fieldKey;
+  final FocusNode focusNode;
   final InventoryCountLine line;
   final ValueChanged<String> onChanged;
 
@@ -170,7 +217,8 @@ class _InventoryLineCard extends StatelessWidget {
               Text(l10n.inventoryExpectedQuantity(line.product.expectedQuantity, line.product.unit)),
               const SizedBox(height: AppSpacing.medium),
               TextFormField(
-                key: ValueKey(line.product.id),
+                key: fieldKey,
+                focusNode: focusNode,
                 initialValue: line.countedQuantity?.toString(),
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: l10n.inventoryCountedQuantity, suffixText: line.product.unit),

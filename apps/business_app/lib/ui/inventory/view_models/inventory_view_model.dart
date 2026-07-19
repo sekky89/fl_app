@@ -1,10 +1,12 @@
 import 'dart:collection';
 
+import 'package:fl_app/app/providers/inventory_submission_providers.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -41,6 +43,7 @@ final class InventoryState {
     Set<String> appliedScanEventIds = const {},
     List<InventoryValidationIssue> validationIssues = const [],
     this.receipt,
+    this.queuedOperationId,
   }) : shelves = UnmodifiableListView(List.of(shelves)),
        lines = UnmodifiableListView(List.of(lines)),
        appliedScanEventIds = UnmodifiableSetView(Set.of(appliedScanEventIds)),
@@ -54,6 +57,7 @@ final class InventoryState {
   final Set<String> appliedScanEventIds;
   final List<InventoryValidationIssue> validationIssues;
   final InventorySubmissionReceipt? receipt;
+  final String? queuedOperationId;
 
   InventoryState copyWith({
     InventoryPhase? phase,
@@ -65,6 +69,8 @@ final class InventoryState {
     List<InventoryValidationIssue>? validationIssues,
     InventorySubmissionReceipt? receipt,
     bool clearReceipt = false,
+    String? queuedOperationId,
+    bool clearQueuedOperationId = false,
   }) => InventoryState(
     flowId: flowId,
     phase: phase ?? this.phase,
@@ -74,6 +80,7 @@ final class InventoryState {
     appliedScanEventIds: appliedScanEventIds ?? this.appliedScanEventIds,
     validationIssues: validationIssues ?? this.validationIssues,
     receipt: clearReceipt ? null : receipt ?? this.receipt,
+    queuedOperationId: clearQueuedOperationId ? null : queuedOperationId ?? this.queuedOperationId,
   );
 }
 
@@ -112,6 +119,7 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       appliedScanEventIds: const {},
       validationIssues: const [],
       clearReceipt: true,
+      clearQueuedOperationId: true,
     );
     try {
       final shelves = await ref.read(inventoryRepositoryProvider).loadShelves();
@@ -135,6 +143,7 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       appliedScanEventIds: const {},
       validationIssues: const [],
       clearReceipt: true,
+      clearQueuedOperationId: true,
     );
     try {
       final products = await ref.read(inventoryRepositoryProvider).loadProducts(shelfId);
@@ -207,8 +216,9 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       return InventoryActionResult.validationFailed;
     }
 
+    final operationId = ref.read(inventoryOperationIdFactoryProvider)(flowId);
     final request = InventorySubmissionRequest(
-      operationId: ref.read(inventoryOperationIdFactoryProvider)(flowId),
+      operationId: operationId,
       shelfId: state.selectedShelf!.id,
       lines: [
         for (final line in state.lines)
@@ -217,8 +227,28 @@ final class InventoryViewModel extends Notifier<InventoryState> {
     );
     state = state.copyWith(phase: InventoryPhase.submitting);
     try {
-      final receipt = await ref.read(inventoryRepositoryProvider).submit(request);
-      state = state.copyWith(phase: InventoryPhase.completed, receipt: receipt);
+      final context = ref.read(inventorySubmissionContextProvider);
+      final outcome = await ref
+          .read(inventorySubmissionGatewayProvider)
+          .submit(
+            InventorySubmissionCommand(
+              request: request,
+              userId: context.userId,
+              workflowId: context.workflowId,
+              actionId: context.actionId,
+              configurationVersion: context.configurationVersion,
+              actionContractVersion: context.actionContractVersion,
+              idempotencyKey: operationId,
+              retryPolicyId: context.retryPolicyId,
+              createdAt: DateTime.now().toUtc(),
+            ),
+          );
+      switch (outcome) {
+        case InventorySubmissionConfirmed(:final receipt):
+          state = state.copyWith(phase: InventoryPhase.completed, receipt: receipt, clearQueuedOperationId: true);
+        case InventorySubmissionQueued(:final operationId):
+          state = state.copyWith(phase: InventoryPhase.completed, queuedOperationId: operationId, clearReceipt: true);
+      }
       return InventoryActionResult.accepted;
     } on Object {
       state = state.copyWith(phase: InventoryPhase.submitFailure);

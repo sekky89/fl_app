@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/providers/user_feedback_providers.dart';
+import 'package:fl_app/core/feedback/user_feedback.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
@@ -105,7 +107,15 @@ void main() {
     tester,
   ) async {
     final session = FixtureImageRecognitionSession();
-    await _pumpApp(tester, inventoryDelay: Duration.zero, recognitionSession: session);
+    final audio = _RecordingAudioFeedbackService();
+    final haptic = _RecordingHapticFeedbackService();
+    await _pumpApp(
+      tester,
+      inventoryDelay: Duration.zero,
+      recognitionSession: session,
+      audioFeedback: audio,
+      hapticFeedback: haptic,
+    );
     await _login(tester);
 
     await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
@@ -124,14 +134,20 @@ void main() {
     await tester.pump();
     expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanResult.value), findsOneWidget);
     expect(find.text('The scanned item was added.'), findsOneWidget);
+    expect(audio.cues, [AudioFeedbackCue.scanAccepted]);
+    expect(haptic.cues, [HapticFeedbackCue.scanAccepted]);
 
     await tester.tap(replay);
     await tester.pump();
     expect(find.text('This scan event was already processed.'), findsOneWidget);
+    expect(audio.cues, [AudioFeedbackCue.scanAccepted]);
+    expect(haptic.cues, [HapticFeedbackCue.scanAccepted]);
 
     await tester.tap(replay);
     await tester.pump();
     expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanError.value), findsOneWidget);
+    expect(audio.cues, [AudioFeedbackCue.scanAccepted, AudioFeedbackCue.error]);
+    expect(haptic.cues, [HapticFeedbackCue.scanAccepted, HapticFeedbackCue.error]);
 
     _performSemanticsTap(tester, find.bySemanticsIdentifier(InventoryAutomationIds.scanCancel.value));
     await tester.pumpAndSettle();
@@ -155,6 +171,8 @@ Future<void> _pumpApp(
   WidgetTester tester, {
   required Duration inventoryDelay,
   FixtureImageRecognitionSession? recognitionSession,
+  AudioFeedbackService? audioFeedback,
+  HapticFeedbackService? hapticFeedback,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -163,11 +181,33 @@ Future<void> _pumpApp(
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: inventoryDelay)),
         if (recognitionSession != null)
           inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => recognitionSession),
+        if (audioFeedback != null) audioFeedbackServiceProvider.overrideWithValue(audioFeedback),
+        if (hapticFeedback != null) hapticFeedbackServiceProvider.overrideWithValue(hapticFeedback),
       ],
       child: const App(),
     ),
   );
   await tester.pump(const Duration(milliseconds: 500));
+}
+
+final class _RecordingAudioFeedbackService implements AudioFeedbackService {
+  final cues = <AudioFeedbackCue>[];
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> play(AudioFeedbackCue cue) async => cues.add(cue);
+
+  @override
+  Future<void> dispose() async {}
+}
+
+final class _RecordingHapticFeedbackService implements HapticFeedbackService {
+  final cues = <HapticFeedbackCue>[];
+
+  @override
+  Future<void> perform(HapticFeedbackCue cue) async => cues.add(cue);
 }
 
 Future<void> _login(WidgetTester tester) async {

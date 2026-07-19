@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/app/providers/user_feedback_providers.dart';
+import 'package:fl_app/core/feedback/user_feedback.dart';
 import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
@@ -62,7 +64,14 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
     ref.listen(provider, (_, next) {
       if (next case InventoryRecognitionAcceptedState(:final scanResult) when scanResult.eventId != _acceptedEventId) {
         _acceptedEventId = scanResult.eventId;
+        _performFeedback(audio: AudioFeedbackCue.scanAccepted, haptic: HapticFeedbackCue.scanAccepted);
         widget.onAccepted();
+      } else if (next case InventoryRecognitionRejectedState(
+        :final adapterReason,
+      ) when adapterReason != InventoryRecognitionRejection.duplicateEventId) {
+        _performFeedback(audio: AudioFeedbackCue.warning, haptic: HapticFeedbackCue.warning);
+      } else if (next is InventoryRecognitionFailureState) {
+        _performFeedback(audio: AudioFeedbackCue.error, haptic: HapticFeedbackCue.error);
       }
     });
 
@@ -131,6 +140,11 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
         ),
       ),
     );
+  }
+
+  void _performFeedback({required AudioFeedbackCue audio, required HapticFeedbackCue haptic}) {
+    unawaited(ref.read(audioFeedbackServiceProvider).play(audio));
+    unawaited(ref.read(hapticFeedbackServiceProvider).perform(haptic));
   }
 
   void _replayNextFixtureEvent() {

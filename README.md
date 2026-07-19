@@ -24,8 +24,12 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run pub:get`: workspace全体の依存関係を解決
 - `mise run analyze`: workspace全体を解析
 - `mise run test`: workspace全体のテストを実行
+- `mise run verify:poc`: analyze、全test、Web build、OpenAPI／Codex設定検証をまとめて実行
+- `mise run test:integration -- -d <device-id>`: 指定deviceで主要なintegration smokeを実行
 
 flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`を選択します。未指定時は`dev`です。
+
+検証項目と実機計測条件は[`docs/poc_verification_runbook.md`](docs/poc_verification_runbook.md)を参照してください。
 
 ## Marionette／Patrol MCP
 

@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:fl_app/app/providers/inventory_submission_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,8 +60,9 @@ void main() {
   });
 
   test('submits the reviewed values and rejects a concurrent second submit', () async {
-    final repository = _ControlledInventoryRepository();
-    final container = _container(repository);
+    final repository = FakeInventoryRepository(delay: Duration.zero);
+    final gateway = _ControlledInventorySubmissionGateway();
+    final container = _container(repository, gateway: gateway);
     addTearDown(container.dispose);
     final provider = inventoryViewModelProvider('flow-3');
     final subscription = container.listen(provider, (_, _) {});
@@ -74,42 +77,75 @@ void main() {
     final firstSubmit = viewModel.submit();
     expect(container.read(provider).phase, InventoryPhase.submitting);
     expect(await viewModel.submit(), InventoryActionResult.submissionInProgress);
-    expect(repository.requests, hasLength(1));
+    expect(gateway.commands, hasLength(1));
 
-    repository.submitCompleter.complete(const InventorySubmissionReceipt(submissionId: 'submission-1'));
+    gateway.submitCompleter.complete(
+      const InventorySubmissionConfirmed(InventorySubmissionReceipt(submissionId: 'submission-1')),
+    );
     expect(await firstSubmit, InventoryActionResult.accepted);
     final state = container.read(provider);
     expect(state.phase, InventoryPhase.completed);
     expect(state.receipt?.submissionId, 'submission-1');
-    expect(repository.requests.single.operationId, 'operation-flow-3');
-    expect(repository.requests.single.shelfId, 'shelf-a-01');
-    expect(repository.requests.single.lines.map((line) => (line.productId, line.quantity)), [
+    expect(gateway.commands.single.idempotencyKey, 'operation-flow-3');
+    expect(gateway.commands.single.request.operationId, 'operation-flow-3');
+    expect(gateway.commands.single.request.shelfId, 'shelf-a-01');
+    expect(gateway.commands.single.request.lines.map((line) => (line.productId, line.quantity)), [
       ('product-001', 7),
       ('product-002', 4),
     ]);
   });
+
+  test('treats a durably queued submission as completed and exposes its operation id', () async {
+    final gateway = _ControlledInventorySubmissionGateway();
+    final container = _container(FakeInventoryRepository(delay: Duration.zero), gateway: gateway);
+    addTearDown(container.dispose);
+    final provider = inventoryViewModelProvider('flow-queued');
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+    final viewModel = container.read(provider.notifier);
+    await viewModel.loadShelves();
+    await viewModel.selectShelf('shelf-a-01');
+    for (final line in container.read(provider).lines) {
+      viewModel.setCountedQuantity(line.product.id, 1);
+    }
+    viewModel.beginReview();
+
+    final submission = viewModel.submit();
+    gateway.submitCompleter.complete(const InventorySubmissionQueued(operationId: 'operation-flow-queued'));
+
+    expect(await submission, InventoryActionResult.accepted);
+    expect(container.read(provider).phase, InventoryPhase.completed);
+    expect(container.read(provider).queuedOperationId, 'operation-flow-queued');
+    expect(container.read(provider).receipt, isNull);
+  });
 }
 
-ProviderContainer _container(InventoryRepository repository) => ProviderContainer(
-  overrides: [
-    inventoryRepositoryProvider.overrideWithValue(repository),
-    inventoryOperationIdFactoryProvider.overrideWithValue((flowId) => 'operation-$flowId'),
-  ],
-);
+ProviderContainer _container(InventoryRepository repository, {InventorySubmissionGateway? gateway}) =>
+    ProviderContainer(
+      overrides: [
+        inventoryRepositoryProvider.overrideWithValue(repository),
+        inventoryOperationIdFactoryProvider.overrideWithValue((flowId) => 'operation-$flowId'),
+        inventorySubmissionContextProvider.overrideWithValue(
+          const InventorySubmissionContext(
+            userId: 'user-1',
+            workflowId: 'inventory',
+            actionId: 'review-selected',
+            configurationVersion: 'fixture-1',
+            actionContractVersion: 'inventory-submission-v1',
+            retryPolicyId: 'lock-retry',
+          ),
+        ),
+        if (gateway != null) inventorySubmissionGatewayProvider.overrideWithValue(gateway),
+      ],
+    );
 
-final class _ControlledInventoryRepository implements InventoryRepository {
-  final submitCompleter = Completer<InventorySubmissionReceipt>();
-  final requests = <InventorySubmissionRequest>[];
+final class _ControlledInventorySubmissionGateway implements InventorySubmissionGateway {
+  final submitCompleter = Completer<InventorySubmissionOutcome>();
+  final commands = <InventorySubmissionCommand>[];
 
   @override
-  Future<List<InventoryShelf>> loadShelves() async => fixtureInventoryShelves;
-
-  @override
-  Future<List<InventoryProduct>> loadProducts(String shelfId) async => fixtureInventoryProductsByShelf[shelfId]!;
-
-  @override
-  Future<InventorySubmissionReceipt> submit(InventorySubmissionRequest request) {
-    requests.add(request);
+  Future<InventorySubmissionOutcome> submit(InventorySubmissionCommand request) {
+    commands.add(request);
     return submitCompleter.future;
   }
 }

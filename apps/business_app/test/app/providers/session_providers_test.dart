@@ -23,6 +23,63 @@ void main() {
 
     expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
   });
+
+  test('authentication expiry invalidates an in-flight login completion', () async {
+    final repository = _CompletingSessionRepository();
+    final container = ProviderContainer(overrides: [sessionRepositoryProvider.overrideWithValue(repository)]);
+    addTearDown(container.dispose);
+
+    final controller = container.read(sessionControllerProvider.notifier);
+    final login = controller.login();
+    controller.authenticationExpired();
+    repository.configuration.complete(fixtureSessionConfiguration);
+    await login;
+
+    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+  });
+
+  test('login captures an immutable configuration snapshot', () async {
+    final workflows = <WorkflowDefinition>[...fixtureSessionConfiguration.workflows];
+    final routes = <RouteDefinition>[...fixtureSessionConfiguration.routes];
+    final actions = <WorkflowActionDefinition>[...workflows.single.actions];
+    workflows[0] = WorkflowDefinition(
+      workflowId: workflows.single.workflowId,
+      menuOrder: workflows.single.menuOrder,
+      menuLabel: workflows.single.menuLabel,
+      iconKey: workflows.single.iconKey,
+      rootRouteId: workflows.single.rootRouteId,
+      step1: workflows.single.step1,
+      step2: workflows.single.step2,
+      actions: actions,
+    );
+    final configuration = SessionConfiguration(
+      schemaVersion: 1,
+      configurationVersion: 'mutable-fixture',
+      currentUser: fixtureSessionConfiguration.currentUser,
+      workflows: workflows,
+      routes: routes,
+    );
+    final container = ProviderContainer(
+      overrides: [
+        sessionRepositoryProvider.overrideWithValue(
+          FakeSessionRepository(delay: Duration.zero, configuration: configuration),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(sessionControllerProvider.notifier).login();
+    final snapshot = container.read(sessionControllerProvider).configuration!;
+    workflows.clear();
+    routes.clear();
+    actions.clear();
+
+    expect(snapshot.workflows, hasLength(1));
+    expect(snapshot.routes, hasLength(3));
+    expect(snapshot.workflows.single.actions, hasLength(1));
+    expect(() => snapshot.routes.clear(), throwsUnsupportedError);
+    expect(() => snapshot.workflows.single.actions.clear(), throwsUnsupportedError);
+  });
 }
 
 final class _CompletingSessionRepository implements SessionRepository {

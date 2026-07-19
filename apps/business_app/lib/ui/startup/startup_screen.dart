@@ -166,12 +166,27 @@ class _ConfigurationErrorView extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.medium),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
-            child: AppStateCard(
-              automationId: 'session.configuration_error',
-              variant: AppStateCardVariant.error,
-              title: l10n.configurationError,
-              actionLabel: l10n.retry,
-              onAction: ref.read(sessionControllerProvider.notifier).login,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppStateCard(
+                  automationId: 'session.configuration_error',
+                  variant: AppStateCardVariant.error,
+                  title: l10n.configurationError,
+                  actionLabel: l10n.retry,
+                  onAction: ref.read(sessionControllerProvider.notifier).login,
+                ),
+                const SizedBox(height: AppSpacing.medium),
+                Semantics(
+                  identifier: 'session.configuration_error.logout',
+                  button: true,
+                  child: TextButton(
+                    onPressed: ref.read(sessionControllerProvider.notifier).logout,
+                    child: Text(l10n.logout),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

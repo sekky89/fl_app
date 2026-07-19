@@ -11,6 +11,7 @@ resolution: workspace
 dependencies:
   audio_session: ^0.2.4
   auth0_flutter: ^2.5.0
+  auth0_flutter_platform_interface: ^2.5.0
   clock: ^1.1.2
   connectivity_plus: ^7.3.0
   design_system:

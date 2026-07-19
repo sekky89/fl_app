@@ -7,12 +7,9 @@ import 'package:uuid/uuid.dart';
 
 import 'validation_lab_providers.dart';
 
-import '../../ui/workflow/view_models/business_flow_view_model.dart';
-import '../../ui/workflow/view_models/workflow_page_view_model.dart';
-import '../../ui/inventory/view_models/inventory_view_model.dart';
-
 final sessionRepositoryProvider = Provider<SessionRepository>((ref) => const FakeSessionRepository());
 final uuidProvider = Provider<Uuid>((ref) => const Uuid());
+final splashDelayProvider = Provider<Duration>((ref) => const Duration(milliseconds: 450));
 
 enum SessionStatus { splash, unauthenticated, loading, ready, configurationError }
 
@@ -41,7 +38,7 @@ final class SessionController extends Notifier<SessionState> {
 
   Future<void> bootstrap() async {
     if (state.status != SessionStatus.splash) return;
-    await Future<void>.delayed(const Duration(milliseconds: 450));
+    await Future<void>.delayed(ref.read(splashDelayProvider));
     if (state.status == SessionStatus.splash) state = const SessionState.unauthenticated();
   }
 
@@ -51,7 +48,7 @@ final class SessionController extends Notifier<SessionState> {
     state = const SessionState.loading();
     try {
       ref.read(validationLabControllerProvider.notifier).activatePending();
-      final configuration = await ref.read(sessionRepositoryProvider).loadConfiguration();
+      final configuration = (await ref.read(sessionRepositoryProvider).loadConfiguration()).immutableCopy();
       if (generation != _generation) return;
       final issues = SessionConfigurationValidator.validate(configuration);
       state = issues.isEmpty ? SessionState.ready(configuration) : SessionState.configurationError(issues);
@@ -62,12 +59,19 @@ final class SessionController extends Notifier<SessionState> {
   }
 
   void logout() {
+    _endSession();
+  }
+
+  /// Ends the login session immediately without allowing page-level dirty
+  /// guards to delay authentication teardown.
+  void authenticationExpired() {
+    _endSession();
+  }
+
+  void _endSession() {
     _generation++;
     ref.invalidate(step1ItemsProvider);
     ref.invalidate(step2ItemsProvider);
-    ref.invalidate(businessFlowViewModelProvider);
-    ref.invalidate(workflowPageViewModelProvider);
-    ref.invalidate(inventoryViewModelProvider);
     state = const SessionState.unauthenticated();
   }
 }

@@ -92,6 +92,29 @@ final class SessionConfiguration {
   final CurrentUser currentUser;
   final List<WorkflowDefinition> workflows;
   final List<RouteDefinition> routes;
+
+  /// Captures the loaded menu and route graph as one immutable login-session
+  /// snapshot. Repository-owned mutable collections cannot change it later.
+  SessionConfiguration immutableCopy() => SessionConfiguration(
+    schemaVersion: schemaVersion,
+    configurationVersion: configurationVersion,
+    currentUser: currentUser,
+    workflows: List.unmodifiable(
+      workflows.map(
+        (workflow) => WorkflowDefinition(
+          workflowId: workflow.workflowId,
+          menuOrder: workflow.menuOrder,
+          menuLabel: workflow.menuLabel,
+          iconKey: workflow.iconKey,
+          rootRouteId: workflow.rootRouteId,
+          step1: workflow.step1,
+          step2: workflow.step2,
+          actions: List.unmodifiable(workflow.actions),
+        ),
+      ),
+    ),
+    routes: List.unmodifiable(routes),
+  );
 }
 
 @immutable

@@ -15,6 +15,8 @@ enum ConfigurationIssueCode {
   missingWorkflowRoute,
   invalidWorkflowSteps,
   invalidRouteContract,
+  unreachableRoute,
+  missingLocale,
 }
 
 final class ConfigurationIssue {
@@ -52,6 +54,7 @@ abstract final class SessionConfigurationValidator {
     _addDuplicates(configuration.routes.map((value) => value.path), ConfigurationIssueCode.duplicateRoutePath, issues);
 
     final routesById = {for (final route in configuration.routes) route.routeId: route};
+    final workflowRootIds = configuration.workflows.map((workflow) => workflow.rootRouteId).toSet();
     for (final route in configuration.routes) {
       if (!supportedScreens.contains(route.screenId)) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.unknownScreen, route.screenId));
@@ -63,8 +66,17 @@ abstract final class SessionConfigurationValidator {
       if (_containsCycle(route.routeId, routesById)) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.cyclicRoute, route.routeId));
       }
+      if (!_isReachableFromWorkflowRoot(route.routeId, workflowRootIds, routesById)) {
+        issues.add(ConfigurationIssue(ConfigurationIssueCode.unreachableRoute, route.routeId));
+      }
     }
     for (final workflow in configuration.workflows) {
+      _validateLocalizedText(workflow.menuLabel, 'workflow:${workflow.workflowId}:menuLabel', issues);
+      _validateLocalizedText(workflow.step1.title, 'workflow:${workflow.workflowId}:step1:title', issues);
+      _validateLocalizedText(workflow.step2.title, 'workflow:${workflow.workflowId}:step2:title', issues);
+      for (final action in workflow.actions) {
+        _validateLocalizedText(action.label, 'action:${action.actionId}:label', issues);
+      }
       if (workflow.menuOrder < 0 || workflow.menuOrder > 7) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidMenuOrder, workflow.workflowId));
       }
@@ -108,6 +120,29 @@ abstract final class SessionConfigurationValidator {
       current = routesById[current]?.parentRouteId;
     }
     return false;
+  }
+
+  static bool _isReachableFromWorkflowRoot(
+    String routeId,
+    Set<String> workflowRootIds,
+    Map<String, RouteDefinition> routesById,
+  ) {
+    final visited = <String>{};
+    String? current = routeId;
+    while (current != null && visited.add(current)) {
+      if (workflowRootIds.contains(current)) return true;
+      current = routesById[current]?.parentRouteId;
+    }
+    return false;
+  }
+
+  static void _validateLocalizedText(LocalizedText text, String subject, List<ConfigurationIssue> issues) {
+    if (text.ja.trim().isEmpty) {
+      issues.add(ConfigurationIssue(ConfigurationIssueCode.missingLocale, '$subject:ja'));
+    }
+    if (text.en.trim().isEmpty) {
+      issues.add(ConfigurationIssue(ConfigurationIssueCode.missingLocale, '$subject:en'));
+    }
   }
 
   static void _addDuplicates(Iterable<String> values, ConfigurationIssueCode code, List<ConfigurationIssue> issues) {

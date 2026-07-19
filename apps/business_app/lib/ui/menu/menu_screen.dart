@@ -31,6 +31,15 @@ class MenuScreen extends ConsumerWidget {
                 icon: const Icon(Icons.science_outlined),
               ),
             ),
+          if (kDebugMode)
+            Semantics(
+              identifier: MenuAutomationIds.outboxLab.value,
+              child: IconButton(
+                tooltip: l10n.outboxLabTitle,
+                onPressed: () => context.push('/outbox-lab'),
+                icon: const Icon(Icons.outbox_outlined),
+              ),
+            ),
           IconButton(
             tooltip: l10n.logout,
             onPressed: () => _requestLogout(context, ref),

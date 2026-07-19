@@ -1,6 +1,12 @@
 import 'outbox_operation.dart';
 
-enum OutboxEnqueueFailure { duplicateOperation, duplicateIdempotencyKey, invalidPayload }
+enum OutboxEnqueueFailure {
+  duplicateOperation,
+  duplicateIdempotencyKey,
+  invalidPayload,
+  capacityExceeded,
+  storageUnavailable,
+}
 
 final class OutboxEnqueueException implements Exception {
   const OutboxEnqueueException(this.failure);
@@ -21,12 +27,16 @@ abstract interface class OutboxRepository {
     required String operationId,
     required DateTime nextAttemptAt,
     OutboxFailureClassification classification,
+    OutboxFailureCause? cause,
+    String? failureCode,
   });
 
   Future<void> markFailed({
     required String userId,
     required String operationId,
     required OutboxFailureClassification classification,
+    OutboxFailureCause? cause,
+    String? failureCode,
   });
 
   Future<void> deleteSucceeded({required String userId, required String operationId});

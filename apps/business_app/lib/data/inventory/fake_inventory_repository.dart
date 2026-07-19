@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
@@ -18,10 +16,6 @@ final class FakeInventoryRepository implements InventoryRepository {
   final Duration delay;
   final List<InventoryShelf> shelves;
   final Map<String, List<InventoryProduct>> productsByShelf;
-  final List<InventorySubmissionRequest> _submittedRequests = [];
-
-  List<InventorySubmissionRequest> get submittedRequests => UnmodifiableListView(_submittedRequests);
-
   @override
   Future<List<InventoryShelf>> loadShelves() async {
     await Future<void>.delayed(delay);
@@ -32,13 +26,6 @@ final class FakeInventoryRepository implements InventoryRepository {
   Future<List<InventoryProduct>> loadProducts(String shelfId) async {
     await Future<void>.delayed(delay);
     return List.unmodifiable(productsByShelf[shelfId] ?? const []);
-  }
-
-  @override
-  Future<InventorySubmissionReceipt> submit(InventorySubmissionRequest request) async {
-    await Future<void>.delayed(delay);
-    _submittedRequests.add(request);
-    return InventorySubmissionReceipt(submissionId: 'fixture-${_submittedRequests.length}');
   }
 }
 

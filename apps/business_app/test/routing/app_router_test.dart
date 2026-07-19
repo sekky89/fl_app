@@ -28,4 +28,18 @@ void main() {
       '/custom/inventory/flow-1/start',
     );
   });
+
+  test('encodes path values and rejects a missing required path parameter', () {
+    expect(
+      resolveRouteLocation(fixtureSessionConfiguration, 'inventory-step1', {
+        'workflowId': 'inventory count',
+        'flowInstanceId': 'flow/1',
+      }),
+      '/workflows/inventory%20count/flow%2F1/step-1',
+    );
+    expect(
+      () => resolveRouteLocation(fixtureSessionConfiguration, 'inventory-step1', {'workflowId': 'inventory'}),
+      throwsStateError,
+    );
+  });
 }

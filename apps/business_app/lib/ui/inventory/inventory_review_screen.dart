@@ -66,7 +66,7 @@ class InventoryReviewScreen extends ConsumerWidget {
               child: AppStateCard(
                 automationId: InventoryAutomationIds.submitSuccess.value,
                 variant: AppStateCardVariant.empty,
-                title: l10n.inventorySubmitSuccess,
+                title: state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
                 actionLabel: l10n.inventoryFinish,
                 onAction: () => context.go('/'),
               ),

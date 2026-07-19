@@ -23,6 +23,7 @@ abstract final class ScreenAutomationIds {
   static const inventoryReview = AutomationId._('screen.inventory.review');
   static const inventorySubmit = AutomationId._('screen.inventory.submit');
   static const validationLab = AutomationId._('screen.validation-lab');
+  static const outboxLab = AutomationId._('screen.outbox-lab');
 }
 
 /// Identifiers for the login flow.
@@ -44,6 +45,21 @@ abstract final class MenuAutomationIds {
   static const loading = AutomationId._('menu.loading');
   static const error = AutomationId._('menu.error');
   static const validationLab = AutomationId._('menu.validation-lab');
+  static const outboxLab = AutomationId._('menu.outbox-lab');
+}
+
+/// Identifiers for observing and controlling the current login session's outbox.
+abstract final class OutboxLabAutomationIds {
+  static const status = AutomationId._('outbox-lab.status');
+  static const pendingCount = AutomationId._('outbox-lab.pending-count');
+  static const failedCount = AutomationId._('outbox-lab.failed-count');
+  static const synchronizing = AutomationId._('outbox-lab.synchronizing');
+  static const failedList = AutomationId._('outbox-lab.failed-list');
+  static const failedItem = AutomationId._('outbox-lab.failed-item');
+  static const retry = AutomationId._('outbox-lab.retry');
+  static const discard = AutomationId._('outbox-lab.discard');
+  static const loading = AutomationId._('outbox-lab.loading');
+  static const error = AutomationId._('outbox-lab.error');
 }
 
 abstract final class ValidationLabAutomationIds {
@@ -51,6 +67,9 @@ abstract final class ValidationLabAutomationIds {
   static const dataSummary = AutomationId._('validation-lab.data-summary');
   static const sendOutcome = AutomationId._('validation-lab.send-outcome');
   static const pending = AutomationId._('validation-lab.pending');
+  static const feedbackFixture = AutomationId._('validation-lab.feedback.fixture');
+  static const feedbackRun = AutomationId._('validation-lab.feedback.run');
+  static const feedbackStatus = AutomationId._('validation-lab.feedback.status');
 }
 
 /// Identifiers for the inventory proof-of-concept flow.
@@ -106,6 +125,7 @@ abstract final class AutomationIds {
     ScreenAutomationIds.inventoryReview,
     ScreenAutomationIds.inventorySubmit,
     ScreenAutomationIds.validationLab,
+    ScreenAutomationIds.outboxLab,
     LoginAutomationIds.form,
     LoginAutomationIds.submit,
     LoginAutomationIds.loading,
@@ -115,10 +135,24 @@ abstract final class AutomationIds {
     MenuAutomationIds.loading,
     MenuAutomationIds.error,
     MenuAutomationIds.validationLab,
+    MenuAutomationIds.outboxLab,
+    OutboxLabAutomationIds.status,
+    OutboxLabAutomationIds.pendingCount,
+    OutboxLabAutomationIds.failedCount,
+    OutboxLabAutomationIds.synchronizing,
+    OutboxLabAutomationIds.failedList,
+    OutboxLabAutomationIds.failedItem,
+    OutboxLabAutomationIds.retry,
+    OutboxLabAutomationIds.discard,
+    OutboxLabAutomationIds.loading,
+    OutboxLabAutomationIds.error,
     ValidationLabAutomationIds.dataProfile,
     ValidationLabAutomationIds.dataSummary,
     ValidationLabAutomationIds.sendOutcome,
     ValidationLabAutomationIds.pending,
+    ValidationLabAutomationIds.feedbackFixture,
+    ValidationLabAutomationIds.feedbackRun,
+    ValidationLabAutomationIds.feedbackStatus,
     InventoryAutomationIds.list,
     InventoryAutomationIds.listItem,
     InventoryAutomationIds.scanOpen,

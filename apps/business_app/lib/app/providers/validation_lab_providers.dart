@@ -7,24 +7,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// and the outbox need to make, without exposing transport status codes to UI.
 enum SendOutcomeFixture { onlineSuccess, offline, transientFailure, pessimisticLockConflict, dataConflict }
 
+/// Feedback combinations exercised by the scan-decision performance probe.
+enum FeedbackProbeFixture { none, audioOnly, hapticOnly, audioAndHaptic }
+
 final class ValidationLabState {
   const ValidationLabState({
     required this.activeDataProfile,
     required this.pendingDataProfile,
     required this.activeSendOutcome,
     required this.pendingSendOutcome,
+    required this.feedbackProbeFixture,
   });
 
   const ValidationLabState.initial()
     : activeDataProfile = InventoryDataProfile.small,
       pendingDataProfile = InventoryDataProfile.small,
       activeSendOutcome = SendOutcomeFixture.onlineSuccess,
-      pendingSendOutcome = SendOutcomeFixture.onlineSuccess;
+      pendingSendOutcome = SendOutcomeFixture.onlineSuccess,
+      feedbackProbeFixture = FeedbackProbeFixture.audioAndHaptic;
 
   final InventoryDataProfile activeDataProfile;
   final InventoryDataProfile pendingDataProfile;
   final SendOutcomeFixture activeSendOutcome;
   final SendOutcomeFixture pendingSendOutcome;
+  final FeedbackProbeFixture feedbackProbeFixture;
 
   bool get hasPendingChanges => activeDataProfile != pendingDataProfile || activeSendOutcome != pendingSendOutcome;
 }
@@ -47,6 +53,7 @@ final class ValidationLabController extends Notifier<ValidationLabState> {
       pendingDataProfile: profile,
       activeSendOutcome: state.activeSendOutcome,
       pendingSendOutcome: state.pendingSendOutcome,
+      feedbackProbeFixture: state.feedbackProbeFixture,
     );
   }
 
@@ -56,6 +63,17 @@ final class ValidationLabController extends Notifier<ValidationLabState> {
       pendingDataProfile: state.pendingDataProfile,
       activeSendOutcome: state.activeSendOutcome,
       pendingSendOutcome: outcome,
+      feedbackProbeFixture: state.feedbackProbeFixture,
+    );
+  }
+
+  void selectFeedbackProbeFixture(FeedbackProbeFixture fixture) {
+    state = ValidationLabState(
+      activeDataProfile: state.activeDataProfile,
+      pendingDataProfile: state.pendingDataProfile,
+      activeSendOutcome: state.activeSendOutcome,
+      pendingSendOutcome: state.pendingSendOutcome,
+      feedbackProbeFixture: fixture,
     );
   }
 
@@ -65,6 +83,7 @@ final class ValidationLabController extends Notifier<ValidationLabState> {
       pendingDataProfile: state.pendingDataProfile,
       activeSendOutcome: state.pendingSendOutcome,
       pendingSendOutcome: state.pendingSendOutcome,
+      feedbackProbeFixture: state.feedbackProbeFixture,
     );
   }
 }

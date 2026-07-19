@@ -1,11 +1,14 @@
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/providers/user_feedback_providers.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/core/feedback/user_feedback.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
+import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -85,4 +88,115 @@ void main() {
     expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.pending.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('exposes feedback probe start, completion, fixture, and elapsed time through Semantics', (tester) async {
+    final audio = _RecordingAudio();
+    final haptic = _RecordingHaptic();
+    final container = ProviderContainer.test(
+      overrides: [
+        audioFeedbackServiceProvider.overrideWithValue(audio),
+        hapticFeedbackServiceProvider.overrideWithValue(haptic),
+        feedbackProbeStartDelayProvider.overrideWithValue(const Duration(milliseconds: 32)),
+      ],
+    );
+    await tester.pumpWidget(_testApp(container));
+    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackRun.value);
+    await tester.ensureVisible(run);
+    await tester.tap(run);
+    await tester.pump();
+
+    var semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackStatus.value));
+    expect(semantics.value, contains('phase=running'));
+    expect(semantics.value, contains('fixture=audioAndHaptic'));
+
+    await tester.pump(const Duration(milliseconds: 40));
+    semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackStatus.value));
+    expect(semantics.value, contains('phase=completed'));
+    expect(semantics.value, contains('elapsedMs='));
+    expect(audio.calls, 1);
+    expect(haptic.calls, 1);
+  });
+
+  testWidgets('disposing the Validation Lab before probe start prevents platform feedback', (tester) async {
+    final audio = _RecordingAudio();
+    final haptic = _RecordingHaptic();
+    final container = ProviderContainer.test(
+      overrides: [
+        audioFeedbackServiceProvider.overrideWithValue(audio),
+        hapticFeedbackServiceProvider.overrideWithValue(haptic),
+        feedbackProbeStartDelayProvider.overrideWithValue(const Duration(milliseconds: 100)),
+      ],
+    );
+    await tester.pumpWidget(_testApp(container));
+    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackRun.value);
+    await tester.ensureVisible(run);
+    await tester.tap(run);
+    await tester.pump();
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 120));
+
+    expect(audio.calls, 0);
+    expect(haptic.calls, 0);
+  });
+
+  testWidgets('exposes feedback failure and elapsed time through Semantics', (tester) async {
+    final container = ProviderContainer.test(
+      overrides: [
+        audioFeedbackServiceProvider.overrideWithValue(_FailingAudio()),
+        feedbackProbeStartDelayProvider.overrideWithValue(Duration.zero),
+      ],
+    );
+    await tester.pumpWidget(_testApp(container));
+    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackRun.value);
+    await tester.ensureVisible(run);
+    await tester.tap(run);
+    await tester.pumpAndSettle();
+
+    final semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackStatus.value));
+    expect(semantics.value, contains('phase=failed'));
+    expect(semantics.value, contains('failure=StateError'));
+    expect(semantics.value, contains('elapsedMs='));
+  });
+}
+
+Widget _testApp(ProviderContainer container) => UncontrolledProviderScope(
+  container: container,
+  child: const MaterialApp(
+    locale: Locale('en'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: ValidationLabScreen(),
+  ),
+);
+
+final class _RecordingAudio implements AudioFeedbackService {
+  int calls = 0;
+
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> play(AudioFeedbackCue cue) async => calls++;
+}
+
+final class _RecordingHaptic implements HapticFeedbackService {
+  int calls = 0;
+
+  @override
+  Future<void> perform(HapticFeedbackCue cue) async => calls++;
+}
+
+final class _FailingAudio implements AudioFeedbackService {
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> play(AudioFeedbackCue cue) => throw StateError('fixture failure');
 }

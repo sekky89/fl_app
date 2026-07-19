@@ -69,6 +69,22 @@ void main() {
     expect((container.read(provider) as InventoryRecognitionFailureState).failure, failure);
   });
 
+  test('preserves a typed permission failure from the recognition adapter', () async {
+    final session = FixtureImageRecognitionSession(
+      initialPermissionState: RecognitionPermissionState.permanentlyDenied,
+    );
+    final container = _container(session);
+    addTearDown(container.dispose);
+    final provider = inventoryRecognitionControllerProvider('flow-permission');
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+
+    await container.read(provider.notifier).start();
+
+    final failure = (container.read(provider) as InventoryRecognitionFailureState).failure;
+    expect(failure.kind, RecognitionFailureKind.permissionDenied);
+  });
+
   test('stops, disposes, and ignores callbacks from a superseded run', () async {
     final session = _TrackingSession();
     final container = _container(session);
@@ -133,6 +149,12 @@ final class _TrackingSession implements ImageRecognitionSession {
   Stream<RecognitionResult> get results => delegate.results;
 
   @override
+  RecognitionPermissionState get permissionState => delegate.permissionState;
+
+  @override
+  Stream<RecognitionPermissionState> get permissionStates => delegate.permissionStates;
+
+  @override
   RecognitionSessionState get state => delegate.state;
 
   @override
@@ -140,6 +162,15 @@ final class _TrackingSession implements ImageRecognitionSession {
 
   @override
   Future<void> start() => delegate.start();
+
+  @override
+  Future<RecognitionPermissionState> requestPermission() => delegate.requestPermission();
+
+  @override
+  Future<void> pause() => delegate.pause();
+
+  @override
+  Future<void> resume() => delegate.resume();
 
   @override
   Future<void> stop() async {

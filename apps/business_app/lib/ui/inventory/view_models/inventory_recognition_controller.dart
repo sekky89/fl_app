@@ -90,6 +90,12 @@ final class InventoryRecognitionController extends Notifier<InventoryRecognition
 
     try {
       await _session.start();
+    } on RecognitionFailure catch (failure) {
+      if (_acceptsCallback(generation)) {
+        state = InventoryRecognitionFailureState(failure);
+      }
+      await _cancelSubscriptions();
+      _started = false;
     } on Object catch (error) {
       if (_acceptsCallback(generation)) {
         state = InventoryRecognitionFailureState(

@@ -146,6 +146,8 @@ final class OutboxSyncCoordinator {
             userId: userId,
             operationId: operation.operationId,
             nextAttemptAt: _clock.now().add(policy.backoffAfter(completedAttempt: completedAttempt)),
+            cause: _failureCause(result.outcome),
+            failureCode: result.failureCode,
           );
           scheduledForRetry++;
           continue;
@@ -159,6 +161,8 @@ final class OutboxSyncCoordinator {
           classification: exhausted
               ? OutboxFailureClassification.retryExhausted
               : OutboxFailureClassification.permanent,
+          cause: _failureCause(result.outcome),
+          failureCode: result.failureCode,
         );
         failed++;
         if (isConflict) conflicted++;
@@ -172,6 +176,14 @@ final class OutboxSyncCoordinator {
       conflicted: conflicted,
     );
   }
+
+  OutboxFailureCause _failureCause(OutboxSendOutcome outcome) => switch (outcome) {
+    OutboxSendOutcome.transientFailure => OutboxFailureCause.transient,
+    OutboxSendOutcome.lockConflict => OutboxFailureCause.pessimisticLock,
+    OutboxSendOutcome.dataConflict => OutboxFailureCause.dataConflict,
+    OutboxSendOutcome.permanentFailure => OutboxFailureCause.permanent,
+    OutboxSendOutcome.success => OutboxFailureCause.unknown,
+  };
 
   Future<OutboxSendResult> _send(OutboxOperation operation) async {
     try {

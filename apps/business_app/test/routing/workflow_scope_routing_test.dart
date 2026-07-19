@@ -16,6 +16,7 @@ void main() {
       ProviderScope(
         overrides: [
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
           workflowScopeLifecycleObserverProvider.overrideWithValue(lifecycle),
         ],
@@ -23,7 +24,7 @@ void main() {
       ),
     );
 
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
@@ -63,7 +64,50 @@ void main() {
     );
     expect(lifecycle.disposals.whereType<FlowScopeDisposed>().map((event) => event.flowInstanceId), [flowInstanceId]);
   });
+
+  for (final teardown in _ForcedSessionTeardown.values) {
+    testWidgets('${teardown.name} bypasses a dirty page dialog and disposes page and flow scopes', (tester) async {
+      final lifecycle = _RecordingLifecycleObserver();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+            splashDelayProvider.overrideWithValue(Duration.zero),
+            inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
+            workflowScopeLifecycleObserverProvider.overrideWithValue(lifecycle),
+          ],
+          child: const App(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).first, '1');
+      await tester.pump();
+
+      final container = ProviderScope.containerOf(tester.element(find.byType(App)));
+      final controller = container.read(sessionControllerProvider.notifier);
+      switch (teardown) {
+        case _ForcedSessionTeardown.logout:
+          controller.logout();
+        case _ForcedSessionTeardown.authenticationExpiry:
+          controller.authenticationExpired();
+      }
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsIdentifier('screen.login'), findsOneWidget);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(lifecycle.disposals.whereType<PageScopeDisposed>(), isNotEmpty);
+      expect(lifecycle.disposals.whereType<FlowScopeDisposed>(), hasLength(1));
+    });
+  }
 }
+
+enum _ForcedSessionTeardown { logout, authenticationExpiry }
 
 final class _RecordingLifecycleObserver implements WorkflowScopeLifecycleObserver {
   final disposals = <WorkflowScopeDisposal>[];

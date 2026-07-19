@@ -94,6 +94,22 @@ description = "Run generated API client contract tests"
 dir = "{{config_root}}/packages/api_client"
 run = "dart test"
 
+[tasks."test:integration"]
+description = "Run the Flutter integration smoke flow on a supported mobile device (pass -d <device>)"
+dir = "{{config_root}}/apps/business_app"
+raw_args = true
+run = "flutter test integration_test/app_smoke_test.dart"
+
+[tasks."verify:poc"]
+description = "Run the host-independent PoC verification gate"
+run = [
+  "mise run analyze",
+  "mise run test",
+  "mise run build:web",
+  "mise run api:validate",
+  "mise run codex:validate",
+]
+
 [tasks."codex:validate"]
 description = "Validate repository Codex skills and configuration"
 run = "uv run tooling/codex/validate.py"

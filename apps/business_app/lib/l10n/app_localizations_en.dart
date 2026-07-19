@@ -169,6 +169,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventorySubmitSuccess => 'Inventory count submitted.';
 
   @override
+  String get inventorySubmitQueued => 'You are offline. Submission was queued.';
+
+  @override
   String get inventorySubmitFailure => 'The inventory count could not be submitted.';
 
   @override
@@ -235,6 +238,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationLabPendingNotice => 'This selection will be applied after logout and the next login.';
 
   @override
+  String get validationLabFeedbackTitle => 'Scanner feedback probe';
+
+  @override
+  String get validationLabFeedbackDescription =>
+      'Trigger one deterministic scan decision and measure its feedback latency.';
+
+  @override
+  String get validationLabFeedbackNone => 'No feedback';
+
+  @override
+  String get validationLabFeedbackAudioOnly => 'Audio only';
+
+  @override
+  String get validationLabFeedbackHapticOnly => 'Haptic only';
+
+  @override
+  String get validationLabFeedbackAudioAndHaptic => 'Audio and Haptic';
+
+  @override
+  String get validationLabFeedbackRun => 'Run feedback probe';
+
+  @override
+  String get validationLabFeedbackIdle => 'Probe ready';
+
+  @override
+  String get validationLabFeedbackRunning => 'Probe running';
+
+  @override
+  String get validationLabFeedbackCompleted => 'Probe completed';
+
+  @override
+  String get validationLabFeedbackFailed => 'Probe failed';
+
+  @override
   String get logoutPendingTitle => 'Discard unsent updates?';
 
   @override
@@ -247,4 +284,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutQueueError => 'The unsent updates could not be checked or discarded.';
+
+  @override
+  String get outboxLabTitle => 'Outbox status';
+
+  @override
+  String get outboxLabDescription => 'Inspect and control updates stored for the current login session.';
+
+  @override
+  String outboxPendingCount(int count) {
+    return 'Pending: $count';
+  }
+
+  @override
+  String outboxFailedCount(int count) {
+    return 'Failed: $count';
+  }
+
+  @override
+  String get outboxSynchronizing => 'Synchronization in progress';
+
+  @override
+  String get outboxIdle => 'Synchronization idle';
+
+  @override
+  String get outboxFailedOperations => 'Failed updates';
+
+  @override
+  String get outboxNoFailures => 'There are no failed updates.';
+
+  @override
+  String outboxOperationSummary(String type, int attempts) {
+    return '$type · $attempts attempts';
+  }
+
+  @override
+  String outboxFailureCode(String code) {
+    return 'Failure code: $code';
+  }
+
+  @override
+  String get outboxRetryOperation => 'Retry update';
+
+  @override
+  String get outboxDiscardOperation => 'Discard update';
+
+  @override
+  String get outboxDiscardTitle => 'Discard this failed update?';
+
+  @override
+  String get outboxDiscardMessage => 'The stored update will be deleted after confirmation.';
+
+  @override
+  String get outboxLoadError => 'Outbox status could not be loaded.';
+
+  @override
+  String get outboxActionError => 'The outbox operation could not be completed.';
 }

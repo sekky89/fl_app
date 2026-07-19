@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/responsive_content.dart';
+import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +16,7 @@ class ValidationLabScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(validationLabControllerProvider);
+    final feedbackProbe = ref.watch(feedbackProbeControllerProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.validationLabTitle)),
       body: Semantics(
@@ -87,6 +91,65 @@ class ValidationLabScreen extends ConsumerWidget {
                   child: Text(l10n.validationLabPendingNotice),
                 ),
               ],
+              const SizedBox(height: AppSpacing.large),
+              Text(l10n.validationLabFeedbackTitle, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: AppSpacing.small),
+              Text(l10n.validationLabFeedbackDescription),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.feedbackFixture.value,
+                value: state.feedbackProbeFixture.name,
+                child: DropdownButtonFormField<FeedbackProbeFixture>(
+                  initialValue: state.feedbackProbeFixture,
+                  decoration: InputDecoration(labelText: l10n.validationLabFeedbackTitle),
+                  items: [
+                    DropdownMenuItem(value: FeedbackProbeFixture.none, child: Text(l10n.validationLabFeedbackNone)),
+                    DropdownMenuItem(
+                      value: FeedbackProbeFixture.audioOnly,
+                      child: Text(l10n.validationLabFeedbackAudioOnly),
+                    ),
+                    DropdownMenuItem(
+                      value: FeedbackProbeFixture.hapticOnly,
+                      child: Text(l10n.validationLabFeedbackHapticOnly),
+                    ),
+                    DropdownMenuItem(
+                      value: FeedbackProbeFixture.audioAndHaptic,
+                      child: Text(l10n.validationLabFeedbackAudioAndHaptic),
+                    ),
+                  ],
+                  onChanged: feedbackProbe.phase == FeedbackProbePhase.running
+                      ? null
+                      : (fixture) {
+                          if (fixture != null) {
+                            ref.read(validationLabControllerProvider.notifier).selectFeedbackProbeFixture(fixture);
+                          }
+                        },
+                ),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              Semantics(
+                identifier: ValidationLabAutomationIds.feedbackRun.value,
+                button: true,
+                child: FilledButton(
+                  onPressed: feedbackProbe.phase == FeedbackProbePhase.running
+                      ? null
+                      : () {
+                          unawaited(
+                            ref
+                                .read(feedbackProbeControllerProvider.notifier)
+                                .run(ref.read(validationLabControllerProvider).feedbackProbeFixture),
+                          );
+                        },
+                  child: Text(l10n.validationLabFeedbackRun),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.feedbackStatus.value,
+                value: feedbackProbe.observableValue,
+                liveRegion: true,
+                child: Text(_feedbackProbeLabel(l10n, feedbackProbe.phase)),
+              ),
             ],
           ),
         ),
@@ -94,6 +157,13 @@ class ValidationLabScreen extends ConsumerWidget {
     );
   }
 }
+
+String _feedbackProbeLabel(AppLocalizations l10n, FeedbackProbePhase phase) => switch (phase) {
+  FeedbackProbePhase.idle => l10n.validationLabFeedbackIdle,
+  FeedbackProbePhase.running => l10n.validationLabFeedbackRunning,
+  FeedbackProbePhase.completed => l10n.validationLabFeedbackCompleted,
+  FeedbackProbePhase.failed => l10n.validationLabFeedbackFailed,
+};
 
 class _ProfileSummary extends StatelessWidget {
   const _ProfileSummary({required this.profile});

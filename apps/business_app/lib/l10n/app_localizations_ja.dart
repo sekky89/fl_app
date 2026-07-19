@@ -160,6 +160,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inventorySubmitSuccess => '棚卸結果を送信しました。';
 
   @override
+  String get inventorySubmitQueued => 'オフラインのため送信を予約しました。';
+
+  @override
   String get inventorySubmitFailure => '棚卸結果を送信できませんでした。';
 
   @override
@@ -225,6 +228,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get validationLabPendingNotice => 'logout後、次回login時にこの選択を反映します。';
 
   @override
+  String get validationLabFeedbackTitle => 'スキャナーフィードバック検証';
+
+  @override
+  String get validationLabFeedbackDescription => '決定的なスキャン確定を1回実行し、フィードバック開始までの時間を計測します。';
+
+  @override
+  String get validationLabFeedbackNone => 'フィードバックなし';
+
+  @override
+  String get validationLabFeedbackAudioOnly => '音声のみ';
+
+  @override
+  String get validationLabFeedbackHapticOnly => 'Hapticのみ';
+
+  @override
+  String get validationLabFeedbackAudioAndHaptic => '音声とHaptic';
+
+  @override
+  String get validationLabFeedbackRun => 'フィードバック検証を実行';
+
+  @override
+  String get validationLabFeedbackIdle => '実行できます';
+
+  @override
+  String get validationLabFeedbackRunning => '実行中';
+
+  @override
+  String get validationLabFeedbackCompleted => '完了';
+
+  @override
+  String get validationLabFeedbackFailed => '失敗';
+
+  @override
   String get logoutPendingTitle => '未送信の更新を破棄しますか？';
 
   @override
@@ -237,4 +273,60 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get logoutQueueError => '未送信の更新を確認または破棄できませんでした。';
+
+  @override
+  String get outboxLabTitle => 'Outbox状態';
+
+  @override
+  String get outboxLabDescription => '現在のログインセッションに保存された更新を確認、操作できます。';
+
+  @override
+  String outboxPendingCount(int count) {
+    return '送信待ち: $count件';
+  }
+
+  @override
+  String outboxFailedCount(int count) {
+    return '失敗: $count件';
+  }
+
+  @override
+  String get outboxSynchronizing => '同期中';
+
+  @override
+  String get outboxIdle => '同期停止中';
+
+  @override
+  String get outboxFailedOperations => '失敗した更新';
+
+  @override
+  String get outboxNoFailures => '失敗した更新はありません。';
+
+  @override
+  String outboxOperationSummary(String type, int attempts) {
+    return '$type・試行$attempts回';
+  }
+
+  @override
+  String outboxFailureCode(String code) {
+    return '失敗コード: $code';
+  }
+
+  @override
+  String get outboxRetryOperation => '更新を再試行';
+
+  @override
+  String get outboxDiscardOperation => '更新を破棄';
+
+  @override
+  String get outboxDiscardTitle => '失敗した更新を破棄しますか？';
+
+  @override
+  String get outboxDiscardMessage => '確認すると保存された更新を削除します。';
+
+  @override
+  String get outboxLoadError => 'Outbox状態を読み込めませんでした。';
+
+  @override
+  String get outboxActionError => 'Outboxの操作を完了できませんでした。';
 }

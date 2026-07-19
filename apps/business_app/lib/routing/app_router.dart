@@ -3,6 +3,7 @@ import 'package:fl_app/core/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/ui/startup/startup_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
+import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
 import 'package:fl_app/ui/workflow/workflow_step1_screen.dart';
 import 'package:fl_app/ui/workflow/workflow_step2_screen.dart';
@@ -42,6 +43,11 @@ RoutingConfig _routingConfigFor(SessionState session) {
       GoRoute(path: '/', builder: (context, state) => const StartupScreen()),
       if (kDebugMode && session.status == SessionStatus.ready)
         GoRoute(path: '/validation-lab', builder: (context, state) => const ValidationLabScreen()),
+      if (kDebugMode && session.status == SessionStatus.ready)
+        GoRoute(
+          path: '/outbox-lab',
+          builder: (context, state) => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
+        ),
       if (session.status == SessionStatus.ready)
         for (final definition in session.configuration!.routes) _buildRegisteredRoute(definition),
     ],

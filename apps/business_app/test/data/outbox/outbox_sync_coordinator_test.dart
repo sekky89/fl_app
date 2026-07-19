@@ -96,12 +96,15 @@ void main() {
     expect(row.state, OutboxOperationState.failed.name);
     expect(row.attempts, 3);
     expect(row.failureClassification, OutboxFailureClassification.retryExhausted.name);
+    expect(row.failureCause, OutboxFailureCause.transient.name);
     await sync.dispose();
   });
 
   test('permanent and data conflict failures are retained without automatic retry', () async {
     await repository.enqueue(operation(operationId: 'permanent', idempotencyKey: 'key-p', createdAt: now));
-    await repository.enqueue(operation(operationId: 'conflict', idempotencyKey: 'key-c', createdAt: now));
+    await repository.enqueue(
+      operation(operationId: 'conflict', idempotencyKey: 'key-c', createdAt: now.add(const Duration(seconds: 1))),
+    );
     final sync = coordinator(
       SequenceSender([
         const OutboxSendResult.permanentFailure(failureCode: 'validation.invalid'),
@@ -113,8 +116,14 @@ void main() {
 
     expect(summary.failed, 2);
     expect(summary.conflicted, 1);
-    expect((await loadEntry('permanent')).failureClassification, OutboxFailureClassification.permanent.name);
-    expect((await loadEntry('conflict')).failureClassification, OutboxFailureClassification.permanent.name);
+    final permanent = await loadEntry('permanent');
+    final conflict = await loadEntry('conflict');
+    expect(permanent.failureClassification, OutboxFailureClassification.permanent.name);
+    expect(permanent.failureCause, OutboxFailureCause.permanent.name);
+    expect(permanent.failureCode, 'validation.invalid');
+    expect(conflict.failureClassification, OutboxFailureClassification.permanent.name);
+    expect(conflict.failureCause, OutboxFailureCause.dataConflict.name);
+    expect(conflict.failureCode, 'version.mismatch');
     expect(scheduler.delay, isNull);
     await sync.dispose();
   });

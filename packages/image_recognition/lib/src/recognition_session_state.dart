@@ -1,2 +1,2 @@
 /// Lifecycle state of an image recognition session.
-enum RecognitionSessionState { idle, running, stopped, disposed }
+enum RecognitionSessionState { idle, running, paused, stopped, disposed }

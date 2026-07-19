@@ -4,6 +4,9 @@ enum OutboxOperationState { pending, sending, failed, cancelled }
 
 enum OutboxFailureClassification { retryable, permanent, retryExhausted }
 
+/// Transport-independent cause retained for user-visible failure recovery.
+enum OutboxFailureCause { transient, pessimisticLock, dataConflict, permanent, localPersistence, unknown }
+
 @immutable
 final class OutboxOperation {
   const OutboxOperation({
@@ -19,6 +22,8 @@ final class OutboxOperation {
     required this.createdAt,
     this.nextAttemptAt,
     this.failureClassification,
+    this.failureCause,
+    this.failureCode,
   });
 
   final String operationId;
@@ -33,4 +38,8 @@ final class OutboxOperation {
   final DateTime createdAt;
   final DateTime? nextAttemptAt;
   final OutboxFailureClassification? failureClassification;
+  final OutboxFailureCause? failureCause;
+
+  /// Stable, payload-free code. Transport error messages must not be stored.
+  final String? failureCode;
 }

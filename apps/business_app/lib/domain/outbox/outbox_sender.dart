@@ -23,8 +23,8 @@ final class OutboxSendResult {
 
   /// Stable, payload-free code suitable for diagnostics and presentation mapping.
   ///
-  /// The current repository contract does not persist this value. The sender's
-  /// transport-specific message must not be exposed through this field.
+  /// Failed operations persist this value for recovery UI. The sender's
+  /// transport-specific message must therefore not be exposed through it.
   final String? failureCode;
 }
 
