@@ -6,9 +6,12 @@ type = "plain"
 
 [profiles.dev.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-jmspgehlzf4atvpg.us.auth0.com" }
+WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
 
 [profiles.stg.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
+WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
 
 [profiles.prod.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
+WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
