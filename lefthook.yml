@@ -1,0 +1,11 @@
+pre-push:
+  commands:
+    format:
+      priority: 1
+      run: mise exec -- dart format --output=none --set-exit-if-changed .
+    analyze:
+      priority: 2
+      run: mise exec -- flutter analyze
+    test:
+      priority: 3
+      run: mise exec -- flutter test

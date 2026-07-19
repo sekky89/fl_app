@@ -8,21 +8,13 @@ part 'route.g.dart';
 
 @riverpod
 GoRouter router(Ref ref) {
-  return GoRouter(
-    initialLocation: "/home",
-    debugLogDiagnostics: true,
-    routes: $appRoutes,
-  );
+  return GoRouter(initialLocation: "/home", debugLogDiagnostics: true, routes: $appRoutes);
 }
 
 @TypedStatefulShellRoute<MainRouteShellData>(
   branches: [
-    TypedStatefulShellBranch(
-      routes: [TypedGoRoute<HomeScreenData>(path: "/home")],
-    ),
-    TypedStatefulShellBranch(
-      routes: [TypedGoRoute<TodoScreenData>(path: "/todos")],
-    ),
+    TypedStatefulShellBranch(routes: [TypedGoRoute<HomeScreenData>(path: "/home")]),
+    TypedStatefulShellBranch(routes: [TypedGoRoute<TodoScreenData>(path: "/todos")]),
   ],
 )
 class MainRouteShellData extends StatefulShellRouteData {
@@ -53,10 +45,7 @@ class NavigationContainer extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
   void goBranch(int index) {
-    navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
-    );
+    navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
   }
 
   @override
@@ -68,10 +57,7 @@ class NavigationContainer extends StatelessWidget {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
           NavigationDestination(icon: Icon(Icons.list), label: 'Todos'),
-          NavigationDestination(
-            icon: Icon(Icons.document_scanner),
-            label: 'Blog',
-          ),
+          NavigationDestination(icon: Icon(Icons.document_scanner), label: 'Blog'),
         ],
         onDestinationSelected: goBranch,
       ),

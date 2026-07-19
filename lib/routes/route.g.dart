@@ -12,26 +12,20 @@ RouteBase get $mainRouteShellData => StatefulShellRouteData.$route(
   factory: $MainRouteShellDataExtension._fromState,
   branches: [
     StatefulShellBranchData.$branch(
-      routes: [
-        GoRouteData.$route(path: '/home', factory: $HomeScreenData._fromState),
-      ],
+      routes: [GoRouteData.$route(path: '/home', factory: $HomeScreenData._fromState)],
     ),
     StatefulShellBranchData.$branch(
-      routes: [
-        GoRouteData.$route(path: '/todos', factory: $TodoScreenData._fromState),
-      ],
+      routes: [GoRouteData.$route(path: '/todos', factory: $TodoScreenData._fromState)],
     ),
   ],
 );
 
 extension $MainRouteShellDataExtension on MainRouteShellData {
-  static MainRouteShellData _fromState(GoRouterState state) =>
-      const MainRouteShellData();
+  static MainRouteShellData _fromState(GoRouterState state) => const MainRouteShellData();
 }
 
 mixin $HomeScreenData on GoRouteData {
-  static HomeScreenData _fromState(GoRouterState state) =>
-      const HomeScreenData();
+  static HomeScreenData _fromState(GoRouterState state) => const HomeScreenData();
 
   @override
   String get location => GoRouteData.$location('/home');
@@ -43,16 +37,14 @@ mixin $HomeScreenData on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);
 }
 
 mixin $TodoScreenData on GoRouteData {
-  static TodoScreenData _fromState(GoRouterState state) =>
-      const TodoScreenData();
+  static TodoScreenData _fromState(GoRouterState state) => const TodoScreenData();
 
   @override
   String get location => GoRouteData.$location('/todos');
@@ -64,8 +56,7 @@ mixin $TodoScreenData on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);
@@ -81,9 +72,7 @@ mixin $TodoScreenData on GoRouteData {
 @ProviderFor(router)
 final routerProvider = RouterProvider._();
 
-final class RouterProvider
-    extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
-    with $Provider<GoRouter> {
+final class RouterProvider extends $FunctionalProvider<GoRouter, GoRouter, GoRouter> with $Provider<GoRouter> {
   RouterProvider._()
     : super(
         from: null,
@@ -100,8 +89,7 @@ final class RouterProvider
 
   @$internal
   @override
-  $ProviderElement<GoRouter> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<GoRouter> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   GoRouter create(Ref ref) {
@@ -110,10 +98,7 @@ final class RouterProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(GoRouter value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<GoRouter>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<GoRouter>(value));
   }
 }
 

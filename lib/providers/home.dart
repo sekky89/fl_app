@@ -7,8 +7,7 @@ part 'home.freezed.dart';
 @freezed
 abstract class HomeStateModel with _$HomeStateModel {
   const factory HomeStateModel({@Default(0) int counter}) = _HomeStateModel;
-  factory HomeStateModel.fromJson(Map<String, Object?> json) =>
-      _$HomeStateModelFromJson(json);
+  factory HomeStateModel.fromJson(Map<String, Object?> json) => _$HomeStateModelFromJson(json);
 }
 
 @riverpod

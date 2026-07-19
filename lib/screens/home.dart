@@ -12,11 +12,7 @@ class HomeScreen extends ConsumerWidget {
       body: Stack(
         children: [
           Center(child: Text('Home Screen')),
-          Positioned(
-            bottom: 20,
-            left: 20,
-            child: Text('Counter: ${state.counter}'),
-          ),
+          Positioned(bottom: 20, left: 20, child: Text('Counter: ${state.counter}')),
           Positioned(
             bottom: 20,
             right: 20,

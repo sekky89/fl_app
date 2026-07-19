@@ -9,8 +9,7 @@ part of 'home.dart';
 _HomeStateModel _$HomeStateModelFromJson(Map<String, dynamic> json) =>
     _HomeStateModel(counter: (json['counter'] as num?)?.toInt() ?? 0);
 
-Map<String, dynamic> _$HomeStateModelToJson(_HomeStateModel instance) =>
-    <String, dynamic>{'counter': instance.counter};
+Map<String, dynamic> _$HomeStateModelToJson(_HomeStateModel instance) => <String, dynamic>{'counter': instance.counter};
 
 // **************************************************************************
 // RiverpodGenerator
@@ -22,8 +21,7 @@ Map<String, dynamic> _$HomeStateModelToJson(_HomeStateModel instance) =>
 @ProviderFor(HomeState)
 final homeStateProvider = HomeStateProvider._();
 
-final class HomeStateProvider
-    extends $NotifierProvider<HomeState, HomeStateModel> {
+final class HomeStateProvider extends $NotifierProvider<HomeState, HomeStateModel> {
   HomeStateProvider._()
     : super(
         from: null,
@@ -44,10 +42,7 @@ final class HomeStateProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(HomeStateModel value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<HomeStateModel>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<HomeStateModel>(value));
   }
 }
 
@@ -61,12 +56,7 @@ abstract class _$HomeState extends $Notifier<HomeStateModel> {
     final ref = this.ref as $Ref<HomeStateModel, HomeStateModel>;
     final element =
         ref.element
-            as $ClassProviderElement<
-              AnyNotifier<HomeStateModel, HomeStateModel>,
-              HomeStateModel,
-              Object?,
-              Object?
-            >;
+            as $ClassProviderElement<AnyNotifier<HomeStateModel, HomeStateModel>, HomeStateModel, Object?, Object?>;
     element.handleCreate(ref, build);
   }
 }

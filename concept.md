@@ -276,6 +276,10 @@ Native Launch Screen（flutter_native_splash）
 - 閾値を下げる場合は、実機で isolate 起動・データ転送コストを含めて計測する。
 - JSON から OpenAPI 生成モデルへの変換は別の CPU 処理として計測し、必要な場合のみ isolate 化する。
 - タイムアウト、キャンセル、リトライ、認証更新、エラーマッピングの責務を API package 内に集約する。
+- 更新系 API は一律に自動リトライせず、UseCase／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
+- retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
+- 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。
+- online の即時送信と offline queue からの再送で同じ retry policy とエラー分類を利用し、経路によって再試行判断が変わらないようにする。
 
 ## 認証
 
@@ -284,14 +288,44 @@ Native Launch Screen（flutter_native_splash）
 - 認証情報は各プラットフォームの安全なストレージへ保存する。
 - Native と Web の認証フローおよびストレージ差異を View へ漏らさない。
 
+## ローカルデータ管理
+
+- アプリのサンドボックス内に SQLite のローカル DB を組み込み、Dart からの型安全なデータアクセス、schema migration、transaction、監視可能な query には Drift を使用する。
+- 業務画面の入力途中データは原則としてメモリ上の Business flow scope にだけ保持し、業務画面から離れた場合やアプリが終了した場合は破棄する。明示的な一時保存要件が追加された機能だけを例外とする。
+- 画像認識結果は検出時点で業務処理へ渡し、結果そのものや raw image／camera frame は原則として永続化しない。オフライン更新が発生した場合は、認識結果ではなくサーバーへ送信するために必要な更新要求だけをキューへ保存する。
+- Auth0 の token は独自に二重保存せず、Auth0 Credentials Manager に管理を委譲する。Theme、Locale などの小さな非機密設定には Shared Preferences を使用し、重要な業務データの保存には使用しない。
+- 送信キューには一意な operation ID／idempotency key、ユーザー識別子、処理種別、必要最小限の payload、schema version、作成日時、試行回数、次回試行時刻、状態を保持する。token や不要な個人情報は保存しない。
+- 送信キューには操作ごとに選択された retry policy の安定した識別子も保存し、アプリ再起動後の再送でも同じ判断規則を適用する。callback や通信ライブラリ固有の設定値を直接永続化しない。
+- 送信キューの payload に個人情報を含めないことを前提とし、初期実装では DB 自体の追加暗号化を必須としない。保存対象の機密区分が変わった場合は、暗号化と鍵管理を再検討する。
+- Riverpod の UI State や Business flow scope 全体を永続化せず、再送に必要な更新要求だけを Repository／data 層の outbox として保存する。DB table や Drift 固有の型は上位層へ公開しない。
+- 同期基盤は、operation ID ごとの pending、sending、succeeded、failed、cancelled と、未送信件数、最終同期日時、再試行可否を確認できる抽象 interface を提供する。ViewModel はこの interface を介して必要な状態だけを監視する。
+- 同期状態を画面へどのように表示するか、キュー追加時点で楽観的に反映するか、サーバー反映後に完了とするかは各機能の UI／業務要件で決定し、同期基盤から一律の表現を強制しない。
+- 通常操作では利用者による明示的な送信を要求せず、online 状態への復帰を検知して pending 操作を自動送信する。手動送信は failed 操作の再試行など補助的な導線として扱う。
+- 送信成功が確定した操作は outbox から自動削除する。送信に失敗した操作は自動削除せず、operation ID、処理種別、失敗種別、発生日時、再試行可否を状態確認 interface から識別できるようにする。
+- 最大試行回数を超えた操作は自動削除せず failed として保持し、状態確認 interface から手動再送または確認後の破棄を行えるようにする。
+- 通信断、timeout、サーバーの一時障害などの再試行可能なエラーと、validation、権限不足、対象データ消失など再送だけでは解決しない恒久エラーを分類する。恒久エラーは自動再送せず、利用者が判断可能なエラー種別と対処方法を上位層へ公開する。
+- API から取得した読み取りデータは、初期実装では Repository のメモリキャッシュだけに保持し、SQLite へ永続化しない。アプリ終了後のオフライン表示が必要になった場合に、TTL、容量、更新検知、整合性、削除条件を含めて永続キャッシュを再検討する。
+- 初期実装では完全な offline-first framework を導入せず、Drift 上に必要最小限の outbox と同期処理を実装する。読み取りモデル全体のローカル化、双方向同期、複雑な競合解決が必要になった場合は専用基盤を再評価する。
+- Native と Web で同じ Repository interface を維持し、Drift の保存実装と migration を各対象プラットフォームでテストする。Web に必要な SQLite WASM／worker はビルド成果物として明示的に管理する。
+- キューの追加と関連するローカル状態の更新は可能な範囲で同一 transaction とし、アプリ終了やクラッシュによる中途半端な状態を避ける。
+- 未送信キューが残っている状態でユーザーが logout／ユーザー切替を開始した場合は、未送信件数と破棄されることを確認画面に表示し、操作の中止または未送信データを破棄して続行する選択肢を提供する。
+- logout／ユーザー切替を続行する場合は、そのユーザーの未送信キューとユーザー固有 cache を削除してから Login session scope と認証情報を破棄する。未送信データを別ユーザーへ引き継がず、次回ログインまで暗黙に保持しない。
+- outbox を保存する SQLite DB は iCloud Backup／Android Auto Backup の対象外とし、端末移行や再インストール後に古い更新要求を復元・再送しない。各 platform のバックアップ除外設定が有効であることを release build で確認する。
+- outbox の件数／容量上限は通常利用では到達しない十分に大きな値とし、異常な増加や端末容量の圧迫を防ぐ安全弁として設定する。上限到達時に新しい操作を無言で破棄せず、追加失敗を状態確認 interface と UI から識別可能にする。
+- DB の schema migration、保存期間、具体的な容量上限、破損時の復旧、暗号化を別途定義する。
+- OTA patch、Store release、rollback のいずれでも読み書き可能な期間を考慮し、不可逆な schema migration を安易に配信しない。
+
 ## オフライン対応
 
-- 読み取りキャッシュ
-- オフライン中の更新キュー
+- 読み取りデータはメモリキャッシュに限定し、アプリ再起動後のオフライン表示は初期要件に含めない。
+- オフライン中の更新要求はローカル DB の送信キューへ保存し、アプリ終了後も失わない。
+- 通信回復、次回起動、foreground 復帰を契機にキューを自動送信し、通常は利用者へ明示的な送信操作を要求しない。アプリが終了している間の background 実行は OS の制約により保証せず、導入する場合も補助的な best effort とする。
+- 再送は指数 backoff、最大試行回数、再試行可能なエラーの分類を持ち、サーバー側の idempotency key と組み合わせて二重更新を防止する。
+- 最大試行回数を超えた操作は failed として保持し、手動再送または確認後の破棄を可能にする。
 - 再接続検知と同期再開
-- 楽観的更新の採否
-- 競合解決方針
-- キャッシュ有効期限
+- 楽観的更新の採否と同期状態の表示方法は機能ごとに定義する。
+- オフライン中にサーバー側の対象データが更新された場合は、version／ETag 等による不一致をサーバーで検出し、端末側から自動的な last-write-wins で上書きしない。競合した操作は failed として保持し、最新データを取得した上で利用者が内容を再確認して再実行する。
+- 永続的な読み取りキャッシュの有効期限は、導入時に別途定義する。
 - ローカル DB のスキーママイグレーション
 - 機密データの暗号化とログ出力制限
 
@@ -406,7 +440,28 @@ Native Launch Screen（flutter_native_splash）
 - ViewModel、UseCase、Repository の unit test
 - 主要画面と状態遷移の widget test
 - API、認証、画像認識スタブの contract test
-- iOS／Android 実機での integration test
+- 再現可能な E2E／integration test には Patrol を使用し、iOS／Android の権限、認証 WebView、通知、background 復帰などのネイティブ連携を検証する。
+- 開発中の AI エージェントによる探索、smoke test、画面操作、スクリーンショット、ログ確認には Marionette／Marionette MCP を使用する。
+- Patrol テストの実行、監視、スクリーンショット、native tree の確認を AI エージェントから行うため、Patrol MCP も利用する。
+- `marionette_mcp` と `patrol_mcp` はアプリの依存へ含めず、利用する開発者が各自の環境へ global に導入し、使用する AI ツールへ MCP server として登録する。
+- Marionette MCP の実行結果だけを品質ゲートとせず、継続的に保証する重要フローは Patrol のテストとしてコード化する。
+- MarionetteBinding と Patrol／integration test の Binding は同一プロセスで併用せず、アプリ構築処理を共通化した上で起動経路を分離する。
+- 自動操作の対象となる主要な画面、入力欄、ボタンなどのアクション要素と、業務上重要な状態・表示領域には、安定した Key と Semantics.identifier を明示的に付与する。Key から Semantics.identifier への自動変換は前提としない。
+- Semantics.identifier は表示内容や状態によって変化させず、非局在化・非機密の固定値とする。個人情報、認証情報、画像認識結果などの動的な業務データを識別子へ含めない。
+- 動的な表示内容は固定の Semantics.identifier と Semantics.label／value を組み合わせて表現する。checked、selected、enabled などの標準プロパティも使用し、画面読み上げと自動テストの双方から状態を確認できるようにする。
+- Semantics.liveRegion は、画像認識完了やエラーなど利用者へ通知すべき意味のある状態遷移に限定する。音声の再生位置、タイマー、カメラ解析途中の値など、頻繁に更新される情報へ無条件には適用しない。
+- 共有 Widget は必要に応じて automation ID を受け取り、内部で Key と Semantics.identifier の両方へ反映できる構成とする。標準 Widget が持つロール、操作、読み上げ情報を維持し、自動操作を表示文言や座標へ過度に依存させない。
+- 装飾目的だけの要素には識別子を付与せず、主要画面の widget test で重要な識別子の存在と重複がないことを検証する。
+- 自動テストから検証可能にする範囲は、主要操作、重要な表示結果、現在の画面、非同期処理の状態、エラー状態を基本とする。細かなレイアウト、装飾、内部の途中計算値まで Semantics で公開しない。
+- 主要画面には画面を一意に識別できる固定の識別子を設け、画面遷移、ダイアログの表示・終了、ローディング表示の終了、要素の非表示・非活性も検証可能にする。
+- 非同期処理は固定時間の待機へ依存せず、idle、loading、processing、completed、failed、cancelled などの有限な状態を Semantics.value 等から待機・検証できる構成とする。
+- バリデーション、通信失敗、認証期限切れ、権限拒否などのエラーは、ローカライズされた表示文言だけに依存せず、種類を安定して判別可能にする。
+- 保存、送信、ログアウト、スキャン確定などの副作用は、画面上の結果に加えて unit test／integration test で Repository や API への要求を検証する。権限ダイアログ、WebView、background 復帰、カメラ、音声割り込みなどのネイティブ連携は Patrol で検証する。
+- Semantics の付与漏れはレビューだけに依存せず、共有 Widget の API 制約、Analyzer Plugin、widget test の順で可能な限り機械的に検出する。
+- 主要な操作用共有 Widget と動的表示用共有 Widget は automation ID を必須引数とし、コンパイル時に指定漏れを防ぐ。識別子は型付きの共通カタログから選択し、画面ごとの文字列リテラルや動的生成を避ける。
+- Dart の公式 Analyzer Plugin をプロジェクト内で管理し、UI 層からの未許可な生の操作 Widget の使用、automation ID の欠落、識別子への文字列補間などを検出対象とする。例外を認める場合は ignore と理由をコード上へ明記する。
+- Analyzer だけでは判断できない識別子の重複、実際の Semantics tree への反映、重要な状態の存在は widget test で検証し、`flutter analyze` とテストを pre-push／CI の品質ゲートに含める。
+- Review Skill には、新規画面の画面識別子、主要操作、重要な表示値、非同期状態、エラー状態の網羅と、lint 抑制理由の妥当性を確認するチェックリストを持たせる。Review Skill は機械検査を補完するものとし、唯一の品質ゲートにはしない。
 - Web build と主要画面の smoke test
 - オフライン、復帰、認証期限切れ、強制更新、OTA patch 適用のシナリオテスト
 - Flutter DevTools と実機プロファイルによるフレーム落ち、メモリ、起動時間の継続計測

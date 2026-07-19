@@ -15,9 +15,7 @@ class _AppState extends ConsumerState<App> {
     final router = ref.watch(routerProvider);
     return MaterialApp.router(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-      ),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
       routerConfig: router,
     );
   }
