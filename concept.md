@@ -31,7 +31,7 @@
 - Flutter の flavor を利用し、最低限 `dev`、`stg`、`prod` を提供する。
 - 環境は将来の追加・削除を前提とし、環境名をアプリコードや CI/CD の条件分岐へ散在させない。環境定義と Store 配布先の対応を一元管理する。
 - iOS は Scheme／Build Configuration、Android は product flavor を環境定義と対応させる。
-- 各環境で、bundle identifier／application ID、表示名、アイコン、API endpoint、認証設定、Deep Link、ログ・監視設定を分離できる構成とする。
+- 各環境で、bundle identifier／application ID、表示名、アイコン、API endpoint、認証設定、認証callback URL、ログ・監視設定を分離できる構成とする。
 - 同一端末へ複数環境をインストールできるよう、少なくとも非本番環境と本番環境の application ID を分ける。
 - ビルド時に対象 flavor を必須指定し、指定漏れによって誤った環境へ接続しないようにする。
 - `prod` の値を暗黙のデフォルトとして扱わず、環境と配布先の組み合わせをビルド前に検証する。
@@ -43,7 +43,8 @@
 - シークレットの実体、平文の `.env`、署名鍵、Store API key、サービスアカウント鍵をリポジトリへコミットしない。
 - ローカル開発と GitHub Actions の双方で、同じ名前と解決規則を用いて必要な値を実行時またはビルド時に注入する。
 - 値の必須チェックをビルド開始前に行い、不足、空文字、対象環境との不一致がある場合はfail-fastする。
-- ログ、CI出力、ビルド成果物へシークレットを出力しない。必要な一時ファイルはジョブ終了時に破棄する。
+- debug実行ではAPI通信やSDK挙動の確認を優先し、Talkerのconsole／in-memory historyへ認証header、token、request／response payload等のシークレットが出ることを許容する。debug logは機密な開発データとして扱い、共有、export、問い合わせ添付、外部サービスへの送信を行わない。
+- CIのdebug testはstub／fixtureと非機密のtest dataを使用し、実際のtokenや機密payloadをTalkerへ流すcredential付きシナリオを通常のCIで実行しない。CI出力、test成果物、profile／release log、Crashlytics等の外部telemetry、ビルド成果物へシークレットを出力しない。必要な一時ファイルはジョブ終了時に破棄する。
 - モバイルアプリへ埋め込まれた値は利用者が解析できるため、クライアントシークレットとして扱わない。秘匿が必要な資格情報や認可判断はバックエンド側へ保持する。
 - シークレットの保管先、アクセス権、ローテーション、失効手順、緊急時対応の詳細は別途定義する。
 
@@ -210,6 +211,7 @@
 - 送信前のclient validationまたはserver validationでerrorとなった場合は、field errorとform errorを表示し、画面上で最初のerror項目までscrollしてfocusする。折りたたみ、tab、子画面内の項目は必要な領域を開いてから移動し、focus不能なerrorはform error summaryから特定可能にする。
 - `isDirty`は初期値または直近の送信成功値と現在の正規化済みvalueを比較して判定する。送信成功時は現在値を新しいbaselineとしてdirtyを解除し、単なるfocus／blurや表示formatの差だけでdirtyにしない。
 - dirtyなformから離脱する場合は確認Dialogを表示し、編集を継続するか入力途中データを破棄して遷移するかを選択させる。AppBar back、Android system back、iOS back gesture、Routerによるpopを同じ`PopScope`方針で扱い、送信成功後または明示的な破棄後はDialogを表示しない。
+- dirty離脱Dialogは利用者が開始した通常の離脱操作を対象とする。認証期限切れ、強制更新、致命的なsession破棄、OSによるprocess終了では遷移を阻害せず、既定方針どおり入力途中データを破棄する。
 - 入力途中データはPage／Business flow scopeの既存方針どおり永続化せず、破棄を選択した場合またはscope終了時に消去する。アプリ終了やOSによるprocess終了後の復元は行わない。
 - unit testではfield単位、cross-field、dirty、submissionの状態遷移を検証し、widget testでは入力中error、二重送信抑止、最初のerrorへのscroll／focus、dirty離脱Dialogを検証する。
 
@@ -272,7 +274,7 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 ### 寿命
 
-- providerの論理的な寿命を、App session、Login session、Business flow、Pageの4段階に分ける。
+- providerの論理的な寿命を、App scope、Login session scope、Business flow（Tree）scope、Page scopeの4段階に分ける。
 - App scopeには、環境設定、Router、認証Repository、HTTP client、DB、監視、SDK基盤など、未ログイン時を含めアプリ全体で共有する依存を置く。
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
 - Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
@@ -328,8 +330,8 @@ Native Launch Screen（flutter_native_splash）
 └── App scope
     ├── Splash／Bootstrap
     ├── Login
+    ├── Session loading
     └── Login session scope
-        ├── Session loading
         └── Menu
             └── Business flow scope
                 ├── Business root page scope
@@ -383,6 +385,7 @@ Native Launch Screen（flutter_native_splash）
 - 離脱確認、処理中のBack抑止、カメラ／音声等の停止は各画面またはBusiness flowの要件として定義し、動的route設定から任意の処理を実行させない。
 - 動的route graphは通常のPageと必要なfullscreen dialogを対象とする。一般的なDialog／BottomSheet／Snackbar／Loadingはrouteとして動的定義せず、design systemと各画面の`AppPageFrame`／`UiEffect`で管理する。
 - 初期実装のクライアント側制御は、ロードデータに基づくメニューおよび route の表示・非表示までとし、詳細なクライアント認可モデルは設けない。
+- メニュー／routeの非表示はUX上の制御でありsecurity boundaryとはしない。APIの認証・認可はバックエンドで常に検証し、非表示routeへ到達できないことだけを権限保証として扱わない。
 - Deep Link／Universal Link／App Link から業務ルートへ直接遷移する機能は初期検討対象外とする。
 
 ## データモデルとコード生成
@@ -415,7 +418,7 @@ Native Launch Screen（flutter_native_splash）
 - Native releaseのクラッシュ／非fatal例外／ANRの一次解析基盤としてFirebase Crashlyticsを採用する。AndroidはGoogle Play ConsoleのAndroid Vitals、iOSはApp Store Connect／Xcodeのクラッシュ・ハング情報を併用し、SDK初期化前やplatform固有の問題を補完する。
 - `FlutterError.onError` と `PlatformDispatcher.instance.onError` をbootstrapで設定し、Flutter framework内の未処理例外と非同期の未処理例外を自動収集する。開発中の例外表示を失わず、debugではconsole、releaseではCrashlyticsへ適切に転送する。
 - アプリ固有のlogger／telemetry interfaceを定義し、debug consoleとCrashlyticsの実装を差し替え可能にする。ViewModel、Repository、routing、outboxから特定ベンダーのSDKを直接呼び出さない。
-- 開発中の診断ログ基盤にはTalkerを採用する。`kDebugMode`によるコンパイル時分岐の内側でのみ初期化し、releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
+- 開発中の診断ログ基盤にはTalkerを採用し、`kDebugMode`のときだけ初期化する。追加の診断flagは設けず、profile／releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
 - Talker導入後に一度だけrelease buildのsize analysisと成果物を確認し、Talkerの到達可能codeやnative pluginが含まれないことを検証する。仕組みを確認した後はpackage構成や初期化条件を変更しない限り、毎回のCI gateにはしない。
 - RiverpodはTalkerの`ProviderObserver`連携によりproviderの生成、更新、破棄、失敗とstate／errorの実値をdebugで自動記録する。既定では全providerを対象とし、実測でログ量または性能上の問題が確認された高頻度providerだけを例外的にfilterする。
 - Routerは`NavigatorObserver`でpush／popを自動記録する。ログ対象は固定のroute ID／screen IDに限定し、route arguments、location、path parameter、query parameterを記録しない。
@@ -428,8 +431,8 @@ Native Launch Screen（flutter_native_splash）
 - アプリが生成するbackground isolateは共通runner経由で起動し、operation名を付けて例外を親isolateのloggerへ転送してからrethrowする。SDKやpackageが内部生成するisolateはFuture／callbackへ返るerrorを各adapter境界で記録し、長寿命isolateを直接生成する場合はerror portも接続する。
 - debugでは利用SDKが提供するnative loggingを有効にし、iOSはXcode Console／Console.app、AndroidはLogcatで確認可能にする。SDKがlog callbackを提供する場合はTalkerへ中継し、アプリ独自のSwift／Kotlin処理は共通MethodChannel／EventChannel adapterからlevel、category、messageを送る。OSや第三者SDKのnative log全体を無理に横取りせず、callbackを提供しないものはplatform consoleを一次情報とする。
 - crash reportには、flavor、アプリversion／build number、Flutter version、OTA release／patch、route ID、screen ID、route config version、flow instance ID、operation ID、error分類等の非機密contextをcustom key／breadcrumbとして付与する。
-- debugのTalkerログは認証情報、API payload、画像認識値等を含み得る機密な開発データとして扱い、開発端末内のconsoleとin-memory historyに限定する。CI log、テスト成果物、ファイルexport、問い合わせ添付、外部ログサービスへ自動転送しない。
-- releaseのCrashlytics／platform telemetryにはtoken、認証情報、個人情報、画像認識値、raw image、API payload、任意のpath／query parameterを送らない。識別子を付与する場合も個人を特定しない安定した技術識別子に限定する。
+- debugのTalkerログは認証情報、API payload、画像認識値等を含み得る機密な開発データとして扱い、consoleとin-memory historyに限定する。ファイルexport、問い合わせ添付、外部ログサービスへ自動転送しない。CIではTalker自体を別flagで切り替えず、機密データを使用しないtest構成によってCI logへの流出を防ぐ。
+- releaseのCrashlytics／platform telemetryにはtoken、認証情報、個人情報、画像認識値、raw image、API payload、任意のpath／query parameterを送らない。自動収集する例外messageやDio errorにもこれらが含まれ得るため、release adapterで送信対象のerror型、reason、custom keyを安全な値へ正規化する。識別子を付与する場合も個人を特定しない安定した技術識別子に限定する。
 - releaseではすべてのdebug logを外部送信せず、重要な状態遷移、warning、error、crash解析に必要な直近breadcrumbだけを保持する。ログ量、重複、samplingを制御し、ログ送信失敗によって業務処理を失敗させない。
 - CrashlyticsはflavorごとのFirebase project／設定ファイルを用意した時点で`AppLogger`のrelease adapterとして接続し、`FlutterError.onError`をfatal、`PlatformDispatcher.instance.onError`をfatal、捕捉済みの回復可能な例外をnon-fatalとして記録する。同一例外の重複送信を避け、初期化失敗時はNo-opへ縮退する。
 - Firebase Analyticsによる自動breadcrumbは利用目的、収集データ、同意要件を確認してから追加し、Crashlytics導入の必須条件とはしない。初期実装ではアプリ固有loggerから必要最小限のbreadcrumbを明示的に記録する。
@@ -449,12 +452,12 @@ Native Launch Screen（flutter_native_splash）
 - アプリのサンドボックス内に SQLite のローカル DB を組み込み、Dart からの型安全なデータアクセス、schema migration、transaction、監視可能な query には Drift を使用する。
 - 業務画面の入力途中データは原則としてメモリ上の Business flow scope にだけ保持し、業務画面から離れた場合やアプリが終了した場合は破棄する。明示的な一時保存要件が追加された機能だけを例外とする。
 - 画像認識結果は検出時点で業務処理へ渡し、結果そのものや raw image／camera frame は原則として永続化しない。オフライン更新が発生した場合は、認識結果ではなくサーバーへ送信するために必要な更新要求だけをキューへ保存する。
-- Auth0 の token は独自に二重保存せず、Auth0 Credentials Manager に管理を委譲する。Theme、Locale などの小さな非機密設定には Shared Preferences を使用し、重要な業務データの保存には使用しない。
+- Auth0のtokenは独自に二重保存せず、Auth0 Credentials Managerに管理を委譲する。Themeなどの小さな非機密設定にはShared Preferencesを使用し、重要な業務データの保存には使用しない。初期実装のlocaleは端末設定へ追従するため独自に保存しない。
 - 送信キューには一意な operation ID／idempotency key、ユーザー識別子、処理種別、必要最小限の payload、schema version、作成日時、試行回数、次回試行時刻、状態を保持する。token や不要な個人情報は保存しない。
 - 送信キューには操作ごとに選択された retry policy の安定した識別子も保存し、アプリ再起動後の再送でも同じ判断規則を適用する。callback や通信ライブラリ固有の設定値を直接永続化しない。
 - 送信キューの payload に個人情報を含めないことを前提とし、初期実装では DB 自体の追加暗号化を必須としない。保存対象の機密区分が変わった場合は、暗号化と鍵管理を再検討する。
 - Riverpod の UI State や Business flow scope 全体を永続化せず、再送に必要な更新要求だけを Repository／data 層の outbox として保存する。DB table や Drift 固有の型は上位層へ公開しない。
-- 同期基盤は、operation ID ごとの pending、sending、succeeded、failed、cancelled と、未送信件数、最終同期日時、再試行可否を確認できる抽象 interface を提供する。ViewModel はこの interface を介して必要な状態だけを監視する。
+- 同期基盤は、operation IDごとのpending、sending、failed、cancelledと、未送信件数、最終同期日時、再試行可否を確認できる抽象interfaceを提供する。送信成功はeventとして通知した後にoutbox recordを削除し、永続状態としてsucceededを保持しない。ViewModelはこのinterfaceを介して必要な状態だけを監視する。
 - 同期状態を画面へどのように表示するか、キュー追加時点で楽観的に反映するか、サーバー反映後に完了とするかは各機能の UI／業務要件で決定し、同期基盤から一律の表現を強制しない。
 - 通常操作では利用者による明示的な送信を要求せず、online 状態への復帰を検知して pending 操作を自動送信する。手動送信は failed 操作の再試行など補助的な導線として扱う。
 - 送信成功が確定した操作は outbox から自動削除する。送信に失敗した操作は自動削除せず、operation ID、処理種別、失敗種別、発生日時、再試行可否を状態確認 interface から識別できるようにする。
@@ -474,16 +477,13 @@ Native Launch Screen（flutter_native_splash）
 ## オフライン対応
 
 - 読み取りデータはメモリキャッシュに限定し、アプリ再起動後のオフライン表示は初期要件に含めない。
-- オフライン中の更新要求はローカル DB の送信キューへ保存し、アプリ終了後も失わない。
-- 通信回復、次回起動、foreground 復帰を契機にキューを自動送信し、通常は利用者へ明示的な送信操作を要求しない。アプリが終了している間の background 実行は OS の制約により保証せず、導入する場合も補助的な best effort とする。
-- 再送は指数 backoff、最大試行回数、再試行可能なエラーの分類を持ち、サーバー側の idempotency key と組み合わせて二重更新を防止する。
-- 最大試行回数を超えた操作は failed として保持し、手動再送または確認後の破棄を可能にする。
-- 再接続検知と同期再開
-- 楽観的更新の採否と同期状態の表示方法は機能ごとに定義する。
-- オフライン中にサーバー側の対象データが更新された場合は、version／ETag 等による不一致をサーバーで検出し、端末側から自動的な last-write-wins で上書きしない。競合した操作は failed として保持し、最新データを取得した上で利用者が内容を再確認して再実行する。
-- 永続的な読み取りキャッシュの有効期限は、導入時に別途定義する。
-- ローカル DB のスキーママイグレーション
-- 機密データの暗号化とログ出力制限
+- オフライン中の更新要求は「ローカルデータ管理」で定義したoutboxへ保存し、アプリ終了後も失わない。保存形式、状態、retry policy、削除、logout、容量上限、backup除外は同節をsource of truthとし、この節で別仕様を重複定義しない。
+- 通信回復、次回起動、foreground復帰を契機にキューを自動送信し、通常は利用者へ明示的な送信操作を要求しない。アプリが終了している間のbackground実行はOSの制約により保証せず、導入する場合も補助的なbest effortとする。
+- platformの接続状態通知は同期再開の契機として利用できるが、実際にAPIへ到達可能であることの保証には使用しない。online／offlineとretry可否の最終判断はHTTP requestの結果、timeout、server responseに基づく。
+- 再送はonlineの即時送信と同じ型付きretry policy、指数backoff、最大試行回数、error分類を使用し、server側のidempotency keyと組み合わせて二重更新を防止する。最大試行回数を超えた操作はfailedとして保持し、手動再送または確認後の破棄を可能にする。
+- 楽観的更新の採否と同期状態の表示方法は機能ごとに定義する。送信キューへ保存できたこととserverで更新が確定したことを同一の成功状態として扱わない。
+- オフライン中にserver側の対象データが更新された場合は、version／ETag等による不一致をserverで検出し、端末側から自動的なlast-write-winsで上書きしない。競合した操作はfailedとして保持し、最新データを取得した上で利用者が内容を再確認して再実行する。
+- 永続的な読み取りcacheを将来導入する場合は、TTL、容量、locale／ユーザー分離、更新検知、schema migration、暗号化、破損時の復旧を別途定義する。
 
 オフライン対応は「画面を表示できる」だけではなく、各機能について読み取り、更新、同期、競合時の期待動作を定義してテストする。
 
