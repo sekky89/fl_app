@@ -26,12 +26,14 @@ migrate_working_dir/
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-/coverage/
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+/apps/*/pubspec.lock
+/packages/*/pubspec.lock
 
 # Symbolication related
 app.*.symbols
@@ -39,7 +41,17 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# Android and Kotlin build outputs outside the regular build directory
+**/.gradle/
+**/.kotlin/
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+
+# Local developer configuration and secrets
+.mise.local.toml
+mise.local.toml
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
