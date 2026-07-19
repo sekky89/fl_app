@@ -1,8 +1,14 @@
 default_provider = "local"
+env = "exec"
 
 [providers.local]
 type = "plain"
 
-[secrets]
+[profiles.dev.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-jmspgehlzf4atvpg.us.auth0.com" }
 
+[profiles.stg.secrets]
+AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
+
+[profiles.prod.secrets]
+AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }

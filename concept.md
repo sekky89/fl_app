@@ -47,6 +47,75 @@
   - `image_recognition`: 画像認識インターフェースとスタブ
 - 過度な細分化は避け、独立した責務、テスト境界または再利用性がある単位だけを package 化する。
 
+### 推奨ディレクトリ構造
+
+中〜大規模化した段階では、実行可能アプリと再利用 package を分離した以下の構成を基本とする。現在のルートアプリは、monorepo 化のタイミングで `apps/business_app` 相当へ移動する。
+
+```text
+.
+├── apps/
+│   └── business_app/
+│       ├── lib/
+│       │   ├── bootstrap/
+│       │   │   ├── bootstrap.dart
+│       │   │   └── app_config.dart
+│       │   ├── app/
+│       │   │   ├── app.dart
+│       │   │   └── providers/
+│       │   ├── config/
+│       │   ├── routing/
+│       │   ├── ui/
+│       │   │   ├── core/
+│       │   │   │   ├── ui/
+│       │   │   │   └── themes/
+│       │   │   ├── splash/
+│       │   │   │   ├── view_models/
+│       │   │   │   └── widgets/
+│       │   │   ├── login/
+│       │   │   │   ├── view_models/
+│       │   │   │   └── widgets/
+│       │   │   ├── menu/
+│       │   │   │   ├── view_models/
+│       │   │   │   └── widgets/
+│       │   │   └── sample_feature/
+│       │   │       ├── view_models/
+│       │   │       └── widgets/
+│       │   ├── domain/
+│       │   │   ├── models/
+│       │   │   └── use_cases/
+│       │   └── data/
+│       │       ├── repositories/
+│       │       ├── services/
+│       │       └── models/
+│       ├── test/
+│       └── integration_test/
+├── packages/
+│   ├── app_core/
+│   ├── api_client/
+│   ├── auth/
+│   ├── design_system/
+│   └── image_recognition/
+├── tooling/
+├── pubspec.yaml
+├── mise.toml
+└── fnox.toml
+```
+
+- `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
+- `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。業務機能は置かない。
+- `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
+- `routing`: route定義、redirect、ShellRoute、routeごとのscope wrapperを配置する。
+- `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
+- `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
+- `domain`: 複数ViewModel／Repositoryから利用する業務モデルと、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
+- `data`: Repository、Service、API DTOなどを種類単位で配置する。Repositoryはsource of truth、Serviceは外部システムとの接続を担当する。
+- `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
+- `tooling`: コード生成、検証、CI補助など、アプリ本体へ含めないスクリプトや設定を配置する。
+- UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
+- 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
+- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。
+- `utils`、`helpers`、`common`のような所有者不明の大規模ディレクトリを作らず、責務と利用範囲が分かる場所へ配置する。
+
 ## アーキテクチャ
 
 - MVVM を採用する。
@@ -58,7 +127,7 @@
 - Riverpod と `riverpod_generator` を利用する。
 - ViewModel は `Notifier`／`AsyncNotifier` を基本とし、画面の状態を不変な State として公開する。
 - 永続化すべき状態や業務状態を Widget 内へ保持しない。
-- ディレクトリ構成は feature-first とし、各 feature 内で View、ViewModel、State を近接させる。
+- ディレクトリ構成はFlutter公式の例に合わせ、`ui`をfeature単位、`data`／`domain`を責務・型単位で整理するハイブリッド構成とする。
 
 ## UI と状態管理
 
@@ -75,6 +144,120 @@
 - 大規模リストには `ListView.builder`、`SliverList.builder`、`SliverGrid.builder` などの遅延生成を利用する。
 - `SliverToBoxAdapter` 内に大規模な `Column` を配置するなど、仮想化を失う構成を避ける。
 - パフォーマンス判断は Stateless／Stateful の種別だけで行わず、Flutter DevTools の frame chart と rebuild 情報で計測する。
+
+## 共有Widgetの扱い
+
+Widgetは最初から共通化せず、最も狭い利用範囲で所有する。配置先は次の順序で判断する。
+
+1. 1画面だけで使用する場合はPageと同じfeatureの `ui/<feature>/widgets` に置く。
+2. 同じfeature内の複数画面で使用する場合も、そのfeature内に留める。
+3. 複数featureで使用するアプリ固有の複合Widgetは、アプリの `ui/core/ui` へ昇格する。
+4. 業務概念に依存せず、見た目・操作・アクセシビリティを標準化するWidgetは `design_system` packageへ昇格する。
+
+`design_system` には以下を含める。
+
+- Color、Typography、Spacing、Radius、Elevationなどのdesign token
+- Theme／ThemeExtension
+- Button、TextField、Dialog、Loading、Empty Stateなど、業務知識を持たないUI primitive
+- 一貫したタップ領域、Semantics、エラー表示、disabled／loading状態
+
+`design_system` には以下を含めない。
+
+- Repository、API client、認証、画像認識SDKへの依存
+- Riverpod providerや特定ViewModelの直接参照
+- 注文、商品、ユーザー権限など特定featureの業務判断
+- 特定画面の遷移や副作用
+
+- 共有Widgetは値とcallbackを引数で受けるpresentational componentを基本とし、providerを直接watchするcontainer Widgetと分離する。
+- アプリ固有の複合WidgetではRiverpod利用を許容するが、provider依存を公開APIから判別できる命名・配置とし、再利用可能な見た目部分は分離する。
+- 2箇所で似ているだけでは即座に共通化せず、責務、状態、変更理由が同じ場合に昇格する。異なるfeature都合の条件分岐が増えた場合はfeature側へ戻す。
+- 共有WidgetのAPIへ多数のboolean flagを追加して画面差を吸収しない。variantを型で表すか、composition、slot、builder、個別Widgetへの分割を検討する。
+- `BuildContext` や `WidgetRef` をサービス層へ渡さず、UIイベントをViewModelのメソッドまたはcallbackへ変換する。
+- design tokenを経由せず画面ごとに色、余白、文字サイズを直接指定することを避ける。
+- `design_system` の主要Widgetには、通常、loading、disabled、error、長文、大きな文字サイズなどのwidget testを用意する。
+
+## Providerのスコープ設計
+
+### 基本方針
+
+- アプリ起動時にroot `ProviderScope`を1つ構築し、App scopeとしてアプリ終了まで維持する。
+- `ProviderContainer`を直接作るのは、unit test、Dart-only entrypoint、UIツリーから独立した処理など、状態コンテナを分離する明確な理由がある場合に限定する。
+- Routerは画面階層からRiverpodのscopeを自動生成しない。route subtreeとproviderの寿命を対応させる箇所には、scope wrapperとoverrideを明示的に配置する。
+- nested `ProviderScope`を置くだけでは、すべてのproviderが自動的に別インスタンスになるわけではない。subtree固有の状態はscoped providerとして定義し、その境界でoverrideする。
+- provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
+- `app/providers`には、環境設定、事前初期化済みSDK、package実装の結線など、composition rootとして必要なproviderだけを置く。
+- ViewModel providerは対応するfeatureの `ui/<feature>/view_models`、Repository providerはdata境界、外部SDK providerは所有packageへ配置する。
+
+### 寿命
+
+- providerの論理的な寿命を、App、Login session、Business flow、Pageの4段階に分ける。
+- App scopeには、環境設定、Router、認証Repository、HTTP client、DB、監視、SDK基盤など、未ログイン時を含めアプリ全体で共有する依存を置く。
+- Login session scopeはログイン成功後に生成し、current user、権限、メニュー、ユーザー依存cacheなどを保持する。logout時にscope全体を破棄する。
+- Business flow scopeはメニューから各業務へ入った時に生成し、その業務配下の小画面間で共有する入力途中データ、選択、スキャン結果、処理状態を保持する。メニューへ戻った時に破棄する。
+- Page scopeは各route pageの表示時に生成し、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態などを保持する。pageをpopした時に破棄する。
+- `@riverpod`／code generationのauto-disposeをPage scopeの短命な状態の既定とする。ただし、Navigatorが背面pageを保持するかどうかだけに業務状態の寿命を依存させない。
+- 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。
+- `@Riverpod(keepAlive: true)` は、対応するscopeが存在する間は維持する根拠がある状態に限定する。scope自体が破棄された場合はkeepAliveでも破棄される。
+- APIレスポンスの一時cacheは無条件にkeepAliveにせず、Repository側のcache方針、`ref.keepAlive()`、明示的な有効期限のいずれかで寿命を定義する。
+- Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
+- logout時はLogin session scopeを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。rootに残る認証Repository内のtokenも明示的に消去する。
+
+### Scopeとoverride
+
+- flavor、テスト、スタブ、Fake、事前初期化済み依存の差し替えにはroot `ProviderScope.overrides`を使用する。
+- Login session、Business flowなどroute subtreeと寿命が一致する状態は、`ShellRoute`等の親routeが構築するnested `ProviderScope`で保持する。
+- Business flowのscope wrapperは、業務IDまたはflow instance IDをoverrideし、それに依存するViewModelを同じscopeで生成する。子routeへ遷移しても親Shellが存在する間は状態を保持する。
+- Page scopeは原則としてpage内でwatchするauto-dispose providerで表現する。同じpageを複数積む場合や明確な一括破棄境界が必要な場合は、page instance ID付きproviderまたはpage固有のnested `ProviderScope`を使用する。
+- entity IDや検索条件を渡すだけの用途では、nested scopeより引数付きproviderを優先する。
+- scoped providerを導入する場合は `dependencies` を明示し、依存するproviderまで含めたscope境界を設計・テストする。
+- Dialog／Overlay／Router shellをまたぐときに、意図した`ProviderScope`が継承されるかをwidget testで確認する。
+- provider overrideをサービスロケータのように各画面へ多用せず、環境差、テスト差、明確なsubtree差に用途を限定する。
+- Riverpod 3では非表示Widgetのlistenerが`TickerMode`に基づいてpauseされる。pause／resumeは処理負荷の制御として利用し、業務データを保持する保証は明示したscope寿命で与える。
+
+### Viewからの利用
+
+- 描画に必要な状態は `ref.watch`、イベントハンドラからの命令は `ref.read(provider.notifier)`、SnackBarや画面遷移など一度限りのUI副作用は `ref.listen` を基本とする。
+- `build`中にAPI呼び出し、provider更新、画面遷移を直接実行しない。
+- 画面全体で大きなStateをwatchせず、`select`、局所的なConsumer、Widget分割によって更新範囲を限定する。
+- ViewModel同士を相互参照させない。共有処理はRepository／UseCaseへ移し、必要な一方向の依存だけをproviderで表現する。
+- providerの状態遷移は `ProviderObserver` で観測可能にするが、token、個人情報、認識したraw dataなどをログへ出さない。
+
+### テスト
+
+- unit testごとに独立した`ProviderContainer`を作成し、test終了時にdisposeする。
+- Repository、clock、UUID、環境設定、外部SDKはprovider override可能な境界として定義する。
+- ViewModel testではloading、成功、業務エラー、通信エラー、cancel、invalidate／再取得を検証する。
+- providerの配置ではなく、公開する状態と依存関係をcontractとしてテストし、内部実装の過度なmockを避ける。
+
+## 起動・認証・画面遷移
+
+起動時の画面とscopeは以下の順序を基本とする。
+
+```text
+Native Launch Screen（flutter_native_splash）
+└── App scope
+    ├── Splash／Bootstrap
+    ├── Login
+    └── Login session scope
+        ├── Session loading
+        └── Menu
+            └── Business flow scope
+                ├── Business root page scope
+                └── Child page scope
+```
+
+- `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
+- `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
+- Native Launch Screenの直後にFlutterのSplash／Bootstrap画面を表示し、環境設定、ローカルDB、認証セッション復元、最低限必要なSDKの初期化を非同期で行う。
+- Native Launch ScreenとFlutter Splashの背景色、ロゴ位置を合わせ、切り替え時の白画面や視覚的なjumpを抑える。
+- `dev`、`stg`、`prod`ごとに `flutter_native_splash-<flavor>.yaml` を用意し、`dart run flutter_native_splash:create --all-flavors`で生成する。ロゴ、背景色、Android 12以降の設定を各flavorで明示する。
+- Splash完了後、認証セッションがなければLogin、復元できればSession loadingへ遷移する。
+- Login成功後はSession loadingでユーザー情報、権限、メニュー定義などを取得し、Login session scopeを構築してからMenuを表示する。
+- Splash、Login、Session loadingから次画面への遷移はreplace／redirectとして扱い、システムbackで過去の起動画面へ戻らないようにする。
+- 認証期限切れまたはlogout時はBusiness flowとLogin session scopeを破棄し、Loginへredirectする。
+- Menuから業務画面へ入るroute subtreeは `ShellRoute`を基本とし、親にBusiness flow scopeを配置する。小画面へのpush中も親Shellを保持する。
+- BottomNavigationBarなど複数branchのNavigator stackを保持する要件がある場合のみ `StatefulShellRoute`を使用する。
+- 初期化失敗時は無限Splashにせず、再試行可能なエラー状態、オフライン継続可否、致命的エラーの終了導線を定義する。
 
 ## データモデルとコード生成
 

@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#EAF8EF"
+  color_dark: "#092A18"
+  image: assets/splash/splash-prod.png
+  image_dark: assets/splash/splash-prod.png
+  android: true
+  ios: true
+  web: true
+  android_12:
+    color: "#EAF8EF"
+    color_dark: "#092A18"
+    image: assets/splash/splash-prod.png
+    image_dark: assets/splash/splash-prod.png
