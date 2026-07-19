@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+
+import '../foundations/app_tokens.dart';
+import 'app_button.dart';
+
+enum AppStateCardVariant { empty, error }
+
+/// A non-blocking empty or error state suitable for lists and content areas.
+class AppStateCard extends StatelessWidget {
+  const AppStateCard({
+    required this.automationId,
+    required this.variant,
+    required this.title,
+    this.message,
+    this.actionLabel,
+    this.onAction,
+    this.icon,
+    super.key,
+  }) : assert(
+         (actionLabel == null) == (onAction == null),
+         'actionLabel and onAction must either both be provided or both be omitted.',
+       );
+
+  final String automationId;
+  final AppStateCardVariant variant;
+  final String title;
+  final String? message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isError = variant == AppStateCardVariant.error;
+    final foreground = isError
+        ? colorScheme.onErrorContainer
+        : colorScheme.onSurfaceVariant;
+    final background = isError
+        ? colorScheme.errorContainer
+        : colorScheme.surfaceContainerHighest;
+    final effectiveIcon =
+        icon ?? (isError ? Icons.error_outline : Icons.inbox_outlined);
+
+    return Semantics(
+      key: ValueKey<String>(automationId),
+      identifier: automationId,
+      container: true,
+      liveRegion: isError,
+      value: isError ? 'error' : 'empty',
+      child: Card(
+        color: background,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.large),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(effectiveIcon, color: foreground, size: 40),
+              const SizedBox(height: AppSpacing.medium),
+              Text(
+                title,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(color: foreground),
+                textAlign: TextAlign.center,
+              ),
+              if (message != null) ...[
+                const SizedBox(height: AppSpacing.small),
+                Text(
+                  message!,
+                  style: TextStyle(color: foreground),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              if (actionLabel != null) ...[
+                const SizedBox(height: AppSpacing.medium),
+                AppButton(
+                  automationId: '$automationId.action',
+                  label: actionLabel!,
+                  onPressed: onAction,
+                  variant: AppButtonVariant.secondary,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

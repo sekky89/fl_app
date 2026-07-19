@@ -19,40 +19,20 @@ Future<void> main() async {
     }
   }
 
-  await _run(
-    Platform.environment['UVX'] ?? 'uvx',
-    [
-      '--from',
-      'openapi-generator-cli==$_generatorVersion',
-      'openapi-generator-cli',
-      'generate',
-      '--config',
-      'tooling/openapi/config.yaml',
-    ],
-    workingDirectory: root.path,
-  );
-  await _run(
-    Platform.resolvedExecutable,
-    ['pub', 'get'],
-    workingDirectory: package.path,
-  );
-  await _run(
-    Platform.resolvedExecutable,
-    ['run', 'build_runner', 'build'],
-    workingDirectory: package.path,
-  );
-  await _run(
-    Platform.resolvedExecutable,
-    ['format', 'lib', 'test'],
-    workingDirectory: package.path,
-  );
+  await _run(Platform.environment['UVX'] ?? 'uvx', [
+    '--from',
+    'openapi-generator-cli==$_generatorVersion',
+    'openapi-generator-cli',
+    'generate',
+    '--config',
+    'tooling/openapi/config.yaml',
+  ], workingDirectory: root.path);
+  await _run(Platform.resolvedExecutable, ['pub', 'get'], workingDirectory: package.path);
+  await _run(Platform.resolvedExecutable, ['run', 'build_runner', 'build'], workingDirectory: package.path);
+  await _run(Platform.resolvedExecutable, ['format', 'lib', 'test'], workingDirectory: package.path);
 }
 
-Future<void> _run(
-  String executable,
-  List<String> arguments, {
-  required String workingDirectory,
-}) async {
+Future<void> _run(String executable, List<String> arguments, {required String workingDirectory}) async {
   stdout.writeln('> $executable ${arguments.join(' ')}');
   final process = await Process.start(
     executable,

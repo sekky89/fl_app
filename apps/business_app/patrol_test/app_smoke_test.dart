@@ -1,0 +1,24 @@
+import 'package:design_system/design_system.dart';
+import 'package:fl_app/app.dart';
+import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/ui/menu/menu_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:patrol/patrol.dart';
+
+void main() {
+  patrolTest('fake login reaches the workflow menu', ($) async {
+    await $.pumpWidgetAndSettle(
+      ProviderScope(
+        overrides: [sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero))],
+        child: const App(),
+      ),
+    );
+
+    await $(AppButton).which<AppButton>((button) => button.automationId == 'login.submit').tap();
+    await $.pumpAndSettle();
+
+    expect($(MenuScreen), findsOneWidget);
+  });
+}

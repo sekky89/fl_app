@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+
+import '../foundations/app_tokens.dart';
+import 'app_loading_indicator.dart';
+
+enum AppButtonVariant { primary, secondary }
+
+/// The standard application action button.
+///
+/// [automationId] is stable and locale-independent. A loading button is
+/// disabled until the caller supplies [isLoading] as false again.
+class AppButton extends StatelessWidget {
+  const AppButton({
+    required this.automationId,
+    required this.label,
+    required this.onPressed,
+    this.variant = AppButtonVariant.primary,
+    this.isLoading = false,
+    this.leading,
+    this.expand = false,
+    super.key,
+  });
+
+  final String automationId;
+  final String label;
+  final VoidCallback? onPressed;
+  final AppButtonVariant variant;
+  final bool isLoading;
+  final Widget? leading;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final effectiveOnPressed = isLoading ? null : onPressed;
+    final child = AnimatedSwitcher(
+      duration: const Duration(milliseconds: 150),
+      child: isLoading
+          ? AppLoadingIndicator(
+              key: const ValueKey<String>('loading'),
+              automationId: '$automationId.loading',
+              semanticsLabel: label,
+              size: 20,
+            )
+          : Row(
+              key: const ValueKey<String>('label'),
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (leading != null) ...[
+                  leading!,
+                  const SizedBox(width: AppSpacing.small),
+                ],
+                Flexible(child: Text(label, textAlign: TextAlign.center)),
+              ],
+            ),
+    );
+    const style = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)),
+      padding: WidgetStatePropertyAll<EdgeInsets>(
+        EdgeInsets.symmetric(
+          horizontal: AppSpacing.medium,
+          vertical: AppSpacing.small,
+        ),
+      ),
+      shape: WidgetStatePropertyAll<OutlinedBorder>(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium)),
+        ),
+      ),
+    );
+    final button = switch (variant) {
+      AppButtonVariant.primary => FilledButton(
+        onPressed: effectiveOnPressed,
+        style: style,
+        child: child,
+      ),
+      AppButtonVariant.secondary => OutlinedButton(
+        onPressed: effectiveOnPressed,
+        style: style,
+        child: child,
+      ),
+    };
+
+    return Semantics(
+      key: ValueKey<String>(automationId),
+      identifier: automationId,
+      label: label,
+      value: isLoading
+          ? 'loading'
+          : (effectiveOnPressed == null ? 'disabled' : 'idle'),
+      button: true,
+      enabled: effectiveOnPressed != null,
+      onTap: effectiveOnPressed,
+      child: ExcludeSemantics(
+        child: SizedBox(width: expand ? double.infinity : null, child: button),
+      ),
+    );
+  }
+}

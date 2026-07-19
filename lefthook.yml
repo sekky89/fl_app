@@ -12,10 +12,13 @@ pre-push:
       run: mise exec -- dart format --output=none --set-exit-if-changed {all_files}
     analyze:
       priority: 2
-      run: mise exec -- flutter analyze
+      run: mise run analyze
+    generate-l10n:
+      priority: 2
+      run: mise run generate:l10n
     test:
       priority: 3
-      run: mise exec -- flutter test
+      run: mise run test
     codex-validate:
       priority: 4
       run: mise run codex:validate

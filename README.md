@@ -1,3 +1,49 @@
 # fl_app
 
-A new Flutter project.
+Flutterを中心としたDart Pub workspaceです。
+
+## 構成
+
+- `apps/business_app`: iOS／Androidを主対象とするFlutterアプリ
+- `packages/design_system`: 共有デザインシステム
+- `packages/image_recognition`: 画像認識SDKとの境界
+
+依存関係はルートの`pubspec.yaml`と`pubspec.lock`で一元管理します。初回セットアップと依存更新はリポジトリルートで
+`mise run pub:get`を実行してください。
+
+## 開発コマンド
+
+すべてリポジトリルートから実行します。
+
+- `mise run debug -- <Flutterの追加引数>`: ネイティブアプリを起動
+- `mise run debug:web -- <Flutterの追加引数>`: Web開発サーバーを起動
+- `mise run build:ios -- <Flutterの追加引数>`: iOSをビルド
+- `mise run build:android -- <Flutterの追加引数>`: Android App Bundleをビルド
+- `mise run build:web -- <Flutterの追加引数>`: Webをビルド
+- `mise run clean`: アプリのFlutter生成物を削除
+- `mise run pub:get`: workspace全体の依存関係を解決
+- `mise run analyze`: workspace全体を解析
+- `mise run test`: workspace全体のテストを実行
+
+flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`を選択します。未指定時は`dev`です。
+
+## Marionette／Patrol MCP
+
+Debug buildでは`MarionetteBinding`を初期化し、design systemの`AppButton`を操作対象として登録します。Release buildは通常のFlutter bindingを使用します。Patrol／integration testのentrypointは専用bindingを使用し、Marionette bindingと同じprocessで併用しません。
+
+MCP serverはアプリやリポジトリで管理する依存ではありません。各開発者が利用するAI toolへglobalに導入・登録します。
+
+```sh
+dart pub global activate marionette_mcp
+```
+
+生成された`marionette_mcp`をstdio MCP serverとして登録します。native Patrol scenarioを追加する段階で`patrol_mcp`も別途globalに導入・登録します。アプリの`pubspec.yaml`や共有MCP設定へ追加しません。
+
+アプリをdebug起動し、Flutterが出力するVM service URIへMarionette MCPを接続します。Marionetteによる探索結果のうち継続保証する重要flowは、widget／integration／Patrol testへ変換します。
+
+Patrolの最小smokeは`apps/business_app/patrol_test/app_smoke_test.dart`に置いています。native runner設定と`patrol_cli`の導入後、リポジトリルートから次のように実行します。
+
+```sh
+cd apps/business_app
+patrol test -t patrol_test/app_smoke_test.dart
+```
