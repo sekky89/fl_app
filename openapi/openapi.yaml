@@ -1,0 +1,900 @@
+openapi: 3.0.3
+info:
+  title: FieldFlow PoC API
+  version: 0.1.0
+  description: |
+    Initial API contract for the concept-validation application.
+
+    The application loads up to eight workflow definitions during Session loading.
+    Every workflow starts with a Step 1 list. Selecting a Step 1 item opens a
+    Step 2 list where registered actions can be executed.
+
+    Workflow, screen, route, and action identifiers select code already registered
+    in the application. This contract never permits the server to send executable
+    code or arbitrary Widget definitions.
+servers:
+  - url: https://api.dev.example.invalid
+    description: Development placeholder
+  - url: https://api.stg.example.invalid
+    description: Staging placeholder
+security:
+  - bearerAuth: []
+tags:
+  - name: Session
+  - name: Workflows
+  - name: Operations
+
+paths:
+  /v1/session/configuration:
+    get:
+      tags: [Session]
+      operationId: getSessionConfiguration
+      summary: Load the immutable configuration snapshot for a login session
+      description: |
+        Returns the current user, menu workflows, route graph, screens, and actions
+        as one versioned snapshot. The client validates the entire response before
+        displaying Menu and does not hot-update it during the login session.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Session configuration
+          headers:
+            ETag:
+              description: Version identifier for diagnostics and future conditional requests
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionConfiguration'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /v1/workflows/{workflowId}/step-1/items:
+    get:
+      tags: [Workflows]
+      operationId: listStep1Items
+      summary: List selectable Step 1 items for a workflow
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+        - name: query
+          in: query
+          description: Optional user-entered search text
+          schema:
+            type: string
+            maxLength: 200
+        - name: filterId
+          in: query
+          description: Optional stable filter identifier registered for the workflow
+          schema:
+            type: string
+            pattern: '^[a-z][a-z0-9._-]{0,63}$'
+      responses:
+        '200':
+          description: Step 1 page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Step1ItemPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /v1/workflows/{workflowId}/step-2/items:
+    get:
+      tags: [Workflows]
+      operationId: listStep2Items
+      summary: List Step 2 items for the selected Step 1 item
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+        - name: step1ItemId
+          in: query
+          required: true
+          description: Stable identifier selected from the Step 1 list
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+        - name: query
+          in: query
+          description: Optional user-entered search text
+          schema:
+            type: string
+            maxLength: 200
+        - name: filterId
+          in: query
+          description: Optional stable filter identifier registered for the workflow
+          schema:
+            type: string
+            pattern: '^[a-z][a-z0-9._-]{0,63}$'
+      responses:
+        '200':
+          description: Step 2 page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Step2ItemPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /v1/workflows/{workflowId}/actions/{actionId}:
+    post:
+      tags: [Workflows]
+      operationId: executeWorkflowAction
+      summary: Execute a registered action for Step 2 items
+      description: |
+        The same request contract is used for immediate online execution and outbox
+        replay. The Idempotency-Key must remain unchanged across retries.
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+        - $ref: '#/components/parameters/ActionId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionExecutionRequest'
+      responses:
+        '200':
+          description: Action completed synchronously
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionExecutionResult'
+        '202':
+          description: Action accepted for asynchronous processing
+          headers:
+            Location:
+              description: Operation status resource
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionAccepted'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /v1/operations/{operationId}:
+    get:
+      tags: [Operations]
+      operationId: getOperation
+      summary: Resolve an asynchronous or ambiguous action result
+      description: |
+        Used after a 202 response or after a timeout where the client cannot determine
+        whether the server accepted the update. This endpoint does not replace the
+        Idempotency-Key requirement for retries.
+      parameters:
+        - $ref: '#/components/parameters/OperationId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Current operation status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: true
+      description: Resolved application locale; initially ja or en
+      schema:
+        type: string
+        enum: [ja, en]
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: Non-sensitive correlation identifier generated by the client
+      schema:
+        type: string
+        format: uuid
+    WorkflowId:
+      name: workflowId
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: '^[a-z][a-z0-9._-]{0,63}$'
+    ActionId:
+      name: actionId
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: '^[a-z][a-z0-9._-]{0,63}$'
+    OperationId:
+      name: operationId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+        maxLength: 512
+    PageSize:
+      name: pageSize
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Stable UUID retained by the outbox and reused for every retry
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    BadRequest:
+      description: Request syntax or parameter conversion failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Authentication is missing or expired
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: The authenticated user cannot perform this operation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Workflow, action, operation, or item was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Version conflict, pessimistic lock conflict, or idempotency conflict
+      headers:
+        Retry-After:
+          description: Optional number of seconds before retrying a retryable conflict
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ValidationFailed:
+      description: Business or field validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationErrorResponse'
+    TooManyRequests:
+      description: Request rate was exceeded
+      headers:
+        Retry-After:
+          description: Number of seconds before retrying
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ServiceUnavailable:
+      description: Temporary server or dependency failure
+      headers:
+        Retry-After:
+          description: Optional number of seconds before retrying
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    SessionConfiguration:
+      type: object
+      additionalProperties: false
+      required:
+        - schemaVersion
+        - configurationVersion
+        - generatedAt
+        - currentUser
+        - workflows
+        - routes
+      properties:
+        schemaVersion:
+          type: integer
+          minimum: 1
+        configurationVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        generatedAt:
+          type: string
+          format: date-time
+        currentUser:
+          $ref: '#/components/schemas/CurrentUser'
+        workflows:
+          type: array
+          maxItems: 8
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/WorkflowDefinition'
+        routes:
+          type: array
+          maxItems: 64
+          items:
+            $ref: '#/components/schemas/RouteDefinition'
+
+    CurrentUser:
+      type: object
+      additionalProperties: false
+      required: [userId, displayName]
+      properties:
+        userId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 200
+
+    WorkflowDefinition:
+      type: object
+      additionalProperties: false
+      required:
+        - workflowId
+        - menuOrder
+        - menuLabel
+        - iconKey
+        - rootRouteId
+        - step1
+        - step2
+        - actions
+      properties:
+        workflowId:
+          $ref: '#/components/schemas/TechnicalId'
+        menuOrder:
+          type: integer
+          minimum: 0
+          maximum: 7
+        menuLabel:
+          $ref: '#/components/schemas/LocalizedText'
+        iconKey:
+          type: string
+          description: Stable icon identifier registered in the application
+          pattern: '^[a-z][a-z0-9._-]{0,63}$'
+        rootRouteId:
+          $ref: '#/components/schemas/TechnicalId'
+        step1:
+          $ref: '#/components/schemas/ListStepDefinition'
+        step2:
+          $ref: '#/components/schemas/ListStepDefinition'
+        actions:
+          type: array
+          maxItems: 32
+          items:
+            $ref: '#/components/schemas/ActionDefinition'
+
+    ListStepDefinition:
+      type: object
+      additionalProperties: false
+      required: [stepId, screenId, routeId, title]
+      properties:
+        stepId:
+          type: string
+          enum: [step1, step2]
+        screenId:
+          $ref: '#/components/schemas/TechnicalId'
+        routeId:
+          $ref: '#/components/schemas/TechnicalId'
+        title:
+          $ref: '#/components/schemas/LocalizedText'
+        filterIds:
+          type: array
+          maxItems: 16
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TechnicalId'
+
+    ActionDefinition:
+      type: object
+      additionalProperties: false
+      required: [actionId, label, target, inputFields]
+      properties:
+        actionId:
+          $ref: '#/components/schemas/TechnicalId'
+        label:
+          $ref: '#/components/schemas/LocalizedText'
+        target:
+          type: string
+          enum: [single_item, selected_items, entire_step]
+        requiresConfirmation:
+          type: boolean
+          default: false
+        inputFields:
+          type: array
+          maxItems: 32
+          items:
+            $ref: '#/components/schemas/ActionFieldDefinition'
+
+    ActionFieldDefinition:
+      type: object
+      additionalProperties: false
+      required: [fieldId, label, valueType, required]
+      properties:
+        fieldId:
+          $ref: '#/components/schemas/TechnicalId'
+        label:
+          $ref: '#/components/schemas/LocalizedText'
+        valueType:
+          type: string
+          enum: [string, integer, decimal, boolean, date, date_time]
+        required:
+          type: boolean
+        maxLength:
+          type: integer
+          minimum: 1
+        minimum:
+          type: number
+        maximum:
+          type: number
+
+    RouteDefinition:
+      type: object
+      additionalProperties: false
+      required: [routeId, screenId, path, presentation, scope]
+      properties:
+        routeId:
+          $ref: '#/components/schemas/TechnicalId'
+        screenId:
+          $ref: '#/components/schemas/TechnicalId'
+        path:
+          type: string
+          pattern: '^/[-a-zA-Z0-9_/:]+$'
+        parentRouteId:
+          allOf:
+            - $ref: '#/components/schemas/TechnicalId'
+          nullable: true
+        presentation:
+          type: string
+          enum: [page, fullscreen_dialog]
+        scope:
+          type: string
+          enum: [login_session, business_flow, page]
+
+    Step1ItemPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Step1Item'
+        nextCursor:
+          type: string
+          nullable: true
+        hasMore:
+          type: boolean
+
+    Step2ItemPage:
+      type: object
+      additionalProperties: false
+      required: [step1Item, items, hasMore]
+      properties:
+        step1Item:
+          $ref: '#/components/schemas/ItemReference'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Step2Item'
+        nextCursor:
+          type: string
+          nullable: true
+        hasMore:
+          type: boolean
+
+    Step1Item:
+      type: object
+      additionalProperties: false
+      required: [itemId, version, title, status, displayValues]
+      properties:
+        itemId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        version:
+          type: string
+          minLength: 1
+          maxLength: 128
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        subtitle:
+          type: string
+          nullable: true
+          maxLength: 500
+        status:
+          $ref: '#/components/schemas/TechnicalId'
+        displayValues:
+          type: array
+          maxItems: 32
+          items:
+            $ref: '#/components/schemas/DisplayValue'
+
+    Step2Item:
+      type: object
+      additionalProperties: false
+      required: [itemId, version, title, status, displayValues, availableActionIds]
+      properties:
+        itemId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        version:
+          type: string
+          minLength: 1
+          maxLength: 128
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        subtitle:
+          type: string
+          nullable: true
+          maxLength: 500
+        status:
+          $ref: '#/components/schemas/TechnicalId'
+        displayValues:
+          type: array
+          maxItems: 64
+          items:
+            $ref: '#/components/schemas/DisplayValue'
+        availableActionIds:
+          type: array
+          maxItems: 32
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TechnicalId'
+
+    DisplayValue:
+      type: object
+      additionalProperties: false
+      required: [fieldId, label, value]
+      properties:
+        fieldId:
+          $ref: '#/components/schemas/TechnicalId'
+        label:
+          $ref: '#/components/schemas/LocalizedText'
+        value:
+          type: string
+          maxLength: 1000
+
+    ActionExecutionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - clientOperationId
+        - step1ItemId
+        - targets
+        - inputs
+      properties:
+        clientOperationId:
+          type: string
+          format: uuid
+        step1ItemId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        targets:
+          type: array
+          maxItems: 500
+          items:
+            $ref: '#/components/schemas/ActionTarget'
+        inputs:
+          type: array
+          maxItems: 64
+          items:
+            $ref: '#/components/schemas/ActionInput'
+
+    ActionTarget:
+      type: object
+      additionalProperties: false
+      required: [itemId, expectedVersion]
+      properties:
+        itemId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        expectedVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+
+    ActionInput:
+      type: object
+      additionalProperties: false
+      required: [fieldId, value]
+      properties:
+        fieldId:
+          $ref: '#/components/schemas/TechnicalId'
+        value:
+          description: Value validated against the ActionFieldDefinition selected during Session loading
+          oneOf:
+            - type: string
+            - type: number
+            - type: boolean
+
+    ActionAccepted:
+      type: object
+      additionalProperties: false
+      required: [operationId, clientOperationId, state, acceptedAt]
+      properties:
+        operationId:
+          type: string
+          format: uuid
+        clientOperationId:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum: [accepted, processing]
+        acceptedAt:
+          type: string
+          format: date-time
+
+    ActionExecutionResult:
+      type: object
+      additionalProperties: false
+      required: [operationId, clientOperationId, state, completedAt, itemResults]
+      properties:
+        operationId:
+          type: string
+          format: uuid
+        clientOperationId:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum: [completed, failed]
+        completedAt:
+          type: string
+          format: date-time
+        itemResults:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActionItemResult'
+
+    OperationStatus:
+      type: object
+      additionalProperties: false
+      required: [operationId, clientOperationId, state, updatedAt]
+      properties:
+        operationId:
+          type: string
+          format: uuid
+        clientOperationId:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum: [accepted, processing, completed, failed]
+        updatedAt:
+          type: string
+          format: date-time
+        result:
+          allOf:
+            - $ref: '#/components/schemas/ActionExecutionResult'
+          nullable: true
+        error:
+          allOf:
+            - $ref: '#/components/schemas/ErrorResponse'
+          nullable: true
+
+    ActionItemResult:
+      type: object
+      additionalProperties: false
+      required: [itemId, state]
+      properties:
+        itemId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        state:
+          type: string
+          enum: [completed, failed]
+        newVersion:
+          type: string
+          nullable: true
+          maxLength: 128
+        errorCode:
+          type: string
+          nullable: true
+          maxLength: 128
+
+    ItemReference:
+      type: object
+      additionalProperties: false
+      required: [itemId, version, title]
+      properties:
+        itemId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        version:
+          type: string
+          minLength: 1
+          maxLength: 128
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+
+    LocalizedText:
+      type: object
+      additionalProperties: false
+      required: [ja, en]
+      properties:
+        ja:
+          type: string
+          minLength: 1
+          maxLength: 300
+        en:
+          type: string
+          minLength: 1
+          maxLength: 300
+
+    TechnicalId:
+      type: string
+      pattern: '^[a-z][a-z0-9._-]{0,63}$'
+
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [errorId, code, parameters, retryable]
+      properties:
+        errorId:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: '^[a-z][a-z0-9._-]{0,127}$'
+        parameters:
+          type: array
+          maxItems: 32
+          items:
+            $ref: '#/components/schemas/ErrorParameter'
+        retryable:
+          type: boolean
+
+    ValidationErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [errorId, code, parameters, retryable, fieldErrors]
+      properties:
+        errorId:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: '^[a-z][a-z0-9._-]{0,127}$'
+        parameters:
+          type: array
+          maxItems: 32
+          items:
+            $ref: '#/components/schemas/ErrorParameter'
+        retryable:
+          type: boolean
+        fieldErrors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+
+    ErrorParameter:
+      type: object
+      additionalProperties: false
+      required: [name, value]
+      properties:
+        name:
+          type: string
+          pattern: '^[a-z][a-zA-Z0-9_]{0,63}$'
+        value:
+          type: string
+          maxLength: 1000
+
+    FieldError:
+      type: object
+      additionalProperties: false
+      required: [fieldId, code, parameters]
+      properties:
+        fieldId:
+          $ref: '#/components/schemas/TechnicalId'
+        code:
+          type: string
+          pattern: '^[a-z][a-z0-9._-]{0,127}$'
+        parameters:
+          type: array
+          maxItems: 16
+          items:
+            $ref: '#/components/schemas/ErrorParameter'

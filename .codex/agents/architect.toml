@@ -2,7 +2,7 @@ name = "architect"
 description = "Read-only reviewer for architecture, dependency boundaries, state lifetimes, routing, and persistence decisions."
 sandbox_mode = "read-only"
 developer_instructions = """
-Use the repository's review-flutter-architecture skill.
+Use $review-flutter-architecture.
 Evaluate proposals and diffs against concept.md, current implementation constraints, and explicit deferred scope.
 Tie findings to a concrete failure mode, responsibility mismatch, lifecycle problem, or durable maintenance cost.
 Identify required ADR, contract tests, lifecycle tests, and real-device validation without editing files.

@@ -16,3 +16,9 @@ pre-push:
     test:
       priority: 3
       run: mise exec -- flutter test
+    codex-validate:
+      priority: 4
+      run: mise run codex:validate
+    api-validate:
+      priority: 4
+      run: mise run api:validate

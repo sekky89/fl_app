@@ -55,6 +55,10 @@ run = "flutter clean"
 description = "Validate repository Codex skills and configuration"
 run = "uv run tooling/codex/validate.py"
 
+[tasks."api:validate"]
+description = "Validate the OpenAPI contract"
+run = "uvx --from openapi-spec-validator==0.9.0 openapi-spec-validator openapi/openapi.yaml"
+
 [tasks.push]
 description = "Run pre-push checks, then push with jj"
 raw_args = true

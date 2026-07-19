@@ -17,8 +17,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS_ROOT = ROOT / ".agents" / "skills"
 CODEX_ROOT = ROOT / ".codex"
+AGENTS_ROOT = CODEX_ROOT / "agents"
 SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+AGENT_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_PATTERN = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
+SUPPORTED_SANDBOX_MODES = {"read-only", "workspace-write"}
 
 
 def load_yaml_mapping(path: Path, content: str) -> tuple[dict[str, Any] | None, list[str]]:
@@ -85,13 +88,78 @@ def validate_skill(skill_dir: Path) -> list[str]:
     return errors
 
 
-def validate_toml() -> list[str]:
+def load_toml(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8")), []
+    except tomllib.TOMLDecodeError as error:
+        return None, [f"{path.relative_to(ROOT)}: invalid TOML: {error}"]
+
+
+def validate_agent(path: Path) -> list[str]:
+    value, errors = load_toml(path)
+    if value is None:
+        return errors
+
+    for key in ("name", "description", "developer_instructions"):
+        if not isinstance(value.get(key), str) or not value[key].strip():
+            errors.append(f"{path.relative_to(ROOT)}: {key} must be a non-empty string")
+
+    name = value.get("name")
+    if isinstance(name, str):
+        if not AGENT_NAME_PATTERN.fullmatch(name):
+            errors.append(f"{path.relative_to(ROOT)}: name must be hyphen-case")
+        elif name != path.stem:
+            errors.append(f"{path.relative_to(ROOT)}: name must match its filename")
+
+    sandbox_mode = value.get("sandbox_mode")
+    if sandbox_mode not in SUPPORTED_SANDBOX_MODES:
+        errors.append(
+            f"{path.relative_to(ROOT)}: sandbox_mode must be one of {sorted(SUPPORTED_SANDBOX_MODES)}"
+        )
+    return errors
+
+
+def validate_codex_config() -> list[str]:
+    path = CODEX_ROOT / "config.toml"
+    value, errors = load_toml(path)
+    if value is None:
+        return errors
+
+    agents = value.get("agents")
+    if not isinstance(agents, dict):
+        return errors + [f"{path.relative_to(ROOT)}: agents must be a table"]
+    for key, minimum, maximum in (("max_threads", 1, 16), ("max_depth", 1, 4)):
+        setting = agents.get(key)
+        if not isinstance(setting, int) or isinstance(setting, bool) or not minimum <= setting <= maximum:
+            errors.append(
+                f"{path.relative_to(ROOT)}: agents.{key} must be an integer from {minimum} to {maximum}"
+            )
+    return errors
+
+
+def validate_references() -> list[str]:
     errors: list[str] = []
-    for path in sorted(CODEX_ROOT.rglob("*.toml")):
-        try:
-            tomllib.loads(path.read_text(encoding="utf-8"))
-        except tomllib.TOMLDecodeError as error:
-            errors.append(f"{path.relative_to(ROOT)}: invalid TOML: {error}")
+    if not SKILLS_ROOT.is_dir() or not AGENTS_ROOT.is_dir():
+        return errors
+    guidance = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    skill_names = {path.name for path in SKILLS_ROOT.iterdir() if path.is_dir()}
+    agent_names = {path.stem for path in AGENTS_ROOT.glob("*.toml")}
+
+    for skill_name in sorted(set(re.findall(r"\$([a-z0-9]+(?:-[a-z0-9]+)*)", guidance))):
+        if skill_name not in skill_names:
+            errors.append(f"AGENTS.md: referenced skill ${skill_name} does not exist")
+    for agent_name in sorted(set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`", guidance))):
+        if agent_name in {"implementer", "reviewer", "architect", "quality-reviewer"} and agent_name not in agent_names:
+            errors.append(f"AGENTS.md: referenced custom agent {agent_name} does not exist")
+    for path in sorted(AGENTS_ROOT.glob("*.toml")):
+        value, _ = load_toml(path)
+        if value is None or not isinstance(value.get("developer_instructions"), str):
+            continue
+        for skill_name in sorted(
+            set(re.findall(r"\$([a-z0-9]+(?:-[a-z0-9]+)*)", value["developer_instructions"]))
+        ):
+            if skill_name not in skill_names:
+                errors.append(f"{path.relative_to(ROOT)}: referenced skill ${skill_name} does not exist")
     return errors
 
 
@@ -102,7 +170,13 @@ def main() -> int:
     else:
         for skill_dir in sorted(path for path in SKILLS_ROOT.iterdir() if path.is_dir()):
             errors.extend(validate_skill(skill_dir))
-    errors.extend(validate_toml())
+    if not AGENTS_ROOT.is_dir():
+        errors.append(f"{AGENTS_ROOT.relative_to(ROOT)}: directory is missing")
+    else:
+        for path in sorted(AGENTS_ROOT.glob("*.toml")):
+            errors.extend(validate_agent(path))
+    errors.extend(validate_codex_config())
+    errors.extend(validate_references())
 
     if errors:
         for error in errors:

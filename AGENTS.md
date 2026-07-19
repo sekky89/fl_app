@@ -13,11 +13,14 @@
 
 - Use `jj status`, `jj diff`, `jj log`, `jj describe`, and `jj git push` for repository operations. Do not use Git commands as the normal interface.
 - Preserve pre-existing working-copy changes and keep unrelated edits out of the requested change.
+- Separate user-stated requirements, repository facts, and illustrative inferences in both reasoning and durable documents. When an unspecified business assumption would shape names, APIs, routes, or persisted data, use neutral terms or confirm it before encoding it.
 - Do not create a commit, describe a revision, or push unless the user explicitly asks.
 - Use `mise` tasks as the developer-facing entry point and `fnox` for flavor-dependent values and secrets. Do not add an alternate command path casually.
 - Avoid adding shell scripts or OS-specific commands to shared workflows. Prefer a small Dart tool when non-trivial cross-platform automation is required.
 - Use the narrowest verification that gives confidence while working, then run the relevant repository quality gate before handing off a completed implementation.
+- Format tracked or explicitly targeted Dart sources only. Do not run an unbounded `dart format .` that can rewrite ignored build products, generated dependency checkouts, or tool caches.
 - Run `mise run codex:validate` after changing `AGENTS.md`, `.agents/`, `.codex/`, or the Codex validator itself.
+- Run `mise run api:validate` after changing the OpenAPI contract. Treat it as structural validation only; update representative contract fixtures or semantic tests when request or response behavior changes.
 
 ## Decisions that require semantic review
 
@@ -41,7 +44,8 @@
 - Use `$review-flutter-change` for correctness and regression review of a concrete diff.
 - Use `$review-flutter-architecture` for package, layer, provider-scope, routing, persistence, or dependency-boundary decisions.
 - Use `$review-flutter-quality` for test strategy, Semantics, performance, lifecycle, native integration, and release-quality review.
-- Use the project custom agents `implementer`, `reviewer`, `architect`, and `quality-reviewer` only when delegation is explicitly requested or independent work can be clearly bounded. Do not fan out routine work by default.
+- Proactively delegate independently bounded work when specialization, parallelism, or isolation of noisy investigation materially improves speed or quality. Use the project custom agents `implementer`, `reviewer`, `architect`, and `quality-reviewer` for their named roles. The user does not need to request delegation for each task.
+- Prefer parallel investigation and read-only review, or review after a coherent implementation diff. Keep each assignment concrete and avoid overlapping edits to the same files or delegating tiny sequential steps whose coordination cost exceeds the work.
 - Reviews must lead with actionable findings ordered by severity and cite file and line evidence. Do not report analyzer-formatting findings as manual review findings.
 
 ## Completion

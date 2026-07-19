@@ -11,6 +11,7 @@ description: Implement or refactor Flutter and Dart code in this repository acco
 2. Use `AGENTS.md` for a localized change that does not create or alter an architecture decision. Otherwise, list the `concept.md` headings and read up to three relevant second-level sections first; expand only when the implementation evidence requires it.
 3. Identify the affected ownership boundary, state lifetime, failure modes, platform differences, and observable test contract before editing.
 4. Read all of `concept.md` only for an explicitly document-wide task. If the request changes a durable decision, update the affected section and an ADR together. Do not silently diverge from the concept.
+5. Label user requirements, repository evidence, and working assumptions separately. If an unstated domain assumption would determine public names, API shapes, routes, or persistence, keep the first implementation neutral or confirm it before making it durable.
 
 ## Make the change
 
@@ -39,7 +40,7 @@ Before declaring completion, check the change for:
 ## Verify and hand off
 
 1. Run focused tests while iterating.
-2. Run the relevant `mise` quality task or the equivalent format, analyze, test, generation, and build checks already defined by the repository.
+2. Run the relevant `mise` quality task or the equivalent format, analyze, test, generation, and build checks already defined by the repository. Format only tracked or explicitly targeted Dart sources; never use an unbounded `dart format .` that reaches ignored build products or dependency checkouts.
 3. Inspect the final `jj diff` for generated files, unintended platform changes, and unrelated edits.
 4. Report completed behavior, checks run, and residual device, Store, signing, or performance verification.
 5. Do not commit or push unless the user explicitly requests it.

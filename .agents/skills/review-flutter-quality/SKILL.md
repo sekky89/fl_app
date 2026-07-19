@@ -17,6 +17,7 @@ description: Review test strategy and runtime quality for changes in this Flutte
 - Unit tests cover typed state transitions, cancellation, retry classification, idempotency, and error mapping.
 - Widget tests cover provider disposal, route-stack behavior, one-shot effects, form dirty behavior, overlays, and Semantics state.
 - Contract tests apply the same fixtures to production adapters, fakes, and Web stubs where interface parity matters.
+- OpenAPI changes pass schema validation and add executable examples or contract tests for semantics that structural validation cannot prove, including idempotency, asynchronous lookup, version conflicts, paging-wide actions, and retry classification.
 - Integration tests cover bootstrap and core flows independently of Patrol-specific setup.
 - Patrol is reserved for permissions, Auth0 WebView, background or foreground transitions, camera, audio interruptions, and other native surfaces.
 - Marionette exploration is converted into deterministic automated tests when the scenario becomes a quality gate.

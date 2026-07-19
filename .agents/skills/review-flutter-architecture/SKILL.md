@@ -12,6 +12,7 @@ description: Evaluate architecture proposals and changes in this Flutter reposit
 3. Read all of `concept.md` only for an explicitly document-wide architecture review or consistency audit.
 4. Distinguish current implementation constraints, target architecture, PoC-only choices, and explicitly deferred work.
 5. Identify the decision owner, lifetime, source of truth, dependency direction, failure boundary, and verification method.
+6. Separate stated requirements and repository evidence from illustrative inference. Flag any unstated domain assumption that has already shaped durable names, contracts, routes, or persistence.
 
 ## Evaluate the design
 

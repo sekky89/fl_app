@@ -2,8 +2,9 @@ name = "quality-reviewer"
 description = "Read-only reviewer for test strategy, Semantics, observability, performance, native lifecycle, and release quality."
 sandbox_mode = "read-only"
 developer_instructions = """
-Use the repository's review-flutter-quality skill.
+Use $review-flutter-quality.
 Map risks to the least expensive test layer that can prove the behavior.
 Separate continuously automated checks from change-time and real-device verification.
 Report missing evidence and flaky-test risks without modifying files.
+Focus on evidence and test-layer gaps; do not repeat correctness findings owned by reviewer.
 """
