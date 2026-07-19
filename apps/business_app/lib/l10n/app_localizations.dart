@@ -205,6 +205,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Action execution will be connected after its API contract is finalized.'**
   String get previewMessage;
+
+  /// No description provided for @workflowSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Select shelf → Count items → Review and submit'**
+  String get workflowSummary;
+
+  /// No description provided for @inventorySelectShelfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a shelf'**
+  String get inventorySelectShelfTitle;
+
+  /// No description provided for @inventorySelectShelfDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the shelf you want to count.'**
+  String get inventorySelectShelfDescription;
+
+  /// No description provided for @inventoryShelfLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 location} other{{count} locations}}'**
+  String inventoryShelfLocations(int count);
+
+  /// No description provided for @inventoryCountingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Count items'**
+  String get inventoryCountingTitle;
+
+  /// No description provided for @inventoryCountingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan an item or enter the counted quantity.'**
+  String get inventoryCountingDescription;
+
+  /// No description provided for @inventoryExpectedQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected: {quantity} {unit}'**
+  String inventoryExpectedQuantity(int quantity, String unit);
+
+  /// No description provided for @inventoryCountedQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted quantity'**
+  String get inventoryCountedQuantity;
+
+  /// No description provided for @inventorySimulateScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate scan'**
+  String get inventorySimulateScan;
+
+  /// No description provided for @inventoryScanAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanned item was added.'**
+  String get inventoryScanAccepted;
+
+  /// No description provided for @inventoryScanUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanned item is not on this shelf.'**
+  String get inventoryScanUnknown;
+
+  /// No description provided for @inventoryReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review count'**
+  String get inventoryReviewAction;
+
+  /// No description provided for @inventoryQuantityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity for every item.'**
+  String get inventoryQuantityRequired;
+
+  /// No description provided for @inventoryQuantityNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity cannot be negative.'**
+  String get inventoryQuantityNegative;
+
+  /// No description provided for @inventoryReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review inventory count'**
+  String get inventoryReviewTitle;
+
+  /// No description provided for @inventoryReviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the quantities before submitting.'**
+  String get inventoryReviewDescription;
+
+  /// No description provided for @inventorySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit count'**
+  String get inventorySubmit;
+
+  /// No description provided for @inventorySubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting inventory count'**
+  String get inventorySubmitting;
+
+  /// No description provided for @inventorySubmitSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory count submitted.'**
+  String get inventorySubmitSuccess;
+
+  /// No description provided for @inventorySubmitFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The inventory count could not be submitted.'**
+  String get inventorySubmitFailure;
+
+  /// No description provided for @inventoryFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish inventory count'**
+  String get inventoryFinish;
+
+  /// No description provided for @inventoryDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get inventoryDiscardTitle;
+
+  /// No description provided for @inventoryDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantities entered for this shelf will be discarded.'**
+  String get inventoryDiscardMessage;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @backToEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to edit'**
+  String get backToEdit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

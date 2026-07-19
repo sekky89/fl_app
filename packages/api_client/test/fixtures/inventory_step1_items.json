@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "itemId": "arrival-20260720-001",
+      "version": "v3",
+      "title": "入荷予定 001",
+      "subtitle": "東京倉庫",
+      "status": "ready",
+      "displayValues": [
+        {
+          "fieldId": "scheduledDate",
+          "label": {
+            "ja": "入荷予定日",
+            "en": "Scheduled date"
+          },
+          "value": "2026-07-20"
+        }
+      ]
+    },
+    {
+      "itemId": "arrival-20260720-002",
+      "version": "v1",
+      "title": "入荷予定 002",
+      "status": "in_progress",
+      "displayValues": []
+    }
+  ],
+  "nextCursor": "cursor-step1-2",
+  "hasMore": true
+}

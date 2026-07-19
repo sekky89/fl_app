@@ -28,7 +28,7 @@ class MenuScreen extends ConsumerWidget {
         ],
       ),
       body: Semantics(
-        identifier: 'screen.menu',
+        identifier: ScreenAutomationIds.menu.value,
         container: true,
         child: ResponsiveContent(
           child: Column(
@@ -52,7 +52,7 @@ class MenuScreen extends ConsumerWidget {
                       crossAxisCount: columns,
                       crossAxisSpacing: AppSpacing.medium,
                       mainAxisSpacing: AppSpacing.medium,
-                      mainAxisExtent: 156,
+                      mainAxisExtent: 180,
                     ),
                     itemBuilder: (context, index) =>
                         _WorkflowCard(configuration: configuration, workflow: workflows[index]),
@@ -67,23 +67,29 @@ class MenuScreen extends ConsumerWidget {
   }
 }
 
-class _WorkflowCard extends StatelessWidget {
+class _WorkflowCard extends ConsumerWidget {
   const _WorkflowCard({required this.configuration, required this.workflow});
   final SessionConfiguration configuration;
   final WorkflowDefinition workflow;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final label = workflow.menuLabel.resolve(Localizations.localeOf(context).languageCode);
     return Semantics(
-      identifier: 'menu.workflow.${workflow.workflowId}',
+      identifier: MenuAutomationIds.option.value,
       button: true,
       label: label,
       child: Card(
         child: InkWell(
-          onTap: () => context.push(
-            resolveRouteLocation(configuration, workflow.rootRouteId, {'workflowId': workflow.workflowId}),
-          ),
+          onTap: () {
+            final flowInstanceId = ref.read(uuidProvider).v4();
+            context.push(
+              resolveRouteLocation(configuration, workflow.rootRouteId, {
+                'workflowId': workflow.workflowId,
+                'flowInstanceId': flowInstanceId,
+              }),
+            );
+          },
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.medium),
             child: Column(
@@ -93,11 +99,17 @@ class _WorkflowCard extends StatelessWidget {
                 const Spacer(),
                 Text(label, style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: AppSpacing.xSmall),
-                const Row(
+                Row(
                   children: [
-                    Expanded(child: Text('Step 1 → Step 2', maxLines: 1, overflow: TextOverflow.ellipsis)),
-                    SizedBox(width: AppSpacing.small),
-                    Icon(Icons.arrow_forward),
+                    Expanded(
+                      child: Text(
+                        AppLocalizations.of(context).workflowSummary,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.small),
+                    const Icon(Icons.arrow_forward),
                   ],
                 ),
               ],

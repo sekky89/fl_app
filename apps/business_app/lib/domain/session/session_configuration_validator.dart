@@ -25,7 +25,7 @@ final class ConfigurationIssue {
 
 abstract final class SessionConfigurationValidator {
   static const supportedSchemaVersion = 1;
-  static const supportedScreens = {'workflow_step1', 'workflow_step2'};
+  static const supportedScreens = {'workflow_step1', 'workflow_step2', 'inventory_review'};
 
   static List<ConfigurationIssue> validate(SessionConfiguration configuration) {
     final issues = <ConfigurationIssue>[];
@@ -87,8 +87,8 @@ abstract final class SessionConfigurationValidator {
           step2.scope != RouteScope.page ||
           step1.presentation != RoutePresentation.page ||
           step2.presentation != RoutePresentation.page ||
-          !_hasPathParameters(step1.path, const {'workflowId'}) ||
-          !_hasPathParameters(step2.path, const {'workflowId', 'step1ItemId'})) {
+          !_hasPathParameters(step1.path, const {'workflowId', 'flowInstanceId'}) ||
+          !_hasPathParameters(step2.path, const {'workflowId', 'flowInstanceId', 'step1ItemId'})) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidRouteContract, workflow.workflowId));
       }
     }

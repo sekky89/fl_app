@@ -72,7 +72,7 @@ run = "flutter gen-l10n"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition"]
+run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
@@ -87,6 +87,11 @@ run = "flutter test"
 [tasks."test:image-recognition"]
 description = "Run image recognition contract tests"
 dir = "{{config_root}}/packages/image_recognition"
+run = "dart test"
+
+[tasks."test:api-client"]
+description = "Run generated API client contract tests"
+dir = "{{config_root}}/packages/api_client"
 run = "dart test"
 
 [tasks."codex:validate"]

@@ -15,6 +15,17 @@ output under `packages/api_client/lib`, resolves package dependencies, runs
 `build_runner`, and formats the package sources and tests. Do not place
 hand-written code under the generated `lib` directory.
 
-`packages/api_client` remains outside the Pub workspace until the in-progress
-monorepo migration is committed. Integration should then add the package to the
-root workspace and expose generation through `mise run api:generate`.
+Representative JSON fixtures under `packages/api_client/test/fixtures` pin the
+wire contract for Session configuration, workflow lists, and action execution.
+Run the package tests after regeneration to detect generated-model or
+serialization drift.
+
+## Generator limitation for asynchronous actions
+
+`executeWorkflowAction` has both `200 ActionExecutionResult` and
+`202 ActionAccepted` success responses in the OpenAPI document. The generated
+`dart-dio` method currently selects `ActionExecutionResult` as its sole response
+type. Both models have fixture coverage, but a `202` response cannot be consumed
+through that generated method without an adapter or a revised API response
+shape. Resolve that boundary before using asynchronous action acceptance in the
+application.

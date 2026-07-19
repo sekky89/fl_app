@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:fl_app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -20,16 +21,27 @@ void main() {
     await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier('screen.menu'), findsOneWidget);
-    expect(find.bySemanticsIdentifier('menu.workflow.inventory'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(MenuAutomationIds.option.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier('menu.workflow.inventory'));
+    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier('screen.workflow.inventory.step1'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier('workflow.step1.item.zone-a'));
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier('screen.workflow.inventory.step2'), findsOneWidget);
-    expect(find.bySemanticsIdentifier('workflow.step2.item.item-001'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
+
+    final quantityFields = find.byType(TextFormField);
+    expect(quantityFields, findsNWidgets(2));
+    await tester.enterText(quantityFields.at(0), '24');
+    await tester.enterText(quantityFields.at(1), '8');
+    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryReview.value), findsOneWidget);
+    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier(InventoryAutomationIds.submitSuccess.value), findsOneWidget);
   });
 }

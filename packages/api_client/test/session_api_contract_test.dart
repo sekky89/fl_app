@@ -21,6 +21,7 @@ void main() {
     expect(configuration.currentUser.userId, 'user-1');
     expect(configuration.workflows.single.workflowId, 'inventory');
     expect(configuration.routes, hasLength(2));
+    expect(standardSerializers.serializeWith(SessionConfiguration.serializer, configuration), fixture);
   });
 
   test('sends required locale and bearer authentication metadata', () async {

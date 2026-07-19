@@ -9,7 +9,7 @@ void main() {
       const RouteDefinition(
         routeId: 'inventory-step1',
         screenId: 'workflow_step1',
-        path: '/custom/:workflowId/start',
+        path: '/custom/:workflowId/:flowInstanceId/start',
         presentation: RoutePresentation.page,
         scope: RouteScope.businessFlow,
       ),
@@ -24,8 +24,8 @@ void main() {
     );
 
     expect(
-      resolveRouteLocation(configuration, 'inventory-step1', {'workflowId': 'inventory'}),
-      '/custom/inventory/start',
+      resolveRouteLocation(configuration, 'inventory-step1', {'workflowId': 'inventory', 'flowInstanceId': 'flow-1'}),
+      '/custom/inventory/flow-1/start',
     );
   });
 }

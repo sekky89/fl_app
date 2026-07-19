@@ -2,8 +2,11 @@ import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/core/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/ui/startup/startup_screen.dart';
+import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
 import 'package:fl_app/ui/workflow/workflow_step1_screen.dart';
 import 'package:fl_app/ui/workflow/workflow_step2_screen.dart';
+import 'package:fl_app/ui/workflow/view_models/business_flow_view_model.dart';
+import 'package:fl_app/ui/workflow/view_models/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -47,18 +50,55 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
     'workflow_step1' => GoRoute(
       path: definition.path,
       name: definition.routeId,
-      builder: (context, state) => WorkflowStep1Screen(workflowId: state.pathParameters['workflowId']!),
+      builder: (context, state) {
+        final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
+        return _BusinessFlowHost(
+          flowInstanceId: flowInstanceId,
+          child: WorkflowStep1Screen(workflowId: state.pathParameters['workflowId']!, flowInstanceId: flowInstanceId),
+        );
+      },
     ),
     'workflow_step2' => GoRoute(
       path: definition.path,
       name: definition.routeId,
-      builder: (context, state) => WorkflowStep2Screen(
-        workflowId: state.pathParameters['workflowId']!,
-        step1ItemId: state.pathParameters['step1ItemId']!,
-      ),
+      builder: (context, state) {
+        final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
+        return _BusinessFlowHost(
+          flowInstanceId: flowInstanceId,
+          child: WorkflowStep2Screen(
+            workflowId: state.pathParameters['workflowId']!,
+            flowInstanceId: flowInstanceId,
+            step1ItemId: state.pathParameters['step1ItemId']!,
+          ),
+        );
+      },
+    ),
+    'inventory_review' => GoRoute(
+      path: definition.path,
+      name: definition.routeId,
+      builder: (context, state) {
+        final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
+        return _BusinessFlowHost(
+          flowInstanceId: flowInstanceId,
+          child: InventoryReviewScreen(flowInstanceId: flowInstanceId),
+        );
+      },
     ),
     _ => throw StateError('Unsupported validated screen: ${definition.screenId}'),
   };
+}
+
+class _BusinessFlowHost extends ConsumerWidget {
+  const _BusinessFlowHost({required this.flowInstanceId, required this.child});
+
+  final FlowInstanceId flowInstanceId;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(businessFlowViewModelProvider(flowInstanceId));
+    return child;
+  }
 }
 
 String resolveRouteLocation(SessionConfiguration configuration, String routeId, Map<String, String> pathParameters) {
@@ -70,3 +110,10 @@ String resolveRouteLocation(SessionConfiguration configuration, String routeId, 
   if (location.contains(':')) throw StateError('Missing path parameter for $routeId');
   return location;
 }
+
+String resolveScreenLocation(SessionConfiguration configuration, String screenId, Map<String, String> pathParameters) =>
+    resolveRouteLocation(
+      configuration,
+      configuration.routes.singleWhere((route) => route.screenId == screenId).routeId,
+      pathParameters,
+    );

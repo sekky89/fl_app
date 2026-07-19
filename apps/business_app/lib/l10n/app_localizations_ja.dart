@@ -70,4 +70,86 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get previewMessage => '実行処理はAPI契約の確定後に接続します。';
+
+  @override
+  String get workflowSummary => '棚を選択 → 商品をカウント → 確認して送信';
+
+  @override
+  String get inventorySelectShelfTitle => '棚を選択';
+
+  @override
+  String get inventorySelectShelfDescription => '棚卸する棚を選択してください。';
+
+  @override
+  String inventoryShelfLocations(int count) {
+    return '$countロケーション';
+  }
+
+  @override
+  String get inventoryCountingTitle => '商品をカウント';
+
+  @override
+  String get inventoryCountingDescription => '商品をスキャンするか、実数量を入力してください。';
+
+  @override
+  String inventoryExpectedQuantity(int quantity, String unit) {
+    return '予定: $quantity $unit';
+  }
+
+  @override
+  String get inventoryCountedQuantity => '実数量';
+
+  @override
+  String get inventorySimulateScan => 'スキャンを再現';
+
+  @override
+  String get inventoryScanAccepted => '読み取った商品を加算しました。';
+
+  @override
+  String get inventoryScanUnknown => 'この棚にない商品です。';
+
+  @override
+  String get inventoryReviewAction => '棚卸結果を確認';
+
+  @override
+  String get inventoryQuantityRequired => 'すべての商品の数量を入力してください。';
+
+  @override
+  String get inventoryQuantityNegative => '数量は0以上で入力してください。';
+
+  @override
+  String get inventoryReviewTitle => '棚卸結果の確認';
+
+  @override
+  String get inventoryReviewDescription => '送信前に数量を確認してください。';
+
+  @override
+  String get inventorySubmit => '棚卸結果を送信';
+
+  @override
+  String get inventorySubmitting => '棚卸結果を送信しています';
+
+  @override
+  String get inventorySubmitSuccess => '棚卸結果を送信しました。';
+
+  @override
+  String get inventorySubmitFailure => '棚卸結果を送信できませんでした。';
+
+  @override
+  String get inventoryFinish => '棚卸を終了';
+
+  @override
+  String get inventoryDiscardTitle => '入力内容を破棄しますか？';
+
+  @override
+  String get inventoryDiscardMessage => 'この棚に入力した数量は破棄されます。';
+
+  @override
+  String get discard => '破棄';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get backToEdit => '編集に戻る';
 }

@@ -1,0 +1,36 @@
+{
+  "step1Item": {
+    "itemId": "arrival-20260720-001",
+    "version": "v3",
+    "title": "入荷予定 001"
+  },
+  "items": [
+    {
+      "itemId": "line-001",
+      "version": "v5",
+      "title": "商品 A",
+      "subtitle": "予定数量 10",
+      "status": "unconfirmed",
+      "displayValues": [
+        {
+          "fieldId": "janCode",
+          "label": {
+            "ja": "JANコード",
+            "en": "JAN code"
+          },
+          "value": "4900000000001"
+        }
+      ],
+      "availableActionIds": ["confirm"]
+    },
+    {
+      "itemId": "line-002",
+      "version": "v2",
+      "title": "商品 B",
+      "status": "confirmed",
+      "displayValues": [],
+      "availableActionIds": []
+    }
+  ],
+  "hasMore": false
+}

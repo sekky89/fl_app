@@ -1,0 +1,67 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('catalog values are non-empty and unique', () {
+    final values = AutomationIds.all.map((id) => id.value).toList();
+
+    expect(values, everyElement(isNotEmpty));
+    expect(values.toSet(), hasLength(values.length));
+  });
+
+  test('catalog remains a stable automation contract', () {
+    expect(
+      AutomationIds.all.map((id) => id.value),
+      orderedEquals(const [
+        'screen.splash',
+        'screen.login',
+        'screen.menu',
+        'screen.inventory.list',
+        'screen.inventory.scan',
+        'screen.inventory.edit',
+        'screen.inventory.review',
+        'screen.inventory.submit',
+        'login.form',
+        'login.submit',
+        'login.loading',
+        'login.error',
+        'menu.list',
+        'menu.option',
+        'menu.loading',
+        'menu.error',
+        'inventory.list',
+        'inventory.list.item',
+        'inventory.scan.open',
+        'inventory.scan.viewport',
+        'inventory.scan.result',
+        'inventory.scan.confirm',
+        'inventory.scan.cancel',
+        'inventory.scan.loading',
+        'inventory.scan.error',
+        'inventory.edit.form',
+        'inventory.edit.value',
+        'inventory.edit.confirm',
+        'inventory.edit.cancel',
+        'inventory.edit.error',
+        'inventory.review.content',
+        'inventory.review.back',
+        'inventory.review.submit',
+        'inventory.submit.loading',
+        'inventory.submit.success',
+        'inventory.submit.error',
+        'feedback.loading',
+        'feedback.error',
+        'feedback.error.retry',
+        'feedback.dialog',
+        'feedback.dialog.confirm',
+        'feedback.dialog.cancel',
+      ]),
+    );
+  });
+
+  test('identifier instances cannot be built from runtime business values', () {
+    expect(InventoryAutomationIds.listItem, isA<AutomationId>());
+    expect(InventoryAutomationIds.listItem.value, 'inventory.list.item');
+    expect(MenuAutomationIds.option.value, 'menu.option');
+  });
+}

@@ -77,4 +77,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewMessage => 'Action execution will be connected after its API contract is finalized.';
+
+  @override
+  String get workflowSummary => 'Select shelf → Count items → Review and submit';
+
+  @override
+  String get inventorySelectShelfTitle => 'Select a shelf';
+
+  @override
+  String get inventorySelectShelfDescription => 'Choose the shelf you want to count.';
+
+  @override
+  String inventoryShelfLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count locations', one: '1 location');
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryCountingTitle => 'Count items';
+
+  @override
+  String get inventoryCountingDescription => 'Scan an item or enter the counted quantity.';
+
+  @override
+  String inventoryExpectedQuantity(int quantity, String unit) {
+    return 'Expected: $quantity $unit';
+  }
+
+  @override
+  String get inventoryCountedQuantity => 'Counted quantity';
+
+  @override
+  String get inventorySimulateScan => 'Simulate scan';
+
+  @override
+  String get inventoryScanAccepted => 'The scanned item was added.';
+
+  @override
+  String get inventoryScanUnknown => 'The scanned item is not on this shelf.';
+
+  @override
+  String get inventoryReviewAction => 'Review count';
+
+  @override
+  String get inventoryQuantityRequired => 'Enter a quantity for every item.';
+
+  @override
+  String get inventoryQuantityNegative => 'Quantity cannot be negative.';
+
+  @override
+  String get inventoryReviewTitle => 'Review inventory count';
+
+  @override
+  String get inventoryReviewDescription => 'Confirm the quantities before submitting.';
+
+  @override
+  String get inventorySubmit => 'Submit count';
+
+  @override
+  String get inventorySubmitting => 'Submitting inventory count';
+
+  @override
+  String get inventorySubmitSuccess => 'Inventory count submitted.';
+
+  @override
+  String get inventorySubmitFailure => 'The inventory count could not be submitted.';
+
+  @override
+  String get inventoryFinish => 'Finish inventory count';
+
+  @override
+  String get inventoryDiscardTitle => 'Discard your changes?';
+
+  @override
+  String get inventoryDiscardMessage => 'The quantities entered for this shelf will be discarded.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get backToEdit => 'Back to edit';
 }

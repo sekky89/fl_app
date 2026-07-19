@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "configurationVersion": "fixture-1",
-  "generatedAt": "2026-07-20T00:00:00Z",
+  "generatedAt": "2026-07-20T00:00:00.000Z",
   "currentUser": {
     "userId": "user-1",
     "displayName": "Fixture User"

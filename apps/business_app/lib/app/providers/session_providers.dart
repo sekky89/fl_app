@@ -3,8 +3,14 @@ import 'package:fl_app/data/session/session_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_configuration_validator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../ui/workflow/view_models/business_flow_view_model.dart';
+import '../../ui/workflow/view_models/workflow_page_view_model.dart';
+import '../../ui/inventory/view_models/inventory_view_model.dart';
 
 final sessionRepositoryProvider = Provider<SessionRepository>((ref) => const FakeSessionRepository());
+final uuidProvider = Provider<Uuid>((ref) => const Uuid());
 
 enum SessionStatus { splash, unauthenticated, loading, ready, configurationError }
 
@@ -56,6 +62,9 @@ final class SessionController extends Notifier<SessionState> {
     _generation++;
     ref.invalidate(step1ItemsProvider);
     ref.invalidate(step2ItemsProvider);
+    ref.invalidate(businessFlowViewModelProvider);
+    ref.invalidate(workflowPageViewModelProvider);
+    ref.invalidate(inventoryViewModelProvider);
     state = const SessionState.unauthenticated();
   }
 }
