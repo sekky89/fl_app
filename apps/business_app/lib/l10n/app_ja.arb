@@ -72,5 +72,16 @@
       "products": {"type": "int"}
     }
   },
-  "validationLabPendingNotice": "logout後、次回login時にこの選択を反映します。"
+  "validationLabSendOutcome": "更新送信の振る舞い",
+  "validationLabSendOnlineSuccess": "オンライン成功",
+  "validationLabSendOffline": "オフライン（後で送信）",
+  "validationLabSendTransientFailure": "一時的なサーバー障害",
+  "validationLabSendPessimisticLockConflict": "悲観ロック競合（再試行可能）",
+  "validationLabSendDataConflict": "永続的なデータ競合",
+  "validationLabPendingNotice": "logout後、次回login時にこの選択を反映します。",
+  "logoutPendingTitle": "未送信の更新を破棄しますか？",
+  "logoutPendingMessage": "未送信の更新が{count}件あります。ログアウトすると破棄されます。",
+  "@logoutPendingMessage": {"placeholders": {"count": {"type": "int"}}},
+  "logoutDiscardAndContinue": "破棄してログアウト",
+  "logoutQueueError": "未送信の更新を確認または破棄できませんでした。"
 }

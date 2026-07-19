@@ -4,6 +4,7 @@ import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/core/responsive_content.dart';
+import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,7 +33,7 @@ class MenuScreen extends ConsumerWidget {
             ),
           IconButton(
             tooltip: l10n.logout,
-            onPressed: ref.read(sessionControllerProvider.notifier).logout,
+            onPressed: () => _requestLogout(context, ref),
             icon: const Icon(Icons.logout),
           ),
         ],
@@ -85,6 +86,63 @@ class MenuScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _requestLogout(BuildContext context, WidgetRef ref) async {
+    final userId = configuration.currentUser.userId;
+    final provider = outboxSessionSyncViewModelProvider(userId);
+    final notifier = ref.read(provider.notifier);
+    await notifier.refreshCount();
+    if (!context.mounted) return;
+    final state = ref.read(provider);
+    if (state is OutboxSessionSyncFailed) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).logoutQueueError)));
+      return;
+    }
+    if (state.pendingCount == 0) {
+      ref.read(sessionControllerProvider.notifier).logout();
+      return;
+    }
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => Semantics(
+        identifier: FeedbackAutomationIds.dialog.value,
+        container: true,
+        child: AlertDialog(
+          title: Text(AppLocalizations.of(dialogContext).logoutPendingTitle),
+          content: Text(AppLocalizations.of(dialogContext).logoutPendingMessage(state.pendingCount)),
+          actions: [
+            Semantics(
+              identifier: FeedbackAutomationIds.dialogCancel.value,
+              child: TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(AppLocalizations.of(dialogContext).cancel),
+              ),
+            ),
+            Semantics(
+              identifier: FeedbackAutomationIds.dialogConfirm.value,
+              child: FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(AppLocalizations.of(dialogContext).logoutDiscardAndContinue),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true) return;
+    final discarded = await notifier.discardPending();
+    if (!context.mounted) return;
+    if (discarded) {
+      ref.read(sessionControllerProvider.notifier).logout();
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).logoutQueueError)));
+    }
   }
 }
 

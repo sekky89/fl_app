@@ -58,4 +58,31 @@ void main() {
     expect(state.activeDataProfile, InventoryDataProfile.small);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('selects a typed send failure fixture without activating it immediately', (tester) async {
+    final container = ProviderContainer.test();
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ValidationLabScreen(),
+        ),
+      ),
+    );
+
+    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.sendOutcome.value), findsOneWidget);
+    await tester.tap(find.text('Online success'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pessimistic lock conflict (retryable)').last);
+    await tester.pumpAndSettle();
+
+    final state = container.read(validationLabControllerProvider);
+    expect(state.pendingSendOutcome, SendOutcomeFixture.pessimisticLockConflict);
+    expect(state.activeSendOutcome, SendOutcomeFixture.onlineSuccess);
+    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.pending.value), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

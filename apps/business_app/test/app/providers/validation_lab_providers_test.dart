@@ -24,6 +24,28 @@ void main() {
     expect(active.hasPendingChanges, isFalse);
   });
 
+  test('keeps send behavior pending and activates all fixture choices atomically', () {
+    final container = ProviderContainer.test();
+
+    container.read(validationLabControllerProvider.notifier)
+      ..selectDataProfile(InventoryDataProfile.medium)
+      ..selectSendOutcome(SendOutcomeFixture.pessimisticLockConflict);
+
+    final pending = container.read(validationLabControllerProvider);
+    expect(pending.activeDataProfile, InventoryDataProfile.small);
+    expect(pending.activeSendOutcome, SendOutcomeFixture.onlineSuccess);
+    expect(pending.pendingDataProfile, InventoryDataProfile.medium);
+    expect(pending.pendingSendOutcome, SendOutcomeFixture.pessimisticLockConflict);
+    expect(pending.hasPendingChanges, isTrue);
+
+    container.read(validationLabControllerProvider.notifier).activatePending();
+
+    final active = container.read(validationLabControllerProvider);
+    expect(active.activeDataProfile, InventoryDataProfile.medium);
+    expect(active.activeSendOutcome, SendOutcomeFixture.pessimisticLockConflict);
+    expect(active.hasPendingChanges, isFalse);
+  });
+
   test('login activates the pending profile for the session repository boundary', () async {
     final container = ProviderContainer.test(
       overrides: [sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero))],

@@ -204,5 +204,37 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get validationLabSendOutcome => '更新送信の振る舞い';
+
+  @override
+  String get validationLabSendOnlineSuccess => 'オンライン成功';
+
+  @override
+  String get validationLabSendOffline => 'オフライン（後で送信）';
+
+  @override
+  String get validationLabSendTransientFailure => '一時的なサーバー障害';
+
+  @override
+  String get validationLabSendPessimisticLockConflict => '悲観ロック競合（再試行可能）';
+
+  @override
+  String get validationLabSendDataConflict => '永続的なデータ競合';
+
+  @override
   String get validationLabPendingNotice => 'logout後、次回login時にこの選択を反映します。';
+
+  @override
+  String get logoutPendingTitle => '未送信の更新を破棄しますか？';
+
+  @override
+  String logoutPendingMessage(int count) {
+    return '未送信の更新が$count件あります。ログアウトすると破棄されます。';
+  }
+
+  @override
+  String get logoutDiscardAndContinue => '破棄してログアウト';
+
+  @override
+  String get logoutQueueError => '未送信の更新を確認または破棄できませんでした。';
 }

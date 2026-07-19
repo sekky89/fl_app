@@ -2,6 +2,8 @@ import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/menu/menu_screen.dart';
+import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,9 +27,34 @@ class _StartupScreenState extends ConsumerState<StartupScreen> {
       SessionStatus.splash => const _BrandSplash(),
       SessionStatus.unauthenticated => const _LoginView(),
       SessionStatus.loading => const _SessionLoadingView(),
-      SessionStatus.ready => MenuScreen(configuration: state.configuration!),
+      SessionStatus.ready => _LoginSessionHost(configuration: state.configuration!),
       SessionStatus.configurationError => const _ConfigurationErrorView(),
     };
+  }
+}
+
+class _LoginSessionHost extends ConsumerStatefulWidget {
+  const _LoginSessionHost({required this.configuration});
+
+  final SessionConfiguration configuration;
+
+  @override
+  ConsumerState<_LoginSessionHost> createState() => _LoginSessionHostState();
+}
+
+class _LoginSessionHostState extends ConsumerState<_LoginSessionHost> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(
+      () => ref.read(outboxSessionSyncViewModelProvider(widget.configuration.currentUser.userId).notifier).start(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(outboxSessionSyncViewModelProvider(widget.configuration.currentUser.userId));
+    return MenuScreen(configuration: widget.configuration);
   }
 }
 

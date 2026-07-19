@@ -49,6 +49,7 @@ abstract final class MenuAutomationIds {
 abstract final class ValidationLabAutomationIds {
   static const dataProfile = AutomationId._('validation-lab.data-profile');
   static const dataSummary = AutomationId._('validation-lab.data-summary');
+  static const sendOutcome = AutomationId._('validation-lab.send-outcome');
   static const pending = AutomationId._('validation-lab.pending');
 }
 
@@ -116,6 +117,7 @@ abstract final class AutomationIds {
     MenuAutomationIds.validationLab,
     ValidationLabAutomationIds.dataProfile,
     ValidationLabAutomationIds.dataSummary,
+    ValidationLabAutomationIds.sendOutcome,
     ValidationLabAutomationIds.pending,
     InventoryAutomationIds.list,
     InventoryAutomationIds.listItem,

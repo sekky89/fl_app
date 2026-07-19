@@ -44,6 +44,41 @@ class ValidationLabScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.medium),
               _ProfileSummary(profile: state.pendingDataProfile),
+              const SizedBox(height: AppSpacing.large),
+              Text(l10n.validationLabSendOutcome, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.sendOutcome.value,
+                value: state.pendingSendOutcome.name,
+                child: DropdownButtonFormField<SendOutcomeFixture>(
+                  initialValue: state.pendingSendOutcome,
+                  decoration: InputDecoration(labelText: l10n.validationLabSendOutcome),
+                  items: [
+                    DropdownMenuItem(
+                      value: SendOutcomeFixture.onlineSuccess,
+                      child: Text(l10n.validationLabSendOnlineSuccess),
+                    ),
+                    DropdownMenuItem(value: SendOutcomeFixture.offline, child: Text(l10n.validationLabSendOffline)),
+                    DropdownMenuItem(
+                      value: SendOutcomeFixture.transientFailure,
+                      child: Text(l10n.validationLabSendTransientFailure),
+                    ),
+                    DropdownMenuItem(
+                      value: SendOutcomeFixture.pessimisticLockConflict,
+                      child: Text(l10n.validationLabSendPessimisticLockConflict),
+                    ),
+                    DropdownMenuItem(
+                      value: SendOutcomeFixture.dataConflict,
+                      child: Text(l10n.validationLabSendDataConflict),
+                    ),
+                  ],
+                  onChanged: (outcome) {
+                    if (outcome != null) {
+                      ref.read(validationLabControllerProvider.notifier).selectSendOutcome(outcome);
+                    }
+                  },
+                ),
+              ),
               if (state.hasPendingChanges) ...[
                 const SizedBox(height: AppSpacing.medium),
                 Semantics(

@@ -214,5 +214,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get validationLabSendOutcome => 'Update send behavior';
+
+  @override
+  String get validationLabSendOnlineSuccess => 'Online success';
+
+  @override
+  String get validationLabSendOffline => 'Offline (queue for later)';
+
+  @override
+  String get validationLabSendTransientFailure => 'Temporary server failure';
+
+  @override
+  String get validationLabSendPessimisticLockConflict => 'Pessimistic lock conflict (retryable)';
+
+  @override
+  String get validationLabSendDataConflict => 'Permanent data conflict';
+
+  @override
   String get validationLabPendingNotice => 'This selection will be applied after logout and the next login.';
+
+  @override
+  String get logoutPendingTitle => 'Discard unsent updates?';
+
+  @override
+  String logoutPendingMessage(int count) {
+    return '$count unsent updates remain. Signing out will discard them.';
+  }
+
+  @override
+  String get logoutDiscardAndContinue => 'Discard and sign out';
+
+  @override
+  String get logoutQueueError => 'The unsent updates could not be checked or discarded.';
 }

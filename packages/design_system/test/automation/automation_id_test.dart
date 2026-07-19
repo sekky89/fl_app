@@ -33,6 +33,7 @@ void main() {
         'menu.validation-lab',
         'validation-lab.data-profile',
         'validation-lab.data-summary',
+        'validation-lab.send-outcome',
         'validation-lab.pending',
         'inventory.list',
         'inventory.list.item',

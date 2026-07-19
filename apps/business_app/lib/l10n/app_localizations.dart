@@ -458,11 +458,71 @@ abstract class AppLocalizations {
   /// **'{shelves} shelves / {products} products'**
   String validationLabProfileSummary(int shelves, int products);
 
+  /// No description provided for @validationLabSendOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Update send behavior'**
+  String get validationLabSendOutcome;
+
+  /// No description provided for @validationLabSendOnlineSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Online success'**
+  String get validationLabSendOnlineSuccess;
+
+  /// No description provided for @validationLabSendOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline (queue for later)'**
+  String get validationLabSendOffline;
+
+  /// No description provided for @validationLabSendTransientFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary server failure'**
+  String get validationLabSendTransientFailure;
+
+  /// No description provided for @validationLabSendPessimisticLockConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Pessimistic lock conflict (retryable)'**
+  String get validationLabSendPessimisticLockConflict;
+
+  /// No description provided for @validationLabSendDataConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent data conflict'**
+  String get validationLabSendDataConflict;
+
   /// No description provided for @validationLabPendingNotice.
   ///
   /// In en, this message translates to:
   /// **'This selection will be applied after logout and the next login.'**
   String get validationLabPendingNotice;
+
+  /// No description provided for @logoutPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unsent updates?'**
+  String get logoutPendingTitle;
+
+  /// No description provided for @logoutPendingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unsent updates remain. Signing out will discard them.'**
+  String logoutPendingMessage(int count);
+
+  /// No description provided for @logoutDiscardAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard and sign out'**
+  String get logoutDiscardAndContinue;
+
+  /// No description provided for @logoutQueueError.
+  ///
+  /// In en, this message translates to:
+  /// **'The unsent updates could not be checked or discarded.'**
+  String get logoutQueueError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
