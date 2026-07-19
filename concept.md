@@ -196,6 +196,23 @@
 - `SliverToBoxAdapter` 内に大規模な `Column` を配置するなど、仮想化を失う構成を避ける。
 - パフォーマンス判断は Stateless／Stateful の種別だけで行わず、Flutter DevTools の frame chart と rebuild 情報で計測する。
 
+## 入力フォーム／Validation
+
+- 初期の業務画面は入力項目が少ないため、`reactive_forms`、`flutter_form_builder`等の包括的なform libraryを導入せず、Flutter標準の`Form`／`FormField`／入力WidgetとRiverpod ViewModelの型付きForm Stateを使用する。動的な項目追加、深いFormArray、複雑なcross-field依存、非同期validationが多数の画面で反復する段階になった場合に再評価する。
+- Form Stateは少なくとも各項目の型付きvalue／error code／dirty、form全体の`isDirty`／`isValid`、submission stateを保持する。`TextEditingController`、`FocusNode`、`ScrollController`等のFlutter objectはPageローカルで管理し、ViewModelへ保持させない。
+- client validationは利用者が入力を開始した後、入力変更のたびに実行して表示へ反映する。初期表示直後から未入力errorを一斉表示せず、編集された項目または送信操作後の項目を対象とする。
+- 必須、形式、文字数、値域、項目間整合等の即時計算可能な規則はclientで検証し、同じ制約をserverでも検証する。client validationは操作支援、server validationは最終的な正当性保証とし、clientを通過したことをserverが信頼する前提にしない。
+- 入力中にserverへ問い合わせる非同期validationは、業務上必要な重複確認等に限定し、debounce、古いrequestのcancel／結果無視、loading表示を設ける。通常のserver validationは送信時に行う。
+- client／serverのvalidation結果は共通の型付きfield IDとerror codeへ正規化し、現在localeの文言へViewで変換する。特定項目へ対応しない業務error／通信errorはform全体のerror領域へ表示し、server message文字列だけで項目を特定しない。
+- scanner、選択Dialog、手入力等の入力経路は、同じViewModelのfield更新methodを経由してdirty判定とvalidationを実行する。入力経路ごとに別のform stateを持たない。
+- 送信操作は一度に1件だけ実行し、submission stateが`submitting`の間は送信buttonを非活性にしてspinner等で処理中を表示する。連打防止をUIだけに依存せず、ViewModel側でも二重実行を拒否し、更新APIでは必要に応じてoperation ID／idempotency keyも使用する。
+- 成功が前提に見える送信actionもfire-and-forgetにせず、原則として完了をawaitして成功／失敗を状態へ反映する。画面をblockingしない操作はbackground処理として責任境界、失敗通知、retry可否を明示し、戻り値を意図せず破棄しない。
+- 送信前のclient validationまたはserver validationでerrorとなった場合は、field errorとform errorを表示し、画面上で最初のerror項目までscrollしてfocusする。折りたたみ、tab、子画面内の項目は必要な領域を開いてから移動し、focus不能なerrorはform error summaryから特定可能にする。
+- `isDirty`は初期値または直近の送信成功値と現在の正規化済みvalueを比較して判定する。送信成功時は現在値を新しいbaselineとしてdirtyを解除し、単なるfocus／blurや表示formatの差だけでdirtyにしない。
+- dirtyなformから離脱する場合は確認Dialogを表示し、編集を継続するか入力途中データを破棄して遷移するかを選択させる。AppBar back、Android system back、iOS back gesture、Routerによるpopを同じ`PopScope`方針で扱い、送信成功後または明示的な破棄後はDialogを表示しない。
+- 入力途中データはPage／Business flow scopeの既存方針どおり永続化せず、破棄を選択した場合またはscope終了時に消去する。アプリ終了やOSによるprocess終了後の復元は行わない。
+- unit testではfield単位、cross-field、dirty、submissionの状態遷移を検証し、widget testでは入力中error、二重送信抑止、最初のerrorへのscroll／focus、dirty離脱Dialogを検証する。
+
 ## 共有Widgetの扱い
 
 Widgetは最初から共通化せず、最も狭い利用範囲で所有する。配置先は次の順序で判断する。
