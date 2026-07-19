@@ -3,6 +3,7 @@ import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
+import 'package:fl_app/ui/inventory/inventory_scan_sheet.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:fl_app/ui/workflow/view_models/workflow_page_view_model.dart';
 import 'package:fl_app/ui/workflow/view_models/workflow_scope_ids.dart';
@@ -76,7 +77,7 @@ class WorkflowStep2Screen extends ConsumerWidget {
                               automationId: InventoryAutomationIds.scanOpen.value,
                               label: l10n.inventorySimulateScan,
                               variant: AppButtonVariant.secondary,
-                              onPressed: inventory.lines.isEmpty ? null : () => _simulateScan(context, ref, pageId),
+                              onPressed: inventory.lines.isEmpty ? null : () => _openScanner(context, ref, pageId),
                             ),
                             if (inventory.validationIssues.isNotEmpty) ...[
                               const SizedBox(height: AppSpacing.medium),
@@ -113,23 +114,23 @@ class WorkflowStep2Screen extends ConsumerWidget {
     );
   }
 
-  void _simulateScan(BuildContext context, WidgetRef ref, PageInstanceId pageId) {
+  Future<void> _openScanner(BuildContext context, WidgetRef ref, PageInstanceId pageId) async {
     final inventoryProvider = inventoryViewModelProvider(flowInstanceId.value);
     final state = ref.read(inventoryProvider);
     final line = state.lines.firstWhere(
       (candidate) => candidate.countedQuantity == null,
       orElse: () => state.lines.first,
     );
-    final result = ref
-        .read(inventoryProvider.notifier)
-        .applyScan(InventoryScanResult(eventId: ref.read(uuidProvider).v4(), productCode: line.product.code));
-    if (result == InventoryActionResult.accepted) {
-      ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: true);
-    }
-    final message = result == InventoryActionResult.accepted
-        ? AppLocalizations.of(context).inventoryScanAccepted
-        : AppLocalizations.of(context).inventoryScanUnknown;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => InventoryScanSheet(
+        flowInstanceId: flowInstanceId.value,
+        productCode: line.product.code,
+        onAccepted: () => ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: true),
+      ),
+    );
   }
 
   void _review(BuildContext context, WidgetRef ref) {

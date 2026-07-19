@@ -111,10 +111,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventorySimulateScan => 'Simulate scan';
 
   @override
+  String get inventoryScanTitle => 'Scan an item';
+
+  @override
+  String get inventoryScanFixtureDescription =>
+      'Web preview: replay deterministic scan events to verify the recognition flow.';
+
+  @override
+  String get inventoryScanViewport => 'Scanner preview';
+
+  @override
+  String get inventoryScanReplayFixture => 'Replay next fixture event';
+
+  @override
+  String get inventoryScanClose => 'Close scanner';
+
+  @override
+  String get inventoryScanReady => 'Scanner ready';
+
+  @override
   String get inventoryScanAccepted => 'The scanned item was added.';
 
   @override
+  String get inventoryScanDuplicate => 'This scan event was already processed.';
+
+  @override
+  String get inventoryScanInvalid => 'The scan result could not be read.';
+
+  @override
   String get inventoryScanUnknown => 'The scanned item is not on this shelf.';
+
+  @override
+  String get inventoryScanFailure => 'The scanner was interrupted. Close and reopen it to retry.';
 
   @override
   String get inventoryReviewAction => 'Review count';

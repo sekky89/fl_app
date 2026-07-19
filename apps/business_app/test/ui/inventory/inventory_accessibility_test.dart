@@ -3,10 +3,12 @@ import 'package:fl_app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_recognition/image_recognition.dart';
 
 void main() {
   for (final localeCase in <({Locale locale, String menu, String shelfTitle, String countTitle})>[
@@ -98,6 +100,49 @@ void main() {
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('fixture scanner exposes accepted, duplicate, and failure states then releases its session', (
+    tester,
+  ) async {
+    final session = FixtureImageRecognitionSession();
+    await _pumpApp(tester, inventoryDelay: Duration.zero, recognitionSession: session);
+    await _login(tester);
+
+    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.scanOpen.value));
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryScan.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanViewport.value), findsOneWidget);
+    expect(session.state, RecognitionSessionState.running);
+
+    final replay = find.bySemanticsIdentifier(InventoryAutomationIds.scanConfirm.value);
+    await tester.tap(replay);
+    await tester.pump();
+    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanResult.value), findsOneWidget);
+    expect(find.text('The scanned item was added.'), findsOneWidget);
+
+    await tester.tap(replay);
+    await tester.pump();
+    expect(find.text('This scan event was already processed.'), findsOneWidget);
+
+    await tester.tap(replay);
+    await tester.pump();
+    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanError.value), findsOneWidget);
+
+    _performSemanticsTap(tester, find.bySemanticsIdentifier(InventoryAutomationIds.scanCancel.value));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryScan.value), findsNothing);
+    expect(session.state, isIn([RecognitionSessionState.stopped, RecognitionSessionState.disposed]));
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Discard your changes?'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 void _performSemanticsTap(WidgetTester tester, Finder finder) {
@@ -106,12 +151,18 @@ void _performSemanticsTap(WidgetTester tester, Finder finder) {
   semantics.properties.onTap!();
 }
 
-Future<void> _pumpApp(WidgetTester tester, {required Duration inventoryDelay}) async {
+Future<void> _pumpApp(
+  WidgetTester tester, {
+  required Duration inventoryDelay,
+  FixtureImageRecognitionSession? recognitionSession,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: inventoryDelay)),
+        if (recognitionSession != null)
+          inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => recognitionSession),
       ],
       child: const App(),
     ),

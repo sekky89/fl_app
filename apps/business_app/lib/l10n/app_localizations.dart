@@ -260,17 +260,71 @@ abstract class AppLocalizations {
   /// **'Simulate scan'**
   String get inventorySimulateScan;
 
+  /// No description provided for @inventoryScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan an item'**
+  String get inventoryScanTitle;
+
+  /// No description provided for @inventoryScanFixtureDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Web preview: replay deterministic scan events to verify the recognition flow.'**
+  String get inventoryScanFixtureDescription;
+
+  /// No description provided for @inventoryScanViewport.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner preview'**
+  String get inventoryScanViewport;
+
+  /// No description provided for @inventoryScanReplayFixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay next fixture event'**
+  String get inventoryScanReplayFixture;
+
+  /// No description provided for @inventoryScanClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close scanner'**
+  String get inventoryScanClose;
+
+  /// No description provided for @inventoryScanReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner ready'**
+  String get inventoryScanReady;
+
   /// No description provided for @inventoryScanAccepted.
   ///
   /// In en, this message translates to:
   /// **'The scanned item was added.'**
   String get inventoryScanAccepted;
 
+  /// No description provided for @inventoryScanDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This scan event was already processed.'**
+  String get inventoryScanDuplicate;
+
+  /// No description provided for @inventoryScanInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan result could not be read.'**
+  String get inventoryScanInvalid;
+
   /// No description provided for @inventoryScanUnknown.
   ///
   /// In en, this message translates to:
   /// **'The scanned item is not on this shelf.'**
   String get inventoryScanUnknown;
+
+  /// No description provided for @inventoryScanFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner was interrupted. Close and reopen it to retry.'**
+  String get inventoryScanFailure;
 
   /// No description provided for @inventoryReviewAction.
   ///

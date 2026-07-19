@@ -1,5 +1,6 @@
 import 'dart:collection';
 
+import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
@@ -9,6 +10,10 @@ final class FakeInventoryRepository implements InventoryRepository {
     this.shelves = fixtureInventoryShelves,
     this.productsByShelf = fixtureInventoryProductsByShelf,
   });
+
+  FakeInventoryRepository.fromDataset(FixtureInventoryDataset dataset, {this.delay = const Duration(milliseconds: 250)})
+    : shelves = dataset.shelves,
+      productsByShelf = dataset.productsByShelf;
 
   final Duration delay;
   final List<InventoryShelf> shelves;

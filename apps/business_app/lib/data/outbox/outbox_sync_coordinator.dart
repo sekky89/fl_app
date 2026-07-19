@@ -1,0 +1,217 @@
+// ignore_for_file: prefer_initializing_formals
+
+import 'dart:async';
+
+import 'package:clock/clock.dart';
+import 'package:fl_app/domain/outbox/outbox_operation.dart';
+import 'package:fl_app/domain/outbox/outbox_repository.dart';
+import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
+import 'package:fl_app/domain/outbox/outbox_sender.dart';
+import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
+
+abstract interface class OutboxScheduledWake {
+  void cancel();
+}
+
+abstract interface class OutboxWakeScheduler {
+  OutboxScheduledWake schedule(Duration delay, void Function() callback);
+}
+
+final class TimerOutboxWakeScheduler implements OutboxWakeScheduler {
+  const TimerOutboxWakeScheduler();
+
+  @override
+  OutboxScheduledWake schedule(Duration delay, void Function() callback) => _TimerScheduledWake(Timer(delay, callback));
+}
+
+final class _TimerScheduledWake implements OutboxScheduledWake {
+  _TimerScheduledWake(this._timer);
+
+  final Timer _timer;
+
+  @override
+  void cancel() => _timer.cancel();
+}
+
+final class OutboxSyncSummary {
+  const OutboxSyncSummary({this.succeeded = 0, this.scheduledForRetry = 0, this.failed = 0, this.conflicted = 0});
+
+  final int succeeded;
+  final int scheduledForRetry;
+  final int failed;
+  final int conflicted;
+
+  OutboxSyncSummary operator +(OutboxSyncSummary other) => OutboxSyncSummary(
+    succeeded: succeeded + other.succeeded,
+    scheduledForRetry: scheduledForRetry + other.scheduledForRetry,
+    failed: failed + other.failed,
+    conflicted: conflicted + other.conflicted,
+  );
+}
+
+/// Login-session-scoped coordinator for one user's durable outbox.
+///
+/// Connectivity and lifecycle notifications only wake this coordinator. The
+/// [OutboxSender] result remains the source of truth for reachability and retry.
+final class OutboxSyncCoordinator {
+  OutboxSyncCoordinator({
+    required this.userId,
+    required OutboxRepository repository,
+    required OutboxSender sender,
+    required OutboxRetryPolicyRegistry retryPolicies,
+    OutboxSyncTrigger trigger = const NoOpOutboxSyncTrigger(),
+    Clock? clock,
+    OutboxWakeScheduler scheduler = const TimerOutboxWakeScheduler(),
+    this.batchSize = 20,
+  }) : _repository = repository,
+       _sender = sender,
+       _retryPolicies = retryPolicies,
+       _trigger = trigger,
+       _clock = clock ?? const Clock(),
+       _scheduler = scheduler {
+    if (userId.isEmpty) throw ArgumentError.value(userId, 'userId', 'must not be empty');
+    if (batchSize < 1) throw ArgumentError.value(batchSize, 'batchSize', 'must be at least one');
+  }
+
+  final String userId;
+  final int batchSize;
+  final OutboxRepository _repository;
+  final OutboxSender _sender;
+  final OutboxRetryPolicyRegistry _retryPolicies;
+  final OutboxSyncTrigger _trigger;
+  final Clock _clock;
+  final OutboxWakeScheduler _scheduler;
+
+  StreamSubscription<void>? _triggerSubscription;
+  OutboxScheduledWake? _scheduledWake;
+  Future<OutboxSyncSummary>? _activeProcess;
+  bool _processAgain = false;
+  bool _disposed = false;
+
+  Future<OutboxSyncSummary> start() {
+    if (_disposed) throw StateError('OutboxSyncCoordinator has been disposed');
+    _triggerSubscription ??= _trigger.events.listen((_) => _requestProcess());
+    return processDue();
+  }
+
+  Future<OutboxSyncSummary> processDue() {
+    if (_disposed) throw StateError('OutboxSyncCoordinator has been disposed');
+    final running = _activeProcess;
+    if (running != null) {
+      _processAgain = true;
+      return running;
+    }
+
+    late final Future<OutboxSyncSummary> active;
+    active = _runUntilSettled().whenComplete(() {
+      if (identical(_activeProcess, active)) _activeProcess = null;
+    });
+    _activeProcess = active;
+    return active;
+  }
+
+  Future<OutboxSyncSummary> _runUntilSettled() async {
+    var total = const OutboxSyncSummary();
+    do {
+      _processAgain = false;
+      total += await _drainDue();
+      if (!_disposed) await _scheduleNextWake();
+    } while (_processAgain && !_disposed);
+    return total;
+  }
+
+  Future<OutboxSyncSummary> _drainDue() async {
+    var succeeded = 0;
+    var scheduledForRetry = 0;
+    var failed = 0;
+    var conflicted = 0;
+
+    while (!_disposed) {
+      final operations = await _repository.loadPending(userId: userId, dueAt: _clock.now(), limit: batchSize);
+      if (operations.isEmpty) break;
+
+      for (final operation in operations) {
+        if (_disposed) break;
+        final result = await _send(operation);
+        if (result.outcome == OutboxSendOutcome.success) {
+          await _repository.deleteSucceeded(userId: userId, operationId: operation.operationId);
+          succeeded++;
+          continue;
+        }
+
+        final completedAttempt = operation.attempts + 1;
+        final policy = _retryPolicies.find(operation.retryPolicyId);
+        if (policy != null && policy.permitsRetry(result.outcome, completedAttempt: completedAttempt)) {
+          await _repository.markForRetry(
+            userId: userId,
+            operationId: operation.operationId,
+            nextAttemptAt: _clock.now().add(policy.backoffAfter(completedAttempt: completedAttempt)),
+          );
+          scheduledForRetry++;
+          continue;
+        }
+
+        final isConflict = result.outcome == OutboxSendOutcome.dataConflict;
+        final exhausted = policy != null && policy.retryableOutcomes.contains(result.outcome);
+        await _repository.markFailed(
+          userId: userId,
+          operationId: operation.operationId,
+          classification: exhausted
+              ? OutboxFailureClassification.retryExhausted
+              : OutboxFailureClassification.permanent,
+        );
+        failed++;
+        if (isConflict) conflicted++;
+      }
+    }
+
+    return OutboxSyncSummary(
+      succeeded: succeeded,
+      scheduledForRetry: scheduledForRetry,
+      failed: failed,
+      conflicted: conflicted,
+    );
+  }
+
+  Future<OutboxSendResult> _send(OutboxOperation operation) async {
+    try {
+      return await _sender.send(operation);
+    } on Exception {
+      // Transport adapters should normally classify failures. An unexpected
+      // sender exception is conservatively treated as transient and remains
+      // bounded by the operation's retry policy.
+      return const OutboxSendResult.transientFailure(failureCode: 'sender.unexpected');
+    }
+  }
+
+  Future<void> _scheduleNextWake() async {
+    _scheduledWake?.cancel();
+    _scheduledWake = null;
+    final pending = await _repository.loadPending(userId: userId);
+    DateTime? earliest;
+    for (final operation in pending) {
+      final nextAttemptAt = operation.nextAttemptAt;
+      if (nextAttemptAt != null && (earliest == null || nextAttemptAt.isBefore(earliest))) {
+        earliest = nextAttemptAt;
+      }
+    }
+    if (earliest == null || _disposed) return;
+    final delay = earliest.difference(_clock.now());
+    _scheduledWake = _scheduler.schedule(delay.isNegative ? Duration.zero : delay, _requestProcess);
+  }
+
+  void _requestProcess() {
+    if (_disposed) return;
+    unawaited(processDue());
+  }
+
+  Future<void> dispose() async {
+    if (_disposed) return;
+    _disposed = true;
+    _scheduledWake?.cancel();
+    _scheduledWake = null;
+    await _triggerSubscription?.cancel();
+    _triggerSubscription = null;
+    await _activeProcess;
+  }
+}

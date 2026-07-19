@@ -338,6 +338,17 @@ contract test、widget test、Patrol、実機計測に分けて検証する。�
 
 widget testを品質ゲートとし、native UIが関与する部分だけPatrolで確認する。
 
+### 10.7 データ量／scroll性能
+
+- 画面機能の確認には小規模fixtureを使用できるが、性能評価を2棚・数商品のデータだけで完了しない。
+- 一覧の通常検証は数十〜数百件、業務や対象によって件数が増える明細は1,000〜2,000件以上を再現できる決定的なfixture生成器を用意する。
+- 小規模、標準、大量のdata profileを切り替え可能にし、同じseed／profileから同じID、表示値、並び順を生成してtestを再現可能にする。
+- `ListView.builder`／`SliverList`等のlazy buildを使用し、初期表示で非表示行を全件Widget化しないことをwidget testで確認する。
+- 長い一覧での連続scroll、末尾到達、選択状態、入力値、戻る操作、追加読み込み中の表示を確認する。ページングを導入する場合は境界での重複／欠落も検証する。
+- debug buildの体感や環境依存の短い時間閾値だけを合否条件にせず、profile／release buildでframe time、jank、build回数、メモリ量を計測してbaselineを記録する。
+
+大量fixtureの既定表示は開発中の用途に応じて選択し、通常のsmoke testを不必要に遅くしない。大量data profileはValidation Labまたは専用testから明示的に選択する。
+
 ## 11. 実装フェーズ
 
 ### Phase 0: 土台

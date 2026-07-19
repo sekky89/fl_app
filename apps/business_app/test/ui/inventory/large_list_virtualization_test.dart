@@ -1,0 +1,107 @@
+import 'package:design_system/design_system.dart';
+import 'package:fl_app/app.dart';
+import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const rowCount = 2000;
+
+  testWidgets('ListView.builder does not build all 2000 rows initially', (tester) async {
+    final builtRows = <int>{};
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ListView.builder(
+            itemCount: rowCount,
+            itemExtent: 48,
+            itemBuilder: (context, index) {
+              builtRows.add(index);
+              return Text('Row $index');
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(builtRows, isNotEmpty);
+    expect(builtRows.length, lessThan(rowCount));
+    expect(builtRows, isNot(contains(rowCount - 1)));
+  });
+
+  testWidgets('SliverList.builder does not build all 2000 rows initially', (tester) async {
+    final builtRows = <int>{};
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: CustomScrollView(
+            slivers: [
+              SliverList.builder(
+                itemCount: rowCount,
+                itemBuilder: (context, index) {
+                  builtRows.add(index);
+                  return SizedBox(height: 48, child: Text('Row $index'));
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(builtRows, isNotEmpty);
+    expect(builtRows.length, lessThan(rowCount));
+    expect(builtRows, isNot(contains(rowCount - 1)));
+  });
+
+  testWidgets('actual inventory product screen lazily builds and can reach the 2000th product', (tester) async {
+    final dataset = FixtureInventoryDataset.large(seed: 17);
+    final targetProducts = dataset.productsByShelf[dataset.targetShelfId]!;
+    final firstProduct = targetProducts.first;
+    final lastProduct = targetProducts.last;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          inventoryRepositoryProvider.overrideWithValue(
+            FakeInventoryRepository.fromDataset(dataset, delay: Duration.zero),
+          ),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text(firstProduct.name), findsOneWidget);
+    expect(find.text(lastProduct.name), findsNothing);
+    expect(find.byType(TextFormField).evaluate().length, lessThan(2000));
+
+    await tester.scrollUntilVisible(
+      find.text(lastProduct.name),
+      10000,
+      scrollable: find.byWidgetPredicate(
+        (widget) => widget is Scrollable && widget.axisDirection == AxisDirection.down,
+        description: 'vertical inventory scrollable',
+      ),
+      maxScrolls: 100,
+    );
+
+    expect(find.text(lastProduct.name), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

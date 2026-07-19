@@ -103,10 +103,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inventorySimulateScan => 'スキャンを再現';
 
   @override
+  String get inventoryScanTitle => '商品をスキャン';
+
+  @override
+  String get inventoryScanFixtureDescription => 'Webプレビュー: 固定のスキャンイベントを再生して認識フローを確認できます。';
+
+  @override
+  String get inventoryScanViewport => 'スキャナープレビュー';
+
+  @override
+  String get inventoryScanReplayFixture => '次の固定イベントを再生';
+
+  @override
+  String get inventoryScanClose => 'スキャナーを閉じる';
+
+  @override
+  String get inventoryScanReady => 'スキャンできます';
+
+  @override
   String get inventoryScanAccepted => '読み取った商品を加算しました。';
 
   @override
+  String get inventoryScanDuplicate => 'このスキャンイベントは処理済みです。';
+
+  @override
+  String get inventoryScanInvalid => 'スキャン結果を読み取れませんでした。';
+
+  @override
   String get inventoryScanUnknown => 'この棚にない商品です。';
+
+  @override
+  String get inventoryScanFailure => 'スキャナーが中断されました。閉じて開き直してください。';
 
   @override
   String get inventoryReviewAction => '棚卸結果を確認';
