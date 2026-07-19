@@ -4,6 +4,7 @@ import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 enum InventoryPhase {
   initial,
@@ -80,7 +81,7 @@ final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) => FakeI
 
 final inventoryOperationIdFactoryProvider = Provider<InventoryOperationIdFactory>(
   (ref) =>
-      (flowId) => '$flowId-${DateTime.now().microsecondsSinceEpoch}',
+      (_) => const Uuid().v4(),
 );
 
 final inventoryViewModelProvider = NotifierProvider.autoDispose.family<InventoryViewModel, InventoryState, String>(

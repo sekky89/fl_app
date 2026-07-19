@@ -36,6 +36,8 @@ class WorkflowStep2Screen extends ConsumerWidget {
         if (didPop) return;
         final discard = await _confirmDiscard(context, l10n);
         if (!discard || !context.mounted) return;
+        await ref.read(inventoryProvider.notifier).loadShelves();
+        if (!context.mounted) return;
         ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: false);
         await Future<void>.delayed(Duration.zero);
         if (context.mounted) context.pop();
@@ -74,7 +76,7 @@ class WorkflowStep2Screen extends ConsumerWidget {
                               automationId: InventoryAutomationIds.scanOpen.value,
                               label: l10n.inventorySimulateScan,
                               variant: AppButtonVariant.secondary,
-                              onPressed: inventory.lines.isEmpty ? null : () => _simulateScan(context, ref),
+                              onPressed: inventory.lines.isEmpty ? null : () => _simulateScan(context, ref, pageId),
                             ),
                             if (inventory.validationIssues.isNotEmpty) ...[
                               const SizedBox(height: AppSpacing.medium),
@@ -111,7 +113,7 @@ class WorkflowStep2Screen extends ConsumerWidget {
     );
   }
 
-  void _simulateScan(BuildContext context, WidgetRef ref) {
+  void _simulateScan(BuildContext context, WidgetRef ref, PageInstanceId pageId) {
     final inventoryProvider = inventoryViewModelProvider(flowInstanceId.value);
     final state = ref.read(inventoryProvider);
     final line = state.lines.firstWhere(
@@ -121,6 +123,9 @@ class WorkflowStep2Screen extends ConsumerWidget {
     final result = ref
         .read(inventoryProvider.notifier)
         .applyScan(InventoryScanResult(eventId: ref.read(uuidProvider).v4(), productCode: line.product.code));
+    if (result == InventoryActionResult.accepted) {
+      ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: true);
+    }
     final message = result == InventoryActionResult.accepted
         ? AppLocalizations.of(context).inventoryScanAccepted
         : AppLocalizations.of(context).inventoryScanUnknown;

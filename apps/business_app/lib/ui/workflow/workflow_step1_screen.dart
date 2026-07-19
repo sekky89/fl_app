@@ -25,9 +25,9 @@ class _WorkflowStep1ScreenState extends ConsumerState<WorkflowStep1Screen> {
   @override
   void initState() {
     super.initState();
-    Future<void>.microtask(
-      () => ref.read(inventoryViewModelProvider(widget.flowInstanceId.value).notifier).loadShelves(),
-    );
+    Future<void>.microtask(() {
+      if (mounted) ref.read(inventoryViewModelProvider(widget.flowInstanceId.value).notifier).loadShelves();
+    });
   }
 
   @override
