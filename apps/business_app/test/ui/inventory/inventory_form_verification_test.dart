@@ -5,10 +5,12 @@ import 'package:fl_app/app.dart';
 import 'package:fl_app/app/providers/inventory_submission_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
+import 'package:fl_app/ui/workflow/workflow_step2_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -65,6 +67,70 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(InventoryAutomationIds.submitSuccess.value), findsOneWidget);
   });
+
+  testWidgets('server field validation scrolls to and focuses its offscreen target item', (tester) async {
+    final dataset = FixtureInventoryDataset.medium(seed: 31);
+    final sourceProducts = dataset.productsByShelf[dataset.targetShelfId]!;
+    final targetShelfProducts = [
+      for (var index = 0; index < sourceProducts.length; index++)
+        if (index % 7 == 0)
+          InventoryProduct(
+            id: sourceProducts[index].id,
+            version: sourceProducts[index].version,
+            code: sourceProducts[index].code,
+            name: '${sourceProducts[index].name} ${List.filled(12, 'variable-height').join(' ')}',
+            expectedQuantity: sourceProducts[index].expectedQuantity,
+            unit: sourceProducts[index].unit,
+          )
+        else
+          sourceProducts[index],
+    ];
+    final targetProduct = targetShelfProducts[73];
+    final container = ProviderContainer(
+      overrides: [
+        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        inventoryRepositoryProvider.overrideWithValue(
+          FakeInventoryRepository(
+            delay: Duration.zero,
+            shelves: dataset.shelves,
+            productsByShelf: {...dataset.productsByShelf, dataset.targetShelfId: targetShelfProducts},
+          ),
+        ),
+        inventorySubmissionGatewayProvider.overrideWithValue(_ServerValidationGateway(targetProduct.id)),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const App()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.pumpAndSettle();
+
+    final flowId = tester.widget<WorkflowStep2Screen>(find.byType(WorkflowStep2Screen)).flowInstanceId.value;
+    final inventory = container.read(inventoryViewModelProvider(flowId).notifier);
+    for (final line in container.read(inventoryViewModelProvider(flowId)).lines) {
+      inventory.setCountedQuantity(line.product.id, 1);
+    }
+    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.pumpAndSettle();
+
+    expect(
+      container.read(inventoryViewModelProvider(flowId)).submissionFieldErrors.single.targetItemId,
+      targetProduct.id,
+    );
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
+    expect(find.text(targetProduct.name), findsOneWidget);
+    final targetCard = find.ancestor(of: find.text(targetProduct.name), matching: find.byType(Card));
+    final targetTextField = find.descendant(of: targetCard, matching: find.byType(TextField));
+    expect(tester.widget<TextField>(targetTextField).focusNode?.hasFocus, isTrue);
+  });
 }
 
 final class _ControlledGateway implements InventorySubmissionGateway {
@@ -76,4 +142,18 @@ final class _ControlledGateway implements InventorySubmissionGateway {
     commands.add(command);
     return completer.future;
   }
+}
+
+final class _ServerValidationGateway implements InventorySubmissionGateway {
+  const _ServerValidationGateway(this.targetItemId);
+
+  final String targetItemId;
+
+  @override
+  Future<InventorySubmissionOutcome> submit(InventorySubmissionCommand command) => throw InventorySubmissionException(
+    InventorySubmissionFailureKind.invalidRequest,
+    fieldErrors: [
+      InventorySubmissionFieldError(targetItemId: targetItemId, fieldId: 'quantity', code: 'quantity.out_of_range'),
+    ],
+  );
 }

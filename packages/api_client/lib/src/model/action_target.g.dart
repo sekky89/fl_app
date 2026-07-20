@@ -11,11 +11,13 @@ class _$ActionTarget extends ActionTarget {
   final String itemId;
   @override
   final String expectedVersion;
+  @override
+  final BuiltList<ActionInput> inputs;
 
   factory _$ActionTarget([void Function(ActionTargetBuilder)? updates]) =>
       (ActionTargetBuilder()..update(updates))._build();
 
-  _$ActionTarget._({required this.itemId, required this.expectedVersion}) : super._();
+  _$ActionTarget._({required this.itemId, required this.expectedVersion, required this.inputs}) : super._();
   @override
   ActionTarget rebuild(void Function(ActionTargetBuilder) updates) => (toBuilder()..update(updates)).build();
 
@@ -25,7 +27,10 @@ class _$ActionTarget extends ActionTarget {
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is ActionTarget && itemId == other.itemId && expectedVersion == other.expectedVersion;
+    return other is ActionTarget &&
+        itemId == other.itemId &&
+        expectedVersion == other.expectedVersion &&
+        inputs == other.inputs;
   }
 
   @override
@@ -33,6 +38,7 @@ class _$ActionTarget extends ActionTarget {
     var _$hash = 0;
     _$hash = $jc(_$hash, itemId.hashCode);
     _$hash = $jc(_$hash, expectedVersion.hashCode);
+    _$hash = $jc(_$hash, inputs.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -41,7 +47,8 @@ class _$ActionTarget extends ActionTarget {
   String toString() {
     return (newBuiltValueToStringHelper(r'ActionTarget')
           ..add('itemId', itemId)
-          ..add('expectedVersion', expectedVersion))
+          ..add('expectedVersion', expectedVersion)
+          ..add('inputs', inputs))
         .toString();
   }
 }
@@ -57,6 +64,10 @@ class ActionTargetBuilder implements Builder<ActionTarget, ActionTargetBuilder> 
   String? get expectedVersion => _$this._expectedVersion;
   set expectedVersion(String? expectedVersion) => _$this._expectedVersion = expectedVersion;
 
+  ListBuilder<ActionInput>? _inputs;
+  ListBuilder<ActionInput> get inputs => _$this._inputs ??= ListBuilder<ActionInput>();
+  set inputs(ListBuilder<ActionInput>? inputs) => _$this._inputs = inputs;
+
   ActionTargetBuilder() {
     ActionTarget._defaults(this);
   }
@@ -66,6 +77,7 @@ class ActionTargetBuilder implements Builder<ActionTarget, ActionTargetBuilder> 
     if ($v != null) {
       _itemId = $v.itemId;
       _expectedVersion = $v.expectedVersion;
+      _inputs = $v.inputs.toBuilder();
       _$v = null;
     }
     return this;
@@ -85,12 +97,25 @@ class ActionTargetBuilder implements Builder<ActionTarget, ActionTargetBuilder> 
   ActionTarget build() => _build();
 
   _$ActionTarget _build() {
-    final _$result =
-        _$v ??
-        _$ActionTarget._(
-          itemId: BuiltValueNullFieldError.checkNotNull(itemId, r'ActionTarget', 'itemId'),
-          expectedVersion: BuiltValueNullFieldError.checkNotNull(expectedVersion, r'ActionTarget', 'expectedVersion'),
-        );
+    _$ActionTarget _$result;
+    try {
+      _$result =
+          _$v ??
+          _$ActionTarget._(
+            itemId: BuiltValueNullFieldError.checkNotNull(itemId, r'ActionTarget', 'itemId'),
+            expectedVersion: BuiltValueNullFieldError.checkNotNull(expectedVersion, r'ActionTarget', 'expectedVersion'),
+            inputs: inputs.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'inputs';
+        inputs.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(r'ActionTarget', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

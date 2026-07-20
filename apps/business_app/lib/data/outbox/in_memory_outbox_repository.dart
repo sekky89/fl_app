@@ -1,11 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:fl_app/data/outbox/outbox_status_mapping.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
-
-import 'outbox_status_mapping.dart';
 
 /// Non-persistent outbox used by Web and focused tests.
 ///

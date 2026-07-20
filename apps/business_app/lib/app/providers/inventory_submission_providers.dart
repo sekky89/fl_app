@@ -1,7 +1,6 @@
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
@@ -35,15 +34,14 @@ final inventorySubmissionContextProvider = Provider<InventorySubmissionContext>(
     workflowId: workflow.workflowId,
     actionId: workflow.actions.first.actionId,
     configurationVersion: configuration.configurationVersion,
-    actionContractVersion: 'inventory-submission-v1',
+    actionContractVersion: 'inventory-submission-v2',
     retryPolicyId: 'lock-retry',
   );
 });
 
 final inventorySubmissionGatewayProvider = Provider<InventorySubmissionGateway>((ref) {
-  final outcome = ref.watch(validationLabControllerProvider.select((state) => state.activeSendOutcome));
   return OfflineInventorySubmissionGateway(
-    remote: FixtureInventorySubmissionService(outcome),
+    remote: ref.watch(inventoryRemoteSubmissionServiceProvider),
     outbox: ref.watch(outboxRepositoryHandleProvider).repository,
     codec: const InventorySubmissionCommandCodec(),
     retryPolicies: ref.watch(outboxRetryPoliciesProvider),

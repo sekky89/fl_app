@@ -30,6 +30,7 @@ Future<void> main() async {
   await _run(Platform.resolvedExecutable, ['pub', 'get'], workingDirectory: package.path);
   await _run(Platform.resolvedExecutable, ['run', 'build_runner', 'build'], workingDirectory: package.path);
   await _run(Platform.resolvedExecutable, ['format', 'lib', 'test'], workingDirectory: package.path);
+  await _run('uv', ['run', 'tooling/quality/check_api_client_generated.py', '--write'], workingDirectory: root.path);
 }
 
 Future<void> _run(String executable, List<String> arguments, {required String workingDirectory}) async {

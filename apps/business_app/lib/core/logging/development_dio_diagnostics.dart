@@ -55,6 +55,8 @@ class ResponseBodyByteCountingTransformer extends Transformer {
   ResponseBodyByteCountingTransformer(this._delegate, this._talker, {required this.isolateThresholdBytes});
 
   static const responseBodyBytesExtraKey = 'app.responseBodyBytes';
+  static const responseTransformInputBytesExtraKey = 'app.responseTransformInputBytes';
+  static const backgroundIsolateExpectedExtraKey = 'app.backgroundIsolateExpected';
   static const requestEncodeMicrosecondsExtraKey = 'app.requestEncodeMicroseconds';
   static const responseTransformMicrosecondsExtraKey = 'app.responseTransformMicroseconds';
   static const responseFirstByteMicrosecondsExtraKey = 'app.responseFirstByteMicroseconds';
@@ -83,6 +85,10 @@ class ResponseBodyByteCountingTransformer extends Transformer {
   @override
   Future<dynamic> transformResponse(RequestOptions options, ResponseBody responseBody) async {
     var responseBodyBytes = 0;
+    final contentLengthHeader = responseBody.headers[Headers.contentLengthHeader];
+    final declaredContentLength = contentLengthHeader == null || contentLengthHeader.isEmpty
+        ? null
+        : int.tryParse(contentLengthHeader.first);
     int? firstByteMicroseconds;
     int? lastByteMicroseconds;
     final stopwatch = Stopwatch()..start();
@@ -106,12 +112,17 @@ class ResponseBodyByteCountingTransformer extends Transformer {
         },
       );
       options.extra[responseBodyBytesExtraKey] = responseBodyBytes;
+      final transformInputBytes = declaredContentLength ?? responseBodyBytes;
+      final backgroundIsolateExpected = isolateThresholdBytes >= 0 && transformInputBytes >= isolateThresholdBytes;
+      options.extra[responseTransformInputBytesExtraKey] = transformInputBytes;
+      options.extra[backgroundIsolateExpectedExtraKey] = backgroundIsolateExpected;
       options.extra[responseTransformMicrosecondsExtraKey] = stopwatch.elapsedMicroseconds;
       options.extra[responseFirstByteMicrosecondsExtraKey] = firstByteMicroseconds;
       options.extra[responseLastByteMicrosecondsExtraKey] = lastByteMicroseconds;
       _talker.debug(
         'performance.http.response.transform elapsedMs=${stopwatch.elapsedMicroseconds / 1000} '
-        'bytes=$responseBodyBytes isolateThresholdBytes=$isolateThresholdBytes',
+        'bytes=$responseBodyBytes transformInputBytes=$transformInputBytes '
+        'backgroundIsolateExpected=$backgroundIsolateExpected isolateThresholdBytes=$isolateThresholdBytes',
       );
     }
   }

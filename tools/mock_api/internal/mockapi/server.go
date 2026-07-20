@@ -3,10 +3,12 @@ package mockapi
 import (
 	"compress/gzip"
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"example.invalid/fieldflow/mock-api/internal/api"
@@ -32,12 +34,28 @@ type controls struct {
 	gzip      bool
 }
 
-type Server struct{}
+type operationRecord struct {
+	operationID        uuid.UUID
+	clientOperationID  uuid.UUID
+	targetIDs          []string
+	async              bool
+	requestFingerprint string
+}
+
+type Server struct {
+	mu              sync.RWMutex
+	operations      map[uuid.UUID]operationRecord
+	operationsByKey map[uuid.UUID]uuid.UUID
+}
 
 var _ api.StrictServerInterface = (*Server)(nil)
 
 func NewHandler() http.Handler {
-	strict := api.NewStrictHandler(&Server{}, nil)
+	server := &Server{
+		operations:      make(map[uuid.UUID]operationRecord),
+		operationsByKey: make(map[uuid.UUID]uuid.UUID),
+	}
+	strict := api.NewStrictHandler(server, nil)
 	router := chi.NewRouter()
 	api.HandlerFromMux(strict, router)
 	return corsMiddleware(controlMiddleware(router))
@@ -87,7 +105,10 @@ func (s *Server) ListStep1Items(ctx context.Context, request api.ListStep1ItemsR
 		subtitle := fmt.Sprintf("東京倉庫 / fixture %04d", index+1)
 		items[index] = api.Step1Item{
 			ItemId: fmt.Sprintf("arrival-%05d", index+1), Version: "v1", Title: fmt.Sprintf("入荷予定 %05d", index+1), Subtitle: &subtitle, Status: "ready",
-			DisplayValues: []api.DisplayValue{{FieldId: "scheduled_date", Label: api.LocalizedText{Ja: "入荷予定日", En: "Scheduled date"}, Value: "2026-07-20"}},
+			DisplayValues: []api.DisplayValue{
+				{FieldId: "scheduled_date", Label: api.LocalizedText{Ja: "入荷予定日", En: "Scheduled date"}, Value: "2026-07-20"},
+				{FieldId: "location_count", Label: api.LocalizedText{Ja: "ロケーション数", En: "Location count"}, Value: strconv.Itoa(index%9 + 1)},
+			},
 		}
 	}
 	return api.ListStep1Items200JSONResponse(api.Step1ItemPage{Items: items, HasMore: false}), nil
@@ -103,7 +124,11 @@ func (s *Server) ListStep2Items(ctx context.Context, request api.ListStep2ItemsR
 		subtitle := fmt.Sprintf("予定数量 %d / deterministic fixture payload", index+1)
 		items[index] = api.Step2Item{
 			ItemId: fmt.Sprintf("line-%05d", index+1), Version: "v1", Title: fmt.Sprintf("商品 %05d", index+1), Subtitle: &subtitle, Status: "unconfirmed", AvailableActionIds: []string{"confirm"},
-			DisplayValues: []api.DisplayValue{{FieldId: "jan_code", Label: api.LocalizedText{Ja: "JANコード", En: "JAN code"}, Value: fmt.Sprintf("490000%06d", index+1)}},
+			DisplayValues: []api.DisplayValue{
+				{FieldId: "jan_code", Label: api.LocalizedText{Ja: "JANコード", En: "JAN code"}, Value: fmt.Sprintf("490000%06d", index+1)},
+				{FieldId: "expected_quantity", Label: api.LocalizedText{Ja: "予定数量", En: "Expected quantity"}, Value: strconv.Itoa(index + 1)},
+				{FieldId: "unit", Label: api.LocalizedText{Ja: "単位", En: "Unit"}, Value: "個"},
+			},
 		}
 	}
 	return api.ListStep2Items200JSONResponse(api.Step2ItemPage{Step1Item: api.ItemReference{ItemId: request.Params.Step1ItemId, Version: "v1", Title: "入荷予定"}, Items: items, HasMore: false}), nil
@@ -111,22 +136,20 @@ func (s *Server) ListStep2Items(ctx context.Context, request api.ListStep2ItemsR
 
 func (s *Server) ExecuteWorkflowAction(ctx context.Context, request api.ExecuteWorkflowActionRequestObject) (api.ExecuteWorkflowActionResponseObject, error) {
 	c := controlsFrom(ctx)
-	if response := actionError(c.errorKind); response != nil {
+	if response := actionError(c.errorKind, firstTargetItemID(request.Body.Targets)); response != nil {
 		return response, nil
 	}
-	operationID := uuid.MustParse("00000000-0000-4000-8000-000000000001")
-	if c.async {
+	record, idempotencyConflict := s.operationFor(request, c.async)
+	if idempotencyConflict {
+		return conflictResponse("idempotency.conflict", false), nil
+	}
+	if record.async {
 		return api.ExecuteWorkflowAction202JSONResponse{
-			Body:    api.ActionAccepted{OperationId: operationID, ClientOperationId: request.Body.ClientOperationId, State: api.ActionAcceptedStateAccepted, AcceptedAt: fixtureTime},
-			Headers: api.ExecuteWorkflowAction202ResponseHeaders{Location: "/v1/operations/" + operationID.String()},
+			Body:    api.ActionAccepted{OperationId: record.operationID, ClientOperationId: record.clientOperationID, State: api.ActionAcceptedStateAccepted, AcceptedAt: fixtureTime},
+			Headers: api.ExecuteWorkflowAction202ResponseHeaders{Location: "/v1/operations/" + record.operationID.String()},
 		}, nil
 	}
-	results := make([]api.ActionItemResult, len(request.Body.Targets))
-	for index, target := range request.Body.Targets {
-		newVersion := "v2"
-		results[index] = api.ActionItemResult{ItemId: target.ItemId, State: api.ActionItemResultStateCompleted, NewVersion: &newVersion}
-	}
-	return api.ExecuteWorkflowAction200JSONResponse(api.ActionExecutionResult{OperationId: operationID, ClientOperationId: request.Body.ClientOperationId, State: api.ActionExecutionResultStateCompleted, CompletedAt: fixtureTime, ItemResults: results}), nil
+	return api.ExecuteWorkflowAction200JSONResponse(completedResult(record)), nil
 }
 
 func (s *Server) GetOperation(ctx context.Context, request api.GetOperationRequestObject) (api.GetOperationResponseObject, error) {
@@ -141,8 +164,11 @@ func (s *Server) GetOperation(ctx context.Context, request api.GetOperationReque
 	case "unavailable":
 		return api.GetOperation503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: 1}}}, nil
 	}
-	clientID := uuid.MustParse("00000000-0000-4000-8000-000000000002")
-	status := api.OperationStatus{OperationId: request.OperationId, ClientOperationId: clientID, State: api.OperationStatusStateCompleted, UpdatedAt: fixtureTime}
+	record, ok := s.operation(request.OperationId)
+	if !ok {
+		return api.GetOperation404JSONResponse{NotFoundJSONResponse: api.NotFoundJSONResponse(errorResponse("operation.not_found", false))}, nil
+	}
+	status := api.OperationStatus{OperationId: record.operationID, ClientOperationId: record.clientOperationID, State: api.OperationStatusStateCompleted, UpdatedAt: fixtureTime}
 	switch c.state {
 	case "accepted":
 		status.State = api.OperationStatusStateAccepted
@@ -152,9 +178,63 @@ func (s *Server) GetOperation(ctx context.Context, request api.GetOperationReque
 		status.State = api.OperationStatusStateFailed
 		status.Error = pointer(errorResponse("operation.failed", true))
 	default:
-		status.Result = pointer(api.ActionExecutionResult{OperationId: request.OperationId, ClientOperationId: clientID, State: api.ActionExecutionResultStateCompleted, CompletedAt: fixtureTime, ItemResults: []api.ActionItemResult{}})
+		status.Result = pointer(completedResult(record))
 	}
 	return api.GetOperation200JSONResponse(status), nil
+}
+
+func (s *Server) operationFor(request api.ExecuteWorkflowActionRequestObject, asynchronous bool) (operationRecord, bool) {
+	key := request.Params.IdempotencyKey
+	fingerprint := actionRequestFingerprint(request)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if operationID, ok := s.operationsByKey[key]; ok {
+		record := s.operations[operationID]
+		return record, record.requestFingerprint != fingerprint
+	}
+
+	targetIDs := make([]string, len(request.Body.Targets))
+	for index, target := range request.Body.Targets {
+		targetIDs[index] = target.ItemId
+	}
+	operationID := uuid.NewSHA1(uuid.NameSpaceURL, []byte("fieldflow.mock.operation/"+key.String()))
+	record := operationRecord{
+		operationID:        operationID,
+		clientOperationID:  request.Body.ClientOperationId,
+		targetIDs:          targetIDs,
+		async:              asynchronous,
+		requestFingerprint: fingerprint,
+	}
+	s.operations[operationID] = record
+	s.operationsByKey[key] = operationID
+	return record, false
+}
+
+func actionRequestFingerprint(request api.ExecuteWorkflowActionRequestObject) string {
+	body, _ := json.Marshal(request.Body)
+	return string(request.WorkflowId) + "\x00" + string(request.ActionId) + "\x00" + string(body)
+}
+
+func (s *Server) operation(operationID uuid.UUID) (operationRecord, bool) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	record, ok := s.operations[operationID]
+	return record, ok
+}
+
+func completedResult(record operationRecord) api.ActionExecutionResult {
+	results := make([]api.ActionItemResult, len(record.targetIDs))
+	for index, targetID := range record.targetIDs {
+		newVersion := "v2"
+		results[index] = api.ActionItemResult{ItemId: targetID, State: api.ActionItemResultStateCompleted, NewVersion: &newVersion}
+	}
+	return api.ActionExecutionResult{
+		OperationId:       record.operationID,
+		ClientOperationId: record.clientOperationID,
+		State:             api.ActionExecutionResultStateCompleted,
+		CompletedAt:       fixtureTime,
+		ItemResults:       results,
+	}
 }
 
 func step1Error(kind string) api.ListStep1ItemsResponseObject {
@@ -191,7 +271,14 @@ func step2Error(kind string) api.ListStep2ItemsResponseObject {
 	}
 }
 
-func actionError(kind string) api.ExecuteWorkflowActionResponseObject {
+func firstTargetItemID(targets []api.ActionTarget) *string {
+	if len(targets) == 0 {
+		return nil
+	}
+	return &targets[0].ItemId
+}
+
+func actionError(kind string, targetItemID *string) api.ExecuteWorkflowActionResponseObject {
 	switch kind {
 	case "bad_request":
 		return api.ExecuteWorkflowAction400JSONResponse{BadRequestJSONResponse: api.BadRequestJSONResponse(errorResponse("request.invalid", false))}
@@ -206,7 +293,7 @@ func actionError(kind string) api.ExecuteWorkflowActionResponseObject {
 	case "locked", "pessimistic_lock":
 		return conflictResponse("pessimistic_lock.conflict", true)
 	case "validation":
-		return api.ExecuteWorkflowAction422JSONResponse{ValidationFailedJSONResponse: api.ValidationFailedJSONResponse(api.ValidationErrorResponse{ErrorId: uuid.MustParse("00000000-0000-4000-8000-000000000004"), Code: "validation.failed", Parameters: []api.ErrorParameter{}, Retryable: false, FieldErrors: []api.FieldError{{FieldId: "quantity", Code: "quantity.out_of_range", Parameters: []api.ErrorParameter{{Name: "maximum", Value: "999"}}}}})}
+		return api.ExecuteWorkflowAction422JSONResponse{ValidationFailedJSONResponse: api.ValidationFailedJSONResponse(api.ValidationErrorResponse{ErrorId: uuid.MustParse("00000000-0000-4000-8000-000000000004"), Code: "validation.failed", Parameters: []api.ErrorParameter{}, Retryable: false, FieldErrors: []api.FieldError{{TargetItemId: targetItemID, FieldId: "quantity", Code: "quantity.out_of_range", Parameters: []api.ErrorParameter{{Name: "maximum", Value: "999"}}}}})}
 	case "rate_limit":
 		return api.ExecuteWorkflowAction429JSONResponse{TooManyRequestsJSONResponse: api.TooManyRequestsJSONResponse{Body: errorResponse("rate_limit.exceeded", true), Headers: api.TooManyRequestsResponseHeaders{RetryAfter: 1}}}
 	case "unavailable":

@@ -1,9 +1,11 @@
 import 'dart:collection';
 
 final class InventoryShelf {
-  const InventoryShelf({required this.id, required this.name, required this.locationCount});
+  const InventoryShelf({required this.id, required this.version, required this.name, required this.locationCount});
 
   final String id;
+  final String version;
+  String get expectedVersion => version;
   final String name;
   final int locationCount;
 }
@@ -11,6 +13,7 @@ final class InventoryShelf {
 final class InventoryProduct {
   const InventoryProduct({
     required this.id,
+    required this.version,
     required this.code,
     required this.name,
     required this.expectedQuantity,
@@ -18,6 +21,8 @@ final class InventoryProduct {
   });
 
   final String id;
+  final String version;
+  String get expectedVersion => version;
   final String code;
   final String name;
   final int expectedQuantity;
@@ -37,14 +42,15 @@ final class InventoryCountLine {
   final InventoryProduct product;
   final int? countedQuantity;
 
-  InventoryCountLine copyWith({int? countedQuantity}) =>
-      InventoryCountLine(product: product, countedQuantity: countedQuantity ?? this.countedQuantity);
+  InventoryCountLine withCountedQuantity(int? countedQuantity) =>
+      InventoryCountLine(product: product, countedQuantity: countedQuantity);
 }
 
 final class InventorySubmissionLine {
-  const InventorySubmissionLine({required this.productId, required this.quantity});
+  const InventorySubmissionLine({required this.productId, required this.expectedVersion, required this.quantity});
 
   final String productId;
+  final String expectedVersion;
   final int quantity;
 }
 

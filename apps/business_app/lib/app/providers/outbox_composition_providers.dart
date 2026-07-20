@@ -1,11 +1,11 @@
 import 'package:fl_app/app/providers/outbox_session_sync_adapter.dart';
+import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/outbox/connectivity_outbox_sync_trigger.dart';
 import 'package:fl_app/data/outbox/app_lifecycle_outbox_sync_trigger.dart';
 import 'package:fl_app/data/outbox/outbox_repository_factory.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:fl_app/data/outbox/outbox_sync_coordinator.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
@@ -34,7 +34,10 @@ final outboxSenderProvider = Provider<OutboxSender>((ref) {
   const codec = InventorySubmissionCommandCodec();
   return _OperationRoutingOutboxSender(
     inventoryOperationType: codec.operationType,
-    inventory: InventorySubmissionOutboxSender(remote: FixtureInventorySubmissionService(outcome), codec: codec),
+    inventory: InventorySubmissionOutboxSender(
+      remote: ref.watch(inventoryRemoteSubmissionServiceProvider),
+      codec: codec,
+    ),
     fallback: _FixtureOutboxSender(outcome),
   );
 });
@@ -96,5 +99,6 @@ final class _FixtureOutboxSender implements OutboxSender {
     SendOutcomeFixture.transientFailure => const OutboxSendResult.transientFailure(failureCode: 'fixture.transient'),
     SendOutcomeFixture.pessimisticLockConflict => const OutboxSendResult.lockConflict(failureCode: 'fixture.lock'),
     SendOutcomeFixture.dataConflict => const OutboxSendResult.dataConflict(failureCode: 'fixture.conflict'),
+    SendOutcomeFixture.serverValidation => const OutboxSendResult.permanentFailure(failureCode: 'fixture.validation'),
   };
 }

@@ -66,7 +66,12 @@ final class FixtureInventoryDataset {
       final productCount = shelfIndex == 0 ? targetShelfProductCount ?? productsPerShelf : productsPerShelf;
 
       shelves.add(
-        InventoryShelf(id: shelfId, name: 'Shelf $shelfPart', locationCount: 1 + ((seed + shelfNumber * 7) % 8)),
+        InventoryShelf(
+          id: shelfId,
+          version: 'fixture-v1',
+          name: 'Shelf $shelfPart',
+          locationCount: 1 + ((seed + shelfNumber * 7) % 8),
+        ),
       );
       productsByShelf[shelfId] = List.generate(productCount, (productIndex) {
         final productNumber = productIndex + 1;
@@ -74,6 +79,7 @@ final class FixtureInventoryDataset {
         final numericCode = seed * 100000000 + shelfNumber * 10000 + productNumber;
         return InventoryProduct(
           id: 'fixture-$seedPart-product-$shelfPart-$productPart',
+          version: 'fixture-v1',
           code: numericCode.toString().padLeft(13, '0'),
           name: 'Product $shelfPart-$productPart',
           expectedQuantity: 1 + ((seed * 31 + shelfNumber * 17 + productNumber * 13) % 200),

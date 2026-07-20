@@ -34,6 +34,8 @@ void main() {
 
     expect(result.itemCount, 1);
     expect(result.responseBodyBytes, greaterThan(0));
+    expect(result.responseTransformInputBytes, greaterThan(0));
+    expect(result.backgroundIsolateExpected, isTrue);
     expect(result.total, greaterThan(Duration.zero));
     expect(result.httpTotal, greaterThan(Duration.zero));
     expect(result.responseTransform, greaterThan(Duration.zero));

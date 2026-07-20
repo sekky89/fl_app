@@ -65,6 +65,36 @@ void main() {
     expect(await outbox.countForUser('user-1'), 0);
   });
 
+  test('preserves normalized field errors at the gateway boundary', () async {
+    final gateway = _gateway(
+      outbox,
+      _Remote.failure(
+        InventoryRemoteSubmissionException(
+          outcome: OutboxSendOutcome.permanentFailure,
+          failureKind: InventorySubmissionFailureKind.invalidRequest,
+          code: 'validation.failed',
+          fieldErrors: [
+            InventorySubmissionFieldError(
+              fieldId: 'quantity',
+              code: 'quantity.out_of_range',
+              parameters: {'maximum': '999'},
+            ),
+          ],
+        ),
+      ),
+    );
+
+    await expectLater(
+      gateway.submit(_command()),
+      throwsA(
+        isA<InventorySubmissionException>()
+            .having((error) => error.code, 'code', 'validation.failed')
+            .having((error) => error.fieldErrors.single.fieldId, 'field', 'quantity'),
+      ),
+    );
+    expect(await outbox.countForUser('user-1'), 0);
+  });
+
   test('maps a queue capacity failure to a typed submission failure', () async {
     final gateway = OfflineInventorySubmissionGateway(
       remote: _Remote.failure(const InventoryRemoteSubmissionException(outcome: OutboxSendOutcome.transientFailure)),
@@ -113,7 +143,7 @@ InventorySubmissionCommand _command() => InventorySubmissionCommand(
   request: InventorySubmissionRequest(
     operationId: 'operation-1',
     shelfId: 'shelf-1',
-    lines: [const InventorySubmissionLine(productId: 'product-1', quantity: 3)],
+    lines: [const InventorySubmissionLine(productId: 'product-1', expectedVersion: 'v1', quantity: 3)],
   ),
   userId: 'user-1',
   workflowId: 'inventory',

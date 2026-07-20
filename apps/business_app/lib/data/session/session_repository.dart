@@ -1,4 +1,4 @@
-import '../../domain/session/session_configuration.dart';
+import 'package:fl_app/domain/session/session_configuration.dart';
 
 abstract interface class SessionRepository {
   Future<SessionConfiguration> loadConfiguration();

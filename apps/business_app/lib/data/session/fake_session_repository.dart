@@ -1,5 +1,5 @@
-import '../../domain/session/session_configuration.dart';
-import 'session_repository.dart';
+import 'package:fl_app/data/session/session_repository.dart';
+import 'package:fl_app/domain/session/session_configuration.dart';
 
 final class FakeSessionRepository implements SessionRepository {
   const FakeSessionRepository({

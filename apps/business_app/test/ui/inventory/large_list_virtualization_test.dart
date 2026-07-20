@@ -104,4 +104,59 @@ void main() {
     expect(find.text(lastProduct.name), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('invalid raw quantity stays cleared after its sliver row is unmounted and rebuilt', (tester) async {
+    final dataset = FixtureInventoryDataset.medium(seed: 23);
+    final targetProducts = dataset.productsByShelf[dataset.targetShelfId]!;
+    final firstProduct = targetProducts.first;
+    final lastProduct = targetProducts.last;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          inventoryRepositoryProvider.overrideWithValue(
+            FakeInventoryRepository.fromDataset(dataset, delay: Duration.zero),
+          ),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).first, '9');
+    await tester.enterText(find.byType(TextFormField).first, 'not-a-number');
+    await tester.scrollUntilVisible(
+      find.text(lastProduct.name),
+      1000,
+      scrollable: find.byWidgetPredicate(
+        (widget) => widget is Scrollable && widget.axisDirection == AxisDirection.down,
+        description: 'vertical inventory scrollable',
+      ),
+      maxScrolls: 100,
+    );
+    expect(find.text(firstProduct.name), findsNothing);
+
+    await tester.scrollUntilVisible(
+      find.text(firstProduct.name),
+      -1000,
+      scrollable: find.byWidgetPredicate(
+        (widget) => widget is Scrollable && widget.axisDirection == AxisDirection.down,
+        description: 'vertical inventory scrollable',
+      ),
+      maxScrolls: 100,
+    );
+
+    expect(find.text(firstProduct.name), findsOneWidget);
+    final rebuiltField = tester.widget<TextFormField>(find.byType(TextFormField).first);
+    expect(rebuiltField.controller?.text ?? rebuiltField.initialValue ?? '', isEmpty);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
+import 'package:api_client/src/model/action_input.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,6 +15,7 @@ part 'action_target.g.dart';
 /// Properties:
 /// * [itemId]
 /// * [expectedVersion]
+/// * [inputs]
 @BuiltValue()
 abstract class ActionTarget implements Built<ActionTarget, ActionTargetBuilder> {
   @BuiltValueField(wireName: r'itemId')
@@ -20,6 +23,9 @@ abstract class ActionTarget implements Built<ActionTarget, ActionTargetBuilder> 
 
   @BuiltValueField(wireName: r'expectedVersion')
   String get expectedVersion;
+
+  @BuiltValueField(wireName: r'inputs')
+  BuiltList<ActionInput> get inputs;
 
   ActionTarget._();
 
@@ -48,6 +54,8 @@ class _$ActionTargetSerializer implements PrimitiveSerializer<ActionTarget> {
     yield serializers.serialize(object.itemId, specifiedType: const FullType(String));
     yield r'expectedVersion';
     yield serializers.serialize(object.expectedVersion, specifiedType: const FullType(String));
+    yield r'inputs';
+    yield serializers.serialize(object.inputs, specifiedType: const FullType(BuiltList, [FullType(ActionInput)]));
   }
 
   @override
@@ -74,6 +82,12 @@ class _$ActionTargetSerializer implements PrimitiveSerializer<ActionTarget> {
         case r'expectedVersion':
           final valueDes = serializers.deserialize(value, specifiedType: const FullType(String)) as String;
           result.expectedVersion = valueDes;
+          break;
+        case r'inputs':
+          final valueDes =
+              serializers.deserialize(value, specifiedType: const FullType(BuiltList, [FullType(ActionInput)]))
+                  as BuiltList<ActionInput>;
+          result.inputs.replace(valueDes);
           break;
         default:
           unhandled.add(key);

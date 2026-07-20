@@ -1,9 +1,9 @@
-import 'auth0_client.dart';
-import 'auth0_client_factory_unsupported.dart'
-    if (dart.library.io) 'auth0_client_factory_native.dart'
-    if (dart.library.js_interop) 'auth0_client_factory_web.dart'
+import 'package:fl_app/data/auth/auth0_client.dart';
+import 'package:fl_app/data/auth/auth0_client_factory_unsupported.dart'
+    if (dart.library.io) 'package:fl_app/data/auth/auth0_client_factory_native.dart'
+    if (dart.library.js_interop) 'package:fl_app/data/auth/auth0_client_factory_web.dart'
     as platform;
-import 'auth0_configuration.dart';
+import 'package:fl_app/data/auth/auth0_configuration.dart';
 
 Auth0Client createAuth0Client(Auth0Configuration configuration) {
   if (!configuration.isValid) return const _InvalidConfigurationAuth0Client();

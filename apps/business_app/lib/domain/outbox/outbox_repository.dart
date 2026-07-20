@@ -1,4 +1,4 @@
-import 'outbox_operation.dart';
+import 'package:fl_app/domain/outbox/outbox_operation.dart';
 
 enum OutboxEnqueueFailure {
   duplicateOperation,

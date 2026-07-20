@@ -10,10 +10,10 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client／strict mock server、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
-| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、Crashlytics境界、Patrol smoke、実機performance計測、form server error、生成APIの業務adapter接続 |
+| 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client／strict mock server／棚卸adapter、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、Crashlytics境界、Patrol smoke、実機performance計測 |
 | 未実装 | nativeのdev／stg／prod定義、fnox値のDart runtime注入、Firebase／Store実設定、CI／Fastlane、Analyzer Plugin、FusedTransformer閾値比較、OTA実装、本番画像認識SDK |
-| 要修正 | `debug:web`の`sh`／`open`依存、生成APIの`expectedVersion`と棚卸domain値の契約不一致、macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
+| 要修正 | `debug:web`の`sh`／`open`依存、macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
 
 ## 2026-07-20 棚卸結果
 
@@ -33,15 +33,20 @@
 - [x] outbox enqueueのtransaction rollback、件数／容量上限、online／foreground復帰同期を自動testで確認できる。
 - [x] `AppPageFrame`／`AppOverlayHost`、型付き`UiEffect`／Navigation Intent、global overlayの優先度と重複排除をwidget testで確認できる。
 - [x] `FusedTransformer`の50 KiB閾値、展開後body byte数、HTTP待ち／decode／生成model変換の近似値をValidation LabとTimelineで観測できる。
+- [x] 棚卸の読取／更新／Outbox replayを生成clientへ接続し、version、idempotency、timeout／cancel、409／422／429／503を型付き契約で確認できる。
+- [x] server field errorを編集画面へ戻して表示し、最初の対応項目へfocusする動作をwidget testで確認できる。
+- [x] `202 Accepted`はoperation完了まで追跡し、明細単位の部分失敗／欠落を成功扱いしないcontract testを確認できる。
+- [x] 曖昧な通信失敗やOutbox保存失敗後の手動再試行で、同一operation ID／idempotency keyを再利用することを確認できる。
+- [x] Sliver行の空欄／非数値入力をraw stateへ反映し、行のdispose／再生成後も古い数量を送信しないwidget testを確認できる。
 - [x] macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
 
 ### 次に契約または実装が必要なもの
 
-- [ ] `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
-- [ ] OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixture transportを生成API adapterへ置換する。
+- [x] `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
+- [x] OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixtureを保持したまま生成API adapterを選択可能にする。
 - [ ] Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
 - [ ] outbox enqueueと将来追加する関連ローカル更新を同一DB transactionに含めるintegration testを追加する。
-- [ ] `FusedTransformer`の候補thresholdを切り替える実機decode benchmark harnessを追加する。
+- [x] `FusedTransformer`の候補thresholdを切り替えるprofile device decode benchmark harnessを追加する。
 - [ ] Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
 - [ ] macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
 
@@ -70,7 +75,7 @@
 - [ ] `mise run debug`、`debug:web`、`build:ios`、`build:android`、`build:web`、`clean`をmacOS／Linuxで共通の入口として動作させる。
 - [ ] `debug:web`の`sh`／`open`依存を除去し、Dart製toolingまたはOS別の小さなadapterで既定ブラウザを開く。Windows追加を阻害しない形にする。
 - [ ] fnoxの必須値をbuild前にfail-fastで検証し、値をDart定数へ埋め込む必要があるものとnative build設定だけに必要なものを区別する。
-- [ ] `analysis_options.yaml`へstrict modeと合意済みの標準lintを追加する。
+- [x] `analysis_options.yaml`へstrict modeと合意済みの標準lintを追加する。
 - [x] 新Analyzer Plugin形式の`riverpod_lint`を追加し、Riverpod関連packageを互換versionの一組として固定する。
 - [ ] CIを追加し、format、analyze、unit／widget test、code generation差分、Web buildを実行する。
 - [ ] DependabotまたはRenovateを選定し、Pub、Actions、Bundler、Gradle、SwiftPMのdependency更新を検出する。
@@ -113,14 +118,15 @@
 - [ ] 端末locale変更を実行中に反映し、ViewModel／Repositoryには翻訳済み文字列ではなくerror codeとparameterを保持する。
 - [x] 動的menuの日本語／英語名とfallbackをvalidatorへ組み込む。
 - [ ] Semantics、validation、native permission文言、アプリ表示名を日本語／英語へ対応させる。
-- [ ] `DateTime.now()`を置換可能なClockへ集約し、instant、local date-time、date-onlyを区別する。
+- [x] production codeの`DateTime.now()`直接利用を置換可能なApp Clockへ集約し、送信・scan時刻をUTC instantとして扱う。
+- [ ] local date-time、date-onlyが必要な業務要件を具体化し、UTC instantと異なる型として区別する。
 - [ ] JPYを整数の最小単位で扱うMoney境界とlocale対応formatterを用意する。
 
 ### P2: FormとUI品質
 
 - [ ] Flutter標準FormとRiverpodによる型付きForm Stateの共通パターンを1画面で実証する。
 - [ ] value、error code、field dirty、form dirty／valid、submission stateを実装する。
-- [ ] 入力中validation、server validationのfield mapping、最初のerrorへのscroll／focusを実装する。
+- [x] 入力中validation、server validationのfield mapping、最初のerrorへのscroll／focusを実装する。
 - [x] 送信中のbutton非活性とspinner、ViewModel側の二重実行拒否、完了awaitを実装する。
 - [x] `PopScope`でAppBar back、system back、iOS gesture、router popのdirty離脱確認を統一する。
 - [x] 認証期限切れ、強制更新、致命的session破棄はdirty dialogで阻害しない。
@@ -135,8 +141,10 @@
 - [x] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
 - [x] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
 - [x] OpenAPIから`oapi-codegen` strict serverを生成し、large payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。
+- [x] 生成clientを棚卸読取／更新adapterへ接続し、target単位の入力、version、timeout、cancel、typed HTTP errorを集約する。
 - [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
 - [x] operation ID／idempotency keyをonlineとoutbox再送で引き継ぎ、同じretry policyを使う。
+- [x] 棚卸Outbox payload schema 2はoperation typeも`inventory.submission.v2`へ分離する。PoC配布前のschema 1ローカルデータは移行対象外とし、開発端末DBを初期化する。
 - [ ] `BackgroundTransformer`等の代替thresholdを下げる場合、実機計測でisolate起動／転送コストとの差を評価する。
 
 ### P2: 認証、ローカルDB、offline outbox
@@ -148,7 +156,8 @@
 - [x] pending／sending／failed／cancelled、件数、最終同期、再試行可否を公開する状態確認interfaceを実装する。
 - [x] online復帰、次回起動、foreground復帰で自動送信し、成功時はevent通知後にrecordを削除する。
 - [x] retryable／permanent／conflictを分類し、最大試行後もfailedとして保持する。
-- [ ] logout／ユーザー切替時に未送信件数と破棄を確認し、続行時はuser固有queue／cacheを削除する。
+- [x] logout／ユーザー切替時に未送信件数と破棄を確認し、続行時はuser固有queueを削除する。
+- [ ] ユーザー固有cacheを導入する場合は、logout／ユーザー切替時の同じteardownへ削除処理を追加する。
 - [x] outboxの件数／容量上限とtyped追加失敗を具体化する。
 - [ ] outbox DB破損時の復旧方針を具体化する。
 - [ ] iCloud Backup／Android Auto Backupからoutbox DBを除外する。
@@ -198,13 +207,13 @@
 ### 自動化して継続実行する検証
 
 - [x] 全packageのformat、analyze、unit／widget／contract test。
-- [ ] code generation後に`jj diff`が空であること。
-- [ ] 日本語／英語ARBのkey、placeholder、metadata、未翻訳、生成差分。
+- [x] OpenAPI入力と生成Dart client、Go strict server、l10n生成物の同期をmanifest／生成差分checkで検証する。
+- [x] 日本語／英語ARBのkey、placeholder、metadata、未翻訳、生成差分。
 - [x] Web buildにより`dart:io`やnative-only pluginの共通層への混入を検出する。
 - [ ] flavor定義、fnox profile、application ID、bundle ID、表示名、icon、callback URLの対応整合性。
 - [x] route config validatorの正常系、未知screen、重複、循環、到達不能、parameter不正、locale名欠落fixture。
 - [x] scopeの生成／dispose回数をobserverで検証し、子画面pop、業務root離脱、logout、認証期限切れを網羅する。
-- [ ] Formのvalidation、dirty、二重送信、error focus、離脱確認、強制session破棄。
+- [x] Formのvalidation、dirty、二重送信、error focus、離脱確認、強制session破棄。
 - [x] Semantics identifierの存在、screen内重複、動的value、loading／error状態。
 - [ ] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。
 - [ ] API client／認証／画像認識／Hapticの共通contract testをnative fakeとWeb stubへ適用する。

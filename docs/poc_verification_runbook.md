@@ -122,12 +122,68 @@ iOS／Android実機を指定し、profile modeで専用entrypointを実行する
 
 ```console
 cd apps/business_app
-flutter test integration_test/feedback_performance_test.dart --profile -d <device-id>
+flutter drive --driver=test_driver/integration_test.dart \
+  --target=integration_test/feedback_performance_test.dart \
+  --profile -d <device-id>
 ```
 
 テスト開始前からInstrumentsのTime Profiler／Hangs、またはDevTools Performanceを接続する。専用entrypointは
 4条件を固定順で一回ずつ実行し、共通performance loggerの`scanner.feedback`、`audio.start`、`haptic.perform`を
 Dart Timelineへ出す。初回とwarm audioを比較する場合は同じprofile buildを再実行し、計測結果templateへ別々に記録する。
+
+### HTTP response profile entrypoint
+
+別terminalでstrict mock APIを起動し、deviceから到達できるURLを指定してprofile modeの専用harnessを実行する。
+`127.0.0.1`はiOS Simulatorではhostを指すが、Android emulatorでは`10.0.2.2`を使う。実機では開発端末の
+LAN addressなど、deviceから到達可能なURLを明示する。
+
+```console
+mise run api:mock:run
+mise run profile:http -- -d <device-id> \
+  --dart-define=HTTP_PROFILE_BASE_URL=http://<reachable-host>:8080 \
+  --dart-define=HTTP_PROFILE_PAYLOADS=small,large \
+  --dart-define=HTTP_PROFILE_GZIP=false,true \
+  --dart-define=HTTP_PROFILE_DELAYS_MS=0,250 \
+  --dart-define=HTTP_PROFILE_THRESHOLDS=-1,0,51200,102400 \
+  --dart-define=HTTP_PROFILE_ITERATIONS=3
+```
+
+`HTTP_PROFILE_THRESHOLDS`の`-1`はisolate decode無効、`0`は全responseをisolate対象、正数はDio transformerへ
+渡される`Content-Length`に対するbyte threshold候補を表す。harnessは指定dimensionの直積を固定順で実行し、各sampleを
+`HTTP_PROFILE_RESULT {JSON}`のprefix付きJSON Lines形式、最後に`HTTP_PROFILE_SUMMARY {JSON}`として標準出力へ書く。
+`profile:http`は標準のintegration-test driverを介して`flutter drive --profile`を実行する。`flutter test`は
+profile modeのoptionを受け付けないため、性能値の採取には直接置き換えて使用しない。
+各resultにはpayload、gzip、server delay、threshold、件数、展開後body byte数、および次のmicroseconds値を含める。
+
+- total
+- Dio HTTP total
+- 非同期HTTP wait近似値
+- request encode
+- response decode
+- OpenAPI generated model conversion近似値
+
+NDJSON schema v2では、Dioがtransform判定に使用した`responseTransformInputBytes`と、同じ公開契約から算出した
+`backgroundIsolateExpected`も記録する。これはisolate内部を直接計装した実行証跡ではなく、`Content-Length`（headerがない場合は
+集約後byte数）とthresholdから求めた期待値である。gzip時は展開後body byte数とtransform判定入力byte数が一致しない場合があるため、
+両方を比較する。
+
+各sampleの`runtime`には、4 ms周期timerで観測したmain-isolate event-loop遅延と、計測中に継続的にframeを要求して取得した
+`FrameTiming`を含める。
+
+- `maxEventLoopDelayUs`と16／50／100／250 ms以上の観測回数
+- frame数、16.667 msを固定比較budgetとしたjank frame数
+- frame total／build／rasterの最大microseconds
+
+固定frame budgetは端末refresh rate固有の合否判定ではなく、scenario間比較用の保守的なproxyとする。最終判定は実機refresh rate、
+Instruments Hangs、Perfettoと合わせて行う。短いsampleではframe callbackやtimerが0件になり得るため、そのsample単独で
+「blockなし」とは判定しない。
+
+Dart Timelineでは`http.profile.sample`をsample全体、既存の`http.total`と`http.response.transform`をHTTP／decode区間として
+確認する。HTTP waitとmodel conversionはCPU区間と誤認しないよう、実測時間をargumentsに持つ
+`http.wait.approximation`、`http.generated_model_conversion.approximation`のinstant eventとして記録する。
+16 ms以上のtimer遅延は`http.main_isolate.event_loop_delay`、sample単位のevent-loop／frame集計は
+`http.runtime.performance`として記録する。
+server delayはmock API headerで決定的に注入し、harness側の固定sleepやdebug buildの体感比較は使わない。
 
 ## 計測結果template
 

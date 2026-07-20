@@ -1,3 +1,4 @@
+import 'package:api_client/api_client.dart';
 import 'package:fl_app/core/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/data/api/measured_api_client.dart';
 
@@ -21,6 +22,8 @@ final class ApiPerformanceProbeResult {
   const ApiPerformanceProbeResult({
     required this.itemCount,
     required this.responseBodyBytes,
+    required this.responseTransformInputBytes,
+    required this.backgroundIsolateExpected,
     required this.total,
     required this.httpTotal,
     required this.asynchronousWaitApproximation,
@@ -31,6 +34,12 @@ final class ApiPerformanceProbeResult {
 
   final int itemCount;
   final int responseBodyBytes;
+  final int responseTransformInputBytes;
+
+  /// Whether Dio's public threshold contract selected background decoding.
+  /// This is an expectation derived from the transform input size, not a
+  /// direct observation of isolate execution.
+  final bool backgroundIsolateExpected;
   final Duration total;
   final Duration httpTotal;
   final Duration asynchronousWaitApproximation;
@@ -46,14 +55,21 @@ abstract interface class ApiPerformanceProbeRunner {
   Future<ApiPerformanceProbeResult> run(ApiPerformanceProbeRequest request);
 }
 
-final class ApiPerformanceProbe implements ApiPerformanceProbeRunner {
-  const ApiPerformanceProbe(this._clientFactory);
+abstract interface class ClosableApiPerformanceProbeRunner implements ApiPerformanceProbeRunner {
+  Future<void> close();
+}
+
+final class ApiPerformanceProbe implements ClosableApiPerformanceProbeRunner {
+  ApiPerformanceProbe(this._clientFactory, {this.reuseClient = false});
 
   final MeasuredApiClientFactory _clientFactory;
+  final bool reuseClient;
+  ApiClient? _client;
+  String? _clientBaseUrl;
 
   @override
   Future<ApiPerformanceProbeResult> run(ApiPerformanceProbeRequest request) async {
-    final client = _clientFactory.create(request.baseUrl);
+    final client = _clientFor(request.baseUrl);
     final stopwatch = Stopwatch()..start();
     try {
       final response = await client.getWorkflowsApi().listStep1Items(
@@ -77,6 +93,10 @@ final class ApiPerformanceProbe implements ApiPerformanceProbeRunner {
       return ApiPerformanceProbeResult(
         itemCount: response.data?.items.length ?? 0,
         responseBodyBytes: extra[ResponseBodyByteCountingTransformer.responseBodyBytesExtraKey] as int? ?? 0,
+        responseTransformInputBytes:
+            extra[ResponseBodyByteCountingTransformer.responseTransformInputBytesExtraKey] as int? ?? 0,
+        backgroundIsolateExpected:
+            extra[ResponseBodyByteCountingTransformer.backgroundIsolateExpectedExtraKey] as bool? ?? false,
         total: stopwatch.elapsed,
         httpTotal: _microseconds(httpTotalUs),
         asynchronousWaitApproximation: _microseconds(
@@ -91,8 +111,25 @@ final class ApiPerformanceProbe implements ApiPerformanceProbeRunner {
         generatedModelConversionApproximation: _microseconds(generatedConversionUs),
       );
     } finally {
-      client.dio.close(force: true);
+      if (!reuseClient) client.dio.close(force: true);
     }
+  }
+
+  ApiClient _clientFor(String baseUrl) {
+    if (!reuseClient) return _clientFactory.create(baseUrl);
+    final current = _client;
+    if (current != null && _clientBaseUrl == baseUrl) return current;
+    current?.dio.close(force: true);
+    _clientBaseUrl = baseUrl;
+    return _client = _clientFactory.create(baseUrl);
+  }
+
+  @override
+  Future<void> close() async {
+    final client = _client;
+    _client = null;
+    _clientBaseUrl = null;
+    client?.dio.close(force: true);
   }
 }
 

@@ -13,11 +13,16 @@ part 'field_error.g.dart';
 /// FieldError
 ///
 /// Properties:
+/// * [targetItemId] - Item whose action input failed validation; omitted for request-wide fields
 /// * [fieldId]
 /// * [code]
 /// * [parameters]
 @BuiltValue()
 abstract class FieldError implements Built<FieldError, FieldErrorBuilder> {
+  /// Item whose action input failed validation; omitted for request-wide fields
+  @BuiltValueField(wireName: r'targetItemId')
+  String? get targetItemId;
+
   @BuiltValueField(wireName: r'fieldId')
   String get fieldId;
 
@@ -50,6 +55,10 @@ class _$FieldErrorSerializer implements PrimitiveSerializer<FieldError> {
     FieldError object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.targetItemId != null) {
+      yield r'targetItemId';
+      yield serializers.serialize(object.targetItemId, specifiedType: const FullType(String));
+    }
     yield r'fieldId';
     yield serializers.serialize(object.fieldId, specifiedType: const FullType(String));
     yield r'code';
@@ -78,6 +87,10 @@ class _$FieldErrorSerializer implements PrimitiveSerializer<FieldError> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'targetItemId':
+          final valueDes = serializers.deserialize(value, specifiedType: const FullType(String)) as String;
+          result.targetItemId = valueDes;
+          break;
         case r'fieldId':
           final valueDes = serializers.deserialize(value, specifiedType: const FullType(String)) as String;
           result.fieldId = valueDes;

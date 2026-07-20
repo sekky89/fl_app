@@ -27,6 +27,9 @@ func TestLargeStep1FixtureIsDeterministic(t *testing.T) {
 	if page.Items[0].ItemId != "arrival-00001" || page.Items[len(page.Items)-1].ItemId != "arrival-05000" {
 		t.Fatalf("unexpected fixture boundary: %q ... %q", page.Items[0].ItemId, page.Items[len(page.Items)-1].ItemId)
 	}
+	if page.Items[0].DisplayValues[1].FieldId != "location_count" || page.Items[0].DisplayValues[1].Value != "1" {
+		t.Fatalf("unexpected location_count fixture: %#v", page.Items[0].DisplayValues)
+	}
 }
 
 func TestGzipAndDelayControls(t *testing.T) {
@@ -49,10 +52,13 @@ func TestGzipAndDelayControls(t *testing.T) {
 	if len(page.Items) != 2 {
 		t.Fatalf("item count = %d, want 2", len(page.Items))
 	}
+	if len(page.Items[0].DisplayValues) != 3 || page.Items[0].DisplayValues[1].FieldId != "expected_quantity" || page.Items[0].DisplayValues[2].FieldId != "unit" {
+		t.Fatalf("unexpected step 2 display values: %#v", page.Items[0].DisplayValues)
+	}
 }
 
 func TestActionFailureFixtures(t *testing.T) {
-	body := `{"clientOperationId":"10000000-0000-4000-8000-000000000001","step1ItemId":"arrival-1","targets":[{"itemId":"line-1","expectedVersion":"v1"}],"inputs":[]}`
+	body := `{"clientOperationId":"10000000-0000-4000-8000-000000000001","step1ItemId":"arrival-1","targets":[{"itemId":"line-1","expectedVersion":"v1","inputs":[]}]}`
 	tests := []struct {
 		name       string
 		errorKind  string
@@ -71,19 +77,26 @@ func TestActionFailureFixtures(t *testing.T) {
 				t.Fatalf("status = %d, want %d", response.StatusCode, test.statusCode)
 			}
 			var payload struct {
-				Code string `json:"code"`
+				Code        string           `json:"code"`
+				FieldErrors []api.FieldError `json:"fieldErrors"`
 			}
 			decodeJSON(t, response.Body, &payload)
 			if payload.Code != test.code {
 				t.Fatalf("code = %q, want %q", payload.Code, test.code)
+			}
+			if test.errorKind == "validation" {
+				if len(payload.FieldErrors) != 1 || payload.FieldErrors[0].TargetItemId == nil || *payload.FieldErrors[0].TargetItemId != "line-1" {
+					t.Fatalf("validation target item = %#v, want line-1", payload.FieldErrors)
+				}
 			}
 		})
 	}
 }
 
 func TestAsyncActionAndOperationState(t *testing.T) {
-	body := `{"clientOperationId":"10000000-0000-4000-8000-000000000001","step1ItemId":"arrival-1","targets":[],"inputs":[]}`
-	accepted := serve(t, http.MethodPost, "/v1/workflows/inventory/actions/confirm?async=on", body)
+	handler := NewHandler()
+	body := `{"clientOperationId":"10000000-0000-4000-8000-000000000001","step1ItemId":"arrival-1","targets":[{"itemId":"line-1","expectedVersion":"v1","inputs":[]}]}`
+	accepted := serveWithHandler(t, handler, http.MethodPost, "/v1/workflows/inventory/actions/confirm?async=on", body)
 	defer accepted.Body.Close()
 	if accepted.StatusCode != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", accepted.StatusCode)
@@ -92,12 +105,43 @@ func TestAsyncActionAndOperationState(t *testing.T) {
 	if location == "" {
 		t.Fatal("Location header is empty")
 	}
-	processing := serve(t, http.MethodGet, location+"?state=processing", "")
+	var acceptedBody api.ActionAccepted
+	decodeJSON(t, accepted.Body, &acceptedBody)
+	if acceptedBody.ClientOperationId.String() != "10000000-0000-4000-8000-000000000001" {
+		t.Fatalf("client operation ID = %q", acceptedBody.ClientOperationId)
+	}
+
+	processing := serveWithHandler(t, handler, http.MethodGet, location+"?state=processing", "")
 	defer processing.Body.Close()
 	var status api.OperationStatus
 	decodeJSON(t, processing.Body, &status)
 	if status.State != api.OperationStatusStateProcessing {
 		t.Fatalf("state = %q, want processing", status.State)
+	}
+
+	completed := serveWithHandler(t, handler, http.MethodGet, location, "")
+	defer completed.Body.Close()
+	decodeJSON(t, completed.Body, &status)
+	if status.ClientOperationId != acceptedBody.ClientOperationId || status.Result == nil {
+		t.Fatalf("operation did not echo accepted identifiers: %#v", status)
+	}
+	if len(status.Result.ItemResults) != 1 || status.Result.ItemResults[0].ItemId != "line-1" {
+		t.Fatalf("operation did not echo target results: %#v", status.Result.ItemResults)
+	}
+
+	replayed := serveWithHandler(t, handler, http.MethodPost, "/v1/workflows/inventory/actions/confirm?async=on", body)
+	defer replayed.Body.Close()
+	var replayedBody api.ActionAccepted
+	decodeJSON(t, replayed.Body, &replayedBody)
+	if replayedBody.OperationId != acceptedBody.OperationId || replayedBody.ClientOperationId != acceptedBody.ClientOperationId {
+		t.Fatalf("idempotent replay changed operation identity: first=%#v replay=%#v", acceptedBody, replayedBody)
+	}
+
+	conflictingBody := `{"clientOperationId":"10000000-0000-4000-8000-000000000099","step1ItemId":"arrival-1","targets":[{"itemId":"line-99","expectedVersion":"v1","inputs":[]}]}`
+	conflicting := serveWithHandler(t, handler, http.MethodPost, "/v1/workflows/inventory/actions/confirm?async=on", conflictingBody)
+	defer conflicting.Body.Close()
+	if conflicting.StatusCode != http.StatusConflict {
+		t.Fatalf("conflicting replay status = %d, want 409", conflicting.StatusCode)
 	}
 }
 
@@ -114,6 +158,11 @@ func TestCORSPreflight(t *testing.T) {
 
 func serve(t *testing.T, method, target, body string) *http.Response {
 	t.Helper()
+	return serveWithHandler(t, NewHandler(), method, target, body)
+}
+
+func serveWithHandler(t *testing.T, handler http.Handler, method, target, body string) *http.Response {
+	t.Helper()
 	request := httptest.NewRequest(method, target, strings.NewReader(body))
 	request.Header.Set("Accept-Language", "ja")
 	if body != "" {
@@ -121,7 +170,7 @@ func serve(t *testing.T, method, target, body string) *http.Response {
 		request.Header.Set("Idempotency-Key", "20000000-0000-4000-8000-000000000001")
 	}
 	recorder := httptest.NewRecorder()
-	NewHandler().ServeHTTP(recorder, request)
+	handler.ServeHTTP(recorder, request)
 	return recorder.Result()
 }
 

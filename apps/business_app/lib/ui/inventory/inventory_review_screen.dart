@@ -42,7 +42,12 @@ class InventoryReviewScreen extends ConsumerWidget {
                   automationId: InventoryAutomationIds.reviewSubmit.value,
                   label: l10n.inventorySubmit,
                   expand: true,
-                  onPressed: ref.read(provider.notifier).submit,
+                  onPressed: () async {
+                    final result = await ref.read(provider.notifier).submit();
+                    if (result == InventoryActionResult.validationFailed && context.mounted) {
+                      context.pop();
+                    }
+                  },
                 ),
               ),
             )

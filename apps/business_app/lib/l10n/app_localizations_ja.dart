@@ -145,6 +145,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inventoryQuantityNegative => '数量は0以上で入力してください。';
 
   @override
+  String get inventoryServerQuantityRejected => 'サーバーで数量を受け付けられませんでした。先頭の対象数量を確認して再送してください。';
+
+  @override
   String get inventoryReviewTitle => '棚卸結果の確認';
 
   @override
@@ -193,6 +196,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get validationLabDataProfile => '棚卸データ量';
 
   @override
+  String get validationLabDataSource => '棚卸データソース';
+
+  @override
+  String get validationLabDataSourceFixture => 'アプリ内fixture';
+
+  @override
+  String get validationLabDataSourceMockApi => 'Strict mock API';
+
+  @override
+  String get validationLabWorkflowApiBaseUrl => '業務Mock APIのベースURL';
+
+  @override
   String get validationLabProfileSmall => '小規模';
 
   @override
@@ -223,6 +238,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get validationLabSendDataConflict => '永続的なデータ競合';
+
+  @override
+  String get validationLabSendServerValidation => 'サーバー数量Validation';
 
   @override
   String get validationLabPendingNotice => 'logout後、次回login時にこの選択を反映します。';

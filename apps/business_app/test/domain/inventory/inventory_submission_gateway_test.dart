@@ -9,7 +9,7 @@ void main() {
       request: InventorySubmissionRequest(
         operationId: 'operation-1',
         shelfId: 'shelf-1',
-        lines: [const InventorySubmissionLine(productId: 'product-1', quantity: 3)],
+        lines: [const InventorySubmissionLine(productId: 'product-1', expectedVersion: 'v1', quantity: 3)],
       ),
       userId: 'user-1',
       workflowId: 'inventory',

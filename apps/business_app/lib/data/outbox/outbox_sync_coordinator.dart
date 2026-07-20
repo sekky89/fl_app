@@ -1,3 +1,4 @@
+// Constructor parameters intentionally initialize mutable scheduling state after validation.
 // ignore_for_file: prefer_initializing_formals
 
 import 'dart:async';

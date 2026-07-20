@@ -71,6 +71,10 @@ description = "Generate business application localizations"
 dir = "{{config_root}}/apps/business_app"
 run = "flutter gen-l10n"
 
+[tasks."l10n:validate"]
+description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"
+run = "uv run tooling/quality/validate_l10n.py"
+
 [tasks.test]
 description = "Run tests for every workspace member"
 run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:mock-api", "mise run test:mock-api-client"]
@@ -101,6 +105,12 @@ dir = "{{config_root}}/apps/business_app"
 raw_args = true
 run = "flutter test integration_test/app_smoke_test.dart"
 
+[tasks."profile:http"]
+description = "Profile generated-client HTTP processing on a device (pass -d and HTTP_PROFILE_* dart-defines)"
+dir = "{{config_root}}/apps/business_app"
+raw_args = true
+run = "flutter drive --driver=test_driver/integration_test.dart --target=integration_test/http_performance_profile_test.dart --profile"
+
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"
 run = [
@@ -108,7 +118,9 @@ run = [
   "mise run test",
   "mise run build:web",
   "mise run api:validate",
+  "mise run api:client:generate:check",
   "mise run api:mock:generate:check",
+  "mise run l10n:validate",
   "mise run codex:validate",
 ]
 
@@ -119,6 +131,14 @@ run = "uv run tooling/codex/validate.py"
 [tasks."api:validate"]
 description = "Validate the OpenAPI contract"
 run = "uvx --from openapi-spec-validator==0.9.0 openapi-spec-validator openapi/openapi.yaml"
+
+[tasks."api:client:generate"]
+description = "Regenerate the Dart API client and its synchronization manifest"
+run = "dart run tooling/openapi/generate.dart"
+
+[tasks."api:client:generate:check"]
+description = "Verify OpenAPI inputs and generated Dart API outputs match the recorded generation"
+run = "uv run tooling/quality/check_api_client_generated.py"
 
 [tasks."api:mock:generate"]
 description = "Regenerate the measurement mock API from OpenAPI"

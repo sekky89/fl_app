@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
@@ -30,12 +32,11 @@ class WorkflowStep2Screen extends ConsumerStatefulWidget {
 class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
   final _fieldKeys = <String, GlobalKey>{};
   final _focusNodes = <String, FocusNode>{};
+  final _scrollController = ScrollController();
 
   @override
   void dispose() {
-    for (final node in _focusNodes.values) {
-      node.dispose();
-    }
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -44,6 +45,9 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
     final l10n = AppLocalizations.of(context);
     final inventoryProvider = inventoryViewModelProvider(widget.flowInstanceId.value);
     final inventory = ref.watch(inventoryProvider);
+    ref.listen(inventoryProvider.select((state) => state.submissionFieldErrors), (previous, next) {
+      if (next.isNotEmpty) _focusFirstInvalidField(ref.read(inventoryProvider));
+    });
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'count-${widget.step1ItemId}');
     final pageState = ref.watch(workflowPageViewModelProvider(pageId));
 
@@ -80,6 +84,7 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
           child: inventory.phase == InventoryPhase.loadingProducts
               ? Center(child: AppLoadingIndicator(automationId: FeedbackAutomationIds.loading.value))
               : CustomScrollView(
+                  controller: _scrollController,
                   slivers: [
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
@@ -95,9 +100,15 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
                               variant: AppButtonVariant.secondary,
                               onPressed: inventory.lines.isEmpty ? null : () => _openScanner(context, ref, pageId),
                             ),
-                            if (inventory.validationIssues.isNotEmpty) ...[
+                            if (inventory.validationIssues.isNotEmpty ||
+                                inventory.submissionFieldErrors.isNotEmpty) ...[
                               const SizedBox(height: AppSpacing.medium),
-                              _ValidationSummary(issues: inventory.validationIssues),
+                              _ValidationSummary(
+                                issues: inventory.validationIssues,
+                                hasServerQuantityError: inventory.submissionFieldErrors.any(
+                                  (error) => error.fieldId == 'quantity',
+                                ),
+                              ),
                             ],
                           ],
                         ),
@@ -111,15 +122,15 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
                         itemBuilder: (context, index) {
                           final line = inventory.lines[index];
                           return _InventoryLineCard(
-                            fieldKey: _fieldKeys.putIfAbsent(line.product.id, GlobalKey.new),
-                            focusNode: _focusNodes.putIfAbsent(line.product.id, FocusNode.new),
+                            key: ValueKey(line.product.id),
                             line: line,
+                            onFieldMounted: _registerField,
+                            onFieldUnmounted: _unregisterField,
                             onChanged: (value) {
                               ref.read(workflowPageViewModelProvider(pageId).notifier).setDirty(value: true);
-                              final quantity = int.tryParse(value);
-                              if (quantity != null) {
-                                ref.read(inventoryProvider.notifier).setCountedQuantity(line.product.id, quantity);
-                              }
+                              ref
+                                  .read(inventoryProvider.notifier)
+                                  .setCountedQuantity(line.product.id, int.tryParse(value));
                             },
                           );
                         },
@@ -130,6 +141,16 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
         ),
       ),
     );
+  }
+
+  void _registerField(String productId, GlobalKey fieldKey, FocusNode focusNode) {
+    _fieldKeys[productId] = fieldKey;
+    _focusNodes[productId] = focusNode;
+  }
+
+  void _unregisterField(String productId, GlobalKey fieldKey, FocusNode focusNode) {
+    if (identical(_fieldKeys[productId], fieldKey)) _fieldKeys.remove(productId);
+    if (identical(_focusNodes[productId], focusNode)) _focusNodes.remove(productId);
   }
 
   Future<void> _openScanner(BuildContext context, WidgetRef ref, PageInstanceId pageId) async {
@@ -158,11 +179,13 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
       return;
     }
     final configuration = ref.read(sessionControllerProvider).configuration!;
-    context.push(
-      resolveScreenLocation(configuration, 'inventory_review', {
-        'workflowId': widget.workflowId,
-        'flowInstanceId': widget.flowInstanceId.value,
-      }),
+    unawaited(
+      context.push(
+        resolveScreenLocation(configuration, 'inventory_review', {
+          'workflowId': widget.workflowId,
+          'flowInstanceId': widget.flowInstanceId.value,
+        }),
+      ),
     );
   }
 
@@ -171,58 +194,151 @@ class _WorkflowStep2ScreenState extends ConsumerState<WorkflowStep2Screen> {
       final quantity = line.countedQuantity;
       return quantity == null || quantity < 0;
     }).firstOrNull;
-    if (invalidLine == null) return;
-    final productId = invalidLine.product.id;
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) return;
-      final fieldContext = _fieldKeys[productId]?.currentContext;
-      if (fieldContext != null) {
-        // Keep the validation summary above the field visible where possible,
-        // including narrow screens with a large text scale.
-        await Scrollable.ensureVisible(fieldContext, alignment: 0.85);
-      }
-      if (mounted) _focusNodes[productId]?.requestFocus();
+    final serverTargetId = inventory.submissionFieldErrors
+        .where((error) => error.fieldId == 'quantity')
+        .map((error) => error.targetItemId)
+        .whereType<String>()
+        .firstOrNull;
+    final serverTargetLine = serverTargetId == null
+        ? (inventory.submissionFieldErrors.any((error) => error.fieldId == 'quantity')
+              ? inventory.lines.firstOrNull
+              : null)
+        : inventory.lines.where((line) => line.product.id == serverTargetId).firstOrNull;
+    final targetLine = invalidLine ?? serverTargetLine;
+    if (targetLine == null) return;
+    final productId = targetLine.product.id;
+    final index = inventory.lines.indexOf(targetLine);
+    final indexByProductId = <String, int>{
+      for (var lineIndex = 0; lineIndex < inventory.lines.length; lineIndex++)
+        inventory.lines[lineIndex].product.id: lineIndex,
+    };
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_revealAndFocus(productId, index, inventory.lines.length, indexByProductId));
     });
+  }
+
+  Future<void> _revealAndFocus(String productId, int index, int itemCount, Map<String, int> indexByProductId) async {
+    if (!mounted) return;
+    if (_fieldKeys[productId]?.currentContext == null && _scrollController.hasClients && itemCount > 1) {
+      // A virtualized row has no context until it is built. Use the sliver's
+      // current extent estimate to build the target neighborhood first, then
+      // use ensureVisible for the exact offset once the row exists.
+      final targetOffset = _scrollController.position.maxScrollExtent * index / (itemCount - 1);
+      await _scrollController.animateTo(
+        targetOffset,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+      if (!mounted) return;
+      await WidgetsBinding.instance.endOfFrame;
+
+      // Variable-height rows can make the first proportional estimate miss.
+      // Narrow the scroll-offset range using the indices that the sliver has
+      // actually mounted until the target row is materialized.
+      var lowerOffset = 0.0;
+      var upperOffset = _scrollController.position.maxScrollExtent;
+      for (var attempt = 0; attempt < 20 && _fieldKeys[productId]?.currentContext == null; attempt++) {
+        final visibleIndices =
+            _fieldKeys.entries
+                .where((entry) => entry.value.currentContext != null)
+                .map((entry) => indexByProductId[entry.key])
+                .whereType<int>()
+                .toList(growable: false)
+              ..sort();
+        if (visibleIndices.isEmpty) break;
+        final currentOffset = _scrollController.offset;
+        if (index < visibleIndices.first) {
+          upperOffset = currentOffset;
+        } else if (index > visibleIndices.last) {
+          lowerOffset = currentOffset;
+        } else {
+          break;
+        }
+        final nextOffset = (lowerOffset + upperOffset) / 2;
+        if ((nextOffset - currentOffset).abs() < 0.5) break;
+        _scrollController.jumpTo(nextOffset);
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted) return;
+      }
+    }
+    final fieldContext = _fieldKeys[productId]?.currentContext;
+    if (fieldContext != null && fieldContext.mounted) {
+      await Scrollable.ensureVisible(fieldContext, alignment: 0.85);
+    }
+    if (mounted) _focusNodes[productId]?.requestFocus();
   }
 }
 
-class _InventoryLineCard extends StatelessWidget {
+class _InventoryLineCard extends StatefulWidget {
   const _InventoryLineCard({
-    required this.fieldKey,
-    required this.focusNode,
     required this.line,
+    required this.onFieldMounted,
+    required this.onFieldUnmounted,
     required this.onChanged,
+    super.key,
   });
 
-  final GlobalKey fieldKey;
-  final FocusNode focusNode;
   final InventoryCountLine line;
+  final void Function(String productId, GlobalKey fieldKey, FocusNode focusNode) onFieldMounted;
+  final void Function(String productId, GlobalKey fieldKey, FocusNode focusNode) onFieldUnmounted;
   final ValueChanged<String> onChanged;
+
+  @override
+  State<_InventoryLineCard> createState() => _InventoryLineCardState();
+}
+
+class _InventoryLineCardState extends State<_InventoryLineCard> {
+  final _fieldKey = GlobalKey();
+  final _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.onFieldMounted(widget.line.product.id, _fieldKey, _focusNode);
+  }
+
+  @override
+  void didUpdateWidget(covariant _InventoryLineCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.line.product.id == widget.line.product.id) return;
+    oldWidget.onFieldUnmounted(oldWidget.line.product.id, _fieldKey, _focusNode);
+    widget.onFieldMounted(widget.line.product.id, _fieldKey, _focusNode);
+  }
+
+  @override
+  void dispose() {
+    widget.onFieldUnmounted(widget.line.product.id, _fieldKey, _focusNode);
+    _focusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Semantics(
       identifier: InventoryAutomationIds.listItem.value,
-      label: line.product.name,
-      value: line.countedQuantity?.toString() ?? '',
+      label: widget.line.product.name,
+      value: widget.line.countedQuantity?.toString() ?? '',
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.medium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(line.product.name, style: Theme.of(context).textTheme.titleMedium),
+              Text(widget.line.product.name, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: AppSpacing.xSmall),
-              Text(l10n.inventoryExpectedQuantity(line.product.expectedQuantity, line.product.unit)),
+              Text(l10n.inventoryExpectedQuantity(widget.line.product.expectedQuantity, widget.line.product.unit)),
               const SizedBox(height: AppSpacing.medium),
               TextFormField(
-                key: fieldKey,
-                focusNode: focusNode,
-                initialValue: line.countedQuantity?.toString(),
+                key: _fieldKey,
+                focusNode: _focusNode,
+                initialValue: widget.line.countedQuantity?.toString(),
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.inventoryCountedQuantity, suffixText: line.product.unit),
-                onChanged: onChanged,
+                decoration: InputDecoration(
+                  labelText: l10n.inventoryCountedQuantity,
+                  suffixText: widget.line.product.unit,
+                ),
+                onChanged: widget.onChanged,
               ),
             ],
           ),
@@ -233,14 +349,17 @@ class _InventoryLineCard extends StatelessWidget {
 }
 
 class _ValidationSummary extends StatelessWidget {
-  const _ValidationSummary({required this.issues});
+  const _ValidationSummary({required this.issues, required this.hasServerQuantityError});
 
   final List<InventoryValidationIssue> issues;
+  final bool hasServerQuantityError;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final message = issues.contains(InventoryValidationIssue.quantityNegative)
+    final message = hasServerQuantityError
+        ? l10n.inventoryServerQuantityRejected
+        : issues.contains(InventoryValidationIssue.quantityNegative)
         ? l10n.inventoryQuantityNegative
         : l10n.inventoryQuantityRequired;
     return AppStateCard(

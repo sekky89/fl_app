@@ -20,7 +20,13 @@ final class CoordinatorOutboxSessionSyncService implements OutboxSessionSyncServ
   Future<int> pendingCount() => _repository.countForUser(_coordinator.userId);
 
   @override
-  Future<int> discardPending() => _repository.deleteForUser(_coordinator.userId);
+  Future<int> discardPending() async {
+    // Stop session-owned wakeups and wait for any in-flight synchronization
+    // before deleting the queue. Otherwise a trigger could reload or mutate a
+    // record while logout teardown is removing the same user's operations.
+    await _coordinator.dispose();
+    return _repository.deleteForUser(_coordinator.userId);
+  }
 
   @override
   Future<void> dispose() => _coordinator.dispose();

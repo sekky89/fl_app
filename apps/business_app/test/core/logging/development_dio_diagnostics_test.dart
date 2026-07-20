@@ -44,9 +44,34 @@ void main() {
       expect(result, 3);
       expect(options.extra[ResponseBodyByteCountingTransformer.requestEncodeMicrosecondsExtraKey], isA<int>());
       expect(options.extra[ResponseBodyByteCountingTransformer.responseBodyBytesExtraKey], 3);
+      expect(options.extra[ResponseBodyByteCountingTransformer.responseTransformInputBytesExtraKey], 3);
+      expect(options.extra[ResponseBodyByteCountingTransformer.backgroundIsolateExpectedExtraKey], isFalse);
       expect(options.extra[ResponseBodyByteCountingTransformer.responseTransformMicrosecondsExtraKey], isA<int>());
       expect(options.extra[ResponseBodyByteCountingTransformer.responseFirstByteMicrosecondsExtraKey], isA<int>());
       expect(options.extra[ResponseBodyByteCountingTransformer.responseLastByteMicrosecondsExtraKey], isA<int>());
+    });
+
+    test('derives background-isolate expectation from the declared transform input length', () async {
+      final options = RequestOptions(path: '/fixture');
+      final transformer = ResponseBodyByteCountingTransformer(
+        _FixtureTransformer(),
+        _silentTalker(),
+        isolateThresholdBytes: 100,
+      );
+
+      await transformer.transformResponse(
+        options,
+        ResponseBody(
+          Stream.value(Uint8List.fromList([1, 2, 3])),
+          200,
+          headers: {
+            Headers.contentLengthHeader: ['150'],
+          },
+        ),
+      );
+
+      expect(options.extra[ResponseBodyByteCountingTransformer.responseTransformInputBytesExtraKey], 150);
+      expect(options.extra[ResponseBodyByteCountingTransformer.backgroundIsolateExpectedExtraKey], isTrue);
     });
   });
 }

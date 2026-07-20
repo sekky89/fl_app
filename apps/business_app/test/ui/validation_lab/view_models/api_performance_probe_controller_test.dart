@@ -43,6 +43,8 @@ void main() {
 ApiPerformanceProbeResult _result() => const ApiPerformanceProbeResult(
   itemCount: 5000,
   responseBodyBytes: 1200000,
+  responseTransformInputBytes: 1200000,
+  backgroundIsolateExpected: true,
   total: Duration(milliseconds: 25),
   httpTotal: Duration(milliseconds: 22),
   asynchronousWaitApproximation: Duration(milliseconds: 7),

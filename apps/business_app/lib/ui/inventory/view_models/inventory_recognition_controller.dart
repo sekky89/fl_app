@@ -53,7 +53,11 @@ final class InventoryRecognitionController extends Notifier<InventoryRecognition
 
   late ImageRecognitionSession _session;
   late ImageRecognitionInventoryAdapter _adapter;
+  // These fields are centrally cancelled by _cancelSubscriptions on stop, start failure, and disposal.
+  // ignore: cancel_subscriptions
   StreamSubscription<RecognitionResult>? _resultSubscription;
+  // These fields are centrally cancelled by _cancelSubscriptions on stop, start failure, and disposal.
+  // ignore: cancel_subscriptions
   StreamSubscription<RecognitionFailure>? _failureSubscription;
   int _runGeneration = 0;
   bool _started = false;

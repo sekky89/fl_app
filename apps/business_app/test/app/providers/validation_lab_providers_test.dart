@@ -1,6 +1,8 @@
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/data/inventory/api_inventory_repository.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +46,36 @@ void main() {
     expect(active.activeDataProfile, InventoryDataProfile.medium);
     expect(active.activeSendOutcome, SendOutcomeFixture.pessimisticLockConflict);
     expect(active.hasPendingChanges, isFalse);
+  });
+
+  test('activates the generated API source and base URL only for the next login session', () async {
+    final container = ProviderContainer.test(
+      overrides: [sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero))],
+    );
+
+    container.read(validationLabControllerProvider.notifier)
+      ..selectDataSource(InventoryDataSource.mockApi)
+      ..setApiBaseUrl(' http://192.0.2.10:8080/ ');
+
+    final pending = container.read(validationLabControllerProvider);
+    expect(pending.activeDataSource, InventoryDataSource.fixture);
+    expect(pending.pendingDataSource, InventoryDataSource.mockApi);
+    expect(pending.pendingApiBaseUrl, 'http://192.0.2.10:8080/');
+    expect(pending.hasPendingChanges, isTrue);
+
+    container.read(validationLabControllerProvider.notifier).activatePending();
+
+    final active = container.read(validationLabControllerProvider);
+    expect(active.activeDataSource, InventoryDataSource.mockApi);
+    expect(active.activeApiBaseUrl, 'http://192.0.2.10:8080/');
+    expect(active.hasPendingChanges, isFalse);
+
+    // Remote transports are created only inside an authenticated session.
+    await container.read(sessionControllerProvider.notifier).login();
+    expect(container.read(inventoryRepositoryProvider), isA<ApiInventoryRepository>());
+
+    container.read(sessionControllerProvider.notifier).logout();
+    expect(container.read(inventoryApiClientProvider), isNull);
   });
 
   test('login activates the pending profile for the session repository boundary', () async {

@@ -1,10 +1,9 @@
 import 'dart:io';
 
 import 'package:auth0_flutter/auth0_flutter.dart';
+import 'package:fl_app/data/auth/auth0_client.dart';
+import 'package:fl_app/data/auth/auth0_configuration.dart';
 import 'package:flutter/services.dart';
-
-import 'auth0_client.dart';
-import 'auth0_configuration.dart';
 
 Auth0Client createPlatformAuth0Client(Auth0Configuration configuration) {
   if (!Platform.isAndroid && !Platform.isIOS && !Platform.isMacOS) return const _UnsupportedIoAuth0Client();

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
@@ -165,11 +167,13 @@ class _WorkflowCard extends ConsumerWidget {
     final label = workflow.menuLabel.resolve(Localizations.localeOf(context).languageCode);
     void openWorkflow() {
       final flowInstanceId = ref.read(uuidProvider).v4();
-      context.push(
-        resolveRouteLocation(configuration, workflow.rootRouteId, {
-          'workflowId': workflow.workflowId,
-          'flowInstanceId': flowInstanceId,
-        }),
+      unawaited(
+        context.push(
+          resolveRouteLocation(configuration, workflow.rootRouteId, {
+            'workflowId': workflow.workflowId,
+            'flowInstanceId': flowInstanceId,
+          }),
+        ),
       );
     }
 

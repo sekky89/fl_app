@@ -344,6 +344,12 @@ abstract class AppLocalizations {
   /// **'Quantity cannot be negative.'**
   String get inventoryQuantityNegative;
 
+  /// No description provided for @inventoryServerQuantityRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected a quantity. Review the first quantity and submit again.'**
+  String get inventoryServerQuantityRejected;
+
   /// No description provided for @inventoryReviewTitle.
   ///
   /// In en, this message translates to:
@@ -440,6 +446,30 @@ abstract class AppLocalizations {
   /// **'Inventory data volume'**
   String get validationLabDataProfile;
 
+  /// No description provided for @validationLabDataSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory data source'**
+  String get validationLabDataSource;
+
+  /// No description provided for @validationLabDataSourceFixture.
+  ///
+  /// In en, this message translates to:
+  /// **'In-process fixture'**
+  String get validationLabDataSourceFixture;
+
+  /// No description provided for @validationLabDataSourceMockApi.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mock API'**
+  String get validationLabDataSourceMockApi;
+
+  /// No description provided for @validationLabWorkflowApiBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow mock API base URL'**
+  String get validationLabWorkflowApiBaseUrl;
+
   /// No description provided for @validationLabProfileSmall.
   ///
   /// In en, this message translates to:
@@ -499,6 +529,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permanent data conflict'**
   String get validationLabSendDataConflict;
+
+  /// No description provided for @validationLabSendServerValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Server quantity validation'**
+  String get validationLabSendServerValidation;
 
   /// No description provided for @validationLabPendingNotice.
   ///

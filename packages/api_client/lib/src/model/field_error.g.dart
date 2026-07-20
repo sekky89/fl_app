@@ -8,6 +8,8 @@ part of 'field_error.dart';
 
 class _$FieldError extends FieldError {
   @override
+  final String? targetItemId;
+  @override
   final String fieldId;
   @override
   final String code;
@@ -16,7 +18,7 @@ class _$FieldError extends FieldError {
 
   factory _$FieldError([void Function(FieldErrorBuilder)? updates]) => (FieldErrorBuilder()..update(updates))._build();
 
-  _$FieldError._({required this.fieldId, required this.code, required this.parameters}) : super._();
+  _$FieldError._({this.targetItemId, required this.fieldId, required this.code, required this.parameters}) : super._();
   @override
   FieldError rebuild(void Function(FieldErrorBuilder) updates) => (toBuilder()..update(updates)).build();
 
@@ -26,12 +28,17 @@ class _$FieldError extends FieldError {
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is FieldError && fieldId == other.fieldId && code == other.code && parameters == other.parameters;
+    return other is FieldError &&
+        targetItemId == other.targetItemId &&
+        fieldId == other.fieldId &&
+        code == other.code &&
+        parameters == other.parameters;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, targetItemId.hashCode);
     _$hash = $jc(_$hash, fieldId.hashCode);
     _$hash = $jc(_$hash, code.hashCode);
     _$hash = $jc(_$hash, parameters.hashCode);
@@ -42,6 +49,7 @@ class _$FieldError extends FieldError {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'FieldError')
+          ..add('targetItemId', targetItemId)
           ..add('fieldId', fieldId)
           ..add('code', code)
           ..add('parameters', parameters))
@@ -51,6 +59,10 @@ class _$FieldError extends FieldError {
 
 class FieldErrorBuilder implements Builder<FieldError, FieldErrorBuilder> {
   _$FieldError? _$v;
+
+  String? _targetItemId;
+  String? get targetItemId => _$this._targetItemId;
+  set targetItemId(String? targetItemId) => _$this._targetItemId = targetItemId;
 
   String? _fieldId;
   String? get fieldId => _$this._fieldId;
@@ -71,6 +83,7 @@ class FieldErrorBuilder implements Builder<FieldError, FieldErrorBuilder> {
   FieldErrorBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _targetItemId = $v.targetItemId;
       _fieldId = $v.fieldId;
       _code = $v.code;
       _parameters = $v.parameters.toBuilder();
@@ -98,6 +111,7 @@ class FieldErrorBuilder implements Builder<FieldError, FieldErrorBuilder> {
       _$result =
           _$v ??
           _$FieldError._(
+            targetItemId: targetItemId,
             fieldId: BuiltValueNullFieldError.checkNotNull(fieldId, r'FieldError', 'fieldId'),
             code: BuiltValueNullFieldError.checkNotNull(code, r'FieldError', 'code'),
             parameters: parameters.build(),

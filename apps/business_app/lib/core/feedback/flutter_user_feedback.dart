@@ -107,7 +107,7 @@ Uint8List buildFeedbackTone(AudioFeedbackCue cue) {
     AudioFeedbackCue.warning => 659.3,
     AudioFeedbackCue.error => 329.6,
   };
-  final sampleCount = sampleRate * durationMilliseconds ~/ 1000;
+  const sampleCount = sampleRate * durationMilliseconds ~/ 1000;
   final bytes = ByteData(44 + sampleCount * 2);
 
   void ascii(int offset, String value) {

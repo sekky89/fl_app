@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-import 'ui_effect.dart';
+import 'package:fl_app/ui/core/ui_effect.dart';
 
 final class RouteParameter {
   const RouteParameter({required this.name, required this.value}) : assert(name != ''), assert(value != '');

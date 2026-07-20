@@ -31,6 +31,38 @@ class ValidationLabScreen extends ConsumerWidget {
             children: [
               Text(l10n.validationLabDescription, style: Theme.of(context).textTheme.bodyLarge),
               const SizedBox(height: AppSpacing.large),
+              Text(l10n.validationLabDataSource, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.dataSource.value,
+                value: state.pendingDataSource.name,
+                child: SegmentedButton<InventoryDataSource>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: InventoryDataSource.fixture, label: Text(l10n.validationLabDataSourceFixture)),
+                    ButtonSegment(value: InventoryDataSource.mockApi, label: Text(l10n.validationLabDataSourceMockApi)),
+                  ],
+                  selected: {state.pendingDataSource},
+                  onSelectionChanged: (selection) {
+                    ref.read(validationLabControllerProvider.notifier).selectDataSource(selection.single);
+                  },
+                ),
+              ),
+              if (state.pendingDataSource == InventoryDataSource.mockApi) ...[
+                const SizedBox(height: AppSpacing.small),
+                Semantics(
+                  identifier: ValidationLabAutomationIds.workflowApiBaseUrl.value,
+                  textField: true,
+                  child: TextFormField(
+                    initialValue: state.pendingApiBaseUrl,
+                    decoration: InputDecoration(labelText: l10n.validationLabWorkflowApiBaseUrl),
+                    keyboardType: TextInputType.url,
+                    autocorrect: false,
+                    onChanged: ref.read(validationLabControllerProvider.notifier).setApiBaseUrl,
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.large),
               Text(l10n.validationLabDataProfile, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: AppSpacing.small),
               Semantics(
@@ -77,6 +109,10 @@ class ValidationLabScreen extends ConsumerWidget {
                     DropdownMenuItem(
                       value: SendOutcomeFixture.dataConflict,
                       child: Text(l10n.validationLabSendDataConflict),
+                    ),
+                    DropdownMenuItem(
+                      value: SendOutcomeFixture.serverValidation,
+                      child: Text(l10n.validationLabSendServerValidation),
                     ),
                   ],
                   onChanged: (outcome) {

@@ -1,8 +1,7 @@
 import 'package:auth0_flutter/auth0_flutter_web.dart';
 import 'package:auth0_flutter_platform_interface/auth0_flutter_platform_interface.dart' show CacheMode, Credentials;
-
-import 'auth0_client.dart';
-import 'auth0_configuration.dart';
+import 'package:fl_app/data/auth/auth0_client.dart';
+import 'package:fl_app/data/auth/auth0_configuration.dart';
 
 Auth0Client createPlatformAuth0Client(Auth0Configuration configuration) => WebAuth0Client(configuration);
 

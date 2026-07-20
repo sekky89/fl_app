@@ -4,8 +4,13 @@
   "targets": [
     {
       "itemId": "line-001",
-      "expectedVersion": "v5"
+      "expectedVersion": "v5",
+      "inputs": [
+        {
+          "fieldId": "quantity",
+          "value": 3
+        }
+      ]
     }
-  ],
-  "inputs": []
+  ]
 }

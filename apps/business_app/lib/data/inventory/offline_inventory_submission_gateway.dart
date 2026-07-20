@@ -6,11 +6,17 @@ import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
 
 final class InventoryRemoteSubmissionException implements Exception {
-  const InventoryRemoteSubmissionException({required this.outcome, this.failureKind, this.code});
+  const InventoryRemoteSubmissionException({
+    required this.outcome,
+    this.failureKind,
+    this.code,
+    this.fieldErrors = const [],
+  });
 
   final OutboxSendOutcome outcome;
   final InventorySubmissionFailureKind? failureKind;
   final String? code;
+  final List<InventorySubmissionFieldError> fieldErrors;
 }
 
 abstract interface class InventoryRemoteSubmissionService {
@@ -39,7 +45,11 @@ final class OfflineInventorySubmissionGateway implements InventorySubmissionGate
     } on InventoryRemoteSubmissionException catch (error) {
       final policy = _retryPolicies.find(command.retryPolicyId);
       if (policy == null || !policy.retryableOutcomes.contains(error.outcome)) {
-        throw InventorySubmissionException(error.failureKind ?? _mapFailure(error.outcome), code: error.code);
+        throw InventorySubmissionException(
+          error.failureKind ?? _mapFailure(error.outcome),
+          code: error.code,
+          fieldErrors: error.fieldErrors,
+        );
       }
       return _enqueue(command);
     }

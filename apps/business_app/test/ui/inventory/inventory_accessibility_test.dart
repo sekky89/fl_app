@@ -1,5 +1,7 @@
 import 'package:design_system/design_system.dart';
+import 'package:clock/clock.dart';
 import 'package:fl_app/app.dart';
+import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
 import 'package:fl_app/core/feedback/user_feedback.dart';
@@ -107,6 +109,10 @@ void main() {
     tester,
   ) async {
     final session = FixtureImageRecognitionSession();
+    final capturedResults = <RecognitionResult>[];
+    final resultSubscription = session.results.listen(capturedResults.add);
+    addTearDown(resultSubscription.cancel);
+    final capturedAt = DateTime.utc(2026, 7, 20, 10, 45);
     final audio = _RecordingAudioFeedbackService();
     final haptic = _RecordingHapticFeedbackService();
     await _pumpApp(
@@ -115,6 +121,7 @@ void main() {
       recognitionSession: session,
       audioFeedback: audio,
       hapticFeedback: haptic,
+      clock: Clock.fixed(capturedAt),
     );
     await _login(tester);
 
@@ -136,6 +143,7 @@ void main() {
     expect(find.text('The scanned item was added.'), findsOneWidget);
     expect(audio.cues, [AudioFeedbackCue.scanAccepted]);
     expect(haptic.cues, [HapticFeedbackCue.scanAccepted]);
+    expect(capturedResults.single.capturedAt, capturedAt);
 
     await tester.tap(replay);
     await tester.pump();
@@ -173,6 +181,7 @@ Future<void> _pumpApp(
   FixtureImageRecognitionSession? recognitionSession,
   AudioFeedbackService? audioFeedback,
   HapticFeedbackService? hapticFeedback,
+  Clock? clock,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -183,6 +192,7 @@ Future<void> _pumpApp(
           inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => recognitionSession),
         if (audioFeedback != null) audioFeedbackServiceProvider.overrideWithValue(audioFeedback),
         if (hapticFeedback != null) hapticFeedbackServiceProvider.overrideWithValue(hapticFeedback),
+        if (clock != null) appClockProvider.overrideWithValue(clock),
       ],
       child: const App(),
     ),

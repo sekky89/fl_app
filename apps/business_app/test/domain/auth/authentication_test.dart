@@ -36,7 +36,7 @@ final class _FakeAuthenticationService implements AuthenticationService, AccessT
 
   @override
   Future<AuthenticationSignedIn> signIn() async {
-    final next = AuthenticationSignedIn(const AuthenticatedUser(userId: 'user-1', displayName: 'Test User'));
+    const next = AuthenticationSignedIn(AuthenticatedUser(userId: 'user-1', displayName: 'Test User'));
     _state = next;
     _states.add(next);
     return next;

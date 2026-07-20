@@ -2,10 +2,9 @@ import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/data/session/session_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_configuration_validator.dart';
+import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
-
-import 'validation_lab_providers.dart';
 
 final sessionRepositoryProvider = Provider<SessionRepository>((ref) => const FakeSessionRepository());
 final uuidProvider = Provider<Uuid>((ref) => const Uuid());

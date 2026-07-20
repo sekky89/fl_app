@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -17,7 +19,7 @@ class _StartupScreenState extends ConsumerState<StartupScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(ref.read(sessionControllerProvider.notifier).bootstrap);
+    unawaited(Future<void>.microtask(ref.read(sessionControllerProvider.notifier).bootstrap));
   }
 
   @override
@@ -46,8 +48,10 @@ class _LoginSessionHostState extends ConsumerState<_LoginSessionHost> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-      () => ref.read(outboxSessionSyncViewModelProvider(widget.configuration.currentUser.userId).notifier).start(),
+    unawaited(
+      Future<void>.microtask(
+        () => ref.read(outboxSessionSyncViewModelProvider(widget.configuration.currentUser.userId).notifier).start(),
+      ),
     );
   }
 

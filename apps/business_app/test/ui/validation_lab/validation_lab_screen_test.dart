@@ -69,6 +69,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('selects the strict mock API source and exposes an editable session base URL', (tester) async {
+    final container = ProviderContainer.test();
+    await tester.pumpWidget(_testApp(container));
+
+    await tester.tap(find.text('Strict mock API'));
+    await tester.pump();
+
+    final baseUrl = find.bySemanticsIdentifier(ValidationLabAutomationIds.workflowApiBaseUrl.value);
+    expect(baseUrl, findsOneWidget);
+    await tester.enterText(baseUrl, 'http://192.0.2.20:8080');
+
+    final state = container.read(validationLabControllerProvider);
+    expect(state.pendingDataSource, InventoryDataSource.mockApi);
+    expect(state.pendingApiBaseUrl, 'http://192.0.2.20:8080');
+    expect(state.activeDataSource, InventoryDataSource.fixture);
+    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.pending.value), findsOneWidget);
+  });
+
   testWidgets('selects a typed send failure fixture without activating it immediately', (tester) async {
     final container = ProviderContainer.test();
     await tester.pumpWidget(
@@ -235,6 +253,8 @@ final class _ImmediateApiProbeRunner implements ApiPerformanceProbeRunner {
     return const ApiPerformanceProbeResult(
       itemCount: 5000,
       responseBodyBytes: 1200000,
+      responseTransformInputBytes: 1200000,
+      backgroundIsolateExpected: true,
       total: Duration(milliseconds: 25),
       httpTotal: Duration(milliseconds: 22),
       asynchronousWaitApproximation: Duration(milliseconds: 7),

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'outbox_sender.dart';
+import 'package:fl_app/domain/outbox/outbox_sender.dart';
 
 final class OutboxRetryPolicy {
   OutboxRetryPolicy({

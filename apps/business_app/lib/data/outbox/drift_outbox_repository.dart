@@ -1,12 +1,11 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:fl_app/data/outbox/outbox_database.dart';
+import 'package:fl_app/data/outbox/outbox_status_mapping.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
-
-import 'outbox_database.dart';
-import 'outbox_status_mapping.dart';
 
 final class DriftOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
   const DriftOutboxRepository(this._database, {this.capacity = const OutboxCapacity()});

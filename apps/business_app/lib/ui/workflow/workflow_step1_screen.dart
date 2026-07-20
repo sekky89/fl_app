@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/core/app_page_frame.dart';
@@ -9,8 +12,6 @@ import 'package:fl_app/ui/workflow/view_models/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../app/providers/session_providers.dart';
 
 class WorkflowStep1Screen extends ConsumerStatefulWidget {
   const WorkflowStep1Screen({required this.workflowId, required this.flowInstanceId, super.key});
@@ -26,9 +27,13 @@ class _WorkflowStep1ScreenState extends ConsumerState<WorkflowStep1Screen> {
   @override
   void initState() {
     super.initState();
-    Future<void>.microtask(() {
-      if (mounted) ref.read(inventoryViewModelProvider(widget.flowInstanceId.value).notifier).loadShelves();
-    });
+    unawaited(
+      Future<void>.microtask(() {
+        if (mounted) {
+          unawaited(ref.read(inventoryViewModelProvider(widget.flowInstanceId.value).notifier).loadShelves());
+        }
+      }),
+    );
   }
 
   @override
@@ -47,7 +52,7 @@ class _WorkflowStep1ScreenState extends ConsumerState<WorkflowStep1Screen> {
       InventoryPhase.loadFailure => AppPageFailure(
         title: l10n.loadError,
         retryLabel: l10n.retry,
-        onRetry: ref.read(provider.notifier).loadShelves,
+        onRetry: () => unawaited(ref.read(provider.notifier).loadShelves()),
         automationId: FeedbackAutomationIds.error.value,
       ),
       _ => AppPageReady(

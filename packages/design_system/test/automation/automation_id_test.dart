@@ -43,6 +43,8 @@ void main() {
         'outbox-lab.discard',
         'outbox-lab.loading',
         'outbox-lab.error',
+        'validation-lab.data-source',
+        'validation-lab.workflow-api-base-url',
         'validation-lab.data-profile',
         'validation-lab.data-summary',
         'validation-lab.send-outcome',

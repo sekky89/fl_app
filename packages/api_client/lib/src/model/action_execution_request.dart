@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:api_client/src/model/action_input.dart';
 import 'package:api_client/src/model/action_target.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -17,7 +16,6 @@ part 'action_execution_request.g.dart';
 /// * [clientOperationId]
 /// * [step1ItemId]
 /// * [targets]
-/// * [inputs]
 @BuiltValue()
 abstract class ActionExecutionRequest implements Built<ActionExecutionRequest, ActionExecutionRequestBuilder> {
   @BuiltValueField(wireName: r'clientOperationId')
@@ -28,9 +26,6 @@ abstract class ActionExecutionRequest implements Built<ActionExecutionRequest, A
 
   @BuiltValueField(wireName: r'targets')
   BuiltList<ActionTarget> get targets;
-
-  @BuiltValueField(wireName: r'inputs')
-  BuiltList<ActionInput> get inputs;
 
   ActionExecutionRequest._();
 
@@ -61,8 +56,6 @@ class _$ActionExecutionRequestSerializer implements PrimitiveSerializer<ActionEx
     yield serializers.serialize(object.step1ItemId, specifiedType: const FullType(String));
     yield r'targets';
     yield serializers.serialize(object.targets, specifiedType: const FullType(BuiltList, [FullType(ActionTarget)]));
-    yield r'inputs';
-    yield serializers.serialize(object.inputs, specifiedType: const FullType(BuiltList, [FullType(ActionInput)]));
   }
 
   @override
@@ -99,12 +92,6 @@ class _$ActionExecutionRequestSerializer implements PrimitiveSerializer<ActionEx
               serializers.deserialize(value, specifiedType: const FullType(BuiltList, [FullType(ActionTarget)]))
                   as BuiltList<ActionTarget>;
           result.targets.replace(valueDes);
-          break;
-        case r'inputs':
-          final valueDes =
-              serializers.deserialize(value, specifiedType: const FullType(BuiltList, [FullType(ActionInput)]))
-                  as BuiltList<ActionInput>;
-          result.inputs.replace(valueDes);
           break;
         default:
           unhandled.add(key);

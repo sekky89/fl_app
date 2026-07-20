@@ -44,9 +44,41 @@ void main() {
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('logout remains in the current session when pending updates cannot be discarded', (tester) async {
+    tester.platformDispatcher.localeTestValue = const Locale('en', 'US');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+    final service = _PendingOutboxService(discardError: StateError('database unavailable'));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Sign out'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.dialogConfirm.value));
+    await tester.pumpAndSettle();
+
+    expect(service.discardCalls, 1);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsNothing);
+    expect(find.text('The unsent updates could not be checked or discarded.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 final class _PendingOutboxService implements OutboxSessionSyncService {
+  _PendingOutboxService({this.discardError});
+
+  final Object? discardError;
   int discardCalls = 0;
 
   @override
@@ -61,6 +93,7 @@ final class _PendingOutboxService implements OutboxSessionSyncService {
   @override
   Future<int> discardPending() async {
     discardCalls++;
+    if (discardError case final error?) throw error;
     return 2;
   }
 

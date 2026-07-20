@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 enum OutboxOperationState { pending, sending, failed, cancelled }
 
 enum OutboxFailureClassification { retryable, permanent, retryExhausted }
@@ -7,7 +5,6 @@ enum OutboxFailureClassification { retryable, permanent, retryExhausted }
 /// Transport-independent cause retained for user-visible failure recovery.
 enum OutboxFailureCause { transient, pessimisticLock, dataConflict, permanent, localPersistence, unknown }
 
-@immutable
 final class OutboxOperation {
   const OutboxOperation({
     required this.operationId,

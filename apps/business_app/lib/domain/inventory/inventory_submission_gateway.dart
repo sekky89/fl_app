@@ -1,4 +1,4 @@
-import 'inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_models.dart';
 
 /// Stable business command shared by immediate API execution and outbox replay.
 final class InventorySubmissionCommand {
@@ -60,17 +60,40 @@ enum InventorySubmissionFailureKind {
   unauthorized,
   forbidden,
   conflict,
+  cancelled,
+  timeout,
+  connection,
+  rateLimited,
+  serviceUnavailable,
   incompatibleContract,
   outboxCapacityExceeded,
   localPersistence,
   unknown,
 }
 
+/// Server-side field validation normalized independently of generated API types.
+final class InventorySubmissionFieldError {
+  InventorySubmissionFieldError({
+    this.targetItemId,
+    required this.fieldId,
+    required this.code,
+    Map<String, String> parameters = const {},
+  }) : parameters = Map.unmodifiable(parameters);
+
+  /// Target line when the server can attribute the validation failure precisely.
+  /// Null represents a request-wide field failure.
+  final String? targetItemId;
+  final String fieldId;
+  final String code;
+  final Map<String, String> parameters;
+}
+
 final class InventorySubmissionException implements Exception {
-  const InventorySubmissionException(this.kind, {this.code});
+  const InventorySubmissionException(this.kind, {this.code, this.fieldErrors = const []});
 
   final InventorySubmissionFailureKind kind;
   final String? code;
+  final List<InventorySubmissionFieldError> fieldErrors;
 }
 
 /// Repository boundary deciding between immediate execution and durable queueing.

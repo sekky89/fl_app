@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
+import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
-
-import 'auth0_client.dart';
 
 /// Normalizes Auth0 lifecycle and credentials into the app authentication contract.
 final class Auth0AuthenticationService implements AuthenticationService, AccessTokenProvider {

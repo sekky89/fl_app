@@ -1,9 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/app_overlay_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import 'app_overlay_controller.dart';
 
 class AppOverlayHost extends ConsumerWidget {
   const AppOverlayHost({required this.child, super.key});

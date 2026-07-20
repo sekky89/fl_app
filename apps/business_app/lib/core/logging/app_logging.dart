@@ -164,7 +164,7 @@ class AppLogging {
     : logger = TalkerAppLogger(talker),
       providerObserver = TalkerRiverpodObserver(
         talker: talker,
-        settings: TalkerRiverpodLoggerSettings(
+        settings: const TalkerRiverpodLoggerSettings(
           enabled: !kReleaseMode,
           printProviderAdded: true,
           printProviderUpdated: true,

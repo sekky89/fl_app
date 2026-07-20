@@ -63,13 +63,21 @@ abstract final class OutboxLabAutomationIds {
 }
 
 abstract final class ValidationLabAutomationIds {
+  static const dataSource = AutomationId._('validation-lab.data-source');
+  static const workflowApiBaseUrl = AutomationId._(
+    'validation-lab.workflow-api-base-url',
+  );
   static const dataProfile = AutomationId._('validation-lab.data-profile');
   static const dataSummary = AutomationId._('validation-lab.data-summary');
   static const sendOutcome = AutomationId._('validation-lab.send-outcome');
   static const pending = AutomationId._('validation-lab.pending');
-  static const feedbackFixture = AutomationId._('validation-lab.feedback.fixture');
+  static const feedbackFixture = AutomationId._(
+    'validation-lab.feedback.fixture',
+  );
   static const feedbackRun = AutomationId._('validation-lab.feedback.run');
-  static const feedbackStatus = AutomationId._('validation-lab.feedback.status');
+  static const feedbackStatus = AutomationId._(
+    'validation-lab.feedback.status',
+  );
   static const apiBaseUrl = AutomationId._('validation-lab.api.base-url');
   static const apiPayload = AutomationId._('validation-lab.api.payload');
   static const apiGzip = AutomationId._('validation-lab.api.gzip');
@@ -159,6 +167,8 @@ abstract final class AutomationIds {
     OutboxLabAutomationIds.discard,
     OutboxLabAutomationIds.loading,
     OutboxLabAutomationIds.error,
+    ValidationLabAutomationIds.dataSource,
+    ValidationLabAutomationIds.workflowApiBaseUrl,
     ValidationLabAutomationIds.dataProfile,
     ValidationLabAutomationIds.dataSummary,
     ValidationLabAutomationIds.sendOutcome,

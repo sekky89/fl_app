@@ -8,10 +8,10 @@ import 'package:fl_app/domain/outbox/outbox_operation_codec.dart';
 final class InventorySubmissionCommandCodec implements OutboxOperationCodec<InventorySubmissionCommand> {
   const InventorySubmissionCommandCodec();
 
-  static const _schemaVersion = 1;
+  static const _schemaVersion = 2;
 
   @override
-  String get operationType => 'inventory.submission.v1';
+  String get operationType => 'inventory.submission.v2';
 
   @override
   OutboxOperation encode(InventorySubmissionCommand command) => OutboxOperation(
@@ -25,7 +25,8 @@ final class InventorySubmissionCommandCodec implements OutboxOperationCodec<Inve
       'actionContractVersion': command.actionContractVersion,
       'shelfId': command.request.shelfId,
       'lines': [
-        for (final line in command.request.lines) {'productId': line.productId, 'quantity': line.quantity},
+        for (final line in command.request.lines)
+          {'productId': line.productId, 'expectedVersion': line.expectedVersion, 'quantity': line.quantity},
       ],
     }),
     configVersion: command.configurationVersion,
@@ -50,7 +51,11 @@ final class InventorySubmissionCommandCodec implements OutboxOperationCodec<Inve
       final lines = (payload['lines'] as List<Object?>)
           .map((value) {
             final line = value as Map<String, Object?>;
-            return InventorySubmissionLine(productId: line['productId']! as String, quantity: line['quantity']! as int);
+            return InventorySubmissionLine(
+              productId: line['productId']! as String,
+              expectedVersion: line['expectedVersion']! as String,
+              quantity: line['quantity']! as int,
+            );
           })
           .toList(growable: false);
       return InventorySubmissionCommand(

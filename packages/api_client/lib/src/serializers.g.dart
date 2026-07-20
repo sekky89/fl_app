@@ -52,16 +52,16 @@ Serializers _$serializers =
             () => ListBuilder<ActionFieldDefinition>(),
           )
           ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(ActionInput)]),
+            () => ListBuilder<ActionInput>(),
+          )
+          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ActionItemResult)]),
             () => ListBuilder<ActionItemResult>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ActionTarget)]),
             () => ListBuilder<ActionTarget>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, const [const FullType(ActionInput)]),
-            () => ListBuilder<ActionInput>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(DisplayValue)]),

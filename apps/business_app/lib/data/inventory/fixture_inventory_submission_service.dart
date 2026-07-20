@@ -34,6 +34,19 @@ final class FixtureInventorySubmissionService implements InventoryRemoteSubmissi
           failureKind: InventorySubmissionFailureKind.conflict,
           code: 'fixture.conflict',
         );
+      case SendOutcomeFixture.serverValidation:
+        throw InventoryRemoteSubmissionException(
+          outcome: OutboxSendOutcome.permanentFailure,
+          failureKind: InventorySubmissionFailureKind.invalidRequest,
+          code: 'validation.failed',
+          fieldErrors: [
+            InventorySubmissionFieldError(
+              fieldId: 'quantity',
+              code: 'quantity.out_of_range',
+              parameters: {'maximum': '999'},
+            ),
+          ],
+        );
     }
   }
 }

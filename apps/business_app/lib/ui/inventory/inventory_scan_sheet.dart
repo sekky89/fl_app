@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
 import 'package:fl_app/core/feedback/user_feedback.dart';
 import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
@@ -161,7 +162,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
         session.emitResult(
           RecognitionResult(
             id: _eventId,
-            capturedAt: DateTime.now().toUtc(),
+            capturedAt: ref.read(appClockProvider).now().toUtc(),
             values: [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: widget.productCode)],
           ),
           runToken: token,

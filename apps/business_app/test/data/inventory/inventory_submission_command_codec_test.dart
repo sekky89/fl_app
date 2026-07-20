@@ -24,7 +24,9 @@ void main() {
     expect(decoded.actionId, command.actionId);
     expect(decoded.actionContractVersion, command.actionContractVersion);
     expect(decoded.request.shelfId, command.request.shelfId);
-    expect(decoded.request.lines.map((line) => (line.productId, line.quantity)), [('product-1', 3)]);
+    expect(decoded.request.lines.map((line) => (line.productId, line.expectedVersion, line.quantity)), [
+      ('product-1', 'v1', 3),
+    ]);
   });
 
   test('rejects an incompatible payload schema', () {
@@ -45,7 +47,7 @@ InventorySubmissionCommand _command() => InventorySubmissionCommand(
   request: InventorySubmissionRequest(
     operationId: 'operation-1',
     shelfId: 'shelf-1',
-    lines: [const InventorySubmissionLine(productId: 'product-1', quantity: 3)],
+    lines: [const InventorySubmissionLine(productId: 'product-1', expectedVersion: 'v1', quantity: 3)],
   ),
   userId: 'user-1',
   workflowId: 'inventory',

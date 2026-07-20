@@ -154,6 +154,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryQuantityNegative => 'Quantity cannot be negative.';
 
   @override
+  String get inventoryServerQuantityRejected =>
+      'The server rejected a quantity. Review the first quantity and submit again.';
+
+  @override
   String get inventoryReviewTitle => 'Review inventory count';
 
   @override
@@ -203,6 +207,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationLabDataProfile => 'Inventory data volume';
 
   @override
+  String get validationLabDataSource => 'Inventory data source';
+
+  @override
+  String get validationLabDataSourceFixture => 'In-process fixture';
+
+  @override
+  String get validationLabDataSourceMockApi => 'Strict mock API';
+
+  @override
+  String get validationLabWorkflowApiBaseUrl => 'Workflow mock API base URL';
+
+  @override
   String get validationLabProfileSmall => 'Small';
 
   @override
@@ -233,6 +249,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationLabSendDataConflict => 'Permanent data conflict';
+
+  @override
+  String get validationLabSendServerValidation => 'Server quantity validation';
 
   @override
   String get validationLabPendingNotice => 'This selection will be applied after logout and the next login.';

@@ -17,8 +17,49 @@ void main() {
       expect(request.step1ItemId, 'arrival-20260720-001');
       expect(request.targets.single.itemId, 'line-001');
       expect(request.targets.single.expectedVersion, 'v5');
-      expect(request.inputs, isEmpty);
+      expect(request.targets.single.inputs.single.fieldId, 'quantity');
+      expect(request.targets.single.inputs.single.value.oneOf.value, 3);
       expect(standardSerializers.serializeWith(ActionExecutionRequest.serializer, request), fixture);
+    });
+
+    test('represents an atomic action request containing more than 500 targets', () {
+      final fixture = <String, Object?>{
+        'clientOperationId': '01901901-9019-7019-8019-019019019019',
+        'step1ItemId': 'arrival-20260720-001',
+        'targets': [
+          for (var index = 0; index < 501; index++)
+            {
+              'itemId': 'line-${index + 1}',
+              'expectedVersion': 'v1',
+              'inputs': [
+                {'fieldId': 'quantity', 'value': index + 1},
+              ],
+            },
+        ],
+      };
+
+      final request = standardSerializers.deserializeWith(ActionExecutionRequest.serializer, fixture);
+
+      expect(request, isNotNull);
+      expect(request!.targets, hasLength(501));
+      expect(request.targets.last.itemId, 'line-501');
+    });
+
+    test('round-trips a target-specific validation error', () {
+      final fixture = <String, Object?>{
+        'targetItemId': 'line-501',
+        'fieldId': 'quantity',
+        'code': 'quantity.out_of_range',
+        'parameters': [
+          {'name': 'maximum', 'value': '999'},
+        ],
+      };
+
+      final fieldError = standardSerializers.deserializeWith(FieldError.serializer, fixture);
+
+      expect(fieldError, isNotNull);
+      expect(fieldError!.targetItemId, 'line-501');
+      expect(standardSerializers.serializeWith(FieldError.serializer, fieldError), fixture);
     });
 
     test('round-trips an immediate action result', () {

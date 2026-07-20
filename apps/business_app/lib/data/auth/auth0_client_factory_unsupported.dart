@@ -1,5 +1,5 @@
-import 'auth0_client.dart';
-import 'auth0_configuration.dart';
+import 'package:fl_app/data/auth/auth0_client.dart';
+import 'package:fl_app/data/auth/auth0_configuration.dart';
 
 Auth0Client createPlatformAuth0Client(Auth0Configuration configuration) => const _UnsupportedAuth0Client();
 
