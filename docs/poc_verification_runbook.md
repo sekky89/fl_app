@@ -2,7 +2,7 @@
 
 ## 目的
 
-`concept_validation_app_proposal.md`の合格条件を、継続実行できる自動検証、任意deviceで行うintegration検証、
+`docs/concept_validation_app_proposal.md`の合格条件を、継続実行できる自動検証、任意deviceで行うintegration検証、
 実機計測の3層に分ける。テスト件数の存在ではなく、どの振る舞いをどの入口で確認するかを固定する。
 
 ## Host-independent gate

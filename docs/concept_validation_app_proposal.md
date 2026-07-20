@@ -414,7 +414,7 @@ widget testを品質ゲートとし、native UIが関与する部分だけPatrol
 - provider lifecycle、routing、form、outboxの自動test
 - Semantics identifier catalogと主要画面のautomation contract
 - iOS音声開始、scanner／audio／Haptic同時実行の計測結果
-- 検証結果から更新した`concept.md`および必要なADR
+- 検証結果から更新した`docs/concept.md`および必要なADR
 
 ## 14. 推奨する最初のマイルストーン
 

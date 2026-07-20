@@ -80,4 +80,4 @@ PatrolのSwift module問題で停止したため、App Hang／frame jank／nativ
 4. Auth0実adapter、Crashlytics adapter、release telemetry正規化を接続する。
 5. camera lifecycle／permission／background復帰をstub contractとPatrol scenarioへ追加する。
 
-未完了項目の詳細とチェック状態は`implementation_verification_backlog.md`を参照する。
+未完了項目の詳細とチェック状態は[実装・検証バックログ](../implementation_verification_backlog.md)を参照する。

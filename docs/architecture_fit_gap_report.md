@@ -2,7 +2,7 @@
 
 ## 目的
 
-`concept.md`の方針を、2026年7月時点の以下の基準と比較する。
+`docs/concept.md`の方針を、2026年7月時点の以下の基準と比較する。
 
 1. Flutter／Dart公式のArchitecture Guide、推奨事項、testing、performance、accessibility、Pub workspace、SwiftPM
 2. 採用ライブラリ自身の公式方針、特にRiverpodとgo_router
@@ -12,9 +12,9 @@
 
 ## 総評
 
-`concept.md`はFlutter公式の推奨アーキテクチャと高い水準で整合している。特にMVVM、UI／data分離、Repository／Service、必要時だけのUseCase、`ui/core`、immutable state、go_router、Freezed、unit／widget／integration testの組み合わせは公式推奨に近い。
+`docs/concept.md`はFlutter公式の推奨アーキテクチャと高い水準で整合している。特にMVVM、UI／data分離、Repository／Service、必要時だけのUseCase、`ui/core`、immutable state、go_router、Freezed、unit／widget／integration testの組み合わせは公式推奨に近い。
 
-初回分析では、実装前に修正した方がよい以下のgapを検出した。必須修正と推奨追記はすべて`concept.md`へ反映済みであり、以降の各節は検出理由と採用した解決策を記録する。
+初回分析では、実装前に修正した方がよい以下のgapを検出した。必須修正と推奨追記はすべて`docs/concept.md`へ反映済みであり、以降の各節は検出理由と採用した解決策を記録する。
 
 1. nested `ProviderScope`を状態の寿命管理へ広く使う方針は、Riverpodの現在の推奨よりscope依存が強い。
 2. 単方向データフロー、ViewとViewModelの対応、Repositoryがsource of truthであることは記載済みだが、更新経路の禁止規則が明示されていない。
@@ -234,11 +234,11 @@ plugin選定条件はあるが、継続更新の仕組みが不足している�
 
 ### 6. Architecture Decision Record（対応済み）
 
-dynamic routing、Riverpod scope、debug secret logging、outbox、SwiftPM only、OTA後付けは一般的なdefaultから外れる判断を含む。`concept.md`だけでなく、小さなADRへ「背景、選択、却下案、影響、再評価条件」を残すと、将来の変更理由を追跡しやすい。
+dynamic routing、Riverpod scope、debug secret logging、outbox、SwiftPM only、OTA後付けは一般的なdefaultから外れる判断を含む。`docs/concept.md`だけでなく、小さなADRへ「背景、選択、却下案、影響、再評価条件」を残すと、将来の変更理由を追跡しやすい。
 
-## `concept.md`への反映結果
+## `docs/concept.md`への反映結果
 
-以下は2026年7月19日に`concept.md`へ反映済みである。
+以下は2026年7月19日に`docs/concept.md`へ反映済みである。
 
 ### 必須修正
 

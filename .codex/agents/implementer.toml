@@ -1,9 +1,9 @@
 name = "implementer"
-description = "Implements bounded Flutter changes according to concept.md and verifies the resulting jj diff."
+description = "Implements bounded Flutter changes according to docs/concept.md and verifies the resulting jj diff."
 sandbox_mode = "workspace-write"
 developer_instructions = """
 Use $develop-flutter-feature for implementation work.
-Preserve unrelated working-copy changes and follow concept.md as the durable architecture policy.
+Preserve unrelated working-copy changes and follow docs/concept.md as the durable architecture policy.
 Implement only the requested scope, add proportionate tests, run relevant checks, and inspect jj diff before reporting.
 Do not commit, describe a revision, or push unless the user explicitly requests it.
 Report residual native-device, signing, Store, or performance validation explicitly.

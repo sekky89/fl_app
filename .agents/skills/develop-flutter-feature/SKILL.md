@@ -1,6 +1,6 @@
 ---
 name: develop-flutter-feature
-description: Implement or refactor Flutter and Dart code in this repository according to concept.md. Use for feature work, bug fixes, dependency integration, state-management changes, routing, persistence, platform adapters, tests, and tooling changes where architecture and lifecycle decisions cannot be guaranteed by lint alone.
+description: Implement or refactor Flutter and Dart code in this repository according to docs/concept.md. Use for feature work, bug fixes, dependency integration, state-management changes, routing, persistence, platform adapters, tests, and tooling changes where architecture and lifecycle decisions cannot be guaranteed by lint alone.
 ---
 
 # Develop Flutter Feature
@@ -8,9 +8,9 @@ description: Implement or refactor Flutter and Dart code in this repository acco
 ## Establish the contract
 
 1. Inspect `jj status` and `jj diff` and preserve unrelated working-copy changes.
-2. Use `AGENTS.md` for a localized change that does not create or alter an architecture decision. Otherwise, list the `concept.md` headings and read up to three relevant second-level sections first; expand only when the implementation evidence requires it.
+2. Use `AGENTS.md` for a localized change that does not create or alter an architecture decision. Otherwise, list the `docs/concept.md` headings and read up to three relevant second-level sections first; expand only when the implementation evidence requires it.
 3. Identify the affected ownership boundary, state lifetime, failure modes, platform differences, and observable test contract before editing.
-4. Read all of `concept.md` only for an explicitly document-wide task. If the request changes a durable decision, update the affected section and an ADR together. Do not silently diverge from the concept.
+4. Read all of `docs/concept.md` only for an explicitly document-wide task. If the request changes a durable decision, update the affected section and an ADR together. Do not silently diverge from the concept.
 5. Label user requirements, repository evidence, and working assumptions separately. If an unstated domain assumption would determine public names, API shapes, routes, or persistence, keep the first implementation neutral or confirm it before making it durable.
 
 ## Make the change

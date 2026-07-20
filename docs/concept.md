@@ -569,7 +569,7 @@ Native Launch Screen（flutter_native_splash）
 - Flutter、Riverpod、go_router、Drift、認証、画像認識、audio、OTA等の基盤dependencyを更新した場合は、関連するarchitecture contract test、Web build、対象native buildを実行する。
 - Riverpod本体、`flutter_riverpod`、`riverpod_annotation`、`riverpod_generator`、`riverpod_lint`等、互換versionを揃える必要があるpackage群は個別更新せず、一組としてdependency解決とcode generationを検証する。
 - dynamic routing、Provider lifecycle、debugでのsecret logging、outbox、SwiftPM only、OTA後付け等、一般的なdefaultから外れる重要判断は小さなArchitecture Decision Record（ADR）へ残す。
-- ADRには背景、採用案、却下案、影響、検証方法、再評価条件を記載する。`concept.md`は現在の全体方針、ADRは判断理由と変更履歴を担い、内容が変わった場合は双方を同じ変更で更新する。
+- ADRには背景、採用案、却下案、影響、検証方法、再評価条件を記載する。`docs/concept.md`は現在の全体方針、ADRは判断理由と変更履歴を担い、内容が変わった場合は双方を同じ変更で更新する。
 
 ## Web とプラットフォーム依存
 

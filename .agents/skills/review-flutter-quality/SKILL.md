@@ -8,9 +8,9 @@ description: Review test strategy and runtime quality for changes in this Flutte
 ## Review procedure
 
 1. Inspect the requested behavior or diff.
-2. Use `AGENTS.md` first. If detailed criteria are necessary, list the `concept.md` headings and read only the matching quality plus affected feature or platform sections, starting with at most three second-level sections.
+2. Use `AGENTS.md` first. If detailed criteria are necessary, list the `docs/concept.md` headings and read only the matching quality plus affected feature or platform sections, starting with at most three second-level sections.
 3. Map each material behavior and failure mode to the lowest-cost test layer that can actually prove it.
-4. Read all of `concept.md` only when the user explicitly requests a document-wide quality audit. Separate continuously automated checks, change-time checks, and real-device or measured validation.
+4. Read all of `docs/concept.md` only when the user explicitly requests a document-wide quality audit. Separate continuously automated checks, change-time checks, and real-device or measured validation.
 
 ## Quality checklist
 

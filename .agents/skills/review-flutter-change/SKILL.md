@@ -8,10 +8,10 @@ description: Review a concrete jj diff, working copy, revision, pull request, or
 ## Review procedure
 
 1. Read the request and inspect `jj status` and the requested `jj diff` or revision.
-2. Use the summarized guidance in `AGENTS.md` first. If a finding depends on detailed policy, list the `concept.md` headings and read only the bounded section that governs the changed behavior; start with at most three second-level sections.
+2. Use the summarized guidance in `AGENTS.md` first. If a finding depends on detailed policy, list the `docs/concept.md` headings and read only the bounded section that governs the changed behavior; start with at most three second-level sections.
 3. Trace changed public behavior through callers, consumers, disposal paths, errors, and tests. Do not review the diff in isolation when adjacent code determines correctness.
 4. Treat current analyzer and test output as evidence, not as the manual review result.
-5. Do not read all of `concept.md` unless the review explicitly covers the entire concept. Do not modify files unless the user changes the request from review to implementation.
+5. Do not read all of `docs/concept.md` unless the review explicitly covers the entire concept. Do not modify files unless the user changes the request from review to implementation.
 
 ## Semantic checklist
 

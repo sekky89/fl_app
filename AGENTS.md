@@ -2,12 +2,12 @@
 
 ## Sources of truth
 
-- Treat `concept.md` as the current architecture and product-engineering policy.
+- Treat `docs/concept.md` as the current architecture and product-engineering policy.
 - Use this file's summarized policies for routine, localized changes that do not introduce or alter an architecture decision.
-- Consult `concept.md` only when the task changes or depends on a detailed policy, the summarized guidance is ambiguous, or the user requests concept-level analysis.
-- Before reading `concept.md`, list its headings with `rg -n '^#{2,3} ' concept.md`, then read only the relevant bounded ranges. Start with at most three second-level sections and expand incrementally only when evidence shows another section is required.
-- Do not load all of `concept.md` by default. Full-document reading is appropriate only when the user explicitly requests a document-wide review, rewrite, consistency audit, or another task whose stated scope spans the whole concept.
-- A current user instruction wins over repository guidance. When it changes a durable architecture decision, update `concept.md` and add or update an ADR in the same change.
+- Consult `docs/concept.md` only when the task changes or depends on a detailed policy, the summarized guidance is ambiguous, or the user requests concept-level analysis.
+- Before reading `docs/concept.md`, list its headings with `rg -n '^#{2,3} ' docs/concept.md`, then read only the relevant bounded ranges. Start with at most three second-level sections and expand incrementally only when evidence shows another section is required.
+- Do not load all of `docs/concept.md` by default. Full-document reading is appropriate only when the user explicitly requests a document-wide review, rewrite, consistency audit, or another task whose stated scope spans the whole concept.
+- A current user instruction wins over repository guidance. When it changes a durable architecture decision, update `docs/concept.md` and add or update an ADR in the same change.
 
 ## Working contract
 
