@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
@@ -22,6 +22,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
     await tester.pumpAndSettle();
 
@@ -59,6 +60,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
     await tester.pumpAndSettle();
 

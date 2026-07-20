@@ -11,8 +11,6 @@ void main() {
 
   test('orders and limits due pending operations consistently with Drift', () async {
     final now = DateTime.utc(2026, 1, 1, 12);
-    await repository.enqueue(operation(operationId: 'operation-b', idempotencyKey: 'key-b', createdAt: now));
-    await repository.enqueue(operation(operationId: 'operation-a', idempotencyKey: 'key-a', createdAt: now));
     await repository.enqueue(
       operation(
         operationId: 'operation-later',
@@ -20,11 +18,14 @@ void main() {
         createdAt: now.add(const Duration(seconds: 1)),
       ),
     );
+    await repository.claimNextPending(userId: 'user-a', dueAt: now.add(const Duration(minutes: 2)));
     await repository.markForRetry(
       userId: 'user-a',
       operationId: 'operation-later',
       nextAttemptAt: now.add(const Duration(minutes: 1)),
     );
+    await repository.enqueue(operation(operationId: 'operation-b', idempotencyKey: 'key-b', createdAt: now));
+    await repository.enqueue(operation(operationId: 'operation-a', idempotencyKey: 'key-a', createdAt: now));
 
     final due = await repository.loadPending(userId: 'user-a', dueAt: now, limit: 2);
 
@@ -35,6 +36,7 @@ void main() {
   test('keeps retry and permanent failures observable until deletion', () async {
     final now = DateTime.utc(2026, 1, 1, 12);
     await repository.enqueue(operation(createdAt: now));
+    await repository.claimNextPending(userId: 'user-a', dueAt: now);
     await repository.markForRetry(
       userId: 'user-a',
       operationId: 'operation-1',
@@ -45,6 +47,7 @@ void main() {
     expect(retry.attempts, 1);
     expect(retry.failureClassification, OutboxFailureClassification.retryable);
 
+    await repository.claimNextPending(userId: 'user-a', dueAt: now.add(const Duration(minutes: 1)));
     await repository.markFailed(
       userId: 'user-a',
       operationId: 'operation-1',
@@ -127,6 +130,19 @@ void main() {
       ),
     );
     expect(await repository.countForUser('user-a'), 1);
+  });
+
+  test('claim makes sending observable and stale recovery restores pending', () async {
+    final now = DateTime.utc(2026, 1, 1, 12);
+    await repository.enqueue(operation(createdAt: now));
+
+    final claimed = await repository.claimNextPending(userId: 'user-a', dueAt: now);
+
+    expect(claimed?.state, OutboxOperationState.sending);
+    expect((await repository.watchStatus('user-a').first).isSynchronizing, isTrue);
+    expect(await repository.claimNextPending(userId: 'user-a', dueAt: now), isNull);
+    expect(await repository.recoverStaleSending(userId: 'user-a', staleBefore: now), 1);
+    expect((await repository.loadPending(userId: 'user-a')).single.attempts, 0);
   });
 }
 

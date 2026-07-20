@@ -1,0 +1,22 @@
+{
+  "artifactSchemaVersion": 1,
+  "sampleSchemaVersion": 3,
+  "capturedSampleCount": 2,
+  "profile": {
+    "runId": "android-emulator-heavy-100k",
+    "buildMode": "profile",
+    "deviceId": "emulator-5554",
+    "deviceName": "sdk-gphone16k-arm64",
+    "osVersion": "Android-17-API-37",
+    "refreshRateHz": "60",
+    "flavor": "measurement-fixture",
+    "revision": "xzlzrwnrmvyz@11488734+working-copy"
+  },
+  "summary": {
+    "schemaVersion": 3,
+    "sampleCount": 2,
+    "expectedSampleCount": 2,
+    "scenarioCount": 2,
+    "completed": true
+  }
+}

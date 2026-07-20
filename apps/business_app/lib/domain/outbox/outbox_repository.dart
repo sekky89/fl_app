@@ -36,6 +36,18 @@ abstract interface class OutboxRepository {
 
   Future<List<OutboxOperation>> loadPending({required String userId, DateTime? dueAt, int? limit});
 
+  /// Atomically moves the oldest due operation from pending to sending.
+  ///
+  /// A null result means another worker claimed the candidate or no due work
+  /// exists. Callers must send only the operation returned by this method.
+  Future<OutboxOperation?> claimNextPending({required String userId, required DateTime dueAt});
+
+  /// Returns abandoned sending operations to pending during session startup.
+  ///
+  /// Implementations only recover claims whose lease began at or before
+  /// [staleBefore]. The operation's completed-attempt count is unchanged.
+  Future<int> recoverStaleSending({required String userId, required DateTime staleBefore});
+
   Future<void> markForRetry({
     required String userId,
     required String operationId,

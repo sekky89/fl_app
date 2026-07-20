@@ -14,6 +14,7 @@ class OutboxEntries extends Table {
   IntColumn get attempts => integer().withDefault(const Constant(0))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get nextAttemptAt => dateTime().nullable()();
+  DateTimeColumn get sendingStartedAt => dateTime().nullable()();
   TextColumn get failureClassification => text().nullable()();
   TextColumn get failureCause => text().nullable()();
   TextColumn get failureCode => text().nullable()();
@@ -22,12 +23,20 @@ class OutboxEntries extends Table {
   Set<Column<Object>> get primaryKey => {operationId};
 }
 
-@DriftDatabase(tables: [OutboxEntries])
+class OutboxSyncStatuses extends Table {
+  TextColumn get userId => text()();
+  DateTimeColumn get lastCompletedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId};
+}
+
+@DriftDatabase(tables: [OutboxEntries, OutboxSyncStatuses])
 class OutboxDatabase extends _$OutboxDatabase {
   OutboxDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -36,6 +45,10 @@ class OutboxDatabase extends _$OutboxDatabase {
       if (from < 2) {
         await migrator.addColumn(outboxEntries, outboxEntries.failureCause);
         await migrator.addColumn(outboxEntries, outboxEntries.failureCode);
+      }
+      if (from < 3) {
+        await migrator.addColumn(outboxEntries, outboxEntries.sendingStartedAt);
+        await migrator.createTable(outboxSyncStatuses);
       }
     },
   );

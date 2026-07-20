@@ -94,776 +94,788 @@ abstract class AppLocalizations {
 
   /// No description provided for @appTitle.
   ///
-  /// In en, this message translates to:
+  /// In ja, this message translates to:
   /// **'FieldFlow'**
   String get appTitle;
 
   /// No description provided for @loginTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Welcome back'**
+  /// In ja, this message translates to:
+  /// **'おかえりなさい'**
   String get loginTitle;
 
   /// No description provided for @loginDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Sign in to load the workflows available to you.'**
+  /// In ja, this message translates to:
+  /// **'ログインすると利用可能な業務メニューを読み込みます。'**
   String get loginDescription;
 
   /// No description provided for @loginAction.
   ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
+  /// In ja, this message translates to:
+  /// **'ログイン'**
   String get loginAction;
 
   /// No description provided for @loadingSession.
   ///
-  /// In en, this message translates to:
-  /// **'Loading your workspace'**
+  /// In ja, this message translates to:
+  /// **'業務情報を読み込んでいます'**
   String get loadingSession;
 
   /// No description provided for @menuTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Work menu'**
+  /// In ja, this message translates to:
+  /// **'業務メニュー'**
   String get menuTitle;
 
   /// No description provided for @menuGreeting.
   ///
-  /// In en, this message translates to:
-  /// **'Hello, {name}'**
+  /// In ja, this message translates to:
+  /// **'こんにちは、{name}さん'**
   String menuGreeting(String name);
 
   /// No description provided for @menuDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Choose a workflow to begin.'**
+  /// In ja, this message translates to:
+  /// **'開始する業務を選択してください。'**
   String get menuDescription;
 
   /// No description provided for @logout.
   ///
-  /// In en, this message translates to:
-  /// **'Sign out'**
+  /// In ja, this message translates to:
+  /// **'ログアウト'**
   String get logout;
 
   /// No description provided for @retry.
   ///
-  /// In en, this message translates to:
-  /// **'Try again'**
+  /// In ja, this message translates to:
+  /// **'再試行'**
   String get retry;
 
   /// No description provided for @configurationError.
   ///
-  /// In en, this message translates to:
-  /// **'Could not load the work configuration.'**
+  /// In ja, this message translates to:
+  /// **'業務設定を読み込めませんでした。'**
   String get configurationError;
 
   /// No description provided for @stepOneCaption.
   ///
-  /// In en, this message translates to:
-  /// **'Step 1 of 2'**
+  /// In ja, this message translates to:
+  /// **'ステップ 1 / 2'**
   String get stepOneCaption;
 
   /// No description provided for @stepTwoCaption.
   ///
-  /// In en, this message translates to:
-  /// **'Step 2 of 2'**
+  /// In ja, this message translates to:
+  /// **'ステップ 2 / 2'**
   String get stepTwoCaption;
 
   /// No description provided for @itemsCount.
   ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  /// In ja, this message translates to:
+  /// **'{count}件'**
   String itemsCount(int count);
 
   /// No description provided for @emptyList.
   ///
-  /// In en, this message translates to:
-  /// **'There are no items to display.'**
+  /// In ja, this message translates to:
+  /// **'表示する項目がありません。'**
   String get emptyList;
 
   /// No description provided for @loadError.
   ///
-  /// In en, this message translates to:
-  /// **'The list could not be loaded.'**
+  /// In ja, this message translates to:
+  /// **'一覧を読み込めませんでした。'**
   String get loadError;
 
   /// No description provided for @selectedCount.
   ///
-  /// In en, this message translates to:
-  /// **'{count} selected'**
+  /// In ja, this message translates to:
+  /// **'{count}件選択中'**
   String selectedCount(int count);
 
   /// No description provided for @previewAction.
   ///
-  /// In en, this message translates to:
-  /// **'Preview action'**
+  /// In ja, this message translates to:
+  /// **'アクションを確認'**
   String get previewAction;
 
   /// No description provided for @previewMessage.
   ///
-  /// In en, this message translates to:
-  /// **'Action execution will be connected after its API contract is finalized.'**
+  /// In ja, this message translates to:
+  /// **'実行処理はAPI契約の確定後に接続します。'**
   String get previewMessage;
 
   /// No description provided for @workflowSummary.
   ///
-  /// In en, this message translates to:
-  /// **'Select shelf → Count items → Review and submit'**
+  /// In ja, this message translates to:
+  /// **'棚を選択 → 商品をカウント → 確認して送信'**
   String get workflowSummary;
 
   /// No description provided for @inventorySelectShelfTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Select a shelf'**
+  /// In ja, this message translates to:
+  /// **'棚を選択'**
   String get inventorySelectShelfTitle;
 
   /// No description provided for @inventorySelectShelfDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Choose the shelf you want to count.'**
+  /// In ja, this message translates to:
+  /// **'棚卸する棚を選択してください。'**
   String get inventorySelectShelfDescription;
 
   /// No description provided for @inventoryShelfLocations.
   ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 location} other{{count} locations}}'**
+  /// In ja, this message translates to:
+  /// **'{count}ロケーション'**
   String inventoryShelfLocations(int count);
 
   /// No description provided for @inventoryCountingTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Count items'**
+  /// In ja, this message translates to:
+  /// **'商品をカウント'**
   String get inventoryCountingTitle;
 
   /// No description provided for @inventoryCountingDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Scan an item or enter the counted quantity.'**
+  /// In ja, this message translates to:
+  /// **'商品をスキャンするか、実数量を入力してください。'**
   String get inventoryCountingDescription;
 
   /// No description provided for @inventoryExpectedQuantity.
   ///
-  /// In en, this message translates to:
-  /// **'Expected: {quantity} {unit}'**
+  /// In ja, this message translates to:
+  /// **'予定: {quantity} {unit}'**
   String inventoryExpectedQuantity(int quantity, String unit);
 
   /// No description provided for @inventoryCountedQuantity.
   ///
-  /// In en, this message translates to:
-  /// **'Counted quantity'**
+  /// In ja, this message translates to:
+  /// **'実数量'**
   String get inventoryCountedQuantity;
 
   /// No description provided for @inventorySimulateScan.
   ///
-  /// In en, this message translates to:
-  /// **'Simulate scan'**
+  /// In ja, this message translates to:
+  /// **'スキャンを再現'**
   String get inventorySimulateScan;
 
   /// No description provided for @inventoryScanTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Scan an item'**
+  /// In ja, this message translates to:
+  /// **'商品をスキャン'**
   String get inventoryScanTitle;
 
   /// No description provided for @inventoryScanFixtureDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Web preview: replay deterministic scan events to verify the recognition flow.'**
+  /// In ja, this message translates to:
+  /// **'Webプレビュー: 固定のスキャンイベントを再生して認識フローを確認できます。'**
   String get inventoryScanFixtureDescription;
 
   /// No description provided for @inventoryScanViewport.
   ///
-  /// In en, this message translates to:
-  /// **'Scanner preview'**
+  /// In ja, this message translates to:
+  /// **'スキャナープレビュー'**
   String get inventoryScanViewport;
 
   /// No description provided for @inventoryScanReplayFixture.
   ///
-  /// In en, this message translates to:
-  /// **'Replay next fixture event'**
+  /// In ja, this message translates to:
+  /// **'次の固定イベントを再生'**
   String get inventoryScanReplayFixture;
 
   /// No description provided for @inventoryScanClose.
   ///
-  /// In en, this message translates to:
-  /// **'Close scanner'**
+  /// In ja, this message translates to:
+  /// **'スキャナーを閉じる'**
   String get inventoryScanClose;
 
   /// No description provided for @inventoryScanReady.
   ///
-  /// In en, this message translates to:
-  /// **'Scanner ready'**
+  /// In ja, this message translates to:
+  /// **'スキャンできます'**
   String get inventoryScanReady;
 
   /// No description provided for @inventoryScanAccepted.
   ///
-  /// In en, this message translates to:
-  /// **'The scanned item was added.'**
+  /// In ja, this message translates to:
+  /// **'読み取った商品を加算しました。'**
   String get inventoryScanAccepted;
 
   /// No description provided for @inventoryScanDuplicate.
   ///
-  /// In en, this message translates to:
-  /// **'This scan event was already processed.'**
+  /// In ja, this message translates to:
+  /// **'このスキャンイベントは処理済みです。'**
   String get inventoryScanDuplicate;
 
   /// No description provided for @inventoryScanInvalid.
   ///
-  /// In en, this message translates to:
-  /// **'The scan result could not be read.'**
+  /// In ja, this message translates to:
+  /// **'スキャン結果を読み取れませんでした。'**
   String get inventoryScanInvalid;
 
   /// No description provided for @inventoryScanUnknown.
   ///
-  /// In en, this message translates to:
-  /// **'The scanned item is not on this shelf.'**
+  /// In ja, this message translates to:
+  /// **'この棚にない商品です。'**
   String get inventoryScanUnknown;
 
   /// No description provided for @inventoryScanFailure.
   ///
-  /// In en, this message translates to:
-  /// **'The scanner was interrupted. Close and reopen it to retry.'**
+  /// In ja, this message translates to:
+  /// **'スキャナーが中断されました。閉じて開き直してください。'**
   String get inventoryScanFailure;
 
   /// No description provided for @inventoryReviewAction.
   ///
-  /// In en, this message translates to:
-  /// **'Review count'**
+  /// In ja, this message translates to:
+  /// **'棚卸結果を確認'**
   String get inventoryReviewAction;
 
   /// No description provided for @inventoryQuantityRequired.
   ///
-  /// In en, this message translates to:
-  /// **'Enter a quantity for every item.'**
+  /// In ja, this message translates to:
+  /// **'すべての商品の数量を入力してください。'**
   String get inventoryQuantityRequired;
+
+  /// No description provided for @inventoryQuantityInvalidFormat.
+  ///
+  /// In ja, this message translates to:
+  /// **'数量は整数で入力してください。'**
+  String get inventoryQuantityInvalidFormat;
 
   /// No description provided for @inventoryQuantityNegative.
   ///
-  /// In en, this message translates to:
-  /// **'Quantity cannot be negative.'**
+  /// In ja, this message translates to:
+  /// **'数量は0以上で入力してください。'**
   String get inventoryQuantityNegative;
 
   /// No description provided for @inventoryServerQuantityRejected.
   ///
-  /// In en, this message translates to:
-  /// **'The server rejected a quantity. Review the first quantity and submit again.'**
+  /// In ja, this message translates to:
+  /// **'サーバーで数量を受け付けられませんでした。先頭の対象数量を確認して再送してください。'**
   String get inventoryServerQuantityRejected;
 
   /// No description provided for @inventoryReviewTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Review inventory count'**
+  /// In ja, this message translates to:
+  /// **'棚卸結果の確認'**
   String get inventoryReviewTitle;
 
   /// No description provided for @inventoryReviewDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Confirm the quantities before submitting.'**
+  /// In ja, this message translates to:
+  /// **'送信前に数量を確認してください。'**
   String get inventoryReviewDescription;
 
   /// No description provided for @inventorySubmit.
   ///
-  /// In en, this message translates to:
-  /// **'Submit count'**
+  /// In ja, this message translates to:
+  /// **'棚卸結果を送信'**
   String get inventorySubmit;
 
   /// No description provided for @inventorySubmitting.
   ///
-  /// In en, this message translates to:
-  /// **'Submitting inventory count'**
+  /// In ja, this message translates to:
+  /// **'棚卸結果を送信しています'**
   String get inventorySubmitting;
 
   /// No description provided for @inventorySubmitSuccess.
   ///
-  /// In en, this message translates to:
-  /// **'Inventory count submitted.'**
+  /// In ja, this message translates to:
+  /// **'棚卸結果を送信しました。'**
   String get inventorySubmitSuccess;
 
   /// No description provided for @inventorySubmitQueued.
   ///
-  /// In en, this message translates to:
-  /// **'You are offline. Submission was queued.'**
+  /// In ja, this message translates to:
+  /// **'オフラインのため送信を予約しました。'**
   String get inventorySubmitQueued;
 
   /// No description provided for @inventorySubmitFailure.
   ///
-  /// In en, this message translates to:
-  /// **'The inventory count could not be submitted.'**
+  /// In ja, this message translates to:
+  /// **'棚卸結果を送信できませんでした。'**
   String get inventorySubmitFailure;
+
+  /// No description provided for @inventoryOutboxCapacityExceeded.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データの保存上限に達したため送信できません。通信状態を確認してから再試行してください。'**
+  String get inventoryOutboxCapacityExceeded;
 
   /// No description provided for @inventoryFinish.
   ///
-  /// In en, this message translates to:
-  /// **'Finish inventory count'**
+  /// In ja, this message translates to:
+  /// **'棚卸を終了'**
   String get inventoryFinish;
 
   /// No description provided for @inventoryDiscardTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Discard your changes?'**
+  /// In ja, this message translates to:
+  /// **'入力内容を破棄しますか？'**
   String get inventoryDiscardTitle;
 
   /// No description provided for @inventoryDiscardMessage.
   ///
-  /// In en, this message translates to:
-  /// **'The quantities entered for this shelf will be discarded.'**
+  /// In ja, this message translates to:
+  /// **'この棚に入力した数量は破棄されます。'**
   String get inventoryDiscardMessage;
 
   /// No description provided for @discard.
   ///
-  /// In en, this message translates to:
-  /// **'Discard'**
+  /// In ja, this message translates to:
+  /// **'破棄'**
   String get discard;
 
   /// No description provided for @cancel.
   ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
+  /// In ja, this message translates to:
+  /// **'キャンセル'**
   String get cancel;
 
   /// No description provided for @backToEdit.
   ///
-  /// In en, this message translates to:
-  /// **'Back to edit'**
+  /// In ja, this message translates to:
+  /// **'編集に戻る'**
   String get backToEdit;
 
   /// No description provided for @validationLabTitle.
   ///
-  /// In en, this message translates to:
+  /// In ja, this message translates to:
   /// **'Validation Lab'**
   String get validationLabTitle;
 
   /// No description provided for @validationLabDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Choose deterministic fixtures for the next login session. The active business flow will not change.'**
+  /// In ja, this message translates to:
+  /// **'次回のログインセッションで使用する決定的fixtureを選択します。進行中の業務データは変化しません。'**
   String get validationLabDescription;
 
   /// No description provided for @validationLabDataProfile.
   ///
-  /// In en, this message translates to:
-  /// **'Inventory data volume'**
+  /// In ja, this message translates to:
+  /// **'棚卸データ量'**
   String get validationLabDataProfile;
 
   /// No description provided for @validationLabDataSource.
   ///
-  /// In en, this message translates to:
-  /// **'Inventory data source'**
+  /// In ja, this message translates to:
+  /// **'棚卸データソース'**
   String get validationLabDataSource;
 
   /// No description provided for @validationLabDataSourceFixture.
   ///
-  /// In en, this message translates to:
-  /// **'In-process fixture'**
+  /// In ja, this message translates to:
+  /// **'アプリ内fixture'**
   String get validationLabDataSourceFixture;
 
   /// No description provided for @validationLabDataSourceMockApi.
   ///
-  /// In en, this message translates to:
+  /// In ja, this message translates to:
   /// **'Strict mock API'**
   String get validationLabDataSourceMockApi;
 
   /// No description provided for @validationLabWorkflowApiBaseUrl.
   ///
-  /// In en, this message translates to:
-  /// **'Workflow mock API base URL'**
+  /// In ja, this message translates to:
+  /// **'業務Mock APIのベースURL'**
   String get validationLabWorkflowApiBaseUrl;
 
   /// No description provided for @validationLabProfileSmall.
   ///
-  /// In en, this message translates to:
-  /// **'Small'**
+  /// In ja, this message translates to:
+  /// **'小規模'**
   String get validationLabProfileSmall;
 
   /// No description provided for @validationLabProfileMedium.
   ///
-  /// In en, this message translates to:
-  /// **'Medium'**
+  /// In ja, this message translates to:
+  /// **'標準'**
   String get validationLabProfileMedium;
 
   /// No description provided for @validationLabProfileLarge.
   ///
-  /// In en, this message translates to:
-  /// **'Large'**
+  /// In ja, this message translates to:
+  /// **'大量'**
   String get validationLabProfileLarge;
 
   /// No description provided for @validationLabProfileSummary.
   ///
-  /// In en, this message translates to:
-  /// **'{shelves} shelves / {products} products'**
+  /// In ja, this message translates to:
+  /// **'{shelves}棚／{products}商品'**
   String validationLabProfileSummary(int shelves, int products);
 
   /// No description provided for @validationLabSendOutcome.
   ///
-  /// In en, this message translates to:
-  /// **'Update send behavior'**
+  /// In ja, this message translates to:
+  /// **'更新送信の振る舞い'**
   String get validationLabSendOutcome;
 
   /// No description provided for @validationLabSendOnlineSuccess.
   ///
-  /// In en, this message translates to:
-  /// **'Online success'**
+  /// In ja, this message translates to:
+  /// **'オンライン成功'**
   String get validationLabSendOnlineSuccess;
 
   /// No description provided for @validationLabSendOffline.
   ///
-  /// In en, this message translates to:
-  /// **'Offline (queue for later)'**
+  /// In ja, this message translates to:
+  /// **'オフライン（後で送信）'**
   String get validationLabSendOffline;
 
   /// No description provided for @validationLabSendTransientFailure.
   ///
-  /// In en, this message translates to:
-  /// **'Temporary server failure'**
+  /// In ja, this message translates to:
+  /// **'一時的なサーバー障害'**
   String get validationLabSendTransientFailure;
 
   /// No description provided for @validationLabSendPessimisticLockConflict.
   ///
-  /// In en, this message translates to:
-  /// **'Pessimistic lock conflict (retryable)'**
+  /// In ja, this message translates to:
+  /// **'悲観ロック競合（再試行可能）'**
   String get validationLabSendPessimisticLockConflict;
 
   /// No description provided for @validationLabSendDataConflict.
   ///
-  /// In en, this message translates to:
-  /// **'Permanent data conflict'**
+  /// In ja, this message translates to:
+  /// **'永続的なデータ競合'**
   String get validationLabSendDataConflict;
 
   /// No description provided for @validationLabSendServerValidation.
   ///
-  /// In en, this message translates to:
-  /// **'Server quantity validation'**
+  /// In ja, this message translates to:
+  /// **'サーバー数量Validation'**
   String get validationLabSendServerValidation;
 
   /// No description provided for @validationLabPendingNotice.
   ///
-  /// In en, this message translates to:
-  /// **'This selection will be applied after logout and the next login.'**
+  /// In ja, this message translates to:
+  /// **'logout後、次回login時にこの選択を反映します。'**
   String get validationLabPendingNotice;
 
   /// No description provided for @validationLabFeedbackTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Scanner feedback probe'**
+  /// In ja, this message translates to:
+  /// **'スキャナーフィードバック検証'**
   String get validationLabFeedbackTitle;
 
   /// No description provided for @validationLabFeedbackDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Trigger one deterministic scan decision and measure its feedback latency.'**
+  /// In ja, this message translates to:
+  /// **'決定的なスキャン確定を1回実行し、フィードバック開始までの時間を計測します。'**
   String get validationLabFeedbackDescription;
 
   /// No description provided for @validationLabFeedbackNone.
   ///
-  /// In en, this message translates to:
-  /// **'No feedback'**
+  /// In ja, this message translates to:
+  /// **'フィードバックなし'**
   String get validationLabFeedbackNone;
 
   /// No description provided for @validationLabFeedbackAudioOnly.
   ///
-  /// In en, this message translates to:
-  /// **'Audio only'**
+  /// In ja, this message translates to:
+  /// **'音声のみ'**
   String get validationLabFeedbackAudioOnly;
 
   /// No description provided for @validationLabFeedbackHapticOnly.
   ///
-  /// In en, this message translates to:
-  /// **'Haptic only'**
+  /// In ja, this message translates to:
+  /// **'Hapticのみ'**
   String get validationLabFeedbackHapticOnly;
 
   /// No description provided for @validationLabFeedbackAudioAndHaptic.
   ///
-  /// In en, this message translates to:
-  /// **'Audio and Haptic'**
+  /// In ja, this message translates to:
+  /// **'音声とHaptic'**
   String get validationLabFeedbackAudioAndHaptic;
 
   /// No description provided for @validationLabFeedbackRun.
   ///
-  /// In en, this message translates to:
-  /// **'Run feedback probe'**
+  /// In ja, this message translates to:
+  /// **'フィードバック検証を実行'**
   String get validationLabFeedbackRun;
 
   /// No description provided for @validationLabFeedbackIdle.
   ///
-  /// In en, this message translates to:
-  /// **'Probe ready'**
+  /// In ja, this message translates to:
+  /// **'実行できます'**
   String get validationLabFeedbackIdle;
 
   /// No description provided for @validationLabFeedbackRunning.
   ///
-  /// In en, this message translates to:
-  /// **'Probe running'**
+  /// In ja, this message translates to:
+  /// **'実行中'**
   String get validationLabFeedbackRunning;
 
   /// No description provided for @validationLabFeedbackCompleted.
   ///
-  /// In en, this message translates to:
-  /// **'Probe completed'**
+  /// In ja, this message translates to:
+  /// **'完了'**
   String get validationLabFeedbackCompleted;
 
   /// No description provided for @validationLabFeedbackFailed.
   ///
-  /// In en, this message translates to:
-  /// **'Probe failed'**
+  /// In ja, this message translates to:
+  /// **'失敗'**
   String get validationLabFeedbackFailed;
 
   /// No description provided for @validationLabApiTitle.
   ///
-  /// In en, this message translates to:
-  /// **'HTTP response performance probe'**
+  /// In ja, this message translates to:
+  /// **'HTTPレスポンス性能検証'**
   String get validationLabApiTitle;
 
   /// No description provided for @validationLabApiDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Call the local strict mock API and separate asynchronous wait, response transform, and generated model conversion time.'**
+  /// In ja, this message translates to:
+  /// **'ローカルのstrict mock APIを呼び出し、非同期待ち、レスポンス変換、生成モデル変換の時間を分離します。'**
   String get validationLabApiDescription;
 
   /// No description provided for @validationLabApiBaseUrl.
   ///
-  /// In en, this message translates to:
-  /// **'Mock API base URL'**
+  /// In ja, this message translates to:
+  /// **'Mock APIのベースURL'**
   String get validationLabApiBaseUrl;
 
   /// No description provided for @validationLabApiPayload.
   ///
-  /// In en, this message translates to:
-  /// **'Response payload'**
+  /// In ja, this message translates to:
+  /// **'レスポンス量'**
   String get validationLabApiPayload;
 
   /// No description provided for @validationLabApiGzip.
   ///
-  /// In en, this message translates to:
-  /// **'Use gzip response'**
+  /// In ja, this message translates to:
+  /// **'gzipレスポンスを使用'**
   String get validationLabApiGzip;
 
   /// No description provided for @validationLabApiDelay.
   ///
-  /// In en, this message translates to:
-  /// **'Server delay'**
+  /// In ja, this message translates to:
+  /// **'サーバー遅延'**
   String get validationLabApiDelay;
 
   /// No description provided for @validationLabApiRun.
   ///
-  /// In en, this message translates to:
-  /// **'Run HTTP probe'**
+  /// In ja, this message translates to:
+  /// **'HTTP検証を実行'**
   String get validationLabApiRun;
 
   /// No description provided for @validationLabApiIdle.
   ///
-  /// In en, this message translates to:
-  /// **'HTTP probe ready'**
+  /// In ja, this message translates to:
+  /// **'HTTP検証を実行できます'**
   String get validationLabApiIdle;
 
   /// No description provided for @validationLabApiRunning.
   ///
-  /// In en, this message translates to:
-  /// **'HTTP probe running'**
+  /// In ja, this message translates to:
+  /// **'HTTP検証を実行中'**
   String get validationLabApiRunning;
 
   /// No description provided for @validationLabApiCompleted.
   ///
-  /// In en, this message translates to:
-  /// **'HTTP probe completed'**
+  /// In ja, this message translates to:
+  /// **'HTTP検証が完了しました'**
   String get validationLabApiCompleted;
 
   /// No description provided for @validationLabApiFailed.
   ///
-  /// In en, this message translates to:
-  /// **'HTTP probe failed. Check the mock API URL and server log.'**
+  /// In ja, this message translates to:
+  /// **'HTTP検証に失敗しました。Mock APIのURLとサーバーログを確認してください。'**
   String get validationLabApiFailed;
 
   /// No description provided for @validationLabApiResult.
   ///
-  /// In en, this message translates to:
-  /// **'{items} items / {bytes} bytes / total {totalMs} ms / async wait {waitMs} ms / decode {decodeMs} ms / model {modelMs} ms'**
+  /// In ja, this message translates to:
+  /// **'{items}件／{bytes} bytes／全体 {totalMs} ms／非同期待ち {waitMs} ms／decode {decodeMs} ms／model {modelMs} ms'**
   String validationLabApiResult(int items, int bytes, String totalMs, String waitMs, String decodeMs, String modelMs);
 
   /// No description provided for @logoutPendingTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Discard unsent updates?'**
+  /// In ja, this message translates to:
+  /// **'未送信の更新を破棄しますか？'**
   String get logoutPendingTitle;
 
   /// No description provided for @logoutPendingMessage.
   ///
-  /// In en, this message translates to:
-  /// **'{count} unsent updates remain. Signing out will discard them.'**
+  /// In ja, this message translates to:
+  /// **'未送信の更新が{count}件あります。ログアウトすると破棄されます。'**
   String logoutPendingMessage(int count);
 
   /// No description provided for @logoutDiscardAndContinue.
   ///
-  /// In en, this message translates to:
-  /// **'Discard and sign out'**
+  /// In ja, this message translates to:
+  /// **'破棄してログアウト'**
   String get logoutDiscardAndContinue;
 
   /// No description provided for @logoutQueueError.
   ///
-  /// In en, this message translates to:
-  /// **'The unsent updates could not be checked or discarded.'**
+  /// In ja, this message translates to:
+  /// **'未送信の更新を確認または破棄できませんでした。'**
   String get logoutQueueError;
 
   /// No description provided for @outboxLabTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Outbox status'**
+  /// In ja, this message translates to:
+  /// **'Outbox状態'**
   String get outboxLabTitle;
 
   /// No description provided for @outboxLabDescription.
   ///
-  /// In en, this message translates to:
-  /// **'Inspect and control updates stored for the current login session.'**
+  /// In ja, this message translates to:
+  /// **'現在のログインセッションに保存された更新を確認、操作できます。'**
   String get outboxLabDescription;
 
   /// No description provided for @outboxPendingCount.
   ///
-  /// In en, this message translates to:
-  /// **'Pending: {count}'**
+  /// In ja, this message translates to:
+  /// **'送信待ち: {count}件'**
   String outboxPendingCount(int count);
 
   /// No description provided for @outboxFailedCount.
   ///
-  /// In en, this message translates to:
-  /// **'Failed: {count}'**
+  /// In ja, this message translates to:
+  /// **'失敗: {count}件'**
   String outboxFailedCount(int count);
 
   /// No description provided for @outboxSynchronizing.
   ///
-  /// In en, this message translates to:
-  /// **'Synchronization in progress'**
+  /// In ja, this message translates to:
+  /// **'同期中'**
   String get outboxSynchronizing;
 
   /// No description provided for @outboxIdle.
   ///
-  /// In en, this message translates to:
-  /// **'Synchronization idle'**
+  /// In ja, this message translates to:
+  /// **'同期停止中'**
   String get outboxIdle;
 
   /// No description provided for @outboxFailedOperations.
   ///
-  /// In en, this message translates to:
-  /// **'Failed updates'**
+  /// In ja, this message translates to:
+  /// **'失敗した更新'**
   String get outboxFailedOperations;
 
   /// No description provided for @outboxNoFailures.
   ///
-  /// In en, this message translates to:
-  /// **'There are no failed updates.'**
+  /// In ja, this message translates to:
+  /// **'失敗した更新はありません。'**
   String get outboxNoFailures;
 
   /// No description provided for @outboxOperationSummary.
   ///
-  /// In en, this message translates to:
-  /// **'{type} · {attempts} attempts'**
+  /// In ja, this message translates to:
+  /// **'{type}・試行{attempts}回'**
   String outboxOperationSummary(String type, int attempts);
 
   /// No description provided for @outboxFailureCode.
   ///
-  /// In en, this message translates to:
-  /// **'Failure code: {code}'**
+  /// In ja, this message translates to:
+  /// **'失敗コード: {code}'**
   String outboxFailureCode(String code);
 
   /// No description provided for @outboxRetryOperation.
   ///
-  /// In en, this message translates to:
-  /// **'Retry update'**
+  /// In ja, this message translates to:
+  /// **'更新を再試行'**
   String get outboxRetryOperation;
 
   /// No description provided for @outboxDiscardOperation.
   ///
-  /// In en, this message translates to:
-  /// **'Discard update'**
+  /// In ja, this message translates to:
+  /// **'更新を破棄'**
   String get outboxDiscardOperation;
 
   /// No description provided for @outboxDiscardTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Discard this failed update?'**
+  /// In ja, this message translates to:
+  /// **'失敗した更新を破棄しますか？'**
   String get outboxDiscardTitle;
 
   /// No description provided for @outboxDiscardMessage.
   ///
-  /// In en, this message translates to:
-  /// **'The stored update will be deleted after confirmation.'**
+  /// In ja, this message translates to:
+  /// **'確認すると保存された更新を削除します。'**
   String get outboxDiscardMessage;
 
   /// No description provided for @outboxLoadError.
   ///
-  /// In en, this message translates to:
-  /// **'Outbox status could not be loaded.'**
+  /// In ja, this message translates to:
+  /// **'Outbox状態を読み込めませんでした。'**
   String get outboxLoadError;
 
   /// No description provided for @outboxActionError.
   ///
-  /// In en, this message translates to:
-  /// **'The outbox operation could not be completed.'**
+  /// In ja, this message translates to:
+  /// **'Outboxの操作を完了できませんでした。'**
   String get outboxActionError;
 
   /// No description provided for @acknowledge.
   ///
-  /// In en, this message translates to:
+  /// In ja, this message translates to:
   /// **'OK'**
   String get acknowledge;
 
   /// No description provided for @globalAuthenticationExpiredTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Session expired'**
+  /// In ja, this message translates to:
+  /// **'セッションの有効期限が切れました'**
   String get globalAuthenticationExpiredTitle;
 
   /// No description provided for @globalAuthenticationExpiredMessage.
   ///
-  /// In en, this message translates to:
-  /// **'Sign in again to continue.'**
+  /// In ja, this message translates to:
+  /// **'続けるには再度ログインしてください。'**
   String get globalAuthenticationExpiredMessage;
 
   /// No description provided for @globalMaintenanceTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Maintenance in progress'**
+  /// In ja, this message translates to:
+  /// **'メンテナンス中です'**
   String get globalMaintenanceTitle;
 
   /// No description provided for @globalMaintenanceMessage.
   ///
-  /// In en, this message translates to:
-  /// **'The service is temporarily unavailable due to maintenance.'**
+  /// In ja, this message translates to:
+  /// **'メンテナンスのため一時的にサービスを利用できません。'**
   String get globalMaintenanceMessage;
 
   /// No description provided for @globalForceUpdateTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Update required'**
+  /// In ja, this message translates to:
+  /// **'アップデートが必要です'**
   String get globalForceUpdateTitle;
 
   /// No description provided for @globalForceUpdateMessage.
   ///
-  /// In en, this message translates to:
-  /// **'Install the latest version to continue.'**
+  /// In ja, this message translates to:
+  /// **'続けるには最新版をインストールしてください。'**
   String get globalForceUpdateMessage;
 
   /// No description provided for @globalServiceUnavailableTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Service unavailable'**
+  /// In ja, this message translates to:
+  /// **'サービスを利用できません'**
   String get globalServiceUnavailableTitle;
 
   /// No description provided for @globalServiceUnavailableMessage.
   ///
-  /// In en, this message translates to:
-  /// **'The service is temporarily unavailable. Try again later.'**
+  /// In ja, this message translates to:
+  /// **'一時的にサービスを利用できません。時間をおいて再度お試しください。'**
   String get globalServiceUnavailableMessage;
 
   /// No description provided for @globalFatalInitializationTitle.
   ///
-  /// In en, this message translates to:
-  /// **'Could not start the app'**
+  /// In ja, this message translates to:
+  /// **'アプリを起動できませんでした'**
   String get globalFatalInitializationTitle;
 
   /// No description provided for @globalFatalInitializationMessage.
   ///
-  /// In en, this message translates to:
-  /// **'Close the app and try again.'**
+  /// In ja, this message translates to:
+  /// **'アプリを終了して再度お試しください。'**
   String get globalFatalInitializationMessage;
 }
 

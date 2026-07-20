@@ -1,0 +1,980 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'inventory_recognition_controller.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$InventoryRecognitionRunning {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionRunning);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'InventoryRecognitionRunning()';
+}
+
+
+}
+
+/// @nodoc
+class $InventoryRecognitionRunningCopyWith<$Res>  {
+$InventoryRecognitionRunningCopyWith(InventoryRecognitionRunning _, $Res Function(InventoryRecognitionRunning) __);
+}
+
+
+/// Adds pattern-matching-related methods to [InventoryRecognitionRunning].
+extension InventoryRecognitionRunningPatterns on InventoryRecognitionRunning {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InventoryRecognitionRunning value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionRunning() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InventoryRecognitionRunning value)  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionRunning():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InventoryRecognitionRunning value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionRunning() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function()?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionRunning() when $default != null:
+return $default();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function()  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionRunning():
+return $default();case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function()?  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionRunning() when $default != null:
+return $default();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InventoryRecognitionRunning extends InventoryRecognitionRunning {
+  const _InventoryRecognitionRunning(): super._();
+
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionRunning);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'InventoryRecognitionRunning()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+mixin _$InventoryRecognitionAcceptedState {
+
+ InventoryScanResult get scanResult;
+/// Create a copy of InventoryRecognitionAcceptedState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InventoryRecognitionAcceptedStateCopyWith<InventoryRecognitionAcceptedState> get copyWith => _$InventoryRecognitionAcceptedStateCopyWithImpl<InventoryRecognitionAcceptedState>(this as InventoryRecognitionAcceptedState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionAcceptedState&&(identical(other.scanResult, scanResult) || other.scanResult == scanResult));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,scanResult);
+
+@override
+String toString() {
+  return 'InventoryRecognitionAcceptedState(scanResult: $scanResult)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InventoryRecognitionAcceptedStateCopyWith<$Res>  {
+  factory $InventoryRecognitionAcceptedStateCopyWith(InventoryRecognitionAcceptedState value, $Res Function(InventoryRecognitionAcceptedState) _then) = _$InventoryRecognitionAcceptedStateCopyWithImpl;
+@useResult
+$Res call({
+ InventoryScanResult scanResult
+});
+
+
+
+
+}
+/// @nodoc
+class _$InventoryRecognitionAcceptedStateCopyWithImpl<$Res>
+    implements $InventoryRecognitionAcceptedStateCopyWith<$Res> {
+  _$InventoryRecognitionAcceptedStateCopyWithImpl(this._self, this._then);
+
+  final InventoryRecognitionAcceptedState _self;
+  final $Res Function(InventoryRecognitionAcceptedState) _then;
+
+/// Create a copy of InventoryRecognitionAcceptedState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? scanResult = null,}) {
+  return _then(_self.copyWith(
+scanResult: null == scanResult ? _self.scanResult : scanResult // ignore: cast_nullable_to_non_nullable
+as InventoryScanResult,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [InventoryRecognitionAcceptedState].
+extension InventoryRecognitionAcceptedStatePatterns on InventoryRecognitionAcceptedState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InventoryRecognitionAcceptedState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionAcceptedState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InventoryRecognitionAcceptedState value)  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionAcceptedState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InventoryRecognitionAcceptedState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionAcceptedState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InventoryScanResult scanResult)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionAcceptedState() when $default != null:
+return $default(_that.scanResult);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InventoryScanResult scanResult)  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionAcceptedState():
+return $default(_that.scanResult);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InventoryScanResult scanResult)?  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionAcceptedState() when $default != null:
+return $default(_that.scanResult);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InventoryRecognitionAcceptedState extends InventoryRecognitionAcceptedState {
+  const _InventoryRecognitionAcceptedState(this.scanResult): super._();
+
+
+@override final  InventoryScanResult scanResult;
+
+/// Create a copy of InventoryRecognitionAcceptedState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InventoryRecognitionAcceptedStateCopyWith<_InventoryRecognitionAcceptedState> get copyWith => __$InventoryRecognitionAcceptedStateCopyWithImpl<_InventoryRecognitionAcceptedState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionAcceptedState&&(identical(other.scanResult, scanResult) || other.scanResult == scanResult));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,scanResult);
+
+@override
+String toString() {
+  return 'InventoryRecognitionAcceptedState(scanResult: $scanResult)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InventoryRecognitionAcceptedStateCopyWith<$Res> implements $InventoryRecognitionAcceptedStateCopyWith<$Res> {
+  factory _$InventoryRecognitionAcceptedStateCopyWith(_InventoryRecognitionAcceptedState value, $Res Function(_InventoryRecognitionAcceptedState) _then) = __$InventoryRecognitionAcceptedStateCopyWithImpl;
+@override @useResult
+$Res call({
+ InventoryScanResult scanResult
+});
+
+
+
+
+}
+/// @nodoc
+class __$InventoryRecognitionAcceptedStateCopyWithImpl<$Res>
+    implements _$InventoryRecognitionAcceptedStateCopyWith<$Res> {
+  __$InventoryRecognitionAcceptedStateCopyWithImpl(this._self, this._then);
+
+  final _InventoryRecognitionAcceptedState _self;
+  final $Res Function(_InventoryRecognitionAcceptedState) _then;
+
+/// Create a copy of InventoryRecognitionAcceptedState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? scanResult = null,}) {
+  return _then(_InventoryRecognitionAcceptedState(
+null == scanResult ? _self.scanResult : scanResult // ignore: cast_nullable_to_non_nullable
+as InventoryScanResult,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$InventoryRecognitionRejectedState {
+
+ InventoryRecognitionRejection? get adapterReason; InventoryActionResult? get inventoryResult;
+/// Create a copy of InventoryRecognitionRejectedState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InventoryRecognitionRejectedStateCopyWith<InventoryRecognitionRejectedState> get copyWith => _$InventoryRecognitionRejectedStateCopyWithImpl<InventoryRecognitionRejectedState>(this as InventoryRecognitionRejectedState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionRejectedState&&(identical(other.adapterReason, adapterReason) || other.adapterReason == adapterReason)&&(identical(other.inventoryResult, inventoryResult) || other.inventoryResult == inventoryResult));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,adapterReason,inventoryResult);
+
+@override
+String toString() {
+  return 'InventoryRecognitionRejectedState(adapterReason: $adapterReason, inventoryResult: $inventoryResult)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InventoryRecognitionRejectedStateCopyWith<$Res>  {
+  factory $InventoryRecognitionRejectedStateCopyWith(InventoryRecognitionRejectedState value, $Res Function(InventoryRecognitionRejectedState) _then) = _$InventoryRecognitionRejectedStateCopyWithImpl;
+@useResult
+$Res call({
+ InventoryRecognitionRejection? adapterReason, InventoryActionResult? inventoryResult
+});
+
+
+
+
+}
+/// @nodoc
+class _$InventoryRecognitionRejectedStateCopyWithImpl<$Res>
+    implements $InventoryRecognitionRejectedStateCopyWith<$Res> {
+  _$InventoryRecognitionRejectedStateCopyWithImpl(this._self, this._then);
+
+  final InventoryRecognitionRejectedState _self;
+  final $Res Function(InventoryRecognitionRejectedState) _then;
+
+/// Create a copy of InventoryRecognitionRejectedState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? adapterReason = freezed,Object? inventoryResult = freezed,}) {
+  return _then(_self.copyWith(
+adapterReason: freezed == adapterReason ? _self.adapterReason : adapterReason // ignore: cast_nullable_to_non_nullable
+as InventoryRecognitionRejection?,inventoryResult: freezed == inventoryResult ? _self.inventoryResult : inventoryResult // ignore: cast_nullable_to_non_nullable
+as InventoryActionResult?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [InventoryRecognitionRejectedState].
+extension InventoryRecognitionRejectedStatePatterns on InventoryRecognitionRejectedState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InventoryRecognitionRejectedState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionRejectedState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InventoryRecognitionRejectedState value)  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionRejectedState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InventoryRecognitionRejectedState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionRejectedState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InventoryRecognitionRejection? adapterReason,  InventoryActionResult? inventoryResult)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionRejectedState() when $default != null:
+return $default(_that.adapterReason,_that.inventoryResult);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InventoryRecognitionRejection? adapterReason,  InventoryActionResult? inventoryResult)  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionRejectedState():
+return $default(_that.adapterReason,_that.inventoryResult);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InventoryRecognitionRejection? adapterReason,  InventoryActionResult? inventoryResult)?  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionRejectedState() when $default != null:
+return $default(_that.adapterReason,_that.inventoryResult);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InventoryRecognitionRejectedState extends InventoryRecognitionRejectedState {
+  const _InventoryRecognitionRejectedState({this.adapterReason, this.inventoryResult}): assert((adapterReason == null) != (inventoryResult == null), 'Exactly one rejection source must be provided.'),super._();
+
+
+@override final  InventoryRecognitionRejection? adapterReason;
+@override final  InventoryActionResult? inventoryResult;
+
+/// Create a copy of InventoryRecognitionRejectedState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InventoryRecognitionRejectedStateCopyWith<_InventoryRecognitionRejectedState> get copyWith => __$InventoryRecognitionRejectedStateCopyWithImpl<_InventoryRecognitionRejectedState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionRejectedState&&(identical(other.adapterReason, adapterReason) || other.adapterReason == adapterReason)&&(identical(other.inventoryResult, inventoryResult) || other.inventoryResult == inventoryResult));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,adapterReason,inventoryResult);
+
+@override
+String toString() {
+  return 'InventoryRecognitionRejectedState(adapterReason: $adapterReason, inventoryResult: $inventoryResult)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InventoryRecognitionRejectedStateCopyWith<$Res> implements $InventoryRecognitionRejectedStateCopyWith<$Res> {
+  factory _$InventoryRecognitionRejectedStateCopyWith(_InventoryRecognitionRejectedState value, $Res Function(_InventoryRecognitionRejectedState) _then) = __$InventoryRecognitionRejectedStateCopyWithImpl;
+@override @useResult
+$Res call({
+ InventoryRecognitionRejection? adapterReason, InventoryActionResult? inventoryResult
+});
+
+
+
+
+}
+/// @nodoc
+class __$InventoryRecognitionRejectedStateCopyWithImpl<$Res>
+    implements _$InventoryRecognitionRejectedStateCopyWith<$Res> {
+  __$InventoryRecognitionRejectedStateCopyWithImpl(this._self, this._then);
+
+  final _InventoryRecognitionRejectedState _self;
+  final $Res Function(_InventoryRecognitionRejectedState) _then;
+
+/// Create a copy of InventoryRecognitionRejectedState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? adapterReason = freezed,Object? inventoryResult = freezed,}) {
+  return _then(_InventoryRecognitionRejectedState(
+adapterReason: freezed == adapterReason ? _self.adapterReason : adapterReason // ignore: cast_nullable_to_non_nullable
+as InventoryRecognitionRejection?,inventoryResult: freezed == inventoryResult ? _self.inventoryResult : inventoryResult // ignore: cast_nullable_to_non_nullable
+as InventoryActionResult?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$InventoryRecognitionFailureState {
+
+ RecognitionFailure get failure;
+/// Create a copy of InventoryRecognitionFailureState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InventoryRecognitionFailureStateCopyWith<InventoryRecognitionFailureState> get copyWith => _$InventoryRecognitionFailureStateCopyWithImpl<InventoryRecognitionFailureState>(this as InventoryRecognitionFailureState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionFailureState&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,failure);
+
+@override
+String toString() {
+  return 'InventoryRecognitionFailureState(failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InventoryRecognitionFailureStateCopyWith<$Res>  {
+  factory $InventoryRecognitionFailureStateCopyWith(InventoryRecognitionFailureState value, $Res Function(InventoryRecognitionFailureState) _then) = _$InventoryRecognitionFailureStateCopyWithImpl;
+@useResult
+$Res call({
+ RecognitionFailure failure
+});
+
+
+
+
+}
+/// @nodoc
+class _$InventoryRecognitionFailureStateCopyWithImpl<$Res>
+    implements $InventoryRecognitionFailureStateCopyWith<$Res> {
+  _$InventoryRecognitionFailureStateCopyWithImpl(this._self, this._then);
+
+  final InventoryRecognitionFailureState _self;
+  final $Res Function(InventoryRecognitionFailureState) _then;
+
+/// Create a copy of InventoryRecognitionFailureState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? failure = null,}) {
+  return _then(_self.copyWith(
+failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as RecognitionFailure,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [InventoryRecognitionFailureState].
+extension InventoryRecognitionFailureStatePatterns on InventoryRecognitionFailureState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InventoryRecognitionFailureState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionFailureState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InventoryRecognitionFailureState value)  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionFailureState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InventoryRecognitionFailureState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionFailureState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( RecognitionFailure failure)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionFailureState() when $default != null:
+return $default(_that.failure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( RecognitionFailure failure)  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionFailureState():
+return $default(_that.failure);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( RecognitionFailure failure)?  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionFailureState() when $default != null:
+return $default(_that.failure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InventoryRecognitionFailureState extends InventoryRecognitionFailureState {
+  const _InventoryRecognitionFailureState(this.failure): super._();
+
+
+@override final  RecognitionFailure failure;
+
+/// Create a copy of InventoryRecognitionFailureState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InventoryRecognitionFailureStateCopyWith<_InventoryRecognitionFailureState> get copyWith => __$InventoryRecognitionFailureStateCopyWithImpl<_InventoryRecognitionFailureState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionFailureState&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,failure);
+
+@override
+String toString() {
+  return 'InventoryRecognitionFailureState(failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InventoryRecognitionFailureStateCopyWith<$Res> implements $InventoryRecognitionFailureStateCopyWith<$Res> {
+  factory _$InventoryRecognitionFailureStateCopyWith(_InventoryRecognitionFailureState value, $Res Function(_InventoryRecognitionFailureState) _then) = __$InventoryRecognitionFailureStateCopyWithImpl;
+@override @useResult
+$Res call({
+ RecognitionFailure failure
+});
+
+
+
+
+}
+/// @nodoc
+class __$InventoryRecognitionFailureStateCopyWithImpl<$Res>
+    implements _$InventoryRecognitionFailureStateCopyWith<$Res> {
+  __$InventoryRecognitionFailureStateCopyWithImpl(this._self, this._then);
+
+  final _InventoryRecognitionFailureState _self;
+  final $Res Function(_InventoryRecognitionFailureState) _then;
+
+/// Create a copy of InventoryRecognitionFailureState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
+  return _then(_InventoryRecognitionFailureState(
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as RecognitionFailure,
+  ));
+}
+
+
+}
+
+// dart format on

@@ -1,6 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'outbox_session_sync_view_model.freezed.dart';
+part 'outbox_session_sync_view_model.g.dart';
 
 final class OutboxSessionSyncSummary {
   const OutboxSessionSyncSummary({
@@ -35,9 +39,8 @@ abstract interface class OutboxSessionSyncService {
 
 /// Must be overridden by the application composition root for a logged-in
 /// user. It intentionally has no default persistent database binding.
-final outboxSessionSyncServiceProvider = Provider.autoDispose.family<OutboxSessionSyncService, String>(
-  (ref, userId) => const _NoOpOutboxSessionSyncService(),
-);
+@riverpod
+OutboxSessionSyncService outboxSessionSyncService(Ref ref, String userId) => const _NoOpOutboxSessionSyncService();
 
 final class _NoOpOutboxSessionSyncService implements OutboxSessionSyncService {
   const _NoOpOutboxSessionSyncService();
@@ -61,48 +64,60 @@ final class _NoOpOutboxSessionSyncService implements OutboxSessionSyncService {
 enum OutboxSessionSyncFailureStage { start, process, count, discard }
 
 sealed class OutboxSessionSyncState {
-  const OutboxSessionSyncState({required this.pendingCount, required this.lastSummary});
+  const OutboxSessionSyncState();
 
-  final int pendingCount;
-  final OutboxSessionSyncSummary? lastSummary;
+  int get pendingCount;
+  OutboxSessionSyncSummary? get lastSummary;
 }
 
-final class OutboxSessionSyncIdle extends OutboxSessionSyncState {
-  const OutboxSessionSyncIdle({super.pendingCount = 0, super.lastSummary});
+@freezed
+abstract class OutboxSessionSyncIdle extends OutboxSessionSyncState with _$OutboxSessionSyncIdle {
+  const OutboxSessionSyncIdle._() : super();
+
+  const factory OutboxSessionSyncIdle({@Default(0) int pendingCount, OutboxSessionSyncSummary? lastSummary}) =
+      _OutboxSessionSyncIdle;
 }
 
-final class OutboxSessionSyncing extends OutboxSessionSyncState {
-  const OutboxSessionSyncing({required super.pendingCount, super.lastSummary});
+@freezed
+abstract class OutboxSessionSyncing extends OutboxSessionSyncState with _$OutboxSessionSyncing {
+  const OutboxSessionSyncing._() : super();
+
+  const factory OutboxSessionSyncing({required int pendingCount, OutboxSessionSyncSummary? lastSummary}) =
+      _OutboxSessionSyncing;
 }
 
-final class OutboxSessionSyncCompleted extends OutboxSessionSyncState {
-  const OutboxSessionSyncCompleted({required super.pendingCount, required OutboxSessionSyncSummary summary})
-    : super(lastSummary: summary);
+@freezed
+abstract class OutboxSessionSyncCompleted extends OutboxSessionSyncState with _$OutboxSessionSyncCompleted {
+  const OutboxSessionSyncCompleted._() : super();
 
-  OutboxSessionSyncSummary get summary => lastSummary!;
+  const factory OutboxSessionSyncCompleted({required int pendingCount, required OutboxSessionSyncSummary summary}) =
+      _OutboxSessionSyncCompleted;
+
+  @override
+  OutboxSessionSyncSummary get lastSummary => summary;
 }
 
-final class OutboxSessionSyncFailed extends OutboxSessionSyncState {
-  const OutboxSessionSyncFailed({required super.pendingCount, required super.lastSummary, required this.stage});
+@freezed
+abstract class OutboxSessionSyncFailed extends OutboxSessionSyncState with _$OutboxSessionSyncFailed {
+  const OutboxSessionSyncFailed._() : super();
 
-  final OutboxSessionSyncFailureStage stage;
+  const factory OutboxSessionSyncFailed({
+    required int pendingCount,
+    required OutboxSessionSyncSummary? lastSummary,
+    required OutboxSessionSyncFailureStage stage,
+  }) = _OutboxSessionSyncFailed;
 }
-
-final outboxSessionSyncViewModelProvider = NotifierProvider.autoDispose
-    .family<OutboxSessionSyncViewModel, OutboxSessionSyncState, String>(OutboxSessionSyncViewModel.new);
 
 /// Owns synchronization for exactly one authenticated login session.
-final class OutboxSessionSyncViewModel extends Notifier<OutboxSessionSyncState> {
-  OutboxSessionSyncViewModel(this.userId);
-
-  final String userId;
+@riverpod
+final class OutboxSessionSyncViewModel extends _$OutboxSessionSyncViewModel {
   late OutboxSessionSyncService _service;
   Future<void>? _activeProcess;
   bool _started = false;
   bool _disposed = false;
 
   @override
-  OutboxSessionSyncState build() {
+  OutboxSessionSyncState build(String userId) {
     if (userId.isEmpty) throw ArgumentError.value(userId, 'userId', 'must not be empty');
     _service = ref.watch(outboxSessionSyncServiceProvider(userId));
     ref.onDispose(() {

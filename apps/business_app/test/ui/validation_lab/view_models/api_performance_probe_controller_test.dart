@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_app/data/api/api_performance_probe.dart';
+import 'package:fl_app/domain/validation/api_performance_probe.dart';
+import 'package:fl_app/app/providers/api_performance_probe_providers.dart';
 import 'package:fl_app/ui/validation_lab/view_models/api_performance_probe_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

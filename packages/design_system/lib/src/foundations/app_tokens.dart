@@ -20,12 +20,7 @@ abstract final class AppRadii {
 /// [ColorScheme].
 @immutable
 final class AppColors extends ThemeExtension<AppColors> {
-  const AppColors({
-    required this.success,
-    required this.onSuccess,
-    required this.warning,
-    required this.onWarning,
-  });
+  const AppColors({required this.success, required this.onSuccess, required this.warning, required this.onWarning});
 
   final Color success;
   final Color onSuccess;
@@ -33,12 +28,7 @@ final class AppColors extends ThemeExtension<AppColors> {
   final Color onWarning;
 
   @override
-  AppColors copyWith({
-    Color? success,
-    Color? onSuccess,
-    Color? warning,
-    Color? onWarning,
-  }) {
+  AppColors copyWith({Color? success, Color? onSuccess, Color? warning, Color? onWarning}) {
     return AppColors(
       success: success ?? this.success,
       onSuccess: onSuccess ?? this.onSuccess,

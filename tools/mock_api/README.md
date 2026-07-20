@@ -12,7 +12,8 @@ mise run test:mock-api
 mise run api:mock:generate:check
 ```
 
-既定のlisten addressは`:8080`です。変更する場合は`MOCK_API_ADDR=127.0.0.1:9090`のように指定します。SIGINT／SIGTERMでは最大5秒でgraceful shutdownします。
+既定のlisten addressはcanonical measurement portの`:18082`です。変更する場合は
+`MOCK_API_ADDR=127.0.0.1:19082`のように指定します。SIGINT／SIGTERMでは最大5秒でgraceful shutdownします。
 
 OpenAPI変更後は生成物を更新し、差分を確認します。
 
@@ -27,8 +28,8 @@ query parameterまたは対応するheaderで決定的にfixtureを選べます�
 
 | query | header | 値 | 動作 |
 | --- | --- | --- | --- |
-| `size` | `X-Mock-Size` | `small` / `large` | listを2件／5,000件にする |
-| `count` | `X-Mock-Count` | `1`〜`10000` | list件数を明示する |
+| `size` | `X-Mock-Size` | `small` / `large` / `heavy` | listを2件／5,000件／100,000件にする |
+| `count` | `X-Mock-Count` | `1`〜`100000` | list件数を明示する（上限を超えた値は100,000件に制限） |
 | `gzip` | `X-Mock-Gzip` | `on` / `off` | gzipを強制的に有効／無効にする |
 | `delayMs` | `X-Mock-Delay-Ms` | `0`〜`30000` | response生成前の遅延を加える |
 | `error` | `X-Mock-Error` | 下表 | typed error responseを返す |

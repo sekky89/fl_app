@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
-import 'package:fl_app/data/inventory/inventory_repository.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
 /// Inventory read adapter backed by the generated OpenAPI client.

@@ -1,8 +1,8 @@
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 
 final class FixtureInventorySubmissionService implements InventoryRemoteSubmissionService {
   const FixtureInventorySubmissionService(this.outcome, {this.delay = const Duration(milliseconds: 250)});

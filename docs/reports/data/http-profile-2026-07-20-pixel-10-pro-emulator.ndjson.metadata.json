@@ -1,0 +1,22 @@
+{
+  "artifactSchemaVersion": 1,
+  "sampleSchemaVersion": 2,
+  "capturedSampleCount": 96,
+  "profile": {
+    "runId": "2026-07-20-android-emulator-profile-03",
+    "buildMode": "profile",
+    "deviceId": "emulator-5554",
+    "deviceName": "sdk gphone16k arm64 emulator",
+    "osVersion": "Android 17 API 37 emulator",
+    "refreshRateHz": "60",
+    "flavor": "measurement-fixture",
+    "revision": "11488734+working-copy"
+  },
+  "summary": {
+    "schemaVersion": 2,
+    "sampleCount": 96,
+    "expectedSampleCount": 96,
+    "scenarioCount": 32,
+    "completed": true
+  }
+}

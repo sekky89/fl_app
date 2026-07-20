@@ -16,7 +16,7 @@ import (
 func main() {
 	address := os.Getenv("MOCK_API_ADDR")
 	if address == "" {
-		address = ":8080"
+		address = ":18082"
 	}
 	server := &http.Server{
 		Addr:              address,

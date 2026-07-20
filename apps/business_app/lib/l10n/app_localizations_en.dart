@@ -151,6 +151,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryQuantityRequired => 'Enter a quantity for every item.';
 
   @override
+  String get inventoryQuantityInvalidFormat => 'Enter the quantity as a whole number.';
+
+  @override
   String get inventoryQuantityNegative => 'Quantity cannot be negative.';
 
   @override
@@ -177,6 +180,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inventorySubmitFailure => 'The inventory count could not be submitted.';
+
+  @override
+  String get inventoryOutboxCapacityExceeded =>
+      'The pending operation storage limit has been reached. Check connectivity and try again.';
 
   @override
   String get inventoryFinish => 'Finish inventory count';

@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -79,6 +79,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
     await tester.pumpAndSettle();
@@ -105,7 +106,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('invalid raw quantity stays cleared after its sliver row is unmounted and rebuilt', (tester) async {
+  testWidgets('invalid raw quantity remains in ViewModel state after its sliver row is unmounted and rebuilt', (
+    tester,
+  ) async {
     final dataset = FixtureInventoryDataset.medium(seed: 23);
     final targetProducts = dataset.productsByShelf[dataset.targetShelfId]!;
     final firstProduct = targetProducts.first;
@@ -123,6 +126,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
     await tester.pumpAndSettle();
@@ -156,7 +160,7 @@ void main() {
 
     expect(find.text(firstProduct.name), findsOneWidget);
     final rebuiltField = tester.widget<TextFormField>(find.byType(TextFormField).first);
-    expect(rebuiltField.controller?.text ?? rebuiltField.initialValue ?? '', isEmpty);
+    expect(rebuiltField.controller?.text ?? rebuiltField.initialValue ?? '', 'not-a-number');
     expect(tester.takeException(), isNull);
   });
 }

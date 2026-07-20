@@ -9,19 +9,25 @@ pre-push:
         - "**/*.g.dart"
         - "**/*.freezed.dart"
         - "**/*.drift.dart"
-      run: mise exec -- dart format --output=none --set-exit-if-changed {all_files}
+      run: mise exec -- dart format --line-length 120 --output=none --set-exit-if-changed {push_files}
     analyze:
       priority: 2
       run: mise run analyze
     generate-l10n:
       priority: 2
       run: mise run generate:l10n
+    generate-dart-check:
+      priority: 2
+      run: mise run generate:dart:check
     test:
       priority: 3
       run: mise run test
     codex-validate:
       priority: 4
       run: mise run codex:validate
+    architecture-validate:
+      priority: 4
+      run: mise run architecture:validate
     api-validate:
       priority: 4
       run: mise run api:validate

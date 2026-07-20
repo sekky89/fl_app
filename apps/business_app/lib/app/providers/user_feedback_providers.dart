@@ -1,6 +1,10 @@
-import 'package:fl_app/core/feedback/user_feedback.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-final audioFeedbackServiceProvider = Provider<AudioFeedbackService>((ref) => const NoOpAudioFeedbackService());
+part 'user_feedback_providers.g.dart';
 
-final hapticFeedbackServiceProvider = Provider<HapticFeedbackService>((ref) => const NoOpHapticFeedbackService());
+@Riverpod(keepAlive: true)
+AudioFeedbackService audioFeedbackService(Ref ref) => const NoOpAudioFeedbackService();
+
+@Riverpod(keepAlive: true)
+HapticFeedbackService hapticFeedbackService(Ref ref) => const NoOpHapticFeedbackService();

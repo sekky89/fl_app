@@ -18,6 +18,7 @@ void main() {
 
   test('successful operation is deleted from the outbox', () async {
     await repository.enqueue(operation());
+    await repository.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2026));
 
     await repository.deleteSucceeded(userId: 'user-a', operationId: 'operation-1');
 
@@ -26,6 +27,7 @@ void main() {
 
   test('failed operation is retained with its failure classification', () async {
     await repository.enqueue(operation());
+    await repository.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2026));
 
     await repository.markFailed(
       userId: 'user-a',
@@ -83,6 +85,7 @@ void main() {
   test('pending returns only due operations and retry increments attempts', () async {
     final now = DateTime.utc(2026, 1, 1, 12);
     await repository.enqueue(operation(createdAt: now));
+    await repository.claimNextPending(userId: 'user-a', dueAt: now);
     await repository.markForRetry(
       userId: 'user-a',
       operationId: 'operation-1',
@@ -153,6 +156,36 @@ void main() {
       ),
     );
     expect(await repository.countForUser('user-a'), 0);
+  });
+
+  test('atomically claims one pending operation across concurrent workers', () async {
+    final now = DateTime.utc(2026, 1, 1, 12);
+    await repository.enqueue(operation(createdAt: now));
+
+    final claims = await Future.wait([
+      repository.claimNextPending(userId: 'user-a', dueAt: now),
+      repository.claimNextPending(userId: 'user-a', dueAt: now),
+    ]);
+
+    expect(claims.whereType<OutboxOperation>(), hasLength(1));
+    expect(claims.whereType<OutboxOperation>().single.state, OutboxOperationState.sending);
+    expect(await repository.loadPending(userId: 'user-a'), isEmpty);
+  });
+
+  test('recovers only stale sending claims without incrementing attempts', () async {
+    final now = DateTime.utc(2026, 1, 1, 12);
+    await repository.enqueue(operation(createdAt: now));
+    await repository.claimNextPending(userId: 'user-a', dueAt: now);
+
+    expect(
+      await repository.recoverStaleSending(userId: 'user-a', staleBefore: now.subtract(const Duration(seconds: 1))),
+      0,
+    );
+    expect(await repository.recoverStaleSending(userId: 'user-a', staleBefore: now), 1);
+
+    final recovered = (await repository.loadPending(userId: 'user-a')).single;
+    expect(recovered.attempts, 0);
+    expect(recovered.sendingStartedAt, isNull);
   });
 }
 

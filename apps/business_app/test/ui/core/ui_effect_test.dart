@@ -1,5 +1,5 @@
-import 'package:fl_app/ui/core/navigation_intent.dart';
-import 'package:fl_app/ui/core/ui_effect.dart';
+import 'package:fl_app/ui/core/ui/navigation_intent.dart';
+import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

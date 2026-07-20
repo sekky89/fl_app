@@ -1,15 +1,15 @@
+import 'package:fl_app/app/providers/api_performance_probe_providers.dart';
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/core/feedback/user_feedback.dart';
-import 'package:fl_app/data/api/api_performance_probe.dart';
+import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/domain/validation/api_performance_probe.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
-import 'package:fl_app/ui/validation_lab/view_models/api_performance_probe_controller.dart';
 import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,6 +24,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
     await tester.pumpAndSettle();
 

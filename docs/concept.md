@@ -17,12 +17,10 @@
 
 ## 対象プラットフォーム
 
-- iOS
-- Android
-- Web
-  - iOS／Androidを主対象とし、Webはネイティブ連携を伴わないUI、状態遷移、Dartロジック、ポータビリティおよびスタブ実装を容易に確認するための副次的な実行環境とする。
-  - モバイルとの完全な機能同等性やWeb専用UXを目標とせず、動作確認に必要な最低限を超えるWeb固有実装を行わない。
-  - ネイティブ固有機能の品質保証は iOS／Android 実機の integration test で行う。
+- iOS／Androidを本番アプリの主対象とし、機能、UI／UX、アクセシビリティ、性能、ネイティブ連携、配布および品質保証は両モバイルプラットフォームを基準に設計・実装・検証する。
+- Web／macOS／Windowsは開発補助プラットフォームとする。ネイティブ連携を伴わないUI、状態遷移、Dartロジック、ポータビリティおよびスタブ実装を容易に確認するために利用する。
+- 開発補助プラットフォームはモバイルとの完全な機能同等性や専用UXを目標とせず、動作確認に必要な最低限を超える固有実装・性能最適化・配布対応を行わない。
+- カメラ、画像認識、音声、Haptic Feedback、secure storage、background処理等のネイティブ固有機能と最終的な品質保証は、iOS／Android実機のintegration testおよびprofile計測で行う。
 
 ## 開発ホストOS
 
@@ -130,24 +128,30 @@
 │       │   │   │   ├── ui/
 │       │   │   │   └── themes/
 │       │   │   ├── splash/
-│       │   │   │   ├── view_models/
+│       │   │   │   ├── splash_screen.dart
 │       │   │   │   └── widgets/
 │       │   │   ├── login/
+│       │   │   │   ├── login_screen.dart
 │       │   │   │   ├── view_models/
 │       │   │   │   └── widgets/
 │       │   │   ├── menu/
+│       │   │   │   ├── menu_screen.dart
 │       │   │   │   ├── view_models/
 │       │   │   │   └── widgets/
 │       │   │   └── sample_feature/
+│       │   │       ├── sample_screen.dart
 │       │   │       ├── view_models/
 │       │   │       └── widgets/
 │       │   ├── domain/
-│       │   │   ├── models/
-│       │   │   └── use_cases/
+│       │   │   └── <business_domain>/
+│       │   │       ├── models.dart
+│       │   │       ├── repository.dart
+│       │   │       └── use_case.dart
 │       │   └── data/
-│       │       ├── repositories/
-│       │       ├── services/
-│       │       └── models/
+│       │       └── <data_source_or_domain>/
+│       │           ├── *_repository.dart
+│       │           ├── *_service.dart
+│       │           └── *_dto.dart
 │       ├── test/
 │       └── integration_test/
 ├── packages/
@@ -168,8 +172,8 @@
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
-- `domain`: 複数ViewModel／Repositoryから利用する業務モデルと、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
-- `data`: Repository、Service、API DTOなどを種類単位で配置する。Repositoryはsource of truth、Serviceは外部システムとの接続を担当する。
+- `domain`: 業務領域単位のディレクトリに、複数ViewModel／Repositoryから利用する業務モデル、抽象Repository、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
+- `data`: data sourceまたは業務領域単位のディレクトリに、Repository実装、Service、API DTOを配置する。Repositoryはsource of truth、Serviceは外部システムとの接続を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tooling`: コード生成、検証、CI補助など、アプリ本体へ含めないスクリプトや設定を配置する。
 - UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
@@ -189,8 +193,8 @@
 - Repositoryは上位層へabstract interfaceを公開し、実装class、DB、API client、SDK固有型を隠蔽する。Repositoryを対象データのsource of truthおよび状態変更の唯一の入口とし、View／ViewModel／UseCaseからServiceを直接更新しない。
 - Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
 - データ更新は `View → ViewModel → Repository → Service`、状態通知は `Service → Repository → ViewModel → View` の単方向データフローを基本とする。UseCaseを使用する場合はViewModelとRepositoryの間に置く。層を飛び越えた更新、ViewからRepository／Serviceへの直接書き込み、ServiceからViewModel／UIへの直接通知を行わない。
-- Riverpod と `riverpod_generator` を利用する。
-- ViewModel は `Notifier`／`AsyncNotifier` を基本とし、画面の状態を不変な State として公開する。
+- Riverpod と `riverpod_generator` を利用する。production codeのprovider宣言はすべて`@riverpod`／`@Riverpod`から生成し、`Provider(...)`、`NotifierProvider(...)`等を手書きしない。
+- ViewModel はgeneratorが生成する`_$ViewModel`を継承した`Notifier`／`AsyncNotifier`を基本とし、画面の状態を`freezed`で生成した不変なStateとして公開する。ViewModel／Controllerのproviderや公開Stateを手書きする例外は設けない。
 - Flutter公式Architecture GuideのCommand patternは別のCommand classを必須とせず、ViewModelの型付きmethod、実行中／成功／失敗を表すimmutable state、必要に応じた`UiEffect`の組み合わせで実現する。Viewはmethodを呼ぶだけとし、非同期処理や重複実行制御をViewへ持たせない。
 - 永続化すべき状態や業務状態を Widget 内へ保持しない。
 - ディレクトリ構成はFlutter公式の例に合わせ、`ui`をfeature単位、`data`／`domain`を責務・型単位で整理するハイブリッド構成とする。
@@ -308,17 +312,17 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - `@Riverpod(keepAlive: true)` はApp scopeまたはRepositoryのcache等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Page stateを安易にkeepAliveにしない。
 - APIレスポンスの一時cacheは無条件にkeepAliveにせず、Repository側のcache方針、`ref.keepAlive()`、明示的な有効期限のいずれかで寿命を定義する。
 - Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
-- logout／認証期限切れ時はLogin session、Business flow、Pageに対応するfamilyを明示的にinvalidateし、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。rootに残る認証Repository内のtokenも明示的に消去する。
-- Business flowの終了時は該当`flowInstanceId`と配下の`pageInstanceId`に対応するproviderを明示的にinvalidateする。auto-disposeを通常の破棄経路、明示invalidateをsession／flow teardown時の安全網とする。
+- logout／認証期限切れ時はLogin session、Business flow、Pageのroute hostをtreeから外して対応するauto-dispose familyを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route hostに直接所有されないsession cacheやRepository状態だけをcomposition rootから明示的にinvalidateし、rootに残る認証Repository内のtokenも明示的に消去する。
+- Business flowの終了時は該当`flowInstanceId`のhostと配下のPage hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態でfamilyを先にinvalidateすると同一keyのstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
 
 ### Scopeとoverride
 
 - flavor、テスト、スタブ、Fake、事前初期化済み依存の差し替えにはroot `ProviderScope.overrides`を使用する。
-- Login session、Business flow、Pageのmutable stateはID付きfamilyで表現し、route側は対応IDの発行、受け渡し、hostでのwatch、終了時invalidateを担当する。
+- Login session、Business flow、Pageのmutable stateはID付きfamilyで表現し、route側は対応IDの発行、受け渡し、hostでのwatch、host除去によるauto-disposeを担当する。
 - Business flow hostは`flowInstanceId`付きproviderをwatchし、子routeへ遷移しても親Shellが存在する間は同じstateを維持する。具体的な業務dataは同じkeyのfamilyから参照し、root providerへ退避して延命しない。
 - Page scopeはpage内でwatchする`pageInstanceId`付きauto-dispose providerで表現する。同一screenを複数積む例外機能でもkeyによってinstanceを分離する。
 - 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`、flow ID、hostへ変換する。具体的なprovider名、override実装、mutable stateをロードデータへ含めない。
-- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作で業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。終了時に該当flow／page familyをinvalidateする。
+- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作で業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。該当flow／page familyはhostのlistener終了によってauto-disposeされることをlifecycle testで保証する。
 - entity IDや検索条件を渡す用途では引数付きproviderを使用し、値を渡すためだけのnested scopeを作らない。
 - context ID等のscoped providerを例外的に導入する場合は`dependencies`を明示し、`riverpod_lint`で不足を検出する。Dialog／Overlay／Router shellをまたぐ利用では意図したoverrideが継承されることをwidget testで確認する。
 - Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰、logoutについて、対応familyが意図した時点でdispose／invalidateされ、`ref.onDispose`による通信、Stream、Timer等のcancelが実行されることをwidget testで確認する。
@@ -412,6 +416,7 @@ Native Launch Screen（flutter_native_splash）
 - `freezed` と `freezed_annotation` を利用する。
 - JSON シリアライズには `json_serializable` を利用する。
 - ルーティングには `go_router` を利用する。`go_router_builder` による型安全な生成は Splash、Login、Session loading、Menu、エラー画面などの固定ルートに使用し、業務ルートはロードデータから実行時に構築する。
+- generator packageを依存へ置くだけでは導入済みとみなさない。生成annotation、`part`、生成物、生成コマンド、生成差分検査を一組として維持し、構造検査で手書きProvider／ViewModel provider／ViewModel Stateと固定ルートの生成漏れを拒否する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。
@@ -571,9 +576,10 @@ Native Launch Screen（flutter_native_splash）
 - dynamic routing、Provider lifecycle、debugでのsecret logging、outbox、SwiftPM only、OTA後付け等、一般的なdefaultから外れる重要判断は小さなArchitecture Decision Record（ADR）へ残す。
 - ADRには背景、採用案、却下案、影響、検証方法、再評価条件を記載する。`docs/concept.md`は現在の全体方針、ADRは判断理由と変更履歴を担い、内容が変わった場合は双方を同じ変更で更新する。
 
-## Web とプラットフォーム依存
+## 開発補助プラットフォームとプラットフォーム依存
 
-- Webはモバイル開発の補助環境とし、ネイティブ連携を伴わない範囲の画面確認、状態遷移、スタブによる業務フロー確認を主目的とする。
+- Web／macOS／Windowsはモバイル開発の補助環境とし、ネイティブ連携を伴わない範囲の画面確認、状態遷移、スタブによる業務フロー確認を主目的とする。
+- macOS／Windowsのdesktop buildは必要な開発確認を可能にする範囲で維持するが、モバイルとの機能同等性、desktop固有UX、配布、native pluginの完全対応および継続的な性能保証は初期要件に含めない。
 - プラットフォーム固有機能は共通インターフェースと実装 package に分離する。
 - `dart:io` と `dart:js_interop` の実装は conditional import／export で切り替える。
 - `kIsWeb` による実行時分岐だけに依存せず、Web のコンパイル対象から `dart:io` を除外する。
@@ -669,6 +675,9 @@ Native Launch Screen（flutter_native_splash）
 - Web build と主要画面の smoke test
 - オフライン、復帰、認証期限切れ、強制更新、OTA patch 適用のシナリオテスト
 - Flutter DevTools と実機プロファイルによるフレーム落ち、メモリ、起動時間の継続計測
+- 性能検証はiOS／Androidごとに、対象端末区分、build mode、測定条件、合否への利用可否を定義する。Simulator／emulatorおよびdebug modeの結果は診断証拠として扱い、実機profile／releaseの合否基準を代替しない。
+- 性能計測の成果物にはplatform、端末区分とID、OS version、build mode、flavor、revision、mock service、schema version、期待／取得sample数を記録する。実行processの成功終了と完全な成果物の検証をともに満たした場合だけ計測成功とし、部分成果物や必要metricが0件のsampleは失敗または判定不能として明示する。
+- FrameTiming等のruntime metricは、測定window、callbackのdrain、idle／control条件を含めて妥当性を確認する。harnessの描画負荷やemulator固有負荷が支配的な場合は、HTTP処理等の対象処理へjankやblockを帰属させない。
 
 ## 非目標
 

@@ -12,14 +12,8 @@ abstract final class AppTheme {
     return _build(seedColor: seedColor, brightness: Brightness.dark);
   }
 
-  static ThemeData _build({
-    required Color seedColor,
-    required Brightness brightness,
-  }) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: seedColor,
-      brightness: brightness,
-    );
+  static ThemeData _build({required Color seedColor, required Brightness brightness}) {
+    final colorScheme = ColorScheme.fromSeed(seedColor: seedColor, brightness: brightness);
     final isDark = brightness == Brightness.dark;
 
     return ThemeData(
@@ -36,14 +30,9 @@ abstract final class AppTheme {
           onWarning: isDark ? const Color(0xFF432B00) : Colors.white,
         ),
       ],
-      cardTheme: const CardThemeData(
-        margin: EdgeInsets.zero,
-        clipBehavior: Clip.antiAlias,
-      ),
+      cardTheme: const CardThemeData(margin: EdgeInsets.zero, clipBehavior: Clip.antiAlias),
       inputDecorationTheme: const InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium)),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
       ),
     );
   }

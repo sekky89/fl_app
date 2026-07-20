@@ -1,58 +1,61 @@
 import 'dart:async';
 
-import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
+import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_recognition.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:image_recognition/image_recognition.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-/// Creates one SDK-neutral recognition session for each inventory flow.
-///
-/// Native adapters and tests replace this provider without leaking their types
-/// into the inventory ViewModel.
-final inventoryRecognitionSessionProvider = Provider.autoDispose.family<ImageRecognitionSession, String>(
-  (ref, flowInstanceId) => FixtureImageRecognitionSession(),
-);
+part 'inventory_recognition_controller.freezed.dart';
+part 'inventory_recognition_controller.g.dart';
 
 sealed class InventoryRecognitionState {
   const InventoryRecognitionState();
 }
 
-final class InventoryRecognitionRunning extends InventoryRecognitionState {
-  const InventoryRecognitionRunning();
+@freezed
+abstract class InventoryRecognitionRunning extends InventoryRecognitionState with _$InventoryRecognitionRunning {
+  const InventoryRecognitionRunning._() : super();
+
+  const factory InventoryRecognitionRunning() = _InventoryRecognitionRunning;
 }
 
-final class InventoryRecognitionAcceptedState extends InventoryRecognitionState {
-  const InventoryRecognitionAcceptedState(this.scanResult);
+@freezed
+abstract class InventoryRecognitionAcceptedState extends InventoryRecognitionState
+    with _$InventoryRecognitionAcceptedState {
+  const InventoryRecognitionAcceptedState._() : super();
 
-  final InventoryScanResult scanResult;
+  const factory InventoryRecognitionAcceptedState(InventoryScanResult scanResult) = _InventoryRecognitionAcceptedState;
 }
 
-final class InventoryRecognitionRejectedState extends InventoryRecognitionState {
-  const InventoryRecognitionRejectedState({this.adapterReason, this.inventoryResult})
-    : assert((adapterReason == null) != (inventoryResult == null), 'Exactly one rejection source must be provided.');
+@freezed
+abstract class InventoryRecognitionRejectedState extends InventoryRecognitionState
+    with _$InventoryRecognitionRejectedState {
+  const InventoryRecognitionRejectedState._() : super();
 
-  final InventoryRecognitionRejection? adapterReason;
-  final InventoryActionResult? inventoryResult;
+  @Assert('(adapterReason == null) != (inventoryResult == null)', 'Exactly one rejection source must be provided.')
+  const factory InventoryRecognitionRejectedState({
+    InventoryRecognitionRejection? adapterReason,
+    InventoryActionResult? inventoryResult,
+  }) = _InventoryRecognitionRejectedState;
 }
 
-final class InventoryRecognitionFailureState extends InventoryRecognitionState {
-  const InventoryRecognitionFailureState(this.failure);
+@freezed
+abstract class InventoryRecognitionFailureState extends InventoryRecognitionState
+    with _$InventoryRecognitionFailureState {
+  const InventoryRecognitionFailureState._() : super();
 
-  final RecognitionFailure failure;
+  const factory InventoryRecognitionFailureState(RecognitionFailure failure) = _InventoryRecognitionFailureState;
 }
-
-final inventoryRecognitionControllerProvider = NotifierProvider.autoDispose
-    .family<InventoryRecognitionController, InventoryRecognitionState, String>(InventoryRecognitionController.new);
 
 /// Owns recognition resources for one inventory business-flow instance.
-final class InventoryRecognitionController extends Notifier<InventoryRecognitionState> {
-  InventoryRecognitionController(this.flowInstanceId);
-
-  final String flowInstanceId;
-
+@riverpod
+final class InventoryRecognitionController extends _$InventoryRecognitionController {
   late ImageRecognitionSession _session;
-  late ImageRecognitionInventoryAdapter _adapter;
+  late InventoryRecognitionAdapter _adapter;
   // These fields are centrally cancelled by _cancelSubscriptions on stop, start failure, and disposal.
   // ignore: cancel_subscriptions
   StreamSubscription<RecognitionResult>? _resultSubscription;
@@ -66,9 +69,9 @@ final class InventoryRecognitionController extends Notifier<InventoryRecognition
   Future<void>? _disposeFuture;
 
   @override
-  InventoryRecognitionState build() {
+  InventoryRecognitionState build(FlowInstanceId flowInstanceId) {
     _session = ref.watch(inventoryRecognitionSessionProvider(flowInstanceId));
-    _adapter = ImageRecognitionInventoryAdapter();
+    _adapter = ref.watch(inventoryRecognitionAdapterProvider(flowInstanceId));
     ref.onDispose(() => unawaited(_disposeResources()));
     return const InventoryRecognitionRunning();
   }
@@ -168,12 +171,16 @@ final class InventoryRecognitionController extends Notifier<InventoryRecognition
   Future<void> _disposeResources() {
     if (_disposeFuture case final future?) return future;
     _disposed = true;
-    return _disposeFuture = _lifecycle.then((_) async {
-      _started = false;
-      ++_runGeneration;
+    _started = false;
+    ++_runGeneration;
+    // Request native shutdown immediately. Waiting for an earlier lifecycle
+    // future before issuing stop can leave a dismissed camera surface running
+    // when that future is waiting on a platform callback.
+    final stopFuture = _session.stop();
+    return _disposeFuture = Future<void>(() async {
       await _cancelSubscriptions();
       try {
-        await _session.stop();
+        await stopFuture;
       } finally {
         await _session.dispose();
       }

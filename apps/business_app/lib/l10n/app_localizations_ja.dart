@@ -142,6 +142,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inventoryQuantityRequired => 'すべての商品の数量を入力してください。';
 
   @override
+  String get inventoryQuantityInvalidFormat => '数量は整数で入力してください。';
+
+  @override
   String get inventoryQuantityNegative => '数量は0以上で入力してください。';
 
   @override
@@ -167,6 +170,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get inventorySubmitFailure => '棚卸結果を送信できませんでした。';
+
+  @override
+  String get inventoryOutboxCapacityExceeded => '未送信データの保存上限に達したため送信できません。通信状態を確認してから再試行してください。';
 
   @override
   String get inventoryFinish => '棚卸を終了';

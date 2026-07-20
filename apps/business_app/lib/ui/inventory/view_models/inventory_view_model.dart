@@ -1,17 +1,16 @@
-import 'dart:collection';
-
-import 'package:fl_app/app/providers/inventory_submission_providers.dart';
-import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/providers/app_clock_provider.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
-import 'package:fl_app/data/inventory/api_inventory_repository.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
-import 'package:fl_app/data/inventory/inventory_repository.dart';
+import 'package:fl_app/app/providers/inventory_repository_providers.dart';
+import 'package:fl_app/app/providers/inventory_submission_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
+
+part 'inventory_view_model.freezed.dart';
+part 'inventory_view_model.g.dart';
 
 enum InventoryPhase {
   initial,
@@ -36,97 +35,89 @@ enum InventoryActionResult {
   submissionFailed,
 }
 
-final class InventoryState {
-  InventoryState({
-    required this.flowId,
-    this.phase = InventoryPhase.initial,
-    List<InventoryShelf> shelves = const [],
-    this.selectedShelf,
-    List<InventoryCountLine> lines = const [],
-    Set<String> appliedScanEventIds = const {},
-    List<InventoryValidationIssue> validationIssues = const [],
-    List<InventorySubmissionFieldError> submissionFieldErrors = const [],
-    this.receipt,
-    this.queuedOperationId,
-  }) : shelves = UnmodifiableListView(List.of(shelves)),
-       lines = UnmodifiableListView(List.of(lines)),
-       appliedScanEventIds = UnmodifiableSetView(Set.of(appliedScanEventIds)),
-       validationIssues = UnmodifiableListView(List.of(validationIssues)),
-       submissionFieldErrors = UnmodifiableListView(List.of(submissionFieldErrors));
+enum InventoryQuantityErrorCode { required, invalidFormat, negative, serverRejected }
 
-  final String flowId;
-  final InventoryPhase phase;
-  final List<InventoryShelf> shelves;
-  final InventoryShelf? selectedShelf;
-  final List<InventoryCountLine> lines;
-  final Set<String> appliedScanEventIds;
-  final List<InventoryValidationIssue> validationIssues;
-  final List<InventorySubmissionFieldError> submissionFieldErrors;
-  final InventorySubmissionReceipt? receipt;
-  final String? queuedOperationId;
-
-  InventoryState copyWith({
-    InventoryPhase? phase,
-    List<InventoryShelf>? shelves,
-    InventoryShelf? selectedShelf,
-    bool clearSelectedShelf = false,
-    List<InventoryCountLine>? lines,
-    Set<String>? appliedScanEventIds,
-    List<InventoryValidationIssue>? validationIssues,
-    List<InventorySubmissionFieldError>? submissionFieldErrors,
-    InventorySubmissionReceipt? receipt,
-    bool clearReceipt = false,
-    String? queuedOperationId,
-    bool clearQueuedOperationId = false,
-  }) => InventoryState(
-    flowId: flowId,
-    phase: phase ?? this.phase,
-    shelves: shelves ?? this.shelves,
-    selectedShelf: clearSelectedShelf ? null : selectedShelf ?? this.selectedShelf,
-    lines: lines ?? this.lines,
-    appliedScanEventIds: appliedScanEventIds ?? this.appliedScanEventIds,
-    validationIssues: validationIssues ?? this.validationIssues,
-    submissionFieldErrors: submissionFieldErrors ?? this.submissionFieldErrors,
-    receipt: clearReceipt ? null : receipt ?? this.receipt,
-    queuedOperationId: clearQueuedOperationId ? null : queuedOperationId ?? this.queuedOperationId,
-  );
+@freezed
+abstract class InventoryQuantityFieldState with _$InventoryQuantityFieldState {
+  const factory InventoryQuantityFieldState({
+    required String productId,
+    required String rawValue,
+    required int? value,
+    required InventoryQuantityErrorCode? errorCode,
+    required bool isDirty,
+  }) = _InventoryQuantityFieldState;
 }
 
-typedef InventoryOperationIdFactory = String Function(String flowId);
+@freezed
+abstract class InventoryState with _$InventoryState {
+  const InventoryState._();
 
-final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) {
-  final profile = ref.watch(validationLabControllerProvider.select((state) => state.activeDataProfile));
-  final client = ref.watch(inventoryApiClientProvider);
-  if (client != null) {
-    return ApiInventoryRepository(
-      api: client.getWorkflowsApi(),
-      workflowId: 'inventory',
-      acceptLanguage: ref.watch(inventoryApiAcceptLanguageProvider),
-      additionalHeaders: ref.watch(inventoryApiReadHeadersProvider),
+  const factory InventoryState({
+    required FlowInstanceId flowId,
+    @Default(InventoryPhase.initial) InventoryPhase phase,
+    @Default([]) List<InventoryShelf> shelves,
+    InventoryShelf? selectedShelf,
+    @Default([]) List<InventoryCountLine> lines,
+    @Default({}) Set<String> appliedScanEventIds,
+    @Default([]) List<InventoryValidationIssue> validationIssues,
+    @Default([]) List<InventorySubmissionFieldError> submissionFieldErrors,
+    @Default({}) Map<String, int?> baselineQuantities,
+    @Default({}) Map<String, String> quantityInputValues,
+    InventorySubmissionFailureKind? submissionFailureKind,
+    InventorySubmissionReceipt? receipt,
+    String? queuedOperationId,
+  }) = _InventoryState;
+
+  Map<String, InventoryCountLine> get linesByProductId => {for (final line in lines) line.product.id: line};
+
+  List<InventoryQuantityFieldState> get quantityFields => [
+    for (final line in lines) quantityFieldFor(line.product.id)!,
+  ];
+
+  InventoryQuantityFieldState? quantityFieldFor(String productId) {
+    final line = linesByProductId[productId];
+    if (line == null) return null;
+    final rawValue = quantityInputValues[productId] ?? '';
+    final parsedValue = _parseQuantity(rawValue);
+    return InventoryQuantityFieldState(
+      productId: productId,
+      rawValue: rawValue,
+      value: parsedValue,
+      errorCode: _quantityErrorFor(line, rawValue, parsedValue),
+      isDirty: _isQuantityDirty(rawValue, parsedValue, baselineQuantities[productId]),
     );
   }
-  return FakeInventoryRepository.fromDataset(FixtureInventoryDataset.forProfile(profile));
-});
 
-final inventoryOperationIdFactoryProvider = Provider<InventoryOperationIdFactory>(
-  (ref) =>
-      (_) => const Uuid().v4(),
-);
+  bool get isDirty => quantityFields.any((field) => field.isDirty);
+  bool get isValid => phase != InventoryPhase.submitting && quantityFields.every((field) => field.errorCode == null);
 
-final inventoryViewModelProvider = NotifierProvider.autoDispose.family<InventoryViewModel, InventoryState, String>(
-  InventoryViewModel.new,
-);
+  InventoryQuantityErrorCode? _quantityErrorFor(InventoryCountLine line, String rawValue, int? parsedValue) {
+    if (submissionFieldErrors.any(
+      (error) => error.fieldId == 'quantity' && (error.targetItemId == null || error.targetItemId == line.product.id),
+    )) {
+      return InventoryQuantityErrorCode.serverRejected;
+    }
+    if (rawValue.trim().isEmpty) return InventoryQuantityErrorCode.required;
+    if (parsedValue == null) return InventoryQuantityErrorCode.invalidFormat;
+    if (parsedValue < 0) return InventoryQuantityErrorCode.negative;
+    return null;
+  }
+}
 
-final class InventoryViewModel extends Notifier<InventoryState> {
-  InventoryViewModel(this.flowId);
+typedef InventoryOperationIdFactory = String Function(FlowInstanceId flowId);
 
-  final String flowId;
+@Riverpod(keepAlive: true)
+InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
+    (_) => const Uuid().v4();
+
+@riverpod
+final class InventoryViewModel extends _$InventoryViewModel {
   int _generation = 0;
   InventoryRequestCancellation? _activeReadCancellation;
   InventorySubmissionCommand? _pendingSubmissionCommand;
 
   @override
-  InventoryState build() {
+  InventoryState build(FlowInstanceId flowId) {
     ref.onDispose(() {
       _generation++;
       _activeReadCancellation?.cancel();
@@ -141,13 +132,15 @@ final class InventoryViewModel extends Notifier<InventoryState> {
     final cancellation = _beginRead();
     state = state.copyWith(
       phase: InventoryPhase.loadingShelves,
-      clearSelectedShelf: true,
+      selectedShelf: null,
       lines: const [],
       appliedScanEventIds: const {},
       validationIssues: const [],
       submissionFieldErrors: const [],
-      clearReceipt: true,
-      clearQueuedOperationId: true,
+      baselineQuantities: const {},
+      quantityInputValues: const {},
+      receipt: null,
+      queuedOperationId: null,
     );
     try {
       final shelves = await ref.read(inventoryRepositoryProvider).loadShelves(cancellation: cancellation);
@@ -173,8 +166,10 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       appliedScanEventIds: const {},
       validationIssues: const [],
       submissionFieldErrors: const [],
-      clearReceipt: true,
-      clearQueuedOperationId: true,
+      baselineQuantities: const {},
+      quantityInputValues: const {},
+      receipt: null,
+      queuedOperationId: null,
     );
     try {
       final products = await ref.read(inventoryRepositoryProvider).loadProducts(shelfId, cancellation: cancellation);
@@ -182,6 +177,8 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       state = state.copyWith(
         phase: InventoryPhase.counting,
         lines: [for (final product in products) InventoryCountLine(product: product)],
+        baselineQuantities: {for (final product in products) product.id: null},
+        quantityInputValues: {for (final product in products) product.id: ''},
       );
     } on Object {
       if (generation != _generation) return;
@@ -203,9 +200,12 @@ final class InventoryViewModel extends Notifier<InventoryState> {
     final lines = state.lines.toList();
     final current = lines[index];
     lines[index] = current.withCountedQuantity((current.countedQuantity ?? 0) + 1);
+    final quantityInputValues = Map<String, String>.of(state.quantityInputValues)
+      ..[current.product.id] = lines[index].countedQuantity.toString();
     _pendingSubmissionCommand = null;
     state = state.copyWith(
       lines: lines,
+      quantityInputValues: quantityInputValues,
       appliedScanEventIds: {...state.appliedScanEventIds, result.eventId},
       validationIssues: const [],
       submissionFieldErrors: const [],
@@ -214,22 +214,54 @@ final class InventoryViewModel extends Notifier<InventoryState> {
   }
 
   InventoryActionResult setCountedQuantity(String productId, int? quantity) {
+    return setQuantityInput(productId, quantity?.toString() ?? '');
+  }
+
+  InventoryActionResult setQuantityInput(String productId, String rawValue) {
     if (state.phase != InventoryPhase.counting) return InventoryActionResult.invalidState;
     final index = state.lines.indexWhere((line) => line.product.id == productId);
     if (index < 0) return InventoryActionResult.unknownProduct;
     final lines = state.lines.toList();
-    lines[index] = lines[index].withCountedQuantity(quantity);
+    final parsedValue = _parseQuantity(rawValue);
+    lines[index] = lines[index].withCountedQuantity(parsedValue);
+    final quantityInputValues = Map<String, String>.of(state.quantityInputValues)..[productId] = rawValue;
     _pendingSubmissionCommand = null;
     state = state.copyWith(
       lines: lines,
+      quantityInputValues: quantityInputValues,
       validationIssues: validateInventoryCount(shelf: state.selectedShelf, lines: lines),
       submissionFieldErrors: const [],
     );
     return InventoryActionResult.accepted;
   }
 
+  /// Clears the dirty baseline synchronously so PopScope can leave without
+  /// waiting for I/O. The next shelf selection replaces the retained rows.
+  void discardPendingChanges() {
+    if (state.phase != InventoryPhase.counting) return;
+    state = state.copyWith(
+      phase: InventoryPhase.choosingShelf,
+      selectedShelf: null,
+      lines: const [],
+      appliedScanEventIds: const {},
+      baselineQuantities: const {},
+      quantityInputValues: const {},
+      validationIssues: const [],
+      submissionFieldErrors: const [],
+    );
+  }
+
   InventoryActionResult beginReview() {
     if (state.phase != InventoryPhase.counting) return InventoryActionResult.invalidState;
+    if (!state.isValid) {
+      final hasNegative = state.quantityFields.any((field) => field.errorCode == InventoryQuantityErrorCode.negative);
+      state = state.copyWith(
+        validationIssues: [
+          if (hasNegative) InventoryValidationIssue.quantityNegative else InventoryValidationIssue.quantityRequired,
+        ],
+      );
+      return InventoryActionResult.validationFailed;
+    }
     final issues = validateInventoryCount(shelf: state.selectedShelf, lines: state.lines);
     if (issues.isNotEmpty) {
       state = state.copyWith(validationIssues: issues);
@@ -258,16 +290,28 @@ final class InventoryViewModel extends Notifier<InventoryState> {
 
     final generation = _generation;
     final command = _pendingSubmissionCommand ??= _createSubmissionCommand();
-    state = state.copyWith(phase: InventoryPhase.submitting);
+    state = state.copyWith(phase: InventoryPhase.submitting, submissionFailureKind: null);
     try {
       final outcome = await ref.read(inventorySubmissionGatewayProvider).submit(command);
       if (!ref.mounted || generation != _generation) return InventoryActionResult.accepted;
       _pendingSubmissionCommand = null;
       switch (outcome) {
         case InventorySubmissionConfirmed(:final receipt):
-          state = state.copyWith(phase: InventoryPhase.completed, receipt: receipt, clearQueuedOperationId: true);
+          state = state.copyWith(
+            phase: InventoryPhase.completed,
+            submissionFailureKind: null,
+            receipt: receipt,
+            queuedOperationId: null,
+            baselineQuantities: {for (final line in state.lines) line.product.id: line.countedQuantity},
+          );
         case InventorySubmissionQueued(:final operationId):
-          state = state.copyWith(phase: InventoryPhase.completed, queuedOperationId: operationId, clearReceipt: true);
+          state = state.copyWith(
+            phase: InventoryPhase.completed,
+            submissionFailureKind: null,
+            queuedOperationId: operationId,
+            receipt: null,
+            baselineQuantities: {for (final line in state.lines) line.product.id: line.countedQuantity},
+          );
       }
       return InventoryActionResult.accepted;
     } on InventorySubmissionException catch (error) {
@@ -280,11 +324,14 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       if (_isDefinitiveSubmissionFailure(error.kind)) {
         _pendingSubmissionCommand = null;
       }
-      state = state.copyWith(phase: InventoryPhase.submitFailure);
+      state = state.copyWith(phase: InventoryPhase.submitFailure, submissionFailureKind: error.kind);
       return InventoryActionResult.submissionFailed;
     } on Object {
       if (!ref.mounted || generation != _generation) return InventoryActionResult.submissionFailed;
-      state = state.copyWith(phase: InventoryPhase.submitFailure);
+      state = state.copyWith(
+        phase: InventoryPhase.submitFailure,
+        submissionFailureKind: InventorySubmissionFailureKind.unknown,
+      );
       return InventoryActionResult.submissionFailed;
     }
   }
@@ -315,6 +362,18 @@ final class InventoryViewModel extends Notifier<InventoryState> {
       createdAt: ref.read(appClockProvider).now().toUtc(),
     );
   }
+}
+
+int? _parseQuantity(String rawValue) {
+  final normalized = rawValue.trim();
+  if (normalized.isEmpty) return null;
+  return int.tryParse(normalized);
+}
+
+bool _isQuantityDirty(String rawValue, int? parsedValue, int? baselineValue) {
+  if (parsedValue != null) return parsedValue != baselineValue;
+  if (rawValue.isEmpty) return baselineValue != null;
+  return true;
 }
 
 bool _isDefinitiveSubmissionFailure(InventorySubmissionFailureKind kind) => switch (kind) {

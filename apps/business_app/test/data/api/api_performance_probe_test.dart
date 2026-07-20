@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fl_app/core/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/data/api/api_performance_probe.dart';
 import 'package:fl_app/data/api/measured_api_client.dart';
 import 'package:flutter_test/flutter_test.dart';

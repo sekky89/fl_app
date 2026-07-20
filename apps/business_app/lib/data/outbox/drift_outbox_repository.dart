@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
 import 'package:fl_app/data/outbox/outbox_database.dart';
 import 'package:fl_app/data/outbox/outbox_status_mapping.dart';
@@ -8,10 +9,12 @@ import 'package:fl_app/domain/outbox/outbox_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 
 final class DriftOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
-  const DriftOutboxRepository(this._database, {this.capacity = const OutboxCapacity()});
+  DriftOutboxRepository(this._database, {this.capacity = const OutboxCapacity(), Clock? clock})
+    : _clock = clock ?? const Clock();
 
   final OutboxDatabase _database;
   final OutboxCapacity capacity;
+  final Clock _clock;
 
   @override
   Future<T> transaction<T>(Future<T> Function() action) => _database.transaction(action);
@@ -90,6 +93,52 @@ final class DriftOutboxRepository implements TransactionalOutboxRepository, Outb
   }
 
   @override
+  Future<OutboxOperation?> claimNextPending({required String userId, required DateTime dueAt}) {
+    return _database.transaction(() async {
+      final query = _database.select(_database.outboxEntries)
+        ..where(
+          (entry) =>
+              entry.userId.equals(userId) &
+              entry.state.equals(OutboxOperationState.pending.name) &
+              (entry.nextAttemptAt.isNull() | entry.nextAttemptAt.isSmallerOrEqualValue(dueAt)),
+        )
+        ..orderBy([
+          (entry) => OrderingTerm(expression: entry.createdAt),
+          (entry) => OrderingTerm(expression: entry.operationId),
+        ])
+        ..limit(1);
+      final candidate = await query.getSingleOrNull();
+      if (candidate == null) return null;
+      final update = _database.update(_database.outboxEntries)
+        ..where(
+          (entry) =>
+              entry.userId.equals(userId) &
+              entry.operationId.equals(candidate.operationId) &
+              entry.state.equals(OutboxOperationState.pending.name),
+        );
+      final changed = await update.write(
+        OutboxEntriesCompanion(state: Value(OutboxOperationState.sending.name), sendingStartedAt: Value(dueAt)),
+      );
+      if (changed != 1) return null;
+      return _toDomain(candidate.copyWith(state: OutboxOperationState.sending.name, sendingStartedAt: Value(dueAt)));
+    });
+  }
+
+  @override
+  Future<int> recoverStaleSending({required String userId, required DateTime staleBefore}) async {
+    final statement = _database.update(_database.outboxEntries)
+      ..where(
+        (entry) =>
+            entry.userId.equals(userId) &
+            entry.state.equals(OutboxOperationState.sending.name) &
+            (entry.sendingStartedAt.isNull() | entry.sendingStartedAt.isSmallerOrEqualValue(staleBefore)),
+      );
+    return statement.write(
+      OutboxEntriesCompanion(state: Value(OutboxOperationState.pending.name), sendingStartedAt: const Value(null)),
+    );
+  }
+
+  @override
   Future<void> markForRetry({
     required String userId,
     required String operationId,
@@ -133,25 +182,42 @@ final class DriftOutboxRepository implements TransactionalOutboxRepository, Outb
     required OutboxFailureCause? cause,
     required String? failureCode,
   }) async {
-    final statement = _database.update(_database.outboxEntries)
-      ..where((entry) => entry.userId.equals(userId) & entry.operationId.equals(operationId));
-    await statement.write(
-      OutboxEntriesCompanion.custom(
-        state: Constant(state.name),
-        attempts: _database.outboxEntries.attempts + const Constant(1),
-        nextAttemptAt: nextAttemptAt.present ? Constant(nextAttemptAt.value) : const Constant(null),
-        failureClassification: Constant(classification.name),
-        failureCause: Constant(cause?.name),
-        failureCode: Constant(failureCode),
-      ),
-    );
+    await _database.transaction(() async {
+      final statement = _database.update(_database.outboxEntries)
+        ..where(
+          (entry) =>
+              entry.userId.equals(userId) &
+              entry.operationId.equals(operationId) &
+              entry.state.equals(OutboxOperationState.sending.name),
+        );
+      final changed = await statement.write(
+        OutboxEntriesCompanion.custom(
+          state: Constant(state.name),
+          attempts: _database.outboxEntries.attempts + const Constant(1),
+          nextAttemptAt: nextAttemptAt.present ? Constant(nextAttemptAt.value) : const Constant(null),
+          sendingStartedAt: const Constant(null),
+          failureClassification: Constant(classification.name),
+          failureCause: Constant(cause?.name),
+          failureCode: Constant(failureCode),
+        ),
+      );
+      if (changed == 1) await _recordCompletion(userId);
+    });
   }
 
   @override
   Future<void> deleteSucceeded({required String userId, required String operationId}) async {
-    await (_database.delete(
-      _database.outboxEntries,
-    )..where((entry) => entry.userId.equals(userId) & entry.operationId.equals(operationId))).go();
+    await _database.transaction(() async {
+      final deleted =
+          await (_database.delete(_database.outboxEntries)..where(
+                (entry) =>
+                    entry.userId.equals(userId) &
+                    entry.operationId.equals(operationId) &
+                    entry.state.equals(OutboxOperationState.sending.name),
+              ))
+              .go();
+      if (deleted == 1) await _recordCompletion(userId);
+    });
   }
 
   @override
@@ -163,18 +229,34 @@ final class DriftOutboxRepository implements TransactionalOutboxRepository, Outb
           .getSingle();
 
   @override
-  Future<int> deleteForUser(String userId) =>
-      (_database.delete(_database.outboxEntries)..where((entry) => entry.userId.equals(userId))).go();
+  Future<int> deleteForUser(String userId) => _database.transaction(() async {
+    final deleted = await (_database.delete(
+      _database.outboxEntries,
+    )..where((entry) => entry.userId.equals(userId))).go();
+    await (_database.delete(_database.outboxSyncStatuses)..where((entry) => entry.userId.equals(userId))).go();
+    return deleted;
+  });
 
   @override
   Stream<OutboxQueueStatus> watchStatus(String userId) {
-    final query = _database.select(_database.outboxEntries)..where((entry) => entry.userId.equals(userId));
-    return query.watch().map((rows) {
+    final query = _database.customSelect(
+      'SELECT state, NULL AS last_completed_at FROM outbox_entries WHERE user_id = ?1 '
+      'UNION ALL SELECT NULL AS state, last_completed_at FROM outbox_sync_statuses WHERE user_id = ?1',
+      variables: [Variable.withString(userId)],
+      readsFrom: {_database.outboxEntries, _database.outboxSyncStatuses},
+    );
+    return query.watch().map((resultRows) {
       var pending = 0;
       var failed = 0;
       var synchronizing = false;
-      for (final row in rows) {
-        switch (OutboxOperationState.values.byName(row.state)) {
+      DateTime? lastCompletedAt;
+      for (final row in resultRows) {
+        final state = row.readNullable<String>('state');
+        if (state == null) {
+          lastCompletedAt = row.readNullable<DateTime>('last_completed_at')?.toUtc();
+          continue;
+        }
+        switch (OutboxOperationState.values.byName(state)) {
           case OutboxOperationState.pending:
             pending++;
           case OutboxOperationState.sending:
@@ -185,7 +267,12 @@ final class DriftOutboxRepository implements TransactionalOutboxRepository, Outb
             break;
         }
       }
-      return OutboxQueueStatus(pendingCount: pending, failedCount: failed, isSynchronizing: synchronizing);
+      return OutboxQueueStatus(
+        pendingCount: pending,
+        failedCount: failed,
+        isSynchronizing: synchronizing,
+        lastCompletedAt: lastCompletedAt,
+      );
     });
   }
 
@@ -259,6 +346,7 @@ final class DriftOutboxRepository implements TransactionalOutboxRepository, Outb
     attempts: Value(operation.attempts),
     createdAt: operation.createdAt,
     nextAttemptAt: Value(operation.nextAttemptAt),
+    sendingStartedAt: Value(operation.sendingStartedAt),
     failureClassification: Value(operation.failureClassification?.name),
     failureCause: Value(operation.failureCause?.name),
     failureCode: Value(operation.failureCode),
@@ -276,10 +364,17 @@ final class DriftOutboxRepository implements TransactionalOutboxRepository, Outb
     attempts: row.attempts,
     createdAt: row.createdAt,
     nextAttemptAt: row.nextAttemptAt,
+    sendingStartedAt: row.sendingStartedAt,
     failureClassification: row.failureClassification == null
         ? null
         : OutboxFailureClassification.values.byName(row.failureClassification!),
     failureCause: row.failureCause == null ? null : OutboxFailureCause.values.byName(row.failureCause!),
     failureCode: row.failureCode,
   );
+
+  Future<void> _recordCompletion(String userId) => _database
+      .into(_database.outboxSyncStatuses)
+      .insertOnConflictUpdate(
+        OutboxSyncStatusesCompanion.insert(userId: userId, lastCompletedAt: _clock.now().toUtc()),
+      );
 }

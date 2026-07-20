@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:fl_app/core/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talker/talker.dart';
 

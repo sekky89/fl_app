@@ -1,37 +1,15 @@
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:image_recognition/image_recognition.dart';
-
-enum InventoryRecognitionRejection {
-  emptyEventId,
-  invalidEventId,
-  duplicateEventId,
-  missingProductCode,
-  ambiguousProductCode,
-}
-
-sealed class InventoryRecognitionAdapterResult {
-  const InventoryRecognitionAdapterResult();
-}
-
-final class InventoryRecognitionAccepted extends InventoryRecognitionAdapterResult {
-  const InventoryRecognitionAccepted(this.scanResult);
-
-  final InventoryScanResult scanResult;
-}
-
-final class InventoryRecognitionRejected extends InventoryRecognitionAdapterResult {
-  const InventoryRecognitionRejected(this.reason);
-
-  final InventoryRecognitionRejection reason;
-}
 
 /// Converts SDK-neutral recognition events into the inventory domain boundary.
 ///
 /// Keep one adapter per inventory flow so duplicate recognition callbacks are
 /// rejected before they reach [InventoryScanResult] consumers.
-final class ImageRecognitionInventoryAdapter {
+final class ImageRecognitionInventoryAdapter implements InventoryRecognitionAdapter {
   final Set<String> _acceptedEventIds = {};
 
+  @override
   InventoryRecognitionAdapterResult adapt(RecognitionResult result) {
     final eventId = result.id.trim();
     if (eventId.isEmpty) {

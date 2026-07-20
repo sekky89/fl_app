@@ -1,4 +1,4 @@
-import 'package:fl_app/ui/core/app_page_frame.dart';
+import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

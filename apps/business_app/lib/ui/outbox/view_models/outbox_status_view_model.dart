@@ -2,56 +2,34 @@ import 'dart:async';
 
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'outbox_status_view_model.freezed.dart';
+part 'outbox_status_view_model.g.dart';
 
 enum OutboxStatusLoadFailure { observe, loadFailed, retry, discard }
 
-final class OutboxStatusViewState {
-  const OutboxStatusViewState({
-    this.status,
-    this.failedOperations = const [],
-    this.isLoading = true,
-    this.activeOperationId,
-    this.failure,
-  });
-
-  final OutboxQueueStatus? status;
-  final List<FailedOutboxOperation> failedOperations;
-  final bool isLoading;
-  final String? activeOperationId;
-  final OutboxStatusLoadFailure? failure;
-
-  OutboxStatusViewState copyWith({
+@freezed
+abstract class OutboxStatusViewState with _$OutboxStatusViewState {
+  const factory OutboxStatusViewState({
     OutboxQueueStatus? status,
-    List<FailedOutboxOperation>? failedOperations,
-    bool? isLoading,
+    @Default([]) List<FailedOutboxOperation> failedOperations,
+    @Default(true) bool isLoading,
     String? activeOperationId,
-    bool clearActiveOperation = false,
     OutboxStatusLoadFailure? failure,
-    bool clearFailure = false,
-  }) => OutboxStatusViewState(
-    status: status ?? this.status,
-    failedOperations: failedOperations ?? this.failedOperations,
-    isLoading: isLoading ?? this.isLoading,
-    activeOperationId: clearActiveOperation ? null : (activeOperationId ?? this.activeOperationId),
-    failure: clearFailure ? null : (failure ?? this.failure),
-  );
+  }) = _OutboxStatusViewState;
 }
 
-final outboxStatusViewModelProvider = NotifierProvider.autoDispose
-    .family<OutboxStatusViewModel, OutboxStatusViewState, String>(OutboxStatusViewModel.new);
-
 /// Page-scoped projection of one authenticated user's durable queue.
-final class OutboxStatusViewModel extends Notifier<OutboxStatusViewState> {
-  OutboxStatusViewModel(this.userId);
-
-  final String userId;
+@riverpod
+final class OutboxStatusViewModel extends _$OutboxStatusViewModel {
   StreamSubscription<OutboxQueueStatus>? _subscription;
   bool _disposed = false;
   int _loadGeneration = 0;
 
   @override
-  OutboxStatusViewState build() {
+  OutboxStatusViewState build(String userId) {
     if (userId.isEmpty) throw ArgumentError.value(userId, 'userId', 'must not be empty');
     final repository = ref.watch(outboxStatusRepositoryProvider);
     _subscription = repository
@@ -59,7 +37,7 @@ final class OutboxStatusViewModel extends Notifier<OutboxStatusViewState> {
         .listen(
           (status) {
             if (_disposed) return;
-            state = state.copyWith(status: status, isLoading: false, clearFailure: true);
+            state = state.copyWith(status: status, isLoading: false, failure: null);
             unawaited(_loadFailed(repository));
           },
           onError: (Object _) {
@@ -95,7 +73,7 @@ final class OutboxStatusViewModel extends Notifier<OutboxStatusViewState> {
   }) async {
     if (state.activeOperationId != null) return;
     final repository = ref.read(outboxStatusRepositoryProvider);
-    state = state.copyWith(activeOperationId: operation.operationId, clearFailure: true);
+    state = state.copyWith(activeOperationId: operation.operationId, failure: null);
     try {
       await action(repository);
       if (_disposed) return;
@@ -104,7 +82,7 @@ final class OutboxStatusViewModel extends Notifier<OutboxStatusViewState> {
       if (_disposed) return;
       state = state.copyWith(failure: failure);
     } finally {
-      if (!_disposed) state = state.copyWith(clearActiveOperation: true);
+      if (!_disposed) state = state.copyWith(activeOperationId: null);
     }
   }
 
@@ -113,7 +91,7 @@ final class OutboxStatusViewModel extends Notifier<OutboxStatusViewState> {
     try {
       final operations = await repository.loadFailed(userId: userId);
       if (_disposed || generation != _loadGeneration) return;
-      state = state.copyWith(failedOperations: operations, isLoading: false, clearFailure: true);
+      state = state.copyWith(failedOperations: operations, isLoading: false, failure: null);
     } on Object {
       if (_disposed || generation != _loadGeneration) return;
       state = state.copyWith(isLoading: false, failure: OutboxStatusLoadFailure.loadFailed);

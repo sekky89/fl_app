@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/data/session/session_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
@@ -79,6 +80,31 @@ void main() {
     expect(snapshot.workflows.single.actions, hasLength(1));
     expect(() => snapshot.routes.clear(), throwsUnsupportedError);
     expect(() => snapshot.workflows.single.actions.clear(), throwsUnsupportedError);
+  });
+
+  test('login session is keyed and invokes app cleanup before logout', () async {
+    final terminatedUsers = <String>[];
+    final container = ProviderContainer(
+      overrides: [
+        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        sessionTerminationProvider.overrideWithValue(terminatedUsers.add),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final controller = container.read(sessionControllerProvider.notifier);
+    await controller.login();
+    final ready = container.read(sessionControllerProvider);
+    final sessionId = ready.sessionId!;
+    expect(sessionId.value, isNotEmpty);
+    expect(container.read(loginSessionConfigurationProvider(sessionId)).currentUser.userId, 'fixture-user');
+
+    controller.logout();
+    await container.pump();
+
+    expect(terminatedUsers, ['fixture-user']);
+    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+    expect(() => container.read(loginSessionConfigurationProvider(sessionId)), throwsA(anything));
   });
 }
 

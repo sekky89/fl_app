@@ -1,26 +1,26 @@
-import 'package:fl_app/core/logging/app_logging.dart';
-import 'package:fl_app/data/api/api_performance_probe.dart';
-import 'package:fl_app/data/api/measured_api_client.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fl_app/app/providers/api_performance_probe_providers.dart';
+import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/domain/validation/api_performance_probe.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'api_performance_probe_controller.freezed.dart';
+part 'api_performance_probe_controller.g.dart';
 
 enum ApiPerformanceProbePhase { idle, running, completed, failed }
 
-final class ApiPerformanceProbeState {
-  const ApiPerformanceProbeState({
-    this.phase = ApiPerformanceProbePhase.idle,
-    this.baseUrl = 'http://127.0.0.1:8080',
-    this.payload = ApiProbePayload.large,
-    this.gzip = true,
-    this.delay = Duration.zero,
-    this.result,
-  });
+@freezed
+abstract class ApiPerformanceProbeState with _$ApiPerformanceProbeState {
+  const ApiPerformanceProbeState._();
 
-  final ApiPerformanceProbePhase phase;
-  final String baseUrl;
-  final ApiProbePayload payload;
-  final bool gzip;
-  final Duration delay;
-  final ApiPerformanceProbeResult? result;
+  const factory ApiPerformanceProbeState({
+    @Default(ApiPerformanceProbePhase.idle) ApiPerformanceProbePhase phase,
+    @Default('http://127.0.0.1:8080') String baseUrl,
+    @Default(ApiProbePayload.large) ApiProbePayload payload,
+    @Default(true) bool gzip,
+    @Default(Duration.zero) Duration delay,
+    ApiPerformanceProbeResult? result,
+  }) = _ApiPerformanceProbeState;
 
   String get observableValue {
     final value = result;
@@ -31,60 +31,31 @@ final class ApiPerformanceProbeState {
         'decodeMs=${value.responseTransform.inMicroseconds / 1000};'
         'modelMs=${value.generatedModelConversionApproximation.inMicroseconds / 1000}';
   }
-
-  ApiPerformanceProbeState copyWith({
-    ApiPerformanceProbePhase? phase,
-    String? baseUrl,
-    ApiProbePayload? payload,
-    bool? gzip,
-    Duration? delay,
-    ApiPerformanceProbeResult? result,
-    bool clearResult = false,
-  }) => ApiPerformanceProbeState(
-    phase: phase ?? this.phase,
-    baseUrl: baseUrl ?? this.baseUrl,
-    payload: payload ?? this.payload,
-    gzip: gzip ?? this.gzip,
-    delay: delay ?? this.delay,
-    result: clearResult ? null : result ?? this.result,
-  );
 }
 
-final measuredApiClientFactoryProvider = Provider<MeasuredApiClientFactory>(
-  (ref) => MeasuredApiClientFactory(diagnostics: ref.watch(developmentDioDiagnosticsProvider)),
-);
-
-final apiPerformanceProbeRunnerProvider = Provider<ApiPerformanceProbeRunner>(
-  (ref) => ApiPerformanceProbe(ref.watch(measuredApiClientFactoryProvider)),
-);
-
-final apiPerformanceProbeControllerProvider =
-    NotifierProvider.autoDispose<ApiPerformanceProbeController, ApiPerformanceProbeState>(
-      ApiPerformanceProbeController.new,
-    );
-
-final class ApiPerformanceProbeController extends Notifier<ApiPerformanceProbeState> {
+@riverpod
+final class ApiPerformanceProbeController extends _$ApiPerformanceProbeController {
   @override
   ApiPerformanceProbeState build() => const ApiPerformanceProbeState();
 
   void setBaseUrl(String value) {
     if (state.phase == ApiPerformanceProbePhase.running) return;
-    state = state.copyWith(baseUrl: value.trim(), clearResult: true, phase: ApiPerformanceProbePhase.idle);
+    state = state.copyWith(baseUrl: value.trim(), result: null, phase: ApiPerformanceProbePhase.idle);
   }
 
   void setPayload(ApiProbePayload value) {
     if (state.phase == ApiPerformanceProbePhase.running) return;
-    state = state.copyWith(payload: value, clearResult: true, phase: ApiPerformanceProbePhase.idle);
+    state = state.copyWith(payload: value, result: null, phase: ApiPerformanceProbePhase.idle);
   }
 
   void setGzip(bool value) {
     if (state.phase == ApiPerformanceProbePhase.running) return;
-    state = state.copyWith(gzip: value, clearResult: true, phase: ApiPerformanceProbePhase.idle);
+    state = state.copyWith(gzip: value, result: null, phase: ApiPerformanceProbePhase.idle);
   }
 
   void setDelay(Duration value) {
     if (state.phase == ApiPerformanceProbePhase.running) return;
-    state = state.copyWith(delay: value, clearResult: true, phase: ApiPerformanceProbePhase.idle);
+    state = state.copyWith(delay: value, result: null, phase: ApiPerformanceProbePhase.idle);
   }
 
   Future<void> run() async {
@@ -95,14 +66,14 @@ final class ApiPerformanceProbeController extends Notifier<ApiPerformanceProbeSt
       gzip: state.gzip,
       delay: state.delay,
     );
-    state = state.copyWith(phase: ApiPerformanceProbePhase.running, clearResult: true);
+    state = state.copyWith(phase: ApiPerformanceProbePhase.running, result: null);
     ref.read(appLoggerProvider).info('api.performance.probe.started');
     try {
       final result = await ref.read(apiPerformanceProbeRunnerProvider).run(request);
       state = state.copyWith(phase: ApiPerformanceProbePhase.completed, result: result);
       ref.read(appLoggerProvider).info('api.performance.probe.completed');
     } catch (error, stackTrace) {
-      state = state.copyWith(phase: ApiPerformanceProbePhase.failed, clearResult: true);
+      state = state.copyWith(phase: ApiPerformanceProbePhase.failed, result: null);
       ref.read(appLoggerProvider).error('api.performance.probe.failed', error, stackTrace);
     }
   }

@@ -1,0 +1,29 @@
+import 'package:fl_app/app/providers/inventory_api_providers.dart';
+import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
+import 'package:fl_app/data/inventory/api_inventory_repository.dart';
+import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'inventory_repository_providers.g.dart';
+
+/// Composition root for the inventory repository implementation.
+///
+/// The inventory ViewModel consumes only [InventoryRepository]. Fixture/API
+/// selection and concrete construction stay at the application boundary.
+@Riverpod(keepAlive: true)
+InventoryRepository inventoryRepository(Ref ref) {
+  final profile = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeDataProfile));
+  final client = ref.watch(inventoryApiClientProvider);
+  if (client != null) {
+    return ApiInventoryRepository(
+      api: client.getWorkflowsApi(),
+      workflowId: 'inventory',
+      acceptLanguage: ref.watch(inventoryApiAcceptLanguageProvider),
+      additionalHeaders: ref.watch(inventoryApiReadHeadersProvider),
+    );
+  }
+  return FakeInventoryRepository.fromDataset(FixtureInventoryDataset.forProfile(profile));
+}

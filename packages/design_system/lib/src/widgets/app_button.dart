@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../foundations/app_tokens.dart';
 import 'app_loading_indicator.dart';
 
-enum AppButtonVariant { primary, secondary }
+enum AppButtonVariant { primary, secondary, destructive }
 
 /// The standard application action button.
 ///
@@ -46,10 +46,7 @@ class AppButton extends StatelessWidget {
               mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (leading != null) ...[
-                  leading!,
-                  const SizedBox(width: AppSpacing.small),
-                ],
+                if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.small)],
                 Flexible(child: Text(label, textAlign: TextAlign.center)),
               ],
             ),
@@ -57,37 +54,32 @@ class AppButton extends StatelessWidget {
     const style = ButtonStyle(
       minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)),
       padding: WidgetStatePropertyAll<EdgeInsets>(
-        EdgeInsets.symmetric(
-          horizontal: AppSpacing.medium,
-          vertical: AppSpacing.small,
-        ),
+        EdgeInsets.symmetric(horizontal: AppSpacing.medium, vertical: AppSpacing.small),
       ),
       shape: WidgetStatePropertyAll<OutlinedBorder>(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium)),
-        ),
+        RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
       ),
     );
     final button = switch (variant) {
-      AppButtonVariant.primary => FilledButton(
+      AppButtonVariant.primary => FilledButton(onPressed: effectiveOnPressed, style: style, child: child),
+      AppButtonVariant.destructive => FilledButton(
         onPressed: effectiveOnPressed,
-        style: style,
+        style: style.merge(
+          FilledButton.styleFrom(
+            backgroundColor: Theme.of(context).colorScheme.error,
+            foregroundColor: Theme.of(context).colorScheme.onError,
+          ),
+        ),
         child: child,
       ),
-      AppButtonVariant.secondary => OutlinedButton(
-        onPressed: effectiveOnPressed,
-        style: style,
-        child: child,
-      ),
+      AppButtonVariant.secondary => OutlinedButton(onPressed: effectiveOnPressed, style: style, child: child),
     };
 
     return Semantics(
       key: ValueKey<String>(automationId),
       identifier: automationId,
       label: label,
-      value: isLoading
-          ? 'loading'
-          : (effectiveOnPressed == null ? 'disabled' : 'idle'),
+      value: isLoading ? 'loading' : (effectiveOnPressed == null ? 'disabled' : 'idle'),
       button: true,
       enabled: effectiveOnPressed != null,
       onTap: effectiveOnPressed,

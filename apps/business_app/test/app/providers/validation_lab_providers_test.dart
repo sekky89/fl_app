@@ -1,10 +1,12 @@
+import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/providers/inventory_api_providers.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
+import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
 import 'package:fl_app/data/inventory/api_inventory_repository.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,5 +91,15 @@ void main() {
     expect(container.read(sessionControllerProvider).status, SessionStatus.ready);
     expect(container.read(validationLabControllerProvider).activeDataProfile, InventoryDataProfile.medium);
     expect(await container.read(inventoryRepositoryProvider).loadShelves(), hasLength(50));
+  });
+
+  test('app composition consumes probe config without depending on the Validation Lab ViewModel', () {
+    final container = ProviderContainer.test();
+
+    container.read(validationProbeConfigControllerProvider.notifier)
+      ..selectDataProfile(InventoryDataProfile.large)
+      ..activatePending();
+
+    expect(container.read(inventoryApiReadHeadersProvider)['X-Mock-Count'], '10000');
   });
 }

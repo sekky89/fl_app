@@ -32,6 +32,49 @@ func TestLargeStep1FixtureIsDeterministic(t *testing.T) {
 	}
 }
 
+func TestHeavyFixtureReturnsOneHundredThousandDeterministicItems(t *testing.T) {
+	response := serve(t, http.MethodGet, "/v1/workflows/inventory/step-1/items?size=heavy", "")
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want 200", response.StatusCode)
+	}
+	if response.Header.Get("X-Mock-Item-Count") != "100000" {
+		t.Fatalf("X-Mock-Item-Count = %q, want 100000", response.Header.Get("X-Mock-Item-Count"))
+	}
+	var page api.Step1ItemPage
+	decodeJSON(t, response.Body, &page)
+	if len(page.Items) != defaultHeavyCount {
+		t.Fatalf("item count = %d, want %d", len(page.Items), defaultHeavyCount)
+	}
+	if page.Items[0].ItemId != "arrival-00001" || page.Items[len(page.Items)-1].ItemId != "arrival-100000" {
+		t.Fatalf("unexpected fixture boundary: %q ... %q", page.Items[0].ItemId, page.Items[len(page.Items)-1].ItemId)
+	}
+}
+
+func TestExplicitFixtureCountIsCappedAtHeavyLimit(t *testing.T) {
+	response := serve(t, http.MethodGet, "/v1/workflows/inventory/step-1/items?count=100001", "")
+	defer response.Body.Close()
+	if response.Header.Get("X-Mock-Item-Count") != "100000" {
+		t.Fatalf("X-Mock-Item-Count = %q, want 100000", response.Header.Get("X-Mock-Item-Count"))
+	}
+}
+
+func TestMeasurementHealthIdentifiesServer(t *testing.T) {
+	response := serve(t, http.MethodGet, "/_measurement/health", "")
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want 200", response.StatusCode)
+	}
+	var payload struct {
+		Service       string `json:"service"`
+		SchemaVersion int    `json:"schemaVersion"`
+	}
+	decodeJSON(t, response.Body, &payload)
+	if payload.Service != measurementServiceID || payload.SchemaVersion != 1 {
+		t.Fatalf("health = %#v, want service identity and schema version", payload)
+	}
+}
+
 func TestGzipAndDelayControls(t *testing.T) {
 	started := time.Now()
 	response := serve(t, http.MethodGet, "/v1/workflows/inventory/step-2/items?step1ItemId=arrival-1&gzip=on&delayMs=20", "")

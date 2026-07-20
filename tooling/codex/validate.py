@@ -22,6 +22,12 @@ SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 AGENT_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_PATTERN = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
 SUPPORTED_SANDBOX_MODES = {"read-only", "workspace-write"}
+EXPECTED_AGENT_WIRING = {
+    "architect": ("review-flutter-architecture", "read-only"),
+    "implementer": ("develop-flutter-feature", "workspace-write"),
+    "quality-reviewer": ("review-flutter-quality", "read-only"),
+    "reviewer": ("review-flutter-change", "read-only"),
+}
 
 
 def load_yaml_mapping(path: Path, content: str) -> tuple[dict[str, Any] | None, list[str]]:
@@ -139,17 +145,23 @@ def validate_codex_config() -> list[str]:
 
 def validate_references() -> list[str]:
     errors: list[str] = []
+    guidance_path = ROOT / "AGENTS.md"
+    if not guidance_path.is_file():
+        return ["AGENTS.md: file is missing"]
     if not SKILLS_ROOT.is_dir() or not AGENTS_ROOT.is_dir():
         return errors
-    guidance = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    guidance = guidance_path.read_text(encoding="utf-8")
     skill_names = {path.name for path in SKILLS_ROOT.iterdir() if path.is_dir()}
     agent_names = {path.stem for path in AGENTS_ROOT.glob("*.toml")}
 
     for skill_name in sorted(set(re.findall(r"\$([a-z0-9]+(?:-[a-z0-9]+)*)", guidance))):
         if skill_name not in skill_names:
             errors.append(f"AGENTS.md: referenced skill ${skill_name} does not exist")
-    for agent_name in sorted(set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`", guidance))):
-        if agent_name in {"implementer", "reviewer", "architect", "quality-reviewer"} and agent_name not in agent_names:
+    referenced_agent_names = set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`", guidance))
+    for agent_name in EXPECTED_AGENT_WIRING:
+        if agent_name not in referenced_agent_names:
+            errors.append(f"AGENTS.md: must reference custom agent {agent_name}")
+        elif agent_name not in agent_names:
             errors.append(f"AGENTS.md: referenced custom agent {agent_name} does not exist")
     for path in sorted(AGENTS_ROOT.glob("*.toml")):
         value, _ = load_toml(path)
@@ -160,6 +172,32 @@ def validate_references() -> list[str]:
         ):
             if skill_name not in skill_names:
                 errors.append(f"{path.relative_to(ROOT)}: referenced skill ${skill_name} does not exist")
+    return errors
+
+
+def validate_agent_wiring() -> list[str]:
+    errors: list[str] = []
+    if not AGENTS_ROOT.is_dir():
+        return errors
+    for agent_name, (expected_skill, expected_sandbox) in EXPECTED_AGENT_WIRING.items():
+        path = AGENTS_ROOT / f"{agent_name}.toml"
+        if not path.is_file():
+            errors.append(f"{path.relative_to(ROOT)}: expected agent is missing")
+            continue
+        value, load_errors = load_toml(path)
+        errors.extend(load_errors)
+        if value is None:
+            continue
+        instructions = value.get("developer_instructions")
+        referenced_skills = (
+            set(re.findall(r"\$([a-z0-9]+(?:-[a-z0-9]+)*)", instructions))
+            if isinstance(instructions, str)
+            else set()
+        )
+        if expected_skill not in referenced_skills:
+            errors.append(f"{path.relative_to(ROOT)}: must reference ${expected_skill}")
+        if value.get("sandbox_mode") != expected_sandbox:
+            errors.append(f"{path.relative_to(ROOT)}: sandbox_mode must be {expected_sandbox} for {agent_name}")
     return errors
 
 
@@ -177,6 +215,7 @@ def main() -> int:
             errors.extend(validate_agent(path))
     errors.extend(validate_codex_config())
     errors.extend(validate_references())
+    errors.extend(validate_agent_wiring())
 
     if errors:
         for error in errors:

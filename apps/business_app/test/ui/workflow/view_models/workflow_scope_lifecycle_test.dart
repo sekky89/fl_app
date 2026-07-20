@@ -1,7 +1,7 @@
-import 'package:fl_app/ui/workflow/view_models/business_flow_view_model.dart';
-import 'package:fl_app/ui/workflow/view_models/workflow_page_view_model.dart';
-import 'package:fl_app/ui/workflow/view_models/workflow_scope_ids.dart';
-import 'package:fl_app/ui/workflow/view_models/workflow_scope_lifecycle.dart';
+import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
+import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

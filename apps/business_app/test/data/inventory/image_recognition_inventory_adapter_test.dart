@@ -1,4 +1,5 @@
 import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
+import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_recognition/image_recognition.dart';
 

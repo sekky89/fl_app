@@ -18,6 +18,7 @@ final class OutboxOperation {
     required this.attempts,
     required this.createdAt,
     this.nextAttemptAt,
+    this.sendingStartedAt,
     this.failureClassification,
     this.failureCause,
     this.failureCode,
@@ -34,6 +35,7 @@ final class OutboxOperation {
   final int attempts;
   final DateTime createdAt;
   final DateTime? nextAttemptAt;
+  final DateTime? sendingStartedAt;
   final OutboxFailureClassification? failureClassification;
   final OutboxFailureCause? failureCause;
 

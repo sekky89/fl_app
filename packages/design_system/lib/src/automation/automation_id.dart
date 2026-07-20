@@ -31,7 +31,8 @@ abstract final class LoginAutomationIds {
   static const form = AutomationId._('login.form');
   static const submit = AutomationId._('login.submit');
   static const loading = AutomationId._('login.loading');
-  static const error = AutomationId._('login.error');
+  static const error = AutomationId._('session.configuration_error');
+  static const configurationLogout = AutomationId._('session.configuration_error.logout');
 }
 
 /// Identifiers for the loaded business menu.
@@ -46,6 +47,7 @@ abstract final class MenuAutomationIds {
   static const error = AutomationId._('menu.error');
   static const validationLab = AutomationId._('menu.validation-lab');
   static const outboxLab = AutomationId._('menu.outbox-lab');
+  static const logout = AutomationId._('menu.logout');
 }
 
 /// Identifiers for observing and controlling the current login session's outbox.
@@ -64,20 +66,14 @@ abstract final class OutboxLabAutomationIds {
 
 abstract final class ValidationLabAutomationIds {
   static const dataSource = AutomationId._('validation-lab.data-source');
-  static const workflowApiBaseUrl = AutomationId._(
-    'validation-lab.workflow-api-base-url',
-  );
+  static const workflowApiBaseUrl = AutomationId._('validation-lab.workflow-api-base-url');
   static const dataProfile = AutomationId._('validation-lab.data-profile');
   static const dataSummary = AutomationId._('validation-lab.data-summary');
   static const sendOutcome = AutomationId._('validation-lab.send-outcome');
   static const pending = AutomationId._('validation-lab.pending');
-  static const feedbackFixture = AutomationId._(
-    'validation-lab.feedback.fixture',
-  );
+  static const feedbackFixture = AutomationId._('validation-lab.feedback.fixture');
   static const feedbackRun = AutomationId._('validation-lab.feedback.run');
-  static const feedbackStatus = AutomationId._(
-    'validation-lab.feedback.status',
-  );
+  static const feedbackStatus = AutomationId._('validation-lab.feedback.status');
   static const apiBaseUrl = AutomationId._('validation-lab.api.base-url');
   static const apiPayload = AutomationId._('validation-lab.api.payload');
   static const apiGzip = AutomationId._('validation-lab.api.gzip');
@@ -93,12 +89,15 @@ abstract final class InventoryAutomationIds {
   /// Shared by repeated inventory rows. Row identity is observable through
   /// its Semantics label/value instead of an identifier containing item data.
   static const listItem = AutomationId._('inventory.list.item');
+  static const flowBack = AutomationId._('inventory.flow.back');
 
   static const scanOpen = AutomationId._('inventory.scan.open');
+  static const scanSheet = AutomationId._('inventory.scan.sheet');
   static const scanViewport = AutomationId._('inventory.scan.viewport');
   static const scanResult = AutomationId._('inventory.scan.result');
   static const scanConfirm = AutomationId._('inventory.scan.confirm');
   static const scanCancel = AutomationId._('inventory.scan.cancel');
+  static const scanDismiss = AutomationId._('inventory.scan.dismiss');
   static const scanLoading = AutomationId._('inventory.scan.loading');
   static const scanError = AutomationId._('inventory.scan.error');
 
@@ -151,12 +150,14 @@ abstract final class AutomationIds {
     LoginAutomationIds.submit,
     LoginAutomationIds.loading,
     LoginAutomationIds.error,
+    LoginAutomationIds.configurationLogout,
     MenuAutomationIds.list,
     MenuAutomationIds.option,
     MenuAutomationIds.loading,
     MenuAutomationIds.error,
     MenuAutomationIds.validationLab,
     MenuAutomationIds.outboxLab,
+    MenuAutomationIds.logout,
     OutboxLabAutomationIds.status,
     OutboxLabAutomationIds.pendingCount,
     OutboxLabAutomationIds.failedCount,
@@ -184,11 +185,14 @@ abstract final class AutomationIds {
     ValidationLabAutomationIds.apiStatus,
     InventoryAutomationIds.list,
     InventoryAutomationIds.listItem,
+    InventoryAutomationIds.flowBack,
     InventoryAutomationIds.scanOpen,
+    InventoryAutomationIds.scanSheet,
     InventoryAutomationIds.scanViewport,
     InventoryAutomationIds.scanResult,
     InventoryAutomationIds.scanConfirm,
     InventoryAutomationIds.scanCancel,
+    InventoryAutomationIds.scanDismiss,
     InventoryAutomationIds.scanLoading,
     InventoryAutomationIds.scanError,
     InventoryAutomationIds.editForm,

@@ -9,7 +9,7 @@ description: Review a concrete jj diff, working copy, revision, pull request, or
 
 1. Read the request and inspect `jj status` and the requested `jj diff` or revision.
 2. Use the summarized guidance in `AGENTS.md` first. If a finding depends on detailed policy, list the `docs/concept.md` headings and read only the bounded section that governs the changed behavior; start with at most three second-level sections.
-3. Trace changed public behavior through callers, consumers, disposal paths, errors, and tests. Do not review the diff in isolation when adjacent code determines correctness.
+3. Trace changed public behavior through callers, consumers, disposal paths, errors, and tests. Do not review the diff in isolation when adjacent code determines correctness. PoC or deferred status does not waive a structural contract for code already present.
 4. Treat current analyzer and test output as evidence, not as the manual review result.
 5. Do not read all of `docs/concept.md` unless the review explicitly covers the entire concept. Do not modify files unless the user changes the request from review to implementation.
 
@@ -30,6 +30,9 @@ Check only applicable items:
 - Web remains an interface-compatible verification target and native-only behavior has an appropriate stub.
 - Native resource start, pause, resume, cancellation, and disposal cover navigation and app lifecycle transitions.
 - Tests prove the changed contract, including failure and teardown paths, rather than only the happy path.
+- Tooling changes preserve the `mise` -> `fnox` -> flavor/Flutter-argument path and fail fast on unsupported device/mode, unavailable signing, unreachable endpoints, occupied ports, and invalid output destinations.
+- Spawned services and generic drivers have one lifecycle owner; readiness verifies service identity rather than any listener, teardown is awaited, and child, test, and artifact failures produce a non-successful result.
+- Measurement output is complete and attributable to platform, device class, build mode, flavor, revision, schema, expected sample count, and validity; partial or inconclusive required metrics cannot be reported as success.
 
 ## Findings format
 

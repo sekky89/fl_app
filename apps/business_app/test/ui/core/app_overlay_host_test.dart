@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/app_overlay_controller.dart';
-import 'package:fl_app/ui/core/app_overlay_host.dart';
+import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
+import 'package:fl_app/ui/core/ui/app_overlay_host.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,12 +67,14 @@ void main() {
         priority: GlobalOverlayPriority.high,
       ),
     );
-    controller.setForeground(false);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await tester.pump();
     expect(find.bySemanticsIdentifier(OverlayAutomationIds.global.value), findsNothing);
+    expect(container.read(appOverlayControllerProvider).isForeground, isFalse);
 
-    controller.setForeground(true);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
     expect(find.bySemanticsIdentifier(OverlayAutomationIds.global.value), findsOneWidget);
+    expect(container.read(appOverlayControllerProvider).isForeground, isTrue);
   });
 }

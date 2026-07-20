@@ -1,46 +1,61 @@
-import 'package:fl_app/app/providers/session_providers.dart';
-import 'package:fl_app/core/logging/app_logging.dart';
+import 'dart:async';
+
+import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
-import 'package:fl_app/ui/startup/startup_screen.dart';
+import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
+import 'package:fl_app/ui/inventory/inventory_step1_screen.dart';
+import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
-import 'package:fl_app/ui/workflow/workflow_step1_screen.dart';
-import 'package:fl_app/ui/workflow/workflow_step2_screen.dart';
-import 'package:fl_app/ui/workflow/view_models/business_flow_view_model.dart';
-import 'package:fl_app/ui/workflow/view_models/workflow_scope_ids.dart';
+import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
+import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-final routerProvider = Provider<GoRouter>((ref) {
+part 'app_router.g.dart';
+
+@Riverpod(keepAlive: true)
+GoRouter router(Ref ref) {
   final navigatorObservers = ref.watch(navigatorObserversProvider);
   final routingConfig = ValueNotifier<RoutingConfig>(_routingConfigFor(ref.read(sessionControllerProvider)));
   late final GoRouter router;
   router = GoRouter.routingConfig(
     routingConfig: routingConfig,
-    initialLocation: '/',
+    initialLocation: const SplashRoute().location,
     observers: navigatorObservers,
     errorBuilder: (context, state) => Scaffold(body: Center(child: Text(state.error.toString()))),
   );
   ref.listen(sessionControllerProvider, (previous, next) {
-    if (previous?.status == SessionStatus.ready && next.status != SessionStatus.ready) {
-      router.go('/');
-    }
+    final sessionChanged = previous?.status != next.status || previous?.sessionId != next.sessionId;
     routingConfig.value = _routingConfigFor(next);
+    if (sessionChanged) {
+      final destination = _fixedLocationFor(next);
+      // ValueNotifier updates synchronously, while GoRouter applies a new
+      // RoutingConfig through its own notification cycle. Defer navigation so
+      // the previous graph's redirect cannot send the new destination back to
+      // the old session route.
+      scheduleMicrotask(() {
+        if (_fixedLocationFor(ref.read(sessionControllerProvider)) == destination) router.go(destination);
+      });
+    }
   });
   ref.onDispose(() {
     router.dispose();
     routingConfig.dispose();
   });
   return router;
-});
+}
 
 RoutingConfig _routingConfigFor(SessionState session) {
   return RoutingConfig(
     routes: <RouteBase>[
-      GoRoute(path: '/', builder: (context, state) => const StartupScreen()),
+      ...$appRoutes,
       if (kDebugMode && session.status == SessionStatus.ready)
         GoRoute(path: '/validation-lab', builder: (context, state) => const ValidationLabScreen()),
       if (kDebugMode && session.status == SessionStatus.ready)
@@ -49,11 +64,47 @@ RoutingConfig _routingConfigFor(SessionState session) {
           builder: (context, state) => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
         ),
       if (session.status == SessionStatus.ready)
-        for (final definition in session.configuration!.routes) _buildRegisteredRoute(definition),
+        ShellRoute(
+          builder: (context, state, child) {
+            final rawFlowId = state.pathParameters['flowInstanceId'];
+            if (rawFlowId == null || rawFlowId.isEmpty) return child;
+            return _BusinessFlowHost(
+              key: ValueKey<String>(rawFlowId),
+              flowInstanceId: FlowInstanceId(rawFlowId),
+              child: child,
+            );
+          },
+          routes: [for (final definition in session.configuration!.routes) _buildRegisteredRoute(definition)],
+        ),
     ],
-    redirect: (context, state) => session.status != SessionStatus.ready && state.uri.path != '/' ? '/' : null,
+    redirect: (context, state) {
+      final requiredFixedLocation = _fixedLocationFor(session);
+      if (session.status != SessionStatus.ready) {
+        return state.uri.path == requiredFixedLocation ? null : requiredFixedLocation;
+      }
+      if (_startupFixedLocations.contains(state.uri.path) && state.uri.path != const MenuRoute().location) {
+        return const MenuRoute().location;
+      }
+      return null;
+    },
   );
 }
+
+final Set<String> _startupFixedLocations = {
+  const SplashRoute().location,
+  const LoginRoute().location,
+  const SessionLoadingRoute().location,
+  const ConfigurationErrorRoute().location,
+  const MenuRoute().location,
+};
+
+String _fixedLocationFor(SessionState session) => switch (session.status) {
+  SessionStatus.splash => const SplashRoute().location,
+  SessionStatus.unauthenticated => const LoginRoute().location,
+  SessionStatus.loading => const SessionLoadingRoute().location,
+  SessionStatus.ready => const MenuRoute().location,
+  SessionStatus.configurationError => const ConfigurationErrorRoute().location,
+};
 
 GoRoute _buildRegisteredRoute(RouteDefinition definition) {
   return switch (definition.screenId) {
@@ -62,9 +113,9 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
       name: definition.routeId,
       builder: (context, state) {
         final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
-        return _BusinessFlowHost(
-          flowInstanceId: flowInstanceId,
-          child: WorkflowStep1Screen(workflowId: state.pathParameters['workflowId']!, flowInstanceId: flowInstanceId),
+        return _PageScopeHost(
+          pageInstanceId: PageInstanceId(flowInstanceId: flowInstanceId, value: 'shelf-list'),
+          child: InventoryStep1Screen(workflowId: state.pathParameters['workflowId']!, flowInstanceId: flowInstanceId),
         );
       },
     ),
@@ -73,9 +124,12 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
       name: definition.routeId,
       builder: (context, state) {
         final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
-        return _BusinessFlowHost(
-          flowInstanceId: flowInstanceId,
-          child: WorkflowStep2Screen(
+        return _PageScopeHost(
+          pageInstanceId: PageInstanceId(
+            flowInstanceId: flowInstanceId,
+            value: 'count-${state.pathParameters['step1ItemId']!}',
+          ),
+          child: InventoryStep2Screen(
             workflowId: state.pathParameters['workflowId']!,
             flowInstanceId: flowInstanceId,
             step1ItemId: state.pathParameters['step1ItemId']!,
@@ -88,8 +142,8 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
       name: definition.routeId,
       builder: (context, state) {
         final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
-        return _BusinessFlowHost(
-          flowInstanceId: flowInstanceId,
+        return _PageScopeHost(
+          pageInstanceId: PageInstanceId(flowInstanceId: flowInstanceId, value: 'review'),
           child: InventoryReviewScreen(flowInstanceId: flowInstanceId),
         );
       },
@@ -98,27 +152,58 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
   };
 }
 
-class _BusinessFlowHost extends ConsumerWidget {
-  const _BusinessFlowHost({required this.flowInstanceId, required this.child});
+class _BusinessFlowHost extends ConsumerStatefulWidget {
+  const _BusinessFlowHost({required this.flowInstanceId, required this.child, super.key});
 
   final FlowInstanceId flowInstanceId;
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(businessFlowViewModelProvider(flowInstanceId));
-    return child;
+  ConsumerState<_BusinessFlowHost> createState() => _BusinessFlowHostState();
+}
+
+class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(businessFlowViewModelProvider(widget.flowInstanceId));
+    return widget.child;
   }
 }
 
-String resolveRouteLocation(SessionConfiguration configuration, String routeId, Map<String, String> pathParameters) {
-  final definition = configuration.routes.singleWhere((route) => route.routeId == routeId);
+class _PageScopeHost extends ConsumerStatefulWidget {
+  const _PageScopeHost({required this.pageInstanceId, required this.child});
+
+  final PageInstanceId pageInstanceId;
+  final Widget child;
+
+  @override
+  ConsumerState<_PageScopeHost> createState() => _PageScopeHostState();
+}
+
+class _PageScopeHostState extends ConsumerState<_PageScopeHost> {
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(workflowPageViewModelProvider(widget.pageInstanceId));
+    return widget.child;
+  }
+}
+
+String resolveRouteLocation(
+  SessionConfiguration configuration,
+  String routeId,
+  Map<String, String> pathParameters, {
+  Map<String, String> queryParameters = const {},
+}) {
+  final matchingRoutes = configuration.routes.where((route) => route.routeId == routeId).toList(growable: false);
+  if (matchingRoutes.length != 1) throw StateError('Route ID is not registered exactly once: $routeId');
+  final definition = matchingRoutes.single;
   var location = definition.path;
   for (final entry in pathParameters.entries) {
     location = location.replaceAll(':${entry.key}', Uri.encodeComponent(entry.value));
   }
   if (location.contains(':')) throw StateError('Missing path parameter for $routeId');
-  return location;
+  if (queryParameters.isEmpty) return location;
+  return Uri(path: location, queryParameters: queryParameters).toString();
 }
 
 String resolveScreenLocation(SessionConfiguration configuration, String screenId, Map<String, String> pathParameters) =>

@@ -1,26 +1,35 @@
-final class AuthenticatedUser {
-  const AuthenticatedUser({required this.userId, required this.displayName});
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String userId;
-  final String displayName;
+part 'authentication.freezed.dart';
+
+@freezed
+abstract class AuthenticatedUser with _$AuthenticatedUser {
+  const factory AuthenticatedUser({required String userId, required String displayName}) = _AuthenticatedUser;
 }
 
 sealed class AuthenticationState {
   const AuthenticationState();
 }
 
-final class AuthenticationSignedOut extends AuthenticationState {
-  const AuthenticationSignedOut();
+@freezed
+abstract class AuthenticationSignedOut extends AuthenticationState with _$AuthenticationSignedOut {
+  const AuthenticationSignedOut._() : super();
+
+  const factory AuthenticationSignedOut() = _AuthenticationSignedOut;
 }
 
-final class AuthenticationSignedIn extends AuthenticationState {
-  const AuthenticationSignedIn(this.user);
+@freezed
+abstract class AuthenticationSignedIn extends AuthenticationState with _$AuthenticationSignedIn {
+  const AuthenticationSignedIn._() : super();
 
-  final AuthenticatedUser user;
+  const factory AuthenticationSignedIn(AuthenticatedUser user) = _AuthenticationSignedIn;
 }
 
-final class AuthenticationExpired extends AuthenticationState {
-  const AuthenticationExpired();
+@freezed
+abstract class AuthenticationExpired extends AuthenticationState with _$AuthenticationExpired {
+  const AuthenticationExpired._() : super();
+
+  const factory AuthenticationExpired() = _AuthenticationExpired;
 }
 
 enum AuthenticationFailureKind { cancelled, network, invalidConfiguration, unavailable, unknown }

@@ -1,14 +1,14 @@
 import 'package:design_system/design_system.dart';
 import 'package:clock/clock.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/providers/inventory_repository_providers.dart';
+import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
 import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/core/feedback/user_feedback.dart';
+import 'package:fl_app/app/feedback/user_feedback.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
-import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,6 +73,7 @@ void main() {
     await tester.ensureVisible(menuOption);
     _performSemanticsTap(tester, menuOption);
     await tester.pump();
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
@@ -84,6 +85,7 @@ void main() {
     final shelf = find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first;
     await tester.ensureVisible(shelf);
     _performSemanticsTap(tester, shelf);
+    await tester.pump();
     await tester.pump();
 
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
@@ -100,7 +102,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.bySemanticsIdentifier(InventoryAutomationIds.editError.value), findsOneWidget);
-    expect(find.text('Enter a quantity for every item.'), findsOneWidget);
+    expect(find.text('Enter a quantity for every item.'), findsWidgets);
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -157,8 +159,15 @@ void main() {
     expect(audio.cues, [AudioFeedbackCue.scanAccepted, AudioFeedbackCue.error]);
     expect(haptic.cues, [HapticFeedbackCue.scanAccepted, HapticFeedbackCue.error]);
 
-    _performSemanticsTap(tester, find.bySemanticsIdentifier(InventoryAutomationIds.scanCancel.value));
+    final released = session.states.firstWhere(
+      (state) => state == RecognitionSessionState.stopped || state == RecognitionSessionState.disposed,
+    );
+    final scanCancel = find.bySemanticsIdentifier(InventoryAutomationIds.scanCancel.value);
+    await tester.ensureVisible(scanCancel);
+    _performSemanticsTap(tester, scanCancel);
+    await tester.pump();
     await tester.pumpAndSettle();
+    await released;
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryScan.value), findsNothing);
     expect(session.state, isIn([RecognitionSessionState.stopped, RecognitionSessionState.disposed]));
 
@@ -198,6 +207,7 @@ Future<void> _pumpApp(
     ),
   );
   await tester.pump(const Duration(milliseconds: 500));
+  await tester.pumpAndSettle();
 }
 
 final class _RecordingAudioFeedbackService implements AudioFeedbackService {

@@ -42,4 +42,20 @@ void main() {
       throwsStateError,
     );
   });
+
+  test('encodes query parameters while preserving the resolved path', () {
+    expect(
+      resolveRouteLocation(
+        fixtureSessionConfiguration,
+        'inventory-step1',
+        {'workflowId': 'inventory', 'flowInstanceId': 'flow-1'},
+        queryParameters: {'filter': 'open items', 'cursor': 'a/b'},
+      ),
+      '/workflows/inventory/flow-1/step-1?filter=open+items&cursor=a%2Fb',
+    );
+  });
+
+  test('rejects an unknown route identity before navigation', () {
+    expect(() => resolveRouteLocation(fixtureSessionConfiguration, 'unknown-route', const {}), throwsStateError);
+  });
 }

@@ -1,6 +1,7 @@
 import 'package:fl_app/app/providers/outbox_session_sync_adapter.dart';
 import 'package:fl_app/app/providers/inventory_api_providers.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
+import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/data/outbox/connectivity_outbox_sync_trigger.dart';
 import 'package:fl_app/data/outbox/app_lifecycle_outbox_sync_trigger.dart';
 import 'package:fl_app/data/outbox/outbox_repository_factory.dart';
@@ -14,23 +15,29 @@ import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-final outboxRepositoryHandleProvider = Provider<OutboxRepositoryHandle>((ref) {
+part 'outbox_composition_providers.g.dart';
+
+@Riverpod(keepAlive: true)
+OutboxRepositoryHandle outboxRepositoryHandle(Ref ref) {
   final handle = createOutboxRepositoryHandle();
   ref.onDispose(handle.dispose);
   return handle;
-});
+}
 
 /// Exposes the status capability of the platform-selected outbox without
 /// leaking Drift into Login-session UI.
-final outboxStatusRepositoryProvider = Provider<OutboxStatusRepository>((ref) {
+@Riverpod(keepAlive: true)
+OutboxStatusRepository outboxStatusRepository(Ref ref) {
   final repository = ref.watch(outboxRepositoryHandleProvider).repository;
   if (repository is OutboxStatusRepository) return repository as OutboxStatusRepository;
   throw StateError('The selected outbox repository does not expose status');
-});
+}
 
-final outboxSenderProvider = Provider<OutboxSender>((ref) {
-  final outcome = ref.watch(validationLabControllerProvider.select((state) => state.activeSendOutcome));
+@Riverpod(keepAlive: true)
+OutboxSender outboxSender(Ref ref) {
+  final outcome = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeSendOutcome));
   const codec = InventorySubmissionCommandCodec();
   return _OperationRoutingOutboxSender(
     inventoryOperationType: codec.operationType,
@@ -40,24 +47,23 @@ final outboxSenderProvider = Provider<OutboxSender>((ref) {
     ),
     fallback: _FixtureOutboxSender(outcome),
   );
-});
+}
 
-final outboxRetryPoliciesProvider = Provider<OutboxRetryPolicyRegistry>(
-  (ref) => FixedOutboxRetryPolicyRegistry([
-    OutboxRetryPolicy(
-      id: 'standard',
-      maxAttempts: 5,
-      initialBackoff: const Duration(seconds: 2),
-      retryableOutcomes: const {OutboxSendOutcome.transientFailure},
-    ),
-    OutboxRetryPolicy(
-      id: 'lock-retry',
-      maxAttempts: 5,
-      initialBackoff: const Duration(seconds: 1),
-      retryableOutcomes: const {OutboxSendOutcome.transientFailure, OutboxSendOutcome.lockConflict},
-    ),
-  ]),
-);
+@Riverpod(keepAlive: true)
+OutboxRetryPolicyRegistry outboxRetryPolicies(Ref ref) => FixedOutboxRetryPolicyRegistry([
+  OutboxRetryPolicy(
+    id: 'standard',
+    maxAttempts: 5,
+    initialBackoff: const Duration(seconds: 2),
+    retryableOutcomes: const {OutboxSendOutcome.transientFailure},
+  ),
+  OutboxRetryPolicy(
+    id: 'lock-retry',
+    maxAttempts: 5,
+    initialBackoff: const Duration(seconds: 1),
+    retryableOutcomes: const {OutboxSendOutcome.transientFailure, OutboxSendOutcome.lockConflict},
+  ),
+]);
 
 OutboxSessionSyncService createOutboxSessionSyncService(Ref ref, String userId) {
   final repository = ref.watch(outboxRepositoryHandleProvider).repository;

@@ -8,6 +8,17 @@ import 'flutter_runtime_performance_monitor.dart';
 typedef ApiPerformanceProbeFactory = ApiPerformanceProbeRunner Function(int isolateThresholdBytes);
 typedef HttpPerformanceSampleSink = void Function(HttpPerformanceSample sample);
 
+final class HttpPerformanceScenarioFailure implements Exception {
+  const HttpPerformanceScenarioFailure({required this.scenarioId, required this.iteration, required this.cause});
+
+  final String scenarioId;
+  final int iteration;
+  final Object cause;
+
+  @override
+  String toString() => 'HTTP profile scenario $scenarioId iteration $iteration failed: $cause';
+}
+
 final class HttpPerformanceProfileConfiguration {
   const HttpPerformanceProfileConfiguration({
     required this.baseUrl,
@@ -17,6 +28,7 @@ final class HttpPerformanceProfileConfiguration {
     required this.isolateThresholdBytes,
     this.iterations = 3,
     this.warmupIterations = 1,
+    this.requireRuntimeEvidence = false,
   });
 
   final String baseUrl;
@@ -26,6 +38,7 @@ final class HttpPerformanceProfileConfiguration {
   final List<int> isolateThresholdBytes;
   final int iterations;
   final int warmupIterations;
+  final bool requireRuntimeEvidence;
 
   void validate() {
     final uri = Uri.tryParse(baseUrl);
@@ -110,10 +123,11 @@ final class HttpPerformanceSample {
   final HttpRuntimePerformanceMetrics runtimeMetrics;
 
   Map<String, Object?> toJson() => {
-    'schemaVersion': 2,
+    'schemaVersion': 3,
     'scenario': scenario.toJson(),
     'iteration': iteration,
     'itemCount': result.itemCount,
+    'expectedItemCount': scenario.payload.expectedItemCount,
     'responseBodyBytes': result.responseBodyBytes,
     'responseTransformInputBytes': result.responseTransformInputBytes,
     'backgroundIsolateExpected': result.backgroundIsolateExpected,
@@ -146,8 +160,10 @@ final class HttpPerformanceProfileRunner {
     configuration.validate();
     final samples = <HttpPerformanceSample>[];
     final probes = <int, ApiPerformanceProbeRunner>{};
+    final scenarios = configuration.scenarios.toList(growable: false);
+    final rotationStride = _coprimeStride(scenarios.length);
     try {
-      for (final scenario in configuration.scenarios) {
+      for (final scenario in scenarios) {
         final probe = probes.putIfAbsent(
           scenario.isolateThresholdBytes,
           () => _probeFactory(scenario.isolateThresholdBytes),
@@ -155,20 +171,37 @@ final class HttpPerformanceProfileRunner {
         for (var warmup = 0; warmup < configuration.warmupIterations; warmup++) {
           await probe.run(_requestFor(configuration, scenario));
         }
-        for (var iteration = 1; iteration <= configuration.iterations; iteration++) {
+      }
+      for (var iteration = 1; iteration <= configuration.iterations; iteration++) {
+        // Rotate the fixed matrix between repetitions so device temperature,
+        // GC, and host load do not always affect the same scenario position.
+        // A coprime stride visits every start position before repeating.
+        final offset = ((iteration - 1) * rotationStride) % scenarios.length;
+        for (var position = 0; position < scenarios.length; position++) {
+          final scenario = scenarios[(position + offset) % scenarios.length];
+          final probe = probes[scenario.isolateThresholdBytes]!;
           final timeline = TimelineTask()..start('http.profile.sample', arguments: scenario.toJson());
-          await runtimeMonitor.start();
+          var monitorStarted = false;
           try {
+            await runtimeMonitor.start();
+            monitorStarted = true;
             final result = await probe.run(_requestFor(configuration, scenario));
             final runtimeMetrics = await runtimeMonitor.stop();
-            final expectedItemCount = switch (scenario.payload) {
-              ApiProbePayload.small => 2,
-              ApiProbePayload.large => 5000,
-            };
+            monitorStarted = false;
+            final expectedItemCount = scenario.payload.expectedItemCount;
             if (result.itemCount != expectedItemCount) {
               throw StateError(
                 'Scenario ${scenario.id} returned ${result.itemCount} items; expected $expectedItemCount. '
                 'Verify that HTTP_PROFILE_BASE_URL points to the strict measurement mock API.',
+              );
+            }
+            if (result.responseBodyBytes <= 0 || result.responseTransformInputBytes <= 0) {
+              throw StateError('Scenario ${scenario.id} did not report a non-empty response body.');
+            }
+            if (configuration.requireRuntimeEvidence && !runtimeMetrics.eventLoopObservationValid) {
+              throw StateError(
+                'Scenario ${scenario.id} produced no valid main-isolate event-loop observation. '
+                'The artifact would be inconclusive.',
               );
             }
             final sample = HttpPerformanceSample(
@@ -181,14 +214,19 @@ final class HttpPerformanceProfileRunner {
             onSample?.call(sample);
             _recordBoundaryMetadata(sample);
             timeline.finish(arguments: sample.toJson());
-          } catch (error) {
-            try {
-              await runtimeMonitor.stop();
-            } on StateError {
-              // The monitor may already have stopped after a completed probe.
+          } catch (error, stackTrace) {
+            if (monitorStarted) {
+              try {
+                await runtimeMonitor.stop();
+              } on Object {
+                // Preserve the first failure; the monitor owns best-effort cleanup.
+              }
             }
             timeline.finish(arguments: {'scenario': scenario.id, 'iteration': iteration, 'outcome': 'failure'});
-            rethrow;
+            Error.throwWithStackTrace(
+              HttpPerformanceScenarioFailure(scenarioId: scenario.id, iteration: iteration, cause: error),
+              stackTrace,
+            );
           }
         }
       }
@@ -238,11 +276,28 @@ final class HttpPerformanceProfileRunner {
   }
 }
 
+int _coprimeStride(int length) {
+  for (var candidate = length ~/ 3; candidate < length; candidate++) {
+    if (candidate > 0 && _greatestCommonDivisor(candidate, length) == 1) return candidate;
+  }
+  return 1;
+}
+
+int _greatestCommonDivisor(int left, int right) {
+  while (right != 0) {
+    final remainder = left % right;
+    left = right;
+    right = remainder;
+  }
+  return left;
+}
+
 List<ApiProbePayload> parsePayloads(String source) => _tokens(source)
     .map((value) {
       return switch (value) {
         'small' => ApiProbePayload.small,
         'large' => ApiProbePayload.large,
+        'heavy' => ApiProbePayload.heavy,
         _ => throw FormatException('Unsupported payload: $value'),
       };
     })

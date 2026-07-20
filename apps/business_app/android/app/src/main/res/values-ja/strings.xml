@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_permission_description">業務対象を読み取るためにカメラを使用します。</string>
+</resources>

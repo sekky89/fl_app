@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:fl_app/data/outbox/outbox_status_mapping.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
@@ -11,11 +12,13 @@ import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 /// Web intentionally keeps outbox state only for the current app process. The
 /// mobile implementations use Drift-backed SQLite instead.
 final class InMemoryOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
-  InMemoryOutboxRepository({this.capacity = const OutboxCapacity()});
+  InMemoryOutboxRepository({this.capacity = const OutboxCapacity(), Clock? clock}) : _clock = clock ?? const Clock();
 
   final OutboxCapacity capacity;
+  final Clock _clock;
   final Map<String, OutboxOperation> _operations = {};
   final Map<String, String> _operationIdByIdempotencyKey = {};
+  final Map<String, DateTime> _lastCompletedAtByUser = {};
   bool _isDisposed = false;
   final StreamController<String> _changes = StreamController<String>.broadcast(sync: true);
   int _transactionDepth = 0;
@@ -34,6 +37,7 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     }
     final operationsBefore = Map<String, OutboxOperation>.of(_operations);
     final keysBefore = Map<String, String>.of(_operationIdByIdempotencyKey);
+    final completionBefore = Map<String, DateTime>.of(_lastCompletedAtByUser);
     _transactionDepth = 1;
     try {
       final result = await action();
@@ -51,6 +55,9 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
       _operationIdByIdempotencyKey
         ..clear()
         ..addAll(keysBefore);
+      _lastCompletedAtByUser
+        ..clear()
+        ..addAll(completionBefore);
       _transactionDepth = 0;
       _transactionChanges.clear();
       rethrow;
@@ -100,6 +107,48 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
   }
 
   @override
+  Future<OutboxOperation?> claimNextPending({required String userId, required DateTime dueAt}) async {
+    _ensureOpen();
+    final pending = await loadPending(userId: userId, dueAt: dueAt, limit: 1);
+    if (pending.isEmpty) return null;
+    final operation = pending.single;
+    if (_operations[operation.operationId]?.state != OutboxOperationState.pending) return null;
+    final claimed = _copyOperation(
+      operation,
+      state: OutboxOperationState.sending,
+      attempts: operation.attempts,
+      sendingStartedAt: dueAt,
+    );
+    _operations[operation.operationId] = claimed;
+    _notifyChange(userId);
+    return claimed;
+  }
+
+  @override
+  Future<int> recoverStaleSending({required String userId, required DateTime staleBefore}) async {
+    _ensureOpen();
+    var recovered = 0;
+    for (final entry in _operations.entries.toList(growable: false)) {
+      final operation = entry.value;
+      final startedAt = operation.sendingStartedAt;
+      if (operation.userId != userId ||
+          operation.state != OutboxOperationState.sending ||
+          (startedAt != null && startedAt.isAfter(staleBefore))) {
+        continue;
+      }
+      _operations[entry.key] = _copyOperation(
+        operation,
+        state: OutboxOperationState.pending,
+        attempts: operation.attempts,
+        clearSendingStartedAt: true,
+      );
+      recovered++;
+    }
+    if (recovered > 0) _notifyChange(userId);
+    return recovered;
+  }
+
+  @override
   Future<void> markForRetry({
     required String userId,
     required String operationId,
@@ -144,9 +193,10 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
   Future<void> deleteSucceeded({required String userId, required String operationId}) async {
     _ensureOpen();
     final operation = _operations[operationId];
-    if (operation?.userId != userId) return;
+    if (operation?.userId != userId || operation?.state != OutboxOperationState.sending) return;
     _operations.remove(operationId);
     _operationIdByIdempotencyKey.remove(operation!.idempotencyKey);
+    _recordCompletion(userId);
     _notifyChange(userId);
   }
 
@@ -167,7 +217,8 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
       final operation = _operations.remove(operationId)!;
       _operationIdByIdempotencyKey.remove(operation.idempotencyKey);
     }
-    if (operationIds.isNotEmpty) _notifyChange(userId);
+    final removedCompletion = _lastCompletedAtByUser.remove(userId) != null;
+    if (operationIds.isNotEmpty || removedCompletion) _notifyChange(userId);
     return operationIds.length;
   }
 
@@ -219,6 +270,7 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     _isDisposed = true;
     _operations.clear();
     _operationIdByIdempotencyKey.clear();
+    _lastCompletedAtByUser.clear();
     await _changes.close();
   }
 
@@ -232,7 +284,7 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     required String? failureCode,
   }) {
     final operation = _operations[operationId];
-    if (operation == null || operation.userId != userId) return;
+    if (operation == null || operation.userId != userId || operation.state != OutboxOperationState.sending) return;
     _operations[operationId] = OutboxOperation(
       operationId: operation.operationId,
       userId: operation.userId,
@@ -248,7 +300,9 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
       failureClassification: classification,
       failureCause: cause,
       failureCode: failureCode,
+      sendingStartedAt: null,
     );
+    _recordCompletion(userId);
     _notifyChange(userId);
   }
 
@@ -276,7 +330,12 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
           break;
       }
     }
-    return OutboxQueueStatus(pendingCount: pending, failedCount: failed, isSynchronizing: synchronizing);
+    return OutboxQueueStatus(
+      pendingCount: pending,
+      failedCount: failed,
+      isSynchronizing: synchronizing,
+      lastCompletedAt: _lastCompletedAtByUser[userId],
+    );
   }
 
   OutboxOperation _copyOperation(
@@ -285,6 +344,8 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     required int attempts,
     bool clearNextAttemptAt = false,
     bool clearFailure = false,
+    DateTime? sendingStartedAt,
+    bool clearSendingStartedAt = false,
   }) => OutboxOperation(
     operationId: operation.operationId,
     userId: operation.userId,
@@ -297,10 +358,15 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     attempts: attempts,
     createdAt: operation.createdAt,
     nextAttemptAt: clearNextAttemptAt ? null : operation.nextAttemptAt,
+    sendingStartedAt: clearSendingStartedAt ? null : (sendingStartedAt ?? operation.sendingStartedAt),
     failureClassification: clearFailure ? null : operation.failureClassification,
     failureCause: clearFailure ? null : operation.failureCause,
     failureCode: clearFailure ? null : operation.failureCode,
   );
+
+  void _recordCompletion(String userId) {
+    _lastCompletedAtByUser[userId] = _clock.now().toUtc();
+  }
 
   void _validateLimit(int? limit) {
     if (limit != null && limit <= 0) throw ArgumentError.value(limit, 'limit', 'must be positive');

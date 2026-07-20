@@ -52,6 +52,7 @@ void main() {
 
     expect(summary.succeeded, 1);
     expect(sender.sent.map((item) => item.operationId), ['operation-1']);
+    expect(sender.sent.single.state, OutboxOperationState.sending);
     expect(await repository.countForUser('user-a'), 0);
     await sync.dispose();
   });
@@ -171,6 +172,20 @@ void main() {
     await Future.wait([first, second]);
 
     expect(sender.calls, 1);
+    expect(await repository.countForUser('user-a'), 0);
+    await sync.dispose();
+  });
+
+  test('startup recovers an operation left sending by a terminated session', () async {
+    await repository.enqueue(operation(createdAt: now));
+    await repository.claimNextPending(userId: 'user-a', dueAt: now.subtract(const Duration(minutes: 1)));
+    final sender = SequenceSender([const OutboxSendResult.success()]);
+    final sync = coordinator(sender);
+
+    final summary = await sync.start();
+
+    expect(summary.succeeded, 1);
+    expect(sender.sent.single.state, OutboxOperationState.sending);
     expect(await repository.countForUser('user-a'), 0);
     await sync.dispose();
   });

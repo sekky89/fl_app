@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/data/api/api_performance_probe.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/domain/validation/api_performance_probe.dart';
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/responsive_content.dart';
+import 'package:fl_app/ui/core/ui/responsive_content.dart';
 import 'package:fl_app/ui/validation_lab/view_models/api_performance_probe_controller.dart';
 import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
+import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -166,21 +166,18 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.medium),
-              Semantics(
-                identifier: ValidationLabAutomationIds.feedbackRun.value,
-                button: true,
-                child: FilledButton(
-                  onPressed: feedbackProbe.phase == FeedbackProbePhase.running
-                      ? null
-                      : () {
-                          unawaited(
-                            ref
-                                .read(feedbackProbeControllerProvider.notifier)
-                                .run(ref.read(validationLabControllerProvider).feedbackProbeFixture),
-                          );
-                        },
-                  child: Text(l10n.validationLabFeedbackRun),
-                ),
+              AppButton(
+                automationId: ValidationLabAutomationIds.feedbackRun.value,
+                label: l10n.validationLabFeedbackRun,
+                onPressed: feedbackProbe.phase == FeedbackProbePhase.running
+                    ? null
+                    : () {
+                        unawaited(
+                          ref
+                              .read(feedbackProbeControllerProvider.notifier)
+                              .run(ref.read(validationLabControllerProvider).feedbackProbeFixture),
+                        );
+                      },
               ),
               const SizedBox(height: AppSpacing.small),
               Semantics(
@@ -259,15 +256,12 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.medium),
-              Semantics(
-                identifier: ValidationLabAutomationIds.apiRun.value,
-                button: true,
-                child: FilledButton(
-                  onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
-                      ? null
-                      : ref.read(apiPerformanceProbeControllerProvider.notifier).run,
-                  child: Text(l10n.validationLabApiRun),
-                ),
+              AppButton(
+                automationId: ValidationLabAutomationIds.apiRun.value,
+                label: l10n.validationLabApiRun,
+                onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
+                    ? null
+                    : ref.read(apiPerformanceProbeControllerProvider.notifier).run,
               ),
               const SizedBox(height: AppSpacing.small),
               Semantics(

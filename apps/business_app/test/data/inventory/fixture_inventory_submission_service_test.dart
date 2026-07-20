@@ -1,5 +1,5 @@
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_submission_service.dart';
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';

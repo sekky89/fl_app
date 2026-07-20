@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -26,6 +26,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.outboxLab.value));

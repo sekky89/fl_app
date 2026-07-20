@@ -33,14 +33,9 @@ class AppStateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final isError = variant == AppStateCardVariant.error;
-    final foreground = isError
-        ? colorScheme.onErrorContainer
-        : colorScheme.onSurfaceVariant;
-    final background = isError
-        ? colorScheme.errorContainer
-        : colorScheme.surfaceContainerHighest;
-    final effectiveIcon =
-        icon ?? (isError ? Icons.error_outline : Icons.inbox_outlined);
+    final foreground = isError ? colorScheme.onErrorContainer : colorScheme.onSurfaceVariant;
+    final background = isError ? colorScheme.errorContainer : colorScheme.surfaceContainerHighest;
+    final effectiveIcon = icon ?? (isError ? Icons.error_outline : Icons.inbox_outlined);
 
     return Semantics(
       key: ValueKey<String>(automationId),
@@ -59,9 +54,7 @@ class AppStateCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.medium),
               Text(
                 title,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: foreground),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: foreground),
                 textAlign: TextAlign.center,
               ),
               if (message != null) ...[

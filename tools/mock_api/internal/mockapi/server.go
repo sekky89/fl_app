@@ -17,8 +17,10 @@ import (
 )
 
 const (
-	defaultLargeCount = 5000
-	maxFixtureCount   = 10000
+	defaultLargeCount    = 5000
+	defaultHeavyCount    = 100000
+	maxFixtureCount      = defaultHeavyCount
+	measurementServiceID = "fieldflow-measurement-mock"
 )
 
 var fixtureTime = time.Date(2026, 7, 20, 0, 0, 0, 0, time.UTC)
@@ -57,6 +59,10 @@ func NewHandler() http.Handler {
 	}
 	strict := api.NewStrictHandler(server, nil)
 	router := chi.NewRouter()
+	router.Get("/_measurement/health", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{"service": measurementServiceID, "schemaVersion": 1})
+	})
 	api.HandlerFromMux(strict, router)
 	return corsMiddleware(controlMiddleware(router))
 }
@@ -359,8 +365,11 @@ func parseControls(r *http.Request) controls {
 		return strings.TrimSpace(r.URL.Query().Get(queryName))
 	}
 	c := controls{count: 2, errorKind: value("error", "X-Mock-Error"), state: value("state", "X-Mock-State")}
-	if value("size", "X-Mock-Size") == "large" {
+	switch value("size", "X-Mock-Size") {
+	case "large":
 		c.count = defaultLargeCount
+	case "heavy":
+		c.count = defaultHeavyCount
 	}
 	if count, err := strconv.Atoi(value("count", "X-Mock-Count")); err == nil && count > 0 {
 		c.count = min(count, maxFixtureCount)

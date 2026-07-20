@@ -69,7 +69,7 @@ feedback probeは`validation-lab.feedback.fixture`で`none`／`audioOnly`／`hap
 実行中の再操作は無視し、画面破棄後はnative feedbackを開始しない。Webはaudio／Hapticともno-opとする。
 
 HTTP probeを手動確認する場合は別terminalで`mise run api:mock:run`を起動し、Validation Labのbase URLを
-`http://127.0.0.1:8080`へ向ける。自動結合試験は`mise run test:mock-api-client`が専用portでserverを起動・終了する。
+`http://127.0.0.1:18082`へ向ける。自動結合試験は`mise run test:mock-api-client`が専用portでserverを起動・終了する。
 
 ## iOS／Android実機計測
 
@@ -133,14 +133,17 @@ Dart Timelineへ出す。初回とwarm audioを比較する場合は同じprofil
 
 ### HTTP response profile entrypoint
 
-別terminalでstrict mock APIを起動し、deviceから到達できるURLを指定してprofile modeの専用harnessを実行する。
-`127.0.0.1`はiOS Simulatorではhostを指すが、Android emulatorでは`10.0.2.2`を使う。実機では開発端末の
-LAN addressなど、deviceから到達可能なURLを明示する。
+別terminalでstrict mock APIをcanonical port `18082`で起動し、deviceから到達できるURLを指定してprofile modeの
+専用harnessを実行する。Android emulator／USB接続実機ではADB reverseを使うとhostとdeviceで同じ
+`http://127.0.0.1:18082`を指定できる。reverseを利用できない実機では開発端末のLAN addressなど、deviceから到達可能な
+URLを明示する。Android emulatorでreverseを使わない場合はhostを`10.0.2.2`として参照する。
 
 ```console
-mise run api:mock:run
+MOCK_API_ADDR=:18082 mise run api:mock:run
+adb reverse tcp:18082 tcp:18082
+HTTP_PROFILE_OUTPUT_PATH=../../docs/reports/data/http-profile-YYYY-MM-DD-<device>.ndjson \
 mise run profile:http -- -d <device-id> \
-  --dart-define=HTTP_PROFILE_BASE_URL=http://<reachable-host>:8080 \
+  --dart-define=HTTP_PROFILE_BASE_URL=http://127.0.0.1:18082 \
   --dart-define=HTTP_PROFILE_PAYLOADS=small,large \
   --dart-define=HTTP_PROFILE_GZIP=false,true \
   --dart-define=HTTP_PROFILE_DELAYS_MS=0,250 \
@@ -148,11 +151,52 @@ mise run profile:http -- -d <device-id> \
   --dart-define=HTTP_PROFILE_ITERATIONS=3
 ```
 
+`HTTP_PROFILE_OUTPUT_PATH`はrepository rootではなく`apps/business_app`を基準に解決されるため、上記の保存先は
+`docs/reports/data/`となる。指定した場合、HTTP性能専用のintegration-test driverはprefixなしのNDJSONをそのpathへ保存し、
+同じpathへ`.metadata.json`を付けたsidecarも生成する。未指定の場合はresponse dataとmetadataを標準出力へ書く。
+採取時は`HTTP_PROFILE_RUN_ID`、`HTTP_PROFILE_REVISION`、`HTTP_PROFILE_DEVICE_ID`、`HTTP_PROFILE_DEVICE_NAME`、
+`HTTP_PROFILE_OS_VERSION`、`HTTP_PROFILE_REFRESH_RATE_HZ`を設定する。build modeとmeasurement fixtureはmise taskから記録される。
+
+Android real device／emulatorと署名済みiOS実機の性能採取には`profile:http`を使用する。iOS SimulatorはFlutterの
+profile modeに対応しないため、接続、schema、機能上の退行だけを調べる場合は次のdebug diagnosticを使用する。
+
+```console
+HTTP_PROFILE_OUTPUT_PATH=../../docs/reports/data/http-debug-YYYY-MM-DD-<simulator>.ndjson \
+mise run measure:http:debug -- -d <ios-simulator-id> \
+  --dart-define=HTTP_PROFILE_BASE_URL=http://127.0.0.1:18082 \
+  --dart-define=HTTP_PROFILE_ITERATIONS=1
+```
+
+debug diagnosticの所要時間、event-loop delay、FrameTimingはprofile／releaseと比較可能な性能値ではなく、最終baselineや
+合否判定へ使用しない。emulatorのprofile値もmobile runtime上の暫定証拠として扱い、最終的な性能判定はiOS／Android実機で行う。
+
 `HTTP_PROFILE_THRESHOLDS`の`-1`はisolate decode無効、`0`は全responseをisolate対象、正数はDio transformerへ
-渡される`Content-Length`に対するbyte threshold候補を表す。harnessは指定dimensionの直積を固定順で実行し、各sampleを
+渡される`Content-Length`に対するbyte threshold候補を表す。harnessは指定dimensionの直積を作り、反復ごとに開始位置を
+決定的にrotationして時間経過、GC、温度、host負荷が常に同じscenario位置へ偏る影響を抑える。各sampleを
 `HTTP_PROFILE_RESULT {JSON}`のprefix付きJSON Lines形式、最後に`HTTP_PROFILE_SUMMARY {JSON}`として標準出力へ書く。
-`profile:http`は標準のintegration-test driverを介して`flutter drive --profile`を実行する。`flutter test`は
+`profile:http`はHTTP性能専用のintegration-test driverを介して`flutter drive --profile`を実行する。通常の
+integration testは標準driverを維持し、HTTP成果物の書き出し責務を持たせない。`flutter test`は
 profile modeのoptionを受け付けないため、性能値の採取には直接置き換えて使用しない。
+
+100,000件は通常matrixへ含めず、最大件数を確認する明示的なheavy scenarioとして実行する。通常matrixの各dimensionとの
+直積にすると端末温度、GC、実行時間、成果物容量が過大になり、日常的な回帰確認を不安定にするためである。heavy taskは
+非gzip、server delay 0 ms、isolate無効／51,200 bytesの2条件を各1回、warm-upなしで実行する。
+
+```console
+HTTP_PROFILE_OUTPUT_PATH=../../docs/reports/data/http-profile-YYYY-MM-DD-100k-<device>.ndjson \
+HTTP_PROFILE_RUN_ID=<unique-run-id> \
+HTTP_PROFILE_DEVICE_ID=<device-id> \
+HTTP_PROFILE_DEVICE_NAME=<device-name> \
+HTTP_PROFILE_OS_VERSION=<os-version> \
+HTTP_PROFILE_REFRESH_RATE_HZ=<hz> \
+HTTP_PROFILE_REVISION=<jj-revision> \
+mise run profile:http:heavy -- -d <device-id> \
+  --dart-define=HTTP_PROFILE_BASE_URL=http://<device-reachable-host>:18082
+```
+
+profile modeを使えないiOS Simulatorで接続・schemaだけを診断する場合は`measure:http:heavy:debug`を使用する。debug／Simulatorの
+結果は性能baselineやApp Hang非発生の証拠にしない。
+
 各resultにはpayload、gzip、server delay、threshold、件数、展開後body byte数、および次のmicroseconds値を含める。
 
 - total
@@ -162,7 +206,7 @@ profile modeのoptionを受け付けないため、性能値の採取には直�
 - response decode
 - OpenAPI generated model conversion近似値
 
-NDJSON schema v2では、Dioがtransform判定に使用した`responseTransformInputBytes`と、同じ公開契約から算出した
+NDJSON schema v3では、期待件数`expectedItemCount`、Dioがtransform判定に使用した`responseTransformInputBytes`と、同じ公開契約から算出した
 `backgroundIsolateExpected`も記録する。これはisolate内部を直接計装した実行証跡ではなく、`Content-Length`（headerがない場合は
 集約後byte数）とthresholdから求めた期待値である。gzip時は展開後body byte数とtransform判定入力byte数が一致しない場合があるため、
 両方を比較する。
@@ -171,12 +215,16 @@ NDJSON schema v2では、Dioがtransform判定に使用した`responseTransformI
 `FrameTiming`を含める。
 
 - `maxEventLoopDelayUs`と16／50／100／250 ms以上の観測回数
+- 計測window長、timer遅延合計、`eventLoopObservationValid`
 - frame数、16.667 msを固定比較budgetとしたjank frame数
 - frame total／build／rasterの最大microseconds
 
 固定frame budgetは端末refresh rate固有の合否判定ではなく、scenario間比較用の保守的なproxyとする。最終判定は実機refresh rate、
-Instruments Hangs、Perfettoと合わせて行う。短いsampleではframe callbackやtimerが0件になり得るため、そのsample単独で
-「blockなし」とは判定しない。
+Instruments Hangs、Perfettoと合わせて行う。harness自身が継続的にframeを要求するため、idle/control runにも同じ描画負荷を与え、
+絶対jank数だけをHTTP処理へ帰属させない。短いsampleではtimestamp filter後の`frameCount`が0になり得るため、そのsample単独で
+「jankなし」または「blockなし」とは判定しない。`deliveredFrameTimingCount`との差も確認する。
+成果物は全sampleで実件数と期待件数が一致し、response byte数が正で、event-loop timerを1回以上観測できた場合だけ完了扱いにする。
+`frameObservationValid=false`はそのsampleのframe観測がinconclusiveであることを示し、0 jankとは解釈しない。
 
 Dart Timelineでは`http.profile.sample`をsample全体、既存の`http.total`と`http.response.transform`をHTTP／decode区間として
 確認する。HTTP waitとmodel conversionはCPU区間と誤認しないよう、実測時間をargumentsに持つ

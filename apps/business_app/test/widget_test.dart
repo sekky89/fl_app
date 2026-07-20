@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +16,7 @@ void main() {
     );
 
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('login.submit')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey<String>('login.submit')));

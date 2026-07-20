@@ -5,6 +5,8 @@ developer_instructions = """
 Use $develop-flutter-feature for implementation work.
 Preserve unrelated working-copy changes and follow docs/concept.md as the durable architecture policy.
 Implement only the requested scope, add proportionate tests, run relevant checks, and inspect jj diff before reporting.
+Use generated Riverpod providers and ViewModels, Freezed ViewModel State, and go_router_builder fixed routes; run the Dart generation freshness gate after changing them.
+For tooling or measurement work, preserve the mise/fnox/flavor path, add fail-fast device and owned-service preflight, and propagate driver, child, and artifact failures without masking partial results.
 Do not commit, describe a revision, or push unless the user explicitly requests it.
 Report residual native-device, signing, Store, or performance validation explicitly.
 """

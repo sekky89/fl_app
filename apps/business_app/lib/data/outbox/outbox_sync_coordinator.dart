@@ -86,13 +86,15 @@ final class OutboxSyncCoordinator {
   StreamSubscription<void>? _triggerSubscription;
   OutboxScheduledWake? _scheduledWake;
   Future<OutboxSyncSummary>? _activeProcess;
+  Future<void>? _startupRecovery;
   bool _processAgain = false;
   bool _disposed = false;
 
   Future<OutboxSyncSummary> start() {
     if (_disposed) throw StateError('OutboxSyncCoordinator has been disposed');
     _triggerSubscription ??= _trigger.events.listen((_) => _requestProcess());
-    return processDue();
+    _startupRecovery ??= _repository.recoverStaleSending(userId: userId, staleBefore: _clock.now()).then<void>((_) {});
+    return _startupRecovery!.then((_) => processDue());
   }
 
   Future<OutboxSyncSummary> processDue() {
@@ -128,11 +130,12 @@ final class OutboxSyncCoordinator {
     var conflicted = 0;
 
     while (!_disposed) {
-      final operations = await _repository.loadPending(userId: userId, dueAt: _clock.now(), limit: batchSize);
-      if (operations.isEmpty) break;
-
-      for (final operation in operations) {
+      var claimedInBatch = 0;
+      while (claimedInBatch < batchSize) {
         if (_disposed) break;
+        final operation = await _repository.claimNextPending(userId: userId, dueAt: _clock.now());
+        if (operation == null) break;
+        claimedInBatch++;
         final result = await _send(operation);
         if (result.outcome == OutboxSendOutcome.success) {
           await _repository.deleteSucceeded(userId: userId, operationId: operation.operationId);
@@ -168,6 +171,7 @@ final class OutboxSyncCoordinator {
         failed++;
         if (isConflict) conflicted++;
       }
+      if (claimedInBatch == 0) break;
     }
 
     return OutboxSyncSummary(

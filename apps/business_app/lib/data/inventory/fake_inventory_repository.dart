@@ -1,5 +1,5 @@
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
-import 'package:fl_app/data/inventory/inventory_repository.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
 final class FakeInventoryRepository implements InventoryRepository {

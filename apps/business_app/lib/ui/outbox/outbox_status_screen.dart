@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/responsive_content.dart';
+import 'package:fl_app/ui/core/ui/responsive_content.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_status_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,34 +84,18 @@ class OutboxStatusScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmDiscard(BuildContext context, WidgetRef ref, FailedOutboxOperation operation) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppConfirmDialog(
       context: context,
-      builder: (dialogContext) => Semantics(
-        identifier: FeedbackAutomationIds.dialog.value,
-        container: true,
-        child: AlertDialog(
-          title: Text(AppLocalizations.of(dialogContext).outboxDiscardTitle),
-          content: Text(AppLocalizations.of(dialogContext).outboxDiscardMessage),
-          actions: [
-            Semantics(
-              identifier: FeedbackAutomationIds.dialogCancel.value,
-              child: TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(AppLocalizations.of(dialogContext).cancel),
-              ),
-            ),
-            Semantics(
-              identifier: FeedbackAutomationIds.dialogConfirm.value,
-              child: FilledButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(AppLocalizations.of(dialogContext).discard),
-              ),
-            ),
-          ],
-        ),
-      ),
+      automationId: FeedbackAutomationIds.dialog.value,
+      cancelAutomationId: FeedbackAutomationIds.dialogCancel.value,
+      confirmAutomationId: FeedbackAutomationIds.dialogConfirm.value,
+      title: AppLocalizations.of(context).outboxDiscardTitle,
+      message: AppLocalizations.of(context).outboxDiscardMessage,
+      cancelLabel: AppLocalizations.of(context).cancel,
+      confirmLabel: AppLocalizations.of(context).discard,
+      isDestructive: true,
     );
-    if (confirmed == true) {
+    if (confirmed) {
       await ref.read(outboxStatusViewModelProvider(userId).notifier).discard(operation);
     }
   }

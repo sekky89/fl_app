@@ -7,5 +7,6 @@ environment:
 
 workspace:
   - apps/business_app
+  - packages/api_client
   - packages/design_system
   - packages/image_recognition

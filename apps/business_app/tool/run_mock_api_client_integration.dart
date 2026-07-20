@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fl_app/core/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/data/api/api_performance_probe.dart';
 import 'package:fl_app/data/api/measured_api_client.dart';
 import 'package:fl_app/data/inventory/api_inventory_repository.dart';
@@ -13,6 +13,7 @@ import 'package:talker/talker.dart';
 
 const _host = '127.0.0.1';
 const _port = 18081;
+const _measurementServiceId = 'fieldflow-measurement-mock';
 
 Future<void> main() async {
   final temporaryDirectory = await Directory.systemTemp.createTemp('fieldflow-mock-api-');
@@ -73,9 +74,6 @@ Future<void> main() async {
     }
     await temporaryDirectory.delete(recursive: true);
   }
-  // Flutter native-asset build hooks can leave helper ports alive after the
-  // integration work and child process have both completed.
-  exit(0);
 }
 
 Future<void> _verifyInventoryAdapters(MeasuredApiClientFactory factory) async {
@@ -138,11 +136,27 @@ Future<void> _waitUntilListening(Process process) async {
   while (DateTime.now().isBefore(deadline)) {
     final exitCode = await _completedExitCode(process);
     if (exitCode != null) throw StateError('Mock API exited before listening with code $exitCode');
+    final client = HttpClient()..connectionTimeout = const Duration(milliseconds: 200);
     try {
-      final socket = await Socket.connect(_host, _port, timeout: const Duration(milliseconds: 200));
-      await socket.close();
-      return;
+      final request = await client.getUrl(Uri.http('$_host:$_port', '/_measurement/health'));
+      final response = await request.close();
+      final body = await response.transform(utf8.decoder).join();
+      final payload = jsonDecode(body);
+      if (response.statusCode == HttpStatus.ok &&
+          payload is Map<String, dynamic> &&
+          payload['service'] == _measurementServiceId &&
+          payload['schemaVersion'] == 1) {
+        return;
+      }
+    } on FormatException {
+      // A different process may own the port. Keep waiting for the spawned
+      // server to either expose its identity or exit with the bind failure.
     } on SocketException {
+      // The child has not started listening yet.
+    } finally {
+      client.close(force: true);
+    }
+    if (await _completedExitCode(process) == null) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
   }

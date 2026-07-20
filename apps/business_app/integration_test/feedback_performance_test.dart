@@ -1,7 +1,7 @@
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/core/feedback/flutter_user_feedback.dart';
-import 'package:fl_app/core/logging/app_logging.dart';
+import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
+import 'package:fl_app/app/feedback/flutter_user_feedback.dart';
+import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

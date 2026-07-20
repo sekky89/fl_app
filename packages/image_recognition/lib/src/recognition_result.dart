@@ -11,8 +11,7 @@ final class RecognitionValue {
   final String text;
 
   @override
-  bool operator ==(Object other) =>
-      other is RecognitionValue && other.kind == kind && other.text == text;
+  bool operator ==(Object other) => other is RecognitionValue && other.kind == kind && other.text == text;
 
   @override
   int get hashCode => Object.hash(kind, text);
@@ -23,12 +22,9 @@ final class RecognitionValue {
 
 /// Values produced together from one processed image or frame.
 final class RecognitionResult {
-  RecognitionResult({
-    required this.id,
-    required DateTime capturedAt,
-    required Iterable<RecognitionValue> values,
-  }) : capturedAt = capturedAt.toUtc(),
-       values = UnmodifiableListView(List<RecognitionValue>.of(values));
+  RecognitionResult({required this.id, required DateTime capturedAt, required Iterable<RecognitionValue> values})
+    : capturedAt = capturedAt.toUtc(),
+      values = UnmodifiableListView(List<RecognitionValue>.of(values));
 
   final String id;
   final DateTime capturedAt;
@@ -36,9 +32,7 @@ final class RecognitionResult {
 
   @override
   bool operator ==(Object other) {
-    if (other is! RecognitionResult ||
-        other.id != id ||
-        other.capturedAt != capturedAt) {
+    if (other is! RecognitionResult || other.id != id || other.capturedAt != capturedAt) {
       return false;
     }
     if (other.values.length != values.length) {
@@ -56,6 +50,5 @@ final class RecognitionResult {
   int get hashCode => Object.hash(id, capturedAt, Object.hashAll(values));
 
   @override
-  String toString() =>
-      'RecognitionResult(id: $id, capturedAt: $capturedAt, values: $values)';
+  String toString() => 'RecognitionResult(id: $id, capturedAt: $capturedAt, values: $values)';
 }

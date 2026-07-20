@@ -25,17 +25,13 @@ void main() {
       ),
     );
 
-    final semantics = tester.getSemantics(
-      find.byKey(const ValueKey<String>('result-state')),
-    );
+    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('result-state')));
     expect(semantics.identifier, 'result-state');
     expect(semantics.value, 'empty');
     expect(find.text('No results'), findsOneWidget);
   });
 
-  testWidgets('error state exposes an error state and retry action', (
-    tester,
-  ) async {
+  testWidgets('error state exposes an error state and retry action', (tester) async {
     var retries = 0;
     await tester.pumpWidget(
       buildSubject(
@@ -50,23 +46,16 @@ void main() {
       ),
     );
 
-    final semantics = tester.getSemantics(
-      find.byKey(const ValueKey<String>('load-state')),
-    );
+    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('load-state')));
     expect(semantics.identifier, 'load-state');
     expect(semantics.value, 'error');
-    expect(
-      find.byKey(const ValueKey<String>('load-state.action')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey<String>('load-state.action')), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
     expect(retries, 1);
   });
 
-  testWidgets('long error content remains visible at a large text scale', (
-    tester,
-  ) async {
+  testWidgets('long error content remains visible at a large text scale', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -76,18 +65,14 @@ void main() {
           automationId: 'large-text-state',
           variant: AppStateCardVariant.error,
           title: 'The requested information could not be loaded',
-          message:
-              'Check the network connection, then return here and try this operation one more time.',
+          message: 'Check the network connection, then return here and try this operation one more time.',
         ),
         textScaleFactor: 3,
       ),
     );
 
     expect(tester.takeException(), isNull);
-    expect(
-      find.text('The requested information could not be loaded'),
-      findsOneWidget,
-    );
+    expect(find.text('The requested information could not be loaded'), findsOneWidget);
     expect(find.textContaining('Check the network connection'), findsOneWidget);
   });
 }

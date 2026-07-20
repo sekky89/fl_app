@@ -1,0 +1,116 @@
+import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/domain/session/session_configuration_validator.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'session_controller.freezed.dart';
+part 'session_controller.g.dart';
+
+enum SessionStatus { splash, unauthenticated, loading, ready, configurationError }
+
+final class LoginSessionId {
+  const LoginSessionId(this.value) : assert(value != '');
+  final String value;
+
+  @override
+  bool operator ==(Object other) => other is LoginSessionId && other.value == value;
+  @override
+  int get hashCode => value.hashCode;
+}
+
+@freezed
+sealed class SessionState with _$SessionState {
+  const factory SessionState.splash({
+    @Default(SessionStatus.splash) SessionStatus status,
+    LoginSessionId? sessionId,
+    SessionConfiguration? configuration,
+    @Default([]) List<ConfigurationIssue> issues,
+  }) = SessionSplash;
+
+  const factory SessionState.unauthenticated({
+    @Default(SessionStatus.unauthenticated) SessionStatus status,
+    LoginSessionId? sessionId,
+    SessionConfiguration? configuration,
+    @Default([]) List<ConfigurationIssue> issues,
+  }) = SessionUnauthenticated;
+
+  const factory SessionState.loading({
+    @Default(SessionStatus.loading) SessionStatus status,
+    LoginSessionId? sessionId,
+    SessionConfiguration? configuration,
+    @Default([]) List<ConfigurationIssue> issues,
+  }) = SessionLoading;
+
+  const factory SessionState.ready(
+    LoginSessionId sessionId,
+    SessionConfiguration configuration, {
+    @Default(SessionStatus.ready) SessionStatus status,
+    @Default([]) List<ConfigurationIssue> issues,
+  }) = SessionReady;
+
+  const factory SessionState.configurationError(
+    List<ConfigurationIssue> issues, {
+    @Default(SessionStatus.configurationError) SessionStatus status,
+    LoginSessionId? sessionId,
+    SessionConfiguration? configuration,
+  }) = SessionConfigurationError;
+}
+
+@riverpod
+SessionConfiguration loginSessionConfiguration(Ref ref, LoginSessionId id) {
+  // Capture the immutable session snapshot once. Watching the app-session
+  // provider here would rebuild this still-mounted route subtree during logout
+  // before GoRouter has removed it.
+  final state = ref.read(sessionControllerProvider);
+  if (state.status != SessionStatus.ready || state.sessionId != id || state.configuration == null) {
+    throw StateError('Login session ${id.value} is no longer active.');
+  }
+  return state.configuration!;
+}
+
+@Riverpod(keepAlive: true)
+final class SessionController extends _$SessionController {
+  int _generation = 0;
+
+  @override
+  SessionState build() => const SessionState.splash();
+
+  Future<void> bootstrap() async {
+    if (state.status != SessionStatus.splash) return;
+    await Future<void>.delayed(ref.read(splashDelayProvider));
+    if (state.status == SessionStatus.splash) state = const SessionState.unauthenticated();
+  }
+
+  Future<void> login() async {
+    if (state.status == SessionStatus.loading) return;
+    final generation = ++_generation;
+    state = const SessionState.loading();
+    try {
+      ref.read(sessionActivationProvider)();
+      final configuration = (await ref.read(sessionRepositoryProvider).loadConfiguration()).immutableCopy();
+      if (generation != _generation) return;
+      final issues = SessionConfigurationValidator.validate(configuration);
+      state = issues.isEmpty
+          ? SessionState.ready(LoginSessionId(ref.read(uuidProvider).v4()), configuration)
+          : SessionState.configurationError(issues);
+    } on Object {
+      if (generation != _generation) return;
+      state = const SessionState.configurationError([]);
+    }
+  }
+
+  void logout() => _endSession();
+
+  /// Forced session teardown bypasses page-level dirty guards.
+  void authenticationExpired() => _endSession();
+
+  void _endSession() {
+    _generation++;
+    final ending = state;
+    if (ending.status == SessionStatus.ready) {
+      ref.read(sessionTerminationProvider)(ending.configuration!.currentUser.userId);
+    }
+    state = const SessionState.unauthenticated();
+  }
+}

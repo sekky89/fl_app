@@ -1,8 +1,7 @@
 import 'dart:collection';
 
 import 'package:fl_app/domain/inventory/inventory_models.dart';
-
-enum InventoryDataProfile { small, medium, large }
+import 'package:fl_app/domain/validation/validation_scenario.dart';
 
 /// Deterministic inventory data for UI, scrolling, and performance checks.
 ///

@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app.dart';
+import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/inventory_submission_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
@@ -10,12 +11,55 @@ import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
-import 'package:fl_app/ui/workflow/workflow_step2_screen.dart';
+import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('non-numeric quantity remains visible, marks the form dirty, and is focused on review', (tester) async {
+    final container = ProviderContainer(
+      overrides: [
+        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const App()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.pumpAndSettle();
+
+    final screen = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen));
+    final provider = inventoryViewModelProvider(screen.flowInstanceId);
+    final firstField = find.byType(TextFormField).first;
+    await tester.enterText(firstField, 'not-a-number');
+    await tester.pump();
+
+    expect(
+      tester.widget<TextField>(find.descendant(of: firstField, matching: find.byType(TextField))).controller!.text,
+      'not-a-number',
+    );
+    expect(container.read(provider).quantityFields.first.rawValue, 'not-a-number');
+    expect(container.read(provider).quantityFields.first.errorCode, InventoryQuantityErrorCode.invalidFormat);
+    expect(container.read(provider).isDirty, isTrue);
+
+    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.pump();
+
+    final inputDecorator = find.descendant(of: firstField, matching: find.byType(InputDecorator));
+    expect(tester.widget<InputDecorator>(inputDecorator).decoration.errorText, isNotEmpty);
+    expect(
+      tester.widget<TextField>(find.descendant(of: firstField, matching: find.byType(TextField))).focusNode?.hasFocus,
+      isTrue,
+    );
+  });
+
   testWidgets('validation focuses the first invalid field and duplicate submit reaches the gateway once', (
     tester,
   ) async {
@@ -110,7 +154,7 @@ void main() {
     await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
     await tester.pumpAndSettle();
 
-    final flowId = tester.widget<WorkflowStep2Screen>(find.byType(WorkflowStep2Screen)).flowInstanceId.value;
+    final flowId = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen)).flowInstanceId;
     final inventory = container.read(inventoryViewModelProvider(flowId).notifier);
     for (final line in container.read(inventoryViewModelProvider(flowId)).lines) {
       inventory.setCountedQuantity(line.product.id, 1);

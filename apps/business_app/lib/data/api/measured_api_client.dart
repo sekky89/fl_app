@@ -1,6 +1,6 @@
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
-import 'package:fl_app/core/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 
 /// Creates generated API clients with one response-transform policy in debug,
 /// profile, and release builds.

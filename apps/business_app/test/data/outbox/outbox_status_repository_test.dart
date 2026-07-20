@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:fl_app/data/outbox/drift_outbox_repository.dart';
 import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
@@ -15,12 +16,13 @@ void main() {
       late _Repositories repositories;
 
       setUp(() {
+        final fixedClock = Clock.fixed(DateTime.utc(2026, 7, 20, 12, 30));
         if (implementation == 'memory') {
-          final repository = InMemoryOutboxRepository();
+          final repository = InMemoryOutboxRepository(clock: fixedClock);
           repositories = (queue: repository, status: repository, close: repository.dispose);
         } else {
           final database = OutboxDatabase(NativeDatabase.memory());
-          final repository = DriftOutboxRepository(database);
+          final repository = DriftOutboxRepository(database, clock: fixedClock);
           repositories = (queue: repository, status: repository, close: database.close);
         }
       });
@@ -32,6 +34,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
 
         await repositories.queue.enqueue(operation());
+        await repositories.queue.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2027));
         await repositories.queue.markFailed(
           userId: 'user-a',
           operationId: 'operation-1',
@@ -45,6 +48,7 @@ void main() {
         expect(values.pendingCount, 0);
         expect(values.failedCount, 1);
         expect(values.isSynchronizing, isFalse);
+        expect(values.lastCompletedAt, DateTime.utc(2026, 7, 20, 12, 30));
       });
 
       test('loads typed failure details with ordering, limit, and user isolation', () async {
@@ -53,15 +57,17 @@ void main() {
         await repositories.queue.enqueue(
           operation(operationId: 'operation-other', userId: 'user-b', idempotencyKey: 'key-other'),
         );
-        for (final operationId in ['operation-b', 'operation-a']) {
+        for (var index = 0; index < 2; index++) {
+          final claimed = await repositories.queue.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2027));
           await repositories.queue.markFailed(
             userId: 'user-a',
-            operationId: operationId,
+            operationId: claimed!.operationId,
             classification: OutboxFailureClassification.retryExhausted,
             cause: OutboxFailureCause.pessimisticLock,
             failureCode: 'lock.exhausted',
           );
         }
+        await repositories.queue.claimNextPending(userId: 'user-b', dueAt: DateTime.utc(2027));
         await repositories.queue.markFailed(
           userId: 'user-b',
           operationId: 'operation-other',
@@ -81,6 +87,7 @@ void main() {
 
       test('manual retry resets exhausted attempts but not permanent failures', () async {
         await repositories.queue.enqueue(operation());
+        await repositories.queue.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2027));
         await repositories.queue.markFailed(
           userId: 'user-a',
           operationId: 'operation-1',
@@ -97,6 +104,7 @@ void main() {
         expect(pending.single.failureClassification, isNull);
         expect(pending.single.failureCause, isNull);
 
+        await repositories.queue.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2027));
         await repositories.queue.markFailed(
           userId: 'user-a',
           operationId: 'operation-1',
@@ -112,6 +120,7 @@ void main() {
 
       test('discard only removes a failed operation owned by the user', () async {
         await repositories.queue.enqueue(operation());
+        await repositories.queue.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2027));
         await repositories.queue.markFailed(
           userId: 'user-a',
           operationId: 'operation-1',
@@ -123,6 +132,21 @@ void main() {
         expect(await repositories.queue.countForUser('user-a'), 1);
         await repositories.status.discardFailed(userId: 'user-a', operationId: 'operation-1');
         expect(await repositories.queue.countForUser('user-a'), 0);
+      });
+
+      test('does not settle an operation that has not been claimed for sending', () async {
+        await repositories.queue.enqueue(operation());
+
+        await repositories.queue.markFailed(
+          userId: 'user-a',
+          operationId: 'operation-1',
+          classification: OutboxFailureClassification.permanent,
+        );
+        await repositories.queue.deleteSucceeded(userId: 'user-a', operationId: 'operation-1');
+
+        final pending = (await repositories.queue.loadPending(userId: 'user-a')).single;
+        expect(pending.attempts, 0);
+        expect((await repositories.status.watchStatus('user-a').first).lastCompletedAt, isNull);
       });
     });
   }
@@ -176,6 +200,7 @@ void main() {
     final firstDatabase = OutboxDatabase(NativeDatabase(file));
     final firstRepository = DriftOutboxRepository(firstDatabase);
     await firstRepository.enqueue(operation());
+    await firstRepository.claimNextPending(userId: 'user-a', dueAt: DateTime.utc(2027));
     await firstRepository.markFailed(
       userId: 'user-a',
       operationId: 'operation-1',
@@ -192,6 +217,48 @@ void main() {
     expect(failed.single.failureKind, OutboxFailureKind.pessimisticLockExhausted);
     expect(failed.single.failureCode, 'lock.version-conflict');
     expect(failed.single.canRetry, isTrue);
+  });
+
+  test('Drift persists last completed time after a successful row is deleted', () async {
+    final directory = await Directory.systemTemp.createTemp('outbox-completion-test-');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/outbox.sqlite');
+    final completedAt = DateTime.utc(2026, 7, 20, 12, 30);
+
+    final firstDatabase = OutboxDatabase(NativeDatabase(file));
+    final firstRepository = DriftOutboxRepository(firstDatabase, clock: Clock.fixed(completedAt));
+    await firstRepository.enqueue(operation());
+    await firstRepository.claimNextPending(userId: 'user-a', dueAt: completedAt);
+    await firstRepository.deleteSucceeded(userId: 'user-a', operationId: 'operation-1');
+    await firstDatabase.close();
+
+    final secondDatabase = OutboxDatabase(NativeDatabase(file));
+    addTearDown(secondDatabase.close);
+    final status = await DriftOutboxRepository(secondDatabase).watchStatus('user-a').first;
+
+    expect(status.pendingCount, 0);
+    expect(status.lastCompletedAt, completedAt);
+  });
+
+  test('Drift recovers an abandoned sending claim after database restart', () async {
+    final directory = await Directory.systemTemp.createTemp('outbox-sending-test-');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/outbox.sqlite');
+    final claimedAt = DateTime.utc(2026, 7, 20, 12);
+
+    final firstDatabase = OutboxDatabase(NativeDatabase(file));
+    final firstRepository = DriftOutboxRepository(firstDatabase);
+    await firstRepository.enqueue(operation());
+    await firstRepository.claimNextPending(userId: 'user-a', dueAt: claimedAt);
+    await firstDatabase.close();
+
+    final secondDatabase = OutboxDatabase(NativeDatabase(file));
+    addTearDown(secondDatabase.close);
+    final secondRepository = DriftOutboxRepository(secondDatabase);
+    expect(await secondRepository.loadPending(userId: 'user-a'), isEmpty);
+
+    expect(await secondRepository.recoverStaleSending(userId: 'user-a', staleBefore: claimedAt), 1);
+    expect((await secondRepository.loadPending(userId: 'user-a')).single.operationId, 'operation-1');
   });
 }
 

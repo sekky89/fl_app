@@ -2,14 +2,16 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/app_clock_provider.dart';
+import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/core/feedback/user_feedback.dart';
-import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
+import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
+import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_recognition/image_recognition.dart';
 
 /// Mobile-shaped scan surface backed by the deterministic recognition fixture.
 ///
@@ -17,16 +19,11 @@ import 'package:image_recognition/image_recognition.dart';
 /// this screen or the inventory flow. Web intentionally exposes fixture replay
 /// controls instead of pretending to provide a production camera experience.
 class InventoryScanSheet extends ConsumerStatefulWidget {
-  const InventoryScanSheet({
-    required this.flowInstanceId,
-    required this.productCode,
-    required this.onAccepted,
-    super.key,
-  });
+  const InventoryScanSheet({required this.flowInstanceId, required this.productCode, this.onAccepted, super.key});
 
-  final String flowInstanceId;
+  final FlowInstanceId flowInstanceId;
   final String productCode;
-  final VoidCallback onAccepted;
+  final VoidCallback? onAccepted;
 
   @override
   ConsumerState<InventoryScanSheet> createState() => _InventoryScanSheetState();
@@ -39,13 +36,13 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
   bool _closing = false;
   String? _acceptedEventId;
   late final InventoryRecognitionController _controller;
-  late final ImageRecognitionSession _session;
+  InventoryRecognitionFixtureControl? _fixtureControl;
 
   @override
   void initState() {
     super.initState();
     _controller = ref.read(inventoryRecognitionControllerProvider(widget.flowInstanceId).notifier);
-    _session = ref.read(inventoryRecognitionSessionProvider(widget.flowInstanceId));
+    _fixtureControl = ref.read(inventoryRecognitionFixtureControlProvider(widget.flowInstanceId));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_controller.start());
     });
@@ -66,7 +63,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
       if (next case InventoryRecognitionAcceptedState(:final scanResult) when scanResult.eventId != _acceptedEventId) {
         _acceptedEventId = scanResult.eventId;
         _performFeedback(audio: AudioFeedbackCue.scanAccepted, haptic: HapticFeedbackCue.scanAccepted);
-        widget.onAccepted();
+        widget.onAccepted?.call();
       } else if (next case InventoryRecognitionRejectedState(
         :final adapterReason,
       ) when adapterReason != InventoryRecognitionRejection.duplicateEventId) {
@@ -90,7 +87,8 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.inventoryScanTitle, style: Theme.of(context).textTheme.headlineSmall)),
-                    IconButton(
+                    AppIconButton(
+                      automationId: InventoryAutomationIds.scanDismiss.value,
                       tooltip: l10n.cancel,
                       onPressed: _closing ? null : _close,
                       icon: const Icon(Icons.close),
@@ -149,45 +147,28 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
   }
 
   void _replayNextFixtureEvent() {
-    final session = _session;
-    if (session is! FixtureImageRecognitionSession) {
-      return;
-    }
-    final token = session.activeRunToken;
-    if (token == null) return;
-
     switch (_fixtureStep) {
       case 0:
       case 1:
-        session.emitResult(
-          RecognitionResult(
-            id: _eventId,
-            capturedAt: ref.read(appClockProvider).now().toUtc(),
-            values: [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: widget.productCode)],
-          ),
-          runToken: token,
+        _fixtureControl?.replayProduct(
+          eventId: _eventId,
+          productCode: widget.productCode,
+          capturedAt: ref.read(appClockProvider).now().toUtc(),
         );
       default:
-        session.emitFailure(
-          const RecognitionFailure(
-            kind: RecognitionFailureKind.interrupted,
-            message: 'fixture camera interrupted',
-            isRetryable: true,
-          ),
-          runToken: token,
-        );
+        _fixtureControl?.replayInterruption();
     }
     setState(() => _fixtureStep++);
   }
 
-  Future<void> _close() async {
+  void _close() {
     if (_closing) return;
     setState(() => _closing = true);
-    // Release the platform camera before waiting for route/provider teardown.
-    // Controller disposal remains the owner of subscriptions and final cleanup.
-    await _session.stop();
+    // Remove the modal immediately so a slow native camera stop cannot make
+    // the close action appear frozen. Provider disposal marks the controller
+    // inactive synchronously and serializes stop/dispose behind in-flight work.
     unawaited(_controller.dispose());
-    if (mounted) Navigator.of(context).pop();
+    Navigator.of(context).pop();
   }
 }
 

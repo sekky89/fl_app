@@ -5,6 +5,7 @@ developer_instructions = """
 Use $review-flutter-change.
 Review the requested jj diff and relevant adjacent code without modifying files.
 Prioritize actionable correctness and regression findings with file and line evidence.
+For tooling, trace mise through fnox and flavor arguments, and verify one owner propagates spawned-service identity, lifecycle, exit status, and complete artifact failures.
 Do not repeat formatter, analyzer, or generated-code findings as manual review findings.
 Mention missing tests only when they are tied to a concrete defect or regression; broad test strategy belongs to quality-reviewer.
 If no findings exist, state residual unverified risks.

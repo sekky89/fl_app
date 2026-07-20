@@ -11,7 +11,7 @@
 | 状態 | 項目 |
 | --- | --- |
 | 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client／strict mock server／棚卸adapter、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
-| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、Crashlytics境界、Patrol smoke、実機performance計測 |
+| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、Crashlytics境界、Patrol smoke、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
 | 未実装 | nativeのdev／stg／prod定義、fnox値のDart runtime注入、Firebase／Store実設定、CI／Fastlane、Analyzer Plugin、FusedTransformer閾値比較、OTA実装、本番画像認識SDK |
 | 要修正 | `debug:web`の`sh`／`open`依存、macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
 
@@ -39,6 +39,8 @@
 - [x] 曖昧な通信失敗やOutbox保存失敗後の手動再試行で、同一operation ID／idempotency keyを再利用することを確認できる。
 - [x] Sliver行の空欄／非数値入力をraw stateへ反映し、行のdispose／再生成後も古い数量を送信しないwidget testを確認できる。
 - [x] macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
+- [x] Pixel 10 Pro Android emulatorのprofile modeでHTTP matrix 32条件を各3回実行し、96 sampleをNDJSONへ保存できる。
+  ただし662／691 janky frame、24／96 zero-frameでharness／emulator baselineの影響を分離できないため、実機合否には使用しない。
 
 ### 次に契約または実装が必要なもの
 
@@ -46,14 +48,14 @@
 - [x] OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixtureを保持したまま生成API adapterを選択可能にする。
 - [ ] Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
 - [ ] outbox enqueueと将来追加する関連ローカル更新を同一DB transactionに含めるintegration testを追加する。
-- [x] `FusedTransformer`の候補thresholdを切り替えるprofile device decode benchmark harnessを追加する。
+- [x] `FusedTransformer`の候補thresholdを切り替えるprofile device decode benchmark harnessを追加し、Android emulatorでartifact保存経路まで確認する。
 - [ ] Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
 - [ ] macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
 
 ### 外部環境／実機待ち
 
-- [ ] iOS release実機でscanner／audio／Haptic単独・同時条件のTimeline、Instruments、Hangs、memory baselineを取得する。
-- [ ] Android実機でpermission、background復帰、audio interruptionとframe／memoryを計測する。
+- [ ] Apple Developer登録後、iOS release／profile実機でscanner／audio／Haptic単独・同時条件のTimeline、Instruments、Hangs、memory baselineを取得する。iOS Simulator debugは診断だけに使用する。
+- [ ] USB debuggingとADB認可後のPixel 10実機でpermission、background復帰、audio interruptionとframe／memoryを計測する。emulator profileを最終baselineにしない。
 - [ ] Auth0 tenant、Firebase project、署名、Store credentialを用いたWebView、Crashlytics symbolication、配布を確認する。
 - [ ] 本番画像認識SDK導入後に認識精度、camera lifecycle、resource解放を確認する。
 
@@ -79,6 +81,7 @@
 - [x] 新Analyzer Plugin形式の`riverpod_lint`を追加し、Riverpod関連packageを互換versionの一組として固定する。
 - [ ] CIを追加し、format、analyze、unit／widget test、code generation差分、Web buildを実行する。
 - [ ] DependabotまたはRenovateを選定し、Pub、Actions、Bundler、Gradle、SwiftPMのdependency更新を検出する。
+- [ ] FlutterのBuilt-in Kotlin強制前に、Kotlin Gradle Pluginを直接適用する`auth0_flutter`、`firebase_remote_config`、`patrol`を対応versionへ更新する。未対応の場合はupstream issueと一時的な移行計画を管理する。
 - [ ] macOS／Linux CIの責任範囲を分け、共通処理がLinuxでも通ることを保証する。
 - [x] Pub workspace化のタイミングを決め、`apps/business_app`と`packages/*`へ段階的に移行する。
 - [ ] ADRの配置とtemplateを用意し、dynamic routing、Provider lifecycle、debug secret logging、outbox、SwiftPM only、OTA後付けの判断を記録する。
@@ -140,7 +143,14 @@
 - [ ] OpenAPI生成packageとDio clientを作り、残るtimeout、cancel、認証更新、業務error mappingを集約する。
 - [x] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
 - [x] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
-- [x] OpenAPIから`oapi-codegen` strict serverを生成し、large payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。
+- [x] OpenAPIから`oapi-codegen` strict serverを生成し、2件／5,000件／100,000件payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。
+- [x] 計測mock APIへservice identity付きhealth endpointを設け、生成client結合testでは単なるport openをready扱いしない。
+- [x] HTTP計測成果物を専用driverへ分離し、部分成果物の保存、sample/schema/completed検証、device／mode／revision sidecarを実装する。
+- [x] 100,000件を通常matrixから分離したheavy scenarioとし、期待件数、response byte数、main-isolate event-loop観測が欠けた成果物を失敗扱いにする。
+- [x] Android emulatorのprofile modeで100,000件heavy scenario 2条件を採取し、件数／byte数／event-loop／FrameTimingを診断証拠として保存する。
+- [ ] 100,000件heavy scenarioをAndroid／iOS実機profileで採取し、main-isolate停滞、frame、native traceを評価する。emulator／Simulator debugは診断証拠に限定する。
+- [ ] `profile:http`をcross-platform Dart launcherへ移し、deviceとbuild modeの互換性、signing、deviceからのendpoint到達性、port/service identity、出力先をbuild前にpreflightする。
+- [ ] HTTP性能harnessを業務appのPatrol／Auth0等のplugin graphから分離し、対象外pluginのnative build失敗とbuild時間を計測から除外する。
 - [x] 生成clientを棚卸読取／更新adapterへ接続し、target単位の入力、version、timeout、cancel、typed HTTP errorを集約する。
 - [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
 - [x] operation ID／idempotency keyをonlineとoutbox再送で引き継ぎ、同じretry policyを使う。
@@ -233,11 +243,14 @@
 
 ### 実機・計測が必要な検証
 
+Pixel 10 Pro Android emulatorのHTTP profile 96 sampleはmobile runtime上の暫定証拠として取得済みだが、
+実機性能項目の完了条件には含めない。iOS Simulatorのdebug diagnosticも同様に性能baselineへ使用しない。
+
 - [ ] iOS音声開始時の約250 ms blockを、Dart TimelineとInstrumentsでDart UI isolate／iOS main threadへ切り分ける。
 - [ ] 同一端末、release build、初回／再生2回目、local／network、player再利用有無で音声libraryを比較する。
 - [ ] scanner単独、audio単独、Haptic単独、同時実行でframe time、hang、RNA／freeze report、memory、発熱を比較する。
 - [ ] HTTPをrequest encode、socket wait、response受信、gzip展開、JSON decode、OpenAPI model変換、state更新、first frameへ分解し、通信待ちとmain isolate上のCPU処理を切り分ける。
-- [ ] small／large JSON、gzip有無、初回／warm connection、Talker bodyログ有無を比較し、iOS App HangとAndroid ANR／frameへの影響を実機で計測する。
+- [ ] small／large JSON、gzip有無、初回／warm connection、Talker bodyログ有無を比較し、idle/control条件との差分を含めてiOS App HangとAndroid ANR／frameへの影響を実機で計測する。
 - [ ] `FusedTransformer`の50 KiBと候補thresholdについて、decode時間、isolate起動／転送、UI frameへの影響を比較する。
 - [ ] 画像認識SDK導入後にcamera起動、読取時間、frame drop、background復帰、resource解放をiOS／Androidで確認する。
 - [ ] 大規模ListView／Sliverのlazy buildとdispose、rebuild範囲、scroll時memoryをDevToolsで確認する。

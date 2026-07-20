@@ -16,7 +16,11 @@
 - Separate user-stated requirements, repository facts, and illustrative inferences in both reasoning and durable documents. When an unspecified business assumption would shape names, APIs, routes, or persisted data, use neutral terms or confirm it before encoding it.
 - Do not create a commit, describe a revision, or push unless the user explicitly asks.
 - Use `mise` tasks as the developer-facing entry point and `fnox` for flavor-dependent values and secrets. Do not add an alternate command path casually.
+- Trace every flavor-dependent build, run, integration, and measurement path from its `mise` task through the selected `fnox` profile to the final Flutter arguments. Fail before a long build when the profile, required values, or flavor mapping is invalid.
 - Avoid adding shell scripts or OS-specific commands to shared workflows. Prefer a small Dart tool when non-trivial cross-platform automation is required.
+- For device or performance work, define an evidence matrix for iOS and Android with the target class, build mode, and acceptance role. Treat emulator or Simulator debug results as diagnostic evidence only, and do not use desktop, host, emulator, or debug results to close a release-device criterion.
+- Before a device build, verify the selected device and mode are compatible, signing is available when required, the endpoint is reachable from that device, owned ports are available, and the output destination is writable. A spawned service is ready only after its identity is verified; an unrelated listener on the expected port is a collision.
+- A test or measurement succeeds only when the owning process exits successfully and the expected complete artifact is validated. Preserve platform, device class, build mode, flavor, revision, schema, and sample-count provenance; reject partial output, inconclusive required metrics, and success paths that mask child or driver failures.
 - Use the narrowest verification that gives confidence while working, then run the relevant repository quality gate before handing off a completed implementation.
 - Format tracked or explicitly targeted Dart sources only. Do not run an unbounded `dart format .` that can rewrite ignored build products, generated dependency checkouts, or tool caches.
 - Run `mise run codex:validate` after changing `AGENTS.md`, `.agents/`, `.codex/`, or the Codex validator itself.
@@ -37,6 +41,7 @@
 - Keep Web as a mobile-development aid. Prefer interface-compatible stubs or no-op implementations over Web-only production infrastructure.
 - For native plugins and SDK changes, review lifecycle, minimum OS, SPM support, Privacy Manifest, permissions, binary or asset impact, release size, and required real-device tests.
 - Treat accessibility and automation identifiers as a contract: stable identifiers, meaningful observable states, no secrets, and no exposure of irrelevant internal calculations.
+- For performance harnesses, review binding and frame policy, frame workload, timing-window and callback-drain semantics, and metric validity. Delivered-but-filtered timings or zero required samples are inconclusive unless the scenario explicitly permits them.
 
 ## Codex workflows
 
@@ -47,6 +52,10 @@
 - Proactively delegate independently bounded work when specialization, parallelism, or isolation of noisy investigation materially improves speed or quality. Use the project custom agents `implementer`, `reviewer`, `architect`, and `quality-reviewer` for their named roles. The user does not need to request delegation for each task.
 - Prefer parallel investigation and read-only review, or review after a coherent implementation diff. Keep each assignment concrete and avoid overlapping edits to the same files or delegating tiny sequential steps whose coordination cost exceeds the work.
 - Reviews must lead with actionable findings ordered by severity and cite file and line evidence. Do not report analyzer-formatting findings as manual review findings.
+- Do not treat PoC status or an explicitly deferred integration as permission to violate a dependency, ownership, directory, or lifecycle contract that applies to code already present. Keep fixtures behind the same boundary intended for production adapters.
+- When the user asks whether the repository or implementation conforms to `docs/concept.md`, audit the requested repository scope rather than only the current diff. State separately what is conformant, structurally non-conformant, intentionally deferred, and unverified.
+- Run `mise run architecture:validate` after moving application code, adding a provider or package, or changing an import across `app`, `bootstrap`, `data`, `domain`, `routing`, or `ui` boundaries.
+- Declare every production Riverpod provider with `@riverpod`/`@Riverpod`; do not handwrite `Provider`, `NotifierProvider`, or related constructors. Generate ViewModel providers and Freezed ViewModel State, use go_router_builder for fixed routes, and run `mise run generate:dart:check` after changing these sources.
 
 ## Completion
 

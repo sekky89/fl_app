@@ -1,10 +1,14 @@
 import 'dart:async';
 
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/app/providers/validation_lab_providers.dart';
-import 'package:fl_app/core/feedback/user_feedback.dart';
-import 'package:fl_app/core/logging/app_logging.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'feedback_probe_controller.freezed.dart';
+part 'feedback_probe_controller.g.dart';
 
 extension FeedbackProbeFixtureCapabilities on FeedbackProbeFixture {
   bool get usesAudio => this == FeedbackProbeFixture.audioOnly || this == FeedbackProbeFixture.audioAndHaptic;
@@ -14,19 +18,23 @@ extension FeedbackProbeFixtureCapabilities on FeedbackProbeFixture {
 
 enum FeedbackProbePhase { idle, running, completed, failed }
 
-final class FeedbackProbeState {
-  const FeedbackProbeState({required this.phase, required this.fixture, required this.elapsed, this.failureType});
+@freezed
+abstract class FeedbackProbeState with _$FeedbackProbeState {
+  const FeedbackProbeState._();
 
-  const FeedbackProbeState.idle()
-    : phase = FeedbackProbePhase.idle,
-      fixture = FeedbackProbeFixture.audioAndHaptic,
-      elapsed = Duration.zero,
-      failureType = null;
+  const factory FeedbackProbeState({
+    required FeedbackProbePhase phase,
+    required FeedbackProbeFixture fixture,
+    required Duration elapsed,
+    String? failureType,
+  }) = _FeedbackProbeState;
 
-  final FeedbackProbePhase phase;
-  final FeedbackProbeFixture fixture;
-  final Duration elapsed;
-  final String? failureType;
+  const factory FeedbackProbeState.idle({
+    @Default(FeedbackProbePhase.idle) FeedbackProbePhase phase,
+    @Default(FeedbackProbeFixture.audioAndHaptic) FeedbackProbeFixture fixture,
+    @Default(Duration.zero) Duration elapsed,
+    String? failureType,
+  }) = _FeedbackProbeStateIdle;
 
   String get observableValue {
     final elapsedMilliseconds = elapsed.inMicroseconds / Duration.microsecondsPerMillisecond;
@@ -37,15 +45,13 @@ final class FeedbackProbeState {
 
 /// Small delay keeps the running state observable and gives page disposal a
 /// deterministic cancellation point before any native feedback is invoked.
-final feedbackProbeStartDelayProvider = Provider<Duration>((ref) => const Duration(milliseconds: 32));
-
-final feedbackProbeControllerProvider = NotifierProvider.autoDispose<FeedbackProbeController, FeedbackProbeState>(
-  FeedbackProbeController.new,
-);
+@Riverpod(keepAlive: true)
+Duration feedbackProbeStartDelay(Ref ref) => const Duration(milliseconds: 32);
 
 /// Page-scoped probe. Disposing the Validation Lab invalidates pending work,
 /// and a second invocation while running is ignored.
-final class FeedbackProbeController extends Notifier<FeedbackProbeState> {
+@riverpod
+final class FeedbackProbeController extends _$FeedbackProbeController {
   bool _running = false;
   int _generation = 0;
 

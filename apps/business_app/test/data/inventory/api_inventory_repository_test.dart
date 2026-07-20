@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/api_inventory_repository.dart';
-import 'package:fl_app/data/inventory/inventory_repository.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
