@@ -1,4 +1,5 @@
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';
@@ -50,5 +51,6 @@ InventorySubmissionGateway inventorySubmissionGateway(Ref ref) {
     outbox: ref.watch(outboxRepositoryHandleProvider).repository,
     codec: const InventorySubmissionCommandCodec(),
     retryPolicies: ref.watch(outboxRetryPoliciesProvider),
+    logger: ref.watch(appLoggerProvider),
   );
 }

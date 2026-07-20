@@ -28,6 +28,9 @@ pre-push:
     architecture-validate:
       priority: 4
       run: mise run architecture:validate
+    flavor-validate:
+      priority: 4
+      run: mise run flavor:validate
     api-validate:
       priority: 4
       run: mise run api:validate

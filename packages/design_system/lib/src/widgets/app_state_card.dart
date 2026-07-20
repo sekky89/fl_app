@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../foundations/app_tokens.dart';
+import '../automation/automation_id.dart';
 import 'app_button.dart';
 
 enum AppStateCardVariant { empty, error }
@@ -13,19 +14,25 @@ class AppStateCard extends StatelessWidget {
     required this.title,
     this.message,
     this.actionLabel,
+    this.actionAutomationId,
     this.onAction,
     this.icon,
     super.key,
   }) : assert(
          (actionLabel == null) == (onAction == null),
          'actionLabel and onAction must either both be provided or both be omitted.',
+       ),
+       assert(
+         (actionLabel == null) == (actionAutomationId == null),
+         'actionAutomationId is required exactly when an action is present.',
        );
 
-  final String automationId;
+  final AutomationId automationId;
   final AppStateCardVariant variant;
   final String title;
   final String? message;
   final String? actionLabel;
+  final AutomationId? actionAutomationId;
   final VoidCallback? onAction;
   final IconData? icon;
 
@@ -38,8 +45,8 @@ class AppStateCard extends StatelessWidget {
     final effectiveIcon = icon ?? (isError ? Icons.error_outline : Icons.inbox_outlined);
 
     return Semantics(
-      key: ValueKey<String>(automationId),
-      identifier: automationId,
+      key: ValueKey<String>(automationId.value),
+      identifier: automationId.value,
       container: true,
       liveRegion: isError,
       value: isError ? 'error' : 'empty',
@@ -68,7 +75,7 @@ class AppStateCard extends StatelessWidget {
               if (actionLabel != null) ...[
                 const SizedBox(height: AppSpacing.medium),
                 AppButton(
-                  automationId: '$automationId.action',
+                  automationId: actionAutomationId!,
                   label: actionLabel!,
                   onPressed: onAction,
                   variant: AppButtonVariant.secondary,

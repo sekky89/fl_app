@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:flutter/material.dart';
 
 sealed class AppPageBodyState {
@@ -12,10 +13,10 @@ final class AppPageReady extends AppPageBodyState {
 }
 
 final class AppPageLoading extends AppPageBodyState {
-  const AppPageLoading({this.semanticsLabel, this.automationId});
+  const AppPageLoading({required this.automationId, this.semanticsLabel});
 
   final String? semanticsLabel;
-  final String? automationId;
+  final AutomationId automationId;
 }
 
 final class AppPageFailure extends AppPageBodyState {
@@ -23,15 +24,15 @@ final class AppPageFailure extends AppPageBodyState {
     required this.title,
     required this.retryLabel,
     required this.onRetry,
+    required this.automationId,
     this.message,
-    this.automationId,
   });
 
   final String title;
   final String? message;
   final String retryLabel;
   final VoidCallback onRetry;
-  final String? automationId;
+  final AutomationId automationId;
 }
 
 /// App-specific page behavior composed from provider-free design primitives.
@@ -46,7 +47,7 @@ class AppPageFrame extends StatelessWidget {
     super.key,
   });
 
-  final String automationId;
+  final AutomationId automationId;
   final Widget title;
   final AppPageBodyState state;
   final List<Widget> actions;
@@ -59,7 +60,7 @@ class AppPageFrame extends StatelessWidget {
       appBar: AppBar(title: title, leading: leading, actions: actions),
       floatingActionButton: floatingActionButton,
       body: Semantics(
-        identifier: automationId,
+        identifier: automationId.value,
         container: true,
         child: SafeArea(
           child: GestureDetector(
@@ -68,10 +69,7 @@ class AppPageFrame extends StatelessWidget {
             child: switch (state) {
               AppPageReady(:final child) => child,
               AppPageLoading(:final semanticsLabel, automationId: final loadingAutomationId) => Center(
-                child: AppLoadingIndicator(
-                  automationId: loadingAutomationId ?? '$automationId.loading',
-                  semanticsLabel: semanticsLabel,
-                ),
+                child: AppLoadingIndicator(automationId: loadingAutomationId, semanticsLabel: semanticsLabel),
               ),
               AppPageFailure(
                 :final title,
@@ -84,11 +82,12 @@ class AppPageFrame extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.medium),
                     child: AppStateCard(
-                      automationId: failureAutomationId ?? '$automationId.error',
+                      automationId: failureAutomationId,
                       variant: AppStateCardVariant.error,
                       title: title,
                       message: message,
                       actionLabel: retryLabel,
+                      actionAutomationId: FeedbackAutomationIds.errorRetry,
                       onAction: onRetry,
                     ),
                   ),

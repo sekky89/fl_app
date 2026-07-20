@@ -76,6 +76,11 @@ run = "dart run tool/check_dart_generation.dart --check"
 description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"
 run = "uv run tooling/quality/validate_l10n.py"
 
+[tasks."flavor:validate"]
+description = "Validate the canonical flavor mapping against fnox, Android, and iOS configuration"
+dir = "{{config_root}}/apps/business_app"
+run = "dart run tool/validate_flavor_contract.dart"
+
 [tasks.test]
 description = "Run tests for every workspace member"
 run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:mock-api", "mise run test:mock-api-client"]
@@ -145,6 +150,7 @@ run = [
   "mise run api:mock:generate:check",
   "mise run generate:dart:check",
   "mise run l10n:validate",
+  "mise run flavor:validate",
   "mise run architecture:validate",
   "mise run codex:validate",
 ]

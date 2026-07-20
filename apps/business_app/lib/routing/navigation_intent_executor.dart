@@ -2,6 +2,7 @@ import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
+import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:flutter/widgets.dart';
@@ -36,6 +37,19 @@ class NavigationIntentExecutor extends StatelessWidget {
         case OpenRouteNavigationIntent():
           final activeConfiguration = configuration;
           if (activeConfiguration == null) throw StateError('No active login-session route graph.');
+          final duplicateScreen = duplicateScreenId(
+            configuration: activeConfiguration,
+            targetRouteId: intent.routeId,
+            targetPathParameters: {for (final parameter in intent.pathParameters) parameter.name: parameter.value},
+            activeRoutes: activeRouteLocations(GoRouter.of(context).routerDelegate.currentConfiguration.matches),
+          );
+          if (duplicateScreen != null) {
+            logger.warning(
+              AppLogEvent.navigationDuplicateScreenIgnored,
+              context: AppLogContext(attributes: {'reason': 'duplicate_screen', 'screenId': duplicateScreen}),
+            );
+            return;
+          }
           final location = resolveRouteLocation(
             activeConfiguration,
             intent.routeId,
@@ -45,7 +59,10 @@ class NavigationIntentExecutor extends StatelessWidget {
           await context.push(location);
         case BackNavigationIntent():
           if (!context.canPop()) {
-            logger.warning('navigation.back.rejected reason=no_back_stack');
+            logger.warning(
+              AppLogEvent.navigationBackRejected,
+              context: AppLogContext(attributes: {'reason': 'no_back_stack'}),
+            );
             return;
           }
           context.pop();
@@ -53,7 +70,10 @@ class NavigationIntentExecutor extends StatelessWidget {
           const MenuRoute().go(context);
         case OpenDebugRouteNavigationIntent():
           if (!kDebugMode) {
-            logger.warning('navigation.debug_route.rejected reason=release_build');
+            logger.warning(
+              AppLogEvent.navigationDebugRouteRejected,
+              context: AppLogContext(attributes: {'reason': 'release_build'}),
+            );
             return;
           }
           await context.push(switch (intent.target) {
@@ -62,7 +82,18 @@ class NavigationIntentExecutor extends StatelessWidget {
           });
       }
     } catch (error, stackTrace) {
-      logger.error('navigation.intent.rejected type=${intent.diagnosticType}', error, stackTrace);
+      final flowId = intent is OpenRouteNavigationIntent
+          ? intent.pathParameters.where((value) => value.name == 'flowInstanceId').firstOrNull?.value
+          : null;
+      logger.error(
+        AppLogEvent.navigationIntentRejected,
+        error,
+        stackTrace,
+        context: AppLogContext(
+          flowId: flowId == null ? null : LogFlowId(flowId),
+          attributes: {'intentType': intent.diagnosticType},
+        ),
+      );
     }
   }
 }

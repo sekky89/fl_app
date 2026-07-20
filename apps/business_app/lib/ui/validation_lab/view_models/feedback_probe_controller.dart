@@ -73,16 +73,16 @@ final class FeedbackProbeController extends _$FeedbackProbeController {
       if (!ref.mounted || generation != _generation) return;
 
       final performance = ref.read(appPerformanceLoggerProvider);
-      await performance.trace('scanner.feedback', () async {
+      await performance.trace(AppPerformanceBoundary.scannerFeedback, () async {
         await Future.wait([
           if (fixture.usesAudio)
             performance.trace(
-              'audio.start',
+              AppPerformanceBoundary.audioStart,
               () => ref.read(audioFeedbackServiceProvider).play(AudioFeedbackCue.scanAccepted),
             ),
           if (fixture.usesHaptic)
             performance.trace(
-              'haptic.perform',
+              AppPerformanceBoundary.hapticPerform,
               () => ref.read(hapticFeedbackServiceProvider).perform(HapticFeedbackCue.scanAccepted),
             ),
         ]);

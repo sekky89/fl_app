@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';

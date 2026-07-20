@@ -1,8 +1,7 @@
-import 'dart:async';
 import 'dart:developer';
-import 'dart:isolate';
 
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,22 +9,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:talker/talker.dart';
 import 'package:talker_riverpod_logger/talker_riverpod_logger.dart';
 
+export 'package:fl_app/domain/observability/app_observability.dart';
+
 part 'app_logging.g.dart';
-
-/// Application-facing logging API.
-///
-/// Event names should start with a stable technical identifier. The debug
-/// Talker adapter intentionally keeps complete local diagnostic values; a
-/// release telemetry adapter must sanitize values before external delivery.
-abstract interface class AppLogger {
-  void debug(String event);
-
-  void info(String event);
-
-  void warning(String event);
-
-  void error(String event, Object error, StackTrace stackTrace);
-}
 
 @Riverpod(keepAlive: true)
 AppLogger appLogger(Ref ref) => const NoopAppLogger();
@@ -39,23 +25,25 @@ DevelopmentDioDiagnostics? developmentDioDiagnostics(Ref ref) => null;
 @Riverpod(keepAlive: true)
 AppPerformanceLogger appPerformanceLogger(Ref ref) => const NoopAppPerformanceLogger();
 
-@Riverpod(keepAlive: true)
-AppIsolateRunner appIsolateRunner(Ref ref) => const DefaultAppIsolateRunner();
-
 class NoopAppLogger implements AppLogger {
   const NoopAppLogger();
 
   @override
-  void debug(String event) {}
+  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 
   @override
-  void error(String event, Object error, StackTrace stackTrace) {}
+  void error(
+    AppLogEvent event,
+    Object error,
+    StackTrace stackTrace, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) {}
 
   @override
-  void info(String event) {}
+  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 
   @override
-  void warning(String event) {}
+  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 }
 
 class TalkerAppLogger implements AppLogger {
@@ -64,34 +52,55 @@ class TalkerAppLogger implements AppLogger {
   final Talker _talker;
 
   @override
-  void debug(String event) => _talker.debug(event);
+  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) =>
+      _talker.debug(_message(event, context));
 
   @override
-  void error(String event, Object error, StackTrace stackTrace) {
-    _talker.error(event, error, stackTrace);
+  void error(
+    AppLogEvent event,
+    Object error,
+    StackTrace stackTrace, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) {
+    _talker.error(_message(event, context), error, stackTrace);
   }
 
   @override
-  void info(String event) => _talker.info(event);
+  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) =>
+      _talker.info(_message(event, context));
 
   @override
-  void warning(String event) => _talker.warning(event);
-}
+  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) =>
+      _talker.warning(_message(event, context));
 
-abstract interface class AppPerformanceLogger {
-  Future<T> trace<T>(String operation, Future<T> Function() action);
-
-  T traceSync<T>(String operation, T Function() action);
+  String _message(AppLogEvent event, AppLogContext context) {
+    final values = <String>[
+      event.id,
+      if (context.operationId case final value?) 'operationId=${value.value}',
+      if (context.flowId case final value?) 'flowId=${value.value}',
+      for (final entry in context.attributes.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+        '${entry.key}=${entry.value}',
+    ];
+    return values.join(' ');
+  }
 }
 
 class NoopAppPerformanceLogger implements AppPerformanceLogger {
   const NoopAppPerformanceLogger();
 
   @override
-  Future<T> trace<T>(String operation, Future<T> Function() action) => action();
+  Future<T> trace<T>(
+    AppPerformanceBoundary boundary,
+    Future<T> Function() action, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) => action();
 
   @override
-  T traceSync<T>(String operation, T Function() action) => action();
+  T traceSync<T>(
+    AppPerformanceBoundary boundary,
+    T Function() action, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) => action();
 }
 
 class TalkerPerformanceLogger implements AppPerformanceLogger {
@@ -101,68 +110,56 @@ class TalkerPerformanceLogger implements AppPerformanceLogger {
   final Duration slowThreshold;
 
   @override
-  Future<T> trace<T>(String operation, Future<T> Function() action) async {
+  Future<T> trace<T>(
+    AppPerformanceBoundary boundary,
+    Future<T> Function() action, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) async {
     final stopwatch = Stopwatch()..start();
-    final timelineTask = TimelineTask()..start(operation);
+    final timelineTask = TimelineTask()..start(boundary.id, arguments: _timelineArguments(context));
     try {
       return await action();
     } finally {
       stopwatch.stop();
       timelineTask.finish(arguments: {'elapsedMs': stopwatch.elapsedMilliseconds});
-      _record(operation, stopwatch.elapsed);
+      _record(boundary, stopwatch.elapsed, context);
     }
   }
 
   @override
-  T traceSync<T>(String operation, T Function() action) {
+  T traceSync<T>(
+    AppPerformanceBoundary boundary,
+    T Function() action, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) {
     final stopwatch = Stopwatch()..start();
-    Timeline.startSync(operation);
+    Timeline.startSync(boundary.id, arguments: _timelineArguments(context));
     try {
       return action();
     } finally {
       stopwatch.stop();
       Timeline.finishSync();
-      _record(operation, stopwatch.elapsed);
+      _record(boundary, stopwatch.elapsed, context);
     }
   }
 
-  void _record(String operation, Duration elapsed) {
-    final message = 'performance.$operation elapsedMs=${elapsed.inMicroseconds / 1000}';
+  void _record(AppPerformanceBoundary boundary, Duration elapsed, AppLogContext context) {
+    final suffix = TalkerAppLogger(
+      _talker,
+    )._message(AppLogEvent.apiPerformanceProbeCompleted, context).split(' ').skip(1).join(' ');
+    final message =
+        'performance.${boundary.id} elapsedMs=${elapsed.inMicroseconds / 1000}${suffix.isEmpty ? '' : ' $suffix'}';
     if (elapsed >= slowThreshold) {
       _talker.warning(message);
     } else {
       _talker.debug(message);
     }
   }
-}
 
-abstract interface class AppIsolateRunner {
-  Future<T> run<T>(String operation, FutureOr<T> Function() computation);
-}
-
-class DefaultAppIsolateRunner implements AppIsolateRunner {
-  const DefaultAppIsolateRunner();
-
-  @override
-  Future<T> run<T>(String operation, FutureOr<T> Function() computation) =>
-      Isolate.run(computation, debugName: operation);
-}
-
-class LoggedAppIsolateRunner implements AppIsolateRunner {
-  const LoggedAppIsolateRunner(this._delegate, this._logger);
-
-  final AppIsolateRunner _delegate;
-  final AppLogger _logger;
-
-  @override
-  Future<T> run<T>(String operation, FutureOr<T> Function() computation) async {
-    try {
-      return await _delegate.run(operation, computation);
-    } catch (error, stackTrace) {
-      _logger.error('isolate.$operation.failed', error, stackTrace);
-      rethrow;
-    }
-  }
+  Map<String, Object> _timelineArguments(AppLogContext context) => {
+    if (context.operationId case final value?) 'operationId': value.value,
+    if (context.flowId case final value?) 'flowId': value.value,
+  };
 }
 
 class AppLogging {
@@ -182,8 +179,7 @@ class AppLogging {
       ),
       routeObserver = SafeTalkerRouteObserver(talker),
       dioDiagnostics = DevelopmentDioDiagnostics(talker),
-      performanceLogger = TalkerPerformanceLogger(talker),
-      isolateRunner = LoggedAppIsolateRunner(const DefaultAppIsolateRunner(), TalkerAppLogger(talker));
+      performanceLogger = TalkerPerformanceLogger(talker);
 
   factory AppLogging.create() {
     return AppLogging._(
@@ -204,18 +200,17 @@ class AppLogging {
   final NavigatorObserver routeObserver;
   final DevelopmentDioDiagnostics dioDiagnostics;
   final AppPerformanceLogger performanceLogger;
-  final AppIsolateRunner isolateRunner;
 
   void installFlutterErrorHandlers() {
     final previousFlutterErrorHandler = FlutterError.onError;
     FlutterError.onError = (details) {
-      logger.error('flutter.framework.unhandled', details.exception, details.stack ?? StackTrace.current);
+      logger.error(AppLogEvent.flutterFrameworkUnhandled, details.exception, details.stack ?? StackTrace.current);
       previousFlutterErrorHandler?.call(details);
     };
 
     final previousPlatformErrorHandler = PlatformDispatcher.instance.onError;
     PlatformDispatcher.instance.onError = (error, stackTrace) {
-      logger.error('dart.async.unhandled', error, stackTrace);
+      logger.error(AppLogEvent.dartAsyncUnhandled, error, stackTrace);
       return previousPlatformErrorHandler?.call(error, stackTrace) ?? false;
     };
   }
@@ -224,21 +219,27 @@ class AppLogging {
 /// Logs only a stable route name (or route type), never route arguments,
 /// locations, path parameters, or query parameters.
 class SafeTalkerRouteObserver extends NavigatorObserver {
-  SafeTalkerRouteObserver(this._talker);
+  SafeTalkerRouteObserver(Talker talker) : _logger = TalkerAppLogger(talker);
 
-  final Talker _talker;
+  final AppLogger _logger;
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     super.didPush(route, previousRoute);
-    _talker.debug('navigation.push.${_routeIdentifier(route)}');
+    _logger.debug(
+      AppLogEvent.navigationPushed,
+      context: AppLogContext(attributes: {'routeId': _routeIdentifier(route)}),
+    );
   }
 
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
     super.didPop(route, previousRoute);
-    _talker.debug('navigation.pop.${_routeIdentifier(route)}');
+    _logger.debug(
+      AppLogEvent.navigationPopped,
+      context: AppLogContext(attributes: {'routeId': _routeIdentifier(route)}),
+    );
   }
 
-  String _routeIdentifier(Route<dynamic> route) => route.settings.name ?? route.runtimeType.toString();
+  String _routeIdentifier(Route<dynamic> route) => route.settings.name ?? 'unidentified';
 }

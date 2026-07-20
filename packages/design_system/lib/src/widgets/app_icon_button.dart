@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../automation/automation_id.dart';
+
 /// Standard icon-only action with a stable automation contract.
 class AppIconButton extends StatelessWidget {
   const AppIconButton({
@@ -10,15 +12,15 @@ class AppIconButton extends StatelessWidget {
     super.key,
   });
 
-  final String automationId;
+  final AutomationId automationId;
   final String tooltip;
   final Widget icon;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) => Semantics(
-    key: ValueKey<String>(automationId),
-    identifier: automationId,
+    key: ValueKey<String>(automationId.value),
+    identifier: automationId.value,
     label: tooltip,
     button: true,
     enabled: onPressed != null,

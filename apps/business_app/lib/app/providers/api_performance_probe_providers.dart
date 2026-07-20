@@ -6,8 +6,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'api_performance_probe_providers.g.dart';
 
 @Riverpod(keepAlive: true)
-MeasuredApiClientFactory measuredApiClientFactory(Ref ref) =>
-    MeasuredApiClientFactory(diagnostics: ref.watch(developmentDioDiagnosticsProvider));
+MeasuredApiClientFactory measuredApiClientFactory(Ref ref) => MeasuredApiClientFactory(
+  diagnostics: ref.watch(developmentDioDiagnosticsProvider),
+  logger: ref.watch(appLoggerProvider),
+  performanceLogger: ref.watch(appPerformanceLoggerProvider),
+);
 
 @Riverpod(keepAlive: true)
 ApiPerformanceProbeRunner apiPerformanceProbeRunner(Ref ref) =>

@@ -29,10 +29,15 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run test:mock-api-client`: strict mock serverを起動し、生成Dart clientとの実接続を検証
 - `mise run api:mock:generate`: OpenAPIからstrict server codeを再生成
 - `mise run api:mock:generate:check`: strict server codeがOpenAPIと同期していることを検証
+- `mise run flavor:validate`: flavor対応表とfnox／Android／iOS設定の整合性を検証
 - `mise run verify:poc`: analyze、全test、Web build、OpenAPI／Codex設定検証をまとめて実行
 - `mise run test:integration -- -d <device-id>`: 指定deviceで主要なintegration smokeを実行
 
-flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`を選択します。未指定時は`dev`です。
+flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`を選択します。未指定時は`dev`です。対応表の正本は
+`config/flavors.json`で、debug／build開始前とpre-pushでfnox profile、native identifier、表示名、icon、Schemeとの
+不整合をfail-fastします。
+Auth0について静的に検証するのは、fnox上のdomain/client ID宣言とnative application ID／bundle ID、callback schemeの
+対応材料までです。tenantに登録された完全なcallback URLとの一致は、実Auth0環境を用いる統合検証で別途確認します。
 
 検証項目と実機計測条件は[`docs/poc_verification_runbook.md`](docs/poc_verification_runbook.md)を参照してください。
 

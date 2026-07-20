@@ -67,14 +67,14 @@ final class ApiPerformanceProbeController extends _$ApiPerformanceProbeControlle
       delay: state.delay,
     );
     state = state.copyWith(phase: ApiPerformanceProbePhase.running, result: null);
-    ref.read(appLoggerProvider).info('api.performance.probe.started');
+    ref.read(appLoggerProvider).info(AppLogEvent.apiPerformanceProbeStarted);
     try {
       final result = await ref.read(apiPerformanceProbeRunnerProvider).run(request);
       state = state.copyWith(phase: ApiPerformanceProbePhase.completed, result: result);
-      ref.read(appLoggerProvider).info('api.performance.probe.completed');
+      ref.read(appLoggerProvider).info(AppLogEvent.apiPerformanceProbeCompleted);
     } catch (error, stackTrace) {
       state = state.copyWith(phase: ApiPerformanceProbePhase.failed, result: null);
-      ref.read(appLoggerProvider).error('api.performance.probe.failed', error, stackTrace);
+      ref.read(appLoggerProvider).error(AppLogEvent.apiPerformanceProbeFailed, error, stackTrace);
     }
   }
 }

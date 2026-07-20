@@ -87,7 +87,7 @@ final class FeedbackProbeControllerProvider extends $NotifierProvider<FeedbackPr
   }
 }
 
-String _$feedbackProbeControllerHash() => r'4eb2d27c8b6561a712431f304db4744877401f71';
+String _$feedbackProbeControllerHash() => r'4fe4a548cce3ea2ac985671ceeae17c66a4918fc';
 
 /// Page-scoped probe. Disposing the Validation Lab invalidates pending work,
 /// and a second invocation while running is ignored.

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_automation_ids.dart';
+
 void main() {
   Widget buildSubject(Widget child, {double textScaleFactor = 1}) {
     return MaterialApp(
@@ -17,11 +19,11 @@ void main() {
   testWidgets('primary button exposes a stable identifier and invokes its callback', (tester) async {
     var presses = 0;
     await tester.pumpWidget(
-      buildSubject(AppButton(automationId: 'save-button', label: 'Save', onPressed: () => presses += 1)),
+      buildSubject(AppButton(automationId: TestAutomationIds.primary, label: 'Save', onPressed: () => presses += 1)),
     );
 
-    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('save-button')));
-    expect(semantics.identifier, 'save-button');
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.primary.value)));
+    expect(semantics.identifier, TestAutomationIds.primary.value);
     expect(semantics.value, 'idle');
     expect(semantics.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
     expect(tester.getSize(find.byType(FilledButton)).height, greaterThanOrEqualTo(48));
@@ -34,7 +36,7 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         AppButton(
-          automationId: 'cancel-button',
+          automationId: TestAutomationIds.secondary,
           label: 'Cancel',
           variant: AppButtonVariant.secondary,
           onPressed: () {},
@@ -48,10 +50,10 @@ void main() {
 
   testWidgets('disabled button cannot be invoked', (tester) async {
     await tester.pumpWidget(
-      buildSubject(const AppButton(automationId: 'disabled-button', label: 'Unavailable', onPressed: null)),
+      buildSubject(const AppButton(automationId: TestAutomationIds.disabled, label: 'Unavailable', onPressed: null)),
     );
 
-    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('disabled-button')));
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.disabled.value)));
     expect(semantics.value, 'disabled');
     expect(semantics.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
   });
@@ -60,11 +62,16 @@ void main() {
     var presses = 0;
     await tester.pumpWidget(
       buildSubject(
-        AppButton(automationId: 'submit-button', label: 'Submit', isLoading: true, onPressed: () => presses += 1),
+        AppButton(
+          automationId: TestAutomationIds.loading,
+          label: 'Submit',
+          isLoading: true,
+          onPressed: () => presses += 1,
+        ),
       ),
     );
 
-    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('submit-button')));
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.loading.value)));
     expect(semantics.value, 'loading');
     expect(semantics.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -80,7 +87,7 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         AppButton(
-          automationId: 'long-button',
+          automationId: TestAutomationIds.primary,
           label: 'Continue with this intentionally long action label',
           expand: true,
           onPressed: () {},

@@ -38,7 +38,7 @@ final class ApiPerformanceProbeControllerProvider
   }
 }
 
-String _$apiPerformanceProbeControllerHash() => r'e51f6571e57c2ba1702b7f7aad51a1c39b20cc80';
+String _$apiPerformanceProbeControllerHash() => r'c4c969a253b5442dc041001d936320de27f81a46';
 
 abstract class _$ApiPerformanceProbeController extends $Notifier<ApiPerformanceProbeState> {
   ApiPerformanceProbeState build();

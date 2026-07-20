@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../automation/automation_id.dart';
 import 'app_button.dart';
 
 /// Provider-free confirmation primitive shared by feature effect handlers.
@@ -16,9 +17,9 @@ class AppConfirmDialog extends StatelessWidget {
     super.key,
   });
 
-  final String automationId;
-  final String cancelAutomationId;
-  final String confirmAutomationId;
+  final AutomationId automationId;
+  final AutomationId cancelAutomationId;
+  final AutomationId confirmAutomationId;
   final String title;
   final String message;
   final String cancelLabel;
@@ -27,8 +28,8 @@ class AppConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    key: ValueKey<String>(automationId),
-    identifier: automationId,
+    key: ValueKey<String>(automationId.value),
+    identifier: automationId.value,
     container: true,
     child: AlertDialog(
       title: Text(title),
@@ -53,9 +54,9 @@ class AppConfirmDialog extends StatelessWidget {
 
 Future<bool> showAppConfirmDialog({
   required BuildContext context,
-  required String automationId,
-  required String cancelAutomationId,
-  required String confirmAutomationId,
+  required AutomationId automationId,
+  required AutomationId cancelAutomationId,
+  required AutomationId confirmAutomationId,
   required String title,
   required String message,
   required String cancelLabel,

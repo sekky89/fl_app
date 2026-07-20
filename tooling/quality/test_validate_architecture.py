@@ -93,6 +93,31 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("NavigationIntent", errors[0])
 
+    def test_rejects_automation_ids_outside_catalog_and_raw_semantics_identifiers(self) -> None:
+        self._write(
+            "ui/inventory/page.dart",
+            "const id = AutomationId('inventory.runtime');\n"
+            "final widget = Semantics(identifier: 'inventory.raw');\n",
+        )
+
+        errors = validator.validate_automation_ids(self.app_lib)
+
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("must be declared" in error for error in errors))
+        self.assertTrue(any("typed application automation catalog" in error for error in errors))
+
+    def test_allows_typed_automation_catalog_and_catalog_references(self) -> None:
+        self._write(
+            "ui/core/automation/automation_ids.dart",
+            "const action = AutomationId('inventory.action');\n",
+        )
+        self._write(
+            "ui/inventory/page.dart",
+            "final widget = Semantics(identifier: InventoryAutomationIds.action.value);\n",
+        )
+
+        self.assertEqual(validator.validate_automation_ids(self.app_lib), [])
+
     def test_rejects_handwritten_providers_and_view_models(self) -> None:
         self._write(
             "ui/inventory/view_models/inventory_view_model.dart",
@@ -122,6 +147,32 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertTrue(any("generated Riverpod output" in error for error in errors))
         self.assertTrue(any("generated Freezed output" in error for error in errors))
         self.assertTrue(any("fixed application routes" in error for error in errors))
+
+    def test_validates_adr_placement_template_and_required_sections(self) -> None:
+        adr_directory = self.root / "docs" / "adr"
+        adr_directory.mkdir(parents=True)
+        (adr_directory / "template.md").write_text("# ADR NNNN: title\n", encoding="utf-8")
+        (adr_directory / "0001-valid-decision.md").write_text(
+            "# ADR 0001: Valid decision\n\n"
+            "- Status: Accepted\n"
+            "- Date: 2026-07-20\n\n"
+            "## 文脈\ncontext\n\n"
+            "## 決定\ndecision\n\n"
+            "## 却下案\nalternative\n\n"
+            "## 帰結\nconsequence\n\n"
+            "## 検証\nverification\n\n"
+            "## 再評価条件\ncondition\n",
+            encoding="utf-8",
+        )
+
+        self.assertEqual(validator.validate_adrs(self.root), [])
+
+        (self.root / "docs" / "0002-misplaced-decision.md").write_text("# ADR 0002: misplaced\n", encoding="utf-8")
+        (adr_directory / "template.md").unlink()
+
+        errors = validator.validate_adrs(self.root)
+        self.assertTrue(any("template is missing" in error for error in errors))
+        self.assertTrue(any("must be placed in docs/adr" in error for error in errors))
 
     def _write(self, relative: str, content: str) -> None:
         path = self.app_lib / relative

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/inventory_submission_providers.dart';
@@ -12,6 +12,7 @@ import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
+import 'package:fl_app/ui/core/forms/typed_form_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,14 @@ void main() {
     final screen = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen));
     final provider = inventoryViewModelProvider(screen.flowInstanceId);
     final firstField = find.byType(TextFormField).first;
+    expect(find.byType(Form), findsOneWidget);
+    expect(
+      tester
+          .widget<InputDecorator>(find.descendant(of: firstField, matching: find.byType(InputDecorator)))
+          .decoration
+          .errorText,
+      isNull,
+    );
     await tester.enterText(firstField, 'not-a-number');
     await tester.pump();
 
@@ -47,12 +56,17 @@ void main() {
     );
     expect(container.read(provider).quantityFields.first.rawValue, 'not-a-number');
     expect(container.read(provider).quantityFields.first.errorCode, InventoryQuantityErrorCode.invalidFormat);
+    expect(container.read(provider).quantityFields.first, isA<TypedFormFieldState<int?, InventoryQuantityErrorCode>>());
     expect(container.read(provider).isDirty, isTrue);
+    expect(container.read(provider), isA<TypedFormState>());
+
+    final inputDecorator = find.descendant(of: firstField, matching: find.byType(InputDecorator));
+    expect(tester.widget<InputDecorator>(inputDecorator).decoration.errorText, isNotEmpty);
+    expect(tester.state<FormState>(find.byType(Form)).validate(), isFalse);
 
     await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
     await tester.pump();
 
-    final inputDecorator = find.descendant(of: firstField, matching: find.byType(InputDecorator));
     expect(tester.widget<InputDecorator>(inputDecorator).decoration.errorText, isNotEmpty);
     expect(
       tester.widget<TextField>(find.descendant(of: firstField, matching: find.byType(TextField))).focusNode?.hasFocus,

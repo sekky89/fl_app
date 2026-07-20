@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
@@ -38,7 +39,8 @@ class OutboxStatusScreen extends ConsumerWidget {
                 if (state.failure != null) ...[
                   const SizedBox(height: AppSpacing.medium),
                   AppStateCard(
-                    automationId: OutboxLabAutomationIds.error.value,
+                    automationId: OutboxLabAutomationIds.error,
+                    actionAutomationId: FeedbackAutomationIds.errorRetry,
                     variant: AppStateCardVariant.error,
                     title:
                         state.failure == OutboxStatusLoadFailure.retry ||
@@ -54,7 +56,7 @@ class OutboxStatusScreen extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.small),
                 if (state.failedOperations.isEmpty)
                   AppStateCard(
-                    automationId: OutboxLabAutomationIds.failedList.value,
+                    automationId: OutboxLabAutomationIds.failedList,
                     variant: AppStateCardVariant.empty,
                     title: l10n.outboxNoFailures,
                   )
@@ -86,9 +88,9 @@ class OutboxStatusScreen extends ConsumerWidget {
   Future<void> _confirmDiscard(BuildContext context, WidgetRef ref, FailedOutboxOperation operation) async {
     final confirmed = await showAppConfirmDialog(
       context: context,
-      automationId: FeedbackAutomationIds.dialog.value,
-      cancelAutomationId: FeedbackAutomationIds.dialogCancel.value,
-      confirmAutomationId: FeedbackAutomationIds.dialogConfirm.value,
+      automationId: FeedbackAutomationIds.dialog,
+      cancelAutomationId: FeedbackAutomationIds.dialogCancel,
+      confirmAutomationId: FeedbackAutomationIds.dialogConfirm,
       title: AppLocalizations.of(context).outboxDiscardTitle,
       message: AppLocalizations.of(context).outboxDiscardMessage,
       cancelLabel: AppLocalizations.of(context).cancel,

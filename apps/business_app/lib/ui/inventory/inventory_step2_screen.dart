@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
@@ -31,6 +32,7 @@ class InventoryStep2Screen extends ConsumerStatefulWidget {
 }
 
 class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
+  final _formKey = GlobalKey<FormState>();
   final _fieldKeys = <String, GlobalKey>{};
   final _focusNodes = <String, FocusNode>{};
   final _scrollController = ScrollController();
@@ -77,9 +79,9 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
           if (didPop) return;
           final discard = await showAppConfirmDialog(
             context: context,
-            automationId: FeedbackAutomationIds.dialog.value,
-            cancelAutomationId: FeedbackAutomationIds.dialogCancel.value,
-            confirmAutomationId: FeedbackAutomationIds.dialogConfirm.value,
+            automationId: FeedbackAutomationIds.dialog,
+            cancelAutomationId: FeedbackAutomationIds.dialogCancel,
+            confirmAutomationId: FeedbackAutomationIds.dialogConfirm,
             title: l10n.inventoryDiscardTitle,
             message: l10n.inventoryDiscardMessage,
             cancelLabel: l10n.cancel,
@@ -97,7 +99,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.medium),
                     child: AppButton(
-                      automationId: InventoryAutomationIds.reviewSubmit.value,
+                      automationId: InventoryAutomationIds.reviewSubmit,
                       label: l10n.inventoryReviewAction,
                       expand: true,
                       onPressed: () => _review(context, ref),
@@ -109,68 +111,79 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
             identifier: ScreenAutomationIds.inventoryEdit.value,
             container: true,
             child: summary.phase == InventoryPhase.loadingProducts
-                ? Center(child: AppLoadingIndicator(automationId: FeedbackAutomationIds.loading.value))
-                : CustomScrollView(
-                    controller: _scrollController,
-                    slivers: [
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
-                        sliver: SliverToBoxAdapter(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(l10n.inventoryCountingDescription, style: Theme.of(context).textTheme.bodyLarge),
-                              const SizedBox(height: AppSpacing.medium),
-                              AppButton(
-                                automationId: InventoryAutomationIds.scanOpen.value,
-                                label: l10n.inventorySimulateScan,
-                                variant: AppButtonVariant.secondary,
-                                onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
-                              ),
-                              if (summary.quantityError != null || summary.hasServerQuantityError) ...[
+                ? const Center(child: AppLoadingIndicator(automationId: FeedbackAutomationIds.loading))
+                : Form(
+                    key: _formKey,
+                    child: CustomScrollView(
+                      controller: _scrollController,
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.medium,
+                            AppSpacing.medium,
+                            AppSpacing.medium,
+                            0,
+                          ),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(l10n.inventoryCountingDescription, style: Theme.of(context).textTheme.bodyLarge),
                                 const SizedBox(height: AppSpacing.medium),
-                                _ValidationSummary(
-                                  errorCode: summary.quantityError,
-                                  hasServerQuantityError: summary.hasServerQuantityError,
+                                AppButton(
+                                  automationId: InventoryAutomationIds.scanOpen,
+                                  label: l10n.inventorySimulateScan,
+                                  variant: AppButtonVariant.secondary,
+                                  onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
                                 ),
+                                if (summary.quantityError != null || summary.hasServerQuantityError) ...[
+                                  const SizedBox(height: AppSpacing.medium),
+                                  _ValidationSummary(
+                                    errorCode: summary.quantityError,
+                                    hasServerQuantityError: summary.hasServerQuantityError,
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                      SliverPadding(
-                        padding: const EdgeInsets.all(AppSpacing.medium),
-                        sliver: SliverList.separated(
-                          itemCount: summary.lineCount,
-                          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
-                          itemBuilder: (context, index) {
-                            final productId = ref.read(inventoryProvider).lines[index].product.id;
-                            return Consumer(
-                              key: ValueKey(productId),
-                              builder: (context, rowRef, _) {
-                                final row = rowRef.watch(
-                                  inventoryProvider.select(
-                                    (state) => (
-                                      line: state.linesByProductId[productId],
-                                      field: state.quantityFieldFor(productId),
+                        SliverPadding(
+                          padding: const EdgeInsets.all(AppSpacing.medium),
+                          sliver: SliverList.separated(
+                            itemCount: summary.lineCount,
+                            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
+                            itemBuilder: (context, index) {
+                              final productId = ref.read(inventoryProvider).lines[index].product.id;
+                              return Consumer(
+                                key: ValueKey(productId),
+                                builder: (context, rowRef, _) {
+                                  final row = rowRef.watch(
+                                    inventoryProvider.select(
+                                      (state) => (
+                                        line: state.linesByProductId[productId],
+                                        field: state.quantityFieldFor(productId),
+                                        showAllValidationErrors:
+                                            state.validationIssues.isNotEmpty || state.submissionFieldErrors.isNotEmpty,
+                                      ),
                                     ),
-                                  ),
-                                );
-                                if (row.line == null || row.field == null) return const SizedBox.shrink();
-                                return _InventoryLineCard(
-                                  line: row.line!,
-                                  quantityField: row.field!,
-                                  onFieldMounted: _registerField,
-                                  onFieldUnmounted: _unregisterField,
-                                  onChanged: (value) =>
-                                      rowRef.read(inventoryProvider.notifier).setQuantityInput(productId, value),
-                                );
-                              },
-                            );
-                          },
+                                  );
+                                  if (row.line == null || row.field == null) return const SizedBox.shrink();
+                                  return _InventoryLineCard(
+                                    line: row.line!,
+                                    quantityField: row.field!,
+                                    showAllValidationErrors: row.showAllValidationErrors,
+                                    onFieldMounted: _registerField,
+                                    onFieldUnmounted: _unregisterField,
+                                    onChanged: (value) =>
+                                        rowRef.read(inventoryProvider.notifier).setQuantityInput(productId, value),
+                                  );
+                                },
+                              );
+                            },
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
           ),
         ),
@@ -197,7 +210,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
     );
     await showAppBottomSheet<void>(
       context: context,
-      automationId: InventoryAutomationIds.scanSheet.value,
+      automationId: InventoryAutomationIds.scanSheet,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => InventoryScanSheet(flowInstanceId: widget.flowInstanceId, productCode: line.product.code),
@@ -206,6 +219,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
 
   void _review(BuildContext context, WidgetRef ref) {
     final inventoryProvider = inventoryViewModelProvider(widget.flowInstanceId);
+    _formKey.currentState?.validate();
     if (ref.read(inventoryProvider.notifier).beginReview() != InventoryActionResult.accepted) {
       _focusFirstInvalidField(ref.read(inventoryProvider));
       return;
@@ -309,6 +323,7 @@ class _InventoryLineCard extends StatefulWidget {
   const _InventoryLineCard({
     required this.line,
     required this.quantityField,
+    required this.showAllValidationErrors,
     required this.onFieldMounted,
     required this.onFieldUnmounted,
     required this.onChanged,
@@ -316,6 +331,7 @@ class _InventoryLineCard extends StatefulWidget {
 
   final InventoryCountLine line;
   final InventoryQuantityFieldState quantityField;
+  final bool showAllValidationErrors;
   final void Function(String productId, GlobalKey fieldKey, FocusNode focusNode) onFieldMounted;
   final void Function(String productId, GlobalKey fieldKey, FocusNode focusNode) onFieldUnmounted;
   final ValueChanged<String> onChanged;
@@ -381,8 +397,11 @@ class _InventoryLineCardState extends State<_InventoryLineCard> {
                 decoration: InputDecoration(
                   labelText: l10n.inventoryCountedQuantity,
                   suffixText: widget.line.product.unit,
-                  errorText: _quantityErrorMessage(l10n, widget.quantityField.errorCode),
                 ),
+                autovalidateMode: widget.showAllValidationErrors
+                    ? AutovalidateMode.always
+                    : AutovalidateMode.onUserInteraction,
+                validator: (_) => _quantityErrorMessage(l10n, widget.quantityField.errorCode),
                 onChanged: widget.onChanged,
               ),
             ],
@@ -395,10 +414,13 @@ class _InventoryLineCardState extends State<_InventoryLineCard> {
   void _synchronizeController() {
     final next = widget.quantityField.rawValue;
     if (_controller.text == next) return;
-    _controller.value = TextEditingValue(
-      text: next,
-      selection: TextSelection.collapsed(offset: next.length),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || widget.quantityField.rawValue != next || _controller.text == next) return;
+      _controller.value = TextEditingValue(
+        text: next,
+        selection: TextSelection.collapsed(offset: next.length),
+      );
+    });
   }
 }
 
@@ -419,7 +441,7 @@ class _ValidationSummary extends StatelessWidget {
         ? l10n.inventoryQuantityNegative
         : l10n.inventoryQuantityRequired;
     return AppStateCard(
-      automationId: InventoryAutomationIds.editError.value,
+      automationId: InventoryAutomationIds.editError,
       variant: AppStateCardVariant.error,
       title: message,
     );

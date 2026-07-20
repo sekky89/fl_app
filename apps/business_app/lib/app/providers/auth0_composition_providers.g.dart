@@ -66,7 +66,7 @@ final class Auth0AuthenticationServiceProvider
   }
 }
 
-String _$auth0AuthenticationServiceHash() => r'3c906724670c4ac60a3289eb8046e1166785b92b';
+String _$auth0AuthenticationServiceHash() => r'cba0c843a9b478be5421fad908dac62dbb78ec8f';
 
 /// Creates one app-owned authentication service for an injected environment configuration.
 

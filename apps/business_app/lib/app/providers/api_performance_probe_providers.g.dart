@@ -44,7 +44,7 @@ final class MeasuredApiClientFactoryProvider
   }
 }
 
-String _$measuredApiClientFactoryHash() => r'83b5620ef6b5e7228301fcfc12d065e62eeadf7c';
+String _$measuredApiClientFactoryHash() => r'7063c3c75a4fb757bdd46a512ac2c721ada3d8fa';
 
 @ProviderFor(apiPerformanceProbeRunner)
 final apiPerformanceProbeRunnerProvider = ApiPerformanceProbeRunnerProvider._();

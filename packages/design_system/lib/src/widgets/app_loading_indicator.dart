@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../automation/automation_id.dart';
+
 /// A consistently sized progress indicator with an automation identifier.
 class AppLoadingIndicator extends StatelessWidget {
   const AppLoadingIndicator({
@@ -10,7 +12,7 @@ class AppLoadingIndicator extends StatelessWidget {
     super.key,
   });
 
-  final String automationId;
+  final AutomationId automationId;
   final String? semanticsLabel;
   final double size;
   final double strokeWidth;
@@ -18,8 +20,8 @@ class AppLoadingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      key: ValueKey<String>(automationId),
-      identifier: automationId,
+      key: ValueKey<String>(automationId.value),
+      identifier: automationId.value,
       label: semanticsLabel,
       value: 'loading',
       child: SizedBox.square(

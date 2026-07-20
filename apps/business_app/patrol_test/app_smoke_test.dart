@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -15,7 +16,7 @@ void main() {
     addTearDown(container.dispose);
     await $.pumpWidgetAndSettle(UncontrolledProviderScope(container: container, child: const App()));
 
-    await $(AppButton).which<AppButton>((button) => button.automationId == 'login.submit').tap();
+    await $(AppButton).which<AppButton>((button) => button.automationId == LoginAutomationIds.submit).tap();
     await $.pumpAndSettle();
 
     expect($(MenuScreen), findsOneWidget);

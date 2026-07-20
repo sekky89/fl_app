@@ -9,6 +9,27 @@ import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('startup fails closed before replay when database integrity cannot be verified', () async {
+    final repository = InMemoryOutboxRepository();
+    addTearDown(repository.dispose);
+    await repository.enqueue(_operation(operationId: 'operation-a', userId: 'user-a', idempotencyKey: 'key-a'));
+    final coordinator = OutboxSyncCoordinator(
+      userId: 'user-a',
+      repository: repository,
+      sender: const _SuccessSender(),
+      retryPolicies: FixedOutboxRetryPolicyRegistry(const []),
+    );
+    final service = CoordinatorOutboxSessionSyncService(
+      coordinator,
+      repository,
+      verifyIntegrity: () async => throw StateError('integrity check failed'),
+    );
+
+    await expectLater(service.start(), throwsStateError);
+
+    expect(await repository.countForUser('user-a'), 1);
+  });
+
   test('session count and confirmed discard affect only the authenticated user', () async {
     final repository = InMemoryOutboxRepository();
     addTearDown(repository.dispose);

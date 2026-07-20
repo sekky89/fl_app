@@ -26,6 +26,7 @@ REQUIRED_FILES = {
     "app/app.dart",
     "bootstrap/app_config.dart",
     "bootstrap/bootstrap.dart",
+    "ui/core/automation/automation_ids.dart",
 }
 REQUIRED_DIRECTORIES = {
     "ui/core/ui",
@@ -64,6 +65,18 @@ REQUIRED_FIXED_ROUTE_TYPES = {
     "ConfigurationErrorRoute",
     "MenuRoute",
 }
+AUTOMATION_ID_CONSTRUCTION = re.compile(r"\bAutomationId\s*\(")
+RAW_SEMANTICS_IDENTIFIER = re.compile(r"\bidentifier\s*:\s*['\"]")
+AUTOMATION_ID_CATALOG = Path("ui/core/automation/automation_ids.dart")
+ADR_FILE_NAME = re.compile(r"^(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+ADR_REQUIRED_HEADINGS = (
+    ("## 背景", "## 文脈"),
+    ("## 決定",),
+    ("## 却下案",),
+    ("## 影響", "## 帰結"),
+    ("## 検証方法", "## 検証"),
+    ("## 再評価条件",),
+)
 
 
 def _dart_files(root: Path) -> list[Path]:
@@ -136,6 +149,20 @@ def validate_ui_primitives(app_lib: Path = APP_LIB) -> list[str]:
     return errors
 
 
+def validate_automation_ids(app_lib: Path = APP_LIB) -> list[str]:
+    errors: list[str] = []
+    for path in _dart_files(app_lib):
+        if path.name.endswith((".g.dart", ".freezed.dart")):
+            continue
+        relative = path.relative_to(app_lib)
+        content = path.read_text(encoding="utf-8")
+        if relative != AUTOMATION_ID_CATALOG and AUTOMATION_ID_CONSTRUCTION.search(content):
+            errors.append(f"{relative}: AutomationId values must be declared in {AUTOMATION_ID_CATALOG}")
+        if relative.parts[0] == "ui" and RAW_SEMANTICS_IDENTIFIER.search(content):
+            errors.append(f"{relative}: Semantics.identifier must use the typed application automation catalog")
+    return errors
+
+
 def validate_code_generation(app_lib: Path = APP_LIB) -> list[str]:
     errors: list[str] = []
     typed_fixed_routes: set[str] = set()
@@ -194,13 +221,56 @@ def validate_code_generation(app_lib: Path = APP_LIB) -> list[str]:
     return errors
 
 
+def validate_adrs(root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    adr_directory = root / "docs" / "adr"
+    template = adr_directory / "template.md"
+    if not template.is_file():
+        errors.append("docs/adr/template.md: ADR template is missing")
+
+    records: list[tuple[int, Path]] = []
+    if adr_directory.is_dir():
+        for path in sorted(adr_directory.glob("*.md")):
+            match = ADR_FILE_NAME.fullmatch(path.name)
+            if match:
+                records.append((int(match.group(1)), path))
+    if not records:
+        errors.append("docs/adr: at least one numbered ADR is required")
+
+    seen_numbers: set[int] = set()
+    for number, path in records:
+        relative = path.relative_to(root)
+        if number in seen_numbers:
+            errors.append(f"{relative}: duplicate ADR number {number:04d}")
+        seen_numbers.add(number)
+        content = path.read_text(encoding="utf-8")
+        if not content.startswith(f"# ADR {number:04d}:"):
+            errors.append(f"{relative}: title must start with '# ADR {number:04d}:'")
+        if not re.search(r"^- Status: (?:Proposed|Accepted|Superseded|Rejected)$", content, re.MULTILINE):
+            errors.append(f"{relative}: ADR Status is missing or invalid")
+        if not re.search(r"^- Date: \d{4}-\d{2}-\d{2}$", content, re.MULTILINE):
+            errors.append(f"{relative}: ADR Date must use YYYY-MM-DD")
+        for alternatives in ADR_REQUIRED_HEADINGS:
+            if not any(heading in content for heading in alternatives):
+                errors.append(f"{relative}: required ADR section is missing ({' or '.join(alternatives)})")
+
+    docs_directory = root / "docs"
+    if docs_directory.is_dir():
+        for path in docs_directory.rglob("*.md"):
+            if path.parent != adr_directory and ADR_FILE_NAME.fullmatch(path.name):
+                errors.append(f"{path.relative_to(root)}: numbered ADRs must be placed in docs/adr")
+    return errors
+
+
 def main() -> int:
     errors = (
         validate_structure()
         + validate_import_boundaries()
         + validate_workspace()
         + validate_ui_primitives()
+        + validate_automation_ids()
         + validate_code_generation()
+        + validate_adrs()
     )
     if errors:
         for error in errors:

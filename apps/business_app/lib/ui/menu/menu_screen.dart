@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
@@ -37,20 +38,20 @@ class MenuScreen extends ConsumerWidget {
         actions: [
           if (kDebugMode)
             AppIconButton(
-              automationId: MenuAutomationIds.validationLab.value,
+              automationId: MenuAutomationIds.validationLab,
               tooltip: l10n.validationLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.validationLab),
               icon: const Icon(Icons.science_outlined),
             ),
           if (kDebugMode)
             AppIconButton(
-              automationId: MenuAutomationIds.outboxLab.value,
+              automationId: MenuAutomationIds.outboxLab,
               tooltip: l10n.outboxLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.outboxLab),
               icon: const Icon(Icons.outbox_outlined),
             ),
           AppIconButton(
-            automationId: MenuAutomationIds.logout.value,
+            automationId: MenuAutomationIds.logout,
             tooltip: l10n.logout,
             onPressed: () => unawaited(onLogoutRequested(context)),
             icon: const Icon(Icons.logout),

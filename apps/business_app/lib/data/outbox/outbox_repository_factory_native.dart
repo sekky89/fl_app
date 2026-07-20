@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:fl_app/data/outbox/drift_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_database.dart';
+import 'package:fl_app/data/outbox/outbox_database_recovery.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
@@ -33,5 +34,19 @@ OutboxRepositoryHandle createOutboxRepositoryHandle() {
       native: const DriftNativeOptions(databaseDirectory: _outboxDatabaseDirectory),
     ),
   );
-  return OutboxRepositoryHandle(repository: DriftOutboxRepository(database), dispose: database.close);
+  Future<void>? closeFuture;
+  Future<void> closeDatabase() => closeFuture ??= database.close();
+  return OutboxRepositoryHandle(
+    repository: DriftOutboxRepository(database),
+    dispose: closeDatabase,
+    verifyIntegrity: () => verifyOutboxDatabaseIntegrity(database),
+    resetCorruptStorage: ({required dataLossConfirmed}) async {
+      final directory = await _outboxDatabaseDirectory();
+      await quarantineOutboxDatabaseForReset(
+        databaseFile: File('${directory.path}${Platform.pathSeparator}$_databaseName.sqlite'),
+        closeDatabase: closeDatabase,
+        dataLossConfirmed: dataLossConfirmed,
+      );
+    },
+  );
 }

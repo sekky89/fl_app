@@ -4,6 +4,7 @@ import 'package:fl_app/domain/outbox/outbox_operation_codec.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 
 final class InventoryRemoteSubmissionException implements Exception {
   const InventoryRemoteSubmissionException({
@@ -29,14 +30,16 @@ final class OfflineInventorySubmissionGateway implements InventorySubmissionGate
     required OutboxRepository outbox,
     required OutboxOperationCodec<InventorySubmissionCommand> codec,
     required OutboxRetryPolicyRegistry retryPolicies,
-  }) => OfflineInventorySubmissionGateway._(remote, outbox, codec, retryPolicies);
+    AppLogger? logger,
+  }) => OfflineInventorySubmissionGateway._(remote, outbox, codec, retryPolicies, logger);
 
-  const OfflineInventorySubmissionGateway._(this._remote, this._outbox, this._codec, this._retryPolicies);
+  const OfflineInventorySubmissionGateway._(this._remote, this._outbox, this._codec, this._retryPolicies, this._logger);
 
   final InventoryRemoteSubmissionService _remote;
   final OutboxRepository _outbox;
   final OutboxOperationCodec<InventorySubmissionCommand> _codec;
   final OutboxRetryPolicyRegistry _retryPolicies;
+  final AppLogger? _logger;
 
   @override
   Future<InventorySubmissionOutcome> submit(InventorySubmissionCommand command) async {
@@ -58,13 +61,32 @@ final class OfflineInventorySubmissionGateway implements InventorySubmissionGate
   Future<InventorySubmissionOutcome> _enqueue(InventorySubmissionCommand command) async {
     try {
       await _outbox.enqueue(_codec.encode(command));
+      _logger?.info(
+        AppLogEvent.outboxEnqueueSucceeded,
+        context: AppLogContext(operationId: LogOperationId(command.request.operationId)),
+      );
       return InventorySubmissionQueued(operationId: command.request.operationId);
-    } on OutboxEnqueueException catch (error) {
+    } on OutboxEnqueueException catch (error, stackTrace) {
+      _logger?.error(
+        AppLogEvent.outboxEnqueueFailed,
+        error,
+        stackTrace,
+        context: AppLogContext(
+          operationId: LogOperationId(command.request.operationId),
+          attributes: {'failure': error.failure.name},
+        ),
+      );
       throw InventorySubmissionException(switch (error.failure) {
         OutboxEnqueueFailure.capacityExceeded => InventorySubmissionFailureKind.outboxCapacityExceeded,
         _ => InventorySubmissionFailureKind.localPersistence,
       }, code: 'outbox.${error.failure.name}');
-    } on Object {
+    } on Object catch (error, stackTrace) {
+      _logger?.error(
+        AppLogEvent.outboxEnqueueFailed,
+        error,
+        stackTrace,
+        context: AppLogContext(operationId: LogOperationId(command.request.operationId)),
+      );
       throw const InventorySubmissionException(
         InventorySubmissionFailureKind.localPersistence,
         code: 'outbox.unexpected',

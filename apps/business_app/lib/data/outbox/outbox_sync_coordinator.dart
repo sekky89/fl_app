@@ -9,6 +9,7 @@ import 'package:fl_app/domain/outbox/outbox_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 
 abstract interface class OutboxScheduledWake {
   void cancel();
@@ -63,13 +64,17 @@ final class OutboxSyncCoordinator {
     OutboxSyncTrigger trigger = const NoOpOutboxSyncTrigger(),
     Clock? clock,
     OutboxWakeScheduler scheduler = const TimerOutboxWakeScheduler(),
+    AppLogger? logger,
+    AppPerformanceLogger? performanceLogger,
     this.batchSize = 20,
   }) : _repository = repository,
        _sender = sender,
        _retryPolicies = retryPolicies,
        _trigger = trigger,
        _clock = clock ?? const Clock(),
-       _scheduler = scheduler {
+       _scheduler = scheduler,
+       _logger = logger,
+       _performanceLogger = performanceLogger {
     if (userId.isEmpty) throw ArgumentError.value(userId, 'userId', 'must not be empty');
     if (batchSize < 1) throw ArgumentError.value(batchSize, 'batchSize', 'must be at least one');
   }
@@ -82,6 +87,8 @@ final class OutboxSyncCoordinator {
   final OutboxSyncTrigger _trigger;
   final Clock _clock;
   final OutboxWakeScheduler _scheduler;
+  final AppLogger? _logger;
+  final AppPerformanceLogger? _performanceLogger;
 
   StreamSubscription<void>? _triggerSubscription;
   OutboxScheduledWake? _scheduledWake;
@@ -136,9 +143,12 @@ final class OutboxSyncCoordinator {
         final operation = await _repository.claimNextPending(userId: userId, dueAt: _clock.now());
         if (operation == null) break;
         claimedInBatch++;
-        final result = await _send(operation);
+        final context = AppLogContext(operationId: LogOperationId(operation.operationId));
+        _logger?.info(AppLogEvent.outboxSendStarted, context: context);
+        final result = await _traceSend(operation, context);
         if (result.outcome == OutboxSendOutcome.success) {
           await _repository.deleteSucceeded(userId: userId, operationId: operation.operationId);
+          _logger?.info(AppLogEvent.outboxSendSucceeded, context: context);
           succeeded++;
           continue;
         }
@@ -152,6 +162,13 @@ final class OutboxSyncCoordinator {
             nextAttemptAt: _clock.now().add(policy.backoffAfter(completedAttempt: completedAttempt)),
             cause: _failureCause(result.outcome),
             failureCode: result.failureCode,
+          );
+          _logger?.warning(
+            AppLogEvent.outboxSendRetryScheduled,
+            context: AppLogContext(
+              operationId: context.operationId,
+              attributes: {'outcome': result.outcome.name, 'attempt': '$completedAttempt'},
+            ),
           );
           scheduledForRetry++;
           continue;
@@ -167,6 +184,13 @@ final class OutboxSyncCoordinator {
               : OutboxFailureClassification.permanent,
           cause: _failureCause(result.outcome),
           failureCode: result.failureCode,
+        );
+        _logger?.warning(
+          AppLogEvent.outboxSendPermanentlyFailed,
+          context: AppLogContext(
+            operationId: context.operationId,
+            attributes: {'outcome': result.outcome.name, 'attempt': '$completedAttempt'},
+          ),
         );
         failed++;
         if (isConflict) conflicted++;
@@ -193,12 +217,24 @@ final class OutboxSyncCoordinator {
   Future<OutboxSendResult> _send(OutboxOperation operation) async {
     try {
       return await _sender.send(operation);
-    } on Exception {
+    } on Exception catch (error, stackTrace) {
       // Transport adapters should normally classify failures. An unexpected
       // sender exception is conservatively treated as transient and remains
       // bounded by the operation's retry policy.
+      _logger?.error(
+        AppLogEvent.outboxSenderFailed,
+        error,
+        stackTrace,
+        context: AppLogContext(operationId: LogOperationId(operation.operationId)),
+      );
       return const OutboxSendResult.transientFailure(failureCode: 'sender.unexpected');
     }
+  }
+
+  Future<OutboxSendResult> _traceSend(OutboxOperation operation, AppLogContext context) {
+    final performance = _performanceLogger;
+    if (performance == null) return _send(operation);
+    return performance.trace(AppPerformanceBoundary.outboxSend, () => _send(operation), context: context);
   }
 
   Future<void> _scheduleNextWake() async {

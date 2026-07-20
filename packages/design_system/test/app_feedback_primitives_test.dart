@@ -4,13 +4,15 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_automation_ids.dart';
+
 void main() {
   testWidgets('icon action exposes its stable identifier and disabled state', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
           body: AppIconButton(
-            automationId: 'menu.logout',
+            automationId: TestAutomationIds.primary,
             tooltip: 'Logout',
             icon: Icon(Icons.logout),
             onPressed: null,
@@ -19,7 +21,7 @@ void main() {
       ),
     );
 
-    final semantics = tester.getSemantics(find.bySemanticsIdentifier('menu.logout'));
+    final semantics = tester.getSemantics(find.bySemanticsIdentifier(TestAutomationIds.primary.value));
     expect(semantics.label, 'Logout');
     expect(semantics.flagsCollection.isEnabled, ui.Tristate.isFalse);
   });
@@ -33,9 +35,9 @@ void main() {
             onPressed: () async {
               result = await showAppConfirmDialog(
                 context: context,
-                automationId: 'dialog.discard',
-                cancelAutomationId: 'dialog.discard.cancel',
-                confirmAutomationId: 'dialog.discard.confirm',
+                automationId: TestAutomationIds.dialog,
+                cancelAutomationId: TestAutomationIds.dialogCancel,
+                confirmAutomationId: TestAutomationIds.dialogConfirm,
                 title: 'Discard?',
                 message: 'Changes will be lost.',
                 cancelLabel: 'Cancel',
@@ -51,14 +53,17 @@ void main() {
 
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier('dialog.discard'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(TestAutomationIds.dialog.value), findsOneWidget);
     final destructiveButton = tester.widget<FilledButton>(
-      find.descendant(of: find.bySemanticsIdentifier('dialog.discard.confirm'), matching: find.byType(FilledButton)),
+      find.descendant(
+        of: find.bySemanticsIdentifier(TestAutomationIds.dialogConfirm.value),
+        matching: find.byType(FilledButton),
+      ),
     );
     final context = tester.element(find.byType(AlertDialog));
     expect(destructiveButton.style?.backgroundColor?.resolve({}), Theme.of(context).colorScheme.error);
 
-    await tester.tap(find.bySemanticsIdentifier('dialog.discard.confirm'));
+    await tester.tap(find.bySemanticsIdentifier(TestAutomationIds.dialogConfirm.value));
     await tester.pumpAndSettle();
     expect(result, isTrue);
   });
@@ -70,7 +75,7 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => showAppBottomSheet<void>(
               context: context,
-              automationId: 'sheet.inventory.scan',
+              automationId: TestAutomationIds.sheet,
               builder: (_) => Semantics(identifier: 'sheet.inventory.scan.content', child: const Text('Scanner')),
             ),
             child: const Text('Open sheet'),
@@ -82,7 +87,7 @@ void main() {
     await tester.tap(find.text('Open sheet'));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier('sheet.inventory.scan'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(TestAutomationIds.sheet.value), findsOneWidget);
     expect(find.bySemanticsIdentifier('sheet.inventory.scan.content'), findsOneWidget);
   });
 }

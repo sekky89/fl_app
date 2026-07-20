@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
@@ -33,7 +34,7 @@ class InventoryReviewScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(l10n.inventoryReviewTitle),
           leading: AppIconButton(
-            automationId: InventoryAutomationIds.reviewBack.value,
+            automationId: InventoryAutomationIds.reviewBack,
             tooltip: l10n.backToEdit,
             onPressed: state.phase == InventoryPhase.submitting
                 ? null
@@ -49,7 +50,7 @@ class InventoryReviewScreen extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.medium),
                   child: AppButton(
-                    automationId: InventoryAutomationIds.reviewSubmit.value,
+                    automationId: InventoryAutomationIds.reviewSubmit,
                     label: l10n.inventorySubmit,
                     expand: true,
                     onPressed: () async {
@@ -71,7 +72,7 @@ class InventoryReviewScreen extends ConsumerWidget {
           child: switch (state.phase) {
             InventoryPhase.submitting => Center(
               child: AppLoadingIndicator(
-                automationId: InventoryAutomationIds.submitLoading.value,
+                automationId: InventoryAutomationIds.submitLoading,
                 semanticsLabel: l10n.inventorySubmitting,
               ),
             ),
@@ -79,10 +80,11 @@ class InventoryReviewScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.large),
                 child: AppStateCard(
-                  automationId: InventoryAutomationIds.submitSuccess.value,
+                  automationId: InventoryAutomationIds.submitSuccess,
                   variant: AppStateCardVariant.empty,
                   title: state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
                   actionLabel: l10n.inventoryFinish,
+                  actionAutomationId: InventoryAutomationIds.submitFinish,
                   onAction: () => ref.read(pageProvider.notifier).resetToSessionRoot(),
                 ),
               ),
@@ -99,7 +101,7 @@ class InventoryReviewScreen extends ConsumerWidget {
                         if (state.phase == InventoryPhase.submitFailure) ...[
                           const SizedBox(height: AppSpacing.medium),
                           AppStateCard(
-                            automationId: InventoryAutomationIds.submitError.value,
+                            automationId: InventoryAutomationIds.submitError,
                             variant: AppStateCardVariant.error,
                             title: state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded
                                 ? l10n.inventoryOutboxCapacityExceeded

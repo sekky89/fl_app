@@ -10,10 +10,10 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client／strict mock server／棚卸adapter、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
-| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、Crashlytics境界、Patrol smoke、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
-| 未実装 | nativeのdev／stg／prod定義、fnox値のDart runtime注入、Firebase／Store実設定、CI／Fastlane、Analyzer Plugin、FusedTransformer閾値比較、OTA実装、本番画像認識SDK |
-| 要修正 | `debug:web`の`sh`／`open`依存、macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
+| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、OpenAPI生成client／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 一部実装 | Auth0 adapter（実tenant／SessionController接続前）、Crashlytics境界、Patrol smoke、Splash初期化管理、outbox DB破損時の専用復旧UI、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
+| 未実装 | Firebase／Store実設定、CI／Fastlane、OTA実装、本番画像認識SDK |
+| 要修正 | macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
 
 ## 2026-07-20 棚卸結果
 
@@ -41,15 +41,25 @@
 - [x] macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
 - [x] Pixel 10 Pro Android emulatorのprofile modeでHTTP matrix 32条件を各3回実行し、96 sampleをNDJSONへ保存できる。
   ただし662／691 janky frame、24／96 zero-frameでharness／emulator baselineの影響を分離できないため、実機合否には使用しない。
+- [x] `config/flavors.json`を正本としてfnox／Android／iOSのidentifier、表示名、icon、callback schemeの静的材料を検証し、不明flavor、暗黙prod、直接`--flavor`上書きをFlutter起動前に拒否できる。Auth0 tenant上の完全なcallback URLは外部環境で検証する。
+- [x] App scopeのFilterを生成Riverpod／Freezedで保持し、Filter ID間の分離と新しいroot `ProviderScope`で非復元になることを確認できる。
+- [x] Navigator stack内の同一screen重複pushを検出し、現在画面を維持して型付き診断イベントを記録できる。
+- [x] 共有操作／表示Widgetのautomation IDを文字列ではなく`AutomationId` catalog型でコンパイル時に必須化できる。
+- [x] route、Auth0、outbox、性能計測を型付きlog event／contextへ接続する。
+- [x] 実Dio `FusedTransformer`のresponse decode失敗を型付き性能境界で計測し、親loggerへ集約する。生成model変換は既存artifactの近似計測を維持する。
+- [x] Flutter標準`Form`と生成Riverpod／Freezed stateをInventory Step 2へ統合し、入力中validation、dirty、二重送信抑止、error focusを同じ契約で確認できる。
+- [x] 実SQLite fileで関連ローカル更新とoutbox enqueueの同一transaction commit／rollbackを再起動後まで確認できる。
+- [x] outbox DBのintegrity check、fail closed、明示確認付きDB／WAL／SHM隔離と空DB再作成を自動testで確認できる。
+- [x] 主要な設計判断6件をADR化し、配置、連番、Status／Date、必須節をarchitecture validatorで検査できる。
 
 ### 次に契約または実装が必要なもの
 
 - [x] `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
 - [x] OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixtureを保持したまま生成API adapterを選択可能にする。
 - [ ] Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
-- [ ] outbox enqueueと将来追加する関連ローカル更新を同一DB transactionに含めるintegration testを追加する。
+- [x] outbox enqueueと将来追加する関連ローカル更新を同一DB transactionに含めるintegration testを追加する。
 - [x] `FusedTransformer`の候補thresholdを切り替えるprofile device decode benchmark harnessを追加し、Android emulatorでartifact保存経路まで確認する。
-- [ ] Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
+- [x] Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義し、静的整合性を自動検証する。実機同居と実callbackは別途検証する。
 - [ ] macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
 
 ### 外部環境／実機待ち
@@ -71,12 +81,12 @@
 
 ### P0: Tooling、flavor、品質ゲート
 
-- [ ] Androidに`dev`／`stg`／`prod` product flavorを追加し、application ID、表示名、icon、Auth0 callbackを分離する。
-- [ ] iOSに`dev`／`stg`／`prod`のScheme／Build Configurationを追加し、bundle identifier、表示名、icon、Auth0 callbackを分離する。
-- [ ] flavor名、fnox profile、native設定の対応表を一元化し、存在しない組み合わせとprodの暗黙選択を拒否する。
+- [x] Androidに`dev`／`stg`／`prod` product flavorを追加し、application ID、表示名、icon、Auth0 callbackのnative構成材料を分離する。
+- [x] iOSに`dev`／`stg`／`prod`のScheme／Build Configurationを追加し、bundle identifier、表示名、icon、Auth0 callbackのnative構成材料を分離する。
+- [x] flavor名、fnox profile、native設定の対応表を一元化し、存在しない組み合わせとprodの暗黙選択を拒否する。
 - [ ] `mise run debug`、`debug:web`、`build:ios`、`build:android`、`build:web`、`clean`をmacOS／Linuxで共通の入口として動作させる。
-- [ ] `debug:web`の`sh`／`open`依存を除去し、Dart製toolingまたはOS別の小さなadapterで既定ブラウザを開く。Windows追加を阻害しない形にする。
-- [ ] fnoxの必須値をbuild前にfail-fastで検証し、値をDart定数へ埋め込む必要があるものとnative build設定だけに必要なものを区別する。
+- [x] `debug:web`のshell script依存を除去し、Dart製tooling内のOS別browser adapterで既定ブラウザを開く。Windows追加を阻害しない形にする。
+- [x] fnoxの必須値をbuild前にfail-fastで検証し、値をDart定数へ埋め込む必要があるものとnative build設定だけに必要なものを区別する。
 - [x] `analysis_options.yaml`へstrict modeと合意済みの標準lintを追加する。
 - [x] 新Analyzer Plugin形式の`riverpod_lint`を追加し、Riverpod関連packageを互換versionの一組として固定する。
 - [ ] CIを追加し、format、analyze、unit／widget test、code generation差分、Web buildを実行する。
@@ -84,19 +94,20 @@
 - [ ] FlutterのBuilt-in Kotlin強制前に、Kotlin Gradle Pluginを直接適用する`auth0_flutter`、`firebase_remote_config`、`patrol`を対応versionへ更新する。未対応の場合はupstream issueと一時的な移行計画を管理する。
 - [ ] macOS／Linux CIの責任範囲を分け、共通処理がLinuxでも通ることを保証する。
 - [x] Pub workspace化のタイミングを決め、`apps/business_app`と`packages/*`へ段階的に移行する。
-- [ ] ADRの配置とtemplateを用意し、dynamic routing、Provider lifecycle、debug secret logging、outbox、SwiftPM only、OTA後付けの判断を記録する。
+- [x] ADRの配置とtemplateを用意し、dynamic routing、Provider lifecycle、debug secret logging、outbox、SwiftPM only、OTA後付けの判断を記録する。
 
 ### P1: アプリ骨格と状態管理
 
-- [ ] `bootstrap`、`app`、`config`、`routing`、`ui`、`domain`、`data`へ現行コードを再配置する。
+- [x] `bootstrap`、`app`、`config`、`routing`、`ui`、`domain`、`data`へ現行コードを再配置する。
 - [ ] Native Launch Screenの直後にFlutter Splashを置き、環境設定、DB、認証復元、必須SDKの初期化状態を管理する。
 - [x] Splash → Login／Session loading → Menuの固定routeを型安全に実装し、起動画面へbackできないことを保証する。
 - [x] App scopeのroot providerと、Login session／Business flow／Pageのtyped ID付きfamilyを実装する。nested `ProviderScope`はcontext ID／実装注入へ限定する。
 - [x] Business flow／Pageのroute hostが対応familyを必要な期間だけwatchし、通常離脱ではauto-disposeされる構成にする。
 - [x] logout、認証期限切れ、業務rootからMenuへのpopで対応session／flow／page familyを明示invalidateする。
-- [ ] Filter状態の所有scopeを選べる構造を用意し、App scopeの値もアプリ再起動後には復元しない。
-- [ ] ViewModelを`Notifier`／`AsyncNotifier`とimmutable stateで構成し、業務状態をWidget stateへ置かない。
-- [ ] View／ViewModelの基本1対1、単方向データフロー、abstract Repository、stateless Serviceの境界を代表featureで実証する。
+- [x] App scopeのFilter状態をアプリ起動中だけ保持し、アプリ再起動後には復元しない代表実装を用意する。
+- [ ] Login session／Business flow／Page所有のFilterが必要になった場合、対応するtyped owner IDと既存scope lifecycleへ接続する。
+- [x] ViewModelを生成`Notifier`／`AsyncNotifier`とFreezed immutable stateで構成し、業務状態をWidget stateへ置かない。
+- [x] View／ViewModelの基本1対1、単方向データフロー、abstract Repository、stateless Serviceの境界を代表featureで実証する。
 - [ ] ViewModel method＋submission state＋`UiEffect`をCommand相当として各代表業務へ適用し、Viewに非同期制御を持たせない。
 - [x] `UiEffect`と型付きNavigation Intentを実装し、一度限りの副作用を重複実行しない契約を確認する。
 - [x] `design_system`、`ui/core`、feature固有Widgetの3階層を作り、`AppPageFrame`と`AppOverlayHost`を実装する。
@@ -111,14 +122,14 @@
 - [x] `GoRouter.routingConfig`へ固定routeと動的業務routeを合成し、Business flowごとのroute host、flow ID、family lifecycleを構築する。
 - [x] logout／認証期限切れ時に動的graph、stack、intent、session／flow／page scopeを一括破棄する。
 - [x] path／query parameterの型変換をRouter境界に集約し、具体的な業務データはscope provider経由で共有する。
-- [ ] 同一screenの重複pushを検出し、route用途ごとの処理を定義する。
-- [ ] releaseで不正intentをcrashさせず、現在画面を維持して安全な診断情報を記録する。
+- [x] 同一screenの重複pushを検出し、route用途ごとの処理を定義する。
+- [x] releaseで不正intentをcrashさせず、現在画面を維持して安全な診断情報を記録する。
 
 ### P1: 多言語化、日時、数値
 
 - [x] `flutter_localizations`、`intl`、`gen_l10n`、`l10n.yaml`、日本語／英語ARBを導入する。
 - [x] 日本語端末は日本語、それ以外は英語へfallbackするlocale resolverをApp scopeへ実装する。
-- [ ] 端末locale変更を実行中に反映し、ViewModel／Repositoryには翻訳済み文字列ではなくerror codeとparameterを保持する。
+- [x] 端末locale変更を実行中に反映し、ViewModel／Repositoryには翻訳済み文字列ではなくerror codeとparameterを保持する。
 - [x] 動的menuの日本語／英語名とfallbackをvalidatorへ組み込む。
 - [ ] Semantics、validation、native permission文言、アプリ表示名を日本語／英語へ対応させる。
 - [x] production codeの`DateTime.now()`直接利用を置換可能なApp Clockへ集約し、送信・scan時刻をUTC instantとして扱う。
@@ -127,14 +138,14 @@
 
 ### P2: FormとUI品質
 
-- [ ] Flutter標準FormとRiverpodによる型付きForm Stateの共通パターンを1画面で実証する。
-- [ ] value、error code、field dirty、form dirty／valid、submission stateを実装する。
+- [x] Flutter標準FormとRiverpodによる型付きForm Stateの共通パターンを1画面で実証する。
+- [x] value、error code、field dirty、form dirty／valid、submission stateを実装する。
 - [x] 入力中validation、server validationのfield mapping、最初のerrorへのscroll／focusを実装する。
 - [x] 送信中のbutton非活性とspinner、ViewModel側の二重実行拒否、完了awaitを実装する。
 - [x] `PopScope`でAppBar back、system back、iOS gesture、router popのdirty離脱確認を統一する。
 - [x] 認証期限切れ、強制更新、致命的session破棄はdirty dialogで阻害しない。
-- [ ] 共有操作Widgetと動的表示Widgetに型付きautomation IDを必須化し、Keyと`Semantics.identifier`へ反映する。
-- [ ] 主要画面、操作、表示値、非同期状態、errorへ安定したSemanticsを付与する。
+- [x] 共有操作Widgetと動的表示Widgetに型付きautomation IDを必須化し、Keyと`Semantics.identifier`へ反映する。
+- [x] 主要画面、操作、表示値、非同期状態、errorへ安定したSemanticsを付与する。
 - [ ] VoiceOver／TalkBack、48×48 tap target、大きなtext／display scale、色以外の状態表現を最低accessibility baselineとして共通Widgetへ反映する。
 - [ ] compact／medium breakpointをdesign systemへ集約し、phone／tablet、回転、split view、keyboard、safe areaを代表画面で確認する。
 
@@ -169,8 +180,9 @@
 - [x] logout／ユーザー切替時に未送信件数と破棄を確認し、続行時はuser固有queueを削除する。
 - [ ] ユーザー固有cacheを導入する場合は、logout／ユーザー切替時の同じteardownへ削除処理を追加する。
 - [x] outboxの件数／容量上限とtyped追加失敗を具体化する。
-- [ ] outbox DB破損時の復旧方針を具体化する。
-- [ ] iCloud Backup／Android Auto Backupからoutbox DBを除外する。
+- [x] outbox DB破損時はintegrity checkでfail closedとし、明示的なデータ損失確認後だけDB／WAL／SHMを隔離して空DBへ復旧する方針と基盤を実装する。
+- [ ] outbox DB破損時の専用UI（再試行、データ損失警告、明示reset）と、隔離物の保存期間／削除条件を実装する。
+- [x] iCloud Backup／Android Auto Backupからoutbox DBを除外する実装を追加する。release成果物での確認は検証バックログに残す。
 - [x] Webには永続化を作り込まず、in-memory outbox stubを実装する。
 
 ### P2: 画像認識、音声、Haptic
@@ -178,18 +190,19 @@
 - [x] 画像認識のstart／stop／pause／resume／result stream／disposeを持つinterfaceと共通result modelを作る。
 - [x] 成功、認識なし、重複、複数候補、timeout、権限拒否、利用不可、SDK errorを再現するstubを作る。
 - [x] Webでfixtureを選択／再生できるstub UIを作る。
-- [ ] camera permission、lifecycle、画面破棄、追加読取停止、resource解放をViewModelとadapterで管理する。
+- [x] camera permission、lifecycle、画面破棄、追加読取停止、resource解放をViewModelとfixture adapterで管理する。本番SDK adapterはDeferredとする。
 - [x] 音声player／AudioSession adapterを作り、初期化、prepare、play開始、停止、破棄を計測可能にする。
 - [x] `HapticFeedbackService`、意味ベースのenum、Web no-op、test fakeを作る。
 - [x] 画像認識確定時の音声／Hapticの重複抑止、debounce、background／dispose後の無効化を実装する。
 
 ### P2: Loggingと例外処理
 
-- [ ] Talkerのadapterを実際のRouter、Dio、provider、outbox、authへ接続する。
-- [ ] route logを固定route ID／screen IDだけにし、runtime type fallbackを廃止する。
-- [ ] event catalog、operation ID／flow IDの相関、performance計測境界を型付きで定義する。
+- [x] Talkerのadapterを実際のRouter、Dio、provider、outbox、authへ接続する。
+- [x] route logを固定route ID／screen IDだけにし、runtime type fallbackを廃止する。
+- [x] event catalog、operation ID／flow IDの相関、performance計測境界を型付きで定義する。
 - [ ] debugでproviderのstate／error実値、Dioのheader／body／URL、native SDK logを確認できるようにする。
-- [ ] background isolateとnative adapterの例外を親loggerへ集約する。
+- [x] 実Dio `FusedTransformer`のresponse decode失敗をoperation／context付きで親loggerへ集約し、同一区間の二重traceを防ぐ。
+- [ ] 本番native SDK adapter導入時にnative callback／MethodChannel例外を親loggerへ集約する。
 - [ ] Crashlytics adapter、fatal／non-fatal分類、重複排除、初期化失敗時No-opを実装する。
 - [ ] release telemetryへ送るerrorとcontextを正規化し、token、payload、認識値、raw image、path／queryを除外する。
 
@@ -220,12 +233,12 @@
 - [x] OpenAPI入力と生成Dart client、Go strict server、l10n生成物の同期をmanifest／生成差分checkで検証する。
 - [x] 日本語／英語ARBのkey、placeholder、metadata、未翻訳、生成差分。
 - [x] Web buildにより`dart:io`やnative-only pluginの共通層への混入を検出する。
-- [ ] flavor定義、fnox profile、application ID、bundle ID、表示名、icon、callback URLの対応整合性。
+- [x] flavor定義、fnox profile、application ID、bundle ID、表示名、icon、callback scheme材料の静的対応整合性。Auth0 tenant上の完全なcallback URLは外部環境で確認する。
 - [x] route config validatorの正常系、未知screen、重複、循環、到達不能、parameter不正、locale名欠落fixture。
 - [x] scopeの生成／dispose回数をobserverで検証し、子画面pop、業務root離脱、logout、認証期限切れを網羅する。
 - [x] Formのvalidation、dirty、二重送信、error focus、離脱確認、強制session破棄。
 - [x] Semantics identifierの存在、screen内重複、動的value、loading／error状態。
-- [ ] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。
+- [x] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。
 - [ ] API client／認証／画像認識／Hapticの共通contract testをnative fakeとWeb stubへ適用する。
 - [x] Flutter標準`integration_test`でapp bootstrapと主要smoke flowを実行できる状態を維持する。
 - [ ] Patrolでpermission、Auth0 WebView、background復帰、認証期限切れ、camera／audio割り込みを検証する。
@@ -321,16 +334,16 @@ Dart 3.10以降の新Analyzer Pluginは、workspace rootの`analysis_options.yam
 
 ### 4. 構造検査toolで防ぐ
 
-AST一個だけでは判断しづらいリポジトリ全体の整合性は、`tooling/quality`のDart CLIへ集約し、`mise run check`から実行する。`sh`を量産しない。
+AST一個だけでは判断しづらいリポジトリ全体の整合性は、`tooling/quality`のDart／Python CLIへ集約し、`mise` taskから実行する。`sh`を量産しない。
 
 - package／directory間import graphと循環依存。
 - 生成コード実行後の差分。
 - ARB key／placeholder／metadata／未翻訳。
-- flavor、fnox、native ID、Scheme、product flavor、icon、callback URLの対応。
+- flavor、fnox、native ID、Scheme、product flavor、icon、callback scheme材料の対応。tenant上の完全なcallback URLは外部環境で検証する。
 - source／asset／設定内のシークレット候補とコミット禁止file。
 - iOS `Podfile`の不在とSPM設定、Web build対象へのnative-only import。
 - route registryとfixtureのscreen ID対応。
-- automation ID catalogの重複と未使用。
+- automation IDのcatalog外生成と生の`Semantics.identifier`を拒否し、catalogの空値／重複をtestで検証する。
 - 禁止directory名、絶対path、OS固有shell commandの共通taskへの混入。
 
 ### 5. Widget／contract／integration testで防ぐ

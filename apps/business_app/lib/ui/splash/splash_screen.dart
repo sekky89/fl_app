@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -7,7 +8,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: Semantics(
-      identifier: 'screen.splash',
+      identifier: ScreenAutomationIds.splash.value,
       container: true,
       child: Center(
         child: Column(

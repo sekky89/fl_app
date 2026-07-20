@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
@@ -88,7 +89,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                   children: [
                     Expanded(child: Text(l10n.inventoryScanTitle, style: Theme.of(context).textTheme.headlineSmall)),
                     AppIconButton(
-                      automationId: InventoryAutomationIds.scanDismiss.value,
+                      automationId: InventoryAutomationIds.scanDismiss,
                       tooltip: l10n.cancel,
                       onPressed: _closing ? null : _close,
                       icon: const Icon(Icons.close),
@@ -122,13 +123,13 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                 _RecognitionStatus(state: recognition),
                 const SizedBox(height: AppSpacing.medium),
                 AppButton(
-                  automationId: InventoryAutomationIds.scanConfirm.value,
+                  automationId: InventoryAutomationIds.scanConfirm,
                   label: l10n.inventoryScanReplayFixture,
                   onPressed: _closing ? null : _replayNextFixtureEvent,
                 ),
                 const SizedBox(height: AppSpacing.small),
                 AppButton(
-                  automationId: InventoryAutomationIds.scanCancel.value,
+                  automationId: InventoryAutomationIds.scanCancel,
                   label: l10n.inventoryScanClose,
                   variant: AppButtonVariant.secondary,
                   onPressed: _closing ? null : _close,

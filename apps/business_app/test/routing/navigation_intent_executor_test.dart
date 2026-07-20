@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 void main() {
   testWidgets('invalid route intent is logged, consumed, and keeps the current screen', (tester) async {
@@ -24,23 +28,74 @@ void main() {
     await tester.pump();
 
     expect(find.text('current screen'), findsOneWidget);
-    expect(logger.errors, ['navigation.intent.rejected type=OpenRouteNavigationIntent']);
+    expect(logger.errors, [AppLogEvent.navigationIntentRejected]);
     expect(consumed, [const UiEffectId('unknown-route-effect')]);
+  });
+
+  testWidgets('duplicate screen intent is consumed without pushing another route', (tester) async {
+    final logger = _RecordingLogger();
+    final consumed = <UiEffectId>[];
+    late final GoRouter router;
+    router = GoRouter(
+      initialLocation: '/workflows/inventory/flow-1/step-2/shelf-a',
+      routes: [
+        GoRoute(
+          path: '/workflows/:workflowId/:flowInstanceId/step-2/:step1ItemId',
+          name: dynamicRouteName('inventory-step2'),
+          builder: (context, state) => const Text('step 2'),
+        ),
+        GoRoute(
+          path: '/review',
+          name: dynamicRouteName('inventory-review'),
+          builder: (context, state) => NavigationIntentExecutor(
+            configuration: fixtureSessionConfiguration,
+            intent: OpenRouteNavigationIntent(
+              id: const UiEffectId('duplicate-effect'),
+              routeId: 'inventory-step2',
+              pathParameters: const [
+                RouteParameter(name: 'workflowId', value: 'inventory'),
+                RouteParameter(name: 'flowInstanceId', value: 'flow-1'),
+                RouteParameter(name: 'step1ItemId', value: 'shelf-a'),
+              ],
+            ),
+            onConsumed: consumed.add,
+            logger: logger,
+            child: const Text('review'),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    unawaited(router.push('/review'));
+    await tester.pumpAndSettle();
+
+    expect(router.routerDelegate.currentConfiguration.last.matchedLocation, '/review');
+    expect(find.text('review'), findsOneWidget);
+    expect(logger.warnings, [AppLogEvent.navigationDuplicateScreenIgnored]);
+    expect(consumed, [const UiEffectId('duplicate-effect')]);
   });
 }
 
 final class _RecordingLogger implements AppLogger {
-  final List<String> errors = [];
+  final List<AppLogEvent> errors = [];
+  final List<AppLogEvent> warnings = [];
 
   @override
-  void debug(String event) {}
+  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 
   @override
-  void info(String event) {}
+  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 
   @override
-  void warning(String event) {}
+  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) => warnings.add(event);
 
   @override
-  void error(String event, Object error, StackTrace stackTrace) => errors.add(event);
+  void error(
+    AppLogEvent event,
+    Object error,
+    StackTrace stackTrace, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) => errors.add(event);
 }

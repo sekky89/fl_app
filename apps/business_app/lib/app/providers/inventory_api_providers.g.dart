@@ -47,7 +47,7 @@ final class InventoryApiClientProvider extends $FunctionalProvider<ApiClient?, A
   }
 }
 
-String _$inventoryApiClientHash() => r'ade1b01d73ba35b317ef3c9da02f5d29a8d1154e';
+String _$inventoryApiClientHash() => r'4fe0fbc0cd6b849e02169402bdf89df0585a8851';
 
 @ProviderFor(inventoryApiAcceptLanguage)
 final inventoryApiAcceptLanguageProvider = InventoryApiAcceptLanguageProvider._();

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 
 /// Normalizes Auth0 lifecycle and credentials into the app authentication contract.
 final class Auth0AuthenticationService implements AuthenticationService, AccessTokenProvider {
@@ -10,11 +11,13 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
     required this.client,
     this.clock = const Clock(),
     this.expiryLeeway = const Duration(seconds: 30),
+    this.logger,
   });
 
   final Auth0Client client;
   final Clock clock;
   final Duration expiryLeeway;
+  final AppLogger? logger;
   final _stateChanges = StreamController<AuthenticationState>.broadcast();
 
   AuthenticationState _currentState = const AuthenticationSignedOut();
@@ -27,18 +30,20 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
 
   @override
   Future<AuthenticationState> restore() async {
+    logger?.info(AppLogEvent.authenticationRestoreStarted);
     try {
       final credentials = await client.restore();
       if (credentials == null) return _transition(const AuthenticationSignedOut());
       if (!_isUsable(credentials)) return _transition(const AuthenticationExpired());
       return _transition(_signedIn(credentials));
-    } on Auth0ClientException catch (error) {
+    } on Auth0ClientException catch (error, stackTrace) {
       if (error.kind == Auth0ClientFailureKind.noCredentials) {
         return _transition(const AuthenticationSignedOut());
       }
       if (error.kind == Auth0ClientFailureKind.expired) {
         return _transition(const AuthenticationExpired());
       }
+      _logAdapterFailure(error, stackTrace);
       throw _normalize(error);
     }
   }
@@ -54,7 +59,8 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
       final state = _signedIn(credentials);
       _transition(state);
       return state;
-    } on Auth0ClientException catch (error) {
+    } on Auth0ClientException catch (error, stackTrace) {
+      _logAdapterFailure(error, stackTrace);
       throw _normalize(error);
     }
   }
@@ -63,8 +69,9 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
   Future<void> signOut() async {
     try {
       await client.signOut();
-    } on Auth0ClientException catch (error) {
+    } on Auth0ClientException catch (error, stackTrace) {
       // Keep the current state: remote logout and local credential clearing did not complete.
+      _logAdapterFailure(error, stackTrace);
       throw _normalize(error);
     }
     _transition(const AuthenticationSignedOut());
@@ -82,11 +89,12 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
       }
       _transition(_signedIn(credentials));
       return credentials.accessToken;
-    } on Auth0ClientException catch (error) {
+    } on Auth0ClientException catch (error, stackTrace) {
       if (error.kind == Auth0ClientFailureKind.noCredentials || error.kind == Auth0ClientFailureKind.expired) {
         _transition(const AuthenticationExpired());
         return null;
       }
+      _logAdapterFailure(error, stackTrace);
       throw _normalize(error);
     }
   }
@@ -104,7 +112,26 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
   T _transition<T extends AuthenticationState>(T next) {
     _currentState = next;
     _stateChanges.add(next);
+    logger?.info(switch (next) {
+      AuthenticationSignedIn() => AppLogEvent.authenticationSignedIn,
+      AuthenticationSignedOut() => AppLogEvent.authenticationSignedOut,
+      AuthenticationExpired() => AppLogEvent.authenticationExpired,
+    });
     return next;
+  }
+
+  void _logAdapterFailure(Auth0ClientException error, StackTrace stackTrace) {
+    logger?.error(
+      AppLogEvent.authenticationAdapterFailed,
+      error,
+      stackTrace,
+      context: AppLogContext(
+        attributes: {
+          'failureKind': error.kind.name,
+          ...?error.code == null ? null : {'code': error.code!},
+        },
+      ),
+    );
   }
 
   AuthenticationException _normalize(Auth0ClientException error) => AuthenticationException(switch (error.kind) {

@@ -33,9 +33,9 @@ void main() {
       expect(audio.calls, fixture.usesAudio ? 1 : 0);
       expect(haptic.calls, fixture.usesHaptic ? 1 : 0);
       expect(performance.operations, [
-        'scanner.feedback',
-        if (fixture.usesAudio) 'audio.start',
-        if (fixture.usesHaptic) 'haptic.perform',
+        AppPerformanceBoundary.scannerFeedback,
+        if (fixture.usesAudio) AppPerformanceBoundary.audioStart,
+        if (fixture.usesHaptic) AppPerformanceBoundary.hapticPerform,
       ]);
     }
   });
@@ -155,17 +155,25 @@ final class _RecordingHaptic implements HapticFeedbackService {
 }
 
 final class _RecordingPerformanceLogger implements AppPerformanceLogger {
-  final operations = <String>[];
+  final operations = <AppPerformanceBoundary>[];
 
   @override
-  Future<T> trace<T>(String operation, Future<T> Function() action) {
-    operations.add(operation);
+  Future<T> trace<T>(
+    AppPerformanceBoundary boundary,
+    Future<T> Function() action, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) {
+    operations.add(boundary);
     return action();
   }
 
   @override
-  T traceSync<T>(String operation, T Function() action) {
-    operations.add(operation);
+  T traceSync<T>(
+    AppPerformanceBoundary boundary,
+    T Function() action, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) {
+    operations.add(boundary);
     return action();
   }
 }

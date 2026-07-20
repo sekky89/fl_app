@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,7 @@ class LoginScreen extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       body: Semantics(
-        identifier: 'screen.login',
+        identifier: ScreenAutomationIds.login.value,
         container: true,
         child: Center(
           child: SingleChildScrollView(
@@ -43,7 +44,7 @@ class LoginScreen extends ConsumerWidget {
                       Text(l10n.loginDescription, textAlign: TextAlign.center),
                       const SizedBox(height: AppSpacing.large),
                       AppButton(
-                        automationId: 'login.submit',
+                        automationId: LoginAutomationIds.submit,
                         label: l10n.loginAction,
                         leading: const Icon(Icons.login),
                         expand: true,
@@ -72,7 +73,7 @@ class SessionLoadingScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const AppLoadingIndicator(automationId: 'session.loading', size: 40),
+            const AppLoadingIndicator(automationId: LoginAutomationIds.sessionLoading, size: 40),
             const SizedBox(height: AppSpacing.medium),
             Text(l10n.loadingSession),
           ],
@@ -99,7 +100,8 @@ class ConfigurationErrorScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AppStateCard(
-                  automationId: LoginAutomationIds.error.value,
+                  automationId: LoginAutomationIds.error,
+                  actionAutomationId: FeedbackAutomationIds.errorRetry,
                   variant: AppStateCardVariant.error,
                   title: l10n.configurationError,
                   actionLabel: l10n.retry,
@@ -107,7 +109,7 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.medium),
                 AppButton(
-                  automationId: LoginAutomationIds.configurationLogout.value,
+                  automationId: LoginAutomationIds.configurationLogout,
                   label: l10n.logout,
                   variant: AppButtonVariant.secondary,
                   onPressed: ref.read(sessionControllerProvider.notifier).logout,

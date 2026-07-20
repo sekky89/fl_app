@@ -81,4 +81,4 @@ final class InventorySubmissionGatewayProvider
   }
 }
 
-String _$inventorySubmissionGatewayHash() => r'95093e5926f2e07fa1219d2215b7a745ff1c7592';
+String _$inventorySubmissionGatewayHash() => r'd7ee614df8c68b5c7f33fd83a687732600c5e6af';

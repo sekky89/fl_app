@@ -2,6 +2,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_automation_ids.dart';
+
 void main() {
   testWidgets('exposes blocking content and typed action slots', (tester) async {
     var primaryCalls = 0;
@@ -10,23 +12,25 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: AppBlockingOverlay(
-            automationId: 'test.overlay',
+            automationId: TestAutomationIds.overlay,
+            primaryActionAutomationId: TestAutomationIds.overlayPrimary,
             title: 'Update required',
             message: 'Install the latest version.',
             primaryActionLabel: 'Update',
             onPrimaryAction: () => primaryCalls++,
             secondaryActionLabel: 'Later',
+            secondaryActionAutomationId: TestAutomationIds.overlaySecondary,
             onSecondaryAction: () => secondaryCalls++,
           ),
         ),
       ),
     );
 
-    expect(find.bySemanticsIdentifier('test.overlay'), findsOneWidget);
-    expect(find.bySemanticsIdentifier('test.overlay.primary'), findsOneWidget);
-    expect(find.bySemanticsIdentifier('test.overlay.secondary'), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier('test.overlay.secondary'));
-    await tester.tap(find.bySemanticsIdentifier('test.overlay.primary'));
+    expect(find.bySemanticsIdentifier(TestAutomationIds.overlay.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(TestAutomationIds.overlayPrimary.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(TestAutomationIds.overlaySecondary.value), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(TestAutomationIds.overlaySecondary.value));
+    await tester.tap(find.bySemanticsIdentifier(TestAutomationIds.overlayPrimary.value));
 
     expect(primaryCalls, 1);
     expect(secondaryCalls, 1);

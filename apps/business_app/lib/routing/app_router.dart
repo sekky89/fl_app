@@ -4,6 +4,7 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
+import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_step1_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
@@ -57,9 +58,14 @@ RoutingConfig _routingConfigFor(SessionState session) {
     routes: <RouteBase>[
       ...$appRoutes,
       if (kDebugMode && session.status == SessionStatus.ready)
-        GoRoute(path: '/validation-lab', builder: (context, state) => const ValidationLabScreen()),
+        GoRoute(
+          name: 'validation-lab',
+          path: '/validation-lab',
+          builder: (context, state) => const ValidationLabScreen(),
+        ),
       if (kDebugMode && session.status == SessionStatus.ready)
         GoRoute(
+          name: 'outbox-lab',
           path: '/outbox-lab',
           builder: (context, state) => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
         ),
@@ -110,7 +116,7 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
   return switch (definition.screenId) {
     'workflow_step1' => GoRoute(
       path: definition.path,
-      name: definition.routeId,
+      name: dynamicRouteName(definition.routeId),
       builder: (context, state) {
         final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
         return _PageScopeHost(
@@ -121,7 +127,7 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
     ),
     'workflow_step2' => GoRoute(
       path: definition.path,
-      name: definition.routeId,
+      name: dynamicRouteName(definition.routeId),
       builder: (context, state) {
         final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
         return _PageScopeHost(
@@ -139,7 +145,7 @@ GoRoute _buildRegisteredRoute(RouteDefinition definition) {
     ),
     'inventory_review' => GoRoute(
       path: definition.path,
-      name: definition.routeId,
+      name: dynamicRouteName(definition.routeId),
       builder: (context, state) {
         final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
         return _PageScopeHost(

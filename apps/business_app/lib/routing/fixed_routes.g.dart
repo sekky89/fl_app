@@ -14,7 +14,7 @@ List<RouteBase> get $appRoutes => [
   $menuRoute,
 ];
 
-RouteBase get $splashRoute => GoRouteData.$route(path: '/splash', factory: $SplashRoute._fromState);
+RouteBase get $splashRoute => GoRouteData.$route(path: '/splash', name: 'splash', factory: $SplashRoute._fromState);
 
 mixin $SplashRoute on GoRouteData {
   static SplashRoute _fromState(GoRouterState state) => const SplashRoute();
@@ -35,7 +35,7 @@ mixin $SplashRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $loginRoute => GoRouteData.$route(path: '/login', factory: $LoginRoute._fromState);
+RouteBase get $loginRoute => GoRouteData.$route(path: '/login', name: 'login', factory: $LoginRoute._fromState);
 
 mixin $LoginRoute on GoRouteData {
   static LoginRoute _fromState(GoRouterState state) => const LoginRoute();
@@ -57,7 +57,7 @@ mixin $LoginRoute on GoRouteData {
 }
 
 RouteBase get $sessionLoadingRoute =>
-    GoRouteData.$route(path: '/session-loading', factory: $SessionLoadingRoute._fromState);
+    GoRouteData.$route(path: '/session-loading', name: 'session-loading', factory: $SessionLoadingRoute._fromState);
 
 mixin $SessionLoadingRoute on GoRouteData {
   static SessionLoadingRoute _fromState(GoRouterState state) => const SessionLoadingRoute();
@@ -78,8 +78,11 @@ mixin $SessionLoadingRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $configurationErrorRoute =>
-    GoRouteData.$route(path: '/configuration-error', factory: $ConfigurationErrorRoute._fromState);
+RouteBase get $configurationErrorRoute => GoRouteData.$route(
+  path: '/configuration-error',
+  name: 'configuration-error',
+  factory: $ConfigurationErrorRoute._fromState,
+);
 
 mixin $ConfigurationErrorRoute on GoRouteData {
   static ConfigurationErrorRoute _fromState(GoRouterState state) => const ConfigurationErrorRoute();
@@ -100,7 +103,7 @@ mixin $ConfigurationErrorRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $menuRoute => GoRouteData.$route(path: '/menu', factory: $MenuRoute._fromState);
+RouteBase get $menuRoute => GoRouteData.$route(path: '/menu', name: 'menu', factory: $MenuRoute._fromState);
 
 mixin $MenuRoute on GoRouteData {
   static MenuRoute _fromState(GoRouterState state) => const MenuRoute();

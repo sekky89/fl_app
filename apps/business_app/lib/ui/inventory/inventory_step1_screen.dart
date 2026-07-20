@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -51,13 +52,13 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
     final pageState = switch (state.phase) {
       InventoryPhase.initial || InventoryPhase.loadingShelves => AppPageLoading(
         semanticsLabel: l10n.inventorySelectShelfDescription,
-        automationId: FeedbackAutomationIds.loading.value,
+        automationId: FeedbackAutomationIds.loading,
       ),
       InventoryPhase.loadFailure => AppPageFailure(
         title: l10n.loadError,
         retryLabel: l10n.retry,
         onRetry: () => unawaited(ref.read(provider.notifier).loadShelves()),
-        automationId: FeedbackAutomationIds.error.value,
+        automationId: FeedbackAutomationIds.error,
       ),
       _ => AppPageReady(
         CustomScrollView(
@@ -113,7 +114,7 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
           if (!didPop) unawaited(_exitFlow());
         },
         child: AppPageFrame(
-          automationId: ScreenAutomationIds.inventoryList.value,
+          automationId: ScreenAutomationIds.inventoryList,
           title: Text(l10n.inventorySelectShelfTitle),
           leading: Semantics(
             identifier: InventoryAutomationIds.flowBack.value,

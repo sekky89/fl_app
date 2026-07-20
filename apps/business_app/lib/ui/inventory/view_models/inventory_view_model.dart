@@ -5,6 +5,7 @@ import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/ui/core/forms/typed_form_state.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -38,7 +39,9 @@ enum InventoryActionResult {
 enum InventoryQuantityErrorCode { required, invalidFormat, negative, serverRejected }
 
 @freezed
-abstract class InventoryQuantityFieldState with _$InventoryQuantityFieldState {
+abstract class InventoryQuantityFieldState
+    with _$InventoryQuantityFieldState
+    implements TypedFormFieldState<int?, InventoryQuantityErrorCode> {
   const factory InventoryQuantityFieldState({
     required String productId,
     required String rawValue,
@@ -49,7 +52,7 @@ abstract class InventoryQuantityFieldState with _$InventoryQuantityFieldState {
 }
 
 @freezed
-abstract class InventoryState with _$InventoryState {
+abstract class InventoryState with _$InventoryState implements TypedFormState {
   const InventoryState._();
 
   const factory InventoryState({
@@ -88,8 +91,14 @@ abstract class InventoryState with _$InventoryState {
     );
   }
 
+  @override
   bool get isDirty => quantityFields.any((field) => field.isDirty);
-  bool get isValid => phase != InventoryPhase.submitting && quantityFields.every((field) => field.errorCode == null);
+
+  @override
+  bool get isValid => quantityFields.every((field) => field.errorCode == null);
+
+  @override
+  bool get isSubmitting => phase == InventoryPhase.submitting;
 
   InventoryQuantityErrorCode? _quantityErrorFor(InventoryCountLine line, String rawValue, int? parsedValue) {
     if (submissionFieldErrors.any(

@@ -5,13 +5,17 @@ import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart
 /// Adapts the sync coordinator and repository without deciding how either is
 /// constructed or persisted.
 final class CoordinatorOutboxSessionSyncService implements OutboxSessionSyncService {
-  CoordinatorOutboxSessionSyncService(this._coordinator, this._repository);
+  CoordinatorOutboxSessionSyncService(this._coordinator, this._repository, {this.verifyIntegrity});
 
   final OutboxSyncCoordinator _coordinator;
   final OutboxRepository _repository;
+  final Future<void> Function()? verifyIntegrity;
 
   @override
-  Future<OutboxSessionSyncSummary> start() async => _toSessionSummary(await _coordinator.start());
+  Future<OutboxSessionSyncSummary> start() async {
+    await verifyIntegrity?.call();
+    return _toSessionSummary(await _coordinator.start());
+  }
 
   @override
   Future<OutboxSessionSyncSummary> processDue() async => _toSessionSummary(await _coordinator.processDue());

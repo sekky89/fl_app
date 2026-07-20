@@ -154,39 +154,3 @@ final class AppPerformanceLoggerProvider
 }
 
 String _$appPerformanceLoggerHash() => r'0f0a8e07edae567dd3c3e7153bedc4e0a3f04219';
-
-@ProviderFor(appIsolateRunner)
-final appIsolateRunnerProvider = AppIsolateRunnerProvider._();
-
-final class AppIsolateRunnerProvider extends $FunctionalProvider<AppIsolateRunner, AppIsolateRunner, AppIsolateRunner>
-    with $Provider<AppIsolateRunner> {
-  AppIsolateRunnerProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'appIsolateRunnerProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$appIsolateRunnerHash();
-
-  @$internal
-  @override
-  $ProviderElement<AppIsolateRunner> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
-
-  @override
-  AppIsolateRunner create(Ref ref) {
-    return appIsolateRunner(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(AppIsolateRunner value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AppIsolateRunner>(value));
-  }
-}
-
-String _$appIsolateRunnerHash() => r'189250fee67df0c97f56768ce911fe1e8e4d9a19';

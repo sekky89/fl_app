@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../foundations/app_tokens.dart';
-import 'app_loading_indicator.dart';
+import '../automation/automation_id.dart';
 
 enum AppButtonVariant { primary, secondary, destructive }
 
@@ -21,7 +21,7 @@ class AppButton extends StatelessWidget {
     super.key,
   });
 
-  final String automationId;
+  final AutomationId automationId;
   final String label;
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
@@ -35,11 +35,10 @@ class AppButton extends StatelessWidget {
     final child = AnimatedSwitcher(
       duration: const Duration(milliseconds: 150),
       child: isLoading
-          ? AppLoadingIndicator(
-              key: const ValueKey<String>('loading'),
-              automationId: '$automationId.loading',
-              semanticsLabel: label,
-              size: 20,
+          ? const SizedBox.square(
+              key: ValueKey<String>('loading'),
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
             )
           : Row(
               key: const ValueKey<String>('label'),
@@ -76,8 +75,8 @@ class AppButton extends StatelessWidget {
     };
 
     return Semantics(
-      key: ValueKey<String>(automationId),
-      identifier: automationId,
+      key: ValueKey<String>(automationId.value),
+      identifier: automationId.value,
       label: label,
       value: isLoading ? 'loading' : (effectiveOnPressed == null ? 'disabled' : 'idle'),
       button: true,

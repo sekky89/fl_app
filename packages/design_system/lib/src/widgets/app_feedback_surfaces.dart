@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
-void showAppSnackbar({required BuildContext context, required String automationId, required String message}) {
+import '../automation/automation_id.dart';
+
+void showAppSnackbar({required BuildContext context, required AutomationId automationId, required String message}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Semantics(
-        key: ValueKey<String>(automationId),
-        identifier: automationId,
+        key: ValueKey<String>(automationId.value),
+        identifier: automationId.value,
         liveRegion: true,
         child: Text(message),
       ),
@@ -15,7 +17,7 @@ void showAppSnackbar({required BuildContext context, required String automationI
 
 Future<T?> showAppBottomSheet<T>({
   required BuildContext context,
-  required String automationId,
+  required AutomationId automationId,
   required WidgetBuilder builder,
   bool isScrollControlled = false,
   bool useSafeArea = true,
@@ -24,8 +26,8 @@ Future<T?> showAppBottomSheet<T>({
   isScrollControlled: isScrollControlled,
   useSafeArea: useSafeArea,
   builder: (context) => Semantics(
-    key: ValueKey<String>(automationId),
-    identifier: automationId,
+    key: ValueKey<String>(automationId.value),
+    identifier: automationId.value,
     container: true,
     explicitChildNodes: true,
     child: builder(context),

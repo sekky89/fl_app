@@ -1,3 +1,4 @@
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -20,16 +21,16 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
+    await tester.tap(find.byKey(ValueKey<String>(LoginAutomationIds.submit.value)));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier('session.configuration_error'), findsOneWidget);
-    expect(find.bySemanticsIdentifier('screen.menu'), findsNothing);
-    expect(find.bySemanticsIdentifier('session.configuration_error.logout'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(LoginAutomationIds.error.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsNothing);
+    expect(find.bySemanticsIdentifier(LoginAutomationIds.configurationLogout.value), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey<String>('session.configuration_error.action')));
+    await tester.tap(find.byKey(ValueKey<String>(FeedbackAutomationIds.errorRetry.value)));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier('screen.menu'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
     expect(repository.loadCount, 2);
   });
 
@@ -44,12 +45,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
+    await tester.tap(find.byKey(ValueKey<String>(LoginAutomationIds.submit.value)));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier('session.configuration_error.logout'));
+    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.configurationLogout.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier('screen.login'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
   });
 }
 

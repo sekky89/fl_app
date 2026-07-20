@@ -1,4 +1,5 @@
 import 'package:fl_app/app/providers/outbox_session_sync_adapter.dart';
+import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
@@ -66,15 +67,18 @@ OutboxRetryPolicyRegistry outboxRetryPolicies(Ref ref) => FixedOutboxRetryPolicy
 ]);
 
 OutboxSessionSyncService createOutboxSessionSyncService(Ref ref, String userId) {
-  final repository = ref.watch(outboxRepositoryHandleProvider).repository;
+  final handle = ref.watch(outboxRepositoryHandleProvider);
+  final repository = handle.repository;
   final coordinator = OutboxSyncCoordinator(
     userId: userId,
     repository: repository,
     sender: ref.watch(outboxSenderProvider),
     retryPolicies: ref.watch(outboxRetryPoliciesProvider),
     trigger: MergedOutboxSyncTrigger([ConnectivityOutboxSyncTrigger(), AppLifecycleOutboxSyncTrigger()]),
+    logger: ref.watch(appLoggerProvider),
+    performanceLogger: ref.watch(appPerformanceLoggerProvider),
   );
-  return CoordinatorOutboxSessionSyncService(coordinator, repository);
+  return CoordinatorOutboxSessionSyncService(coordinator, repository, verifyIntegrity: handle.verifyIntegrity);
 }
 
 final class _OperationRoutingOutboxSender implements OutboxSender {

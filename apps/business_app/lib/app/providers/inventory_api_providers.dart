@@ -21,7 +21,11 @@ ApiClient? inventoryApiClient(Ref ref) {
   final source = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeDataSource));
   if (source == InventoryDataSource.fixture) return null;
   final baseUrl = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeApiBaseUrl));
-  final client = MeasuredApiClientFactory(diagnostics: ref.watch(developmentDioDiagnosticsProvider)).create(baseUrl);
+  final client = MeasuredApiClientFactory(
+    diagnostics: ref.watch(developmentDioDiagnosticsProvider),
+    logger: ref.watch(appLoggerProvider),
+    performanceLogger: ref.watch(appPerformanceLoggerProvider),
+  ).create(baseUrl);
   ref.onDispose(() => client.dio.close(force: true));
   return client;
 }

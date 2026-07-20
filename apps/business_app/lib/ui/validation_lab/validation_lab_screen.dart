@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/domain/validation/api_performance_probe.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -167,7 +168,7 @@ class ValidationLabScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.medium),
               AppButton(
-                automationId: ValidationLabAutomationIds.feedbackRun.value,
+                automationId: ValidationLabAutomationIds.feedbackRun,
                 label: l10n.validationLabFeedbackRun,
                 onPressed: feedbackProbe.phase == FeedbackProbePhase.running
                     ? null
@@ -257,7 +258,7 @@ class ValidationLabScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.medium),
               AppButton(
-                automationId: ValidationLabAutomationIds.apiRun.value,
+                automationId: ValidationLabAutomationIds.apiRun,
                 label: l10n.validationLabApiRun,
                 onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
                     ? null

@@ -2,6 +2,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_automation_ids.dart';
+
 void main() {
   Widget buildSubject(Widget child, {double textScaleFactor = 1}) {
     return MaterialApp(
@@ -17,7 +19,7 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         const AppStateCard(
-          automationId: 'result-state',
+          automationId: TestAutomationIds.state,
           variant: AppStateCardVariant.empty,
           title: 'No results',
           message: 'Change the filter and try again.',
@@ -25,8 +27,8 @@ void main() {
       ),
     );
 
-    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('result-state')));
-    expect(semantics.identifier, 'result-state');
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.state.value)));
+    expect(semantics.identifier, TestAutomationIds.state.value);
     expect(semantics.value, 'empty');
     expect(find.text('No results'), findsOneWidget);
   });
@@ -36,20 +38,21 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         AppStateCard(
-          automationId: 'load-state',
+          automationId: TestAutomationIds.state,
           variant: AppStateCardVariant.error,
           title: 'Could not load',
           message: 'Check the connection and try again.',
           actionLabel: 'Retry',
+          actionAutomationId: TestAutomationIds.stateAction,
           onAction: () => retries += 1,
         ),
       ),
     );
 
-    final semantics = tester.getSemantics(find.byKey(const ValueKey<String>('load-state')));
-    expect(semantics.identifier, 'load-state');
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.state.value)));
+    expect(semantics.identifier, TestAutomationIds.state.value);
     expect(semantics.value, 'error');
-    expect(find.byKey(const ValueKey<String>('load-state.action')), findsOneWidget);
+    expect(find.byKey(ValueKey<String>(TestAutomationIds.stateAction.value)), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
     expect(retries, 1);
@@ -62,7 +65,7 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         const AppStateCard(
-          automationId: 'large-text-state',
+          automationId: TestAutomationIds.state,
           variant: AppStateCardVariant.error,
           title: 'The requested information could not be loaded',
           message: 'Check the network connection, then return here and try this operation one more time.',

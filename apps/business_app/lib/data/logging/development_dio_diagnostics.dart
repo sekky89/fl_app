@@ -33,12 +33,18 @@ class DevelopmentDioDiagnostics {
   final _HttpLifecycleTimingInterceptor _timing;
   final TalkerDioLogger _logger;
 
-  void attachTo(Dio dio, {int contentLengthIsolateThreshold = 50 * 1024}) {
+  void attachTo(
+    Dio dio, {
+    int contentLengthIsolateThreshold = 50 * 1024,
+    Transformer? responseTransformer,
+    bool emitResponsePerformanceTrace = true,
+  }) {
     if (dio.transformer is! ResponseBodyByteCountingTransformer) {
       dio.transformer = ResponseBodyByteCountingTransformer(
-        FusedTransformer(contentLengthIsolateThreshold: contentLengthIsolateThreshold),
+        responseTransformer ?? FusedTransformer(contentLengthIsolateThreshold: contentLengthIsolateThreshold),
         _talker,
         isolateThresholdBytes: contentLengthIsolateThreshold,
+        emitPerformanceTrace: emitResponsePerformanceTrace,
       );
     }
     if (!dio.interceptors.any((interceptor) => identical(interceptor, _timing))) {
@@ -52,7 +58,12 @@ class DevelopmentDioDiagnostics {
 }
 
 class ResponseBodyByteCountingTransformer extends Transformer {
-  ResponseBodyByteCountingTransformer(this._delegate, this._talker, {required this.isolateThresholdBytes});
+  ResponseBodyByteCountingTransformer(
+    this._delegate,
+    this._talker, {
+    required this.isolateThresholdBytes,
+    this.emitPerformanceTrace = true,
+  });
 
   static const responseBodyBytesExtraKey = 'app.responseBodyBytes';
   static const responseTransformInputBytesExtraKey = 'app.responseTransformInputBytes';
@@ -67,6 +78,7 @@ class ResponseBodyByteCountingTransformer extends Transformer {
   final Transformer _delegate;
   final Talker _talker;
   final int isolateThresholdBytes;
+  final bool emitPerformanceTrace;
 
   @override
   Future<String> transformRequest(RequestOptions options) async {
@@ -92,7 +104,7 @@ class ResponseBodyByteCountingTransformer extends Transformer {
     int? firstByteMicroseconds;
     int? lastByteMicroseconds;
     final stopwatch = Stopwatch()..start();
-    final timelineTask = TimelineTask()..start('http.response.transform');
+    final timelineTask = emitPerformanceTrace ? (TimelineTask()..start('http.response.transform')) : null;
     responseBody.stream = responseBody.stream.map((chunk) {
       firstByteMicroseconds ??= stopwatch.elapsedMicroseconds;
       responseBodyBytes += chunk.length;
@@ -104,7 +116,7 @@ class ResponseBodyByteCountingTransformer extends Transformer {
       return await _delegate.transformResponse(options, responseBody);
     } finally {
       stopwatch.stop();
-      timelineTask.finish(
+      timelineTask?.finish(
         arguments: {
           'elapsedMs': stopwatch.elapsedMicroseconds / 1000,
           'responseBodyBytes': responseBodyBytes,
@@ -119,11 +131,13 @@ class ResponseBodyByteCountingTransformer extends Transformer {
       options.extra[responseTransformMicrosecondsExtraKey] = stopwatch.elapsedMicroseconds;
       options.extra[responseFirstByteMicrosecondsExtraKey] = firstByteMicroseconds;
       options.extra[responseLastByteMicrosecondsExtraKey] = lastByteMicroseconds;
-      _talker.debug(
-        'performance.http.response.transform elapsedMs=${stopwatch.elapsedMicroseconds / 1000} '
-        'bytes=$responseBodyBytes transformInputBytes=$transformInputBytes '
-        'backgroundIsolateExpected=$backgroundIsolateExpected isolateThresholdBytes=$isolateThresholdBytes',
-      );
+      if (emitPerformanceTrace) {
+        _talker.debug(
+          'performance.http.response.transform elapsedMs=${stopwatch.elapsedMicroseconds / 1000} '
+          'bytes=$responseBodyBytes transformInputBytes=$transformInputBytes '
+          'backgroundIsolateExpected=$backgroundIsolateExpected isolateThresholdBytes=$isolateThresholdBytes',
+        );
+      }
     }
   }
 }

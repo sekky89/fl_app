@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 
 part 'fixed_routes.g.dart';
 
-@TypedGoRoute<SplashRoute>(path: '/splash')
+@TypedGoRoute<SplashRoute>(path: '/splash', name: 'splash')
 final class SplashRoute extends GoRouteData with $SplashRoute {
   const SplashRoute();
 
@@ -16,7 +16,7 @@ final class SplashRoute extends GoRouteData with $SplashRoute {
   Widget build(BuildContext context, GoRouterState state) => const StartupSessionHost();
 }
 
-@TypedGoRoute<LoginRoute>(path: '/login')
+@TypedGoRoute<LoginRoute>(path: '/login', name: 'login')
 final class LoginRoute extends GoRouteData with $LoginRoute {
   const LoginRoute();
 
@@ -24,7 +24,7 @@ final class LoginRoute extends GoRouteData with $LoginRoute {
   Widget build(BuildContext context, GoRouterState state) => const LoginScreen();
 }
 
-@TypedGoRoute<SessionLoadingRoute>(path: '/session-loading')
+@TypedGoRoute<SessionLoadingRoute>(path: '/session-loading', name: 'session-loading')
 final class SessionLoadingRoute extends GoRouteData with $SessionLoadingRoute {
   const SessionLoadingRoute();
 
@@ -32,7 +32,7 @@ final class SessionLoadingRoute extends GoRouteData with $SessionLoadingRoute {
   Widget build(BuildContext context, GoRouterState state) => const SessionLoadingScreen();
 }
 
-@TypedGoRoute<ConfigurationErrorRoute>(path: '/configuration-error')
+@TypedGoRoute<ConfigurationErrorRoute>(path: '/configuration-error', name: 'configuration-error')
 final class ConfigurationErrorRoute extends GoRouteData with $ConfigurationErrorRoute {
   const ConfigurationErrorRoute();
 
@@ -40,7 +40,7 @@ final class ConfigurationErrorRoute extends GoRouteData with $ConfigurationError
   Widget build(BuildContext context, GoRouterState state) => const ConfigurationErrorScreen();
 }
 
-@TypedGoRoute<MenuRoute>(path: '/menu')
+@TypedGoRoute<MenuRoute>(path: '/menu', name: 'menu')
 final class MenuRoute extends GoRouteData with $MenuRoute {
   const MenuRoute();
 

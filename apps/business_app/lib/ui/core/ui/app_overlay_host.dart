@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +42,8 @@ class _AppOverlayHostState extends ConsumerState<AppOverlayHost> with WidgetsBin
         widget.child,
         if (effect != null)
           AppBlockingOverlay(
-            automationId: OverlayAutomationIds.global.value,
+            automationId: OverlayAutomationIds.global,
+            primaryActionAutomationId: OverlayAutomationIds.primary,
             title: _title(AppLocalizations.of(context), effect.kind),
             message: _message(AppLocalizations.of(context), effect.kind),
             primaryActionLabel: AppLocalizations.of(context).acknowledge,

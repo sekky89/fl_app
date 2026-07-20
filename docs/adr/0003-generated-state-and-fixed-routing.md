@@ -37,3 +37,8 @@ generatorによる型安全性、family／auto-disposeの既定、copyWith／値
 - architecture validatorのfixture testで手書きProvider、未生成ViewModel／State、生成part欠落を検出する。
 - build_runner実行前後の生成物を比較し、差分が生じた場合はquality gateを失敗させる。
 - provider lifecycle、typed fixed route、動的業務routeのcontract testを継続する。
+
+## 再評価条件
+
+- generatorの保守停止、生成時間、Dart／Flutter互換性が継続開発のblockerになった場合。
+- 固定routeとLogin session由来routeの境界自体を変更する要件が生じた場合。
