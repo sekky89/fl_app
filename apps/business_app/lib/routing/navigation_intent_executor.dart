@@ -28,8 +28,13 @@ class NavigationIntentExecutor extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      UiEffectListener<NavigationIntent>(effect: intent, onEffect: _execute, onConsumed: onConsumed, child: child);
+  Widget build(BuildContext context) => UiEffectListener<NavigationIntent>(
+    effect: intent,
+    onEffect: _execute,
+    onConsumed: onConsumed,
+    consumption: UiEffectConsumption.beforeHandling,
+    child: child,
+  );
 
   Future<void> _execute(BuildContext context, NavigationIntent intent) async {
     try {
@@ -79,6 +84,7 @@ class NavigationIntentExecutor extends StatelessWidget {
           await context.push(switch (intent.target) {
             DebugNavigationTarget.validationLab => '/validation-lab',
             DebugNavigationTarget.outboxLab => '/outbox-lab',
+            DebugNavigationTarget.largeListLab => '/large-list-lab',
           });
       }
     } catch (error, stackTrace) {

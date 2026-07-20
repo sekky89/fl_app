@@ -207,6 +207,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationLabTitle => 'Validation Lab';
 
   @override
+  String get largeListLabTitle => 'Large list lab';
+
+  @override
+  String get largeListLabDescription =>
+      'Load and scroll deterministic datasets of up to 100,000 records without building every row.';
+
+  @override
+  String get largeListLabLoad => 'Load selected size';
+
+  @override
+  String get largeListLabJumpToEnd => 'Jump to last record';
+
+  @override
+  String get largeListLabIdle => 'Select a size and load records';
+
+  @override
+  String get largeListLabLoading => 'Loading records';
+
+  @override
+  String get largeListLabReady => 'Records ready';
+
+  @override
+  String get largeListLabEndReached => 'Last record reached';
+
+  @override
+  String get largeListLabEndNotReached => 'Last record not reached';
+
+  @override
   String get validationLabDescription =>
       'Choose deterministic fixtures for the next login session. The active business flow will not change.';
 
@@ -405,6 +433,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get outboxActionError => 'The outbox operation could not be completed.';
+
+  @override
+  String get outboxRecoveryTitle => 'Unsent data recovery';
+
+  @override
+  String get outboxRecoveryChecking => 'Checking unsent data';
+
+  @override
+  String get outboxRecoveryResetting => 'Quarantining damaged data and rebuilding storage';
+
+  @override
+  String get outboxRecoveryCorruptTitle => 'Unsent data could not be read';
+
+  @override
+  String get outboxRecoveryCorruptMessage =>
+      'The unsent data on this device may be damaged. If retry does not recover it, you can quarantine the data and start with an empty send queue.';
+
+  @override
+  String get outboxRecoveryUnavailableTitle => 'Unsent data could not be checked';
+
+  @override
+  String get outboxRecoveryUnavailableMessage =>
+      'Device storage is temporarily unavailable. Retry later without discarding the data.';
+
+  @override
+  String get outboxRecoveryResetFailedTitle => 'Unsent data could not be rebuilt';
+
+  @override
+  String get outboxRecoveryResetFailedMessage =>
+      'The damaged data was not deleted automatically. Retry or check the device storage.';
+
+  @override
+  String get outboxRecoveryReset => 'Quarantine unsent data and rebuild';
+
+  @override
+  String get outboxRecoveryResetDialogTitle => 'Discard unsent data?';
+
+  @override
+  String get outboxRecoveryResetDialogMessage =>
+      'Continuing makes the unsent updates on this device unavailable for sending. Damaged files remain quarantined on the device for investigation and are never deleted or sent automatically.';
+
+  @override
+  String get outboxRecoveryResetConfirm => 'Discard and rebuild';
 
   @override
   String get acknowledge => 'OK';

@@ -495,7 +495,7 @@ Native Launch Screen（flutter_native_splash）
 - logout／ユーザー切替を続行する場合は、そのユーザーの未送信キューとユーザー固有 cache を削除してから Login session scope と認証情報を破棄する。未送信データを別ユーザーへ引き継がず、次回ログインまで暗黙に保持しない。
 - outbox を保存する SQLite DB は iCloud Backup／Android Auto Backup の対象外とし、端末移行や再インストール後に古い更新要求を復元・再送しない。各 platform のバックアップ除外設定が有効であることを release build で確認する。
 - outbox の件数／容量上限は通常利用では到達しない十分に大きな値とし、異常な増加や端末容量の圧迫を防ぐ安全弁として設定する。上限到達時に新しい操作を無言で破棄せず、追加失敗を状態確認 interface と UI から識別可能にする。
-- DB の schema migration、保存期間、具体的な容量上限、暗号化を別途定義する。outbox DB は起動時または復旧導線へ入る前に SQLite の integrity check で健全性を確認し、破損を検出した場合は必須 DB の初期化失敗として fail closed にする。未送信更新を失うため自動削除／自動再作成はせず、再試行可能なエラーと未送信データを失う可能性を表示する。利用者が破棄を明示確認した場合だけ DB と WAL／SHM を backup 対象外領域内へ隔離し、新規 DB を作成する。隔離 DB は自動 replay せず、payload を telemetry へ送信しない。修復または調査が不要と判断できた隔離物の保存期間と削除条件は運用要件とともに別途定義する。
+- DB の schema migration、保存期間、具体的な容量上限、暗号化を別途定義する。outbox DB は起動時または復旧導線へ入る前に SQLite の integrity check で健全性を確認し、破損を検出した場合は必須 DB の初期化失敗として fail closed にする。未送信更新を失うため自動削除／自動再作成はせず、再試行可能なエラーと未送信データを失う可能性を表示する。利用者が破棄を明示確認した場合だけ DB と WAL／SHM を backup 対象外領域内へ隔離し、新規 DB を作成する。隔離 DB は自動 replay せず、payload を telemetry へ送信しない。初期運用では隔離物を期間によって自動削除せず、アプリのuninstallまたは将来追加するsupport主導の明示削除だけを削除条件とする。保存上限やsupport回収手順を導入する場合は、未送信データの機密区分と利用者同意を再確認して別途定義する。
 - OTA patch、Store release、rollback のいずれでも読み書き可能な期間を考慮し、不可逆な schema migration を安易に配信しない。
 
 ## オフライン対応
@@ -564,6 +564,7 @@ Native Launch Screen（flutter_native_splash）
 ## iOS 依存管理
 
 - Swift Package Manager を標準とする。
+- 現在の最低対応バージョンはiOS 15.0とする。採用中のAuth0／Firebase SPM productが要求する最低値を下回らないよう、Xcode project、全Flavorのbuild configuration、Flutter xcconfigを一致させる。
 - SPM 非対応の Flutter plugin を採用する場合のみ CocoaPods の利用を個別に検討する。
 - 新規 plugin の選定時に、SPM 対応、最低 iOS バージョン、Privacy Manifest、ライセンスを確認する。
 

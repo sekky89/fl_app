@@ -56,7 +56,7 @@ abstract class ResetToSessionRootNavigationIntent extends NavigationIntent with 
   const factory ResetToSessionRootNavigationIntent({required UiEffectId id}) = _ResetToSessionRootNavigationIntent;
 }
 
-enum DebugNavigationTarget { validationLab, outboxLab }
+enum DebugNavigationTarget { validationLab, outboxLab, largeListLab }
 
 @freezed
 abstract class OpenDebugRouteNavigationIntent extends NavigationIntent with _$OpenDebugRouteNavigationIntent {

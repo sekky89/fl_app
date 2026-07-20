@@ -145,7 +145,7 @@ final class OutboxSessionSyncViewModelProvider
   }
 }
 
-String _$outboxSessionSyncViewModelHash() => r'271814b65dc4db121b394742d428bbc8afa876c9';
+String _$outboxSessionSyncViewModelHash() => r'cd3e9f048d28350f18abc3a9e1f58daa3152d5d1';
 
 /// Owns synchronization for exactly one authenticated login session.
 

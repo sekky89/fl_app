@@ -283,7 +283,7 @@ as bool,
 /// @nodoc
 mixin _$InventoryState {
 
- FlowInstanceId get flowId; InventoryPhase get phase; List<InventoryShelf> get shelves; InventoryShelf? get selectedShelf; List<InventoryCountLine> get lines; Set<String> get appliedScanEventIds; List<InventoryValidationIssue> get validationIssues; List<InventorySubmissionFieldError> get submissionFieldErrors; Map<String, int?> get baselineQuantities; Map<String, String> get quantityInputValues; InventorySubmissionFailureKind? get submissionFailureKind; InventorySubmissionReceipt? get receipt; String? get queuedOperationId;
+ FlowInstanceId get flowId; InventoryPhase get phase; List<InventoryShelf> get shelves; InventoryShelf? get selectedShelf; List<InventoryCountLine> get lines; Set<String> get appliedScanEventIds; List<InventoryValidationIssue> get validationIssues; List<InventorySubmissionFieldError> get submissionFieldErrors; Map<String, int?> get baselineQuantities; Map<String, String> get quantityInputValues; InventorySubmissionFailureKind? get submissionFailureKind; InventorySubmissionReceipt? get receipt; String? get queuedOperationId; NavigationIntent? get submissionNavigationIntent;
 /// Create a copy of InventoryState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -294,16 +294,16 @@ $InventoryStateCopyWith<InventoryState> get copyWith => _$InventoryStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryState&&(identical(other.flowId, flowId) || other.flowId == flowId)&&(identical(other.phase, phase) || other.phase == phase)&&const DeepCollectionEquality().equals(other.shelves, shelves)&&(identical(other.selectedShelf, selectedShelf) || other.selectedShelf == selectedShelf)&&const DeepCollectionEquality().equals(other.lines, lines)&&const DeepCollectionEquality().equals(other.appliedScanEventIds, appliedScanEventIds)&&const DeepCollectionEquality().equals(other.validationIssues, validationIssues)&&const DeepCollectionEquality().equals(other.submissionFieldErrors, submissionFieldErrors)&&const DeepCollectionEquality().equals(other.baselineQuantities, baselineQuantities)&&const DeepCollectionEquality().equals(other.quantityInputValues, quantityInputValues)&&(identical(other.submissionFailureKind, submissionFailureKind) || other.submissionFailureKind == submissionFailureKind)&&(identical(other.receipt, receipt) || other.receipt == receipt)&&(identical(other.queuedOperationId, queuedOperationId) || other.queuedOperationId == queuedOperationId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryState&&(identical(other.flowId, flowId) || other.flowId == flowId)&&(identical(other.phase, phase) || other.phase == phase)&&const DeepCollectionEquality().equals(other.shelves, shelves)&&(identical(other.selectedShelf, selectedShelf) || other.selectedShelf == selectedShelf)&&const DeepCollectionEquality().equals(other.lines, lines)&&const DeepCollectionEquality().equals(other.appliedScanEventIds, appliedScanEventIds)&&const DeepCollectionEquality().equals(other.validationIssues, validationIssues)&&const DeepCollectionEquality().equals(other.submissionFieldErrors, submissionFieldErrors)&&const DeepCollectionEquality().equals(other.baselineQuantities, baselineQuantities)&&const DeepCollectionEquality().equals(other.quantityInputValues, quantityInputValues)&&(identical(other.submissionFailureKind, submissionFailureKind) || other.submissionFailureKind == submissionFailureKind)&&(identical(other.receipt, receipt) || other.receipt == receipt)&&(identical(other.queuedOperationId, queuedOperationId) || other.queuedOperationId == queuedOperationId)&&(identical(other.submissionNavigationIntent, submissionNavigationIntent) || other.submissionNavigationIntent == submissionNavigationIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,flowId,phase,const DeepCollectionEquality().hash(shelves),selectedShelf,const DeepCollectionEquality().hash(lines),const DeepCollectionEquality().hash(appliedScanEventIds),const DeepCollectionEquality().hash(validationIssues),const DeepCollectionEquality().hash(submissionFieldErrors),const DeepCollectionEquality().hash(baselineQuantities),const DeepCollectionEquality().hash(quantityInputValues),submissionFailureKind,receipt,queuedOperationId);
+int get hashCode => Object.hash(runtimeType,flowId,phase,const DeepCollectionEquality().hash(shelves),selectedShelf,const DeepCollectionEquality().hash(lines),const DeepCollectionEquality().hash(appliedScanEventIds),const DeepCollectionEquality().hash(validationIssues),const DeepCollectionEquality().hash(submissionFieldErrors),const DeepCollectionEquality().hash(baselineQuantities),const DeepCollectionEquality().hash(quantityInputValues),submissionFailureKind,receipt,queuedOperationId,submissionNavigationIntent);
 
 @override
 String toString() {
-  return 'InventoryState(flowId: $flowId, phase: $phase, shelves: $shelves, selectedShelf: $selectedShelf, lines: $lines, appliedScanEventIds: $appliedScanEventIds, validationIssues: $validationIssues, submissionFieldErrors: $submissionFieldErrors, baselineQuantities: $baselineQuantities, quantityInputValues: $quantityInputValues, submissionFailureKind: $submissionFailureKind, receipt: $receipt, queuedOperationId: $queuedOperationId)';
+  return 'InventoryState(flowId: $flowId, phase: $phase, shelves: $shelves, selectedShelf: $selectedShelf, lines: $lines, appliedScanEventIds: $appliedScanEventIds, validationIssues: $validationIssues, submissionFieldErrors: $submissionFieldErrors, baselineQuantities: $baselineQuantities, quantityInputValues: $quantityInputValues, submissionFailureKind: $submissionFailureKind, receipt: $receipt, queuedOperationId: $queuedOperationId, submissionNavigationIntent: $submissionNavigationIntent)';
 }
 
 
@@ -314,7 +314,7 @@ abstract mixin class $InventoryStateCopyWith<$Res>  {
   factory $InventoryStateCopyWith(InventoryState value, $Res Function(InventoryState) _then) = _$InventoryStateCopyWithImpl;
 @useResult
 $Res call({
- FlowInstanceId flowId, InventoryPhase phase, List<InventoryShelf> shelves, InventoryShelf? selectedShelf, List<InventoryCountLine> lines, Set<String> appliedScanEventIds, List<InventoryValidationIssue> validationIssues, List<InventorySubmissionFieldError> submissionFieldErrors, Map<String, int?> baselineQuantities, Map<String, String> quantityInputValues, InventorySubmissionFailureKind? submissionFailureKind, InventorySubmissionReceipt? receipt, String? queuedOperationId
+ FlowInstanceId flowId, InventoryPhase phase, List<InventoryShelf> shelves, InventoryShelf? selectedShelf, List<InventoryCountLine> lines, Set<String> appliedScanEventIds, List<InventoryValidationIssue> validationIssues, List<InventorySubmissionFieldError> submissionFieldErrors, Map<String, int?> baselineQuantities, Map<String, String> quantityInputValues, InventorySubmissionFailureKind? submissionFailureKind, InventorySubmissionReceipt? receipt, String? queuedOperationId, NavigationIntent? submissionNavigationIntent
 });
 
 
@@ -331,7 +331,7 @@ class _$InventoryStateCopyWithImpl<$Res>
 
 /// Create a copy of InventoryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? flowId = null,Object? phase = null,Object? shelves = null,Object? selectedShelf = freezed,Object? lines = null,Object? appliedScanEventIds = null,Object? validationIssues = null,Object? submissionFieldErrors = null,Object? baselineQuantities = null,Object? quantityInputValues = null,Object? submissionFailureKind = freezed,Object? receipt = freezed,Object? queuedOperationId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? flowId = null,Object? phase = null,Object? shelves = null,Object? selectedShelf = freezed,Object? lines = null,Object? appliedScanEventIds = null,Object? validationIssues = null,Object? submissionFieldErrors = null,Object? baselineQuantities = null,Object? quantityInputValues = null,Object? submissionFailureKind = freezed,Object? receipt = freezed,Object? queuedOperationId = freezed,Object? submissionNavigationIntent = freezed,}) {
   return _then(_self.copyWith(
 flowId: null == flowId ? _self.flowId : flowId // ignore: cast_nullable_to_non_nullable
 as FlowInstanceId,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
@@ -346,7 +346,8 @@ as Map<String, int?>,quantityInputValues: null == quantityInputValues ? _self.qu
 as Map<String, String>,submissionFailureKind: freezed == submissionFailureKind ? _self.submissionFailureKind : submissionFailureKind // ignore: cast_nullable_to_non_nullable
 as InventorySubmissionFailureKind?,receipt: freezed == receipt ? _self.receipt : receipt // ignore: cast_nullable_to_non_nullable
 as InventorySubmissionReceipt?,queuedOperationId: freezed == queuedOperationId ? _self.queuedOperationId : queuedOperationId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,submissionNavigationIntent: freezed == submissionNavigationIntent ? _self.submissionNavigationIntent : submissionNavigationIntent // ignore: cast_nullable_to_non_nullable
+as NavigationIntent?,
   ));
 }
 
@@ -431,10 +432,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( FlowInstanceId flowId,  InventoryPhase phase,  List<InventoryShelf> shelves,  InventoryShelf? selectedShelf,  List<InventoryCountLine> lines,  Set<String> appliedScanEventIds,  List<InventoryValidationIssue> validationIssues,  List<InventorySubmissionFieldError> submissionFieldErrors,  Map<String, int?> baselineQuantities,  Map<String, String> quantityInputValues,  InventorySubmissionFailureKind? submissionFailureKind,  InventorySubmissionReceipt? receipt,  String? queuedOperationId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( FlowInstanceId flowId,  InventoryPhase phase,  List<InventoryShelf> shelves,  InventoryShelf? selectedShelf,  List<InventoryCountLine> lines,  Set<String> appliedScanEventIds,  List<InventoryValidationIssue> validationIssues,  List<InventorySubmissionFieldError> submissionFieldErrors,  Map<String, int?> baselineQuantities,  Map<String, String> quantityInputValues,  InventorySubmissionFailureKind? submissionFailureKind,  InventorySubmissionReceipt? receipt,  String? queuedOperationId,  NavigationIntent? submissionNavigationIntent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventoryState() when $default != null:
-return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that.lines,_that.appliedScanEventIds,_that.validationIssues,_that.submissionFieldErrors,_that.baselineQuantities,_that.quantityInputValues,_that.submissionFailureKind,_that.receipt,_that.queuedOperationId);case _:
+return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that.lines,_that.appliedScanEventIds,_that.validationIssues,_that.submissionFieldErrors,_that.baselineQuantities,_that.quantityInputValues,_that.submissionFailureKind,_that.receipt,_that.queuedOperationId,_that.submissionNavigationIntent);case _:
   return orElse();
 
 }
@@ -452,10 +453,10 @@ return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( FlowInstanceId flowId,  InventoryPhase phase,  List<InventoryShelf> shelves,  InventoryShelf? selectedShelf,  List<InventoryCountLine> lines,  Set<String> appliedScanEventIds,  List<InventoryValidationIssue> validationIssues,  List<InventorySubmissionFieldError> submissionFieldErrors,  Map<String, int?> baselineQuantities,  Map<String, String> quantityInputValues,  InventorySubmissionFailureKind? submissionFailureKind,  InventorySubmissionReceipt? receipt,  String? queuedOperationId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( FlowInstanceId flowId,  InventoryPhase phase,  List<InventoryShelf> shelves,  InventoryShelf? selectedShelf,  List<InventoryCountLine> lines,  Set<String> appliedScanEventIds,  List<InventoryValidationIssue> validationIssues,  List<InventorySubmissionFieldError> submissionFieldErrors,  Map<String, int?> baselineQuantities,  Map<String, String> quantityInputValues,  InventorySubmissionFailureKind? submissionFailureKind,  InventorySubmissionReceipt? receipt,  String? queuedOperationId,  NavigationIntent? submissionNavigationIntent)  $default,) {final _that = this;
 switch (_that) {
 case _InventoryState():
-return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that.lines,_that.appliedScanEventIds,_that.validationIssues,_that.submissionFieldErrors,_that.baselineQuantities,_that.quantityInputValues,_that.submissionFailureKind,_that.receipt,_that.queuedOperationId);case _:
+return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that.lines,_that.appliedScanEventIds,_that.validationIssues,_that.submissionFieldErrors,_that.baselineQuantities,_that.quantityInputValues,_that.submissionFailureKind,_that.receipt,_that.queuedOperationId,_that.submissionNavigationIntent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -472,10 +473,10 @@ return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( FlowInstanceId flowId,  InventoryPhase phase,  List<InventoryShelf> shelves,  InventoryShelf? selectedShelf,  List<InventoryCountLine> lines,  Set<String> appliedScanEventIds,  List<InventoryValidationIssue> validationIssues,  List<InventorySubmissionFieldError> submissionFieldErrors,  Map<String, int?> baselineQuantities,  Map<String, String> quantityInputValues,  InventorySubmissionFailureKind? submissionFailureKind,  InventorySubmissionReceipt? receipt,  String? queuedOperationId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( FlowInstanceId flowId,  InventoryPhase phase,  List<InventoryShelf> shelves,  InventoryShelf? selectedShelf,  List<InventoryCountLine> lines,  Set<String> appliedScanEventIds,  List<InventoryValidationIssue> validationIssues,  List<InventorySubmissionFieldError> submissionFieldErrors,  Map<String, int?> baselineQuantities,  Map<String, String> quantityInputValues,  InventorySubmissionFailureKind? submissionFailureKind,  InventorySubmissionReceipt? receipt,  String? queuedOperationId,  NavigationIntent? submissionNavigationIntent)?  $default,) {final _that = this;
 switch (_that) {
 case _InventoryState() when $default != null:
-return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that.lines,_that.appliedScanEventIds,_that.validationIssues,_that.submissionFieldErrors,_that.baselineQuantities,_that.quantityInputValues,_that.submissionFailureKind,_that.receipt,_that.queuedOperationId);case _:
+return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that.lines,_that.appliedScanEventIds,_that.validationIssues,_that.submissionFieldErrors,_that.baselineQuantities,_that.quantityInputValues,_that.submissionFailureKind,_that.receipt,_that.queuedOperationId,_that.submissionNavigationIntent);case _:
   return null;
 
 }
@@ -487,7 +488,7 @@ return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that
 
 
 class _InventoryState extends InventoryState {
-  const _InventoryState({required this.flowId, this.phase = InventoryPhase.initial, final  List<InventoryShelf> shelves = const [], this.selectedShelf, final  List<InventoryCountLine> lines = const [], final  Set<String> appliedScanEventIds = const {}, final  List<InventoryValidationIssue> validationIssues = const [], final  List<InventorySubmissionFieldError> submissionFieldErrors = const [], final  Map<String, int?> baselineQuantities = const {}, final  Map<String, String> quantityInputValues = const {}, this.submissionFailureKind, this.receipt, this.queuedOperationId}): _shelves = shelves,_lines = lines,_appliedScanEventIds = appliedScanEventIds,_validationIssues = validationIssues,_submissionFieldErrors = submissionFieldErrors,_baselineQuantities = baselineQuantities,_quantityInputValues = quantityInputValues,super._();
+  const _InventoryState({required this.flowId, this.phase = InventoryPhase.initial, final  List<InventoryShelf> shelves = const [], this.selectedShelf, final  List<InventoryCountLine> lines = const [], final  Set<String> appliedScanEventIds = const {}, final  List<InventoryValidationIssue> validationIssues = const [], final  List<InventorySubmissionFieldError> submissionFieldErrors = const [], final  Map<String, int?> baselineQuantities = const {}, final  Map<String, String> quantityInputValues = const {}, this.submissionFailureKind, this.receipt, this.queuedOperationId, this.submissionNavigationIntent}): _shelves = shelves,_lines = lines,_appliedScanEventIds = appliedScanEventIds,_validationIssues = validationIssues,_submissionFieldErrors = submissionFieldErrors,_baselineQuantities = baselineQuantities,_quantityInputValues = quantityInputValues,super._();
 
 
 @override final  FlowInstanceId flowId;
@@ -545,6 +546,7 @@ class _InventoryState extends InventoryState {
 @override final  InventorySubmissionFailureKind? submissionFailureKind;
 @override final  InventorySubmissionReceipt? receipt;
 @override final  String? queuedOperationId;
+@override final  NavigationIntent? submissionNavigationIntent;
 
 /// Create a copy of InventoryState
 /// with the given fields replaced by the non-null parameter values.
@@ -556,16 +558,16 @@ _$InventoryStateCopyWith<_InventoryState> get copyWith => __$InventoryStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryState&&(identical(other.flowId, flowId) || other.flowId == flowId)&&(identical(other.phase, phase) || other.phase == phase)&&const DeepCollectionEquality().equals(other._shelves, _shelves)&&(identical(other.selectedShelf, selectedShelf) || other.selectedShelf == selectedShelf)&&const DeepCollectionEquality().equals(other._lines, _lines)&&const DeepCollectionEquality().equals(other._appliedScanEventIds, _appliedScanEventIds)&&const DeepCollectionEquality().equals(other._validationIssues, _validationIssues)&&const DeepCollectionEquality().equals(other._submissionFieldErrors, _submissionFieldErrors)&&const DeepCollectionEquality().equals(other._baselineQuantities, _baselineQuantities)&&const DeepCollectionEquality().equals(other._quantityInputValues, _quantityInputValues)&&(identical(other.submissionFailureKind, submissionFailureKind) || other.submissionFailureKind == submissionFailureKind)&&(identical(other.receipt, receipt) || other.receipt == receipt)&&(identical(other.queuedOperationId, queuedOperationId) || other.queuedOperationId == queuedOperationId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryState&&(identical(other.flowId, flowId) || other.flowId == flowId)&&(identical(other.phase, phase) || other.phase == phase)&&const DeepCollectionEquality().equals(other._shelves, _shelves)&&(identical(other.selectedShelf, selectedShelf) || other.selectedShelf == selectedShelf)&&const DeepCollectionEquality().equals(other._lines, _lines)&&const DeepCollectionEquality().equals(other._appliedScanEventIds, _appliedScanEventIds)&&const DeepCollectionEquality().equals(other._validationIssues, _validationIssues)&&const DeepCollectionEquality().equals(other._submissionFieldErrors, _submissionFieldErrors)&&const DeepCollectionEquality().equals(other._baselineQuantities, _baselineQuantities)&&const DeepCollectionEquality().equals(other._quantityInputValues, _quantityInputValues)&&(identical(other.submissionFailureKind, submissionFailureKind) || other.submissionFailureKind == submissionFailureKind)&&(identical(other.receipt, receipt) || other.receipt == receipt)&&(identical(other.queuedOperationId, queuedOperationId) || other.queuedOperationId == queuedOperationId)&&(identical(other.submissionNavigationIntent, submissionNavigationIntent) || other.submissionNavigationIntent == submissionNavigationIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,flowId,phase,const DeepCollectionEquality().hash(_shelves),selectedShelf,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_appliedScanEventIds),const DeepCollectionEquality().hash(_validationIssues),const DeepCollectionEquality().hash(_submissionFieldErrors),const DeepCollectionEquality().hash(_baselineQuantities),const DeepCollectionEquality().hash(_quantityInputValues),submissionFailureKind,receipt,queuedOperationId);
+int get hashCode => Object.hash(runtimeType,flowId,phase,const DeepCollectionEquality().hash(_shelves),selectedShelf,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_appliedScanEventIds),const DeepCollectionEquality().hash(_validationIssues),const DeepCollectionEquality().hash(_submissionFieldErrors),const DeepCollectionEquality().hash(_baselineQuantities),const DeepCollectionEquality().hash(_quantityInputValues),submissionFailureKind,receipt,queuedOperationId,submissionNavigationIntent);
 
 @override
 String toString() {
-  return 'InventoryState(flowId: $flowId, phase: $phase, shelves: $shelves, selectedShelf: $selectedShelf, lines: $lines, appliedScanEventIds: $appliedScanEventIds, validationIssues: $validationIssues, submissionFieldErrors: $submissionFieldErrors, baselineQuantities: $baselineQuantities, quantityInputValues: $quantityInputValues, submissionFailureKind: $submissionFailureKind, receipt: $receipt, queuedOperationId: $queuedOperationId)';
+  return 'InventoryState(flowId: $flowId, phase: $phase, shelves: $shelves, selectedShelf: $selectedShelf, lines: $lines, appliedScanEventIds: $appliedScanEventIds, validationIssues: $validationIssues, submissionFieldErrors: $submissionFieldErrors, baselineQuantities: $baselineQuantities, quantityInputValues: $quantityInputValues, submissionFailureKind: $submissionFailureKind, receipt: $receipt, queuedOperationId: $queuedOperationId, submissionNavigationIntent: $submissionNavigationIntent)';
 }
 
 
@@ -576,7 +578,7 @@ abstract mixin class _$InventoryStateCopyWith<$Res> implements $InventoryStateCo
   factory _$InventoryStateCopyWith(_InventoryState value, $Res Function(_InventoryState) _then) = __$InventoryStateCopyWithImpl;
 @override @useResult
 $Res call({
- FlowInstanceId flowId, InventoryPhase phase, List<InventoryShelf> shelves, InventoryShelf? selectedShelf, List<InventoryCountLine> lines, Set<String> appliedScanEventIds, List<InventoryValidationIssue> validationIssues, List<InventorySubmissionFieldError> submissionFieldErrors, Map<String, int?> baselineQuantities, Map<String, String> quantityInputValues, InventorySubmissionFailureKind? submissionFailureKind, InventorySubmissionReceipt? receipt, String? queuedOperationId
+ FlowInstanceId flowId, InventoryPhase phase, List<InventoryShelf> shelves, InventoryShelf? selectedShelf, List<InventoryCountLine> lines, Set<String> appliedScanEventIds, List<InventoryValidationIssue> validationIssues, List<InventorySubmissionFieldError> submissionFieldErrors, Map<String, int?> baselineQuantities, Map<String, String> quantityInputValues, InventorySubmissionFailureKind? submissionFailureKind, InventorySubmissionReceipt? receipt, String? queuedOperationId, NavigationIntent? submissionNavigationIntent
 });
 
 
@@ -593,7 +595,7 @@ class __$InventoryStateCopyWithImpl<$Res>
 
 /// Create a copy of InventoryState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? flowId = null,Object? phase = null,Object? shelves = null,Object? selectedShelf = freezed,Object? lines = null,Object? appliedScanEventIds = null,Object? validationIssues = null,Object? submissionFieldErrors = null,Object? baselineQuantities = null,Object? quantityInputValues = null,Object? submissionFailureKind = freezed,Object? receipt = freezed,Object? queuedOperationId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? flowId = null,Object? phase = null,Object? shelves = null,Object? selectedShelf = freezed,Object? lines = null,Object? appliedScanEventIds = null,Object? validationIssues = null,Object? submissionFieldErrors = null,Object? baselineQuantities = null,Object? quantityInputValues = null,Object? submissionFailureKind = freezed,Object? receipt = freezed,Object? queuedOperationId = freezed,Object? submissionNavigationIntent = freezed,}) {
   return _then(_InventoryState(
 flowId: null == flowId ? _self.flowId : flowId // ignore: cast_nullable_to_non_nullable
 as FlowInstanceId,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
@@ -608,7 +610,8 @@ as Map<String, int?>,quantityInputValues: null == quantityInputValues ? _self._q
 as Map<String, String>,submissionFailureKind: freezed == submissionFailureKind ? _self.submissionFailureKind : submissionFailureKind // ignore: cast_nullable_to_non_nullable
 as InventorySubmissionFailureKind?,receipt: freezed == receipt ? _self.receipt : receipt // ignore: cast_nullable_to_non_nullable
 as InventorySubmissionReceipt?,queuedOperationId: freezed == queuedOperationId ? _self.queuedOperationId : queuedOperationId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,submissionNavigationIntent: freezed == submissionNavigationIntent ? _self.submissionNavigationIntent : submissionNavigationIntent // ignore: cast_nullable_to_non_nullable
+as NavigationIntent?,
   ));
 }
 

@@ -9,6 +9,7 @@ import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -146,13 +147,13 @@ void main() {
 
     final firstSubmit = viewModel.submit();
     expect(container.read(provider).phase, InventoryPhase.submitting);
-    expect(await viewModel.submit(), InventoryActionResult.submissionInProgress);
+    await viewModel.submit();
     expect(gateway.commands, hasLength(1));
 
     gateway.submitCompleter.complete(
       const InventorySubmissionConfirmed(InventorySubmissionReceipt(submissionId: 'submission-1')),
     );
-    expect(await firstSubmit, InventoryActionResult.accepted);
+    await firstSubmit;
     final state = container.read(provider);
     expect(state.phase, InventoryPhase.completed);
     expect(state.receipt?.submissionId, 'submission-1');
@@ -187,7 +188,7 @@ void main() {
       const InventorySubmissionConfirmed(InventorySubmissionReceipt(submissionId: 'late-submission')),
     );
 
-    expect(await submission, InventoryActionResult.accepted);
+    await submission;
   });
 
   test('normalizes server field validation back into editable state', () async {
@@ -207,12 +208,16 @@ void main() {
     }
     expect(viewModel.beginReview(), InventoryActionResult.accepted);
 
-    expect(await viewModel.submit(), InventoryActionResult.validationFailed);
+    await viewModel.submit();
 
     final state = container.read(provider);
     expect(state.phase, InventoryPhase.counting);
     expect(state.submissionFieldErrors.single.fieldId, 'quantity');
     expect(state.submissionFieldErrors.single.code, 'quantity.out_of_range');
+    expect(state.submissionNavigationIntent, isA<BackNavigationIntent>());
+    final intentId = state.submissionNavigationIntent!.id;
+    viewModel.consumeSubmissionNavigation(intentId);
+    expect(container.read(provider).submissionNavigationIntent, isNull);
   });
 
   test('treats a durably queued submission as completed and exposes its operation id', () async {
@@ -233,7 +238,7 @@ void main() {
     final submission = viewModel.submit();
     gateway.submitCompleter.complete(const InventorySubmissionQueued(operationId: 'operation-flow-queued'));
 
-    expect(await submission, InventoryActionResult.accepted);
+    await submission;
     expect(container.read(provider).phase, InventoryPhase.completed);
     expect(container.read(provider).queuedOperationId, 'operation-flow-queued');
     expect(container.read(provider).receipt, isNull);
@@ -264,9 +269,9 @@ void main() {
       }
       viewModel.beginReview();
 
-      expect(await viewModel.submit(), InventoryActionResult.submissionFailed);
+      await viewModel.submit();
       expect(container.read(provider).submissionFailureKind, failureKind);
-      expect(await viewModel.submit(), InventoryActionResult.accepted);
+      await viewModel.submit();
       expect(container.read(provider).submissionFailureKind, isNull);
 
       expect(generatedOperationIds, 1);
@@ -297,11 +302,13 @@ void main() {
     }
     viewModel.beginReview();
 
-    expect(await viewModel.submit(), InventoryActionResult.submissionFailed);
+    await viewModel.submit();
+    expect(container.read(provider).phase, InventoryPhase.submitFailure);
     viewModel.returnToCounting();
     viewModel.setCountedQuantity('product-001', 2);
     viewModel.beginReview();
-    expect(await viewModel.submit(), InventoryActionResult.accepted);
+    await viewModel.submit();
+    expect(container.read(provider).phase, InventoryPhase.completed);
 
     expect(generatedOperationIds, 2);
     expect(gateway.commands.map((command) => command.request.operationId), ['operation-1', 'operation-2']);
@@ -328,8 +335,10 @@ void main() {
     }
     viewModel.beginReview();
 
-    expect(await viewModel.submit(), InventoryActionResult.submissionFailed);
-    expect(await viewModel.submit(), InventoryActionResult.accepted);
+    await viewModel.submit();
+    expect(container.read(provider).phase, InventoryPhase.submitFailure);
+    await viewModel.submit();
+    expect(container.read(provider).phase, InventoryPhase.completed);
 
     expect(gateway.commands.map((command) => command.request.operationId), ['operation-1', 'operation-2']);
   });

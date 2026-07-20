@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:fl_app/data/outbox/drift_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_database.dart';
 import 'package:fl_app/data/outbox/outbox_database_recovery.dart';
+import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -41,10 +42,10 @@ void main() {
     await expectLater(
       verifyOutboxDatabaseIntegrity(database),
       throwsA(
-        isA<OutboxDatabaseIntegrityException>().having(
+        isA<OutboxStorageIntegrityException>().having(
           (error) => error.failure,
           'failure',
-          OutboxDatabaseIntegrityFailure.corrupt,
+          OutboxStorageIntegrityFailure.corrupt,
         ),
       ),
     );
@@ -53,7 +54,7 @@ void main() {
   test('explicit reset preserves a corrupt database and permits a fresh database', () async {
     await databaseFile.writeAsString('damaged');
     final damagedDatabase = OutboxDatabase(NativeDatabase(databaseFile));
-    await expectLater(verifyOutboxDatabaseIntegrity(damagedDatabase), throwsA(isA<OutboxDatabaseIntegrityException>()));
+    await expectLater(verifyOutboxDatabaseIntegrity(damagedDatabase), throwsA(isA<OutboxStorageIntegrityException>()));
     var closed = false;
 
     final quarantine = await quarantineOutboxDatabaseForReset(

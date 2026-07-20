@@ -89,7 +89,7 @@ final class InventoryViewModelProvider extends $NotifierProvider<InventoryViewMo
   }
 }
 
-String _$inventoryViewModelHash() => r'529a8ec8b76840a9de87addbb74546ff9dbfd45d';
+String _$inventoryViewModelHash() => r'05e032da5d56e74faf60de49e9e1f8e771b0a1af';
 
 final class InventoryViewModelFamily extends $Family
     with $ClassFamilyOverride<InventoryViewModel, InventoryState, InventoryState, InventoryState, FlowInstanceId> {

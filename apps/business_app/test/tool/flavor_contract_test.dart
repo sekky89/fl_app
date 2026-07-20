@@ -13,6 +13,7 @@ void main() {
 
     expect(contract.validateRepository(root), isEmpty);
     expect(contract.defaultProfile, 'dev');
+    expect(contract.iosDeploymentTarget, '15.0');
     expect(contract.requireFlavor('stg').iosBundleIdentifier, 'jp.example.fieldflow.stg');
   });
 
@@ -69,5 +70,32 @@ void main() {
 
     expect(arguments, ['build', 'appbundle', '--flavor', 'dev', '--release']);
     expect(arguments, isNot(contains(definition.fnoxProfile)));
+  });
+
+  test('selects the only booted iOS Simulator ahead of physical devices', () {
+    final devices = flutter_task.parseFlutterDevices('''
+      [
+        {"name":"Physical iPhone","id":"phone","isSupported":true,"targetPlatform":"ios","emulator":false},
+        {"name":"iPhone Simulator","id":"simulator","isSupported":true,"targetPlatform":"ios","emulator":true},
+        {"name":"Android","id":"android","isSupported":true,"targetPlatform":"android-arm64","emulator":true}
+      ]
+    ''');
+
+    expect(flutter_task.selectPlatformDevice(devices, 'ios')?.id, 'simulator');
+    expect(flutter_task.selectPlatformDevice(devices, 'android')?.id, 'android');
+  });
+
+  test('adds a resolved device to debug arguments', () {
+    expect(
+      flutter_task.buildFlutterArguments(
+        operation: 'debug',
+        platform: 'ios',
+        nativeFlavor: 'dev',
+        webPort: null,
+        deviceId: 'simulator-id',
+        forwarded: const ['--verbose'],
+      ),
+      ['run', '--flavor', 'dev', '-d', 'simulator-id', '--verbose'],
+    );
   });
 }

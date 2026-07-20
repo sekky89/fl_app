@@ -1,4 +1,6 @@
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/startup/startup_controller.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_configuration_validator.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -72,14 +74,19 @@ SessionConfiguration loginSessionConfiguration(Ref ref, LoginSessionId id) {
 @Riverpod(keepAlive: true)
 final class SessionController extends _$SessionController {
   int _generation = 0;
+  Future<void>? _bootstrapRun;
 
   @override
   SessionState build() => const SessionState.splash();
 
-  Future<void> bootstrap() async {
+  Future<void> bootstrap() => _bootstrapRun ??= _runBootstrap().whenComplete(() => _bootstrapRun = null);
+
+  Future<void> retryBootstrap() => bootstrap();
+
+  Future<void> signOutAfterBootstrapFailure() async {
     if (state.status != SessionStatus.splash) return;
-    await Future<void>.delayed(ref.read(splashDelayProvider));
-    if (state.status == SessionStatus.splash) state = const SessionState.unauthenticated();
+    final signedOut = await ref.read(startupControllerProvider.notifier).signOutAfterAuthenticationFailure();
+    if (signedOut) await bootstrap();
   }
 
   Future<void> login() async {
@@ -97,6 +104,24 @@ final class SessionController extends _$SessionController {
     } on Object {
       if (generation != _generation) return;
       state = const SessionState.configurationError([]);
+    }
+  }
+
+  Future<void> _runBootstrap() async {
+    if (state.status != SessionStatus.splash) return;
+    final startup = ref.read(startupControllerProvider.notifier);
+    if (ref.read(startupControllerProvider).phase == StartupPhase.idle) {
+      await Future<void>.delayed(ref.read(splashDelayProvider));
+    }
+    await startup.start();
+    if (state.status != SessionStatus.splash) return;
+    final startupState = ref.read(startupControllerProvider);
+    if (startupState.phase != StartupPhase.succeeded) return;
+    switch (startupState.authentication) {
+      case AuthenticationSignedIn():
+        await login();
+      case AuthenticationSignedOut() || AuthenticationExpired() || null:
+        state = const SessionState.unauthenticated();
     }
   }
 

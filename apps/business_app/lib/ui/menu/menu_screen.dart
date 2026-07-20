@@ -50,6 +50,13 @@ class MenuScreen extends ConsumerWidget {
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.outboxLab),
               icon: const Icon(Icons.outbox_outlined),
             ),
+          if (kDebugMode)
+            AppIconButton(
+              automationId: MenuAutomationIds.largeListLab,
+              tooltip: l10n.largeListLabTitle,
+              onPressed: () => onOpenDebugRoute(DebugNavigationTarget.largeListLab),
+              icon: const Icon(Icons.view_list_outlined),
+            ),
           AppIconButton(
             automationId: MenuAutomationIds.logout,
             tooltip: l10n.logout,

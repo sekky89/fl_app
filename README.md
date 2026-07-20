@@ -15,8 +15,9 @@ Flutterを中心としたDart Pub workspaceです。
 
 すべてリポジトリルートから実行します。
 
-- `mise run debug -- <Flutterの追加引数>`: ネイティブアプリを起動
-- `mise run debug:web -- <Flutterの追加引数>`: Web開発サーバーを起動
+- `mise run debug ios -- <Flutterの追加引数>`: iOSアプリを起動。接続実機が複数でもboot済みSimulatorが1台なら自動選択
+- `mise run debug android -- <Flutterの追加引数>`: Androidアプリを起動
+- `mise run debug:web -- <Flutterの追加引数>`: fnoxの`WEB_PORT`でWeb開発サーバーを起動し、ready後に既定ブラウザを開く
 - `mise run build:ios -- <Flutterの追加引数>`: iOSをビルド
 - `mise run build:android -- <Flutterの追加引数>`: Android App Bundleをビルド
 - `mise run build:web -- <Flutterの追加引数>`: Webをビルド

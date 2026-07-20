@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
+import 'package:fl_app/domain/observability/release_telemetry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,6 +39,29 @@ class NoopAppLogger implements AppLogger {
     StackTrace stackTrace, {
     AppLogContext context = const AppLogContext.empty(),
   }) {}
+
+  @override
+  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+
+  @override
+  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+}
+
+class ReleaseTelemetryAppLogger implements AppLogger {
+  const ReleaseTelemetryAppLogger(this._recorder);
+
+  final ReleaseTelemetryRecorder _recorder;
+
+  @override
+  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+
+  @override
+  void error(
+    AppLogEvent event,
+    Object error,
+    StackTrace stackTrace, {
+    AppLogContext context = const AppLogContext.empty(),
+  }) => _recorder.recordNonFatal(event, error, stackTrace, context: context);
 
   @override
   void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
@@ -201,19 +225,43 @@ class AppLogging {
   final DevelopmentDioDiagnostics dioDiagnostics;
   final AppPerformanceLogger performanceLogger;
 
-  void installFlutterErrorHandlers() {
+  void installFlutterErrorHandlers({ReleaseTelemetryRecorder? releaseTelemetry}) {
     final previousFlutterErrorHandler = FlutterError.onError;
     FlutterError.onError = (details) {
       logger.error(AppLogEvent.flutterFrameworkUnhandled, details.exception, details.stack ?? StackTrace.current);
+      releaseTelemetry?.recordFatal(
+        AppLogEvent.flutterFrameworkUnhandled,
+        details.exception,
+        details.stack ?? StackTrace.current,
+      );
       previousFlutterErrorHandler?.call(details);
     };
 
     final previousPlatformErrorHandler = PlatformDispatcher.instance.onError;
     PlatformDispatcher.instance.onError = (error, stackTrace) {
       logger.error(AppLogEvent.dartAsyncUnhandled, error, stackTrace);
+      releaseTelemetry?.recordFatal(AppLogEvent.dartAsyncUnhandled, error, stackTrace);
       return previousPlatformErrorHandler?.call(error, stackTrace) ?? false;
     };
   }
+}
+
+void installReleaseFlutterErrorHandlers(ReleaseTelemetryRecorder releaseTelemetry) {
+  final previousFlutterErrorHandler = FlutterError.onError;
+  FlutterError.onError = (details) {
+    releaseTelemetry.recordFatal(
+      AppLogEvent.flutterFrameworkUnhandled,
+      details.exception,
+      details.stack ?? StackTrace.current,
+    );
+    previousFlutterErrorHandler?.call(details);
+  };
+
+  final previousPlatformErrorHandler = PlatformDispatcher.instance.onError;
+  PlatformDispatcher.instance.onError = (error, stackTrace) {
+    releaseTelemetry.recordFatal(AppLogEvent.dartAsyncUnhandled, error, stackTrace);
+    return previousPlatformErrorHandler?.call(error, stackTrace) ?? false;
+  };
 }
 
 /// Logs only a stable route name (or route type), never route arguments,

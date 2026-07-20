@@ -1,15 +1,11 @@
 import 'dart:io';
 
-import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
-import 'package:fl_app/data/api/api_performance_probe.dart';
-import 'package:fl_app/data/api/measured_api_client.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http_performance_harness/src/api_performance_probe.dart';
+import 'package:http_performance_harness/src/flutter_runtime_performance_monitor.dart';
+import 'package:http_performance_harness/src/http_performance_profile.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:talker/talker.dart';
-
-import '../tool/src/http_performance_profile.dart';
-import '../tool/src/flutter_runtime_performance_monitor.dart';
 
 const _baseUrl = String.fromEnvironment('HTTP_PROFILE_BASE_URL');
 const _payloads = String.fromEnvironment('HTTP_PROFILE_PAYLOADS', defaultValue: 'small,large');
@@ -66,12 +62,8 @@ void main() {
     }
 
     updateReportData(completed: false);
-    final talker = Talker(settings: TalkerSettings(enabled: false));
     final runner = HttpPerformanceProfileRunner(
-      (threshold) => ApiPerformanceProbe(
-        MeasuredApiClientFactory(diagnostics: DevelopmentDioDiagnostics(talker), isolateThresholdBytes: threshold),
-        reuseClient: true,
-      ),
+      (threshold) => ApiPerformanceProbe(isolateThresholdBytes: threshold),
       onSample: (sample) {
         reportedSamples.add(sample.toJson());
         updateReportData(completed: false);

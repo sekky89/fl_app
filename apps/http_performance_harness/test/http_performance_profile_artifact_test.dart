@@ -2,8 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../../tool/src/http_performance_profile_artifact.dart';
+import 'package:http_performance_harness/src/http_performance_profile_artifact.dart';
 
 void main() {
   late Directory temporaryDirectory;

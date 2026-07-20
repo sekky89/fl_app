@@ -76,6 +76,34 @@ void main() {
     expect(logger.warnings, [AppLogEvent.navigationDuplicateScreenIgnored]);
     expect(consumed, [const UiEffectId('duplicate-effect')]);
   });
+
+  testWidgets('back intent is consumed before its listener route is unmounted', (tester) async {
+    final consumed = <UiEffectId>[];
+    late final GoRouter router;
+    router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (context, state) => const Text('root')),
+        GoRoute(
+          path: '/review',
+          builder: (context, state) => NavigationIntentExecutor(
+            configuration: fixtureSessionConfiguration,
+            intent: const BackNavigationIntent(id: UiEffectId('back-effect')),
+            onConsumed: consumed.add,
+            logger: _RecordingLogger(),
+            child: const Text('review'),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    unawaited(router.push('/review'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('root'), findsOneWidget);
+    expect(consumed, [const UiEffectId('back-effect')]);
+  });
 }
 
 final class _RecordingLogger implements AppLogger {

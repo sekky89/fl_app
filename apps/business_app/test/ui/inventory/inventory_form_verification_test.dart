@@ -183,6 +183,7 @@ void main() {
       container.read(inventoryViewModelProvider(flowId)).submissionFieldErrors.single.targetItemId,
       targetProduct.id,
     );
+    expect(container.read(inventoryViewModelProvider(flowId)).submissionNavigationIntent, isNull);
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
     expect(find.text(targetProduct.name), findsOneWidget);
     final targetCard = find.ancestor(of: find.text(targetProduct.name), matching: find.byType(Card));

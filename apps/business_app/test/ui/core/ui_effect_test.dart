@@ -35,6 +35,24 @@ void main() {
     expect(consumed, ['effect-1', 'effect-2']);
   });
 
+  testWidgets('before-handling consumption clears navigation effects before the page can unmount', (tester) async {
+    final events = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: UiEffectListener<UiEffect>(
+          effect: const _MessageEffect(UiEffectId('navigation-effect')),
+          consumption: UiEffectConsumption.beforeHandling,
+          onConsumed: (_) => events.add('consumed'),
+          onEffect: (_, _) async => events.add('handled'),
+          child: const SizedBox(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(events, ['consumed', 'handled']);
+  });
+
   test('navigation intent carries route identity and typed parameters', () {
     final intent = OpenRouteNavigationIntent(
       id: const UiEffectId('navigation-1'),

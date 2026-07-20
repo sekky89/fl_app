@@ -1,6 +1,9 @@
 enum AppLogEvent {
   flutterFrameworkUnhandled('flutter.framework.unhandled'),
   dartAsyncUnhandled('dart.async.unhandled'),
+  startupStepStarted('startup.step.started'),
+  startupStepCompleted('startup.step.completed'),
+  startupStepFailed('startup.step.failed'),
   responseDecodeFailed('http.response.decode_failed'),
   navigationPushed('navigation.route.pushed'),
   navigationPopped('navigation.route.popped'),

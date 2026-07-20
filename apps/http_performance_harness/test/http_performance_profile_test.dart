@@ -1,10 +1,9 @@
 import 'dart:convert';
 
-import 'package:fl_app/data/api/api_performance_probe.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../../tool/src/http_performance_profile.dart';
-import '../../../tool/src/flutter_runtime_performance_monitor.dart';
+import 'package:http_performance_harness/src/api_performance_probe.dart';
+import 'package:http_performance_harness/src/flutter_runtime_performance_monitor.dart';
+import 'package:http_performance_harness/src/http_performance_profile.dart';
 
 void main() {
   test('runs the cartesian profile matrix and emits stable machine-readable samples', () async {

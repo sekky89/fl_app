@@ -196,6 +196,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get validationLabTitle => 'Validation Lab';
 
   @override
+  String get largeListLabTitle => '大量リスト検証';
+
+  @override
+  String get largeListLabDescription => '全行を一度に構築せず、最大10万件の決定的データを読み込んで表示とスクロールを確認します。';
+
+  @override
+  String get largeListLabLoad => '選択件数を読み込む';
+
+  @override
+  String get largeListLabJumpToEnd => '最終レコードへ移動';
+
+  @override
+  String get largeListLabIdle => '件数を選択して読み込んでください';
+
+  @override
+  String get largeListLabLoading => 'レコードを読み込んでいます';
+
+  @override
+  String get largeListLabReady => 'レコードを表示できます';
+
+  @override
+  String get largeListLabEndReached => '最終レコードへ到達しました';
+
+  @override
+  String get largeListLabEndNotReached => '最終レコードへ未到達です';
+
+  @override
   String get validationLabDescription => '次回のログインセッションで使用する決定的fixtureを選択します。進行中の業務データは変化しません。';
 
   @override
@@ -391,6 +418,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get outboxActionError => 'Outboxの操作を完了できませんでした。';
+
+  @override
+  String get outboxRecoveryTitle => '未送信データの復旧';
+
+  @override
+  String get outboxRecoveryChecking => '未送信データを確認しています';
+
+  @override
+  String get outboxRecoveryResetting => '破損したデータを隔離して再構築しています';
+
+  @override
+  String get outboxRecoveryCorruptTitle => '未送信データを読み込めません';
+
+  @override
+  String get outboxRecoveryCorruptMessage => '端末内の未送信データが破損している可能性があります。再試行しても復旧しない場合は、データを隔離して空の送信キューへ戻せます。';
+
+  @override
+  String get outboxRecoveryUnavailableTitle => '未送信データを確認できません';
+
+  @override
+  String get outboxRecoveryUnavailableMessage => '端末ストレージを一時的に利用できません。データを破棄せず、時間をおいて再試行してください。';
+
+  @override
+  String get outboxRecoveryResetFailedTitle => '未送信データを再構築できませんでした';
+
+  @override
+  String get outboxRecoveryResetFailedMessage => '破損したデータは自動削除されていません。再試行するか、端末ストレージを確認してください。';
+
+  @override
+  String get outboxRecoveryReset => '未送信データを隔離して再構築';
+
+  @override
+  String get outboxRecoveryResetDialogTitle => '未送信データを破棄しますか？';
+
+  @override
+  String get outboxRecoveryResetDialogMessage => '続行すると、この端末の未送信更新は送信できなくなります。破損ファイルは自動削除や自動送信をせず、調査用として端末内に隔離されます。';
+
+  @override
+  String get outboxRecoveryResetConfirm => '破棄して再構築';
 
   @override
   String get acknowledge => 'OK';

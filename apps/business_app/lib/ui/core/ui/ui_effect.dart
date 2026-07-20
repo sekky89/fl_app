@@ -17,16 +17,21 @@ abstract interface class UiEffect {
   UiEffectId get id;
 }
 
+enum UiEffectConsumption { afterHandling, beforeHandling }
+
 /// Delivers each effect ID at most once while this page listener is mounted.
 ///
 /// The callback remains View-owned, so feature ViewModels never receive a
 /// [BuildContext] or invoke dialogs, snackbars, or navigation directly.
+/// Navigation uses [UiEffectConsumption.beforeHandling] because a successful
+/// pop or replacement can unmount this listener before post-handling cleanup.
 class UiEffectListener<T extends UiEffect> extends StatefulWidget {
   const UiEffectListener({
     required this.effect,
     required this.onEffect,
     required this.onConsumed,
     required this.child,
+    this.consumption = UiEffectConsumption.afterHandling,
     super.key,
   });
 
@@ -34,6 +39,7 @@ class UiEffectListener<T extends UiEffect> extends StatefulWidget {
   final Future<void> Function(BuildContext context, T effect) onEffect;
   final ValueChanged<UiEffectId> onConsumed;
   final Widget child;
+  final UiEffectConsumption consumption;
 
   @override
   State<UiEffectListener<T>> createState() => _UiEffectListenerState<T>();
@@ -58,8 +64,9 @@ class _UiEffectListenerState<T extends UiEffect> extends State<UiEffectListener<
     if (effect == null || !_handled.add(effect.id)) return;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+      if (widget.consumption == UiEffectConsumption.beforeHandling) widget.onConsumed(effect.id);
       await widget.onEffect(context, effect);
-      if (mounted) widget.onConsumed(effect.id);
+      if (mounted && widget.consumption == UiEffectConsumption.afterHandling) widget.onConsumed(effect.id);
     });
   }
 

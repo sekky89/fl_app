@@ -446,6 +446,60 @@ abstract class AppLocalizations {
   /// **'Validation Lab'**
   String get validationLabTitle;
 
+  /// No description provided for @largeListLabTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'大量リスト検証'**
+  String get largeListLabTitle;
+
+  /// No description provided for @largeListLabDescription.
+  ///
+  /// In ja, this message translates to:
+  /// **'全行を一度に構築せず、最大10万件の決定的データを読み込んで表示とスクロールを確認します。'**
+  String get largeListLabDescription;
+
+  /// No description provided for @largeListLabLoad.
+  ///
+  /// In ja, this message translates to:
+  /// **'選択件数を読み込む'**
+  String get largeListLabLoad;
+
+  /// No description provided for @largeListLabJumpToEnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'最終レコードへ移動'**
+  String get largeListLabJumpToEnd;
+
+  /// No description provided for @largeListLabIdle.
+  ///
+  /// In ja, this message translates to:
+  /// **'件数を選択して読み込んでください'**
+  String get largeListLabIdle;
+
+  /// No description provided for @largeListLabLoading.
+  ///
+  /// In ja, this message translates to:
+  /// **'レコードを読み込んでいます'**
+  String get largeListLabLoading;
+
+  /// No description provided for @largeListLabReady.
+  ///
+  /// In ja, this message translates to:
+  /// **'レコードを表示できます'**
+  String get largeListLabReady;
+
+  /// No description provided for @largeListLabEndReached.
+  ///
+  /// In ja, this message translates to:
+  /// **'最終レコードへ到達しました'**
+  String get largeListLabEndReached;
+
+  /// No description provided for @largeListLabEndNotReached.
+  ///
+  /// In ja, this message translates to:
+  /// **'最終レコードへ未到達です'**
+  String get largeListLabEndNotReached;
+
   /// No description provided for @validationLabDescription.
   ///
   /// In ja, this message translates to:
@@ -811,6 +865,84 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'Outboxの操作を完了できませんでした。'**
   String get outboxActionError;
+
+  /// No description provided for @outboxRecoveryTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データの復旧'**
+  String get outboxRecoveryTitle;
+
+  /// No description provided for @outboxRecoveryChecking.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データを確認しています'**
+  String get outboxRecoveryChecking;
+
+  /// No description provided for @outboxRecoveryResetting.
+  ///
+  /// In ja, this message translates to:
+  /// **'破損したデータを隔離して再構築しています'**
+  String get outboxRecoveryResetting;
+
+  /// No description provided for @outboxRecoveryCorruptTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データを読み込めません'**
+  String get outboxRecoveryCorruptTitle;
+
+  /// No description provided for @outboxRecoveryCorruptMessage.
+  ///
+  /// In ja, this message translates to:
+  /// **'端末内の未送信データが破損している可能性があります。再試行しても復旧しない場合は、データを隔離して空の送信キューへ戻せます。'**
+  String get outboxRecoveryCorruptMessage;
+
+  /// No description provided for @outboxRecoveryUnavailableTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データを確認できません'**
+  String get outboxRecoveryUnavailableTitle;
+
+  /// No description provided for @outboxRecoveryUnavailableMessage.
+  ///
+  /// In ja, this message translates to:
+  /// **'端末ストレージを一時的に利用できません。データを破棄せず、時間をおいて再試行してください。'**
+  String get outboxRecoveryUnavailableMessage;
+
+  /// No description provided for @outboxRecoveryResetFailedTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データを再構築できませんでした'**
+  String get outboxRecoveryResetFailedTitle;
+
+  /// No description provided for @outboxRecoveryResetFailedMessage.
+  ///
+  /// In ja, this message translates to:
+  /// **'破損したデータは自動削除されていません。再試行するか、端末ストレージを確認してください。'**
+  String get outboxRecoveryResetFailedMessage;
+
+  /// No description provided for @outboxRecoveryReset.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データを隔離して再構築'**
+  String get outboxRecoveryReset;
+
+  /// No description provided for @outboxRecoveryResetDialogTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'未送信データを破棄しますか？'**
+  String get outboxRecoveryResetDialogTitle;
+
+  /// No description provided for @outboxRecoveryResetDialogMessage.
+  ///
+  /// In ja, this message translates to:
+  /// **'続行すると、この端末の未送信更新は送信できなくなります。破損ファイルは自動削除や自動送信をせず、調査用として端末内に隔離されます。'**
+  String get outboxRecoveryResetDialogMessage;
+
+  /// No description provided for @outboxRecoveryResetConfirm.
+  ///
+  /// In ja, this message translates to:
+  /// **'破棄して再構築'**
+  String get outboxRecoveryResetConfirm;
 
   /// No description provided for @acknowledge.
   ///

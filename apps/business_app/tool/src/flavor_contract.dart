@@ -37,6 +37,7 @@ final class FlavorDefinition {
 final class FlavorContract {
   const FlavorContract({
     required this.defaultProfile,
+    required this.iosDeploymentTarget,
     required this.nativeBuildEnvironment,
     required this.webRuntimeEnvironment,
     required this.flavors,
@@ -51,6 +52,7 @@ final class FlavorContract {
     if (flavorValues.isEmpty) throw const FormatException('Flavor contract must define at least one flavor');
     return FlavorContract(
       defaultProfile: _requiredString(decoded, 'defaultProfile'),
+      iosDeploymentTarget: _requiredString(decoded, 'iosDeploymentTarget'),
       nativeBuildEnvironment: _requiredStringList(requiredEnvironment, 'nativeBuild'),
       webRuntimeEnvironment: _requiredStringList(requiredEnvironment, 'webRuntime'),
       flavors: {
@@ -61,6 +63,7 @@ final class FlavorContract {
   }
 
   final String defaultProfile;
+  final String iosDeploymentTarget;
   final List<String> nativeBuildEnvironment;
   final List<String> webRuntimeEnvironment;
   final Map<String, FlavorDefinition> flavors;
@@ -86,6 +89,8 @@ final class FlavorContract {
     final android = _read(repositoryRoot, 'apps/business_app/android/app/build.gradle.kts', errors);
     final xcode = _read(repositoryRoot, 'apps/business_app/ios/Runner.xcodeproj/project.pbxproj', errors);
     final infoPlist = _read(repositoryRoot, 'apps/business_app/ios/Runner/Info.plist', errors);
+    final iosDebugConfig = _read(repositoryRoot, 'apps/business_app/ios/Flutter/Debug.xcconfig', errors);
+    final iosReleaseConfig = _read(repositoryRoot, 'apps/business_app/ios/Flutter/Release.xcconfig', errors);
     final schemesDirectory = Directory.fromUri(
       repositoryRoot.uri.resolve('apps/business_app/ios/Runner.xcodeproj/xcshareddata/xcschemes/'),
     );
@@ -100,8 +105,24 @@ final class FlavorContract {
         _expectProfileSecret(fnox, flavor.fnoxProfile, name, errors);
       }
       _validateAndroid(flavor, android, androidResources, errors);
-      _validateIos(flavor, xcode, schemesDirectory, iosAssets, errors);
+      _validateIos(flavor, iosDeploymentTarget, xcode, schemesDirectory, iosAssets, errors);
     }
+    for (final config in {'Debug.xcconfig': iosDebugConfig, 'Release.xcconfig': iosReleaseConfig}.entries) {
+      _expect(
+        config.value,
+        'IPHONEOS_DEPLOYMENT_TARGET=$iosDeploymentTarget',
+        'iOS ${config.key} deployment target',
+        errors,
+      );
+      _expect(config.value, 'CLANG_ENABLE_MODULES=YES', 'iOS ${config.key} Clang modules', errors);
+      _expect(
+        config.value,
+        'LD_RUNPATH_SEARCH_PATHS=\$(inherited) @executable_path/Frameworks',
+        'iOS ${config.key} runtime framework search path',
+        errors,
+      );
+    }
+    _expect(iosDebugConfig, 'ONLY_ACTIVE_ARCH=YES', 'iOS Debug active architecture', errors);
     for (final name in nativeBuildEnvironment) {
       _expect(android, 'requiredEnvironment("$name")', 'Android native environment $name', errors);
       _expect(infoPlist, '<string>\$($name)</string>', 'iOS native environment $name', errors);
@@ -169,12 +190,20 @@ void _validateAndroid(FlavorDefinition flavor, String source, Directory resource
 
 void _validateIos(
   FlavorDefinition flavor,
+  String deploymentTarget,
   String source,
   Directory schemesDirectory,
   Directory assets,
   List<String> errors,
 ) {
   for (final mode in ['Debug', 'Profile', 'Release']) {
+    _expect(
+      source,
+      '/* $mode-${flavor.name} */ = {isa = XCBuildConfiguration; buildSettings = '
+          '{IPHONEOS_DEPLOYMENT_TARGET = $deploymentTarget;',
+      'iOS project deployment target $mode-${flavor.name}',
+      errors,
+    );
     final expected =
         'APP_DISPLAY_NAME = ${_pbxValue(flavor.displayName)}; APP_FLAVOR = ${flavor.name}; '
         'ASSETCATALOG_COMPILER_APPICON_NAME = "${flavor.iosIcon}"; INFOPLIST_FILE = Runner/Info.plist; '
@@ -189,6 +218,10 @@ void _validateIos(
     final contents = scheme.readAsStringSync();
     for (final mode in ['Debug', 'Profile', 'Release']) {
       _expect(contents, '$mode-${flavor.name}', 'iOS scheme ${flavor.name} $mode mapping', errors);
+    }
+    final lldbInit = 'customLLDBInitFile="\$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"';
+    if (RegExp(RegExp.escape(lldbInit)).allMatches(contents).length < 2) {
+      errors.add('iOS scheme ${flavor.name} must configure Flutter LLDB init for Run and Test');
     }
   }
   final icon = Directory.fromUri(assets.uri.resolve('${flavor.iosIcon}.appiconset/'));

@@ -128,9 +128,21 @@ final class OutboxSessionSyncViewModel extends _$OutboxSessionSyncViewModel {
   }
 
   Future<void> start() {
-    if (_started) return _activeProcess ?? Future<void>.value();
+    final active = _activeProcess;
+    if (active != null) return active;
+    final retryingFailedStart = switch (state) {
+      OutboxSessionSyncFailed(:final stage) => stage == OutboxSessionSyncFailureStage.start,
+      _ => false,
+    };
+    if (_started && !retryingFailedStart) return Future<void>.value();
     _started = true;
     return _run(OutboxSessionSyncFailureStage.start, _service.start);
+  }
+
+  /// Starts synchronization again after App-scoped storage was reconstructed.
+  Future<void> restartAfterStorageRecovery() {
+    _started = false;
+    return start();
   }
 
   Future<void> processDue() => _run(OutboxSessionSyncFailureStage.process, _service.processDue);

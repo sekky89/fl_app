@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
@@ -27,10 +29,15 @@ class InventoryReviewScreen extends ConsumerWidget {
     final pageProvider = workflowPageViewModelProvider(pageId);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionControllerProvider).configuration,
-      intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
-      onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
+      intent: state.submissionNavigationIntent,
+      onConsumed: ref.read(provider.notifier).consumeSubmissionNavigation,
       logger: ref.watch(appLoggerProvider),
-      child: Scaffold(
+      child: NavigationIntentExecutor(
+        configuration: ref.watch(sessionControllerProvider).configuration,
+        intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
+        onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
+        logger: ref.watch(appLoggerProvider),
+        child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.inventoryReviewTitle),
           leading: AppIconButton(
@@ -53,12 +60,7 @@ class InventoryReviewScreen extends ConsumerWidget {
                     automationId: InventoryAutomationIds.reviewSubmit,
                     label: l10n.inventorySubmit,
                     expand: true,
-                    onPressed: () async {
-                      final result = await ref.read(provider.notifier).submit();
-                      if (result == InventoryActionResult.validationFailed && context.mounted) {
-                        ref.read(pageProvider.notifier).back();
-                      }
-                    },
+                    onPressed: () => unawaited(ref.read(provider.notifier).submit()),
                   ),
                 ),
               )
@@ -132,6 +134,7 @@ class InventoryReviewScreen extends ConsumerWidget {
               ],
             ),
           },
+        ),
         ),
       ),
     );

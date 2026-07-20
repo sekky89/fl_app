@@ -110,7 +110,7 @@ final class SessionControllerProvider extends $NotifierProvider<SessionControlle
   }
 }
 
-String _$sessionControllerHash() => r'ec9e2193eb23a579d7f8e02c9a86d371b3f70f16';
+String _$sessionControllerHash() => r'3896d2be12bf81bb31a7c66eab0d270b43245e69';
 
 abstract class _$SessionController extends $Notifier<SessionState> {
   SessionState build();

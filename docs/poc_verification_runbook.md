@@ -151,7 +151,7 @@ mise run profile:http -- -d <device-id> \
   --dart-define=HTTP_PROFILE_ITERATIONS=3
 ```
 
-`HTTP_PROFILE_OUTPUT_PATH`はrepository rootではなく`apps/business_app`を基準に解決されるため、上記の保存先は
+`HTTP_PROFILE_OUTPUT_PATH`はrepository rootではなく`apps/http_performance_harness`を基準に解決されるため、上記の保存先は
 `docs/reports/data/`となる。指定した場合、HTTP性能専用のintegration-test driverはprefixなしのNDJSONをそのpathへ保存し、
 同じpathへ`.metadata.json`を付けたsidecarも生成する。未指定の場合はresponse dataとmetadataを標準出力へ書く。
 採取時は`HTTP_PROFILE_RUN_ID`、`HTTP_PROFILE_REVISION`、`HTTP_PROFILE_DEVICE_ID`、`HTTP_PROFILE_DEVICE_NAME`、
@@ -175,7 +175,8 @@ debug diagnosticの所要時間、event-loop delay、FrameTimingはprofile／rel
 決定的にrotationして時間経過、GC、温度、host負荷が常に同じscenario位置へ偏る影響を抑える。各sampleを
 `HTTP_PROFILE_RESULT {JSON}`のprefix付きJSON Lines形式、最後に`HTTP_PROFILE_SUMMARY {JSON}`として標準出力へ書く。
 `profile:http`はHTTP性能専用のintegration-test driverを介して`flutter drive --profile`を実行する。通常の
-integration testは標準driverを維持し、HTTP成果物の書き出し責務を持たせない。`flutter test`は
+business appとは別の最小Flutter appをbuildするため、Auth0、Patrol、Marionette、camera、audio等のplugin graphを計測binaryへ
+含めない。通常のintegration testは標準driverを維持し、HTTP成果物の書き出し責務を持たせない。`flutter test`は
 profile modeのoptionを受け付けないため、性能値の採取には直接置き換えて使用しない。
 
 100,000件は通常matrixへ含めず、最大件数を確認する明示的なheavy scenarioとして実行する。通常matrixの各dimensionとの

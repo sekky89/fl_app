@@ -83,12 +83,27 @@ run = "dart run tool/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:mock-api", "mise run test:mock-api-client"]
+run = ["mise run test:business-app", "mise run test:http-performance-harness", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:mock-api", "mise run test:mock-api-client"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
 dir = "{{config_root}}/apps/business_app"
 run = "flutter test"
+
+[tasks."test:http-performance-harness"]
+description = "Run host tests for the isolated HTTP performance harness"
+dir = "{{config_root}}/apps/http_performance_harness"
+run = "flutter test"
+
+[tasks."build:http-performance-harness:android"]
+description = "Build the isolated HTTP performance harness Android debug APK"
+dir = "{{config_root}}/apps/http_performance_harness"
+run = "flutter build apk --debug"
+
+[tasks."build:http-performance-harness:ios"]
+description = "Build the isolated HTTP performance harness for an iOS Simulator"
+dir = "{{config_root}}/apps/http_performance_harness"
+run = "flutter build ios --simulator --debug"
 
 [tasks."test:design-system"]
 description = "Run design system tests"
@@ -113,31 +128,31 @@ run = "flutter test integration_test/app_smoke_test.dart"
 
 [tasks."profile:http"]
 description = "Profile generated-client HTTP processing with a non-production measurement fixture"
-dir = "{{config_root}}/apps/business_app"
+dir = "{{config_root}}/apps/http_performance_harness"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "profile", HTTP_PROFILE_FLAVOR = "measurement-fixture" }
-run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor dev"
+run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile"
 
 [tasks."measure:http:debug"]
 description = "Measure HTTP processing in debug mode when profile is unavailable; never use as a release-performance baseline"
-dir = "{{config_root}}/apps/business_app"
+dir = "{{config_root}}/apps/http_performance_harness"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "debug", HTTP_PROFILE_FLAVOR = "measurement-fixture" }
-run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor dev"
+run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug"
 
 [tasks."profile:http:heavy"]
 description = "Profile the explicit 100,000-record HTTP scenario; not part of the routine matrix"
-dir = "{{config_root}}/apps/business_app"
+dir = "{{config_root}}/apps/http_performance_harness"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "profile", HTTP_PROFILE_FLAVOR = "measurement-fixture" }
-run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor dev --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
+run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
 
 [tasks."measure:http:heavy:debug"]
 description = "Diagnose the explicit 100,000-record HTTP scenario in debug mode; never use as a release baseline"
-dir = "{{config_root}}/apps/business_app"
+dir = "{{config_root}}/apps/http_performance_harness"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "debug", HTTP_PROFILE_FLAVOR = "measurement-fixture" }
-run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor dev --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
+run = "fnox exec --profile dev,measurement --if-missing error -- flutter drive --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
 
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"

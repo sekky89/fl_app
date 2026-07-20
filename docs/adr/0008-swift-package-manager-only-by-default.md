@@ -12,7 +12,8 @@ Pod repository、Podfile、lockfile、生成workspaceという別の依存経路
 ## 決定
 
 Flutter pluginを含むiOS依存はSwift Package Managerを標準経路とし、Podfile／CocoaPodsを常設しない。新規pluginはSPM対応、最低OS、
-Privacy Manifest、license、binary／asset影響を採用前に確認する。SPM非対応pluginが不可欠な場合だけ、影響範囲を別ADRで承認する。
+Privacy Manifest、license、binary／asset影響を採用前に確認する。現在の最低対応バージョンは、採用中のAuth0／Firebase SPM productを
+満たすiOS 15.0とする。SPM非対応pluginが不可欠な場合だけ、影響範囲を別ADRで承認する。
 
 ## 却下案
 
@@ -23,6 +24,7 @@ Privacy Manifest、license、binary／asset影響を採用前に確認する。S
 
 - SPM非対応pluginは、代替選定またはCocoaPods例外判断が必要になる。
 - iOS buildではFlutterのSPM integrationとPackage.resolvedの同期を確認する。
+- Xcode project、全Flavorのbuild configuration、Flutter xcconfigでiOS deployment targetを一致させる。
 - Ruby toolchainの存在はCocoaPods採用を意味しない。
 
 ## 検証
@@ -33,4 +35,3 @@ Privacy Manifest、license、binary／asset影響を採用前に確認する。S
 ## 再評価条件
 
 - 代替不能なSPM非対応SDKが必須になる、またはFlutterのSPM integrationにrelease blockerが確認された場合。
-

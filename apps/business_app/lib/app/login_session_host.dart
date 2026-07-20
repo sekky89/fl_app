@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/ui/menu/menu_screen.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
+import 'package:fl_app/ui/outbox/outbox_storage_recovery_screen.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/session/login_session_navigation_view_model.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
@@ -31,7 +33,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
       Future<void>.microtask(() async {
         if (!mounted) return;
         final configuration = ref.read(loginSessionConfigurationProvider(widget.sessionId));
-        await ref.read(outboxSessionSyncViewModelProvider(configuration.currentUser.userId).notifier).start();
+        await _checkStorageAndStartSync(configuration.currentUser.userId);
       }),
     );
   }
@@ -39,6 +41,14 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
   @override
   Widget build(BuildContext context) {
     final configuration = ref.watch(loginSessionConfigurationProvider(widget.sessionId));
+    final recoveryState = ref.watch(outboxStorageRecoveryControllerProvider);
+    if (recoveryState.phase != OutboxStorageRecoveryPhase.healthy) {
+      return OutboxStorageRecoveryScreen(
+        state: recoveryState,
+        onRetry: () => _checkStorageAndStartSync(configuration.currentUser.userId),
+        onResetConfirmed: () => _resetStorageAndStartSync(configuration.currentUser.userId),
+      );
+    }
     ref.watch(outboxSessionSyncViewModelProvider(configuration.currentUser.userId));
     final navigationProvider = loginSessionNavigationViewModelProvider(widget.sessionId);
     final navigationIntent = ref.watch(navigationProvider);
@@ -57,6 +67,35 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
         onLogoutRequested: (context) => _requestLogout(context, configuration.currentUser.userId),
       ),
     );
+  }
+
+  Future<void> _checkStorageAndStartSync(String userId) async {
+    final healthy = await ref.read(outboxStorageRecoveryControllerProvider.notifier).check();
+    if (!mounted || !healthy) return;
+    await _startSyncAndRecheckStorage(userId);
+  }
+
+  Future<void> _resetStorageAndStartSync(String userId) async {
+    final recovered = await ref
+        .read(outboxStorageRecoveryControllerProvider.notifier)
+        .resetAfterDataLossConfirmation();
+    if (!mounted || !recovered) return;
+    await _startSyncAndRecheckStorage(userId, restartAfterRecovery: true);
+  }
+
+  Future<void> _startSyncAndRecheckStorage(String userId, {bool restartAfterRecovery = false}) async {
+    final provider = outboxSessionSyncViewModelProvider(userId);
+    final notifier = ref.read(provider.notifier);
+    if (restartAfterRecovery) {
+      await notifier.restartAfterStorageRecovery();
+    } else {
+      await notifier.start();
+    }
+    if (!mounted) return;
+    final syncState = ref.read(provider);
+    if (syncState is OutboxSessionSyncFailed && syncState.stage == OutboxSessionSyncFailureStage.start) {
+      await ref.read(outboxStorageRecoveryControllerProvider.notifier).check();
+    }
   }
 
   Future<void> _requestLogout(BuildContext context, String userId) async {

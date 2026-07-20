@@ -46,6 +46,39 @@ void main() {
     expect(service.processCalls, 0);
   });
 
+  test('failed startup can be retried after storage becomes available', () async {
+    final service = FakeOutboxSessionSyncService(startError: StateError('storage unavailable'));
+    final container = createContainer(service);
+    final subscription = container.listen(outboxSessionSyncViewModelProvider('user-1'), (_, _) {});
+    addTearDown(subscription.close);
+    addTearDown(container.dispose);
+    final notifier = container.read(outboxSessionSyncViewModelProvider('user-1').notifier);
+
+    await notifier.start();
+    expect(container.read(outboxSessionSyncViewModelProvider('user-1')), isA<OutboxSessionSyncFailed>());
+
+    service.startError = null;
+    await notifier.start();
+
+    expect(service.startCalls, 2);
+    expect(container.read(outboxSessionSyncViewModelProvider('user-1')), isA<OutboxSessionSyncCompleted>());
+  });
+
+  test('storage recovery explicitly restarts an already-started session', () async {
+    final service = FakeOutboxSessionSyncService();
+    final container = createContainer(service);
+    final subscription = container.listen(outboxSessionSyncViewModelProvider('user-1'), (_, _) {});
+    addTearDown(subscription.close);
+    addTearDown(container.dispose);
+    final notifier = container.read(outboxSessionSyncViewModelProvider('user-1').notifier);
+
+    await notifier.start();
+    await notifier.start();
+    await notifier.restartAfterStorageRecovery();
+
+    expect(service.startCalls, 2);
+  });
+
   test('process failure is typed and preserves the last observable count', () async {
     final service = FakeOutboxSessionSyncService(pendingCountValue: 7, processError: StateError('offline'));
     final container = createContainer(service);
@@ -102,12 +135,14 @@ final class FakeOutboxSessionSyncService implements OutboxSessionSyncService {
   FakeOutboxSessionSyncService({
     Future<OutboxSessionSyncSummary>? startResult,
     this.pendingCountValue = 0,
+    this.startError,
     this.processError,
     this.countError,
   }) : _startResult = startResult ?? Future.value(const OutboxSessionSyncSummary());
 
   final Future<OutboxSessionSyncSummary> _startResult;
   final int pendingCountValue;
+  Object? startError;
   final Object? processError;
   final Object? countError;
   int startCalls = 0;
@@ -118,6 +153,7 @@ final class FakeOutboxSessionSyncService implements OutboxSessionSyncService {
   @override
   Future<OutboxSessionSyncSummary> start() {
     startCalls++;
+    if (startError case final error?) throw error;
     return _startResult;
   }
 

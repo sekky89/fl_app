@@ -8,6 +8,7 @@ import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_step1_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
+import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
 import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
@@ -68,6 +69,12 @@ RoutingConfig _routingConfigFor(SessionState session) {
           name: 'outbox-lab',
           path: '/outbox-lab',
           builder: (context, state) => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
+        ),
+      if (kDebugMode && session.status == SessionStatus.ready)
+        GoRoute(
+          name: 'large-list-lab',
+          path: '/large-list-lab',
+          builder: (context, state) => const LargeListLabScreen(),
         ),
       if (session.status == SessionStatus.ready)
         ShellRoute(

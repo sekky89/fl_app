@@ -19,6 +19,7 @@ outboxへの追加と関連ローカル更新は、同じDrift DBを共有する
 session sync開始前にSQLite integrity checkを行い、健全性を確認できなければ再送を開始しない。破損DBの自動削除や自動再作成は
 未送信更新を黙って失うため採用しない。利用者がデータ損失を明示確認した場合だけDBとWAL／SHMをbackup対象外領域内へ隔離し、
 次の構築で空のDBを作成する。隔離物は自動replayやtelemetry送信の対象にしない。
+初期運用では隔離物を期間で自動削除せず、アプリのuninstallまたは将来追加するsupport主導の明示削除だけを削除条件とする。
 
 ## 却下案
 
@@ -33,7 +34,7 @@ session sync開始前にSQLite integrity checkを行い、健全性を確認で�
 - logout時は未送信件数を確認し、続行時に対象ユーザーのqueueを破棄する。
 - DBを端末backupから除外し、token、raw image、個人情報を保存しない前提とする。
 - DB破損時はsession syncがfail closedになり、再試行または確認付きresetの導線が必要になる。
-- 隔離物の保存期間とsupport-led recoveryの要否は運用要件として別途決定する。
+- 隔離物は自動削除されないため、容量上限やsupport-led recovery／明示削除を導入する場合は機密区分と利用者同意を含む運用要件を別途決定する。
 
 ## 検証
 
@@ -41,6 +42,7 @@ session sync開始前にSQLite integrity checkを行い、健全性を確認で�
 - operation ID単位で重複送信と異なるユーザーへの引継ぎがないことを確認する。
 - 実SQLite fileで関連ローカル更新とenqueueのcommit／rollbackを確認する。
 - 正常DB、非DB file、確認なしreset、DB／WAL／SHM隔離後の新規DB作成を自動testで確認する。
+- 専用UIで一時的な利用不能と破損を区別し、再試行、データ損失確認、handle再構築、同期再開をwidget／provider testで確認する。
 
 ## 再評価条件
 

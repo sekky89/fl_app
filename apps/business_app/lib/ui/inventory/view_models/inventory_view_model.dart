@@ -6,6 +6,8 @@ import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/forms/typed_form_state.dart';
+import 'package:fl_app/ui/core/ui/navigation_intent.dart';
+import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -32,8 +34,6 @@ enum InventoryActionResult {
   invalidState,
   unknownProduct,
   validationFailed,
-  submissionInProgress,
-  submissionFailed,
 }
 
 enum InventoryQuantityErrorCode { required, invalidFormat, negative, serverRejected }
@@ -69,6 +69,7 @@ abstract class InventoryState with _$InventoryState implements TypedFormState {
     InventorySubmissionFailureKind? submissionFailureKind,
     InventorySubmissionReceipt? receipt,
     String? queuedOperationId,
+    NavigationIntent? submissionNavigationIntent,
   }) = _InventoryState;
 
   Map<String, InventoryCountLine> get linesByProductId => {for (final line in lines) line.product.id: line};
@@ -122,6 +123,7 @@ InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
 @riverpod
 final class InventoryViewModel extends _$InventoryViewModel {
   int _generation = 0;
+  int _effectSequence = 0;
   InventoryRequestCancellation? _activeReadCancellation;
   InventorySubmissionCommand? _pendingSubmissionCommand;
 
@@ -286,23 +288,27 @@ final class InventoryViewModel extends _$InventoryViewModel {
     }
   }
 
-  Future<InventoryActionResult> submit() async {
-    if (state.phase == InventoryPhase.submitting) return InventoryActionResult.submissionInProgress;
+  Future<void> submit() async {
+    if (state.phase == InventoryPhase.submitting) return;
     if (state.phase != InventoryPhase.reviewing && state.phase != InventoryPhase.submitFailure) {
-      return InventoryActionResult.invalidState;
+      return;
     }
     final issues = validateInventoryCount(shelf: state.selectedShelf, lines: state.lines);
     if (issues.isNotEmpty) {
-      state = state.copyWith(phase: InventoryPhase.counting, validationIssues: issues);
-      return InventoryActionResult.validationFailed;
+      _returnToCountingAfterSubmissionValidation(validationIssues: issues);
+      return;
     }
 
     final generation = _generation;
     final command = _pendingSubmissionCommand ??= _createSubmissionCommand();
-    state = state.copyWith(phase: InventoryPhase.submitting, submissionFailureKind: null);
+    state = state.copyWith(
+      phase: InventoryPhase.submitting,
+      submissionFailureKind: null,
+      submissionNavigationIntent: null,
+    );
     try {
       final outcome = await ref.read(inventorySubmissionGatewayProvider).submit(command);
-      if (!ref.mounted || generation != _generation) return InventoryActionResult.accepted;
+      if (!ref.mounted || generation != _generation) return;
       _pendingSubmissionCommand = null;
       switch (outcome) {
         case InventorySubmissionConfirmed(:final receipt):
@@ -322,27 +328,44 @@ final class InventoryViewModel extends _$InventoryViewModel {
             baselineQuantities: {for (final line in state.lines) line.product.id: line.countedQuantity},
           );
       }
-      return InventoryActionResult.accepted;
     } on InventorySubmissionException catch (error) {
-      if (!ref.mounted || generation != _generation) return InventoryActionResult.submissionFailed;
+      if (!ref.mounted || generation != _generation) return;
       if (error.fieldErrors.isNotEmpty) {
         _pendingSubmissionCommand = null;
-        state = state.copyWith(phase: InventoryPhase.counting, submissionFieldErrors: error.fieldErrors);
-        return InventoryActionResult.validationFailed;
+        _returnToCountingAfterSubmissionValidation(submissionFieldErrors: error.fieldErrors);
+        return;
       }
       if (_isDefinitiveSubmissionFailure(error.kind)) {
         _pendingSubmissionCommand = null;
       }
       state = state.copyWith(phase: InventoryPhase.submitFailure, submissionFailureKind: error.kind);
-      return InventoryActionResult.submissionFailed;
     } on Object {
-      if (!ref.mounted || generation != _generation) return InventoryActionResult.submissionFailed;
+      if (!ref.mounted || generation != _generation) return;
       state = state.copyWith(
         phase: InventoryPhase.submitFailure,
         submissionFailureKind: InventorySubmissionFailureKind.unknown,
       );
-      return InventoryActionResult.submissionFailed;
     }
+  }
+
+  void consumeSubmissionNavigation(UiEffectId id) {
+    if (state.submissionNavigationIntent?.id == id) {
+      state = state.copyWith(submissionNavigationIntent: null);
+    }
+  }
+
+  void _returnToCountingAfterSubmissionValidation({
+    List<InventoryValidationIssue> validationIssues = const [],
+    List<InventorySubmissionFieldError> submissionFieldErrors = const [],
+  }) {
+    state = state.copyWith(
+      phase: InventoryPhase.counting,
+      validationIssues: validationIssues,
+      submissionFieldErrors: submissionFieldErrors,
+      submissionNavigationIntent: BackNavigationIntent(
+        id: UiEffectId('${flowId.value}:inventory-submission:${++_effectSequence}'),
+      ),
+    );
   }
 
   InventorySubmissionCommand _createSubmissionCommand() {

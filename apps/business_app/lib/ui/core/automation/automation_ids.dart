@@ -12,6 +12,8 @@ abstract final class ScreenAutomationIds {
   static const inventorySubmit = AutomationId('screen.inventory.submit');
   static const validationLab = AutomationId('screen.validation-lab');
   static const outboxLab = AutomationId('screen.outbox-lab');
+  static const outboxStorageRecovery = AutomationId('screen.outbox-storage-recovery');
+  static const largeListLab = AutomationId('screen.large-list-lab');
 }
 
 abstract final class LoginAutomationIds {
@@ -23,6 +25,14 @@ abstract final class LoginAutomationIds {
   static const configurationLogout = AutomationId('session.configuration_error.logout');
 }
 
+abstract final class SplashAutomationIds {
+  static const status = AutomationId('splash.status');
+  static const loading = AutomationId('splash.loading');
+  static const error = AutomationId('splash.error');
+  static const retry = AutomationId('splash.retry');
+  static const signOut = AutomationId('splash.sign-out');
+}
+
 abstract final class MenuAutomationIds {
   static const list = AutomationId('menu.list');
   static const option = AutomationId('menu.option');
@@ -30,6 +40,7 @@ abstract final class MenuAutomationIds {
   static const error = AutomationId('menu.error');
   static const validationLab = AutomationId('menu.validation-lab');
   static const outboxLab = AutomationId('menu.outbox-lab');
+  static const largeListLab = AutomationId('menu.large-list-lab');
   static const logout = AutomationId('menu.logout');
 }
 
@@ -44,6 +55,17 @@ abstract final class OutboxLabAutomationIds {
   static const discard = AutomationId('outbox-lab.discard');
   static const loading = AutomationId('outbox-lab.loading');
   static const error = AutomationId('outbox-lab.error');
+}
+
+abstract final class OutboxStorageRecoveryAutomationIds {
+  static const status = AutomationId('outbox-storage-recovery.status');
+  static const error = AutomationId('outbox-storage-recovery.error');
+  static const loading = AutomationId('outbox-storage-recovery.loading');
+  static const retry = AutomationId('outbox-storage-recovery.retry');
+  static const reset = AutomationId('outbox-storage-recovery.reset');
+  static const resetDialog = AutomationId('outbox-storage-recovery.reset-dialog');
+  static const resetConfirm = AutomationId('outbox-storage-recovery.reset-confirm');
+  static const resetCancel = AutomationId('outbox-storage-recovery.reset-cancel');
 }
 
 abstract final class ValidationLabAutomationIds {
@@ -62,6 +84,16 @@ abstract final class ValidationLabAutomationIds {
   static const apiDelay = AutomationId('validation-lab.api.delay');
   static const apiRun = AutomationId('validation-lab.api.run');
   static const apiStatus = AutomationId('validation-lab.api.status');
+}
+
+abstract final class LargeListLabAutomationIds {
+  static const status = AutomationId('large-list-lab.status');
+  static const recordCount = AutomationId('large-list-lab.record-count');
+  static const endReached = AutomationId('large-list-lab.end-reached');
+  static const load = AutomationId('large-list-lab.load');
+  static const loading = AutomationId('large-list-lab.loading');
+  static const jumpToEnd = AutomationId('large-list-lab.jump-to-end');
+  static const row = AutomationId('large-list-lab.row');
 }
 
 abstract final class InventoryAutomationIds {
@@ -118,18 +150,26 @@ abstract final class AutomationIds {
     ScreenAutomationIds.inventorySubmit,
     ScreenAutomationIds.validationLab,
     ScreenAutomationIds.outboxLab,
+    ScreenAutomationIds.outboxStorageRecovery,
+    ScreenAutomationIds.largeListLab,
     LoginAutomationIds.form,
     LoginAutomationIds.submit,
     LoginAutomationIds.loading,
     LoginAutomationIds.sessionLoading,
     LoginAutomationIds.error,
     LoginAutomationIds.configurationLogout,
+    SplashAutomationIds.status,
+    SplashAutomationIds.loading,
+    SplashAutomationIds.error,
+    SplashAutomationIds.retry,
+    SplashAutomationIds.signOut,
     MenuAutomationIds.list,
     MenuAutomationIds.option,
     MenuAutomationIds.loading,
     MenuAutomationIds.error,
     MenuAutomationIds.validationLab,
     MenuAutomationIds.outboxLab,
+    MenuAutomationIds.largeListLab,
     MenuAutomationIds.logout,
     OutboxLabAutomationIds.status,
     OutboxLabAutomationIds.pendingCount,
@@ -141,6 +181,14 @@ abstract final class AutomationIds {
     OutboxLabAutomationIds.discard,
     OutboxLabAutomationIds.loading,
     OutboxLabAutomationIds.error,
+    OutboxStorageRecoveryAutomationIds.status,
+    OutboxStorageRecoveryAutomationIds.error,
+    OutboxStorageRecoveryAutomationIds.loading,
+    OutboxStorageRecoveryAutomationIds.retry,
+    OutboxStorageRecoveryAutomationIds.reset,
+    OutboxStorageRecoveryAutomationIds.resetDialog,
+    OutboxStorageRecoveryAutomationIds.resetConfirm,
+    OutboxStorageRecoveryAutomationIds.resetCancel,
     ValidationLabAutomationIds.dataSource,
     ValidationLabAutomationIds.workflowApiBaseUrl,
     ValidationLabAutomationIds.dataProfile,
@@ -156,6 +204,13 @@ abstract final class AutomationIds {
     ValidationLabAutomationIds.apiDelay,
     ValidationLabAutomationIds.apiRun,
     ValidationLabAutomationIds.apiStatus,
+    LargeListLabAutomationIds.status,
+    LargeListLabAutomationIds.recordCount,
+    LargeListLabAutomationIds.endReached,
+    LargeListLabAutomationIds.load,
+    LargeListLabAutomationIds.loading,
+    LargeListLabAutomationIds.jumpToEnd,
+    LargeListLabAutomationIds.row,
     InventoryAutomationIds.list,
     InventoryAutomationIds.listItem,
     InventoryAutomationIds.flowBack,
