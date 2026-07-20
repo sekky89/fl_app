@@ -98,6 +98,36 @@ void main() {
     await repository.dispose();
     await expectLater(repository.countForUser('user-a'), throwsStateError);
   });
+
+  test('transaction rolls enqueue back when a related local write fails', () async {
+    await expectLater(
+      repository.transaction(() async {
+        await repository.enqueue(operation());
+        throw StateError('related local write failed');
+      }),
+      throwsStateError,
+    );
+
+    expect(await repository.countForUser('user-a'), 0);
+  });
+
+  test('enforces queue count and payload byte capacity', () async {
+    await repository.dispose();
+    repository = InMemoryOutboxRepository(capacity: const OutboxCapacity(maxOperations: 1, maxPayloadBytes: 100));
+    await repository.enqueue(operation());
+
+    await expectLater(
+      repository.enqueue(operation(operationId: 'operation-2', idempotencyKey: 'key-2')),
+      throwsA(
+        isA<OutboxEnqueueException>().having(
+          (error) => error.failure,
+          'failure',
+          OutboxEnqueueFailure.capacityExceeded,
+        ),
+      ),
+    );
+    expect(await repository.countForUser('user-a'), 1);
+  });
 }
 
 OutboxOperation operation({

@@ -272,6 +272,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationLabFeedbackFailed => 'Probe failed';
 
   @override
+  String get validationLabApiTitle => 'HTTP response performance probe';
+
+  @override
+  String get validationLabApiDescription =>
+      'Call the local strict mock API and separate asynchronous wait, response transform, and generated model conversion time.';
+
+  @override
+  String get validationLabApiBaseUrl => 'Mock API base URL';
+
+  @override
+  String get validationLabApiPayload => 'Response payload';
+
+  @override
+  String get validationLabApiGzip => 'Use gzip response';
+
+  @override
+  String get validationLabApiDelay => 'Server delay';
+
+  @override
+  String get validationLabApiRun => 'Run HTTP probe';
+
+  @override
+  String get validationLabApiIdle => 'HTTP probe ready';
+
+  @override
+  String get validationLabApiRunning => 'HTTP probe running';
+
+  @override
+  String get validationLabApiCompleted => 'HTTP probe completed';
+
+  @override
+  String get validationLabApiFailed => 'HTTP probe failed. Check the mock API URL and server log.';
+
+  @override
+  String validationLabApiResult(int items, int bytes, String totalMs, String waitMs, String decodeMs, String modelMs) {
+    return '$items items / $bytes bytes / total $totalMs ms / async wait $waitMs ms / decode $decodeMs ms / model $modelMs ms';
+  }
+
+  @override
   String get logoutPendingTitle => 'Discard unsent updates?';
 
   @override
@@ -340,4 +379,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get outboxActionError => 'The outbox operation could not be completed.';
+
+  @override
+  String get acknowledge => 'OK';
+
+  @override
+  String get globalAuthenticationExpiredTitle => 'Session expired';
+
+  @override
+  String get globalAuthenticationExpiredMessage => 'Sign in again to continue.';
+
+  @override
+  String get globalMaintenanceTitle => 'Maintenance in progress';
+
+  @override
+  String get globalMaintenanceMessage => 'The service is temporarily unavailable due to maintenance.';
+
+  @override
+  String get globalForceUpdateTitle => 'Update required';
+
+  @override
+  String get globalForceUpdateMessage => 'Install the latest version to continue.';
+
+  @override
+  String get globalServiceUnavailableTitle => 'Service unavailable';
+
+  @override
+  String get globalServiceUnavailableMessage => 'The service is temporarily unavailable. Try again later.';
+
+  @override
+  String get globalFatalInitializationTitle => 'Could not start the app';
+
+  @override
+  String get globalFatalInitializationMessage => 'Close the app and try again.';
 }

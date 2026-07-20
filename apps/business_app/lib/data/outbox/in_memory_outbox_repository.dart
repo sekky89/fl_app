@@ -11,11 +11,52 @@ import 'outbox_status_mapping.dart';
 ///
 /// Web intentionally keeps outbox state only for the current app process. The
 /// mobile implementations use Drift-backed SQLite instead.
-final class InMemoryOutboxRepository implements OutboxRepository, OutboxStatusRepository {
+final class InMemoryOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
+  InMemoryOutboxRepository({this.capacity = const OutboxCapacity()});
+
+  final OutboxCapacity capacity;
   final Map<String, OutboxOperation> _operations = {};
   final Map<String, String> _operationIdByIdempotencyKey = {};
   bool _isDisposed = false;
   final StreamController<String> _changes = StreamController<String>.broadcast(sync: true);
+  int _transactionDepth = 0;
+  final Set<String> _transactionChanges = {};
+
+  @override
+  Future<T> transaction<T>(Future<T> Function() action) async {
+    _ensureOpen();
+    if (_transactionDepth > 0) {
+      _transactionDepth++;
+      try {
+        return await action();
+      } finally {
+        _transactionDepth--;
+      }
+    }
+    final operationsBefore = Map<String, OutboxOperation>.of(_operations);
+    final keysBefore = Map<String, String>.of(_operationIdByIdempotencyKey);
+    _transactionDepth = 1;
+    try {
+      final result = await action();
+      _transactionDepth = 0;
+      final changedUsers = Set<String>.of(_transactionChanges);
+      _transactionChanges.clear();
+      for (final userId in changedUsers) {
+        _notifyChange(userId);
+      }
+      return result;
+    } on Object {
+      _operations
+        ..clear()
+        ..addAll(operationsBefore);
+      _operationIdByIdempotencyKey
+        ..clear()
+        ..addAll(keysBefore);
+      _transactionDepth = 0;
+      _transactionChanges.clear();
+      rethrow;
+    }
+  }
 
   @override
   Future<void> enqueue(OutboxOperation operation) async {
@@ -28,6 +69,13 @@ final class InMemoryOutboxRepository implements OutboxRepository, OutboxStatusRe
     }
     if (_operationIdByIdempotencyKey.containsKey(operation.idempotencyKey)) {
       throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateIdempotencyKey);
+    }
+    final payloadBytes = _operations.values.fold<int>(
+      utf8.encode(operation.payloadJson).length,
+      (total, existing) => total + utf8.encode(existing.payloadJson).length,
+    );
+    if (_operations.length >= capacity.maxOperations || payloadBytes > capacity.maxPayloadBytes) {
+      throw const OutboxEnqueueException(OutboxEnqueueFailure.capacityExceeded);
     }
 
     _operations[operation.operationId] = operation;
@@ -260,6 +308,10 @@ final class InMemoryOutboxRepository implements OutboxRepository, OutboxStatusRe
   }
 
   void _notifyChange(String userId) {
+    if (_transactionDepth > 0) {
+      _transactionChanges.add(userId);
+      return;
+    }
     if (!_changes.isClosed) _changes.add(userId);
   }
 

@@ -2,6 +2,7 @@
 flutter = { version = "3.44", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
 fnox = "latest"
 java = "25"
+go = "1.26.5"
 jujutsu = "0.43.0"
 lefthook = "2.1.9"
 python = "3.14.6"
@@ -72,7 +73,7 @@ run = "flutter gen-l10n"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client"]
+run = ["mise run test:business-app", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:mock-api", "mise run test:mock-api-client"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
@@ -107,6 +108,7 @@ run = [
   "mise run test",
   "mise run build:web",
   "mise run api:validate",
+  "mise run api:mock:generate:check",
   "mise run codex:validate",
 ]
 
@@ -117,6 +119,33 @@ run = "uv run tooling/codex/validate.py"
 [tasks."api:validate"]
 description = "Validate the OpenAPI contract"
 run = "uvx --from openapi-spec-validator==0.9.0 openapi-spec-validator openapi/openapi.yaml"
+
+[tasks."api:mock:generate"]
+description = "Regenerate the measurement mock API from OpenAPI"
+dir = "{{config_root}}/tools/mock_api"
+run = "go generate ./..."
+
+[tasks."api:mock:generate:check"]
+description = "Verify the generated mock API server is current"
+dir = "{{config_root}}/tools/mock_api"
+run = "go run ./cmd/checkgenerated"
+
+[tasks."api:mock:run"]
+description = "Run the measurement mock API (MOCK_API_ADDR defaults to :8080)"
+dir = "{{config_root}}/tools/mock_api"
+raw = true
+raw_args = true
+run = "go run ."
+
+[tasks."test:mock-api"]
+description = "Run mock API tests and verify generated server code compiles"
+dir = "{{config_root}}/tools/mock_api"
+run = "go test ./..."
+
+[tasks."test:mock-api-client"]
+description = "Run the generated Dart client against the strict Go mock API"
+dir = "{{config_root}}/apps/business_app"
+run = "dart run tool/run_mock_api_client_integration.dart"
 
 [tasks.push]
 description = "Run pre-push checks, then push with jj"

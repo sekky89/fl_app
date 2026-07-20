@@ -91,6 +91,28 @@
   "validationLabFeedbackRunning": "Probe running",
   "validationLabFeedbackCompleted": "Probe completed",
   "validationLabFeedbackFailed": "Probe failed",
+  "validationLabApiTitle": "HTTP response performance probe",
+  "validationLabApiDescription": "Call the local strict mock API and separate asynchronous wait, response transform, and generated model conversion time.",
+  "validationLabApiBaseUrl": "Mock API base URL",
+  "validationLabApiPayload": "Response payload",
+  "validationLabApiGzip": "Use gzip response",
+  "validationLabApiDelay": "Server delay",
+  "validationLabApiRun": "Run HTTP probe",
+  "validationLabApiIdle": "HTTP probe ready",
+  "validationLabApiRunning": "HTTP probe running",
+  "validationLabApiCompleted": "HTTP probe completed",
+  "validationLabApiFailed": "HTTP probe failed. Check the mock API URL and server log.",
+  "validationLabApiResult": "{items} items / {bytes} bytes / total {totalMs} ms / async wait {waitMs} ms / decode {decodeMs} ms / model {modelMs} ms",
+  "@validationLabApiResult": {
+    "placeholders": {
+      "items": {"type": "int"},
+      "bytes": {"type": "int"},
+      "totalMs": {"type": "String"},
+      "waitMs": {"type": "String"},
+      "decodeMs": {"type": "String"},
+      "modelMs": {"type": "String"}
+    }
+  },
   "logoutPendingTitle": "Discard unsent updates?",
   "logoutPendingMessage": "{count} unsent updates remain. Signing out will discard them.",
   "@logoutPendingMessage": {"placeholders": {"count": {"type": "int"}}},
@@ -115,5 +137,16 @@
   "outboxDiscardTitle": "Discard this failed update?",
   "outboxDiscardMessage": "The stored update will be deleted after confirmation.",
   "outboxLoadError": "Outbox status could not be loaded.",
-  "outboxActionError": "The outbox operation could not be completed."
+  "outboxActionError": "The outbox operation could not be completed.",
+  "acknowledge": "OK",
+  "globalAuthenticationExpiredTitle": "Session expired",
+  "globalAuthenticationExpiredMessage": "Sign in again to continue.",
+  "globalMaintenanceTitle": "Maintenance in progress",
+  "globalMaintenanceMessage": "The service is temporarily unavailable due to maintenance.",
+  "globalForceUpdateTitle": "Update required",
+  "globalForceUpdateMessage": "Install the latest version to continue.",
+  "globalServiceUnavailableTitle": "Service unavailable",
+  "globalServiceUnavailableMessage": "The service is temporarily unavailable. Try again later.",
+  "globalFatalInitializationTitle": "Could not start the app",
+  "globalFatalInitializationMessage": "Close the app and try again."
 }

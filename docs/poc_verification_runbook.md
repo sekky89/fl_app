@@ -17,6 +17,8 @@ mise run verify:poc
 | --- | --- |
 | `mise run analyze` | package境界、型、lint上の整合性 |
 | `mise run test` | provider lifecycle、routing、form、outbox、scanner contract、feedback、Semantics、大量list |
+| `mise run test:mock-api` | OpenAPI生成のGo strict server、large payload、gzip、遅延、typed error |
+| `mise run test:mock-api-client` | strict mock serverと生成Dart clientによる5,000件の実通信・decode計測 |
 | `mise run build:web` | native-only importの漏出防止とWeb stub/no-opのbuild成立 |
 | `mise run api:validate` | OpenAPI文書の構造妥当性 |
 | `mise run codex:validate` | repository固有agent、rule、skillの整合性 |
@@ -57,6 +59,7 @@ debug buildのValidation Labでは、fixture設定は次回Login sessionから�
 - send outcome: online success／offline／transient／pessimistic lock／data conflict
 - scanner／audio／Haptic probe: 単独、feedbackなし、同時実行
 - Outbox status: pending／failed、failure code、manual retry、確認後discard
+- API performance: base URL、small／large、gzip、server delay、HTTP待ち／decode／model変換近似値
 
 表示状態と操作はSemantics identifierで観測できるため、Marionetteで探索した再現手順をwidget／integration testへ移せる。
 
@@ -64,6 +67,9 @@ feedback probeは`validation-lab.feedback.fixture`で`none`／`audioOnly`／`hap
 `validation-lab.feedback.run`で一回だけ起動する。`validation-lab.feedback.status`のvalueは
 `phase=<idle|running|completed|failed>;fixture=<...>;elapsedMs=<...>`形式で開始、完了、失敗と経過時間を公開する。
 実行中の再操作は無視し、画面破棄後はnative feedbackを開始しない。Webはaudio／Hapticともno-opとする。
+
+HTTP probeを手動確認する場合は別terminalで`mise run api:mock:run`を起動し、Validation Labのbase URLを
+`http://127.0.0.1:8080`へ向ける。自動結合試験は`mise run test:mock-api-client`が専用portでserverを起動・終了する。
 
 ## iOS／Android実機計測
 

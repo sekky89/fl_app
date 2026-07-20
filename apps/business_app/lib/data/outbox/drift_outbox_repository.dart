@@ -8,10 +8,14 @@ import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'outbox_database.dart';
 import 'outbox_status_mapping.dart';
 
-final class DriftOutboxRepository implements OutboxRepository, OutboxStatusRepository {
-  const DriftOutboxRepository(this._database);
+final class DriftOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
+  const DriftOutboxRepository(this._database, {this.capacity = const OutboxCapacity()});
 
   final OutboxDatabase _database;
+  final OutboxCapacity capacity;
+
+  @override
+  Future<T> transaction<T>(Future<T> Function() action) => _database.transaction(action);
 
   @override
   Future<void> enqueue(OutboxOperation operation) async {
@@ -19,27 +23,53 @@ final class DriftOutboxRepository implements OutboxRepository, OutboxStatusRepos
       throw const OutboxEnqueueException(OutboxEnqueueFailure.invalidPayload);
     }
 
-    final duplicateOperation = await (_database.select(
-      _database.outboxEntries,
-    )..where((entry) => entry.operationId.equals(operation.operationId))).getSingleOrNull();
-    if (duplicateOperation != null) {
-      throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateOperation);
-    }
+    try {
+      await _database.transaction(() async {
+        final duplicateOperation = await (_database.select(
+          _database.outboxEntries,
+        )..where((entry) => entry.operationId.equals(operation.operationId))).getSingleOrNull();
+        if (duplicateOperation != null) {
+          throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateOperation);
+        }
 
-    final duplicateIdempotencyKey = await (_database.select(
-      _database.outboxEntries,
-    )..where((entry) => entry.idempotencyKey.equals(operation.idempotencyKey))).getSingleOrNull();
-    if (duplicateIdempotencyKey != null) {
-      throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateIdempotencyKey);
-    }
+        final duplicateIdempotencyKey = await (_database.select(
+          _database.outboxEntries,
+        )..where((entry) => entry.idempotencyKey.equals(operation.idempotencyKey))).getSingleOrNull();
+        if (duplicateIdempotencyKey != null) {
+          throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateIdempotencyKey);
+        }
 
-    final inserted = await _database
-        .into(_database.outboxEntries)
-        .insert(_toCompanion(operation), mode: InsertMode.insertOrIgnore);
-    if (inserted == 0) {
-      // The unique constraints are the final guard if another enqueue wins
-      // between the readable duplicate checks and this insert.
-      throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateOperation);
+        await _verifyCapacity(operation.payloadJson);
+        final inserted = await _database
+            .into(_database.outboxEntries)
+            .insert(_toCompanion(operation), mode: InsertMode.insertOrIgnore);
+        if (inserted == 0) {
+          throw const OutboxEnqueueException(OutboxEnqueueFailure.duplicateOperation);
+        }
+      });
+    } on OutboxEnqueueException {
+      rethrow;
+    } on Exception {
+      throw const OutboxEnqueueException(OutboxEnqueueFailure.storageUnavailable);
+    }
+  }
+
+  Future<void> _verifyCapacity(String payloadJson) async {
+    final rows = await (_database.selectOnly(
+      _database.outboxEntries,
+    )..addColumns([_database.outboxEntries.payloadJson])).get();
+    if (rows.length >= capacity.maxOperations) {
+      throw const OutboxEnqueueException(OutboxEnqueueFailure.capacityExceeded);
+    }
+    var payloadBytes = utf8.encode(payloadJson).length;
+    for (final row in rows) {
+      payloadBytes += utf8.encode(row.read(_database.outboxEntries.payloadJson) ?? '').length;
+      if (payloadBytes > capacity.maxPayloadBytes) {
+        throw const OutboxEnqueueException(OutboxEnqueueFailure.capacityExceeded);
+      }
+    }
+    if (payloadBytes > capacity.maxPayloadBytes) {
+      throw const OutboxEnqueueException(OutboxEnqueueFailure.capacityExceeded);
     }
   }
 

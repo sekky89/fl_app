@@ -10,9 +10,9 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
-| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、online復帰outbox同期、Crashlytics境界、Patrol smoke、実機performance計測、form server error、API実transport接続 |
-| 未実装 | nativeのdev／stg／prod定義、fnox値のDart runtime注入、Firebase／Store実設定、CI／Fastlane、Analyzer Plugin、FusedTransformer比較、OTA実装、本番画像認識SDK |
+| 実装済み | Pub workspace、`design_system`／`image_recognition` package、Riverpod scope、動的routingとvalidator、日英l10n、棚卸vertical slice、大量fixture、OpenAPI生成client／strict mock server、Drift／in-memory outbox、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、Talker、Semantics、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 一部実装 | flavor用taskとfnox profile、Auth0 adapter、Crashlytics境界、Patrol smoke、実機performance計測、form server error、生成APIの業務adapter接続 |
+| 未実装 | nativeのdev／stg／prod定義、fnox値のDart runtime注入、Firebase／Store実設定、CI／Fastlane、Analyzer Plugin、FusedTransformer閾値比較、OTA実装、本番画像認識SDK |
 | 要修正 | `debug:web`の`sh`／`open`依存、生成APIの`expectedVersion`と棚卸domain値の契約不一致、macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
 
 ## 2026-07-20 棚卸結果
@@ -29,6 +29,10 @@
 - [x] 画像認識fixtureのpermission、pause／resume、late callback抑止、重複ScanResult排除を確認できる。
 - [x] Validation Labでfeedbackなし／audioのみ／Hapticのみ／同時実行を選び、状態とelapsed timeをSemanticsとTimelineから確認できる。
 - [x] 2,000件級一覧のlazy build、末尾到達、大文字表示、日英fallback、主要automation IDをwidget testで確認できる。
+- [x] OpenAPI生成のGo strict mock serverと生成Dart clientを接続し、5,000件、gzip、遅延、typed errorをhost testで確認できる。
+- [x] outbox enqueueのtransaction rollback、件数／容量上限、online／foreground復帰同期を自動testで確認できる。
+- [x] `AppPageFrame`／`AppOverlayHost`、型付き`UiEffect`／Navigation Intent、global overlayの優先度と重複排除をwidget testで確認できる。
+- [x] `FusedTransformer`の50 KiB閾値、展開後body byte数、HTTP待ち／decode／生成model変換の近似値をValidation LabとTimelineで観測できる。
 - [x] macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
 
 ### 次に契約または実装が必要なもの
@@ -36,8 +40,8 @@
 - [ ] `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
 - [ ] OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixture transportを生成API adapterへ置換する。
 - [ ] Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
-- [ ] outbox enqueueと関連ローカル更新のtransaction一貫性、アプリ再起動後の自動同期、foreground復帰をintegration testへ追加する。
-- [ ] `FusedTransformer`のthreshold切替とdecode benchmark harnessを追加する。
+- [ ] outbox enqueueと将来追加する関連ローカル更新を同一DB transactionに含めるintegration testを追加する。
+- [ ] `FusedTransformer`の候補thresholdを切り替える実機decode benchmark harnessを追加する。
 - [ ] Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
 - [ ] macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
 
@@ -85,10 +89,10 @@
 - [ ] Filter状態の所有scopeを選べる構造を用意し、App scopeの値もアプリ再起動後には復元しない。
 - [ ] ViewModelを`Notifier`／`AsyncNotifier`とimmutable stateで構成し、業務状態をWidget stateへ置かない。
 - [ ] View／ViewModelの基本1対1、単方向データフロー、abstract Repository、stateless Serviceの境界を代表featureで実証する。
-- [ ] ViewModel method＋submission state＋`UiEffect`をCommand相当として実装し、Viewに非同期制御を持たせない。
-- [ ] `UiEffect`と型付きNavigation Intentを実装し、Dialog、Snackbar、遷移、Haptic等の一度限りの副作用を重複実行しない。
-- [ ] `design_system`、`ui/core`、feature固有Widgetの3階層を作り、`AppPageFrame`と`AppOverlayHost`を実装する。
-- [ ] global通知の重複排除、優先度、直列表示、background保留、logout時破棄を実装する。
+- [ ] ViewModel method＋submission state＋`UiEffect`をCommand相当として各代表業務へ適用し、Viewに非同期制御を持たせない。
+- [x] `UiEffect`と型付きNavigation Intentを実装し、一度限りの副作用を重複実行しない契約を確認する。
+- [x] `design_system`、`ui/core`、feature固有Widgetの3階層を作り、`AppPageFrame`と`AppOverlayHost`を実装する。
+- [x] global通知の重複排除、優先度、直列表示、background保留、logout時破棄を実装する。
 
 ### P1: 動的routing
 
@@ -127,9 +131,10 @@
 
 ### P2: API、decode、retry
 
-- [ ] OpenAPI生成packageとDio clientを作り、timeout、cancel、認証更新、error mappingを集約する。
-- [ ] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
-- [ ] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
+- [ ] OpenAPI生成packageとDio clientを作り、残るtimeout、cancel、認証更新、業務error mappingを集約する。
+- [x] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
+- [x] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
+- [x] OpenAPIから`oapi-codegen` strict serverを生成し、large payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。
 - [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
 - [x] operation ID／idempotency keyをonlineとoutbox再送で引き継ぎ、同じretry policyを使う。
 - [ ] `BackgroundTransformer`等の代替thresholdを下げる場合、実機計測でisolate起動／転送コストとの差を評価する。
@@ -141,10 +146,11 @@
 - [x] Drift DB、schema migration、transaction、outbox repositoryを実装する。
 - [x] operation ID、idempotency key、user、payload、schema、retry policy ID、時刻、試行回数、次回時刻、状態を保存する。
 - [x] pending／sending／failed／cancelled、件数、最終同期、再試行可否を公開する状態確認interfaceを実装する。
-- [ ] online復帰、次回起動、foreground復帰で自動送信し、成功時はevent通知後にrecordを削除する。
+- [x] online復帰、次回起動、foreground復帰で自動送信し、成功時はevent通知後にrecordを削除する。
 - [x] retryable／permanent／conflictを分類し、最大試行後もfailedとして保持する。
 - [ ] logout／ユーザー切替時に未送信件数と破棄を確認し、続行時はuser固有queue／cacheを削除する。
-- [ ] outboxの件数／容量上限、追加失敗、DB破損時の復旧方針を具体化する。
+- [x] outboxの件数／容量上限とtyped追加失敗を具体化する。
+- [ ] outbox DB破損時の復旧方針を具体化する。
 - [ ] iCloud Backup／Android Auto Backupからoutbox DBを除外する。
 - [x] Webには永続化を作り込まず、in-memory outbox stubを実装する。
 

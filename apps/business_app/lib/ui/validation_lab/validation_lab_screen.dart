@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
+import 'package:fl_app/data/api/api_performance_probe.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/responsive_content.dart';
+import 'package:fl_app/ui/validation_lab/view_models/api_performance_probe_controller.dart';
 import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,7 @@ class ValidationLabScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(validationLabControllerProvider);
     final feedbackProbe = ref.watch(feedbackProbeControllerProvider);
+    final apiProbe = ref.watch(apiPerformanceProbeControllerProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.validationLabTitle)),
       body: Semantics(
@@ -150,6 +153,93 @@ class ValidationLabScreen extends ConsumerWidget {
                 liveRegion: true,
                 child: Text(_feedbackProbeLabel(l10n, feedbackProbe.phase)),
               ),
+              const SizedBox(height: AppSpacing.large),
+              Text(l10n.validationLabApiTitle, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: AppSpacing.small),
+              Text(l10n.validationLabApiDescription),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.apiBaseUrl.value,
+                textField: true,
+                child: TextFormField(
+                  initialValue: apiProbe.baseUrl,
+                  enabled: apiProbe.phase != ApiPerformanceProbePhase.running,
+                  decoration: InputDecoration(labelText: l10n.validationLabApiBaseUrl),
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  onChanged: ref.read(apiPerformanceProbeControllerProvider.notifier).setBaseUrl,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.apiPayload.value,
+                value: apiProbe.payload.name,
+                child: SegmentedButton<ApiProbePayload>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: ApiProbePayload.small, label: Text(l10n.validationLabProfileSmall)),
+                    ButtonSegment(value: ApiProbePayload.large, label: Text(l10n.validationLabProfileLarge)),
+                  ],
+                  selected: {apiProbe.payload},
+                  onSelectionChanged: apiProbe.phase == ApiPerformanceProbePhase.running
+                      ? null
+                      : (selection) {
+                          ref.read(apiPerformanceProbeControllerProvider.notifier).setPayload(selection.single);
+                        },
+                ),
+              ),
+              Semantics(
+                identifier: ValidationLabAutomationIds.apiGzip.value,
+                toggled: apiProbe.gzip,
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.validationLabApiGzip),
+                  value: apiProbe.gzip,
+                  onChanged: apiProbe.phase == ApiPerformanceProbePhase.running
+                      ? null
+                      : ref.read(apiPerformanceProbeControllerProvider.notifier).setGzip,
+                ),
+              ),
+              Text(l10n.validationLabApiDelay),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.apiDelay.value,
+                value: apiProbe.delay.inMilliseconds.toString(),
+                child: SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(value: 0, label: Text('0 ms')),
+                    ButtonSegment(value: 100, label: Text('100 ms')),
+                    ButtonSegment(value: 500, label: Text('500 ms')),
+                  ],
+                  selected: {apiProbe.delay.inMilliseconds},
+                  onSelectionChanged: apiProbe.phase == ApiPerformanceProbePhase.running
+                      ? null
+                      : (selection) {
+                          ref
+                              .read(apiPerformanceProbeControllerProvider.notifier)
+                              .setDelay(Duration(milliseconds: selection.single));
+                        },
+                ),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              Semantics(
+                identifier: ValidationLabAutomationIds.apiRun.value,
+                button: true,
+                child: FilledButton(
+                  onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
+                      ? null
+                      : ref.read(apiPerformanceProbeControllerProvider.notifier).run,
+                  child: Text(l10n.validationLabApiRun),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.small),
+              Semantics(
+                identifier: ValidationLabAutomationIds.apiStatus.value,
+                value: apiProbe.observableValue,
+                liveRegion: true,
+                child: Text(_apiProbeLabel(l10n, apiProbe)),
+              ),
             ],
           ),
         ),
@@ -164,6 +254,27 @@ String _feedbackProbeLabel(AppLocalizations l10n, FeedbackProbePhase phase) => s
   FeedbackProbePhase.completed => l10n.validationLabFeedbackCompleted,
   FeedbackProbePhase.failed => l10n.validationLabFeedbackFailed,
 };
+
+String _apiProbeLabel(AppLocalizations l10n, ApiPerformanceProbeState state) {
+  final result = state.result;
+  if (result != null) {
+    String milliseconds(Duration value) => (value.inMicroseconds / 1000).toStringAsFixed(1);
+    return l10n.validationLabApiResult(
+      result.itemCount,
+      result.responseBodyBytes,
+      milliseconds(result.total),
+      milliseconds(result.asynchronousWaitApproximation),
+      milliseconds(result.responseTransform),
+      milliseconds(result.generatedModelConversionApproximation),
+    );
+  }
+  return switch (state.phase) {
+    ApiPerformanceProbePhase.idle => l10n.validationLabApiIdle,
+    ApiPerformanceProbePhase.running => l10n.validationLabApiRunning,
+    ApiPerformanceProbePhase.completed => l10n.validationLabApiCompleted,
+    ApiPerformanceProbePhase.failed => l10n.validationLabApiFailed,
+  };
+}
 
 class _ProfileSummary extends StatelessWidget {
   const _ProfileSummary({required this.profile});

@@ -7,7 +7,9 @@ import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/core/feedback/user_feedback.dart';
+import 'package:fl_app/data/api/api_performance_probe.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
+import 'package:fl_app/ui/validation_lab/view_models/api_performance_probe_controller.dart';
 import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,7 +53,12 @@ void main() {
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.validationLab.value), findsOneWidget);
     expect(find.text('2 shelves / 4 products'), findsOneWidget);
 
-    await tester.tap(find.text('Large'));
+    await tester.tap(
+      find.descendant(
+        of: find.bySemanticsIdentifier(ValidationLabAutomationIds.dataProfile.value),
+        matching: find.text('Large'),
+      ),
+    );
     await tester.pump();
 
     expect(find.text('100 shelves / 5960 products'), findsOneWidget);
@@ -158,6 +165,24 @@ void main() {
     expect(semantics.value, contains('failure=StateError'));
     expect(semantics.value, contains('elapsedMs='));
   });
+
+  testWidgets('runs the HTTP probe and exposes separated timing values through Semantics', (tester) async {
+    final runner = _ImmediateApiProbeRunner();
+    final container = ProviderContainer.test(overrides: [apiPerformanceProbeRunnerProvider.overrideWithValue(runner)]);
+    await tester.pumpWidget(_testApp(container));
+    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.apiRun.value);
+    await tester.ensureVisible(run);
+    await tester.tap(run);
+    await tester.pumpAndSettle();
+
+    final semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.apiStatus.value));
+    expect(semantics.value, contains('phase=completed'));
+    expect(semantics.value, contains('items=5000'));
+    expect(semantics.value, contains('asyncWaitMs=7.0'));
+    expect(semantics.value, contains('decodeMs=14.0'));
+    expect(semantics.value, contains('modelMs=3.0'));
+    expect(runner.calls, 1);
+  });
 }
 
 Widget _testApp(ProviderContainer container) => UncontrolledProviderScope(
@@ -199,4 +224,23 @@ final class _FailingAudio implements AudioFeedbackService {
 
   @override
   Future<void> play(AudioFeedbackCue cue) => throw StateError('fixture failure');
+}
+
+final class _ImmediateApiProbeRunner implements ApiPerformanceProbeRunner {
+  int calls = 0;
+
+  @override
+  Future<ApiPerformanceProbeResult> run(ApiPerformanceProbeRequest request) async {
+    calls++;
+    return const ApiPerformanceProbeResult(
+      itemCount: 5000,
+      responseBodyBytes: 1200000,
+      total: Duration(milliseconds: 25),
+      httpTotal: Duration(milliseconds: 22),
+      asynchronousWaitApproximation: Duration(milliseconds: 7),
+      requestEncode: Duration(milliseconds: 1),
+      responseTransform: Duration(milliseconds: 14),
+      generatedModelConversionApproximation: Duration(milliseconds: 3),
+    );
+  }
 }

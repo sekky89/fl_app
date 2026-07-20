@@ -50,6 +50,12 @@ void main() {
         'validation-lab.feedback.fixture',
         'validation-lab.feedback.run',
         'validation-lab.feedback.status',
+        'validation-lab.api.base-url',
+        'validation-lab.api.payload',
+        'validation-lab.api.gzip',
+        'validation-lab.api.delay',
+        'validation-lab.api.run',
+        'validation-lab.api.status',
         'inventory.list',
         'inventory.list.item',
         'inventory.scan.open',
@@ -76,6 +82,9 @@ void main() {
         'feedback.dialog',
         'feedback.dialog.confirm',
         'feedback.dialog.cancel',
+        'overlay.global',
+        'overlay.global.primary',
+        'overlay.global.secondary',
       ]),
     );
   });

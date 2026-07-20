@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
+import 'package:fl_app/ui/core/app_page_frame.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:fl_app/ui/workflow/view_models/business_flow_view_model.dart';
 import 'package:fl_app/ui/workflow/view_models/workflow_page_view_model.dart';
@@ -38,64 +39,63 @@ class _WorkflowStep1ScreenState extends ConsumerState<WorkflowStep1Screen> {
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'shelf-list');
     ref.watch(workflowPageViewModelProvider(pageId));
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.inventorySelectShelfTitle)),
-      body: Semantics(
-        identifier: ScreenAutomationIds.inventoryList.value,
-        container: true,
-        child: switch (state.phase) {
-          InventoryPhase.initial || InventoryPhase.loadingShelves => Center(
-            child: AppLoadingIndicator(automationId: FeedbackAutomationIds.loading.value),
-          ),
-          InventoryPhase.loadFailure => Center(
-            child: AppStateCard(
-              automationId: FeedbackAutomationIds.error.value,
-              variant: AppStateCardVariant.error,
-              title: l10n.loadError,
-              actionLabel: l10n.retry,
-              onAction: ref.read(provider.notifier).loadShelves,
-            ),
-          ),
-          _ => CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
-                sliver: SliverToBoxAdapter(
-                  child: Text(l10n.inventorySelectShelfDescription, style: Theme.of(context).textTheme.bodyLarge),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.all(AppSpacing.medium),
-                sliver: SliverList.separated(
-                  itemCount: state.shelves.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
-                  itemBuilder: (context, index) {
-                    final shelf = state.shelves[index];
-                    void selectShelf() => _selectShelf(shelf.id);
-                    return Semantics(
-                      identifier: InventoryAutomationIds.listItem.value,
-                      label: shelf.name,
-                      value: l10n.inventoryShelfLocations(shelf.locationCount),
-                      button: true,
-                      onTap: selectShelf,
-                      child: Card(
-                        child: ListTile(
-                          minTileHeight: 76,
-                          leading: const Icon(Icons.shelves),
-                          title: Text(shelf.name),
-                          subtitle: Text(l10n.inventoryShelfLocations(shelf.locationCount)),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: selectShelf,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        },
+    final pageState = switch (state.phase) {
+      InventoryPhase.initial || InventoryPhase.loadingShelves => AppPageLoading(
+        semanticsLabel: l10n.inventorySelectShelfDescription,
+        automationId: FeedbackAutomationIds.loading.value,
       ),
+      InventoryPhase.loadFailure => AppPageFailure(
+        title: l10n.loadError,
+        retryLabel: l10n.retry,
+        onRetry: ref.read(provider.notifier).loadShelves,
+        automationId: FeedbackAutomationIds.error.value,
+      ),
+      _ => AppPageReady(
+        CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
+              sliver: SliverToBoxAdapter(
+                child: Text(l10n.inventorySelectShelfDescription, style: Theme.of(context).textTheme.bodyLarge),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.all(AppSpacing.medium),
+              sliver: SliverList.separated(
+                itemCount: state.shelves.length,
+                separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
+                itemBuilder: (context, index) {
+                  final shelf = state.shelves[index];
+                  void selectShelf() => _selectShelf(shelf.id);
+                  return Semantics(
+                    identifier: InventoryAutomationIds.listItem.value,
+                    label: shelf.name,
+                    value: l10n.inventoryShelfLocations(shelf.locationCount),
+                    button: true,
+                    onTap: selectShelf,
+                    child: Card(
+                      child: ListTile(
+                        minTileHeight: 76,
+                        leading: const Icon(Icons.shelves),
+                        title: Text(shelf.name),
+                        subtitle: Text(l10n.inventoryShelfLocations(shelf.locationCount)),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: selectShelf,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    };
+
+    return AppPageFrame(
+      automationId: ScreenAutomationIds.inventoryList.value,
+      title: Text(l10n.inventorySelectShelfTitle),
+      state: pageState,
     );
   }
 

@@ -261,6 +261,44 @@ class AppLocalizationsJa extends AppLocalizations {
   String get validationLabFeedbackFailed => '失敗';
 
   @override
+  String get validationLabApiTitle => 'HTTPレスポンス性能検証';
+
+  @override
+  String get validationLabApiDescription => 'ローカルのstrict mock APIを呼び出し、非同期待ち、レスポンス変換、生成モデル変換の時間を分離します。';
+
+  @override
+  String get validationLabApiBaseUrl => 'Mock APIのベースURL';
+
+  @override
+  String get validationLabApiPayload => 'レスポンス量';
+
+  @override
+  String get validationLabApiGzip => 'gzipレスポンスを使用';
+
+  @override
+  String get validationLabApiDelay => 'サーバー遅延';
+
+  @override
+  String get validationLabApiRun => 'HTTP検証を実行';
+
+  @override
+  String get validationLabApiIdle => 'HTTP検証を実行できます';
+
+  @override
+  String get validationLabApiRunning => 'HTTP検証を実行中';
+
+  @override
+  String get validationLabApiCompleted => 'HTTP検証が完了しました';
+
+  @override
+  String get validationLabApiFailed => 'HTTP検証に失敗しました。Mock APIのURLとサーバーログを確認してください。';
+
+  @override
+  String validationLabApiResult(int items, int bytes, String totalMs, String waitMs, String decodeMs, String modelMs) {
+    return '$items件／$bytes bytes／全体 $totalMs ms／非同期待ち $waitMs ms／decode $decodeMs ms／model $modelMs ms';
+  }
+
+  @override
   String get logoutPendingTitle => '未送信の更新を破棄しますか？';
 
   @override
@@ -329,4 +367,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get outboxActionError => 'Outboxの操作を完了できませんでした。';
+
+  @override
+  String get acknowledge => 'OK';
+
+  @override
+  String get globalAuthenticationExpiredTitle => 'セッションの有効期限が切れました';
+
+  @override
+  String get globalAuthenticationExpiredMessage => '続けるには再度ログインしてください。';
+
+  @override
+  String get globalMaintenanceTitle => 'メンテナンス中です';
+
+  @override
+  String get globalMaintenanceMessage => 'メンテナンスのため一時的にサービスを利用できません。';
+
+  @override
+  String get globalForceUpdateTitle => 'アップデートが必要です';
+
+  @override
+  String get globalForceUpdateMessage => '続けるには最新版をインストールしてください。';
+
+  @override
+  String get globalServiceUnavailableTitle => 'サービスを利用できません';
+
+  @override
+  String get globalServiceUnavailableMessage => '一時的にサービスを利用できません。時間をおいて再度お試しください。';
+
+  @override
+  String get globalFatalInitializationTitle => 'アプリを起動できませんでした';
+
+  @override
+  String get globalFatalInitializationMessage => 'アプリを終了して再度お試しください。';
 }

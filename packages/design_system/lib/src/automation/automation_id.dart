@@ -70,6 +70,12 @@ abstract final class ValidationLabAutomationIds {
   static const feedbackFixture = AutomationId._('validation-lab.feedback.fixture');
   static const feedbackRun = AutomationId._('validation-lab.feedback.run');
   static const feedbackStatus = AutomationId._('validation-lab.feedback.status');
+  static const apiBaseUrl = AutomationId._('validation-lab.api.base-url');
+  static const apiPayload = AutomationId._('validation-lab.api.payload');
+  static const apiGzip = AutomationId._('validation-lab.api.gzip');
+  static const apiDelay = AutomationId._('validation-lab.api.delay');
+  static const apiRun = AutomationId._('validation-lab.api.run');
+  static const apiStatus = AutomationId._('validation-lab.api.status');
 }
 
 /// Identifiers for the inventory proof-of-concept flow.
@@ -113,6 +119,13 @@ abstract final class FeedbackAutomationIds {
   static const dialogCancel = AutomationId._('feedback.dialog.cancel');
 }
 
+/// Identifiers for the app-wide blocking overlay host.
+abstract final class OverlayAutomationIds {
+  static const global = AutomationId._('overlay.global');
+  static const primary = AutomationId._('overlay.global.primary');
+  static const secondary = AutomationId._('overlay.global.secondary');
+}
+
 /// Complete catalog used by validation and tooling.
 abstract final class AutomationIds {
   static const all = <AutomationId>[
@@ -153,6 +166,12 @@ abstract final class AutomationIds {
     ValidationLabAutomationIds.feedbackFixture,
     ValidationLabAutomationIds.feedbackRun,
     ValidationLabAutomationIds.feedbackStatus,
+    ValidationLabAutomationIds.apiBaseUrl,
+    ValidationLabAutomationIds.apiPayload,
+    ValidationLabAutomationIds.apiGzip,
+    ValidationLabAutomationIds.apiDelay,
+    ValidationLabAutomationIds.apiRun,
+    ValidationLabAutomationIds.apiStatus,
     InventoryAutomationIds.list,
     InventoryAutomationIds.listItem,
     InventoryAutomationIds.scanOpen,
@@ -179,5 +198,8 @@ abstract final class AutomationIds {
     FeedbackAutomationIds.dialog,
     FeedbackAutomationIds.dialogConfirm,
     FeedbackAutomationIds.dialogCancel,
+    OverlayAutomationIds.global,
+    OverlayAutomationIds.primary,
+    OverlayAutomationIds.secondary,
   ];
 }

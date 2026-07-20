@@ -1,6 +1,7 @@
 import 'package:fl_app/app/providers/outbox_session_sync_adapter.dart';
 import 'package:fl_app/app/providers/validation_lab_providers.dart';
 import 'package:fl_app/data/outbox/connectivity_outbox_sync_trigger.dart';
+import 'package:fl_app/data/outbox/app_lifecycle_outbox_sync_trigger.dart';
 import 'package:fl_app/data/outbox/outbox_repository_factory.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:fl_app/data/outbox/outbox_sync_coordinator.dart';
@@ -10,6 +11,7 @@ import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart'
 import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
+import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -61,7 +63,7 @@ OutboxSessionSyncService createOutboxSessionSyncService(Ref ref, String userId) 
     repository: repository,
     sender: ref.watch(outboxSenderProvider),
     retryPolicies: ref.watch(outboxRetryPoliciesProvider),
-    trigger: ConnectivityOutboxSyncTrigger(),
+    trigger: MergedOutboxSyncTrigger([ConnectivityOutboxSyncTrigger(), AppLifecycleOutboxSyncTrigger()]),
   );
   return CoordinatorOutboxSessionSyncService(coordinator, repository);
 }

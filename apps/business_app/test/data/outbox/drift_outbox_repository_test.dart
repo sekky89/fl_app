@@ -106,6 +106,54 @@ void main() {
     );
     expect(await repository.countForUser('user-a'), 0);
   });
+
+  test('transaction rolls enqueue back when a related local write fails', () async {
+    await expectLater(
+      repository.transaction(() async {
+        await repository.enqueue(operation());
+        throw StateError('related local write failed');
+      }),
+      throwsStateError,
+    );
+
+    expect(await repository.countForUser('user-a'), 0);
+  });
+
+  test('capacity limits reject enqueue without changing existing records', () async {
+    repository = DriftOutboxRepository(database, capacity: const OutboxCapacity(maxOperations: 2, maxPayloadBytes: 40));
+    await repository.enqueue(operation(payloadJson: '{"value":"12345"}'));
+    await repository.enqueue(
+      operation(operationId: 'operation-2', idempotencyKey: 'key-2', payloadJson: '{"value":"67890"}'),
+    );
+
+    await expectLater(
+      repository.enqueue(operation(operationId: 'operation-3', idempotencyKey: 'key-3', payloadJson: '{}')),
+      throwsA(
+        isA<OutboxEnqueueException>().having(
+          (error) => error.failure,
+          'failure',
+          OutboxEnqueueFailure.capacityExceeded,
+        ),
+      ),
+    );
+    expect(await repository.countForUser('user-a'), 2);
+  });
+
+  test('payload byte capacity rejects a single oversized request', () async {
+    repository = DriftOutboxRepository(database, capacity: const OutboxCapacity(maxOperations: 10, maxPayloadBytes: 3));
+
+    await expectLater(
+      repository.enqueue(operation(payloadJson: '{"value":"large"}')),
+      throwsA(
+        isA<OutboxEnqueueException>().having(
+          (error) => error.failure,
+          'failure',
+          OutboxEnqueueFailure.capacityExceeded,
+        ),
+      ),
+    );
+    expect(await repository.countForUser('user-a'), 0);
+  });
 }
 
 OutboxOperation operation({

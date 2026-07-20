@@ -572,6 +572,78 @@ abstract class AppLocalizations {
   /// **'Probe failed'**
   String get validationLabFeedbackFailed;
 
+  /// No description provided for @validationLabApiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP response performance probe'**
+  String get validationLabApiTitle;
+
+  /// No description provided for @validationLabApiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the local strict mock API and separate asynchronous wait, response transform, and generated model conversion time.'**
+  String get validationLabApiDescription;
+
+  /// No description provided for @validationLabApiBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock API base URL'**
+  String get validationLabApiBaseUrl;
+
+  /// No description provided for @validationLabApiPayload.
+  ///
+  /// In en, this message translates to:
+  /// **'Response payload'**
+  String get validationLabApiPayload;
+
+  /// No description provided for @validationLabApiGzip.
+  ///
+  /// In en, this message translates to:
+  /// **'Use gzip response'**
+  String get validationLabApiGzip;
+
+  /// No description provided for @validationLabApiDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Server delay'**
+  String get validationLabApiDelay;
+
+  /// No description provided for @validationLabApiRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run HTTP probe'**
+  String get validationLabApiRun;
+
+  /// No description provided for @validationLabApiIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP probe ready'**
+  String get validationLabApiIdle;
+
+  /// No description provided for @validationLabApiRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP probe running'**
+  String get validationLabApiRunning;
+
+  /// No description provided for @validationLabApiCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP probe completed'**
+  String get validationLabApiCompleted;
+
+  /// No description provided for @validationLabApiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP probe failed. Check the mock API URL and server log.'**
+  String get validationLabApiFailed;
+
+  /// No description provided for @validationLabApiResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} items / {bytes} bytes / total {totalMs} ms / async wait {waitMs} ms / decode {decodeMs} ms / model {modelMs} ms'**
+  String validationLabApiResult(int items, int bytes, String totalMs, String waitMs, String decodeMs, String modelMs);
+
   /// No description provided for @logoutPendingTitle.
   ///
   /// In en, this message translates to:
@@ -691,6 +763,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The outbox operation could not be completed.'**
   String get outboxActionError;
+
+  /// No description provided for @acknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get acknowledge;
+
+  /// No description provided for @globalAuthenticationExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get globalAuthenticationExpiredTitle;
+
+  /// No description provided for @globalAuthenticationExpiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to continue.'**
+  String get globalAuthenticationExpiredMessage;
+
+  /// No description provided for @globalMaintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance in progress'**
+  String get globalMaintenanceTitle;
+
+  /// No description provided for @globalMaintenanceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is temporarily unavailable due to maintenance.'**
+  String get globalMaintenanceMessage;
+
+  /// No description provided for @globalForceUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get globalForceUpdateTitle;
+
+  /// No description provided for @globalForceUpdateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the latest version to continue.'**
+  String get globalForceUpdateMessage;
+
+  /// No description provided for @globalServiceUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service unavailable'**
+  String get globalServiceUnavailableTitle;
+
+  /// No description provided for @globalServiceUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is temporarily unavailable. Try again later.'**
+  String get globalServiceUnavailableMessage;
+
+  /// No description provided for @globalFatalInitializationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the app'**
+  String get globalFatalInitializationTitle;
+
+  /// No description provided for @globalFatalInitializationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the app and try again.'**
+  String get globalFatalInitializationMessage;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
