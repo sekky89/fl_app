@@ -76,6 +76,7 @@ feedback probeは`validation-lab.feedback.fixture`で`none`／`audioOnly`／`hap
 | Haptic only | 意味ベースcue一回 |
 | combined | scanner確定とaudio／Hapticを同時実行 |
 | interruption | background復帰、audio interruption、camera interruption |
+| HTTP response processing | small／large JSON、gzip有無、初回／warm connection、開発ログ有無 |
 
 記録項目:
 
@@ -85,6 +86,27 @@ feedback probeは`validation-lab.feedback.fixture`で`none`／`audioOnly`／`hap
 - 初回／2回目以降のaudio開始時間
 - memory peak、画面close後のcamera／audio resource解放
 - iOS freeze／RNA、Android vitals相当の兆候
+- HTTPの通信待ちと、request encode／response受信後のCPU処理を分離した所要時間
+
+HTTPはリクエスト全体の経過時間だけで評価しない。以下の境界をDart Timelineへ記録し、各区間を分離する。
+
+```text
+request encode
+→ socket wait
+→ response bytes received
+→ transport gzip decompression
+→ JSON decode
+→ OpenAPI model deserialization
+→ ViewModel state update
+→ first frame rendered
+```
+
+- `socket wait`は非同期I/O待ちとして記録し、App Hang／ANR原因のCPU時間へ合算しない。
+- JSON decodeのmain isolate／background isolate実行を区別し、payload byte数とthresholdも記録する。
+- OpenAPI model変換、Dio interceptor、Talker body出力、state更新、Widget buildの時間を個別に確認する。
+- iOSはInstruments Hangsでmain run loopのbusy period、特に250 ms以上を確認する。
+- AndroidはPerfetto／Android vitalsでUI thread、frame、input dispatch ANRを確認する。iOSの250 ms基準をAndroid ANRの合格閾値として流用しない。
+- Flutter 3.29以降のiOS／AndroidはDart UI threadとplatform main threadが統合されている前提で、main isolate上のCPU処理をmain-thread workとして扱う。
 
 性能の合格閾値は最初のrelease実機baseline取得後に記入する。debug buildの体感値はbaselineにしない。
 
@@ -106,6 +128,12 @@ Dart Timelineへ出す。初回とwarm audioを比較する場合は同じprofil
 | Date | Commit | Flavor | Device／OS | Build mode | Case | First audio ms | Warm audio ms | Jank | Main-thread max block ms | Memory peak | Result／notes |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | | | | | release | | | | | | | |
+
+HTTP response processingは追加で次を記録する。
+
+| Payload bytes | Gzip | Request encode ms | Socket wait ms | Gzip ms | JSON decode ms／isolate | Model conversion ms | State-to-frame ms | Max main-thread block ms | ANR／Hang |
+| ---: | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| | | | | | | | | | |
 
 ## 現時点で外部条件が必要な項目
 

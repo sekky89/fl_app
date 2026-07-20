@@ -221,6 +221,8 @@
 - [ ] iOS音声開始時の約250 ms blockを、Dart TimelineとInstrumentsでDart UI isolate／iOS main threadへ切り分ける。
 - [ ] 同一端末、release build、初回／再生2回目、local／network、player再利用有無で音声libraryを比較する。
 - [ ] scanner単独、audio単独、Haptic単独、同時実行でframe time、hang、RNA／freeze report、memory、発熱を比較する。
+- [ ] HTTPをrequest encode、socket wait、response受信、gzip展開、JSON decode、OpenAPI model変換、state更新、first frameへ分解し、通信待ちとmain isolate上のCPU処理を切り分ける。
+- [ ] small／large JSON、gzip有無、初回／warm connection、Talker bodyログ有無を比較し、iOS App HangとAndroid ANR／frameへの影響を実機で計測する。
 - [ ] `FusedTransformer`の50 KiBと候補thresholdについて、decode時間、isolate起動／転送、UI frameへの影響を比較する。
 - [ ] 画像認識SDK導入後にcamera起動、読取時間、frame drop、background復帰、resource解放をiOS／Androidで確認する。
 - [ ] 大規模ListView／Sliverのlazy buildとdispose、rebuild範囲、scroll時memoryをDevToolsで確認する。
