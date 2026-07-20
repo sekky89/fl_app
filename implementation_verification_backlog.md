@@ -19,34 +19,34 @@
 
 ### この区切りで自動検証可能になったもの
 
-- `mise run verify:poc`でanalyze、全package test、Web build、OpenAPI／Codex設定検証を連続実行できる。
-- Login session／Business flow／Page scopeの子pop、flow終了、logout、認証期限切れとdispose回数をwidget testで確認できる。
-- route graphの未知screen、重複、循環、親欠落、到達不能、日英locale欠落と設定エラー画面のretry／logoutを確認できる。
-- formのclient validation、最初のerrorへのscroll／focus、dirty離脱、強制session teardown、二重submit抑止を確認できる。
-- 棚卸submitの即時成功とdurable queue保存、codec、idempotency、outbox replayを同じ分類とpolicyで確認できる。
-- Drift schema v1→v2 migration、再起動復元、user分離、failed保持、manual retry、確認後discardを確認できる。
-- debug Outbox画面でpending／failed／同期状態、failure code、再試行可否をSemanticsから確認できる。
-- 画像認識fixtureのpermission、pause／resume、late callback抑止、重複ScanResult排除を確認できる。
-- Validation Labでfeedbackなし／audioのみ／Hapticのみ／同時実行を選び、状態とelapsed timeをSemanticsとTimelineから確認できる。
-- 2,000件級一覧のlazy build、末尾到達、大文字表示、日英fallback、主要automation IDをwidget testで確認できる。
-- macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
+- [x] `mise run verify:poc`でanalyze、全package test、Web build、OpenAPI／Codex設定検証を連続実行できる。
+- [x] Login session／Business flow／Page scopeの子pop、flow終了、logout、認証期限切れとdispose回数をwidget testで確認できる。
+- [x] route graphの未知screen、重複、循環、親欠落、到達不能、日英locale欠落と設定エラー画面のretry／logoutを確認できる。
+- [x] formのclient validation、最初のerrorへのscroll／focus、dirty離脱、強制session teardown、二重submit抑止を確認できる。
+- [x] 棚卸submitの即時成功とdurable queue保存、codec、idempotency、outbox replayを同じ分類とpolicyで確認できる。
+- [x] Drift schema v1→v2 migration、再起動復元、user分離、failed保持、manual retry、確認後discardを確認できる。
+- [x] debug Outbox画面でpending／failed／同期状態、failure code、再試行可否をSemanticsから確認できる。
+- [x] 画像認識fixtureのpermission、pause／resume、late callback抑止、重複ScanResult排除を確認できる。
+- [x] Validation Labでfeedbackなし／audioのみ／Hapticのみ／同時実行を選び、状態とelapsed timeをSemanticsとTimelineから確認できる。
+- [x] 2,000件級一覧のlazy build、末尾到達、大文字表示、日英fallback、主要automation IDをwidget testで確認できる。
+- [x] macOS runnerから旧CocoaPods統合を除去し、Swift Package graphの解決まで確認できる。
 
 ### 次に契約または実装が必要なもの
 
-- `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
-- OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixture transportを生成API adapterへ置換する。
-- Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
-- outbox enqueueと関連ローカル更新のtransaction一貫性、アプリ再起動後の自動同期、foreground復帰をintegration testへ追加する。
-- `FusedTransformer`のthreshold切替とdecode benchmark harnessを追加する。
-- Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
-- macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
+- [ ] `InventorySubmissionGateway`へserver field errorのtyped field IDを追加し、field mappingとerror focusを検証する。
+- [ ] OpenAPI `ActionTarget.expectedVersion`に対応する棚卸domain値を決め、fixture transportを生成API adapterへ置換する。
+- [ ] Auth0の`AUTH0_CLIENT_ID`／audience／callbackをfnoxから注入し、`SessionController`を実adapterへ接続する。
+- [ ] outbox enqueueと関連ローカル更新のtransaction一貫性、アプリ再起動後の自動同期、foreground復帰をintegration testへ追加する。
+- [ ] `FusedTransformer`のthreshold切替とdecode benchmark harnessを追加する。
+- [ ] Android product flavorとiOS Scheme／Build Configuration、identifier、表示名、icon、callback URLを実定義する。
+- [ ] macOS integrationを対象に含める場合、PatrolのmacOS SPM module問題を解消するか、Patrolをmobile専用test packageへ分離する。
 
 ### 外部環境／実機待ち
 
-- iOS release実機でscanner／audio／Haptic単独・同時条件のTimeline、Instruments、Hangs、memory baselineを取得する。
-- Android実機でpermission、background復帰、audio interruptionとframe／memoryを計測する。
-- Auth0 tenant、Firebase project、署名、Store credentialを用いたWebView、Crashlytics symbolication、配布を確認する。
-- 本番画像認識SDK導入後に認識精度、camera lifecycle、resource解放を確認する。
+- [ ] iOS release実機でscanner／audio／Haptic単独・同時条件のTimeline、Instruments、Hangs、memory baselineを取得する。
+- [ ] Android実機でpermission、background復帰、audio interruptionとframe／memoryを計測する。
+- [ ] Auth0 tenant、Firebase project、署名、Store credentialを用いたWebView、Crashlytics symbolication、配布を確認する。
+- [ ] 本番画像認識SDK導入後に認識精度、camera lifecycle、resource解放を確認する。
 
 ## 優先順位
 
@@ -67,21 +67,21 @@
 - [ ] `debug:web`の`sh`／`open`依存を除去し、Dart製toolingまたはOS別の小さなadapterで既定ブラウザを開く。Windows追加を阻害しない形にする。
 - [ ] fnoxの必須値をbuild前にfail-fastで検証し、値をDart定数へ埋め込む必要があるものとnative build設定だけに必要なものを区別する。
 - [ ] `analysis_options.yaml`へstrict modeと合意済みの標準lintを追加する。
-- [ ] 新Analyzer Plugin形式の`riverpod_lint`を追加し、Riverpod関連packageを互換versionの一組として固定する。
+- [x] 新Analyzer Plugin形式の`riverpod_lint`を追加し、Riverpod関連packageを互換versionの一組として固定する。
 - [ ] CIを追加し、format、analyze、unit／widget test、code generation差分、Web buildを実行する。
 - [ ] DependabotまたはRenovateを選定し、Pub、Actions、Bundler、Gradle、SwiftPMのdependency更新を検出する。
 - [ ] macOS／Linux CIの責任範囲を分け、共通処理がLinuxでも通ることを保証する。
-- [ ] Pub workspace化のタイミングを決め、`apps/business_app`と`packages/*`へ段階的に移行する。
+- [x] Pub workspace化のタイミングを決め、`apps/business_app`と`packages/*`へ段階的に移行する。
 - [ ] ADRの配置とtemplateを用意し、dynamic routing、Provider lifecycle、debug secret logging、outbox、SwiftPM only、OTA後付けの判断を記録する。
 
 ### P1: アプリ骨格と状態管理
 
 - [ ] `bootstrap`、`app`、`config`、`routing`、`ui`、`domain`、`data`へ現行コードを再配置する。
 - [ ] Native Launch Screenの直後にFlutter Splashを置き、環境設定、DB、認証復元、必須SDKの初期化状態を管理する。
-- [ ] Splash → Login／Session loading → Menuの固定routeを型安全に実装し、起動画面へbackできないことを保証する。
-- [ ] App scopeのroot providerと、Login session／Business flow／Pageのtyped ID付きfamilyを実装する。nested `ProviderScope`はcontext ID／実装注入へ限定する。
-- [ ] Business flow／Pageのroute hostが対応familyを必要な期間だけwatchし、通常離脱ではauto-disposeされる構成にする。
-- [ ] logout、認証期限切れ、業務rootからMenuへのpopで対応session／flow／page familyを明示invalidateする。
+- [x] Splash → Login／Session loading → Menuの固定routeを型安全に実装し、起動画面へbackできないことを保証する。
+- [x] App scopeのroot providerと、Login session／Business flow／Pageのtyped ID付きfamilyを実装する。nested `ProviderScope`はcontext ID／実装注入へ限定する。
+- [x] Business flow／Pageのroute hostが対応familyを必要な期間だけwatchし、通常離脱ではauto-disposeされる構成にする。
+- [x] logout、認証期限切れ、業務rootからMenuへのpopで対応session／flow／page familyを明示invalidateする。
 - [ ] Filter状態の所有scopeを選べる構造を用意し、App scopeの値もアプリ再起動後には復元しない。
 - [ ] ViewModelを`Notifier`／`AsyncNotifier`とimmutable stateで構成し、業務状態をWidget stateへ置かない。
 - [ ] View／ViewModelの基本1対1、単方向データフロー、abstract Repository、stateless Serviceの境界を代表featureで実証する。
@@ -92,22 +92,22 @@
 
 ### P1: 動的routing
 
-- [ ] route configのschemaを、version、route ID、screen ID、path、親子関係、表示方法、scope種別を含むimmutable modelとして定義する。
-- [ ] 実装済み画面だけを登録する静的screen registryを作る。
-- [ ] menu／route config validatorを作り、未知screen、重複、親欠落、循環、到達不能、不正初期画面、parameter不整合を検出する。
-- [ ] Session loadingで一度だけ取得・検証し、Login session scopeへimmutable snapshotとして保持する。
-- [ ] `GoRouter.routingConfig`へ固定routeと動的業務routeを合成し、Business flowごとの`ShellRoute`、flow ID、family lifecycle hostを構築する。
-- [ ] logout／認証期限切れ時に動的graph、stack、intent、session／flow／page scopeを一括破棄する。
-- [ ] path／query parameterの型変換をRouter境界に集約し、具体的な業務データはscope provider経由で共有する。
+- [x] route configのschemaを、version、route ID、screen ID、path、親子関係、表示方法、scope種別を含むimmutable modelとして定義する。
+- [x] 実装済み画面だけを登録する静的screen registryを作る。
+- [x] menu／route config validatorを作り、未知screen、重複、親欠落、循環、到達不能、不正初期画面、parameter不整合を検出する。
+- [x] Session loadingで一度だけ取得・検証し、Login session scopeへimmutable snapshotとして保持する。
+- [x] `GoRouter.routingConfig`へ固定routeと動的業務routeを合成し、Business flowごとのroute host、flow ID、family lifecycleを構築する。
+- [x] logout／認証期限切れ時に動的graph、stack、intent、session／flow／page scopeを一括破棄する。
+- [x] path／query parameterの型変換をRouter境界に集約し、具体的な業務データはscope provider経由で共有する。
 - [ ] 同一screenの重複pushを検出し、route用途ごとの処理を定義する。
 - [ ] releaseで不正intentをcrashさせず、現在画面を維持して安全な診断情報を記録する。
 
 ### P1: 多言語化、日時、数値
 
-- [ ] `flutter_localizations`、`intl`、`gen_l10n`、`l10n.yaml`、日本語／英語ARBを導入する。
-- [ ] 日本語端末は日本語、それ以外は英語へfallbackするlocale resolverをApp scopeへ実装する。
+- [x] `flutter_localizations`、`intl`、`gen_l10n`、`l10n.yaml`、日本語／英語ARBを導入する。
+- [x] 日本語端末は日本語、それ以外は英語へfallbackするlocale resolverをApp scopeへ実装する。
 - [ ] 端末locale変更を実行中に反映し、ViewModel／Repositoryには翻訳済み文字列ではなくerror codeとparameterを保持する。
-- [ ] 動的menuの日本語／英語名とfallbackをvalidatorへ組み込む。
+- [x] 動的menuの日本語／英語名とfallbackをvalidatorへ組み込む。
 - [ ] Semantics、validation、native permission文言、アプリ表示名を日本語／英語へ対応させる。
 - [ ] `DateTime.now()`を置換可能なClockへ集約し、instant、local date-time、date-onlyを区別する。
 - [ ] JPYを整数の最小単位で扱うMoney境界とlocale対応formatterを用意する。
@@ -117,9 +117,9 @@
 - [ ] Flutter標準FormとRiverpodによる型付きForm Stateの共通パターンを1画面で実証する。
 - [ ] value、error code、field dirty、form dirty／valid、submission stateを実装する。
 - [ ] 入力中validation、server validationのfield mapping、最初のerrorへのscroll／focusを実装する。
-- [ ] 送信中のbutton非活性とspinner、ViewModel側の二重実行拒否、完了awaitを実装する。
-- [ ] `PopScope`でAppBar back、system back、iOS gesture、router popのdirty離脱確認を統一する。
-- [ ] 認証期限切れ、強制更新、致命的session破棄はdirty dialogで阻害しない。
+- [x] 送信中のbutton非活性とspinner、ViewModel側の二重実行拒否、完了awaitを実装する。
+- [x] `PopScope`でAppBar back、system back、iOS gesture、router popのdirty離脱確認を統一する。
+- [x] 認証期限切れ、強制更新、致命的session破棄はdirty dialogで阻害しない。
 - [ ] 共有操作Widgetと動的表示Widgetに型付きautomation IDを必須化し、Keyと`Semantics.identifier`へ反映する。
 - [ ] 主要画面、操作、表示値、非同期状態、errorへ安定したSemanticsを付与する。
 - [ ] VoiceOver／TalkBack、48×48 tap target、大きなtext／display scale、色以外の状態表現を最低accessibility baselineとして共通Widgetへ反映する。
@@ -130,33 +130,33 @@
 - [ ] OpenAPI生成packageとDio clientを作り、timeout、cancel、認証更新、error mappingを集約する。
 - [ ] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
 - [ ] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
-- [ ] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
-- [ ] operation ID／idempotency keyとserver側保証を前提に、onlineとoutbox再送で同じpolicyを使う。
+- [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
+- [x] operation ID／idempotency keyをonlineとoutbox再送で引き継ぎ、同じretry policyを使う。
 - [ ] `BackgroundTransformer`等の代替thresholdを下げる場合、実機計測でisolate起動／転送コストとの差を評価する。
 
 ### P2: 認証、ローカルDB、offline outbox
 
-- [ ] Auth0を`auth` packageへ閉じ込め、Native／WebのRepository interfaceを揃える。
-- [ ] Auth0 Credentials Managerでsession復元／logoutを行い、tokenを独自保存しない。
-- [ ] Drift DB、schema migration、transaction、outbox repositoryを実装する。
-- [ ] operation ID、idempotency key、user、payload、schema、retry policy ID、時刻、試行回数、次回時刻、状態を保存する。
-- [ ] pending／sending／failed／cancelled、件数、最終同期、再試行可否を公開する状態確認interfaceを実装する。
+- [x] Auth0を`data/auth`境界へ閉じ込め、Native／Webで共通のauthentication interfaceを揃える。
+- [x] Auth0 Credentials Managerでsession復元／logoutを行い、tokenを独自保存しないadapterを実装する。
+- [x] Drift DB、schema migration、transaction、outbox repositoryを実装する。
+- [x] operation ID、idempotency key、user、payload、schema、retry policy ID、時刻、試行回数、次回時刻、状態を保存する。
+- [x] pending／sending／failed／cancelled、件数、最終同期、再試行可否を公開する状態確認interfaceを実装する。
 - [ ] online復帰、次回起動、foreground復帰で自動送信し、成功時はevent通知後にrecordを削除する。
-- [ ] retryable／permanent／conflictを分類し、最大試行後もfailedとして保持する。
+- [x] retryable／permanent／conflictを分類し、最大試行後もfailedとして保持する。
 - [ ] logout／ユーザー切替時に未送信件数と破棄を確認し、続行時はuser固有queue／cacheを削除する。
 - [ ] outboxの件数／容量上限、追加失敗、DB破損時の復旧方針を具体化する。
 - [ ] iCloud Backup／Android Auto Backupからoutbox DBを除外する。
-- [ ] Webには永続化を作り込まず、in-memory outbox stubを実装する。
+- [x] Webには永続化を作り込まず、in-memory outbox stubを実装する。
 
 ### P2: 画像認識、音声、Haptic
 
-- [ ] 画像認識のstart／stop／pause／resume／result stream／disposeを持つinterfaceと共通result modelを作る。
-- [ ] 成功、認識なし、重複、複数候補、timeout、権限拒否、利用不可、SDK errorを再現するstubを作る。
-- [ ] Webでfixtureを選択／再生できるstub UIを作る。
+- [x] 画像認識のstart／stop／pause／resume／result stream／disposeを持つinterfaceと共通result modelを作る。
+- [x] 成功、認識なし、重複、複数候補、timeout、権限拒否、利用不可、SDK errorを再現するstubを作る。
+- [x] Webでfixtureを選択／再生できるstub UIを作る。
 - [ ] camera permission、lifecycle、画面破棄、追加読取停止、resource解放をViewModelとadapterで管理する。
-- [ ] 音声player／AudioSession adapterを作り、初期化、prepare、play開始、停止、破棄を計測可能にする。
-- [ ] `HapticFeedbackService`、意味ベースのenum、Web no-op、test fakeを作る。
-- [ ] 画像認識確定時の音声／Hapticの重複抑止、debounce、background／dispose後の無効化を実装する。
+- [x] 音声player／AudioSession adapterを作り、初期化、prepare、play開始、停止、破棄を計測可能にする。
+- [x] `HapticFeedbackService`、意味ベースのenum、Web no-op、test fakeを作る。
+- [x] 画像認識確定時の音声／Hapticの重複抑止、debounce、background／dispose後の無効化を実装する。
 
 ### P2: Loggingと例外処理
 
@@ -191,18 +191,18 @@
 
 ### 自動化して継続実行する検証
 
-- [ ] 全packageのformat、analyze、unit／widget／contract test。
+- [x] 全packageのformat、analyze、unit／widget／contract test。
 - [ ] code generation後に`jj diff`が空であること。
 - [ ] 日本語／英語ARBのkey、placeholder、metadata、未翻訳、生成差分。
-- [ ] Web buildにより`dart:io`やnative-only pluginの共通層への混入を検出する。
+- [x] Web buildにより`dart:io`やnative-only pluginの共通層への混入を検出する。
 - [ ] flavor定義、fnox profile、application ID、bundle ID、表示名、icon、callback URLの対応整合性。
-- [ ] route config validatorの正常系、未知screen、重複、循環、到達不能、parameter不正、locale名欠落fixture。
-- [ ] scopeの生成／dispose回数をobserverで検証し、子画面pop、業務root離脱、logout、認証期限切れを網羅する。
+- [x] route config validatorの正常系、未知screen、重複、循環、到達不能、parameter不正、locale名欠落fixture。
+- [x] scopeの生成／dispose回数をobserverで検証し、子画面pop、業務root離脱、logout、認証期限切れを網羅する。
 - [ ] Formのvalidation、dirty、二重送信、error focus、離脱確認、強制session破棄。
-- [ ] Semantics identifierの存在、screen内重複、動的value、loading／error状態。
+- [x] Semantics identifierの存在、screen内重複、動的value、loading／error状態。
 - [ ] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。
 - [ ] API client／認証／画像認識／Hapticの共通contract testをnative fakeとWeb stubへ適用する。
-- [ ] Flutter標準`integration_test`でapp bootstrapと主要smoke flowを実行できる状態を維持する。
+- [x] Flutter標準`integration_test`でapp bootstrapと主要smoke flowを実行できる状態を維持する。
 - [ ] Patrolでpermission、Auth0 WebView、background復帰、認証期限切れ、camera／audio割り込みを検証する。
 
 ### 導入時または変更時に実施する検証
