@@ -164,6 +164,8 @@
 - [x] Android emulatorのprofile modeで100,000件heavy scenario 2条件を採取し、件数／byte数／event-loop／FrameTimingを診断証拠として保存する。
 - [ ] 100,000件heavy scenarioをAndroid／iOS実機profileで採取し、main-isolate停滞、frame、native traceを評価する。emulator／Simulator debugは診断証拠に限定する。
 - [ ] `profile:http`をcross-platform Dart launcherへ移し、deviceとbuild modeの互換性、signing、deviceからのendpoint到達性、port/service identity、出力先をbuild前にpreflightする。
+  - [x] `http_performance_harness`用にDart launcher (`tool/profile_http_task.dart`) を追加し、HTTP_PROFILE_BUILD_MODE と `flutter drive` の `--profile/--debug`、`--driver/--target`、service health、service identity、schemaVersion、出力先ディレクトリをbuild前チェックする。
+  - [x] `HTTP_PROFILE_BASE_URL` 未指定時は `fnox` の `API_BASE_URL` を自動利用するfallbackを追加し、loopback URLのplatform依存到達性注意点を前段で提示する。
 - [ ] HTTP性能harnessを業務appのPatrol／Auth0等のplugin graphから分離し、対象外pluginのnative build失敗とbuild時間を計測から除外する。専用appへのsource移行済み。最終test／analyze／native build後にcloseする。
 - [x] 生成clientを棚卸読取／更新adapterへ接続し、target単位の入力、version、timeout、cancel、typed HTTP errorを集約する。
 - [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。

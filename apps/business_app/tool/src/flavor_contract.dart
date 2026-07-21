@@ -219,7 +219,7 @@ void _validateIos(
     for (final mode in ['Debug', 'Profile', 'Release']) {
       _expect(contents, '$mode-${flavor.name}', 'iOS scheme ${flavor.name} $mode mapping', errors);
     }
-    final lldbInit = 'customLLDBInitFile="\$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"';
+    const lldbInit = 'customLLDBInitFile="\$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"';
     if (RegExp(RegExp.escape(lldbInit)).allMatches(contents).length < 2) {
       errors.add('iOS scheme ${flavor.name} must configure Flutter LLDB init for Run and Test');
     }

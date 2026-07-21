@@ -150,6 +150,8 @@ mise run profile:http -- -d <device-id> \
   --dart-define=HTTP_PROFILE_THRESHOLDS=-1,0,51200,102400 \
   --dart-define=HTTP_PROFILE_ITERATIONS=3
 ```
+`HTTP_PROFILE_BASE_URL` は未指定時に `fnox` の `API_BASE_URL` を参照します。
+この値が `127.0.0.1` / `localhost` でも、実行対象がAndroid emulatorの場合は通常 `10.0.2.2` が必要になる点に注意してください。
 
 `HTTP_PROFILE_OUTPUT_PATH`はrepository rootではなく`apps/http_performance_harness`を基準に解決されるため、上記の保存先は
 `docs/reports/data/`となる。指定した場合、HTTP性能専用のintegration-test driverはprefixなしのNDJSONをそのpathへ保存し、

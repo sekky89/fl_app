@@ -50,6 +50,7 @@ app.*.map.json
 
 # Local developer configuration and secrets
 .mise.local.toml
+.mise/
 mise.local.toml
 .claude/settings.local.json
 .env

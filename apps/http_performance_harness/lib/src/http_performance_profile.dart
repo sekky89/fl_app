@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'api_performance_probe.dart';
-import 'flutter_runtime_performance_monitor.dart';
+import 'package:http_performance_harness/src/api_performance_probe.dart';
+import 'package:http_performance_harness/src/flutter_runtime_performance_monitor.dart';
 
 typedef ApiPerformanceProbeFactory = ApiPerformanceProbeRunner Function(int isolateThresholdBytes);
 typedef HttpPerformanceSampleSink = void Function(HttpPerformanceSample sample);
