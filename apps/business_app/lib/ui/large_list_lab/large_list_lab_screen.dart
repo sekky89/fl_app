@@ -88,22 +88,18 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
                   const SizedBox(height: AppSpacing.small),
                   Semantics(
                     identifier: LargeListLabAutomationIds.status.value,
-                    value: state.phase.name,
+                    value: _phaseLabel(l10n, state.phase),
                     liveRegion: true,
-                    child: Text(switch (state.phase) {
-                      LargeListLoadPhase.idle => l10n.largeListLabIdle,
-                      LargeListLoadPhase.loading => l10n.largeListLabLoading,
-                      LargeListLoadPhase.ready => l10n.largeListLabReady,
-                    }),
+                    child: Text(_phaseLabel(l10n, state.phase)),
                   ),
                   Semantics(
                     identifier: LargeListLabAutomationIds.recordCount.value,
-                    value: '${state.loadedRecordCount}',
+                    value: l10n.itemsCount(state.loadedRecordCount),
                     child: Text(l10n.itemsCount(state.loadedRecordCount)),
                   ),
                   Semantics(
                     identifier: LargeListLabAutomationIds.endReached.value,
-                    value: '${state.reachedEnd}',
+                    value: state.reachedEnd ? l10n.largeListLabEndReached : l10n.largeListLabEndNotReached,
                     liveRegion: true,
                     child: Text(state.reachedEnd ? l10n.largeListLabEndReached : l10n.largeListLabEndNotReached),
                   ),
@@ -158,3 +154,9 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
     _observeScrollEnd();
   }
 }
+
+String _phaseLabel(AppLocalizations l10n, LargeListLoadPhase phase) => switch (phase) {
+  LargeListLoadPhase.idle => l10n.largeListLabIdle,
+  LargeListLoadPhase.loading => l10n.largeListLabLoading,
+  LargeListLoadPhase.ready => l10n.largeListLabReady,
+};

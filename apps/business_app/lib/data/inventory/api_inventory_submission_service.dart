@@ -1,5 +1,5 @@
 import 'package:api_client/api_client.dart';
-import 'package:dio/dio.dart';
+import 'package:api_runtime/api_runtime.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
@@ -35,7 +35,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       operationsApi,
       acceptLanguage,
       Map.unmodifiable(additionalHeaders),
-      requestTimeout,
+      ApiRequestExecutor(timeout: requestTimeout),
       pollInterval,
       maxPollAttempts,
     );
@@ -46,7 +46,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     this._operationsApi,
     this._acceptLanguage,
     this._additionalHeaders,
-    this._requestTimeout,
+    this._requestExecutor,
     this._pollInterval,
     this._maxPollAttempts,
   );
@@ -55,7 +55,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   final OperationsApi _operationsApi;
   final String _acceptLanguage;
   final Map<String, dynamic> _additionalHeaders;
-  final Duration _requestTimeout;
+  final ApiRequestExecutor _requestExecutor;
   final Duration _pollInterval;
   final int _maxPollAttempts;
 
@@ -78,16 +78,16 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       return _receiptFromResult(result, command);
     } on InventoryRemoteSubmissionException {
       rethrow;
-    } on DioException catch (error) {
-      if (error.response?.statusCode == 202) {
-        final accepted = _deserializeAccepted(error.response?.data);
+    } on ApiTransportException catch (error) {
+      if (error.statusCode == 202) {
+        final accepted = _deserializeAccepted(error.responseBody);
         if (accepted != null && accepted.clientOperationId == command.request.operationId) {
           try {
             return await _waitForCompletion(accepted, command);
           } on InventoryRemoteSubmissionException {
             rethrow;
-          } on DioException catch (pollError) {
-            throw _normalizeDio(pollError);
+          } on ApiTransportException catch (pollError) {
+            throw _normalizeTransport(pollError);
           }
         }
         throw const InventoryRemoteSubmissionException(
@@ -96,7 +96,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
           code: 'response.accepted_invalid',
         );
       }
-      throw _normalizeDio(error);
+      throw _normalizeTransport(error);
     } on Object {
       throw const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.permanentFailure,
@@ -198,19 +198,8 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     return InventorySubmissionReceipt(submissionId: result.operationId);
   }
 
-  Future<T> _requestWithTimeout<T>(Future<T> Function(CancelToken cancelToken) request) async {
-    final cancelToken = CancelToken();
-    return request(cancelToken).timeout(
-      _requestTimeout,
-      onTimeout: () {
-        cancelToken.cancel('request timeout');
-        throw const InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.transientFailure,
-          failureKind: InventorySubmissionFailureKind.timeout,
-          code: 'network.timeout',
-        );
-      },
-    );
+  Future<T> _requestWithTimeout<T>(ApiRequest<T> request) async {
+    return _requestExecutor.execute(request);
   }
 
   ActionExecutionRequest _request(InventorySubmissionCommand command) => ActionExecutionRequest(
@@ -238,36 +227,33 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   ActionInputValue _quantityValue(int quantity) =>
       standardSerializers.deserializeWith(ActionInputValue.serializer, quantity)!;
 
-  InventoryRemoteSubmissionException _normalizeDio(DioException error) {
-    final response = error.response;
-    final status = response?.statusCode;
-    if (status != null) return _normalizeStatus(status, response?.data);
+  InventoryRemoteSubmissionException _normalizeTransport(ApiTransportException error) {
+    final status = error.statusCode;
+    if (status != null) return _normalizeStatus(status, error.responseBody);
 
-    return switch (error.type) {
-      DioExceptionType.cancel => const InventoryRemoteSubmissionException(
+    return switch (error.kind) {
+      ApiTransportFailureKind.cancelled => const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.permanentFailure,
         failureKind: InventorySubmissionFailureKind.cancelled,
         code: 'request.cancelled',
       ),
-      DioExceptionType.connectionTimeout ||
-      DioExceptionType.sendTimeout ||
-      DioExceptionType.receiveTimeout ||
-      DioExceptionType.transformTimeout => const InventoryRemoteSubmissionException(
+      ApiTransportFailureKind.timeout => const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.transientFailure,
         failureKind: InventorySubmissionFailureKind.timeout,
         code: 'network.timeout',
       ),
-      DioExceptionType.connectionError => const InventoryRemoteSubmissionException(
+      ApiTransportFailureKind.connection => const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.transientFailure,
         failureKind: InventorySubmissionFailureKind.connection,
         code: 'network.connection',
       ),
-      DioExceptionType.badCertificate => const InventoryRemoteSubmissionException(
+      ApiTransportFailureKind.badCertificate => const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.permanentFailure,
         failureKind: InventorySubmissionFailureKind.connection,
         code: 'network.bad_certificate',
       ),
-      DioExceptionType.badResponse || DioExceptionType.unknown => const InventoryRemoteSubmissionException(
+      ApiTransportFailureKind.httpResponse ||
+      ApiTransportFailureKind.unknown => const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.permanentFailure,
         failureKind: InventorySubmissionFailureKind.incompatibleContract,
         code: 'response.unreadable',

@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/app/startup/startup_controller.dart';
+import 'package:fl_app/ui/outbox/outbox_storage_recovery_screen.dart';
 import 'package:fl_app/ui/splash/splash_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,5 +24,26 @@ class _StartupSessionHostState extends ConsumerState<StartupSessionHost> {
   }
 
   @override
-  Widget build(BuildContext context) => const SplashScreen();
+  Widget build(BuildContext context) {
+    final startupState = ref.watch(startupControllerProvider);
+    final recoveryState = ref.watch(outboxStorageRecoveryControllerProvider);
+    if (_isOutboxFailure(startupState.failure) && recoveryState.phase != OutboxStorageRecoveryPhase.healthy) {
+      return OutboxStorageRecoveryScreen(
+        state: recoveryState,
+        onRetry: ref.read(sessionControllerProvider.notifier).retryBootstrap,
+        onResetConfirmed: () async {
+          final recovered = await ref
+              .read(outboxStorageRecoveryControllerProvider.notifier)
+              .resetAfterDataLossConfirmation();
+          if (recovered) {
+            await ref.read(sessionControllerProvider.notifier).retryBootstrap();
+          }
+        },
+      );
+    }
+    return const SplashScreen();
+  }
 }
+
+bool _isOutboxFailure(StartupFailure? failure) =>
+    failure?.kind == StartupFailureKind.outboxCorrupt || failure?.kind == StartupFailureKind.outboxUnavailable;

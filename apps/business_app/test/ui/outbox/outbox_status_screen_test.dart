@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_outbox_repository_handle.dart';
+
 void main() {
   testWidgets('opens from the debug menu for the authenticated user', (tester) async {
     final repository = _FakeStatusRepository();
@@ -20,6 +22,7 @@ void main() {
       ProviderScope(
         overrides: [
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
           outboxStatusRepositoryProvider.overrideWithValue(repository),
         ],
         child: const App(),
@@ -51,8 +54,8 @@ void main() {
     expect(repository.retried, [('user-a', 'failed-1')]);
     expect(find.text('失敗した更新はありません。'), findsOneWidget);
     final status = tester.getSemantics(find.bySemanticsIdentifier(OutboxLabAutomationIds.status.value));
-    expect(status.value, contains('pending=3'));
-    expect(status.value, contains('failed=0'));
+    expect(status.value, contains('送信待ち: 3件'));
+    expect(status.value, contains('失敗: 0件'));
   });
 
   testWidgets('requires confirmation before discarding a failed operation', (tester) async {

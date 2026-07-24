@@ -1,0 +1,62 @@
+import 'dart:async';
+
+import 'package:dio/dio.dart';
+
+import 'package:api_runtime/src/api_request_cancellation.dart';
+import 'package:api_runtime/src/api_transport_exception.dart';
+
+typedef ApiRequest<T> = Future<T> Function(CancelToken cancelToken);
+
+/// Owns request deadlines, transport cancellation, and Dio error normalization.
+final class ApiRequestExecutor {
+  factory ApiRequestExecutor({Duration timeout = const Duration(seconds: 15)}) {
+    if (timeout <= Duration.zero) {
+      throw ArgumentError.value(timeout, 'timeout', 'must be positive');
+    }
+    return ApiRequestExecutor._(timeout);
+  }
+
+  const ApiRequestExecutor._(this.timeout);
+
+  final Duration timeout;
+
+  Future<T> execute<T>(ApiRequest<T> request, {ApiRequestCancellation? cancellation}) async {
+    final cancelToken = CancelToken();
+    final removeCancellationListener = cancellation?.addListener(() => cancelToken.cancel('caller cancelled'));
+    try {
+      if (cancellation?.isCancelled ?? false) {
+        throw const ApiTransportException(ApiTransportFailureKind.cancelled);
+      }
+      return await request(cancelToken).timeout(
+        timeout,
+        onTimeout: () {
+          cancelToken.cancel('request timeout');
+          throw const ApiTransportException(ApiTransportFailureKind.timeout);
+        },
+      );
+    } on ApiTransportException {
+      rethrow;
+    } on DioException catch (error) {
+      throw _normalizeDioException(error);
+    } finally {
+      removeCancellationListener?.call();
+    }
+  }
+}
+
+ApiTransportException _normalizeDioException(DioException error) {
+  final response = error.response;
+  final kind = switch (error.type) {
+    DioExceptionType.cancel => ApiTransportFailureKind.cancelled,
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.sendTimeout ||
+    DioExceptionType.receiveTimeout ||
+    DioExceptionType.transformTimeout => ApiTransportFailureKind.timeout,
+    DioExceptionType.connectionError => ApiTransportFailureKind.connection,
+    DioExceptionType.badCertificate => ApiTransportFailureKind.badCertificate,
+    DioExceptionType.badResponse => ApiTransportFailureKind.httpResponse,
+    DioExceptionType.unknown when response != null => ApiTransportFailureKind.httpResponse,
+    DioExceptionType.unknown => ApiTransportFailureKind.unknown,
+  };
+  return ApiTransportException(kind, statusCode: response?.statusCode, responseBody: response?.data, cause: error);
+}

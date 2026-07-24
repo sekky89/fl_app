@@ -165,6 +165,24 @@ void main() {
     );
   });
 
+  test('keeps non-transport request failures classified as serialization', () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'));
+    final service = ApiInventorySubmissionService(
+      api: _ThrowingWorkflowsApi(StateError('serialization failed')),
+      operationsApi: OperationsApi(dio, standardSerializers),
+      acceptLanguage: 'ja',
+    );
+
+    await expectLater(
+      service.submit(_command()),
+      throwsA(
+        isA<InventoryRemoteSubmissionException>()
+            .having((error) => error.failureKind, 'kind', InventorySubmissionFailureKind.incompatibleContract)
+            .having((error) => error.code, 'code', 'request.serialization_failed'),
+      ),
+    );
+  });
+
   test('polls an accepted action until the operation is completed', () async {
     var operationPolls = 0;
     final service = _service((options, handler) {
@@ -388,6 +406,28 @@ InventorySubmissionCommand _command() => InventorySubmissionCommand(
   retryPolicyId: 'standard',
   createdAt: DateTime.utc(2026, 7, 20),
 );
+
+final class _ThrowingWorkflowsApi extends WorkflowsApi {
+  _ThrowingWorkflowsApi(this.failure) : super(Dio(), standardSerializers);
+
+  final Object failure;
+
+  @override
+  Future<Response<ActionExecutionResult>> executeWorkflowAction({
+    required String workflowId,
+    required String actionId,
+    required String acceptLanguage,
+    required String idempotencyKey,
+    required ActionExecutionRequest actionExecutionRequest,
+    String? xRequestId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) => Future.error(failure);
+}
 
 const _clientOperationId = '10000000-0000-4000-8000-000000000001';
 const _serverOperationId = '00000000-0000-4000-8000-000000000001';

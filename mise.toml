@@ -9,12 +9,6 @@ python = "3.14.6"
 ruby = "4"
 uv = "0.11.29"
 
-[env]
-MISE_DATA_DIR = "{{config_root}}/.mise/data"
-XDG_DATA_HOME = "{{config_root}}/.mise/data"
-XDG_CACHE_HOME = "{{config_root}}/.mise/cache"
-MISE_CACHE_DIR = "{{config_root}}/.mise/cache"
-
 [settings.ruby]
 compile = false
 
@@ -89,7 +83,7 @@ run = "dart run tool/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:http-performance-harness", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:mock-api", "mise run test:mock-api-client"]
+run = ["mise run test:business-app", "mise run test:http-performance-harness", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:api-runtime", "mise run test:mock-api", "mise run test:mock-api-client"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
@@ -124,6 +118,11 @@ run = "dart test"
 [tasks."test:api-client"]
 description = "Run generated API client contract tests"
 dir = "{{config_root}}/packages/api_client"
+run = "dart test"
+
+[tasks."test:api-runtime"]
+description = "Run handwritten API transport runtime tests"
+dir = "{{config_root}}/packages/api_runtime"
 run = "dart test"
 
 [tasks."test:integration"]

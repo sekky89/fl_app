@@ -1,4 +1,5 @@
 import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -9,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/fake_outbox_repository_handle.dart';
 
 void main() {
   testWidgets('100000 records remain virtualized and the last record is observable', (tester) async {
@@ -41,7 +44,7 @@ void main() {
     await tester.pump();
 
     final count = tester.widget<Semantics>(find.bySemanticsIdentifier(LargeListLabAutomationIds.recordCount.value));
-    expect(count.properties.value, '100000');
+    expect(count.properties.value, '100000 items');
     expect(find.byType(ListTile).evaluate().length, lessThan(100));
     expect(find.byKey(const ValueKey('record-100000')), findsNothing);
 
@@ -50,7 +53,7 @@ void main() {
 
     expect(find.byKey(const ValueKey('record-100000')), findsOneWidget);
     final endReached = tester.widget<Semantics>(find.bySemanticsIdentifier(LargeListLabAutomationIds.endReached.value));
-    expect(endReached.properties.value, 'true');
+    expect(endReached.properties.value, 'Last record reached');
     expect(find.byType(ListTile).evaluate().length, lessThan(100));
   });
 
@@ -60,6 +63,7 @@ void main() {
         overrides: [
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
           splashDelayProvider.overrideWithValue(Duration.zero),
+          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
         ],
         child: const App(),
       ),

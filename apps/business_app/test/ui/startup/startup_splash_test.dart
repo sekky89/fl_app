@@ -1,7 +1,14 @@
+import 'dart:async';
+
 import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
+import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/config/app_config.dart';
+import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
+import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
+import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,7 +36,7 @@ void main() {
     expect(find.bySemanticsIdentifier(SplashAutomationIds.error.value), findsOneWidget);
     expect(find.bySemanticsIdentifier(SplashAutomationIds.retry.value), findsOneWidget);
     final status = tester.widget<Semantics>(find.bySemanticsIdentifier(SplashAutomationIds.status.value));
-    expect(status.properties.value, contains('failure=unknown'));
+    expect(status.properties.value, 'Service unavailable');
 
     await tester.tap(find.bySemanticsIdentifier(SplashAutomationIds.retry.value));
     await tester.pumpAndSettle();
@@ -55,7 +62,60 @@ void main() {
     expect(find.bySemanticsIdentifier(SplashAutomationIds.error.value), findsOneWidget);
     expect(find.bySemanticsIdentifier(SplashAutomationIds.retry.value), findsNothing);
     final status = tester.widget<Semantics>(find.bySemanticsIdentifier(SplashAutomationIds.status.value));
-    expect(status.properties.value, contains('failure=invalidConfiguration'));
+    expect(status.properties.value, 'Could not start the app');
+  });
+
+  testWidgets('startup recovery remains visible while corrupt storage is resetting', (tester) async {
+    final resetRelease = Completer<void>();
+    var handleCreations = 0;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          splashDelayProvider.overrideWithValue(Duration.zero),
+          startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
+          startupOutboxInitializerProvider.overrideWith(
+            (ref) => () async {
+              final healthy = await ref.read(outboxStorageRecoveryControllerProvider.notifier).check();
+              if (!healthy) {
+                throw const OutboxStorageIntegrityException(OutboxStorageIntegrityFailure.corrupt);
+              }
+            },
+          ),
+          outboxRepositoryHandleProvider.overrideWith((ref) {
+            handleCreations++;
+            final repository = InMemoryOutboxRepository();
+            final handle = OutboxRepositoryHandle(
+              repository: repository,
+              dispose: repository.dispose,
+              verifyIntegrity: handleCreations == 1
+                  ? () async => throw const OutboxStorageIntegrityException(OutboxStorageIntegrityFailure.corrupt)
+                  : () async {},
+              resetCorruptStorage: ({required dataLossConfirmed}) async {
+                expect(dataLossConfirmed, isTrue);
+                await resetRelease.future;
+              },
+            );
+            ref.onDispose(() => unawaited(handle.dispose()));
+            return handle;
+          }),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetConfirm.value));
+    await tester.pump();
+
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.loading.value), findsOneWidget);
+
+    resetRelease.complete();
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
   });
 }
 

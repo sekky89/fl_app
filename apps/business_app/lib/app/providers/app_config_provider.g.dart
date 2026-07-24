@@ -42,4 +42,4 @@ final class AppConfigProvider extends $FunctionalProvider<AppConfig, AppConfig, 
   }
 }
 
-String _$appConfigHash() => r'c7c5057fa45bcbcd4b73d5bfaaef1dc2c3a24b2f';
+String _$appConfigHash() => r'87d4be7aa726dbf1d23daf7a240841e98c9a53e3';

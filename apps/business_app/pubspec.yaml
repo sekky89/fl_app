@@ -11,6 +11,8 @@ resolution: workspace
 dependencies:
   api_client:
     path: ../../packages/api_client
+  api_runtime:
+    path: ../../packages/api_runtime
   audio_session: ^0.2.4
   auth0_flutter: ^2.5.0
   auth0_flutter_platform_interface: ^2.5.0

@@ -29,10 +29,11 @@ class OutboxStatusScreen extends ConsumerWidget {
               Text(l10n.outboxLabDescription, style: Theme.of(context).textTheme.bodyLarge),
               const SizedBox(height: AppSpacing.large),
               if (state.isLoading && state.status == null)
-                Semantics(
-                  identifier: OutboxLabAutomationIds.loading.value,
-                  value: 'loading',
-                  child: const Center(child: CircularProgressIndicator()),
+                Center(
+                  child: AppLoadingIndicator(
+                    automationId: OutboxLabAutomationIds.loading,
+                    semanticsLabel: l10n.loadingSession,
+                  ),
                 )
               else ...[
                 if (state.status case final status?) _StatusSummary(status: status),
@@ -114,7 +115,11 @@ class _StatusSummary extends StatelessWidget {
     return Semantics(
       identifier: OutboxLabAutomationIds.status.value,
       container: true,
-      value: 'pending=${status.pendingCount};failed=${status.failedCount};synchronizing=${status.isSynchronizing}',
+      value: [
+        l10n.outboxPendingCount(status.pendingCount),
+        l10n.outboxFailedCount(status.failedCount),
+        status.isSynchronizing ? l10n.outboxSynchronizing : l10n.outboxIdle,
+      ].join(', '),
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.medium),
@@ -124,17 +129,17 @@ class _StatusSummary extends StatelessWidget {
             children: [
               Semantics(
                 identifier: OutboxLabAutomationIds.pendingCount.value,
-                value: '${status.pendingCount}',
+                value: l10n.outboxPendingCount(status.pendingCount),
                 child: Text(l10n.outboxPendingCount(status.pendingCount)),
               ),
               Semantics(
                 identifier: OutboxLabAutomationIds.failedCount.value,
-                value: '${status.failedCount}',
+                value: l10n.outboxFailedCount(status.failedCount),
                 child: Text(l10n.outboxFailedCount(status.failedCount)),
               ),
               Semantics(
                 identifier: OutboxLabAutomationIds.synchronizing.value,
-                value: status.isSynchronizing ? 'synchronizing' : 'idle',
+                value: status.isSynchronizing ? l10n.outboxSynchronizing : l10n.outboxIdle,
                 child: Text(status.isSynchronizing ? l10n.outboxSynchronizing : l10n.outboxIdle),
               ),
             ],
@@ -162,20 +167,18 @@ class _FailedOperationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final failureCode = operation.failureCode;
+    final summary = l10n.outboxOperationSummary(operation.type, operation.attempts);
     return Semantics(
       identifier: OutboxLabAutomationIds.failedItem.value,
       container: true,
-      value: '${operation.type};${operation.failureKind.name};retryable=${operation.canRetry}',
+      value: failureCode == null ? summary : '$summary, ${l10n.outboxFailureCode(failureCode)}',
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.medium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.outboxOperationSummary(operation.type, operation.attempts),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              Text(summary, style: Theme.of(context).textTheme.titleMedium),
               if (failureCode != null) ...[
                 const SizedBox(height: AppSpacing.xSmall),
                 Text(l10n.outboxFailureCode(failureCode)),

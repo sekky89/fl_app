@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
@@ -26,9 +28,10 @@ void main() {
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
           outboxRepositoryHandleProvider.overrideWith((ref) {
             handleCreations++;
-            return OutboxRepositoryHandle(
-              repository: InMemoryOutboxRepository(),
-              dispose: () async {},
+            final repository = InMemoryOutboxRepository();
+            final handle = OutboxRepositoryHandle(
+              repository: repository,
+              dispose: repository.dispose,
               verifyIntegrity: handleCreations == 1
                   ? () async => throw const OutboxStorageIntegrityException(OutboxStorageIntegrityFailure.corrupt)
                   : () async {},
@@ -37,6 +40,8 @@ void main() {
                 resetCalls++;
               },
             );
+            ref.onDispose(() => unawaited(handle.dispose()));
+            return handle;
           }),
           outboxSessionSyncServiceProvider.overrideWith((ref, userId) => sync),
         ],

@@ -100,7 +100,8 @@
 - アプリ固有機能と再利用可能な機能を package 単位で分離する。
 - 初期候補は以下とする。
   - `app_core`: 共通モデル、エラー型、基盤インターフェース
-  - `api_client`: OpenAPI 生成コードと Dio 設定
+  - `api_client`: OpenAPI 生成コード
+  - `api_runtime`: timeout、cancel、Dio transport error正規化等の手書き通信基盤
   - `auth`: Auth0 の抽象化と認証状態管理
   - `design_system`: Theme と共通 Widget
   - `image_recognition`: 画像認識インターフェースとスタブ
@@ -429,7 +430,7 @@ Native Launch Screen（flutter_native_splash）
 - debugではDio transformerへ渡るgzip等の展開後body byte数を計測し、isolate切替の判断に使用する。`Content-Length`は圧縮、chunked transfer、Webのheader公開条件で一致しない可能性があるため参考値として併記する。
 - 閾値を下げる場合は、実機で isolate 起動・データ転送コストを含めて計測する。
 - JSON から OpenAPI 生成モデルへの変換は別の CPU 処理として計測し、必要な場合のみ isolate 化する。
-- タイムアウト、キャンセル、リトライ、認証更新、エラーマッピングの責務を API package 内に集約する。
+- タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を手書きの`api_runtime` packageへ集約する。HTTP status／response bodyを業務errorへ変換する責務はdata adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。
 - 更新系 API は一律に自動リトライせず、UseCase／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
 - retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
 - 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。

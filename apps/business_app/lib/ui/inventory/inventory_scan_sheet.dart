@@ -11,6 +11,7 @@ import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_recognition_controller.dart';
+import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -190,27 +191,32 @@ class _RecognitionStatus extends StatelessWidget {
       InventoryRecognitionAcceptedState() => Semantics(
         identifier: InventoryAutomationIds.scanResult.value,
         liveRegion: true,
-        value: 'accepted',
+        value: l10n.inventoryScanAccepted,
         child: Text(l10n.inventoryScanAccepted),
       ),
       InventoryRecognitionRejectedState(:final adapterReason, :final inventoryResult) => Semantics(
         identifier: InventoryAutomationIds.scanResult.value,
         liveRegion: true,
-        value: 'rejected',
-        child: Text(
-          adapterReason == InventoryRecognitionRejection.duplicateEventId
-              ? l10n.inventoryScanDuplicate
-              : inventoryResult == null
-              ? l10n.inventoryScanInvalid
-              : l10n.inventoryScanUnknown,
-        ),
+        value: _rejectionMessage(l10n, adapterReason, inventoryResult),
+        child: Text(_rejectionMessage(l10n, adapterReason, inventoryResult)),
       ),
       InventoryRecognitionFailureState() => Semantics(
         identifier: InventoryAutomationIds.scanError.value,
         liveRegion: true,
-        value: 'failure',
+        value: l10n.inventoryScanFailure,
         child: Text(l10n.inventoryScanFailure),
       ),
     };
   }
 }
+
+String _rejectionMessage(
+  AppLocalizations l10n,
+  InventoryRecognitionRejection? adapterReason,
+  InventoryActionResult? inventoryResult,
+) => switch ((adapterReason, inventoryResult)) {
+  (InventoryRecognitionRejection.duplicateEventId, _) ||
+  (_, InventoryActionResult.duplicateScan) => l10n.inventoryScanDuplicate,
+  (_, InventoryActionResult.unknownProduct) => l10n.inventoryScanUnknown,
+  _ => l10n.inventoryScanInvalid,
+};

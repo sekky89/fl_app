@@ -1,7 +1,5 @@
-import 'dart:async';
-
 import 'package:api_client/api_client.dart';
-import 'package:dio/dio.dart';
+import 'package:api_runtime/api_runtime.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
@@ -19,6 +17,7 @@ final class ApiInventoryRepository implements InventoryRepository {
     workflowId: workflowId,
     acceptLanguage: acceptLanguage,
     timeout: timeout,
+    requestExecutor: ApiRequestExecutor(timeout: timeout),
     pageSize: pageSize,
     additionalHeaders: Map.unmodifiable(additionalHeaders),
   );
@@ -28,11 +27,13 @@ final class ApiInventoryRepository implements InventoryRepository {
     required this.workflowId,
     required this.acceptLanguage,
     required this.timeout,
+    required this._requestExecutor,
     required this.pageSize,
     required this.additionalHeaders,
   });
 
   final WorkflowsApi _api;
+  final ApiRequestExecutor _requestExecutor;
   final String workflowId;
   final String acceptLanguage;
   final Duration timeout;
@@ -111,31 +112,21 @@ final class ApiInventoryRepository implements InventoryRepository {
     return List.unmodifiable(result);
   }
 
-  Future<Response<T>> _execute<T>(
-    Future<Response<T>> Function(CancelToken cancelToken) request,
-    InventoryRequestCancellation? cancellation,
-  ) async {
-    final cancelToken = CancelToken();
-    final removeCancellationListener = cancellation?.addListener(() => cancelToken.cancel());
+  Future<T> _execute<T>(ApiRequest<T> request, InventoryRequestCancellation? cancellation) async {
     try {
-      if (cancellation?.isCancelled ?? false) {
-        throw const InventoryRepositoryException(InventoryRepositoryFailureKind.cancelled);
-      }
-      return await request(cancelToken).timeout(
-        timeout,
-        onTimeout: () {
-          cancelToken.cancel();
-          throw const InventoryRepositoryException(InventoryRepositoryFailureKind.timeout);
-        },
+      return await _requestExecutor.execute(
+        request,
+        cancellation: cancellation == null
+            ? null
+            : ApiRequestCancellation(
+                isCancelled: () => cancellation.isCancelled,
+                addListener: cancellation.addListener,
+              ),
       );
-    } on InventoryRepositoryException {
-      rethrow;
-    } on DioException catch (error) {
-      throw _normalizeDioException(error);
-    } catch (_) {
+    } on ApiTransportException catch (error) {
+      throw _normalizeTransportException(error);
+    } on Object {
       throw const InventoryRepositoryException(InventoryRepositoryFailureKind.unknown);
-    } finally {
-      removeCancellationListener?.call();
     }
   }
 }
@@ -160,16 +151,14 @@ int? _intDisplayValue(Iterable<DisplayValue> values, List<String> fieldIds) {
   return value == null ? null : int.tryParse(value);
 }
 
-InventoryRepositoryException _normalizeDioException(DioException error) {
-  final statusCode = error.response?.statusCode;
-  final kind = switch (error.type) {
-    DioExceptionType.cancel => InventoryRepositoryFailureKind.cancelled,
-    DioExceptionType.connectionTimeout ||
-    DioExceptionType.sendTimeout ||
-    DioExceptionType.receiveTimeout ||
-    DioExceptionType.transformTimeout => InventoryRepositoryFailureKind.timeout,
-    DioExceptionType.connectionError || DioExceptionType.badCertificate => InventoryRepositoryFailureKind.network,
-    _ => switch (statusCode) {
+InventoryRepositoryException _normalizeTransportException(ApiTransportException error) {
+  final statusCode = error.statusCode;
+  final kind = switch (error.kind) {
+    ApiTransportFailureKind.cancelled => InventoryRepositoryFailureKind.cancelled,
+    ApiTransportFailureKind.timeout => InventoryRepositoryFailureKind.timeout,
+    ApiTransportFailureKind.connection ||
+    ApiTransportFailureKind.badCertificate => InventoryRepositoryFailureKind.network,
+    ApiTransportFailureKind.httpResponse => switch (statusCode) {
       400 || 422 => InventoryRepositoryFailureKind.validation,
       401 => InventoryRepositoryFailureKind.unauthenticated,
       403 => InventoryRepositoryFailureKind.forbidden,
@@ -177,11 +166,11 @@ InventoryRepositoryException _normalizeDioException(DioException error) {
       409 => InventoryRepositoryFailureKind.conflict,
       429 => InventoryRepositoryFailureKind.rateLimited,
       500 || 502 || 503 || 504 => InventoryRepositoryFailureKind.serviceUnavailable,
-      null when error.response != null => InventoryRepositoryFailureKind.invalidResponse,
+      null => InventoryRepositoryFailureKind.invalidResponse,
       int code when code >= 200 && code < 300 => InventoryRepositoryFailureKind.invalidResponse,
-      _ when error.response != null => InventoryRepositoryFailureKind.unknown,
       _ => InventoryRepositoryFailureKind.unknown,
     },
+    ApiTransportFailureKind.unknown => InventoryRepositoryFailureKind.unknown,
   };
   return InventoryRepositoryException(kind, statusCode: statusCode);
 }

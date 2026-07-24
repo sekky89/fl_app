@@ -1,12 +1,10 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
-import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
-import 'package:fl_app/ui/outbox/outbox_storage_recovery_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,19 +14,6 @@ class SplashScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(startupControllerProvider);
-    final recoveryState = ref.watch(outboxStorageRecoveryControllerProvider);
-    if (_isOutboxFailure(state.failure) && recoveryState.phase == OutboxStorageRecoveryPhase.recoveryRequired) {
-      return OutboxStorageRecoveryScreen(
-        state: recoveryState,
-        onRetry: ref.read(sessionControllerProvider.notifier).retryBootstrap,
-        onResetConfirmed: () async {
-          final recovered = await ref
-              .read(outboxStorageRecoveryControllerProvider.notifier)
-              .resetAfterDataLossConfirmation();
-          if (recovered) await ref.read(sessionControllerProvider.notifier).retryBootstrap();
-        },
-      );
-    }
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: Semantics(
@@ -49,7 +34,7 @@ class SplashScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.large),
                   Semantics(
                     identifier: SplashAutomationIds.status.value,
-                    value: _diagnosticValue(state),
+                    value: _startupStatusLabel(l10n, state),
                     liveRegion: true,
                     child: state.failure != null
                         ? _StartupFailureContent(failure: state.failure!)
@@ -92,9 +77,7 @@ final class _StartupFailureContent extends ConsumerWidget {
           title: retryable ? l10n.globalServiceUnavailableTitle : l10n.globalFatalInitializationTitle,
           message: retryable ? l10n.globalServiceUnavailableMessage : l10n.globalFatalInitializationMessage,
           actionLabel: retryable ? l10n.retry : null,
-          onAction: retryable
-              ? () => unawaited(ref.read(sessionControllerProvider.notifier).retryBootstrap())
-              : null,
+          onAction: retryable ? () => unawaited(ref.read(sessionControllerProvider.notifier).retryBootstrap()) : null,
         ),
         if (failure.canSignOut) ...[
           const SizedBox(height: AppSpacing.medium),
@@ -110,11 +93,8 @@ final class _StartupFailureContent extends ConsumerWidget {
   }
 }
 
-String _diagnosticValue(StartupState state) {
-  final step = state.activeStep?.name ?? state.failure?.step.name ?? 'none';
-  final failure = state.failure?.kind.name ?? 'none';
-  return 'phase=${state.phase.name};step=$step;failure=$failure';
-}
-
-bool _isOutboxFailure(StartupFailure? failure) =>
-    failure?.kind == StartupFailureKind.outboxCorrupt || failure?.kind == StartupFailureKind.outboxUnavailable;
+String _startupStatusLabel(AppLocalizations l10n, StartupState state) => state.failure == null
+    ? l10n.loadingSession
+    : state.failure!.retryable
+    ? l10n.globalServiceUnavailableTitle
+    : l10n.globalFatalInitializationTitle;

@@ -20,14 +20,14 @@ class OutboxStorageRecoveryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final isBusy = state.phase == OutboxStorageRecoveryPhase.checking ||
-        state.phase == OutboxStorageRecoveryPhase.resetting;
+    final isBusy =
+        state.phase == OutboxStorageRecoveryPhase.checking || state.phase == OutboxStorageRecoveryPhase.resetting;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.outboxRecoveryTitle)),
       body: Semantics(
         identifier: ScreenAutomationIds.outboxStorageRecovery.value,
         container: true,
-        value: state.phase.name,
+        value: _recoveryStateLabel(l10n, state),
         child: SafeArea(
           child: ResponsiveContent(
             child: isBusy
@@ -61,13 +61,10 @@ class _RecoveryActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final canReset = failure == OutboxStorageRecoveryFailure.corrupt ||
-        failure == OutboxStorageRecoveryFailure.resetFailed;
+    final canReset =
+        failure == OutboxStorageRecoveryFailure.corrupt || failure == OutboxStorageRecoveryFailure.resetFailed;
     final (title, message) = switch (failure) {
-      OutboxStorageRecoveryFailure.corrupt => (
-        l10n.outboxRecoveryCorruptTitle,
-        l10n.outboxRecoveryCorruptMessage,
-      ),
+      OutboxStorageRecoveryFailure.corrupt => (l10n.outboxRecoveryCorruptTitle, l10n.outboxRecoveryCorruptMessage),
       OutboxStorageRecoveryFailure.unavailable => (
         l10n.outboxRecoveryUnavailableTitle,
         l10n.outboxRecoveryUnavailableMessage,
@@ -80,9 +77,9 @@ class _RecoveryActions extends StatelessWidget {
     return Semantics(
       identifier: OutboxStorageRecoveryAutomationIds.status.value,
       container: true,
-      value: failure.name,
-      child: ListView(
-        padding: const EdgeInsets.all(AppSpacing.medium),
+      value: title,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppStateCard(
             automationId: OutboxStorageRecoveryAutomationIds.error,
@@ -124,3 +121,15 @@ class _RecoveryActions extends StatelessWidget {
     if (confirmed) await onResetConfirmed();
   }
 }
+
+String _recoveryStateLabel(AppLocalizations l10n, OutboxStorageRecoveryState state) => switch (state.phase) {
+  OutboxStorageRecoveryPhase.checking => l10n.outboxRecoveryChecking,
+  OutboxStorageRecoveryPhase.resetting => l10n.outboxRecoveryResetting,
+  OutboxStorageRecoveryPhase.healthy => l10n.outboxIdle,
+  OutboxStorageRecoveryPhase.recoveryRequired => switch (state.failure) {
+    OutboxStorageRecoveryFailure.corrupt => l10n.outboxRecoveryCorruptTitle,
+    OutboxStorageRecoveryFailure.unavailable => l10n.outboxRecoveryUnavailableTitle,
+    OutboxStorageRecoveryFailure.resetFailed => l10n.outboxRecoveryResetFailedTitle,
+    null => l10n.outboxRecoveryUnavailableTitle,
+  },
+};

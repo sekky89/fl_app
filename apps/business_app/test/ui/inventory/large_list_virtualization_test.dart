@@ -1,5 +1,6 @@
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
@@ -8,6 +9,8 @@ import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/fake_outbox_repository_handle.dart';
 
 void main() {
   const rowCount = 2000;
@@ -71,6 +74,7 @@ void main() {
       ProviderScope(
         overrides: [
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
           inventoryRepositoryProvider.overrideWithValue(
             FakeInventoryRepository.fromDataset(dataset, delay: Duration.zero),
           ),
@@ -118,6 +122,7 @@ void main() {
       ProviderScope(
         overrides: [
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
           inventoryRepositoryProvider.overrideWithValue(
             FakeInventoryRepository.fromDataset(dataset, delay: Duration.zero),
           ),
