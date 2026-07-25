@@ -1,15 +1,18 @@
-import 'package:design_system/design_system.dart';
-import 'package:design_system_catalog/src/design_system_directories.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
+import '../foundations/app_theme.dart';
+import 'design_system_catalog_app.directories.g.dart';
+
+@widgetbook.App()
 class DesignSystemCatalogApp extends StatelessWidget {
   const DesignSystemCatalogApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Widgetbook.material(
-      directories: buildDesignSystemDirectories(),
+      directories: designSystemCatalogDirectories,
       addons: [
         MaterialThemeAddon(
           themes: [
@@ -34,3 +37,5 @@ class DesignSystemCatalogApp extends StatelessWidget {
     );
   }
 }
+
+List<WidgetbookNode> get designSystemCatalogDirectories => directories;

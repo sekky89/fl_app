@@ -109,7 +109,7 @@
 
 ### 推奨ディレクトリ構造
 
-中〜大規模化した段階では、実行可能アプリと再利用 package を分離した以下の構成を基本とする。現在のルートアプリは、monorepo 化のタイミングで `apps/business_app` 相当へ移動する。
+実行可能アプリと再利用 package を分離した現在の構成を基本とする。以下は主要な境界を示す概略であり、実際の構成を変更した場合は同じ変更で更新する。
 
 ```text
 .
@@ -156,9 +156,8 @@
 │       ├── test/
 │       └── integration_test/
 ├── packages/
-│   ├── app_core/
 │   ├── api_client/
-│   ├── auth/
+│   ├── api_runtime/
 │   ├── design_system/
 │   └── image_recognition/
 ├── tooling/
@@ -275,11 +274,12 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 ### Design system catalog／Widgetbook
 
-- Widgetbookはdesign systemを対話的に確認する開発専用の実行appとして`apps/design_system_catalog`へ配置し、`packages/design_system`のproduction依存へ追加しない。
-- catalogは`design_system`の公開exportだけを参照し、business app、Riverpod、Repository、外部SDK、flavor、secretへ依存しない。use case、fixture、viewport等のcatalog専用設定はcatalog appが所有し、`design_system/src`を直接importしない。
+- Widgetbookは`packages/design_system`へ統合し、通常の`lib/design_system.dart`とは別の`lib/widgetbook.dart`を開発専用entrypointとする。business appから到達しないcatalog codeはrelease buildのtree shaking対象とし、packageを分けるためだけのmirror sourceを作らない。
+- `lib/src/widgets`の公開`StatelessWidget`とそのconstructorをsource of truthとして、追加annotationなしでKnob付きPlayground use caseを生成する。callback、automation ID、任意Widget等は型に基づく安全な汎用fixtureを使用する。複数引数のconstructor不変条件を持つ型、または生成不能なrequired型は、公式の手動`@UseCase(type: ...)`で所有するかgeneratorの型対応を追加し、独立Knobから不正な組み合わせを作らない。Widget APIと別ディレクトリに同じ引数対応を再記述しない。
+- catalog entrypoint、生成use case、fixture、viewport等は`design_system` package内で所有するが、通常の公開entrypointからexportしない。business app、Riverpod、Repository、外部SDK、flavor、secretへ依存しない。
 - 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。
 - Widgetbookは探索とdesign reviewの補助であり、widget／Semantics test、golden test、VoiceOver／TalkBack、実機layout検証を代替しない。Widgetbook Cloudや外部visual regression serviceは初期範囲に含めない。
-- 開発者向け起動、test、Web buildは`mise` taskを入口とする。手書きcatalogを初期値とし、annotation／generatorを採用する場合は生成物と生成差分検査を一組で導入する。
+- 開発者向け起動、test、Web buildは`mise` taskを入口とする。constructor use case generatorと`widgetbook_generator`のnavigation tree生成を同じ生成taskから実行し、生成物と生成差分検査を一組で維持する。
 
 ### Dialog／BottomSheet／Loadingの階層
 

@@ -32,7 +32,7 @@ class ArchitectureValidatorTest(unittest.TestCase):
         (self.root / "packages" / "api_client").mkdir(parents=True)
         (self.root / "pubspec.yaml").write_text(
             "workspace:\n"
-            "  - apps/design_system_catalog\n"
+            "  - packages/design_system\n"
             "  - packages/api_client\n",
             encoding="utf-8",
         )
@@ -40,34 +40,58 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "name: api_client\nresolution: workspace\n",
             encoding="utf-8",
         )
-        self.catalog_root = self.root / validator.DESIGN_SYSTEM_CATALOG
-        (self.catalog_root / "lib" / "src").mkdir(parents=True)
+        self.catalog_root = self.root / validator.DESIGN_SYSTEM
+        (self.catalog_root / "lib" / "src" / "catalog" / "generated").mkdir(parents=True)
+        (self.catalog_root / "lib" / "src" / "widgets").mkdir(parents=True)
+        (self.catalog_root / "tool").mkdir()
         (self.catalog_root / "pubspec.yaml").write_text(
-            "name: design_system_catalog\n"
+            "name: design_system\n"
             "resolution: workspace\n"
             "dependencies:\n"
-            "  design_system:\n"
-            "    path: ../../packages/design_system\n"
             "  flutter:\n"
             "    sdk: flutter\n"
             "  widgetbook: 3.25.0\n"
+            "  widgetbook_annotation: 3.11.0\n"
             "dev_dependencies:\n"
+            "  analyzer: 12.1.0\n"
+            "  build_runner: 2.15.1\n"
             "  flutter_lints: 6.0.0\n"
             "  flutter_test:\n"
-            "    sdk: flutter\n",
+            "    sdk: flutter\n"
+            "  widgetbook_generator: 3.24.0\n",
             encoding="utf-8",
         )
-        design_system_api = self.root / "packages" / "design_system" / "lib" / "design_system.dart"
-        design_system_api.parent.mkdir(parents=True)
+        design_system_api = self.catalog_root / "lib" / "design_system.dart"
         design_system_api.write_text(
-            "".join(
-                f"export '{exported}';\n"
-                for exported in sorted(validator.CATALOG_COMPONENTS_BY_WIDGET_EXPORT)
-            ),
+            "export 'src/widgets/example.dart';\n",
             encoding="utf-8",
         )
-        (self.catalog_root / "lib" / "src" / "design_system_directories.dart").write_text(
-            "// Runtime catalog synchronization is covered by the catalog's Dart test.\n",
+        (self.catalog_root / "lib" / "src" / "widgets" / "example.dart").write_text(
+            "class Example extends StatelessWidget {}\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "widgetbook.dart").write_text(
+            "void main() {}\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "tool" / "generate_catalog_use_cases.dart").write_text(
+            "void main() {}\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.dart").write_text(
+            "@widgetbook.App()\nclass DesignSystemCatalogApp {}\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "catalog" / "generated" / "catalog_use_cases.g.dart").write_text(
+            "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget fixture(context) => Example();\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "catalog" / "manual_catalog_use_cases.dart").write_text(
+            "@widgetbook.UseCase(name: 'Meaningful state', type: Example)\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.directories.g.dart").write_text(
+            "// GENERATED CODE - DO NOT MODIFY BY HAND\n",
             encoding="utf-8",
         )
 
@@ -82,7 +106,7 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(validator.validate_design_system_catalog(self.root), [])
         self.assertEqual(validator.validate_code_generation(self.app_lib), [])
 
-    def test_rejects_catalog_business_dependencies_and_private_imports(self) -> None:
+    def test_rejects_catalog_business_dependency(self) -> None:
         pubspec_path = self.catalog_root / "pubspec.yaml"
         pubspec_path.write_text(
             pubspec_path.read_text(encoding="utf-8")
@@ -90,48 +114,63 @@ class ArchitectureValidatorTest(unittest.TestCase):
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "catalog.dart").write_text(
-            "import 'package:fl_app/app/app.dart';\n"
-            "import 'package:design_system/src/theme/app_theme.dart';\n",
+            "import 'package:fl_app/app/app.dart';\n",
             encoding="utf-8",
         )
 
         errors = validator.validate_design_system_catalog(self.root)
 
-        self.assertEqual(len(errors), 3)
+        self.assertEqual(len(errors), 2)
         self.assertTrue(any("flutter_riverpod" in error for error in errors))
         self.assertTrue(any("package:fl_app/app/app.dart" in error for error in errors))
-        self.assertTrue(any("public design_system API" in error for error in errors))
 
-    def test_rejects_public_widget_without_catalog_policy(self) -> None:
-        design_system_api = self.root / "packages" / "design_system" / "lib" / "design_system.dart"
-        design_system_api.write_text(
-            design_system_api.read_text(encoding="utf-8")
-            + "export 'src/widgets/new_banner.dart';\n",
+    def test_rejects_public_widget_missing_from_generated_catalog(self) -> None:
+        (self.catalog_root / "lib" / "src" / "widgets" / "example.dart").write_text(
+            "class Example extends StatelessWidget {}\n"
+            "class NewBanner extends StatelessWidget {}\n",
             encoding="utf-8",
         )
 
         errors = validator.validate_design_system_catalog(self.root)
 
         self.assertEqual(len(errors), 1)
-        self.assertTrue(any("new_banner.dart has no catalog policy" in error for error in errors))
+        self.assertTrue(any("NewBanner is missing from the catalog" in error for error in errors))
 
-    def test_rejects_catalog_test_only_business_dependency(self) -> None:
-        pubspec_path = self.catalog_root / "pubspec.yaml"
-        pubspec_path.write_text(
-            pubspec_path.read_text(encoding="utf-8")
-            + "  fl_app:\n"
-            "    path: ../business_app\n",
+    def test_accepts_public_widget_owned_by_manual_use_case(self) -> None:
+        generated = self.catalog_root / "lib" / "src" / "catalog" / "generated" / "catalog_use_cases.g.dart"
+        generated.write_text(
+            "@widgetbook.UseCase(name: 'Generated', type: Fixture)\n",
             encoding="utf-8",
         )
-        test_path = self.catalog_root / "test" / "business_fixture_test.dart"
-        test_path.parent.mkdir()
-        test_path.write_text("import 'package:fl_app/app/app.dart';\n", encoding="utf-8")
+        manual = self.catalog_root / "lib" / "src" / "catalog" / "manual_catalog_use_cases.dart"
+        manual.write_text(
+            "@widgetbook.UseCase(name: 'Configured', type: Example)\n",
+            encoding="utf-8",
+        )
+
+        self.assertEqual(validator.validate_design_system_catalog(self.root), [])
+
+    def test_rejects_catalog_export_from_production_entrypoint(self) -> None:
+        (self.catalog_root / "lib" / "design_system.dart").write_text(
+            "export 'src/catalog/design_system_catalog_app.dart';\n",
+            encoding="utf-8",
+        )
 
         errors = validator.validate_design_system_catalog(self.root)
 
-        self.assertEqual(len(errors), 2)
-        self.assertTrue(any("catalog dev dependencies must not include fl_app" in error for error in errors))
-        self.assertTrue(any("catalog must not import package:fl_app/app/app.dart" in error for error in errors))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("production API must not export catalog sources", errors[0])
+
+    def test_reserves_playground_name_for_generated_use_cases(self) -> None:
+        (self.catalog_root / "lib" / "src" / "catalog" / "manual_catalog_use_cases.dart").write_text(
+            "@widgetbook.UseCase(name: 'Playground', type: Example)\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_design_system_catalog(self.root)
+
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Playground is reserved for generated use cases", errors[0])
 
     def test_rejects_flutter_test_import_from_catalog_runtime_library(self) -> None:
         (self.catalog_root / "lib" / "runtime.dart").write_text(
@@ -142,21 +181,7 @@ class ArchitectureValidatorTest(unittest.TestCase):
         errors = validator.validate_design_system_catalog(self.root)
 
         self.assertEqual(len(errors), 1)
-        self.assertIn("catalog must not import package:flutter_test/flutter_test.dart", errors[0])
-
-    def test_ignores_package_import_examples_in_catalog_comments_and_strings(self) -> None:
-        (self.catalog_root / "lib" / "example.dart").write_text(
-            "// import 'package:fl_app/app/app.dart';\n"
-            "/*\n"
-            "import 'package:fl_app/app/app.dart';\n"
-            "*/\n"
-            "const example = '''\n"
-            "import 'package:flutter_riverpod/flutter_riverpod.dart';\n"
-            "''';\n",
-            encoding="utf-8",
-        )
-
-        self.assertEqual(validator.validate_design_system_catalog(self.root), [])
+        self.assertIn("design system must not import package:flutter_test/flutter_test.dart", errors[0])
 
     def test_rejects_unowned_directory_and_missing_composition_file(self) -> None:
         (self.app_lib / "providers").mkdir()

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_LIB = ROOT / "apps" / "business_app" / "lib"
-DESIGN_SYSTEM_CATALOG = Path("apps/design_system_catalog")
+DESIGN_SYSTEM = Path("packages/design_system")
 
 ALLOWED_LIB_DIRECTORIES = {
     "app",
@@ -37,26 +37,18 @@ REQUIRED_DIRECTORIES = {
 }
 PACKAGE_IMPORT = re.compile(r"import\s+['\"]package:fl_app/([^'\"]+)['\"]")
 CATALOG_ALLOWED_DEPENDENCIES = {
-    "design_system",
     "flutter",
     "widgetbook",
+    "widgetbook_annotation",
 }
-CATALOG_ALLOWED_PACKAGE_IMPORTS = CATALOG_ALLOWED_DEPENDENCIES | {
-    "design_system_catalog",
-}
+CATALOG_ALLOWED_PACKAGE_IMPORTS = CATALOG_ALLOWED_DEPENDENCIES | {"design_system"}
 CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS | {"flutter_test"}
 CATALOG_ALLOWED_DEV_DEPENDENCIES = {
+    "analyzer",
+    "build_runner",
     "flutter_lints",
     "flutter_test",
-}
-CATALOG_COMPONENTS_BY_WIDGET_EXPORT = {
-    "src/widgets/app_blocking_overlay.dart": {"AppBlockingOverlay"},
-    "src/widgets/app_button.dart": {"AppButton"},
-    "src/widgets/app_confirm_dialog.dart": {"AppConfirmDialog"},
-    "src/widgets/app_feedback_surfaces.dart": {"AppBottomSheet", "AppSnackbar"},
-    "src/widgets/app_icon_button.dart": {"AppIconButton"},
-    "src/widgets/app_loading_indicator.dart": {"AppLoadingIndicator"},
-    "src/widgets/app_state_card.dart": {"AppStateCard"},
+    "widgetbook_generator",
 }
 RAW_UI_PRIMITIVES = {
     r"(?<![A-Za-z0-9_])FilledButton\(": "AppButton",
@@ -219,76 +211,120 @@ def _dart_package_directives(content: str) -> list[tuple[str, str]]:
 
 def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
-    catalog_root = root / DESIGN_SYSTEM_CATALOG
-    pubspec_path = catalog_root / "pubspec.yaml"
-    lib_root = catalog_root / "lib"
-    catalog_source_path = lib_root / "src" / "design_system_directories.dart"
-    design_system_api_path = root / "packages" / "design_system" / "lib" / "design_system.dart"
+    design_system_root = root / DESIGN_SYSTEM
+    pubspec_path = design_system_root / "pubspec.yaml"
+    lib_root = design_system_root / "lib"
+    catalog_app_path = lib_root / "src" / "catalog" / "design_system_catalog_app.dart"
+    catalog_source_path = lib_root / "src" / "catalog" / "generated" / "catalog_use_cases.g.dart"
+    manual_catalog_path = lib_root / "src" / "catalog" / "manual_catalog_use_cases.dart"
+    catalog_generated_path = lib_root / "src" / "catalog" / "design_system_catalog_app.directories.g.dart"
+    catalog_generator_path = design_system_root / "tool" / "generate_catalog_use_cases.dart"
+    design_system_api_path = lib_root / "design_system.dart"
+    widgetbook_entrypoint_path = lib_root / "widgetbook.dart"
     root_pubspec_path = root / "pubspec.yaml"
 
     if not pubspec_path.is_file():
-        return [f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: design-system catalog is missing"]
+        return [f"{DESIGN_SYSTEM}/pubspec.yaml: design system is missing"]
     if not lib_root.is_dir():
-        errors.append(f"{DESIGN_SYSTEM_CATALOG}/lib: design-system catalog library is missing")
+        errors.append(f"{DESIGN_SYSTEM}/lib: design-system library is missing")
 
     if root_pubspec_path.is_file():
         root_pubspec = root_pubspec_path.read_text(encoding="utf-8")
-        if f"  - {DESIGN_SYSTEM_CATALOG}\n" not in root_pubspec:
-            errors.append(f"pubspec.yaml: {DESIGN_SYSTEM_CATALOG} must be a Pub workspace member")
+        if f"  - {DESIGN_SYSTEM}\n" not in root_pubspec:
+            errors.append(f"pubspec.yaml: {DESIGN_SYSTEM} must be a Pub workspace member")
 
     pubspec = pubspec_path.read_text(encoding="utf-8")
     if "resolution: workspace" not in pubspec:
-        errors.append(f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: resolution must be workspace")
+        errors.append(f"{DESIGN_SYSTEM}/pubspec.yaml: resolution must be workspace")
     dependencies = _direct_yaml_keys(pubspec, "dependencies")
     unexpected_dependencies = dependencies - CATALOG_ALLOWED_DEPENDENCIES
     missing_dependencies = CATALOG_ALLOWED_DEPENDENCIES - dependencies
     if unexpected_dependencies:
         errors.append(
-            f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: catalog production dependencies must not include "
+            f"{DESIGN_SYSTEM}/pubspec.yaml: design-system dependencies must not include "
             + ", ".join(sorted(unexpected_dependencies))
         )
     if missing_dependencies:
         errors.append(
-            f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: catalog production dependencies are missing "
+            f"{DESIGN_SYSTEM}/pubspec.yaml: integrated catalog dependencies are missing "
             + ", ".join(sorted(missing_dependencies))
         )
     dev_dependencies = _direct_yaml_keys(pubspec, "dev_dependencies")
     unexpected_dev_dependencies = dev_dependencies - CATALOG_ALLOWED_DEV_DEPENDENCIES
     if unexpected_dev_dependencies:
         errors.append(
-            f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: catalog dev dependencies must not include "
+            f"{DESIGN_SYSTEM}/pubspec.yaml: design-system dev dependencies must not include "
             + ", ".join(sorted(unexpected_dev_dependencies))
         )
 
     for source_root, allowed_imports in (
         (lib_root, CATALOG_ALLOWED_PACKAGE_IMPORTS),
-        (catalog_root / "test", CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS),
+        (design_system_root / "test", CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS),
     ):
         for path in _dart_files(source_root):
             relative = path.relative_to(root)
             content = path.read_text(encoding="utf-8")
             for package, imported in _dart_package_directives(content):
                 if package not in allowed_imports:
-                    errors.append(f"{relative}: catalog must not import package:{package}/{imported}")
-                if package == "design_system" and imported.startswith("src/"):
-                    errors.append(f"{relative}: catalog must use the public design_system API")
+                    errors.append(f"{relative}: design system must not import package:{package}/{imported}")
 
     if not design_system_api_path.is_file():
         errors.append("packages/design_system/lib/design_system.dart: public design-system API is missing")
-    elif not catalog_source_path.is_file():
-        errors.append(f"{catalog_source_path.relative_to(root)}: catalog component registry is missing")
     else:
         design_system_api = design_system_api_path.read_text(encoding="utf-8")
-        widget_exports = set(
-            re.findall(r"^export ['\"](src/widgets/[^'\"]+\.dart)['\"];", design_system_api, re.MULTILINE)
-        )
-        expected_exports = set(CATALOG_COMPONENTS_BY_WIDGET_EXPORT)
-        for exported in sorted(widget_exports - expected_exports):
+        if "catalog/" in design_system_api or "widgetbook" in design_system_api:
             errors.append(
-                f"packages/design_system/lib/design_system.dart: exported widget {exported} has no catalog policy"
+                "packages/design_system/lib/design_system.dart: production API must not export catalog sources"
             )
-        for missing in sorted(expected_exports - widget_exports):
-            errors.append(f"packages/design_system/lib/design_system.dart: expected widget export {missing} is missing")
+        widget_exports = re.findall(
+            r"^export ['\"](src/widgets/[^'\"]+\.dart)['\"];",
+            design_system_api,
+            re.MULTILINE,
+        )
+        generated_catalog = (
+            catalog_source_path.read_text(encoding="utf-8")
+            if catalog_source_path.is_file()
+            else ""
+        )
+        manual_catalog = (
+            manual_catalog_path.read_text(encoding="utf-8")
+            if manual_catalog_path.is_file()
+            else ""
+        )
+        catalog_coverage = f"{generated_catalog}\n{manual_catalog}"
+        for exported in sorted(widget_exports):
+            widget_path = lib_root / exported
+            if not widget_path.is_file():
+                errors.append(f"{widget_path.relative_to(root)}: exported widget source is missing")
+                continue
+            source = widget_path.read_text(encoding="utf-8")
+            public_stateless_widgets = re.findall(
+                r"class\s+([A-Z][A-Za-z0-9_]*)\s+extends\s+StatelessWidget\b",
+                source,
+            )
+            for widget in sorted(public_stateless_widgets):
+                if not re.search(rf"\btype:\s*{re.escape(widget)}\b", catalog_coverage):
+                    errors.append(
+                        f"{widget_path.relative_to(root)}: {widget} is missing from the catalog"
+                    )
+
+    if not widgetbook_entrypoint_path.is_file():
+        errors.append(f"{widgetbook_entrypoint_path.relative_to(root)}: Widgetbook entrypoint is missing")
+    if not catalog_generator_path.is_file():
+        errors.append(f"{catalog_generator_path.relative_to(root)}: constructor catalog generator is missing")
+    if not catalog_app_path.is_file() or "@widgetbook.App()" not in catalog_app_path.read_text(encoding="utf-8"):
+        errors.append(f"{catalog_app_path.relative_to(root)}: catalog app must declare @widgetbook.App()")
+    if not catalog_source_path.is_file() or "@widgetbook.UseCase(" not in catalog_source_path.read_text(encoding="utf-8"):
+        errors.append(f"{catalog_source_path.relative_to(root)}: generated constructor use cases are missing")
+    if manual_catalog_path.is_file() and re.search(
+        r"\bname:\s*['\"]Playground['\"]",
+        manual_catalog_path.read_text(encoding="utf-8"),
+    ):
+        errors.append(
+            f"{manual_catalog_path.relative_to(root)}: Playground is reserved for generated use cases"
+        )
+    if not catalog_generated_path.is_file():
+        errors.append(f"{catalog_generated_path.relative_to(root)}: generated Widgetbook directories are missing")
 
     return errors
 

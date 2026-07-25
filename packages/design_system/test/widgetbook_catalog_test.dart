@@ -1,14 +1,29 @@
-import 'package:design_system_catalog/design_system_catalog.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/widgetbook.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 void main() {
-  final useCases = _useCases(buildDesignSystemDirectories()).toList();
+  final useCases = _useCases(designSystemCatalogDirectories).toList();
 
-  test('component registry and navigation tree stay synchronized', () {
-    expect(_components(buildDesignSystemDirectories()).toSet(), DesignSystemCatalogComponents.all);
+  test('generated catalog contains every integrated design-system component', () {
+    expect(
+      _components(designSystemCatalogDirectories).toSet(),
+      containsAll(<String>{
+        'AppBlockingOverlay',
+        'AppButton',
+        'AppConfirmDialog',
+        'AppIconButton',
+        'AppLoadingIndicator',
+        'AppStateCard',
+        'BottomSheetCatalogLauncher',
+        'ColorPaletteCatalogSpecimen',
+        'SnackbarCatalogLauncher',
+        'TokenScaleCatalogSpecimen',
+        'TypographyCatalogSpecimen',
+      }),
+    );
   });
 
   for (final useCase in useCases) {
