@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-APP_LIB = ROOT / "apps" / "business_app" / "lib"
+APP_LIB = ROOT / "lib"
 DESIGN_SYSTEM = Path("packages/design_system")
 
 ALLOWED_LIB_DIRECTORIES = {
@@ -20,6 +20,7 @@ ALLOWED_LIB_DIRECTORIES = {
     "data",
     "domain",
     "l10n",
+    "measurement",
     "routing",
     "ui",
 }
@@ -27,6 +28,7 @@ REQUIRED_FILES = {
     "app/app.dart",
     "bootstrap/app_config.dart",
     "bootstrap/bootstrap.dart",
+    "measurement_main.dart",
     "ui/core/automation/automation_ids.dart",
 }
 REQUIRED_DIRECTORIES = {
@@ -101,13 +103,13 @@ def validate_structure(app_lib: Path = APP_LIB) -> list[str]:
     errors: list[str] = []
     actual_directories = {path.name for path in app_lib.iterdir() if path.is_dir()}
     for unexpected in sorted(actual_directories - ALLOWED_LIB_DIRECTORIES):
-        errors.append(f"apps/business_app/lib/{unexpected}: top-level directory is not part of the agreed structure")
+        errors.append(f"lib/{unexpected}: top-level directory is not part of the agreed structure")
     for relative_path in sorted(REQUIRED_FILES):
         if not (app_lib / relative_path).is_file():
-            errors.append(f"apps/business_app/lib/{relative_path}: required architecture file is missing")
+            errors.append(f"lib/{relative_path}: required architecture file is missing")
     for relative_path in sorted(REQUIRED_DIRECTORIES):
         if not (app_lib / relative_path).is_dir():
-            errors.append(f"apps/business_app/lib/{relative_path}: required architecture directory is missing")
+            errors.append(f"lib/{relative_path}: required architecture directory is missing")
     return errors
 
 
@@ -137,6 +139,36 @@ def validate_import_boundaries(app_lib: Path = APP_LIB) -> list[str]:
                 errors.append(
                     f"{relative}: UI feature {parts[1]} must not import feature {imported_parts[1]} ({imported})"
                 )
+    return errors
+
+
+def validate_measurement_boundary(app_lib: Path = APP_LIB) -> list[str]:
+    errors: list[str] = []
+    entrypoint = app_lib / "measurement_main.dart"
+    if entrypoint.is_file():
+        source = entrypoint.read_text(encoding="utf-8")
+        for required in (
+            "ENABLE_HTTP_MEASUREMENT",
+            "ApiPerformanceProbe(",
+            "FlutterHttpRuntimePerformanceMonitor()",
+        ):
+            if required not in source:
+                errors.append(
+                    f"measurement_main.dart: measurement composition root is missing {required}"
+                )
+
+    for path in _dart_files(app_lib):
+        relative = path.relative_to(app_lib)
+        if relative == Path("measurement_main.dart") or relative.parts[0] == "measurement":
+            continue
+        source = path.read_text(encoding="utf-8")
+        if re.search(
+            r"(?:import|export)\s+['\"]package:fl_app/(?:measurement/|measurement_main\.dart)",
+            source,
+        ):
+            errors.append(
+                f"{relative}: normal application code must not root the opt-in measurement graph"
+            )
     return errors
 
 
@@ -188,42 +220,66 @@ def validate_workspace(root: Path = ROOT) -> list[str]:
         for name, body in generation_check_tasks.items()
     }
 
-    for member in members:
+    package_entries = [(".", root, root_pubspec), *[
+        (member, root / member, None)
+        for member in members
+    ]]
+    for member, package_root, package_source in package_entries:
         package_root = root / member
         package_pubspec = package_root / "pubspec.yaml"
         if not package_pubspec.is_file():
             errors.append(f"pubspec.yaml: workspace member {member} has no pubspec.yaml")
             continue
-        package_source = package_pubspec.read_text(encoding="utf-8")
-        if "resolution: workspace" not in package_source:
+        package_source = package_source or package_pubspec.read_text(encoding="utf-8")
+        if member != "." and "resolution: workspace" not in package_source:
             errors.append(f"{member}/pubspec.yaml: resolution must be workspace")
 
         has_tests = any((package_root / "test").rglob("*_test.dart")) if (package_root / "test").is_dir() else False
         if has_tests:
+            expected_directory = (
+                'dir = "{{config_root}}"'
+                if member == "."
+                else f'dir = "{{{{config_root}}}}/{member}"'
+            )
             owning_tasks = [
                 name
                 for name, body in task_blocks.items()
-                if f'dir = "{{{{config_root}}}}/{member}"' in body
+                if expected_directory in body
                 and re.search(r'run\s*=\s*"(?:flutter|dart) test(?:\s|")', body)
             ]
             if not owning_tasks:
-                errors.append(f"mise.toml: workspace member {member} has tests but no owning test task")
+                owner = "root package" if member == "." else f"workspace member {member}"
+                errors.append(f"mise.toml: {owner} has tests but no owning test task")
             elif not any(f"mise run {name}" in test_umbrella for name in owning_tasks):
-                errors.append(f"mise.toml: workspace member {member} test task is missing from tasks.test")
+                owner = "root package" if member == "." else f"workspace member {member}"
+                errors.append(f"mise.toml: {owner} test task is missing from tasks.test")
 
         if "build_runner:" in _yaml_section(package_source, "dev_dependencies"):
+            owner = "root package" if member == "." else f"workspace member {member}"
             if not any(
-                member in source and "build_runner" in source
+                _generation_task_owns(source, member) and "build_runner" in source
                 for source in generation_execution.values()
             ):
                 errors.append(
-                    f"mise.toml: build_runner workspace member {member} has no owning generation task"
+                    f"mise.toml: build_runner {owner} has no owning generation task"
                 )
-            if not any(member in source for source in generation_check_execution.values()):
+            if not any(
+                _generation_task_owns(source, member)
+                for source in generation_check_execution.values()
+            ):
                 errors.append(
-                    f"mise.toml: build_runner workspace member {member} has no owning generation check task"
+                    f"mise.toml: build_runner {owner} has no owning generation check task"
                 )
     return errors
+
+
+def _generation_task_owns(source: str, package: str) -> bool:
+    if package != ".":
+        return package in source
+    return any(
+        "check_dart_generation.dart" in line and package in line.split()
+        for line in source.splitlines()
+    )
 
 
 def _task_execution_source(body: str, root: Path) -> str:
@@ -533,6 +589,7 @@ def main() -> int:
     errors = (
         validate_structure()
         + validate_import_boundaries()
+        + validate_measurement_boundary()
         + validate_workspace()
         + validate_design_system_catalog()
         + validate_ui_primitives()

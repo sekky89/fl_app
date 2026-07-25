@@ -109,52 +109,54 @@
 
 ### 推奨ディレクトリ構造
 
-実行可能アプリと再利用 package を分離した現在の構成を基本とする。以下は主要な境界を示す概略であり、実際の構成を変更した場合は同じ変更で更新する。
+repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 packageを`packages/`へ分離する。以下は主要な境界を示す概略であり、実際の構成を変更した場合は同じ変更で更新する。
 
 ```text
 .
-├── apps/
-│   └── business_app/
-│       ├── lib/
-│       │   ├── bootstrap/
-│       │   │   ├── bootstrap.dart
-│       │   │   └── app_config.dart
-│       │   ├── app/
-│       │   │   ├── app.dart
-│       │   │   └── providers/
-│       │   ├── config/
-│       │   ├── routing/
-│       │   ├── ui/
-│       │   │   ├── core/
-│       │   │   │   ├── ui/
-│       │   │   │   └── themes/
-│       │   │   ├── splash/
-│       │   │   │   ├── splash_screen.dart
-│       │   │   │   └── widgets/
-│       │   │   ├── login/
-│       │   │   │   ├── login_screen.dart
-│       │   │   │   ├── view_models/
-│       │   │   │   └── widgets/
-│       │   │   ├── menu/
-│       │   │   │   ├── menu_screen.dart
-│       │   │   │   ├── view_models/
-│       │   │   │   └── widgets/
-│       │   │   └── sample_feature/
-│       │   │       ├── sample_screen.dart
-│       │   │       ├── view_models/
-│       │   │       └── widgets/
-│       │   ├── domain/
-│       │   │   └── <business_domain>/
-│       │   │       ├── models.dart
-│       │   │       ├── repository.dart
-│       │   │       └── use_case.dart
-│       │   └── data/
-│       │       └── <data_source_or_domain>/
-│       │           ├── *_repository.dart
-│       │           ├── *_service.dart
-│       │           └── *_dto.dart
-│       ├── test/
-│       └── integration_test/
+├── lib/
+│   ├── bootstrap/
+│   │   ├── bootstrap.dart
+│   │   └── app_config.dart
+│   ├── app/
+│   │   ├── app.dart
+│   │   └── providers/
+│   ├── config/
+│   ├── measurement/
+│   ├── measurement_main.dart
+│   ├── routing/
+│   ├── ui/
+│   │   ├── core/
+│   │   │   ├── ui/
+│   │   │   └── themes/
+│   │   ├── splash/
+│   │   │   ├── splash_screen.dart
+│   │   │   └── widgets/
+│   │   ├── login/
+│   │   │   ├── login_screen.dart
+│   │   │   ├── view_models/
+│   │   │   └── widgets/
+│   │   ├── menu/
+│   │   │   ├── menu_screen.dart
+│   │   │   ├── view_models/
+│   │   │   └── widgets/
+│   │   └── sample_feature/
+│   │       ├── sample_screen.dart
+│   │       ├── view_models/
+│   │       └── widgets/
+│   ├── domain/
+│   │   └── <business_domain>/
+│   │       ├── models.dart
+│   │       ├── repository.dart
+│   │       └── use_case.dart
+│   └── data/
+│       └── <data_source_or_domain>/
+│           ├── *_repository.dart
+│           ├── *_service.dart
+│           └── *_dto.dart
+├── test/
+├── integration_test/
+├── android/
+├── ios/
 ├── packages/
 │   ├── api_client/
 │   ├── api_runtime/
@@ -169,6 +171,7 @@
 - `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
 - `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。業務機能は置かない。
 - `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
+- `measurement`: opt-inの実機profile計測、runtime monitor、成果物生成を配置する。通常の`main.dart`と業務compositionからimportせず、`measurement_main.dart`だけが具象probeとmonitorを生成・注入する。
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
@@ -176,6 +179,7 @@
 - `data`: data sourceまたは業務領域単位のディレクトリに、Repository実装、Service、API DTOを配置する。Repositoryはsource of truth、Serviceは外部システムとの接続を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tooling`: コード生成、検証、CI補助など、アプリ本体へ含めないスクリプトや設定を配置する。
+- repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
 - feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。
@@ -695,6 +699,7 @@ Native Launch Screen（flutter_native_splash）
 - 性能検証はiOS／Androidごとに、対象端末区分、build mode、測定条件、合否への利用可否を定義する。Simulator／emulatorおよびdebug modeの結果は診断証拠として扱い、実機profile／releaseの合否基準を代替しない。
 - 性能計測の成果物にはplatform、端末区分とID、OS version、build mode、flavor、revision、mock service、schema version、期待／取得sample数を記録する。実行processの成功終了と完全な成果物の検証をともに満たした場合だけ計測成功とし、部分成果物や必要metricが0件のsampleは失敗または判定不能として明示する。
 - FrameTiming等のruntime metricは、測定window、callbackのdrain、idle／control条件を含めて妥当性を確認する。harnessの描画負荷やemulator固有負荷が支配的な場合は、HTTP処理等の対象処理へjankやblockを帰属させない。
+- HTTP profile計測は独立したworkspace appを常設せず、business appの`measurement_main.dart`を専用composition rootとして必要時だけbuildする。`ENABLE_HTTP_MEASUREMENT`をcompile-time defineで明示し、通常entrypointからmeasurement sourceへ到達させない。通常release buildでは到達不能なDart codeとしてtree shaking対象にする。
 
 ## 非目標
 

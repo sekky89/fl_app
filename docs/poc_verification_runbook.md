@@ -121,7 +121,6 @@ request encode
 iOS／Android実機を指定し、profile modeで専用entrypointを実行する。
 
 ```console
-cd apps/business_app
 flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/feedback_performance_test.dart \
   --profile -d <device-id>
@@ -134,14 +133,14 @@ Dart Timelineへ出す。初回とwarm audioを比較する場合は同じprofil
 ### HTTP response profile entrypoint
 
 別terminalでstrict mock APIをcanonical port `18082`で起動し、deviceから到達できるURLを指定してprofile modeの
-専用harnessを実行する。Android emulator／USB接続実機ではADB reverseを使うとhostとdeviceで同じ
+opt-inの`measurement_main.dart`を含む専用integration targetを実行する。Android emulator／USB接続実機ではADB reverseを使うとhostとdeviceで同じ
 `http://127.0.0.1:18082`を指定できる。reverseを利用できない実機では開発端末のLAN addressなど、deviceから到達可能な
 URLを明示する。Android emulatorでreverseを使わない場合はhostを`10.0.2.2`として参照する。
 
 ```console
 MOCK_API_ADDR=:18082 mise run api:mock:run
 adb reverse tcp:18082 tcp:18082
-HTTP_PROFILE_OUTPUT_PATH=../../docs/reports/data/http-profile-YYYY-MM-DD-<device>.ndjson \
+HTTP_PROFILE_OUTPUT_PATH=docs/reports/data/http-profile-YYYY-MM-DD-<device>.ndjson \
 mise run profile:http -- -d <device-id> \
   --dart-define=HTTP_PROFILE_BASE_URL=http://127.0.0.1:18082 \
   --dart-define=HTTP_PROFILE_PAYLOADS=small,large \
@@ -153,8 +152,7 @@ mise run profile:http -- -d <device-id> \
 `HTTP_PROFILE_BASE_URL` は未指定時に `fnox` の `API_BASE_URL` を参照します。
 この値が `127.0.0.1` / `localhost` でも、実行対象がAndroid emulatorの場合は通常 `10.0.2.2` が必要になる点に注意してください。
 
-`HTTP_PROFILE_OUTPUT_PATH`はrepository rootではなく`apps/http_performance_harness`を基準に解決されるため、上記の保存先は
-`docs/reports/data/`となる。指定した場合、HTTP性能専用のintegration-test driverはprefixなしのNDJSONをそのpathへ保存し、
+`HTTP_PROFILE_OUTPUT_PATH`はrepository rootを基準に解決される。指定した場合、HTTP性能専用のintegration-test driverはprefixなしのNDJSONをそのpathへ保存し、
 同じpathへ`.metadata.json`を付けたsidecarも生成する。未指定の場合はresponse dataとmetadataを標準出力へ書く。
 採取時は`HTTP_PROFILE_RUN_ID`、`HTTP_PROFILE_REVISION`、`HTTP_PROFILE_DEVICE_ID`、`HTTP_PROFILE_DEVICE_NAME`、
 `HTTP_PROFILE_OS_VERSION`、`HTTP_PROFILE_REFRESH_RATE_HZ`を設定する。build modeとmeasurement fixtureはmise taskから記録される。
@@ -163,7 +161,7 @@ Android real device／emulatorと署名済みiOS実機の性能採取には`prof
 profile modeに対応しないため、接続、schema、機能上の退行だけを調べる場合は次のdebug diagnosticを使用する。
 
 ```console
-HTTP_PROFILE_OUTPUT_PATH=../../docs/reports/data/http-debug-YYYY-MM-DD-<simulator>.ndjson \
+HTTP_PROFILE_OUTPUT_PATH=docs/reports/data/http-debug-YYYY-MM-DD-<simulator>.ndjson \
 mise run measure:http:debug -- -d <ios-simulator-id> \
   --dart-define=HTTP_PROFILE_BASE_URL=http://127.0.0.1:18082 \
   --dart-define=HTTP_PROFILE_ITERATIONS=1
@@ -173,12 +171,12 @@ debug diagnosticの所要時間、event-loop delay、FrameTimingはprofile／rel
 合否判定へ使用しない。emulatorのprofile値もmobile runtime上の暫定証拠として扱い、最終的な性能判定はiOS／Android実機で行う。
 
 `HTTP_PROFILE_THRESHOLDS`の`-1`はisolate decode無効、`0`は全responseをisolate対象、正数はDio transformerへ
-渡される`Content-Length`に対するbyte threshold候補を表す。harnessは指定dimensionの直積を作り、反復ごとに開始位置を
+渡される`Content-Length`に対するbyte threshold候補を表す。measurement runnerは指定dimensionの直積を作り、反復ごとに開始位置を
 決定的にrotationして時間経過、GC、温度、host負荷が常に同じscenario位置へ偏る影響を抑える。各sampleを
 `HTTP_PROFILE_RESULT {JSON}`のprefix付きJSON Lines形式、最後に`HTTP_PROFILE_SUMMARY {JSON}`として標準出力へ書く。
-`profile:http`はHTTP性能専用のintegration-test driverを介して`flutter drive --profile`を実行する。通常の
-business appとは別の最小Flutter appをbuildするため、Auth0、Patrol、Marionette、camera、audio等のplugin graphを計測binaryへ
-含めない。通常のintegration testは標準driverを維持し、HTTP成果物の書き出し責務を持たせない。`flutter test`は
+`profile:http`はHTTP性能専用のintegration-test driverを介して`flutter drive --profile`を実行する。
+business appのnative shellを再利用するが、通常の`main.dart`ではなくcompile-time guard付きのmeasurement compositionを
+integration targetからimportする。通常のintegration testは標準driverを維持し、HTTP成果物の書き出し責務を持たせない。`flutter test`は
 profile modeのoptionを受け付けないため、性能値の採取には直接置き換えて使用しない。
 
 100,000件は通常matrixへ含めず、最大件数を確認する明示的なheavy scenarioとして実行する。通常matrixの各dimensionとの
@@ -186,7 +184,7 @@ profile modeのoptionを受け付けないため、性能値の採取には直�
 非gzip、server delay 0 ms、isolate無効／51,200 bytesの2条件を各1回、warm-upなしで実行する。
 
 ```console
-HTTP_PROFILE_OUTPUT_PATH=../../docs/reports/data/http-profile-YYYY-MM-DD-100k-<device>.ndjson \
+HTTP_PROFILE_OUTPUT_PATH=docs/reports/data/http-profile-YYYY-MM-DD-100k-<device>.ndjson \
 HTTP_PROFILE_RUN_ID=<unique-run-id> \
 HTTP_PROFILE_DEVICE_ID=<device-id> \
 HTTP_PROFILE_DEVICE_NAME=<device-name> \

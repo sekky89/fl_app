@@ -29,6 +29,11 @@ class ArchitectureValidatorTest(unittest.TestCase):
             (self.app_lib / directory).mkdir(parents=True, exist_ok=True)
         for directory in validator.REQUIRED_DIRECTORIES:
             (self.app_lib / directory).mkdir(parents=True, exist_ok=True)
+        self._write(
+            "measurement_main.dart",
+            "const enabled = 'ENABLE_HTTP_MEASUREMENT';\n"
+            "void compose() { ApiPerformanceProbe(); FlutterHttpRuntimePerformanceMonitor(); }\n",
+        )
         (self.root / "packages" / "api_client").mkdir(parents=True)
         (self.root / "pubspec.yaml").write_text(
             "workspace:\n"
@@ -99,6 +104,7 @@ class ArchitectureValidatorTest(unittest.TestCase):
 
         self.assertEqual(validator.validate_structure(self.app_lib), [])
         self.assertEqual(validator.validate_import_boundaries(self.app_lib), [])
+        self.assertEqual(validator.validate_measurement_boundary(self.app_lib), [])
         self.assertEqual(validator.validate_workspace(self.root), [])
         self.assertEqual(validator.validate_design_system_catalog(self.root), [])
         self.assertEqual(validator.validate_code_generation(self.app_lib), [])
@@ -121,6 +127,63 @@ class ArchitectureValidatorTest(unittest.TestCase):
 
         self.assertIn(
             "mise.toml: workspace member packages/new_package has tests but no owning test task",
+            errors,
+        )
+
+    def test_accepts_root_app_test_and_generation_ownership(self) -> None:
+        root_pubspec = self.root / "pubspec.yaml"
+        root_pubspec.write_text(
+            root_pubspec.read_text(encoding="utf-8")
+            + "dev_dependencies:\n"
+            "  build_runner: 2.0.0\n",
+            encoding="utf-8",
+        )
+        root_test = self.root / "test"
+        root_test.mkdir()
+        (root_test / "app_test.dart").write_text("void main() {}\n", encoding="utf-8")
+        generation_tool = self.root / "tooling" / "dart" / "check_dart_generation.dart"
+        generation_tool.parent.mkdir(parents=True)
+        generation_tool.write_text("// invokes build_runner\n", encoding="utf-8")
+        mise = self.root / "mise.toml"
+        mise.write_text(
+            '[tasks."generate:dart"]\n'
+            'run = "dart run tooling/dart/check_dart_generation.dart . packages/design_system"\n'
+            '[tasks."generate:dart:check"]\n'
+            'run = "dart run tooling/dart/check_dart_generation.dart --check . packages/design_system"\n'
+            '[tasks."test:business-app"]\n'
+            'dir = "{{config_root}}"\n'
+            'run = "flutter test"\n'
+            "[tasks.test]\n"
+            'run = ["mise run test:business-app"]\n',
+            encoding="utf-8",
+        )
+
+        self.assertEqual(validator.validate_workspace(self.root), [])
+
+    def test_rejects_missing_root_app_ownership(self) -> None:
+        root_pubspec = self.root / "pubspec.yaml"
+        root_pubspec.write_text(
+            root_pubspec.read_text(encoding="utf-8")
+            + "dev_dependencies:\n"
+            "  build_runner: 2.0.0\n",
+            encoding="utf-8",
+        )
+        root_test = self.root / "test"
+        root_test.mkdir()
+        (root_test / "app_test.dart").write_text("void main() {}\n", encoding="utf-8")
+
+        errors = validator.validate_workspace(self.root)
+
+        self.assertIn(
+            "mise.toml: root package has tests but no owning test task",
+            errors,
+        )
+        self.assertIn(
+            "mise.toml: build_runner root package has no owning generation task",
+            errors,
+        )
+        self.assertIn(
+            "mise.toml: build_runner root package has no owning generation check task",
             errors,
         )
 
@@ -289,10 +352,10 @@ class ArchitectureValidatorTest(unittest.TestCase):
         errors = validator.validate_structure(self.app_lib)
 
         self.assertIn(
-            "apps/business_app/lib/providers: top-level directory is not part of the agreed structure",
+            "lib/providers: top-level directory is not part of the agreed structure",
             errors,
         )
-        self.assertIn("apps/business_app/lib/bootstrap/bootstrap.dart: required architecture file is missing", errors)
+        self.assertIn("lib/bootstrap/bootstrap.dart: required architecture file is missing", errors)
 
     def test_rejects_layer_and_feature_imports(self) -> None:
         self._write("data/inventory/repository.dart", "import 'package:fl_app/app/providers/repository.dart';\n")
@@ -305,6 +368,25 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertTrue(any("data must not import" in error for error in errors))
         self.assertTrue(any("must not import feature workflow" in error for error in errors))
         self.assertTrue(any("UI must depend on an abstract provider" in error for error in errors))
+
+    def test_rejects_measurement_import_from_normal_application(self) -> None:
+        self._write(
+            "app/app.dart",
+            "import 'package:fl_app/measurement/http_performance_profile.dart';\n",
+        )
+
+        errors = validator.validate_measurement_boundary(self.app_lib)
+
+        self.assertEqual(len(errors), 1)
+        self.assertIn("must not root the opt-in measurement graph", errors[0])
+
+    def test_rejects_incomplete_measurement_composition_root(self) -> None:
+        self._write("measurement_main.dart", "void main() {}\n")
+
+        errors = validator.validate_measurement_boundary(self.app_lib)
+
+        self.assertEqual(len(errors), 3)
+        self.assertTrue(any("ENABLE_HTTP_MEASUREMENT" in error for error in errors))
 
     def test_rejects_raw_operation_and_feedback_primitives(self) -> None:
         self._write(

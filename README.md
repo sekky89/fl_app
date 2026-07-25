@@ -4,7 +4,7 @@ Flutterを中心としたDart Pub workspaceです。
 
 ## 構成
 
-- `apps/business_app`: iOS／Androidを主対象とするFlutterアプリ
+- repository root: iOS／Androidを主対象とするFlutterアプリ兼Pub workspace root
 - `packages/design_system`: 共有デザインシステム
 - `packages/image_recognition`: 画像認識SDKとの境界
 
@@ -56,9 +56,8 @@ dart pub global activate marionette_mcp
 
 アプリをdebug起動し、Flutterが出力するVM service URIへMarionette MCPを接続します。Marionetteによる探索結果のうち継続保証する重要flowは、widget／integration／Patrol testへ変換します。
 
-Patrolの最小smokeは`apps/business_app/patrol_test/app_smoke_test.dart`に置いています。native runner設定と`patrol_cli`の導入後、リポジトリルートから次のように実行します。
+Patrolの最小smokeは`patrol_test/app_smoke_test.dart`に置いています。native runner設定と`patrol_cli`の導入後、リポジトリルートから次のように実行します。
 
 ```sh
-cd apps/business_app
 patrol test -t patrol_test/app_smoke_test.dart
 ```

@@ -95,7 +95,7 @@
 - [ ] Deferred: DependabotまたはRenovateを選定し、Pub、Actions、Bundler、Gradle、SwiftPMのdependency更新を検出する。
 - [ ] FlutterのBuilt-in Kotlin強制前に、Kotlin Gradle Pluginを直接適用する`auth0_flutter`を対応versionへ更新する。`firebase_remote_config`と`patrol`の現行versionはBuilt-in Kotlin互換を確認済み。Auth0未対応中はupstream issueと一時的な移行計画を管理する。
 - [ ] Deferred: macOS／Linux CIの責任範囲を分け、共通処理がLinuxでも通ることを保証する。
-- [x] Pub workspace化のタイミングを決め、`apps/business_app`と`packages/*`へ段階的に移行する。
+- [x] repository rootをbusiness app兼Pub workspace rootとし、再利用境界を`packages/*`へ配置する。
 - [x] ADRの配置とtemplateを用意し、dynamic routing、Provider lifecycle、debug secret logging、outbox、SwiftPM only、OTA後付けの判断を記録する。
 
 ### P1: アプリ骨格と状態管理
@@ -175,9 +175,9 @@
 - [x] Android emulatorのprofile modeで100,000件heavy scenario 2条件を採取し、件数／byte数／event-loop／FrameTimingを診断証拠として保存する。
 - [ ] 100,000件heavy scenarioをAndroid／iOS実機profileで採取し、main-isolate停滞、frame、native traceを評価する。emulator／Simulator debugは診断証拠に限定する。
 - [ ] `profile:http`をcross-platform Dart launcherへ移し、deviceとbuild modeの互換性、signing、deviceからのendpoint到達性、port/service identity、出力先をbuild前にpreflightする。
-  - [x] `http_performance_harness`用にDart launcher (`tool/profile_http_task.dart`) を追加し、HTTP_PROFILE_BUILD_MODE と `flutter drive` の `--profile/--debug`、`--driver/--target`、service health、service identity、schemaVersion、出力先ディレクトリをbuild前チェックする。
+  - [x] business appのopt-in measurement entrypoint用にDart launcher (`tool/profile_http_task.dart`) を追加し、HTTP_PROFILE_BUILD_MODE と `flutter drive` の `--profile/--debug`、`--driver/--target`、compile-time enable flag、dev native flavor、service health、service identity、schemaVersion、出力先ディレクトリをbuild前チェックする。
   - [x] `HTTP_PROFILE_BASE_URL` 未指定時は `fnox` の `API_BASE_URL` を自動利用するfallbackを追加し、loopback URLのplatform依存到達性注意点を前段で提示する。
-- [x] HTTP性能harnessを業務appのPatrol／Auth0等のplugin graphから分離し、対象外pluginのnative build失敗とbuild時間を計測から除外する。専用appのhost test、Android debug APK、iOS Simulator debug buildを確認済み。
+- [x] 独立HTTP性能harnessを削除し、business appの`measurement_main.dart`からだけ具象probeとruntime monitorを注入する。通常entrypointからmeasurement sourceへのimportを構造検査で拒否し、通常release buildでは到達不能なDart codeとする。
 - [x] 生成clientを棚卸読取／更新adapterへ接続し、target単位の入力、version、timeout、cancel、typed HTTP errorを集約する。
 - [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。
 - [x] operation ID／idempotency keyをonlineとoutbox再送で引き継ぎ、同じretry policyを使う。
