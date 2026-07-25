@@ -44,6 +44,8 @@ class AppPageFrame extends StatelessWidget {
     this.actions = const [],
     this.leading,
     this.floatingActionButton,
+    this.bottomNavigationBar,
+    this.semanticsValue,
     super.key,
   });
 
@@ -53,18 +55,23 @@ class AppPageFrame extends StatelessWidget {
   final List<Widget> actions;
   final Widget? leading;
   final Widget? floatingActionButton;
+  final Widget? bottomNavigationBar;
+  final String? semanticsValue;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: title, leading: leading, actions: actions),
       floatingActionButton: floatingActionButton,
+      bottomNavigationBar: bottomNavigationBar,
       body: Semantics(
         identifier: automationId.value,
         container: true,
+        value: semanticsValue,
         child: SafeArea(
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
+            excludeFromSemantics: true,
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: switch (state) {
               AppPageReady(:final child) => child,

@@ -53,6 +53,25 @@ void main() {
 
     expect(delegate.cues, [AudioFeedbackCue.scanAccepted, AudioFeedbackCue.warning, AudioFeedbackCue.scanAccepted]);
   });
+
+  test('audio and haptic decorators apply the same per-cue interval boundary', () async {
+    var now = DateTime.utc(2026, 7, 20);
+    final audioDelegate = _RecordingAudioFeedbackService();
+    final hapticDelegate = _RecordingHapticFeedbackService();
+    final audio = RateLimitedAudioFeedbackService(audioDelegate, now: () => now);
+    final haptic = RateLimitedHapticFeedbackService(hapticDelegate, now: () => now);
+
+    await audio.play(AudioFeedbackCue.warning);
+    await haptic.perform(HapticFeedbackCue.warning);
+    await audio.play(AudioFeedbackCue.warning);
+    await haptic.perform(HapticFeedbackCue.warning);
+    now = now.add(const Duration(milliseconds: 180));
+    await audio.play(AudioFeedbackCue.warning);
+    await haptic.perform(HapticFeedbackCue.warning);
+
+    expect(audioDelegate.cues, [AudioFeedbackCue.warning, AudioFeedbackCue.warning]);
+    expect(hapticDelegate.cues, [HapticFeedbackCue.warning, HapticFeedbackCue.warning]);
+  });
 }
 
 final class _RecordingAudioFeedbackService implements AudioFeedbackService {
@@ -66,4 +85,11 @@ final class _RecordingAudioFeedbackService implements AudioFeedbackService {
 
   @override
   Future<void> dispose() async {}
+}
+
+final class _RecordingHapticFeedbackService implements HapticFeedbackService {
+  final cues = <HapticFeedbackCue>[];
+
+  @override
+  Future<void> perform(HapticFeedbackCue cue) async => cues.add(cue);
 }

@@ -19,8 +19,11 @@ abstract class WorkflowPageState with _$WorkflowPageState {
 
 @riverpod
 final class WorkflowPageViewModel extends _$WorkflowPageViewModel {
+  UiEffectIdSequence? _effectIds;
+
   @override
   WorkflowPageState build(PageInstanceId pageInstanceId) {
+    _effectIds ??= UiEffectIdSequence('${pageInstanceId.flowInstanceId.value}:${pageInstanceId.value}');
     final lifecycleObserver = ref.watch(workflowScopeLifecycleObserverProvider);
     ref.onDispose(() => lifecycleObserver.didDispose(PageScopeDisposed(pageInstanceId)));
     return const WorkflowPageState();
@@ -41,7 +44,7 @@ final class WorkflowPageViewModel extends _$WorkflowPageViewModel {
   }) {
     state = state.copyWith(
       navigationIntent: OpenRouteNavigationIntent(
-        id: _nextEffectId(),
+        id: _effectIds!.next(),
         routeId: routeId,
         pathParameters: pathParameters,
         queryParameters: queryParameters,
@@ -49,17 +52,12 @@ final class WorkflowPageViewModel extends _$WorkflowPageViewModel {
     );
   }
 
-  void back() => state = state.copyWith(navigationIntent: BackNavigationIntent(id: _nextEffectId()));
+  void back() => state = state.copyWith(navigationIntent: BackNavigationIntent(id: _effectIds!.next()));
 
   void resetToSessionRoot() =>
-      state = state.copyWith(navigationIntent: ResetToSessionRootNavigationIntent(id: _nextEffectId()));
+      state = state.copyWith(navigationIntent: ResetToSessionRootNavigationIntent(id: _effectIds!.next()));
 
   void consumeNavigation(UiEffectId id) {
     if (state.navigationIntent?.id == id) state = state.copyWith(navigationIntent: null);
   }
-
-  UiEffectId _nextEffectId() =>
-      UiEffectId('${pageInstanceId.flowInstanceId.value}:${pageInstanceId.value}:${++_effectSequence}');
-
-  int _effectSequence = 0;
 }

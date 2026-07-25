@@ -2,6 +2,7 @@ import 'package:auth0_flutter/auth0_flutter_web.dart';
 import 'package:auth0_flutter_platform_interface/auth0_flutter_platform_interface.dart' show CacheMode, Credentials;
 import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/data/auth/auth0_configuration.dart';
+import 'package:fl_app/data/auth/auth0_credentials_mapper.dart';
 
 Auth0Client createPlatformAuth0Client(Auth0Configuration configuration) => WebAuth0Client(configuration);
 
@@ -21,9 +22,11 @@ final class WebAuth0Client implements Auth0Client {
         scopes: _configuration.scopes,
         useRefreshTokens: true,
       ));
-      if (initial != null) return _snapshot(initial);
+      if (initial != null) return auth0CredentialSnapshotFrom(initial);
       if (!await _auth0.hasValidCredentials()) return null;
-      return _snapshot(await _auth0.credentials(audience: _configuration.audience, scopes: _configuration.scopes));
+      return auth0CredentialSnapshotFrom(
+        await _auth0.credentials(audience: _configuration.audience, scopes: _configuration.scopes),
+      );
     } on WebException catch (error) {
       throw _failure(error);
     } on Auth0ClientException {
@@ -42,7 +45,7 @@ final class WebAuth0Client implements Auth0Client {
         useRefreshTokens: true,
       ));
       final credentials = await _auth0.loginWithPopup(audience: _configuration.audience, scopes: _configuration.scopes);
-      return _snapshot(credentials);
+      return auth0CredentialSnapshotFrom(credentials);
     } on WebException catch (error) {
       throw _failure(error);
     } on Auth0ClientException {
@@ -74,7 +77,7 @@ final class WebAuth0Client implements Auth0Client {
         useRefreshTokens: true,
       ));
       if (!await _auth0.hasValidCredentials()) return null;
-      return _snapshot(
+      return auth0CredentialSnapshotFrom(
         await _auth0.credentials(
           audience: _configuration.audience,
           scopes: _configuration.scopes,
@@ -88,16 +91,6 @@ final class WebAuth0Client implements Auth0Client {
     } on Object {
       throw const Auth0ClientException(Auth0ClientFailureKind.unknown);
     }
-  }
-
-  Auth0CredentialSnapshot _snapshot(Credentials credentials) {
-    final user = credentials.user;
-    return Auth0CredentialSnapshot(
-      userId: user.sub,
-      displayName: user.name ?? user.preferredUsername ?? user.nickname ?? user.email ?? user.sub,
-      accessToken: credentials.accessToken,
-      expiresAt: credentials.expiresAt.toUtc(),
-    );
   }
 
   Auth0ClientException _failure(WebException error) {

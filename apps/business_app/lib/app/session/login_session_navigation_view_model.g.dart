@@ -55,7 +55,7 @@ final class LoginSessionNavigationViewModelProvider
   }
 }
 
-String _$loginSessionNavigationViewModelHash() => r'f885eba6162d8de851bfe5edc8bc63eae34ed38c';
+String _$loginSessionNavigationViewModelHash() => r'49fff4ac0c17505198b9ef423ec06ac56f750519';
 
 final class LoginSessionNavigationViewModelFamily extends $Family
     with

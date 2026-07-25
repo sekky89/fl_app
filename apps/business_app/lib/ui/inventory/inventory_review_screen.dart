@@ -7,6 +7,7 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
@@ -37,20 +38,21 @@ class InventoryReviewScreen extends ConsumerWidget {
         intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
         onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
         logger: ref.watch(appLoggerProvider),
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(l10n.inventoryReviewTitle),
-            leading: AppIconButton(
-              automationId: InventoryAutomationIds.reviewBack,
-              tooltip: l10n.backToEdit,
-              onPressed: state.phase == InventoryPhase.submitting
-                  ? null
-                  : () {
-                      ref.read(provider.notifier).returnToCounting();
-                      ref.read(pageProvider.notifier).back();
-                    },
-              icon: const Icon(Icons.arrow_back),
-            ),
+        child: AppPageFrame(
+          automationId: state.phase == InventoryPhase.completed
+              ? ScreenAutomationIds.inventorySubmit
+              : ScreenAutomationIds.inventoryReview,
+          title: Text(l10n.inventoryReviewTitle),
+          leading: AppIconButton(
+            automationId: InventoryAutomationIds.reviewBack,
+            tooltip: l10n.backToEdit,
+            onPressed: state.phase == InventoryPhase.submitting
+                ? null
+                : () {
+                    ref.read(provider.notifier).returnToCounting();
+                    ref.read(pageProvider.notifier).back();
+                  },
+            icon: const Icon(Icons.arrow_back),
           ),
           bottomNavigationBar: state.phase == InventoryPhase.reviewing || state.phase == InventoryPhase.submitFailure
               ? SafeArea(
@@ -65,29 +67,23 @@ class InventoryReviewScreen extends ConsumerWidget {
                   ),
                 )
               : null,
-          body: Semantics(
-            identifier: state.phase == InventoryPhase.completed
-                ? ScreenAutomationIds.inventorySubmit.value
-                : ScreenAutomationIds.inventoryReview.value,
-            container: true,
-            value: switch (state.phase) {
-              InventoryPhase.submitting => l10n.inventorySubmitting,
-              InventoryPhase.completed =>
-                state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
-              InventoryPhase.submitFailure =>
-                state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded
-                    ? l10n.inventoryOutboxCapacityExceeded
-                    : l10n.inventorySubmitFailure,
-              _ => l10n.inventoryReviewDescription,
-            },
-            child: switch (state.phase) {
-              InventoryPhase.submitting => Center(
-                child: AppLoadingIndicator(
-                  automationId: InventoryAutomationIds.submitLoading,
-                  semanticsLabel: l10n.inventorySubmitting,
-                ),
-              ),
-              InventoryPhase.completed => Center(
+          semanticsValue: switch (state.phase) {
+            InventoryPhase.submitting => l10n.inventorySubmitting,
+            InventoryPhase.completed =>
+              state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
+            InventoryPhase.submitFailure =>
+              state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded
+                  ? l10n.inventoryOutboxCapacityExceeded
+                  : l10n.inventorySubmitFailure,
+            _ => l10n.inventoryReviewDescription,
+          },
+          state: switch (state.phase) {
+            InventoryPhase.submitting => AppPageLoading(
+              automationId: InventoryAutomationIds.submitLoading,
+              semanticsLabel: l10n.inventorySubmitting,
+            ),
+            InventoryPhase.completed => AppPageReady(
+              Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.large),
                   child: AppStateCard(
@@ -100,7 +96,9 @@ class InventoryReviewScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              _ => CustomScrollView(
+            ),
+            _ => AppPageReady(
+              CustomScrollView(
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
@@ -143,8 +141,8 @@ class InventoryReviewScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-            },
-          ),
+            ),
+          },
         ),
       ),
     );

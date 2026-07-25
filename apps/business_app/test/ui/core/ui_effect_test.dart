@@ -4,6 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('effect ID sequence preserves its owner prefix and increments monotonically', () {
+    final sequence = UiEffectIdSequence('flow-1:page-2');
+
+    expect(sequence.next(), const UiEffectId('flow-1:page-2:1'));
+    expect(sequence.next(), const UiEffectId('flow-1:page-2:2'));
+  });
+
   testWidgets('delivers the same effect ID only once across rebuilds', (tester) async {
     UiEffect? effect = const _MessageEffect(UiEffectId('effect-1'));
     late StateSetter setState;

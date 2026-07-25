@@ -28,13 +28,7 @@ enum InventoryPhase {
   submitFailure,
 }
 
-enum InventoryActionResult {
-  accepted,
-  duplicateScan,
-  invalidState,
-  unknownProduct,
-  validationFailed,
-}
+enum InventoryActionResult { accepted, duplicateScan, invalidState, unknownProduct, validationFailed }
 
 enum InventoryQuantityErrorCode { required, invalidFormat, negative, serverRejected }
 
@@ -123,12 +117,13 @@ InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
 @riverpod
 final class InventoryViewModel extends _$InventoryViewModel {
   int _generation = 0;
-  int _effectSequence = 0;
+  UiEffectIdSequence? _submissionEffectIds;
   InventoryRequestCancellation? _activeReadCancellation;
   InventorySubmissionCommand? _pendingSubmissionCommand;
 
   @override
   InventoryState build(FlowInstanceId flowId) {
+    _submissionEffectIds ??= UiEffectIdSequence('${flowId.value}:inventory-submission');
     ref.onDispose(() {
       _generation++;
       _activeReadCancellation?.cancel();
@@ -362,9 +357,7 @@ final class InventoryViewModel extends _$InventoryViewModel {
       phase: InventoryPhase.counting,
       validationIssues: validationIssues,
       submissionFieldErrors: submissionFieldErrors,
-      submissionNavigationIntent: BackNavigationIntent(
-        id: UiEffectId('${flowId.value}:inventory-submission:${++_effectSequence}'),
-      ),
+      submissionNavigationIntent: BackNavigationIntent(id: _submissionEffectIds!.next()),
     );
   }
 

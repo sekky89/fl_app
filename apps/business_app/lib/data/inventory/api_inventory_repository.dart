@@ -19,7 +19,7 @@ final class ApiInventoryRepository implements InventoryRepository {
     timeout: timeout,
     requestExecutor: ApiRequestExecutor(timeout: timeout),
     pageSize: pageSize,
-    additionalHeaders: Map.unmodifiable(additionalHeaders),
+    additionalHeaders: ApiAdditionalHeaders(additionalHeaders, reservedNames: const {'accept-language'}).values,
   );
 
   const ApiInventoryRepository._(

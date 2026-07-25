@@ -7,6 +7,7 @@ import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/inventory/inventory_scan_sheet.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
@@ -92,8 +93,9 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
           ref.read(inventoryProvider.notifier).discardPendingChanges();
           ref.read(pageProvider.notifier).back();
         },
-        child: Scaffold(
-          appBar: AppBar(title: Text(l10n.inventoryCountingTitle)),
+        child: AppPageFrame(
+          automationId: ScreenAutomationIds.inventoryEdit,
+          title: Text(l10n.inventoryCountingTitle),
           bottomNavigationBar: summary.phase == InventoryPhase.counting
               ? SafeArea(
                   child: Padding(
@@ -107,12 +109,10 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                   ),
                 )
               : null,
-          body: Semantics(
-            identifier: ScreenAutomationIds.inventoryEdit.value,
-            container: true,
-            child: summary.phase == InventoryPhase.loadingProducts
-                ? const Center(child: AppLoadingIndicator(automationId: FeedbackAutomationIds.loading))
-                : Form(
+          state: summary.phase == InventoryPhase.loadingProducts
+              ? const AppPageLoading(automationId: FeedbackAutomationIds.loading)
+              : AppPageReady(
+                  Form(
                     key: _formKey,
                     child: CustomScrollView(
                       controller: _scrollController,
@@ -185,7 +185,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                       ],
                     ),
                   ),
-          ),
+                ),
         ),
       ),
     );

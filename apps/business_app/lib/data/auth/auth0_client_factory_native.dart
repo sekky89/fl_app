@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:auth0_flutter/auth0_flutter.dart';
 import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/data/auth/auth0_configuration.dart';
+import 'package:fl_app/data/auth/auth0_credentials_mapper.dart';
 import 'package:flutter/services.dart';
 
 Auth0Client createPlatformAuth0Client(Auth0Configuration configuration) {
@@ -23,7 +24,7 @@ final class NativeAuth0Client implements Auth0Client {
     try {
       final manager = _auth0.credentialsManager;
       if (!await manager.hasValidCredentials(minTtl: _minimumTtlSeconds)) return null;
-      return _snapshot(await manager.credentials(minTtl: _minimumTtlSeconds));
+      return auth0CredentialSnapshotFrom(await manager.credentials(minTtl: _minimumTtlSeconds));
     } on CredentialsManagerException catch (error) {
       if (error.isNoCredentialsFound) return null;
       throw _credentialsFailure(error);
@@ -46,7 +47,7 @@ final class NativeAuth0Client implements Auth0Client {
         scopes: _configuration.scopes,
         useHTTPS: _configuration.useHttpsCallback,
       );
-      return _snapshot(credentials);
+      return auth0CredentialSnapshotFrom(credentials);
     } on WebAuthenticationException catch (error) {
       throw _webAuthenticationFailure(error);
     } on MissingPluginException {
@@ -84,7 +85,7 @@ final class NativeAuth0Client implements Auth0Client {
       final credentials = forceRefresh
           ? await manager.renewCredentials()
           : await manager.credentials(minTtl: _minimumTtlSeconds);
-      return _snapshot(credentials);
+      return auth0CredentialSnapshotFrom(credentials);
     } on CredentialsManagerException catch (error) {
       if (error.isNoCredentialsFound) return null;
       throw _credentialsFailure(error);
@@ -97,16 +98,6 @@ final class NativeAuth0Client implements Auth0Client {
     } on Object {
       throw const Auth0ClientException(Auth0ClientFailureKind.unknown);
     }
-  }
-
-  Auth0CredentialSnapshot _snapshot(Credentials credentials) {
-    final user = credentials.user;
-    return Auth0CredentialSnapshot(
-      userId: user.sub,
-      displayName: user.name ?? user.preferredUsername ?? user.nickname ?? user.email ?? user.sub,
-      accessToken: credentials.accessToken,
-      expiresAt: credentials.expiresAt.toUtc(),
-    );
   }
 
   Auth0ClientException _credentialsFailure(CredentialsManagerException error) {

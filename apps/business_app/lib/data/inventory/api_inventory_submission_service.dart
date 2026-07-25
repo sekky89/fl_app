@@ -25,16 +25,14 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     if (maxPollAttempts < 1) {
       throw ArgumentError.value(maxPollAttempts, 'maxPollAttempts', 'must be positive');
     }
-    for (final header in additionalHeaders.keys) {
-      if (_reservedHeaders.contains(header.toLowerCase())) {
-        throw ArgumentError.value(header, 'additionalHeaders', 'must not override a transport-owned header');
-      }
-    }
     return ApiInventorySubmissionService._(
       api,
       operationsApi,
       acceptLanguage,
-      Map.unmodifiable(additionalHeaders),
+      ApiAdditionalHeaders(
+        additionalHeaders,
+        reservedNames: const {'accept-language', 'idempotency-key', 'x-request-id'},
+      ).values,
       ApiRequestExecutor(timeout: requestTimeout),
       pollInterval,
       maxPollAttempts,
@@ -367,6 +365,4 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         ),
     ];
   }
-
-  static const _reservedHeaders = {'accept-language', 'idempotency-key', 'x-request-id'};
 }

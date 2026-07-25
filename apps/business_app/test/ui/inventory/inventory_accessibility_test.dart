@@ -1,21 +1,16 @@
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:clock/clock.dart';
-import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
-import 'package:fl_app/app/providers/app_clock_provider.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/app/feedback/user_feedback.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../support/fake_outbox_repository_handle.dart';
 import 'package:image_recognition/image_recognition.dart';
+
+import '../../support/business_app_test_harness.dart';
 
 void main() {
   for (final localeCase in <({Locale locale, String menu, String shelfTitle, String countTitle})>[
@@ -29,23 +24,21 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await _pumpApp(tester, inventoryDelay: Duration.zero);
-      await _login(tester);
+      await loginBusinessApp(tester);
 
       expect(find.text(localeCase.menu), findsOneWidget);
       expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
       expect(find.bySemanticsIdentifier(MenuAutomationIds.option.value), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
-      await tester.pumpAndSettle();
+      await openFirstWorkflow(tester);
 
       expect(find.text(localeCase.shelfTitle), findsOneWidget);
       expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
       expect(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value), findsNWidgets(2));
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
-      await tester.pumpAndSettle();
+      await openFirstInventoryItem(tester);
 
       expect(find.text(localeCase.countTitle), findsOneWidget);
       expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
@@ -68,7 +61,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
     await _pumpApp(tester, inventoryDelay: const Duration(seconds: 10));
-    await _login(tester);
+    await loginBusinessApp(tester);
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -128,12 +121,10 @@ void main() {
       hapticFeedback: haptic,
       clock: Clock.fixed(capturedAt),
     );
-    await _login(tester);
+    await loginBusinessApp(tester);
 
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
-    await tester.pumpAndSettle();
+    await openFirstWorkflow(tester);
+    await openFirstInventoryItem(tester);
     await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.scanOpen.value));
     await tester.pumpAndSettle();
 
@@ -195,23 +186,17 @@ Future<void> _pumpApp(
   HapticFeedbackService? hapticFeedback,
   Clock? clock,
 }) async {
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
-        outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
-        inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: inventoryDelay)),
-        if (recognitionSession != null)
-          inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => recognitionSession),
-        if (audioFeedback != null) audioFeedbackServiceProvider.overrideWithValue(audioFeedback),
-        if (hapticFeedback != null) hapticFeedbackServiceProvider.overrideWithValue(hapticFeedback),
-        if (clock != null) appClockProvider.overrideWithValue(clock),
-      ],
-      child: const App(),
-    ),
+  await pumpBusinessApp(
+    tester,
+    overrides: [
+      inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: inventoryDelay)),
+      if (recognitionSession != null)
+        inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => recognitionSession),
+      if (audioFeedback != null) audioFeedbackServiceProvider.overrideWithValue(audioFeedback),
+      if (hapticFeedback != null) hapticFeedbackServiceProvider.overrideWithValue(hapticFeedback),
+      if (clock != null) appClockProvider.overrideWithValue(clock),
+    ],
   );
-  await tester.pump(const Duration(milliseconds: 500));
-  await tester.pumpAndSettle();
 }
 
 final class _RecordingAudioFeedbackService implements AudioFeedbackService {
@@ -232,12 +217,4 @@ final class _RecordingHapticFeedbackService implements HapticFeedbackService {
 
   @override
   Future<void> perform(HapticFeedbackCue cue) async => cues.add(cue);
-}
-
-Future<void> _login(WidgetTester tester) async {
-  final login = find.bySemanticsIdentifier(LoginAutomationIds.submit.value);
-  expect(login, findsOneWidget);
-  await tester.ensureVisible(login);
-  await tester.tap(login);
-  await tester.pumpAndSettle();
 }

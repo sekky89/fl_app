@@ -1,34 +1,17 @@
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
-import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
-import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../support/fake_outbox_repository_handle.dart';
+import '../../support/business_app_test_harness.dart';
 
 void main() {
   testWidgets('logout with pending updates requires confirmation and discards only after consent', (tester) async {
     tester.platformDispatcher.localeTestValue = const Locale('en', 'US');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     final service = _PendingOutboxService();
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
-          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
-          outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service),
-        ],
-        child: const App(),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
-    await tester.pumpAndSettle();
+    await pumpBusinessApp(tester, overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service)]);
+    await loginBusinessApp(tester);
 
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();
@@ -54,20 +37,8 @@ void main() {
     tester.platformDispatcher.localeTestValue = const Locale('en', 'US');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     final service = _PendingOutboxService(discardError: StateError('database unavailable'));
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
-          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
-          outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service),
-        ],
-        child: const App(),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
-    await tester.pumpAndSettle();
+    await pumpBusinessApp(tester, overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service)]);
+    await loginBusinessApp(tester);
 
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();

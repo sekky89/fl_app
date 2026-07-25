@@ -54,7 +54,7 @@ final class WorkflowPageViewModelProvider extends $NotifierProvider<WorkflowPage
   }
 }
 
-String _$workflowPageViewModelHash() => r'feefaa44ddca610b521773f2c503e80f28db0977';
+String _$workflowPageViewModelHash() => r'8fa0b68463694f9c4b80c93e51212f59b8d02e4f';
 
 final class WorkflowPageViewModelFamily extends $Family
     with

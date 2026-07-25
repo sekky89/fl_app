@@ -7,10 +7,13 @@ part 'login_session_navigation_view_model.g.dart';
 
 @riverpod
 final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationViewModel {
-  int _effectSequence = 0;
+  UiEffectIdSequence? _effectIds;
 
   @override
-  NavigationIntent? build(LoginSessionId sessionId) => null;
+  NavigationIntent? build(LoginSessionId sessionId) {
+    _effectIds ??= UiEffectIdSequence(sessionId.value);
+    return null;
+  }
 
   void openRoute({
     required String routeId,
@@ -18,7 +21,7 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
     List<RouteParameter> queryParameters = const [],
   }) {
     state = OpenRouteNavigationIntent(
-      id: UiEffectId('${sessionId.value}:${++_effectSequence}'),
+      id: _effectIds!.next(),
       routeId: routeId,
       pathParameters: pathParameters,
       queryParameters: queryParameters,
@@ -30,6 +33,6 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
   }
 
   void openDebugRoute(DebugNavigationTarget target) {
-    state = OpenDebugRouteNavigationIntent(id: UiEffectId('${sessionId.value}:${++_effectSequence}'), target: target);
+    state = OpenDebugRouteNavigationIntent(id: _effectIds!.next(), target: target);
   }
 }

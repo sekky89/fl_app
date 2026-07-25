@@ -12,6 +12,16 @@ final class UiEffectId {
   int get hashCode => value.hashCode;
 }
 
+/// Generates page- or flow-owned effect IDs without owning effect state.
+final class UiEffectIdSequence {
+  UiEffectIdSequence(this.prefix) : assert(prefix != '');
+
+  final String prefix;
+  int _sequence = 0;
+
+  UiEffectId next() => UiEffectId('$prefix:${++_sequence}');
+}
+
 /// Marker for one-shot effects emitted by a ViewModel and consumed by a View.
 abstract interface class UiEffect {
   UiEffectId get id;

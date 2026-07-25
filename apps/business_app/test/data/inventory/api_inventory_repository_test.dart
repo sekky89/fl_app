@@ -150,6 +150,13 @@ void main() {
         ),
       );
     });
+
+    test('additional headers cannot override the typed locale header', () {
+      expect(
+        () => _repository(_ScriptedAdapter(const []), additionalHeaders: const {'ACCEPT-LANGUAGE': 'en'}),
+        throwsArgumentError,
+      );
+    });
   });
 }
 

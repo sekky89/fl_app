@@ -43,22 +43,18 @@ final class RateLimitedAudioFeedbackService implements AudioFeedbackService {
     this._delegate, {
     this.minimumInterval = const Duration(milliseconds: 180),
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now;
+  }) : _limiter = _PerKeyRateLimiter(minimumInterval: minimumInterval, now: now);
 
   final AudioFeedbackService _delegate;
   final Duration minimumInterval;
-  final DateTime Function() _now;
-  final Map<AudioFeedbackCue, DateTime> _lastPlayedAt = {};
+  final _PerKeyRateLimiter<AudioFeedbackCue> _limiter;
 
   @override
   Future<void> initialize() => _delegate.initialize();
 
   @override
   Future<void> play(AudioFeedbackCue cue) {
-    final now = _now();
-    final previous = _lastPlayedAt[cue];
-    if (previous != null && now.difference(previous) < minimumInterval) return Future.value();
-    _lastPlayedAt[cue] = now;
+    if (!_limiter.shouldRun(cue)) return Future.value();
     return _delegate.play(cue);
   }
 
@@ -71,19 +67,31 @@ final class RateLimitedHapticFeedbackService implements HapticFeedbackService {
     this._delegate, {
     this.minimumInterval = const Duration(milliseconds: 180),
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now;
+  }) : _limiter = _PerKeyRateLimiter(minimumInterval: minimumInterval, now: now);
 
   final HapticFeedbackService _delegate;
   final Duration minimumInterval;
-  final DateTime Function() _now;
-  final Map<HapticFeedbackCue, DateTime> _lastPerformedAt = {};
+  final _PerKeyRateLimiter<HapticFeedbackCue> _limiter;
 
   @override
   Future<void> perform(HapticFeedbackCue cue) {
-    final now = _now();
-    final previous = _lastPerformedAt[cue];
-    if (previous != null && now.difference(previous) < minimumInterval) return Future.value();
-    _lastPerformedAt[cue] = now;
+    if (!_limiter.shouldRun(cue)) return Future.value();
     return _delegate.perform(cue);
+  }
+}
+
+final class _PerKeyRateLimiter<K> {
+  _PerKeyRateLimiter({required this.minimumInterval, DateTime Function()? now}) : _now = now ?? DateTime.now;
+
+  final Duration minimumInterval;
+  final DateTime Function() _now;
+  final Map<K, DateTime> _lastRunAt = {};
+
+  bool shouldRun(K key) {
+    final now = _now();
+    final previous = _lastRunAt[key];
+    if (previous != null && now.difference(previous) < minimumInterval) return false;
+    _lastRunAt[key] = now;
+    return true;
   }
 }
