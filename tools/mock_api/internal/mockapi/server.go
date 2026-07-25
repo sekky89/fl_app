@@ -61,7 +61,15 @@ func NewHandler() http.Handler {
 	router := chi.NewRouter()
 	router.Get("/_measurement/health", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{"service": measurementServiceID, "schemaVersion": 1})
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"service":       measurementServiceID,
+			"schemaVersion": 1,
+			"payloads": map[string]int{
+				"small": 2,
+				"large": defaultLargeCount,
+				"heavy": defaultHeavyCount,
+			},
+		})
 	})
 	api.HandlerFromMux(strict, router)
 	return corsMiddleware(controlMiddleware(router))

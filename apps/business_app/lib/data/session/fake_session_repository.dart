@@ -1,5 +1,6 @@
 import 'package:fl_app/data/session/session_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/domain/session/business_screen_id.dart';
 
 final class FakeSessionRepository implements SessionRepository {
   const FakeSessionRepository({
@@ -71,13 +72,13 @@ const fixtureSessionConfiguration = SessionConfiguration(
       rootRouteId: 'inventory-step1',
       step1: ListStepDefinition(
         stepId: 'step1',
-        screenId: 'workflow_step1',
+        screenId: BusinessScreenIds.workflowStep1,
         routeId: 'inventory-step1',
         title: LocalizedText(ja: 'エリアを選択', en: 'Select an area'),
       ),
       step2: ListStepDefinition(
         stepId: 'step2',
-        screenId: 'workflow_step2',
+        screenId: BusinessScreenIds.workflowStep2,
         routeId: 'inventory-step2',
         title: LocalizedText(ja: '商品を確認', en: 'Review items'),
       ),
@@ -93,14 +94,14 @@ const fixtureSessionConfiguration = SessionConfiguration(
   routes: [
     RouteDefinition(
       routeId: 'inventory-step1',
-      screenId: 'workflow_step1',
+      screenId: BusinessScreenIds.workflowStep1,
       path: '/workflows/:workflowId/:flowInstanceId/step-1',
       presentation: RoutePresentation.page,
       scope: RouteScope.businessFlow,
     ),
     RouteDefinition(
       routeId: 'inventory-step2',
-      screenId: 'workflow_step2',
+      screenId: BusinessScreenIds.workflowStep2,
       path: '/workflows/:workflowId/:flowInstanceId/step-2/:step1ItemId',
       parentRouteId: 'inventory-step1',
       presentation: RoutePresentation.page,
@@ -108,7 +109,7 @@ const fixtureSessionConfiguration = SessionConfiguration(
     ),
     RouteDefinition(
       routeId: 'inventory-review',
-      screenId: 'inventory_review',
+      screenId: BusinessScreenIds.inventoryReview,
       path: '/workflows/:workflowId/:flowInstanceId/review',
       parentRouteId: 'inventory-step2',
       presentation: RoutePresentation.page,

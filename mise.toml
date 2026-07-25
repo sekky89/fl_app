@@ -83,7 +83,7 @@ run = "dart run tooling/dart/check_dart_generation.dart --check apps/business_ap
 
 [tasks."l10n:validate"]
 description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"
-run = "uv run tooling/quality/validate_l10n.py"
+run = ["uv run tooling/quality/test_validate_l10n.py", "uv run tooling/quality/validate_l10n.py"]
 
 [tasks."flavor:validate"]
 description = "Validate the canonical flavor mapping against fnox, Android, and iOS configuration"
@@ -198,11 +198,11 @@ description = "Validate the OpenAPI contract"
 run = "uvx --from openapi-spec-validator==0.9.0 openapi-spec-validator openapi/openapi.yaml"
 
 [tasks."api:client:generate"]
-description = "Regenerate the Dart API client and its synchronization manifest"
+description = "Regenerate packages/api_client and its synchronization manifest"
 run = "dart run tooling/openapi/generate.dart"
 
 [tasks."api:client:generate:check"]
-description = "Verify OpenAPI inputs and generated Dart API outputs match the recorded generation"
+description = "Verify packages/api_client matches its recorded OpenAPI generation"
 run = "uv run tooling/quality/check_api_client_generated.py"
 
 [tasks."api:mock:generate"]

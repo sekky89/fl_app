@@ -66,12 +66,18 @@ func TestMeasurementHealthIdentifiesServer(t *testing.T) {
 		t.Fatalf("status = %d, want 200", response.StatusCode)
 	}
 	var payload struct {
-		Service       string `json:"service"`
-		SchemaVersion int    `json:"schemaVersion"`
+		Service       string         `json:"service"`
+		SchemaVersion int            `json:"schemaVersion"`
+		Payloads      map[string]int `json:"payloads"`
 	}
 	decodeJSON(t, response.Body, &payload)
 	if payload.Service != measurementServiceID || payload.SchemaVersion != 1 {
 		t.Fatalf("health = %#v, want service identity and schema version", payload)
+	}
+	for name, expected := range map[string]int{"small": 2, "large": 5000, "heavy": 100000} {
+		if payload.Payloads[name] != expected {
+			t.Fatalf("health payload %q = %d, want %d", name, payload.Payloads[name], expected)
+		}
 	}
 }
 

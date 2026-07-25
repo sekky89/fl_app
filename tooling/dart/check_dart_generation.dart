@@ -18,17 +18,6 @@ Future<void> main(List<String> arguments) async {
 
   final before = _generatedSources(packages);
   for (final package in packages) {
-    final catalogGenerator = File.fromUri(package.absolute.uri.resolve('tool/generate_catalog_use_cases.dart'));
-    if (catalogGenerator.existsSync()) {
-      final catalogProcess = await Process.start(
-        Platform.resolvedExecutable,
-        const ['run', 'tool/generate_catalog_use_cases.dart'],
-        workingDirectory: package.path,
-        mode: ProcessStartMode.inheritStdio,
-      );
-      final catalogExitCode = await catalogProcess.exitCode;
-      if (catalogExitCode != 0) exit(catalogExitCode);
-    }
     final process = await Process.start(
       Platform.resolvedExecutable,
       const ['run', 'build_runner', 'build'],

@@ -3,17 +3,14 @@ import 'dart:async';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
-import 'package:fl_app/routing/navigation_stack_policy.dart';
-import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
-import 'package:fl_app/ui/inventory/inventory_step1_screen.dart';
-import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
+import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
 import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
-import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
-import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,23 +56,7 @@ RoutingConfig _routingConfigFor(SessionState session) {
     routes: <RouteBase>[
       ...$appRoutes,
       if (kDebugMode && session.status == SessionStatus.ready)
-        GoRoute(
-          name: 'validation-lab',
-          path: '/validation-lab',
-          builder: (context, state) => const ValidationLabScreen(),
-        ),
-      if (kDebugMode && session.status == SessionStatus.ready)
-        GoRoute(
-          name: 'outbox-lab',
-          path: '/outbox-lab',
-          builder: (context, state) => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
-        ),
-      if (kDebugMode && session.status == SessionStatus.ready)
-        GoRoute(
-          name: 'large-list-lab',
-          path: '/large-list-lab',
-          builder: (context, state) => const LargeListLabScreen(),
-        ),
+        for (final target in DebugNavigationTarget.values) _buildDebugRoute(target, session),
       if (session.status == SessionStatus.ready)
         ShellRoute(
           builder: (context, state, child) {
@@ -87,7 +68,7 @@ RoutingConfig _routingConfigFor(SessionState session) {
               child: child,
             );
           },
-          routes: [for (final definition in session.configuration!.routes) _buildRegisteredRoute(definition)],
+          routes: [for (final definition in session.configuration!.routes) buildRegisteredBusinessRoute(definition)],
         ),
     ],
     redirect: (context, state) {
@@ -119,51 +100,15 @@ String _fixedLocationFor(SessionState session) => switch (session.status) {
   SessionStatus.configurationError => const ConfigurationErrorRoute().location,
 };
 
-GoRoute _buildRegisteredRoute(RouteDefinition definition) {
-  return switch (definition.screenId) {
-    'workflow_step1' => GoRoute(
-      path: definition.path,
-      name: dynamicRouteName(definition.routeId),
-      builder: (context, state) {
-        final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
-        return _PageScopeHost(
-          pageInstanceId: PageInstanceId(flowInstanceId: flowInstanceId, value: 'shelf-list'),
-          child: InventoryStep1Screen(workflowId: state.pathParameters['workflowId']!, flowInstanceId: flowInstanceId),
-        );
-      },
-    ),
-    'workflow_step2' => GoRoute(
-      path: definition.path,
-      name: dynamicRouteName(definition.routeId),
-      builder: (context, state) {
-        final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
-        return _PageScopeHost(
-          pageInstanceId: PageInstanceId(
-            flowInstanceId: flowInstanceId,
-            value: 'count-${state.pathParameters['step1ItemId']!}',
-          ),
-          child: InventoryStep2Screen(
-            workflowId: state.pathParameters['workflowId']!,
-            flowInstanceId: flowInstanceId,
-            step1ItemId: state.pathParameters['step1ItemId']!,
-          ),
-        );
-      },
-    ),
-    'inventory_review' => GoRoute(
-      path: definition.path,
-      name: dynamicRouteName(definition.routeId),
-      builder: (context, state) {
-        final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
-        return _PageScopeHost(
-          pageInstanceId: PageInstanceId(flowInstanceId: flowInstanceId, value: 'review'),
-          child: InventoryReviewScreen(flowInstanceId: flowInstanceId),
-        );
-      },
-    ),
-    _ => throw StateError('Unsupported validated screen: ${definition.screenId}'),
-  };
-}
+GoRoute _buildDebugRoute(DebugNavigationTarget target, SessionState session) => GoRoute(
+  name: target.name,
+  path: target.location,
+  builder: (context, state) => switch (target) {
+    DebugNavigationTarget.validationLab => const ValidationLabScreen(),
+    DebugNavigationTarget.outboxLab => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
+    DebugNavigationTarget.largeListLab => const LargeListLabScreen(),
+  },
+);
 
 class _BusinessFlowHost extends ConsumerStatefulWidget {
   const _BusinessFlowHost({required this.flowInstanceId, required this.child, super.key});
@@ -179,24 +124,6 @@ class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
   @override
   Widget build(BuildContext context) {
     ref.watch(businessFlowViewModelProvider(widget.flowInstanceId));
-    return widget.child;
-  }
-}
-
-class _PageScopeHost extends ConsumerStatefulWidget {
-  const _PageScopeHost({required this.pageInstanceId, required this.child});
-
-  final PageInstanceId pageInstanceId;
-  final Widget child;
-
-  @override
-  ConsumerState<_PageScopeHost> createState() => _PageScopeHostState();
-}
-
-class _PageScopeHostState extends ConsumerState<_PageScopeHost> {
-  @override
-  Widget build(BuildContext context) {
-    ref.watch(workflowPageViewModelProvider(widget.pageInstanceId));
     return widget.child;
   }
 }

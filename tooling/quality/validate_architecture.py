@@ -44,7 +44,6 @@ CATALOG_ALLOWED_DEPENDENCIES = {
 CATALOG_ALLOWED_PACKAGE_IMPORTS = CATALOG_ALLOWED_DEPENDENCIES | {"design_system"}
 CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS | {"flutter_test"}
 CATALOG_ALLOWED_DEV_DEPENDENCIES = {
-    "analyzer",
     "build_runner",
     "flutter_lints",
     "flutter_test",
@@ -143,24 +142,113 @@ def validate_import_boundaries(app_lib: Path = APP_LIB) -> list[str]:
 
 def validate_workspace(root: Path = ROOT) -> list[str]:
     root_pubspec = (root / "pubspec.yaml").read_text(encoding="utf-8")
-    package_pubspec = root / "packages" / "api_client" / "pubspec.yaml"
+    mise_path = root / "mise.toml"
+    mise = mise_path.read_text(encoding="utf-8") if mise_path.is_file() else ""
     errors: list[str] = []
-    if "  - packages/api_client\n" not in root_pubspec:
-        errors.append("pubspec.yaml: packages/api_client must be a Pub workspace member")
-    if package_pubspec.is_file() and "resolution: workspace" not in package_pubspec.read_text(encoding="utf-8"):
-        errors.append("packages/api_client/pubspec.yaml: resolution must be workspace")
+    members = re.findall(r"^\s*-\s+([^\s#]+)\s*$", _yaml_section(root_pubspec, "workspace"), re.MULTILINE)
+    if not members:
+        return ["pubspec.yaml: workspace must declare at least one member"]
+    discovered_members = {
+        pubspec.parent.relative_to(root).as_posix()
+        for parent in ("apps", "packages")
+        if (root / parent).is_dir()
+        for pubspec in (root / parent).glob("*/pubspec.yaml")
+    }
+    undeclared_members = discovered_members - set(members)
+    for member in sorted(undeclared_members):
+        errors.append(f"pubspec.yaml: discovered Dart package {member} is missing from workspace")
+
+    task_blocks = {
+        name: match.group("body")
+        for match in re.finditer(
+            r'^\[tasks\.(?:"(?P<quoted>[^"]+)"|(?P<plain>[A-Za-z0-9_-]+))\]\s*\n'
+            r'(?P<body>.*?)(?=^\[|\Z)',
+            mise,
+            re.MULTILINE | re.DOTALL,
+        )
+        for name in [match.group("quoted") or match.group("plain")]
+        if name is not None
+    }
+    test_umbrella = task_blocks.get("test", "")
+    generation_tasks = {
+        name: body
+        for name, body in task_blocks.items()
+        if "generate" in name and not name.endswith(":check")
+    }
+    generation_check_tasks = {
+        name: body
+        for name, body in task_blocks.items()
+        if "generate" in name and name.endswith(":check")
+    }
+    generation_execution = {
+        name: _task_execution_source(body, root) for name, body in generation_tasks.items()
+    }
+    generation_check_execution = {
+        name: _task_execution_source(body, root)
+        for name, body in generation_check_tasks.items()
+    }
+
+    for member in members:
+        package_root = root / member
+        package_pubspec = package_root / "pubspec.yaml"
+        if not package_pubspec.is_file():
+            errors.append(f"pubspec.yaml: workspace member {member} has no pubspec.yaml")
+            continue
+        package_source = package_pubspec.read_text(encoding="utf-8")
+        if "resolution: workspace" not in package_source:
+            errors.append(f"{member}/pubspec.yaml: resolution must be workspace")
+
+        has_tests = any((package_root / "test").rglob("*_test.dart")) if (package_root / "test").is_dir() else False
+        if has_tests:
+            owning_tasks = [
+                name
+                for name, body in task_blocks.items()
+                if f'dir = "{{{{config_root}}}}/{member}"' in body
+                and re.search(r'run\s*=\s*"(?:flutter|dart) test(?:\s|")', body)
+            ]
+            if not owning_tasks:
+                errors.append(f"mise.toml: workspace member {member} has tests but no owning test task")
+            elif not any(f"mise run {name}" in test_umbrella for name in owning_tasks):
+                errors.append(f"mise.toml: workspace member {member} test task is missing from tasks.test")
+
+        if "build_runner:" in _yaml_section(package_source, "dev_dependencies"):
+            if not any(
+                member in source and "build_runner" in source
+                for source in generation_execution.values()
+            ):
+                errors.append(
+                    f"mise.toml: build_runner workspace member {member} has no owning generation task"
+                )
+            if not any(member in source for source in generation_check_execution.values()):
+                errors.append(
+                    f"mise.toml: build_runner workspace member {member} has no owning generation check task"
+                )
     return errors
 
 
-def _direct_yaml_keys(content: str, section: str) -> set[str]:
+def _task_execution_source(body: str, root: Path) -> str:
+    commands = re.findall(r'^\s*run\s*=\s*"([^"]+)"', body, re.MULTILINE)
+    source = "\n".join(commands)
+    referenced_sources: list[str] = []
+    for command in commands:
+        for relative in re.findall(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.(?:dart|py))", command):
+            path = root / relative
+            if path.is_file():
+                referenced_sources.append(path.read_text(encoding="utf-8"))
+    return "\n".join([source, *referenced_sources])
+
+
+def _yaml_section(content: str, section: str) -> str:
     match = re.search(
         rf"^{re.escape(section)}:\s*\n(?P<body>(?:^(?:  |\s*$).*\n?)*)",
         content,
         re.MULTILINE,
     )
-    if match is None:
-        return set()
-    return set(re.findall(r"^  ([A-Za-z0-9_]+):", match.group("body"), re.MULTILINE))
+    return match.group("body") if match is not None else ""
+
+
+def _direct_yaml_keys(content: str, section: str) -> set[str]:
+    return set(re.findall(r"^  ([A-Za-z0-9_]+):", _yaml_section(content, section), re.MULTILINE))
 
 
 def _dart_package_directives(content: str) -> list[tuple[str, str]]:
@@ -215,10 +303,7 @@ def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
     pubspec_path = design_system_root / "pubspec.yaml"
     lib_root = design_system_root / "lib"
     catalog_app_path = lib_root / "src" / "catalog" / "design_system_catalog_app.dart"
-    catalog_source_path = lib_root / "src" / "catalog" / "generated" / "catalog_use_cases.g.dart"
-    manual_catalog_path = lib_root / "src" / "catalog" / "manual_catalog_use_cases.dart"
     catalog_generated_path = lib_root / "src" / "catalog" / "design_system_catalog_app.directories.g.dart"
-    catalog_generator_path = design_system_root / "tool" / "generate_catalog_use_cases.dart"
     design_system_api_path = lib_root / "design_system.dart"
     widgetbook_entrypoint_path = lib_root / "widgetbook.dart"
     root_pubspec_path = root / "pubspec.yaml"
@@ -276,22 +361,23 @@ def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
             errors.append(
                 "packages/design_system/lib/design_system.dart: production API must not export catalog sources"
             )
-        widget_exports = re.findall(
-            r"^export ['\"](src/widgets/[^'\"]+\.dart)['\"];",
-            design_system_api,
-            re.MULTILINE,
-        )
-        generated_catalog = (
-            catalog_source_path.read_text(encoding="utf-8")
-            if catalog_source_path.is_file()
-            else ""
-        )
-        manual_catalog = (
-            manual_catalog_path.read_text(encoding="utf-8")
-            if manual_catalog_path.is_file()
-            else ""
-        )
-        catalog_coverage = f"{generated_catalog}\n{manual_catalog}"
+        public_exports = {
+            match.group("path"): match.group("clause")
+            for match in re.finditer(
+                r"export ['\"](?P<path>src/(?:widgets|foundations)/[^'\"]+\.dart)['\"]"
+                r"(?P<clause>.*?);",
+                design_system_api,
+                re.DOTALL,
+            )
+        }
+        for exported, clause in sorted(public_exports.items()):
+            if not re.search(r"\bshow\b", clause):
+                errors.append(
+                    f"packages/design_system/lib/design_system.dart: {exported} must use an explicit show list"
+                )
+        widget_exports = [
+            exported for exported in public_exports if exported.startswith("src/widgets/")
+        ]
         for exported in sorted(widget_exports):
             widget_path = lib_root / exported
             if not widget_path.is_file():
@@ -303,26 +389,15 @@ def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
                 source,
             )
             for widget in sorted(public_stateless_widgets):
-                if not re.search(rf"\btype:\s*{re.escape(widget)}\b", catalog_coverage):
+                if not re.search(rf"@widgetbook\.UseCase\([^)]*\btype:\s*{re.escape(widget)}\b", source):
                     errors.append(
-                        f"{widget_path.relative_to(root)}: {widget} is missing from the catalog"
+                        f"{widget_path.relative_to(root)}: {widget} must declare its @widgetbook.UseCase in the same source"
                     )
 
     if not widgetbook_entrypoint_path.is_file():
         errors.append(f"{widgetbook_entrypoint_path.relative_to(root)}: Widgetbook entrypoint is missing")
-    if not catalog_generator_path.is_file():
-        errors.append(f"{catalog_generator_path.relative_to(root)}: constructor catalog generator is missing")
     if not catalog_app_path.is_file() or "@widgetbook.App()" not in catalog_app_path.read_text(encoding="utf-8"):
         errors.append(f"{catalog_app_path.relative_to(root)}: catalog app must declare @widgetbook.App()")
-    if not catalog_source_path.is_file() or "@widgetbook.UseCase(" not in catalog_source_path.read_text(encoding="utf-8"):
-        errors.append(f"{catalog_source_path.relative_to(root)}: generated constructor use cases are missing")
-    if manual_catalog_path.is_file() and re.search(
-        r"\bname:\s*['\"]Playground['\"]",
-        manual_catalog_path.read_text(encoding="utf-8"),
-    ):
-        errors.append(
-            f"{manual_catalog_path.relative_to(root)}: Playground is reserved for generated use cases"
-        )
     if not catalog_generated_path.is_file():
         errors.append(f"{catalog_generated_path.relative_to(root)}: generated Widgetbook directories are missing")
 

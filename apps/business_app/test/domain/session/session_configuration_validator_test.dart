@@ -3,8 +3,10 @@ import 'package:fl_app/domain/session/session_configuration_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  const supportedScreenIds = {'workflow_step1', 'workflow_step2', 'inventory_review'};
+
   test('accepts a supported two-step workflow', () {
-    expect(SessionConfigurationValidator.validate(_configuration()), isEmpty);
+    expect(SessionConfigurationValidator.validate(_configuration(), supportedScreenIds: supportedScreenIds), isEmpty);
   });
 
   test('reports unknown screens, missing parents, and duplicate paths', () {
@@ -26,7 +28,10 @@ void main() {
         ),
       ],
     );
-    final codes = SessionConfigurationValidator.validate(invalid).map((issue) => issue.code);
+    final codes = SessionConfigurationValidator.validate(
+      invalid,
+      supportedScreenIds: supportedScreenIds,
+    ).map((issue) => issue.code);
     expect(
       codes,
       containsAll([
@@ -65,7 +70,10 @@ void main() {
       ],
     );
     expect(
-      SessionConfigurationValidator.validate(invalid).map((issue) => issue.code),
+      SessionConfigurationValidator.validate(
+        invalid,
+        supportedScreenIds: supportedScreenIds,
+      ).map((issue) => issue.code),
       contains(ConfigurationIssueCode.cyclicRoute),
     );
   });
@@ -90,7 +98,7 @@ void main() {
     );
 
     expect(
-      SessionConfigurationValidator.validate(invalid),
+      SessionConfigurationValidator.validate(invalid, supportedScreenIds: supportedScreenIds),
       contains(
         isA<ConfigurationIssue>()
             .having((issue) => issue.code, 'code', ConfigurationIssueCode.unreachableRoute)
@@ -129,6 +137,7 @@ void main() {
     expect(
       SessionConfigurationValidator.validate(
         invalid,
+        supportedScreenIds: supportedScreenIds,
       ).where((issue) => issue.code == ConfigurationIssueCode.missingLocale).map((issue) => issue.subject),
       containsAll(<String>['workflow:inventory:menuLabel:ja', 'workflow:inventory:step2:title:en']),
     );
@@ -145,7 +154,10 @@ void main() {
     );
 
     expect(
-      SessionConfigurationValidator.validate(invalid).map((issue) => issue.code),
+      SessionConfigurationValidator.validate(
+        invalid,
+        supportedScreenIds: supportedScreenIds,
+      ).map((issue) => issue.code),
       contains(ConfigurationIssueCode.duplicateRouteId),
     );
   });

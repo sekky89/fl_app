@@ -40,10 +40,18 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "name: api_client\nresolution: workspace\n",
             encoding="utf-8",
         )
+        (self.root / "mise.toml").write_text(
+            '[tasks."generate:dart"]\n'
+            'run = "dart run build_runner build packages/design_system"\n'
+            '[tasks."generate:dart:check"]\n'
+            'run = "dart run generation_check.dart packages/design_system"\n'
+            "[tasks.test]\n"
+            'run = []\n',
+            encoding="utf-8",
+        )
         self.catalog_root = self.root / validator.DESIGN_SYSTEM
-        (self.catalog_root / "lib" / "src" / "catalog" / "generated").mkdir(parents=True)
+        (self.catalog_root / "lib" / "src" / "catalog").mkdir(parents=True)
         (self.catalog_root / "lib" / "src" / "widgets").mkdir(parents=True)
-        (self.catalog_root / "tool").mkdir()
         (self.catalog_root / "pubspec.yaml").write_text(
             "name: design_system\n"
             "resolution: workspace\n"
@@ -53,7 +61,6 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "  widgetbook: 3.25.0\n"
             "  widgetbook_annotation: 3.11.0\n"
             "dev_dependencies:\n"
-            "  analyzer: 12.1.0\n"
             "  build_runner: 2.15.1\n"
             "  flutter_lints: 6.0.0\n"
             "  flutter_test:\n"
@@ -63,31 +70,21 @@ class ArchitectureValidatorTest(unittest.TestCase):
         )
         design_system_api = self.catalog_root / "lib" / "design_system.dart"
         design_system_api.write_text(
-            "export 'src/widgets/example.dart';\n",
+            "export 'src/widgets/example.dart' show Example;\n",
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "src" / "widgets" / "example.dart").write_text(
-            "class Example extends StatelessWidget {}\n",
+            "class Example extends StatelessWidget {}\n"
+            "@widgetbook.UseCase(name: 'Default', type: Example)\n"
+            "Widget exampleUseCase(context) => Example();\n",
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "widgetbook.dart").write_text(
             "void main() {}\n",
             encoding="utf-8",
         )
-        (self.catalog_root / "tool" / "generate_catalog_use_cases.dart").write_text(
-            "void main() {}\n",
-            encoding="utf-8",
-        )
         (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.dart").write_text(
             "@widgetbook.App()\nclass DesignSystemCatalogApp {}\n",
-            encoding="utf-8",
-        )
-        (self.catalog_root / "lib" / "src" / "catalog" / "generated" / "catalog_use_cases.g.dart").write_text(
-            "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget fixture(context) => Example();\n",
-            encoding="utf-8",
-        )
-        (self.catalog_root / "lib" / "src" / "catalog" / "manual_catalog_use_cases.dart").write_text(
-            "@widgetbook.UseCase(name: 'Meaningful state', type: Example)\n",
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.directories.g.dart").write_text(
@@ -105,6 +102,120 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(validator.validate_workspace(self.root), [])
         self.assertEqual(validator.validate_design_system_catalog(self.root), [])
         self.assertEqual(validator.validate_code_generation(self.app_lib), [])
+
+    def test_rejects_workspace_test_member_missing_from_test_umbrella(self) -> None:
+        root_pubspec = self.root / "pubspec.yaml"
+        root_pubspec.write_text(
+            root_pubspec.read_text(encoding="utf-8") + "  - packages/new_package\n",
+            encoding="utf-8",
+        )
+        package = self.root / "packages" / "new_package"
+        (package / "test").mkdir(parents=True)
+        (package / "pubspec.yaml").write_text(
+            "name: new_package\nresolution: workspace\n",
+            encoding="utf-8",
+        )
+        (package / "test" / "fixture_test.dart").write_text("void main() {}\n", encoding="utf-8")
+
+        errors = validator.validate_workspace(self.root)
+
+        self.assertIn(
+            "mise.toml: workspace member packages/new_package has tests but no owning test task",
+            errors,
+        )
+
+    def test_rejects_discovered_package_missing_from_workspace(self) -> None:
+        package = self.root / "packages" / "forgotten_package"
+        package.mkdir(parents=True)
+        (package / "pubspec.yaml").write_text(
+            "name: forgotten_package\nresolution: workspace\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_workspace(self.root)
+
+        self.assertIn(
+            "pubspec.yaml: discovered Dart package packages/forgotten_package is missing from workspace",
+            errors,
+        )
+
+    def test_rejects_build_runner_member_missing_from_generation_tasks(self) -> None:
+        root_pubspec = self.root / "pubspec.yaml"
+        root_pubspec.write_text(
+            root_pubspec.read_text(encoding="utf-8") + "  - packages/generated_package\n",
+            encoding="utf-8",
+        )
+        package = self.root / "packages" / "generated_package"
+        package.mkdir(parents=True)
+        (package / "pubspec.yaml").write_text(
+            "name: generated_package\n"
+            "resolution: workspace\n"
+            "dev_dependencies:\n"
+            "  build_runner: 2.0.0\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_workspace(self.root)
+
+        self.assertIn(
+            "mise.toml: build_runner workspace member packages/generated_package has no owning generation task",
+            errors,
+        )
+        self.assertIn(
+            "mise.toml: build_runner workspace member packages/generated_package has no owning generation check task",
+            errors,
+        )
+
+    def test_accepts_build_runner_member_with_dedicated_generation_tasks(self) -> None:
+        api_pubspec = self.root / "packages" / "api_client" / "pubspec.yaml"
+        api_pubspec.write_text(
+            api_pubspec.read_text(encoding="utf-8")
+            + "dev_dependencies:\n"
+            "  build_runner: 2.0.0\n",
+            encoding="utf-8",
+        )
+        mise = self.root / "mise.toml"
+        mise.write_text(
+            mise.read_text(encoding="utf-8")
+            + '[tasks."api:client:generate"]\n'
+            'run = "dart run build_runner build packages/api_client"\n'
+            + '[tasks."api:client:generate:check"]\n'
+            'run = "python check.py packages/api_client"\n',
+            encoding="utf-8",
+        )
+
+        self.assertEqual(validator.validate_workspace(self.root), [])
+
+    def test_rejects_generation_ownership_declared_only_in_description(self) -> None:
+        api_pubspec = self.root / "packages" / "api_client" / "pubspec.yaml"
+        api_pubspec.write_text(
+            api_pubspec.read_text(encoding="utf-8")
+            + "dev_dependencies:\n"
+            "  build_runner: 2.0.0\n",
+            encoding="utf-8",
+        )
+        mise = self.root / "mise.toml"
+        mise.write_text(
+            mise.read_text(encoding="utf-8")
+            + '[tasks."api:client:generate"]\n'
+            'description = "Generate packages/api_client with build_runner"\n'
+            'run = "dart run unrelated.dart"\n'
+            + '[tasks."api:client:generate:check"]\n'
+            'description = "Check packages/api_client"\n'
+            'run = "python unrelated.py"\n',
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_workspace(self.root)
+
+        self.assertIn(
+            "mise.toml: build_runner workspace member packages/api_client has no owning generation task",
+            errors,
+        )
+        self.assertIn(
+            "mise.toml: build_runner workspace member packages/api_client has no owning generation check task",
+            errors,
+        )
 
     def test_rejects_catalog_business_dependency(self) -> None:
         pubspec_path = self.catalog_root / "pubspec.yaml"
@@ -124,9 +235,11 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertTrue(any("flutter_riverpod" in error for error in errors))
         self.assertTrue(any("package:fl_app/app/app.dart" in error for error in errors))
 
-    def test_rejects_public_widget_missing_from_generated_catalog(self) -> None:
+    def test_rejects_public_widget_missing_colocated_use_case(self) -> None:
         (self.catalog_root / "lib" / "src" / "widgets" / "example.dart").write_text(
             "class Example extends StatelessWidget {}\n"
+            "@widgetbook.UseCase(name: 'Default', type: Example)\n"
+            "Widget exampleUseCase(context) => Example();\n"
             "class NewBanner extends StatelessWidget {}\n",
             encoding="utf-8",
         )
@@ -134,21 +247,7 @@ class ArchitectureValidatorTest(unittest.TestCase):
         errors = validator.validate_design_system_catalog(self.root)
 
         self.assertEqual(len(errors), 1)
-        self.assertTrue(any("NewBanner is missing from the catalog" in error for error in errors))
-
-    def test_accepts_public_widget_owned_by_manual_use_case(self) -> None:
-        generated = self.catalog_root / "lib" / "src" / "catalog" / "generated" / "catalog_use_cases.g.dart"
-        generated.write_text(
-            "@widgetbook.UseCase(name: 'Generated', type: Fixture)\n",
-            encoding="utf-8",
-        )
-        manual = self.catalog_root / "lib" / "src" / "catalog" / "manual_catalog_use_cases.dart"
-        manual.write_text(
-            "@widgetbook.UseCase(name: 'Configured', type: Example)\n",
-            encoding="utf-8",
-        )
-
-        self.assertEqual(validator.validate_design_system_catalog(self.root), [])
+        self.assertTrue(any("NewBanner must declare its @widgetbook.UseCase in the same source" in error for error in errors))
 
     def test_rejects_catalog_export_from_production_entrypoint(self) -> None:
         (self.catalog_root / "lib" / "design_system.dart").write_text(
@@ -161,16 +260,16 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("production API must not export catalog sources", errors[0])
 
-    def test_reserves_playground_name_for_generated_use_cases(self) -> None:
-        (self.catalog_root / "lib" / "src" / "catalog" / "manual_catalog_use_cases.dart").write_text(
-            "@widgetbook.UseCase(name: 'Playground', type: Example)\n",
+    def test_rejects_design_system_export_without_show_list(self) -> None:
+        (self.catalog_root / "lib" / "design_system.dart").write_text(
+            "export 'src/widgets/example.dart';\n",
             encoding="utf-8",
         )
 
         errors = validator.validate_design_system_catalog(self.root)
 
         self.assertEqual(len(errors), 1)
-        self.assertIn("Playground is reserved for generated use cases", errors[0])
+        self.assertIn("must use an explicit show list", errors[0])
 
     def test_rejects_flutter_test_import_from_catalog_runtime_library(self) -> None:
         (self.catalog_root / "lib" / "runtime.dart").write_text(

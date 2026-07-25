@@ -27,9 +27,11 @@ final class ConfigurationIssue {
 
 abstract final class SessionConfigurationValidator {
   static const supportedSchemaVersion = 1;
-  static const supportedScreens = {'workflow_step1', 'workflow_step2', 'inventory_review'};
 
-  static List<ConfigurationIssue> validate(SessionConfiguration configuration) {
+  static List<ConfigurationIssue> validate(
+    SessionConfiguration configuration, {
+    required Set<String> supportedScreenIds,
+  }) {
     final issues = <ConfigurationIssue>[];
     if (configuration.schemaVersion != supportedSchemaVersion) {
       issues.add(ConfigurationIssue(ConfigurationIssueCode.unsupportedSchema, '${configuration.schemaVersion}'));
@@ -56,7 +58,7 @@ abstract final class SessionConfigurationValidator {
     final routesById = {for (final route in configuration.routes) route.routeId: route};
     final workflowRootIds = configuration.workflows.map((workflow) => workflow.rootRouteId).toSet();
     for (final route in configuration.routes) {
-      if (!supportedScreens.contains(route.screenId)) {
+      if (!supportedScreenIds.contains(route.screenId)) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.unknownScreen, route.screenId));
       }
       final parentId = route.parentRouteId;

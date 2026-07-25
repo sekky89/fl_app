@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = ROOT / "packages" / "api_client"
+PACKAGE = ROOT / "packages/api_client"
 MANIFEST = PACKAGE / ".openapi-generator" / "fieldflow-manifest.json"
 INPUTS = [
     ROOT / "openapi" / "openapi.yaml",

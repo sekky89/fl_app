@@ -1,8 +1,9 @@
 # ADR 0014: Design system catalogをWidget sourceへ統合する
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-07-25
 - Supersedes: ADR 0011
+- Superseded by: ADR 0015
 
 ## 文脈
 

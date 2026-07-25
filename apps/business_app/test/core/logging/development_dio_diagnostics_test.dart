@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,11 +24,7 @@ void main() {
 
     test('records request encoding and response byte timing metadata', () async {
       final options = RequestOptions(path: '/fixture');
-      final transformer = ResponseBodyByteCountingTransformer(
-        _FixtureTransformer(),
-        _silentTalker(),
-        isolateThresholdBytes: 50 * 1024,
-      );
+      final transformer = ResponseBodyByteCountingTransformer(_FixtureTransformer(), isolateThresholdBytes: 50 * 1024);
 
       expect(await transformer.transformRequest(options), 'encoded');
       final result = await transformer.transformResponse(
@@ -53,11 +50,7 @@ void main() {
 
     test('derives background-isolate expectation from the declared transform input length', () async {
       final options = RequestOptions(path: '/fixture');
-      final transformer = ResponseBodyByteCountingTransformer(
-        _FixtureTransformer(),
-        _silentTalker(),
-        isolateThresholdBytes: 100,
-      );
+      final transformer = ResponseBodyByteCountingTransformer(_FixtureTransformer(), isolateThresholdBytes: 100);
 
       await transformer.transformResponse(
         options,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:design_system/design_system.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -225,7 +226,9 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
       return;
     }
     final configuration = ref.read(sessionControllerProvider).configuration!;
-    final routeId = configuration.routes.singleWhere((route) => route.screenId == 'inventory_review').routeId;
+    final routeId = configuration.routes
+        .singleWhere((route) => route.screenId == BusinessScreenIds.inventoryReview)
+        .routeId;
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'count-${widget.step1ItemId}');
     ref
         .read(workflowPageViewModelProvider(pageId).notifier)

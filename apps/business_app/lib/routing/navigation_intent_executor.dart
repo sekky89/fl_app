@@ -81,11 +81,7 @@ class NavigationIntentExecutor extends StatelessWidget {
             );
             return;
           }
-          await context.push(switch (intent.target) {
-            DebugNavigationTarget.validationLab => '/validation-lab',
-            DebugNavigationTarget.outboxLab => '/outbox-lab',
-            DebugNavigationTarget.largeListLab => '/large-list-lab',
-          });
+          await context.push(intent.target.location);
       }
     } catch (error, stackTrace) {
       final flowId = intent is OpenRouteNavigationIntent

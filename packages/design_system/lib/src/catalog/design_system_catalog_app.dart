@@ -14,25 +14,23 @@ class DesignSystemCatalogApp extends StatelessWidget {
     return Widgetbook.material(
       directories: designSystemCatalogDirectories,
       addons: [
+        ViewportAddon(Viewports.all),
         MaterialThemeAddon(
           themes: [
             WidgetbookTheme(name: 'Light', data: AppTheme.light()),
             WidgetbookTheme(name: 'Dark', data: AppTheme.dark()),
           ],
         ),
-        ViewportAddon([
-          IosViewports.iPhone13,
-          AndroidViewports.onePlus8Pro,
-          AndroidViewports.mediumTablet,
-          MacosViewports.macbookPro,
-        ]),
         TextScaleAddon(min: 1, max: 3, divisions: 4),
         AlignmentAddon(),
         InspectorAddon(),
       ],
       lightTheme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      header: const Text('FieldFlow Design System', style: TextStyle(fontWeight: FontWeight.w700)),
+      header: const Text(
+        'FieldFlow Design System',
+        style: TextStyle(fontWeight: FontWeight.w700),
+      ),
       headerPadding: const EdgeInsets.all(16),
     );
   }

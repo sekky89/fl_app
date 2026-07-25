@@ -11,6 +11,8 @@ resolution: workspace
 dependencies:
   api_client:
     path: ../../packages/api_client
+  api_runtime:
+    path: ../../packages/api_runtime
   dio: ^5.10.0
   flutter:
     sdk: flutter

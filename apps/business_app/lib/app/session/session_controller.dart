@@ -3,6 +3,7 @@ import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_configuration_validator.dart';
+import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -97,7 +98,10 @@ final class SessionController extends _$SessionController {
       ref.read(sessionActivationProvider)();
       final configuration = (await ref.read(sessionRepositoryProvider).loadConfiguration()).immutableCopy();
       if (generation != _generation) return;
-      final issues = SessionConfigurationValidator.validate(configuration);
+      final issues = SessionConfigurationValidator.validate(
+        configuration,
+        supportedScreenIds: registeredBusinessScreenIds,
+      );
       state = issues.isEmpty
           ? SessionState.ready(LoginSessionId(ref.read(uuidProvider).v4()), configuration)
           : SessionState.configurationError(issues);

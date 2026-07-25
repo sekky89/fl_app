@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:api_runtime/api_runtime.dart';
+
 const _measurementServiceIdentity = 'fieldflow-measurement-mock';
 const _measurementHealthPath = '/_measurement/health';
 const _measurementHealthTimeout = Duration(seconds: 30);
@@ -162,12 +164,22 @@ Future<void> _preflightApi({required String baseUrl}) async {
           _fail('Health endpoint returned unexpected payload: $body');
         }
         if (decoded['service'] != _measurementServiceIdentity) {
-          _fail(
-            'Health endpoint service mismatch: got ${decoded['service']}, expected $_measurementServiceIdentity',
-          );
+          _fail('Health endpoint service mismatch: got ${decoded['service']}, expected $_measurementServiceIdentity');
         }
         if (decoded['schemaVersion'] != 1) {
           _fail('Health endpoint schemaVersion invalid: ${decoded['schemaVersion']}');
+        }
+        final payloads = decoded['payloads'];
+        if (payloads is! Map<String, dynamic>) {
+          _fail('Health endpoint did not declare measurement payload capabilities.');
+        }
+        for (final payload in ApiProbePayload.values) {
+          if (payloads[payload.name] != payload.expectedItemCount) {
+            _fail(
+              'Health endpoint payload ${payload.name} expected '
+              '${payload.expectedItemCount}, got ${payloads[payload.name]}.',
+            );
+          }
         }
         stdout.writeln('[http-profile] measurement mock API preflight OK: $uri');
         return;
@@ -184,7 +196,9 @@ Future<void> _preflightApi({required String baseUrl}) async {
     client.close(force: true);
   }
 
-  _fail('Could not preflight measurement API at $baseUrl within ${_measurementHealthTimeout.inSeconds}s. Last error: $lastError');
+  _fail(
+    'Could not preflight measurement API at $baseUrl within ${_measurementHealthTimeout.inSeconds}s. Last error: $lastError',
+  );
 }
 
 void _preflightOutputPath() {

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_tokens.dart';
 import '../automation/automation_id.dart';
@@ -88,3 +90,20 @@ class AppButton extends StatelessWidget {
     );
   }
 }
+
+@widgetbook.UseCase(name: 'Playground', type: AppButton)
+Widget appButtonPlayground(BuildContext context) => AppButton(
+  automationId: const AutomationId('catalog.app-button'),
+  label: context.knobs.string(label: 'Label', initialValue: 'Label'),
+  onPressed: context.knobs.boolean(label: 'Enabled', initialValue: true) ? () {} : null,
+  variant: context.knobs.object.dropdown<AppButtonVariant>(
+    label: 'Variant',
+    options: AppButtonVariant.values,
+    initialOption: AppButtonVariant.primary,
+  ),
+  isLoading: context.knobs.boolean(label: 'Loading', initialValue: false),
+  leading: context.knobs.boolean(label: 'Leading icon', initialValue: false)
+      ? const Icon(Icons.widgets_outlined)
+      : null,
+  expand: context.knobs.boolean(label: 'Expand', initialValue: false),
+);
