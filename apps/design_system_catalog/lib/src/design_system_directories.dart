@@ -50,7 +50,15 @@ List<WidgetbookNode> buildDesignSystemDirectories() => [
         useCases: [
           WidgetbookUseCase(
             name: 'Material type scale',
-            builder: (_) => const _ScrollableSpecimen(child: _TypographySpecimen()),
+            builder: (context) => _ScrollableSpecimen(
+              child: _TypographySpecimen(
+                sampleText: context.knobs.string(
+                  label: 'Sample text',
+                  initialValue: 'The quick brown fox jumps over the lazy dog.',
+                  maxLines: 3,
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -71,41 +79,53 @@ List<WidgetbookNode> buildDesignSystemDirectories() => [
       WidgetbookComponent(
         name: DesignSystemCatalogComponents.appButton,
         useCases: [
-          WidgetbookUseCase(name: 'Variants', builder: (_) => const _ButtonVariants()),
+          WidgetbookUseCase(
+            name: 'Variants',
+            builder: (context) => _ButtonVariants(
+              primaryLabel: context.knobs.string(label: 'Primary label', initialValue: 'Primary'),
+              secondaryLabel: context.knobs.string(label: 'Secondary label', initialValue: 'Secondary'),
+              destructiveLabel: context.knobs.string(label: 'Destructive label', initialValue: 'Delete'),
+            ),
+          ),
           WidgetbookUseCase(
             name: 'Disabled',
-            builder: (_) =>
-                const AppButton(automationId: _CatalogIds.buttonDisabled, label: 'Disabled action', onPressed: null),
+            builder: (context) => AppButton(
+              automationId: _CatalogIds.buttonDisabled,
+              label: context.knobs.string(label: 'Label', initialValue: 'Disabled action'),
+              onPressed: null,
+            ),
           ),
           WidgetbookUseCase(
             name: 'Loading',
-            builder: (_) => const AppButton(
+            builder: (context) => AppButton(
               automationId: _CatalogIds.buttonLoading,
-              label: 'Saving',
+              label: context.knobs.string(label: 'Label', initialValue: 'Saving'),
               onPressed: _noOp,
-              isLoading: true,
+              isLoading: context.knobs.boolean(label: 'Loading', initialValue: true),
             ),
           ),
           WidgetbookUseCase(
             name: 'Expanded with icon',
-            builder: (_) => const SizedBox(
+            builder: (context) => SizedBox(
               width: 360,
               child: AppButton(
                 automationId: _CatalogIds.buttonExpanded,
-                label: 'Scan item',
+                label: context.knobs.string(label: 'Label', initialValue: 'Scan item'),
                 onPressed: _noOp,
-                leading: Icon(Icons.qr_code_scanner),
-                expand: true,
+                leading: context.knobs.boolean(label: 'Show icon', initialValue: true)
+                    ? const Icon(Icons.qr_code_scanner)
+                    : null,
+                expand: context.knobs.boolean(label: 'Expand', initialValue: true),
               ),
             ),
           ),
           WidgetbookUseCase(
             name: 'Long label',
-            builder: (_) => const SizedBox(
+            builder: (context) => SizedBox(
               width: 320,
               child: AppButton(
                 automationId: _CatalogIds.buttonLongLabel,
-                label: '選択したすべての商品をまとめて処理する',
+                label: context.knobs.string(label: 'Label', initialValue: '選択したすべての商品をまとめて処理する', maxLines: 4),
                 onPressed: _noOp,
                 expand: true,
               ),
@@ -115,15 +135,26 @@ List<WidgetbookNode> buildDesignSystemDirectories() => [
       ),
       WidgetbookComponent(
         name: DesignSystemCatalogComponents.appIconButton,
-        useCases: [WidgetbookUseCase(name: 'Enabled and disabled', builder: (_) => const _IconButtonStates())],
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Enabled and disabled',
+            builder: (context) => _IconButtonStates(
+              enabledTooltip: context.knobs.string(label: 'Enabled tooltip', initialValue: 'Refresh'),
+              disabledTooltip: context.knobs.string(label: 'Disabled tooltip', initialValue: 'Unavailable'),
+              enabled: context.knobs.boolean(label: 'First button enabled', initialValue: true),
+            ),
+          ),
+        ],
       ),
       WidgetbookComponent(
         name: DesignSystemCatalogComponents.appLoadingIndicator,
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: (_) =>
-                const AppLoadingIndicator(automationId: _CatalogIds.loading, semanticsLabel: 'Loading catalog preview'),
+            builder: (context) => AppLoadingIndicator(
+              automationId: _CatalogIds.loading,
+              semanticsLabel: context.knobs.string(label: 'Semantics label', initialValue: 'Loading catalog preview'),
+            ),
           ),
         ],
       ),
@@ -132,26 +163,34 @@ List<WidgetbookNode> buildDesignSystemDirectories() => [
         useCases: [
           WidgetbookUseCase(
             name: 'Empty',
-            builder: (_) => const SizedBox(
+            builder: (context) => SizedBox(
               width: 420,
               child: AppStateCard(
                 automationId: _CatalogIds.emptyState,
                 variant: AppStateCardVariant.empty,
-                title: 'No items yet',
-                message: 'Items added to this collection appear here.',
+                title: context.knobs.string(label: 'Title', initialValue: 'No items yet'),
+                message: context.knobs.string(
+                  label: 'Message',
+                  initialValue: 'Items added to this collection appear here.',
+                  maxLines: 4,
+                ),
               ),
             ),
           ),
           WidgetbookUseCase(
             name: 'Error with retry',
-            builder: (_) => const SizedBox(
+            builder: (context) => SizedBox(
               width: 420,
               child: AppStateCard(
                 automationId: _CatalogIds.errorState,
                 variant: AppStateCardVariant.error,
-                title: 'Could not load items',
-                message: 'Check the connection and try again.',
-                actionLabel: 'Retry',
+                title: context.knobs.string(label: 'Title', initialValue: 'Could not load items'),
+                message: context.knobs.string(
+                  label: 'Message',
+                  initialValue: 'Check the connection and try again.',
+                  maxLines: 4,
+                ),
+                actionLabel: context.knobs.string(label: 'Action label', initialValue: 'Retry'),
                 actionAutomationId: _CatalogIds.stateRetry,
                 onAction: _noOp,
               ),
@@ -164,19 +203,23 @@ List<WidgetbookNode> buildDesignSystemDirectories() => [
         useCases: [
           WidgetbookUseCase(
             name: 'Required action',
-            builder: (_) => const SizedBox(
+            builder: (context) => SizedBox(
               width: 420,
               height: 640,
               child: AppBlockingOverlay(
                 automationId: _CatalogIds.overlay,
-                title: 'Update required',
-                message:
-                    'Install the latest version before continuing. Unsaved '
-                    'work remains on this device.',
-                primaryActionLabel: 'Update',
+                title: context.knobs.string(label: 'Title', initialValue: 'Update required'),
+                message: context.knobs.string(
+                  label: 'Message',
+                  initialValue:
+                      'Install the latest version before continuing. Unsaved '
+                      'work remains on this device.',
+                  maxLines: 5,
+                ),
+                primaryActionLabel: context.knobs.string(label: 'Primary action label', initialValue: 'Update'),
                 onPrimaryAction: _noOp,
                 primaryActionAutomationId: _CatalogIds.overlayPrimary,
-                secondaryActionLabel: 'Sign out',
+                secondaryActionLabel: context.knobs.string(label: 'Secondary action label', initialValue: 'Sign out'),
                 onSecondaryAction: _noOp,
                 secondaryActionAutomationId: _CatalogIds.overlaySecondary,
               ),
@@ -186,15 +229,52 @@ List<WidgetbookNode> buildDesignSystemDirectories() => [
       ),
       WidgetbookComponent(
         name: DesignSystemCatalogComponents.appConfirmDialog,
-        useCases: [WidgetbookUseCase(name: 'Destructive confirmation', builder: (_) => const _ConfirmDialogLauncher())],
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Destructive confirmation',
+            builder: (context) => _ConfirmDialogLauncher(
+              launcherLabel: context.knobs.string(label: 'Launcher label', initialValue: 'Open confirmation'),
+              title: context.knobs.string(label: 'Title', initialValue: 'Discard changes?'),
+              message: context.knobs.string(
+                label: 'Message',
+                initialValue: 'This action cannot be undone.',
+                maxLines: 4,
+              ),
+              cancelLabel: context.knobs.string(label: 'Cancel label', initialValue: 'Cancel'),
+              confirmLabel: context.knobs.string(label: 'Confirm label', initialValue: 'Discard'),
+              isDestructive: context.knobs.boolean(label: 'Destructive', initialValue: true),
+            ),
+          ),
+        ],
       ),
       WidgetbookComponent(
         name: DesignSystemCatalogComponents.appSnackbar,
-        useCases: [WidgetbookUseCase(name: 'Live region message', builder: (_) => const _SnackbarLauncher())],
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Live region message',
+            builder: (context) => _SnackbarLauncher(
+              launcherLabel: context.knobs.string(label: 'Launcher label', initialValue: 'Show snackbar'),
+              message: context.knobs.string(label: 'Message', initialValue: 'The changes were saved.', maxLines: 4),
+            ),
+          ),
+        ],
       ),
       WidgetbookComponent(
         name: DesignSystemCatalogComponents.appBottomSheet,
-        useCases: [WidgetbookUseCase(name: 'Safe-area sheet', builder: (_) => const _BottomSheetLauncher())],
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Safe-area sheet',
+            builder: (context) => _BottomSheetLauncher(
+              launcherLabel: context.knobs.string(label: 'Launcher label', initialValue: 'Open bottom sheet'),
+              title: context.knobs.string(label: 'Title', initialValue: 'Sheet content'),
+              message: context.knobs.string(
+                label: 'Message',
+                initialValue: 'Bottom sheets keep feature-specific behavior outside.',
+                maxLines: 4,
+              ),
+            ),
+          ),
+        ],
       ),
     ],
   ),
@@ -230,23 +310,27 @@ abstract final class _CatalogIds {
 }
 
 class _ButtonVariants extends StatelessWidget {
-  const _ButtonVariants();
+  const _ButtonVariants({required this.primaryLabel, required this.secondaryLabel, required this.destructiveLabel});
+
+  final String primaryLabel;
+  final String secondaryLabel;
+  final String destructiveLabel;
 
   @override
-  Widget build(BuildContext context) => const Wrap(
+  Widget build(BuildContext context) => Wrap(
     spacing: AppSpacing.medium,
     runSpacing: AppSpacing.medium,
     children: [
-      AppButton(automationId: _CatalogIds.buttonPrimary, label: 'Primary', onPressed: _noOp),
+      AppButton(automationId: _CatalogIds.buttonPrimary, label: primaryLabel, onPressed: _noOp),
       AppButton(
         automationId: _CatalogIds.buttonSecondary,
-        label: 'Secondary',
+        label: secondaryLabel,
         onPressed: _noOp,
         variant: AppButtonVariant.secondary,
       ),
       AppButton(
         automationId: _CatalogIds.buttonDestructive,
-        label: 'Delete',
+        label: destructiveLabel,
         onPressed: _noOp,
         variant: AppButtonVariant.destructive,
       ),
@@ -255,22 +339,26 @@ class _ButtonVariants extends StatelessWidget {
 }
 
 class _IconButtonStates extends StatelessWidget {
-  const _IconButtonStates();
+  const _IconButtonStates({required this.enabledTooltip, required this.disabledTooltip, required this.enabled});
+
+  final String enabledTooltip;
+  final String disabledTooltip;
+  final bool enabled;
 
   @override
-  Widget build(BuildContext context) => const Row(
+  Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
       AppIconButton(
         automationId: _CatalogIds.iconEnabled,
-        tooltip: 'Refresh',
-        icon: Icon(Icons.refresh),
-        onPressed: _noOp,
+        tooltip: enabledTooltip,
+        icon: const Icon(Icons.refresh),
+        onPressed: enabled ? _noOp : null,
       ),
       AppIconButton(
         automationId: _CatalogIds.iconDisabled,
-        tooltip: 'Unavailable',
-        icon: Icon(Icons.cloud_off),
+        tooltip: disabledTooltip,
+        icon: const Icon(Icons.cloud_off),
         onPressed: null,
       ),
     ],
@@ -278,24 +366,38 @@ class _IconButtonStates extends StatelessWidget {
 }
 
 class _ConfirmDialogLauncher extends StatelessWidget {
-  const _ConfirmDialogLauncher();
+  const _ConfirmDialogLauncher({
+    required this.launcherLabel,
+    required this.title,
+    required this.message,
+    required this.cancelLabel,
+    required this.confirmLabel,
+    required this.isDestructive,
+  });
+
+  final String launcherLabel;
+  final String title;
+  final String message;
+  final String cancelLabel;
+  final String confirmLabel;
+  final bool isDestructive;
 
   @override
   Widget build(BuildContext context) => _LauncherSurface(
     child: AppButton(
       automationId: _CatalogIds.dialogLauncher,
-      label: 'Open confirmation',
+      label: launcherLabel,
       onPressed: () => unawaited(
         showAppConfirmDialog(
           context: context,
           automationId: _CatalogIds.dialog,
           cancelAutomationId: _CatalogIds.dialogCancel,
           confirmAutomationId: _CatalogIds.dialogConfirm,
-          title: 'Discard changes?',
-          message: 'This action cannot be undone.',
-          cancelLabel: 'Cancel',
-          confirmLabel: 'Discard',
-          isDestructive: true,
+          title: title,
+          message: message,
+          cancelLabel: cancelLabel,
+          confirmLabel: confirmLabel,
+          isDestructive: isDestructive,
         ),
       ),
     ),
@@ -303,40 +405,46 @@ class _ConfirmDialogLauncher extends StatelessWidget {
 }
 
 class _SnackbarLauncher extends StatelessWidget {
-  const _SnackbarLauncher();
+  const _SnackbarLauncher({required this.launcherLabel, required this.message});
+
+  final String launcherLabel;
+  final String message;
 
   @override
   Widget build(BuildContext context) => _LauncherSurface(
     child: AppButton(
       automationId: _CatalogIds.snackbarLauncher,
-      label: 'Show snackbar',
-      onPressed: () =>
-          showAppSnackbar(context: context, automationId: _CatalogIds.snackbar, message: 'The changes were saved.'),
+      label: launcherLabel,
+      onPressed: () => showAppSnackbar(context: context, automationId: _CatalogIds.snackbar, message: message),
     ),
   );
 }
 
 class _BottomSheetLauncher extends StatelessWidget {
-  const _BottomSheetLauncher();
+  const _BottomSheetLauncher({required this.launcherLabel, required this.title, required this.message});
+
+  final String launcherLabel;
+  final String title;
+  final String message;
 
   @override
   Widget build(BuildContext context) => _LauncherSurface(
     child: AppButton(
       automationId: _CatalogIds.sheetLauncher,
-      label: 'Open bottom sheet',
+      label: launcherLabel,
       onPressed: () => unawaited(
         showAppBottomSheet<void>(
           context: context,
           automationId: _CatalogIds.sheet,
-          builder: (context) => const Padding(
-            padding: EdgeInsets.all(AppSpacing.large),
+          builder: (context) => Padding(
+            padding: const EdgeInsets.all(AppSpacing.large),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Sheet content', style: TextStyle(fontWeight: FontWeight.w700)),
-                SizedBox(height: AppSpacing.small),
-                Text('Bottom sheets keep feature-specific behavior outside.'),
+                Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: AppSpacing.small),
+                Text(message),
               ],
             ),
           ),
@@ -415,7 +523,9 @@ class _ColorSwatch extends StatelessWidget {
 }
 
 class _TypographySpecimen extends StatelessWidget {
-  const _TypographySpecimen();
+  const _TypographySpecimen({required this.sampleText});
+
+  final String sampleText;
 
   @override
   Widget build(BuildContext context) {
@@ -433,7 +543,11 @@ class _TypographySpecimen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (name, style) in styles) ...[Text(name, style: style), const SizedBox(height: AppSpacing.medium)],
+          for (final (name, style) in styles) ...[
+            Text(name, style: Theme.of(context).textTheme.labelSmall),
+            Text(sampleText, style: style),
+            const SizedBox(height: AppSpacing.medium),
+          ],
         ],
       ),
     );

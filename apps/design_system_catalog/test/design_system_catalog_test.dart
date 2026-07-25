@@ -65,24 +65,49 @@ Iterable<String> _components(Iterable<WidgetbookNode> nodes) sync* {
   }
 }
 
-class _UseCaseHost extends StatelessWidget {
+class _UseCaseHost extends StatefulWidget {
   const _UseCaseHost({required this.useCase, this.textScaler = TextScaler.noScaling});
 
   final WidgetbookUseCase useCase;
   final TextScaler textScaler;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    theme: AppTheme.light(),
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: textScaler),
-      child: child!,
-    ),
-    home: Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
-          child: Builder(builder: useCase.builder),
+  State<_UseCaseHost> createState() => _UseCaseHostState();
+}
+
+class _UseCaseHostState extends State<_UseCaseHost> {
+  late final WidgetbookState _widgetbookState;
+
+  @override
+  void initState() {
+    super.initState();
+    _widgetbookState = WidgetbookState(
+      queryParams: const {},
+      root: WidgetbookRoot(children: const []),
+    );
+  }
+
+  @override
+  void dispose() {
+    _widgetbookState.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => WidgetbookScope(
+    state: _widgetbookState,
+    child: MaterialApp(
+      theme: AppTheme.light(),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: widget.textScaler),
+        child: child!,
+      ),
+      home: Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.medium),
+            child: Builder(builder: widget.useCase.builder),
+          ),
         ),
       ),
     ),
