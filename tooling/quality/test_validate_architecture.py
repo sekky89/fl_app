@@ -31,11 +31,43 @@ class ArchitectureValidatorTest(unittest.TestCase):
             (self.app_lib / directory).mkdir(parents=True, exist_ok=True)
         (self.root / "packages" / "api_client").mkdir(parents=True)
         (self.root / "pubspec.yaml").write_text(
-            "workspace:\n  - packages/api_client\n",
+            "workspace:\n"
+            "  - apps/design_system_catalog\n"
+            "  - packages/api_client\n",
             encoding="utf-8",
         )
         (self.root / "packages" / "api_client" / "pubspec.yaml").write_text(
             "name: api_client\nresolution: workspace\n",
+            encoding="utf-8",
+        )
+        self.catalog_root = self.root / validator.DESIGN_SYSTEM_CATALOG
+        (self.catalog_root / "lib" / "src").mkdir(parents=True)
+        (self.catalog_root / "pubspec.yaml").write_text(
+            "name: design_system_catalog\n"
+            "resolution: workspace\n"
+            "dependencies:\n"
+            "  design_system:\n"
+            "    path: ../../packages/design_system\n"
+            "  flutter:\n"
+            "    sdk: flutter\n"
+            "  widgetbook: 3.25.0\n"
+            "dev_dependencies:\n"
+            "  flutter_lints: 6.0.0\n"
+            "  flutter_test:\n"
+            "    sdk: flutter\n",
+            encoding="utf-8",
+        )
+        design_system_api = self.root / "packages" / "design_system" / "lib" / "design_system.dart"
+        design_system_api.parent.mkdir(parents=True)
+        design_system_api.write_text(
+            "".join(
+                f"export '{exported}';\n"
+                for exported in sorted(validator.CATALOG_COMPONENTS_BY_WIDGET_EXPORT)
+            ),
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "design_system_directories.dart").write_text(
+            "// Runtime catalog synchronization is covered by the catalog's Dart test.\n",
             encoding="utf-8",
         )
 
@@ -47,7 +79,84 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(validator.validate_structure(self.app_lib), [])
         self.assertEqual(validator.validate_import_boundaries(self.app_lib), [])
         self.assertEqual(validator.validate_workspace(self.root), [])
+        self.assertEqual(validator.validate_design_system_catalog(self.root), [])
         self.assertEqual(validator.validate_code_generation(self.app_lib), [])
+
+    def test_rejects_catalog_business_dependencies_and_private_imports(self) -> None:
+        pubspec_path = self.catalog_root / "pubspec.yaml"
+        pubspec_path.write_text(
+            pubspec_path.read_text(encoding="utf-8")
+            + "  flutter_riverpod: 3.0.0\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "catalog.dart").write_text(
+            "import 'package:fl_app/app/app.dart';\n"
+            "import 'package:design_system/src/theme/app_theme.dart';\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_design_system_catalog(self.root)
+
+        self.assertEqual(len(errors), 3)
+        self.assertTrue(any("flutter_riverpod" in error for error in errors))
+        self.assertTrue(any("package:fl_app/app/app.dart" in error for error in errors))
+        self.assertTrue(any("public design_system API" in error for error in errors))
+
+    def test_rejects_public_widget_without_catalog_policy(self) -> None:
+        design_system_api = self.root / "packages" / "design_system" / "lib" / "design_system.dart"
+        design_system_api.write_text(
+            design_system_api.read_text(encoding="utf-8")
+            + "export 'src/widgets/new_banner.dart';\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_design_system_catalog(self.root)
+
+        self.assertEqual(len(errors), 1)
+        self.assertTrue(any("new_banner.dart has no catalog policy" in error for error in errors))
+
+    def test_rejects_catalog_test_only_business_dependency(self) -> None:
+        pubspec_path = self.catalog_root / "pubspec.yaml"
+        pubspec_path.write_text(
+            pubspec_path.read_text(encoding="utf-8")
+            + "  fl_app:\n"
+            "    path: ../business_app\n",
+            encoding="utf-8",
+        )
+        test_path = self.catalog_root / "test" / "business_fixture_test.dart"
+        test_path.parent.mkdir()
+        test_path.write_text("import 'package:fl_app/app/app.dart';\n", encoding="utf-8")
+
+        errors = validator.validate_design_system_catalog(self.root)
+
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("catalog dev dependencies must not include fl_app" in error for error in errors))
+        self.assertTrue(any("catalog must not import package:fl_app/app/app.dart" in error for error in errors))
+
+    def test_rejects_flutter_test_import_from_catalog_runtime_library(self) -> None:
+        (self.catalog_root / "lib" / "runtime.dart").write_text(
+            "import 'package:flutter_test/flutter_test.dart';\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_design_system_catalog(self.root)
+
+        self.assertEqual(len(errors), 1)
+        self.assertIn("catalog must not import package:flutter_test/flutter_test.dart", errors[0])
+
+    def test_ignores_package_import_examples_in_catalog_comments_and_strings(self) -> None:
+        (self.catalog_root / "lib" / "example.dart").write_text(
+            "// import 'package:fl_app/app/app.dart';\n"
+            "/*\n"
+            "import 'package:fl_app/app/app.dart';\n"
+            "*/\n"
+            "const example = '''\n"
+            "import 'package:flutter_riverpod/flutter_riverpod.dart';\n"
+            "''';\n",
+            encoding="utf-8",
+        )
+
+        self.assertEqual(validator.validate_design_system_catalog(self.root), [])
 
     def test_rejects_unowned_directory_and_missing_composition_file(self) -> None:
         (self.app_lib / "providers").mkdir()

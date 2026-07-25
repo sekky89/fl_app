@@ -7,6 +7,7 @@ environment:
 
 workspace:
   - apps/business_app
+  - apps/design_system_catalog
   - apps/http_performance_harness
   - packages/api_client
   - packages/api_runtime

@@ -115,6 +115,16 @@
 - [x] `design_system`、`ui/core`、feature固有Widgetの3階層を作り、`AppPageFrame`と`AppOverlayHost`を実装する。
 - [x] global通知の重複排除、優先度、直列表示、background保留、logout時破棄を実装する。
 
+### P1: Design system catalogとコード最適化
+
+- [x] `apps/design_system_catalog`をworkspace appとして追加し、`design_system`の公開APIだけでWidgetbookを起動する`mise run widgetbook`を用意する。
+- [x] foundationと公開visual primitiveを手書きcatalogへ登録し、light／dark、phone／tablet viewport、text scale、alignment、通常／loading／disabled／error／長文の代表状態を確認可能にする。
+- [x] catalogのtestとWeb buildをworkspace品質gateへ接続し、business app、Riverpod、外部service、flavor／secretへ依存させない。
+- [x] Widgetbookとwidget／Semantics test、golden、実機accessibility検証の責任分界を文書化する。
+- [x] Widget extension、BuildContext extension、Widget factory、small Widget、record、sealed、generator、const、ViewModel／BL、Query Model／Repository cacheの採用条件を`docs/code_optimization_patterns.md`へ整理する。
+- [ ] 既存UIを一括変換せず、独立したSemantics、局所rebuild、lifecycle、test／catalog use caseを持つ箇所だけを変更時に命名済みsmall Widgetへ分割する。
+- [ ] Deferred: Query条件またはcache要件が実案件で確定したfeatureで、typed query key、session／locale分離、TTL／容量／invalidate／logout契約をRepository testで検証する。
+
 ### P1: 動的routing
 
 - [x] route configのschemaを、version、route ID、screen ID、path、親子関係、表示方法、scope種別を含むimmutable modelとして定義する。

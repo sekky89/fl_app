@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_LIB = ROOT / "apps" / "business_app" / "lib"
+DESIGN_SYSTEM_CATALOG = Path("apps/design_system_catalog")
 
 ALLOWED_LIB_DIRECTORIES = {
     "app",
@@ -35,6 +36,28 @@ REQUIRED_DIRECTORIES = {
     "ui/splash",
 }
 PACKAGE_IMPORT = re.compile(r"import\s+['\"]package:fl_app/([^'\"]+)['\"]")
+CATALOG_ALLOWED_DEPENDENCIES = {
+    "design_system",
+    "flutter",
+    "widgetbook",
+}
+CATALOG_ALLOWED_PACKAGE_IMPORTS = CATALOG_ALLOWED_DEPENDENCIES | {
+    "design_system_catalog",
+}
+CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS | {"flutter_test"}
+CATALOG_ALLOWED_DEV_DEPENDENCIES = {
+    "flutter_lints",
+    "flutter_test",
+}
+CATALOG_COMPONENTS_BY_WIDGET_EXPORT = {
+    "src/widgets/app_blocking_overlay.dart": {"AppBlockingOverlay"},
+    "src/widgets/app_button.dart": {"AppButton"},
+    "src/widgets/app_confirm_dialog.dart": {"AppConfirmDialog"},
+    "src/widgets/app_feedback_surfaces.dart": {"AppBottomSheet", "AppSnackbar"},
+    "src/widgets/app_icon_button.dart": {"AppIconButton"},
+    "src/widgets/app_loading_indicator.dart": {"AppLoadingIndicator"},
+    "src/widgets/app_state_card.dart": {"AppStateCard"},
+}
 RAW_UI_PRIMITIVES = {
     r"(?<![A-Za-z0-9_])FilledButton\(": "AppButton",
     r"(?<![A-Za-z0-9_])IconButton\(": "AppIconButton",
@@ -134,6 +157,139 @@ def validate_workspace(root: Path = ROOT) -> list[str]:
         errors.append("pubspec.yaml: packages/api_client must be a Pub workspace member")
     if package_pubspec.is_file() and "resolution: workspace" not in package_pubspec.read_text(encoding="utf-8"):
         errors.append("packages/api_client/pubspec.yaml: resolution must be workspace")
+    return errors
+
+
+def _direct_yaml_keys(content: str, section: str) -> set[str]:
+    match = re.search(
+        rf"^{re.escape(section)}:\s*\n(?P<body>(?:^(?:  |\s*$).*\n?)*)",
+        content,
+        re.MULTILINE,
+    )
+    if match is None:
+        return set()
+    return set(re.findall(r"^  ([A-Za-z0-9_]+):", match.group("body"), re.MULTILINE))
+
+
+def _dart_package_directives(content: str) -> list[tuple[str, str]]:
+    directives: list[tuple[str, str]] = []
+    directive = re.compile(r"(?:import|export)\s+(['\"])(package:([^/'\"]+)/([^'\"\r\n]+))\1")
+    index = 0
+    while index < len(content):
+        if content.startswith("//", index):
+            newline = content.find("\n", index + 2)
+            index = len(content) if newline == -1 else newline + 1
+            continue
+        if content.startswith("/*", index):
+            depth = 1
+            index += 2
+            while index < len(content) and depth:
+                if content.startswith("/*", index):
+                    depth += 1
+                    index += 2
+                elif content.startswith("*/", index):
+                    depth -= 1
+                    index += 2
+                else:
+                    index += 1
+            continue
+        if content[index] in {"'", '"'}:
+            quote = content[index]
+            triple = content.startswith(quote * 3, index)
+            delimiter = quote * (3 if triple else 1)
+            index += len(delimiter)
+            while index < len(content):
+                if content.startswith(delimiter, index):
+                    index += len(delimiter)
+                    break
+                if content[index] == "\\":
+                    index += 2
+                else:
+                    index += 1
+            continue
+        if content.startswith(("import", "export"), index):
+            match = directive.match(content, index)
+            if match is not None:
+                directives.append((match.group(3), match.group(4)))
+                index = match.end()
+                continue
+        index += 1
+    return directives
+
+
+def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    catalog_root = root / DESIGN_SYSTEM_CATALOG
+    pubspec_path = catalog_root / "pubspec.yaml"
+    lib_root = catalog_root / "lib"
+    catalog_source_path = lib_root / "src" / "design_system_directories.dart"
+    design_system_api_path = root / "packages" / "design_system" / "lib" / "design_system.dart"
+    root_pubspec_path = root / "pubspec.yaml"
+
+    if not pubspec_path.is_file():
+        return [f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: design-system catalog is missing"]
+    if not lib_root.is_dir():
+        errors.append(f"{DESIGN_SYSTEM_CATALOG}/lib: design-system catalog library is missing")
+
+    if root_pubspec_path.is_file():
+        root_pubspec = root_pubspec_path.read_text(encoding="utf-8")
+        if f"  - {DESIGN_SYSTEM_CATALOG}\n" not in root_pubspec:
+            errors.append(f"pubspec.yaml: {DESIGN_SYSTEM_CATALOG} must be a Pub workspace member")
+
+    pubspec = pubspec_path.read_text(encoding="utf-8")
+    if "resolution: workspace" not in pubspec:
+        errors.append(f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: resolution must be workspace")
+    dependencies = _direct_yaml_keys(pubspec, "dependencies")
+    unexpected_dependencies = dependencies - CATALOG_ALLOWED_DEPENDENCIES
+    missing_dependencies = CATALOG_ALLOWED_DEPENDENCIES - dependencies
+    if unexpected_dependencies:
+        errors.append(
+            f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: catalog production dependencies must not include "
+            + ", ".join(sorted(unexpected_dependencies))
+        )
+    if missing_dependencies:
+        errors.append(
+            f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: catalog production dependencies are missing "
+            + ", ".join(sorted(missing_dependencies))
+        )
+    dev_dependencies = _direct_yaml_keys(pubspec, "dev_dependencies")
+    unexpected_dev_dependencies = dev_dependencies - CATALOG_ALLOWED_DEV_DEPENDENCIES
+    if unexpected_dev_dependencies:
+        errors.append(
+            f"{DESIGN_SYSTEM_CATALOG}/pubspec.yaml: catalog dev dependencies must not include "
+            + ", ".join(sorted(unexpected_dev_dependencies))
+        )
+
+    for source_root, allowed_imports in (
+        (lib_root, CATALOG_ALLOWED_PACKAGE_IMPORTS),
+        (catalog_root / "test", CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS),
+    ):
+        for path in _dart_files(source_root):
+            relative = path.relative_to(root)
+            content = path.read_text(encoding="utf-8")
+            for package, imported in _dart_package_directives(content):
+                if package not in allowed_imports:
+                    errors.append(f"{relative}: catalog must not import package:{package}/{imported}")
+                if package == "design_system" and imported.startswith("src/"):
+                    errors.append(f"{relative}: catalog must use the public design_system API")
+
+    if not design_system_api_path.is_file():
+        errors.append("packages/design_system/lib/design_system.dart: public design-system API is missing")
+    elif not catalog_source_path.is_file():
+        errors.append(f"{catalog_source_path.relative_to(root)}: catalog component registry is missing")
+    else:
+        design_system_api = design_system_api_path.read_text(encoding="utf-8")
+        widget_exports = set(
+            re.findall(r"^export ['\"](src/widgets/[^'\"]+\.dart)['\"];", design_system_api, re.MULTILINE)
+        )
+        expected_exports = set(CATALOG_COMPONENTS_BY_WIDGET_EXPORT)
+        for exported in sorted(widget_exports - expected_exports):
+            errors.append(
+                f"packages/design_system/lib/design_system.dart: exported widget {exported} has no catalog policy"
+            )
+        for missing in sorted(expected_exports - widget_exports):
+            errors.append(f"packages/design_system/lib/design_system.dart: expected widget export {missing} is missing")
+
     return errors
 
 
@@ -267,6 +423,7 @@ def main() -> int:
         validate_structure()
         + validate_import_boundaries()
         + validate_workspace()
+        + validate_design_system_catalog()
         + validate_ui_primitives()
         + validate_automation_ids()
         + validate_code_generation()

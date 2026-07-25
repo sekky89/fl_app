@@ -212,6 +212,9 @@
 - `StatefulWidget` を禁止事項にはせず、ViewModel へ移すべき状態とローカル UI 状態を区別する。
 - `ref.watch(provider.select(...))`、Consumer の局所配置、Widget の分割によって再ビルド範囲を限定する。
 - 可能な箇所では const constructor を使用する。
+- Widget分割は行数の短縮ではなく、独立した責務、局所的な再build、Widget lifecycle、Semantics、testまたはcatalog use caseを基準に行う。単発の装飾を機械的にclassやfactoryへ移さない。
+- 再利用するUIはconst constructorを持つ命名済みWidgetとcompositionを基本とする。Widgetを返すglobal factoryや、任意のWidgetへpadding／center等を生やす汎用extensionを既定にせず、layout所有者とWidget treeを明示する。
+- `BuildContext` extensionはThemeやdesign token等のUI-onlyな安定accessorに限定し、provider、Repository、navigation、外部I/Oを解決するservice locatorとして使用しない。
 - 大規模リストには `ListView.builder`、`SliverList.builder`、`SliverGrid.builder` などの遅延生成を利用する。
 - `SliverToBoxAdapter` 内に大規模な `Column` を配置するなど、仮想化を失う構成を避ける。
 - パフォーマンス判断は Stateless／Stateful の種別だけで行わず、Flutter DevTools の frame chart と rebuild 情報で計測する。
@@ -269,6 +272,14 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - `BuildContext` や `WidgetRef` をサービス層へ渡さず、UIイベントをViewModelのメソッドまたはcallbackへ変換する。
 - design tokenを経由せず画面ごとに色、余白、文字サイズを直接指定することを避ける。
 - `design_system` の主要Widgetには、通常、loading、disabled、error、長文、大きな文字サイズなどのwidget testを用意する。
+
+### Design system catalog／Widgetbook
+
+- Widgetbookはdesign systemを対話的に確認する開発専用の実行appとして`apps/design_system_catalog`へ配置し、`packages/design_system`のproduction依存へ追加しない。
+- catalogは`design_system`の公開exportだけを参照し、business app、Riverpod、Repository、外部SDK、flavor、secretへ依存しない。use case、fixture、viewport等のcatalog専用設定はcatalog appが所有し、`design_system/src`を直接importしない。
+- 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。
+- Widgetbookは探索とdesign reviewの補助であり、widget／Semantics test、golden test、VoiceOver／TalkBack、実機layout検証を代替しない。Widgetbook Cloudや外部visual regression serviceは初期範囲に含めない。
+- 開発者向け起動、test、Web buildは`mise` taskを入口とする。手書きcatalogを初期値とし、annotation／generatorを採用する場合は生成物と生成差分検査を一組で導入する。
 
 ### Dialog／BottomSheet／Loadingの階層
 
@@ -418,6 +429,10 @@ Native Launch Screen（flutter_native_splash）
 - JSON シリアライズには `json_serializable` を利用する。
 - ルーティングには `go_router` を利用する。`go_router_builder` による型安全な生成は Splash、Login、Session loading、Menu、エラー画面などの固定ルートに使用し、業務ルートはロードデータから実行時に構築する。
 - generator packageを依存へ置くだけでは導入済みとみなさない。生成annotation、`part`、生成物、生成コマンド、生成差分検査を一組として維持し、構造検査で手書きProvider／ViewModel provider／ViewModel Stateと固定ルートの生成漏れを拒否する。
+- recordはprivate／localな一時結果と分解代入に限定する。公開API、ViewModel State、domain value、永続化／serialization、field追加が見込まれる契約には命名済みimmutable型を使用する。
+- 異なるvariantが異なるdataまたはbehaviorを持つ有限状態にはsealed型とexhaustive switch、dataを伴わない単純な閉じた選択肢にはenumを使用する。
+- FreezedはDTO、Application／Query Model、ViewModel Stateに適用する。強い不変条件を持つDomain Entityでは、公開`copyWith`等から不正状態を作れないかを確認し、機械的に採用しない。OpenAPI生成model等、別generatorがsource of truthを所有する型をFreezedへ置換しない。
+- constは不変Widget、token、fixtureの再生成抑制、code generationはState、provider、route、serializationの構造契約とboilerplate削減を担う。行数削減をruntime性能改善とみなさず、性能判断は計測する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。
