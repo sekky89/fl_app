@@ -7,12 +7,15 @@ uses the generator's default `built_value` serialization path.
 Run generation from the repository root:
 
 ```console
-mise exec -- dart run tooling/openapi/generate.dart
+mise run api:client:generate
 ```
 
 The runner downloads the pinned CLI through `uvx`, replaces only generated
 output under `packages/api_client/lib`, resolves package dependencies, runs
-`build_runner`, and formats the package sources and tests. Do not place
+`build_runner`, removes OpenAPI Generator's transient metadata, and formats the
+package sources and tests. The committed
+`tooling/openapi/api_client.generated.json` manifest records input and output
+hashes for `mise run api:client:generate:check`. Do not place
 hand-written code under the generated `lib` directory.
 
 Representative JSON fixtures under `packages/api_client/test/fixtures` pin the

@@ -5,6 +5,7 @@ const _generatorVersion = '7.23.0';
 Future<void> main() async {
   final root = File.fromUri(Platform.script).parent.parent.parent;
   final package = Directory.fromUri(root.uri.resolve('packages/api_client/'));
+  final generatorMetadata = Directory.fromUri(package.uri.resolve('.openapi-generator/'));
 
   if (!File.fromUri(root.uri.resolve('openapi/openapi.yaml')).existsSync()) {
     stderr.writeln('Run this tool from a checkout containing openapi/openapi.yaml.');
@@ -12,8 +13,7 @@ Future<void> main() async {
     return;
   }
 
-  for (final relativePath in ['lib', '.openapi-generator']) {
-    final output = Directory.fromUri(package.uri.resolve('$relativePath/'));
+  for (final output in [Directory.fromUri(package.uri.resolve('lib/')), generatorMetadata]) {
     if (output.existsSync()) {
       output.deleteSync(recursive: true);
     }
@@ -27,6 +27,9 @@ Future<void> main() async {
     '--config',
     'tooling/openapi/config.yaml',
   ], workingDirectory: root.path);
+  if (generatorMetadata.existsSync()) {
+    generatorMetadata.deleteSync(recursive: true);
+  }
   await _run(Platform.resolvedExecutable, ['pub', 'get'], workingDirectory: package.path);
   await _run(Platform.resolvedExecutable, ['run', 'build_runner', 'build'], workingDirectory: package.path);
   await _run(Platform.resolvedExecutable, ['format', 'lib', 'test'], workingDirectory: package.path);
