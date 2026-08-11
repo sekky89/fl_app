@@ -1,4 +1,3 @@
-import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
@@ -23,49 +22,28 @@ void main() {
     );
   });
 
-  test('popping a child page disposes only that page while its flow host remains', () async {
+  test('page family instances dispose independently', () async {
     final lifecycle = _RecordingLifecycleObserver();
     final container = ProviderContainer(
       overrides: [workflowScopeLifecycleObserverProvider.overrideWithValue(lifecycle)],
     );
-    addTearDown(container.dispose);
-
-    const flowId = FlowInstanceId('receiving-1');
-    const childPageId = PageInstanceId(flowInstanceId: flowId, value: 'step-2');
-    final flowHost = container.listen(businessFlowViewModelProvider(flowId), (_, _) {});
-    final childPage = container.listen(workflowPageViewModelProvider(childPageId), (_, _) {});
-
-    container.read(businessFlowViewModelProvider(flowId).notifier).selectItem('item-1');
-    container.read(workflowPageViewModelProvider(childPageId).notifier).setSelected('detail-1', selected: true);
-    childPage.close();
-    await container.pump();
-
-    expect(lifecycle.disposals, [isA<PageScopeDisposed>()]);
-    expect((lifecycle.disposals.single as PageScopeDisposed).pageInstanceId, childPageId);
-    expect(flowHost.read().selectedItemId, 'item-1');
-
-    flowHost.close();
-    await container.pump();
-
-    expect(lifecycle.disposals.whereType<FlowScopeDisposed>().single.flowInstanceId, flowId);
-  });
-
-  test('page family instances do not share mutable state', () {
-    final container = ProviderContainer();
     addTearDown(container.dispose);
     const flowId = FlowInstanceId('receiving-1');
     const firstPage = PageInstanceId(flowInstanceId: flowId, value: 'step-1');
     const secondPage = PageInstanceId(flowInstanceId: flowId, value: 'step-2');
     final firstListener = container.listen(workflowPageViewModelProvider(firstPage), (_, _) {});
     final secondListener = container.listen(workflowPageViewModelProvider(secondPage), (_, _) {});
-    addTearDown(firstListener.close);
-    addTearDown(secondListener.close);
+    firstListener.close();
+    await container.pump();
 
-    container.read(workflowPageViewModelProvider(firstPage).notifier).setSelected('item-1', selected: true);
+    expect(lifecycle.disposals, [isA<PageScopeDisposed>()]);
+    expect((lifecycle.disposals.single as PageScopeDisposed).pageInstanceId, firstPage);
 
-    expect(firstListener.read().selectedItemIds, {'item-1'});
-    expect(secondListener.read().selectedItemIds, isEmpty);
-    expect(() => firstListener.read().selectedItemIds.add('item-2'), throwsUnsupportedError);
+    secondListener.close();
+    await container.pump();
+
+    expect(lifecycle.disposals, hasLength(2));
+    expect((lifecycle.disposals.last as PageScopeDisposed).pageInstanceId, secondPage);
   });
 }
 

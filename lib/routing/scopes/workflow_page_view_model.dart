@@ -10,11 +10,7 @@ part 'workflow_page_view_model.g.dart';
 
 @freezed
 abstract class WorkflowPageState with _$WorkflowPageState {
-  const factory WorkflowPageState({
-    @Default('') String searchQuery,
-    @Default({}) Set<String> selectedItemIds,
-    NavigationIntent? navigationIntent,
-  }) = _WorkflowPageState;
+  const factory WorkflowPageState({NavigationIntent? navigationIntent}) = _WorkflowPageState;
 }
 
 @riverpod
@@ -27,14 +23,6 @@ final class WorkflowPageViewModel extends _$WorkflowPageViewModel {
     final lifecycleObserver = ref.watch(workflowScopeLifecycleObserverProvider);
     ref.onDispose(() => lifecycleObserver.didDispose(PageScopeDisposed(pageInstanceId)));
     return const WorkflowPageState();
-  }
-
-  void setSearchQuery(String value) => state = state.copyWith(searchQuery: value);
-
-  void setSelected(String itemId, {required bool selected}) {
-    final next = {...state.selectedItemIds};
-    selected ? next.add(itemId) : next.remove(itemId);
-    state = state.copyWith(selectedItemIds: next);
   }
 
   void openRoute({

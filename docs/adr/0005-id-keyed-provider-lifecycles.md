@@ -14,6 +14,8 @@ Navigatorやnested `ProviderScope`の存在だけでは、stateの生成・破�
 root `ProviderScope`を一つ置き、App、Login session、Business flow、Pageを論理的な寿命として扱う。短命stateは型付きの
 `sessionId`、`flowInstanceId`、`pageInstanceId`をkeyにした生成auto-dispose familyとし、対応route hostが必要な期間watchする。
 logout／認証期限切れではsession所有stateを破棄し、Menuへ戻って業務Shellが外れた時点でflow所有stateを破棄する。
+stateのない論理的な寿命を表すためだけのmarker providerは作らない。route hostから直接watchできないflow stateは、通常の
+flow exit navigationが確定した後に該当keyをinvalidateし、logout／認証期限切れではsession終了処理から破棄する。
 
 ## 却下案
 
@@ -25,6 +27,7 @@ logout／認証期限切れではsession所有stateを破棄し、Menuへ戻っ�
 - 子画面push中も親page／flow stateを保持でき、子popでは子pageだけを破棄できる。
 - process内Filterは所有寿命に応じて配置し、再起動後には復元しない。
 - `keepAlive`にはlistener不在でも維持する根拠と明示的な破棄条件が必要になる。
+- `ProviderScope`はContext相当のcontainer、ID付きfamilyはkeyed storeとして区別でき、scopeという語だけで不要なcontainerやstateを増やさない。
 
 ## 検証
 
@@ -34,4 +37,3 @@ logout／認証期限切れではsession所有stateを破棄し、Menuへ戻っ�
 ## 再評価条件
 
 - 複数branch stack、background処理所有のstate、再起動後の画面state復元が要件化した場合。
-

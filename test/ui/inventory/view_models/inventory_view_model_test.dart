@@ -133,7 +133,12 @@ void main() {
     final now = DateTime.utc(2026, 7, 20, 9, 30);
     final repository = FakeInventoryRepository(delay: Duration.zero);
     final gateway = _ControlledInventorySubmissionGateway();
-    final container = _container(repository, gateway: gateway, clock: Clock.fixed(now));
+    final container = _container(
+      repository,
+      gateway: gateway,
+      operationIdFactory: () => 'operation-submission',
+      clock: Clock.fixed(now),
+    );
     addTearDown(container.dispose);
     final provider = inventoryViewModelProvider(const FlowInstanceId('flow-3'));
     final subscription = container.listen(provider, (_, _) {});
@@ -157,8 +162,8 @@ void main() {
     final state = container.read(provider);
     expect(state.phase, InventoryPhase.completed);
     expect(state.receipt?.submissionId, 'submission-1');
-    expect(gateway.commands.single.idempotencyKey, 'operation-flow-3');
-    expect(gateway.commands.single.request.operationId, 'operation-flow-3');
+    expect(gateway.commands.single.idempotencyKey, 'operation-submission');
+    expect(gateway.commands.single.request.operationId, 'operation-submission');
     expect(gateway.commands.single.request.shelfId, 'shelf-a-01');
     expect(gateway.commands.single.createdAt, now);
     expect(gateway.commands.single.request.lines.map((line) => (line.productId, line.expectedVersion, line.quantity)), [
@@ -255,7 +260,7 @@ void main() {
       final container = _container(
         FakeInventoryRepository(delay: Duration.zero),
         gateway: gateway,
-        operationIdFactory: (_) => 'operation-${++generatedOperationIds}',
+        operationIdFactory: () => 'operation-${++generatedOperationIds}',
       );
       addTearDown(container.dispose);
       final provider = inventoryViewModelProvider(FlowInstanceId('flow-retry-${failureKind.name}'));
@@ -288,7 +293,7 @@ void main() {
     final container = _container(
       FakeInventoryRepository(delay: Duration.zero),
       gateway: gateway,
-      operationIdFactory: (_) => 'operation-${++generatedOperationIds}',
+      operationIdFactory: () => 'operation-${++generatedOperationIds}',
     );
     addTearDown(container.dispose);
     final provider = inventoryViewModelProvider(const FlowInstanceId('flow-edited-retry'));
@@ -321,7 +326,7 @@ void main() {
     final container = _container(
       FakeInventoryRepository(delay: Duration.zero),
       gateway: gateway,
-      operationIdFactory: (_) => 'operation-${++generatedOperationIds}',
+      operationIdFactory: () => 'operation-${++generatedOperationIds}',
     );
     addTearDown(container.dispose);
     final provider = inventoryViewModelProvider(const FlowInstanceId('flow-definitive-retry'));
@@ -352,9 +357,7 @@ ProviderContainer _container(
 }) => ProviderContainer(
   overrides: [
     inventoryRepositoryProvider.overrideWithValue(repository),
-    inventoryOperationIdFactoryProvider.overrideWithValue(
-      operationIdFactory ?? (flowId) => 'operation-${flowId.value}',
-    ),
+    inventoryOperationIdFactoryProvider.overrideWithValue(operationIdFactory ?? () => 'operation-default'),
     if (clock != null) appClockProvider.overrideWithValue(clock),
     inventorySubmissionContextProvider.overrideWithValue(
       const InventorySubmissionContext(

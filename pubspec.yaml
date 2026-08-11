@@ -27,9 +27,6 @@ dependencies:
   dio: ^5.10.0
   drift: ^2.34.2
   drift_flutter: ^0.3.1
-  firebase_core: ^4.12.1
-  firebase_crashlytics: ^5.2.6
-  firebase_remote_config: ^6.5.5
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -41,17 +38,12 @@ dependencies:
   image_recognition:
     path: packages/image_recognition
   intl: ^0.20.2
-  json_annotation: ^4.12.0
   marionette_flutter: ^0.6.0
-  package_info_plus: ^10.2.1
   path_provider: ^2.1.6
-  pub_semver: ^2.2.0
   riverpod_annotation: ^4.0.3
-  shared_preferences: ^2.5.5
   talker: ^5.1.19
   talker_dio_logger: ^5.1.19
   talker_riverpod_logger: ^5.1.19
-  url_launcher: ^6.3.2
   uuid: ^4.6.0
 
 dev_dependencies:
@@ -68,7 +60,6 @@ dev_dependencies:
   patrol: ^4.7.1
   riverpod_generator: ^4.0.4
   freezed: ^3.2.5
-  json_serializable: ^6.13.0
 
 flutter:
   generate: true

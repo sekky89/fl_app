@@ -18,12 +18,7 @@ final outboxSessionSyncServiceProvider = OutboxSessionSyncServiceFamily._();
 /// user. It intentionally has no default persistent database binding.
 
 final class OutboxSessionSyncServiceProvider
-    extends
-        $FunctionalProvider<
-          OutboxSessionSyncService,
-          OutboxSessionSyncService,
-          OutboxSessionSyncService
-        >
+    extends $FunctionalProvider<OutboxSessionSyncService, OutboxSessionSyncService, OutboxSessionSyncService>
     with $Provider<OutboxSessionSyncService> {
   /// Must be overridden by the application composition root for a logged-in
   /// user. It intentionally has no default persistent database binding.
@@ -50,9 +45,7 @@ final class OutboxSessionSyncServiceProvider
 
   @$internal
   @override
-  $ProviderElement<OutboxSessionSyncService> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<OutboxSessionSyncService> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   OutboxSessionSyncService create(Ref ref) {
@@ -62,16 +55,12 @@ final class OutboxSessionSyncServiceProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxSessionSyncService value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxSessionSyncService>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxSessionSyncService>(value));
   }
 
   @override
   bool operator ==(Object other) {
-    return other is OutboxSessionSyncServiceProvider &&
-        other.argument == argument;
+    return other is OutboxSessionSyncServiceProvider && other.argument == argument;
   }
 
   @override
@@ -80,8 +69,7 @@ final class OutboxSessionSyncServiceProvider
   }
 }
 
-String _$outboxSessionSyncServiceHash() =>
-    r'55d152835ecd545b83e18033a65d0c53678eca20';
+String _$outboxSessionSyncServiceHash() => r'55d152835ecd545b83e18033a65d0c53678eca20';
 
 /// Must be overridden by the application composition root for a logged-in
 /// user. It intentionally has no default persistent database binding.
@@ -114,8 +102,7 @@ final outboxSessionSyncViewModelProvider = OutboxSessionSyncViewModelFamily._();
 
 /// Owns synchronization for exactly one authenticated login session.
 final class OutboxSessionSyncViewModelProvider
-    extends
-        $NotifierProvider<OutboxSessionSyncViewModel, OutboxSessionSyncState> {
+    extends $NotifierProvider<OutboxSessionSyncViewModel, OutboxSessionSyncState> {
   /// Owns synchronization for exactly one authenticated login session.
   OutboxSessionSyncViewModelProvider._({
     required OutboxSessionSyncViewModelFamily super.from,
@@ -144,16 +131,12 @@ final class OutboxSessionSyncViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxSessionSyncState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxSessionSyncState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxSessionSyncState>(value));
   }
 
   @override
   bool operator ==(Object other) {
-    return other is OutboxSessionSyncViewModelProvider &&
-        other.argument == argument;
+    return other is OutboxSessionSyncViewModelProvider && other.argument == argument;
   }
 
   @override
@@ -162,8 +145,7 @@ final class OutboxSessionSyncViewModelProvider
   }
 }
 
-String _$outboxSessionSyncViewModelHash() =>
-    r'cd3e9f048d28350f18abc3a9e1f58daa3152d5d1';
+String _$outboxSessionSyncViewModelHash() => r'cd3e9f048d28350f18abc3a9e1f58daa3152d5d1';
 
 /// Owns synchronization for exactly one authenticated login session.
 
@@ -196,8 +178,7 @@ final class OutboxSessionSyncViewModelFamily extends $Family
 
 /// Owns synchronization for exactly one authenticated login session.
 
-abstract class _$OutboxSessionSyncViewModel
-    extends $Notifier<OutboxSessionSyncState> {
+abstract class _$OutboxSessionSyncViewModel extends $Notifier<OutboxSessionSyncState> {
   late final _$args = ref.$arg as String;
   String get userId => _$args;
 
@@ -205,8 +186,7 @@ abstract class _$OutboxSessionSyncViewModel
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<OutboxSessionSyncState, OutboxSessionSyncState>;
+    final ref = this.ref as $Ref<OutboxSessionSyncState, OutboxSessionSyncState>;
     final element =
         ref.element
             as $ClassProviderElement<

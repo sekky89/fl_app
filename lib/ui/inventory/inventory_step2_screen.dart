@@ -213,7 +213,6 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
       context: context,
       automationId: InventoryAutomationIds.scanSheet,
       isScrollControlled: true,
-      useSafeArea: true,
       builder: (_) => InventoryScanSheet(flowInstanceId: widget.flowInstanceId, productCode: line.product.code),
     );
   }

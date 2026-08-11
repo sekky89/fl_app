@@ -214,7 +214,7 @@ return $default(_that.activeDataProfile,_that.pendingDataProfile,_that.activeSen
 
 class _ValidationProbeConfig extends ValidationProbeConfig {
   const _ValidationProbeConfig({this.activeDataProfile = InventoryDataProfile.small, this.pendingDataProfile = InventoryDataProfile.small, this.activeSendOutcome = SendOutcomeFixture.onlineSuccess, this.pendingSendOutcome = SendOutcomeFixture.onlineSuccess, this.activeDataSource = InventoryDataSource.fixture, this.pendingDataSource = InventoryDataSource.fixture, this.activeApiBaseUrl = 'http://127.0.0.1:8080', this.pendingApiBaseUrl = 'http://127.0.0.1:8080'}): super._();
-  
+
 
 @override@JsonKey() final  InventoryDataProfile activeDataProfile;
 @override@JsonKey() final  InventoryDataProfile pendingDataProfile;

@@ -108,11 +108,11 @@ abstract class InventoryState with _$InventoryState implements TypedFormState {
   }
 }
 
-typedef InventoryOperationIdFactory = String Function(FlowInstanceId flowId);
+typedef InventoryOperationIdFactory = String Function();
 
 @Riverpod(keepAlive: true)
 InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
-    (_) => const Uuid().v4();
+    () => const Uuid().v4();
 
 @riverpod
 final class InventoryViewModel extends _$InventoryViewModel {
@@ -362,7 +362,7 @@ final class InventoryViewModel extends _$InventoryViewModel {
   }
 
   InventorySubmissionCommand _createSubmissionCommand() {
-    final operationId = ref.read(inventoryOperationIdFactoryProvider)(flowId);
+    final operationId = ref.read(inventoryOperationIdFactoryProvider)();
     final context = ref.read(inventorySubmissionContextProvider);
     return InventorySubmissionCommand(
       request: InventorySubmissionRequest(

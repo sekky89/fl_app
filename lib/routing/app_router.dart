@@ -5,7 +5,7 @@ import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
-import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
 import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
 import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
@@ -121,9 +121,25 @@ class _BusinessFlowHost extends ConsumerStatefulWidget {
 }
 
 class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
+  late final WorkflowScopeLifecycleObserver _lifecycleObserver;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleObserver = ref.read(workflowScopeLifecycleObserverProvider);
+  }
+
+  @override
+  void dispose() {
+    final flowInstanceId = widget.flowInstanceId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _lifecycleObserver.didDispose(FlowScopeDisposed(flowInstanceId));
+    });
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    ref.watch(businessFlowViewModelProvider(widget.flowInstanceId));
     return widget.child;
   }
 }

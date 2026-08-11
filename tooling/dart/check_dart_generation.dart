@@ -38,9 +38,6 @@ Future<void> main(List<String> arguments) async {
     ], mode: ProcessStartMode.inheritStdio);
     final formatExitCode = await formatProcess.exitCode;
     if (formatExitCode != 0) exit(formatExitCode);
-    for (final path in generatedPaths) {
-      _normalizeTrailingWhitespace(File(path));
-    }
   }
 
   if (!checkOnly) {
@@ -81,9 +78,3 @@ Iterable<File> _generatedFiles(List<Directory> packages) sync* {
 }
 
 bool _isGenerated(String path) => path.endsWith('.g.dart') || path.endsWith('.freezed.dart');
-
-void _normalizeTrailingWhitespace(File file) {
-  final source = file.readAsStringSync();
-  final normalized = source.split('\n').map((line) => line.trimRight()).join('\n');
-  if (normalized != source) file.writeAsStringSync(normalized);
-}

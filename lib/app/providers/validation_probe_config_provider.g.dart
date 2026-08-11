@@ -12,17 +12,12 @@ part of 'validation_probe_config_provider.dart';
 /// the next login-session boundary.
 
 @ProviderFor(ValidationProbeConfigController)
-final validationProbeConfigControllerProvider =
-    ValidationProbeConfigControllerProvider._();
+final validationProbeConfigControllerProvider = ValidationProbeConfigControllerProvider._();
 
 /// App-scoped probe configuration. Pending values become active atomically at
 /// the next login-session boundary.
 final class ValidationProbeConfigControllerProvider
-    extends
-        $NotifierProvider<
-          ValidationProbeConfigController,
-          ValidationProbeConfig
-        > {
+    extends $NotifierProvider<ValidationProbeConfigController, ValidationProbeConfig> {
   /// App-scoped probe configuration. Pending values become active atomically at
   /// the next login-session boundary.
   ValidationProbeConfigControllerProvider._()
@@ -45,21 +40,16 @@ final class ValidationProbeConfigControllerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ValidationProbeConfig value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ValidationProbeConfig>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ValidationProbeConfig>(value));
   }
 }
 
-String _$validationProbeConfigControllerHash() =>
-    r'bb9204000c1c6cc9ed9673a485ba06d1c5d8bb1f';
+String _$validationProbeConfigControllerHash() => r'bb9204000c1c6cc9ed9673a485ba06d1c5d8bb1f';
 
 /// App-scoped probe configuration. Pending values become active atomically at
 /// the next login-session boundary.
 
-abstract class _$ValidationProbeConfigController
-    extends $Notifier<ValidationProbeConfig> {
+abstract class _$ValidationProbeConfigController extends $Notifier<ValidationProbeConfig> {
   ValidationProbeConfig build();
   @$mustCallSuper
   @override

@@ -55,20 +55,15 @@ GoRoute buildRegisteredBusinessRoute(RouteDefinition definition) {
   return GoRoute(path: definition.path, name: dynamicRouteName(definition.routeId), builder: builder);
 }
 
-class _PageScopeHost extends ConsumerStatefulWidget {
+class _PageScopeHost extends ConsumerWidget {
   const _PageScopeHost({required this.pageInstanceId, required this.child});
 
   final PageInstanceId pageInstanceId;
   final Widget child;
 
   @override
-  ConsumerState<_PageScopeHost> createState() => _PageScopeHostState();
-}
-
-class _PageScopeHostState extends ConsumerState<_PageScopeHost> {
-  @override
-  Widget build(BuildContext context) {
-    ref.watch(workflowPageViewModelProvider(widget.pageInstanceId));
-    return widget.child;
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(workflowPageViewModelProvider(pageInstanceId));
+    return child;
   }
 }

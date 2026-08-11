@@ -18,6 +18,7 @@ class NavigationIntentExecutor extends StatelessWidget {
     required this.onConsumed,
     required this.logger,
     required this.child,
+    this.onBackResult,
     super.key,
   });
 
@@ -26,6 +27,7 @@ class NavigationIntentExecutor extends StatelessWidget {
   final ValueChanged<UiEffectId> onConsumed;
   final AppLogger logger;
   final Widget child;
+  final ValueChanged<bool>? onBackResult;
 
   @override
   Widget build(BuildContext context) => UiEffectListener<NavigationIntent>(
@@ -68,9 +70,11 @@ class NavigationIntentExecutor extends StatelessWidget {
               AppLogEvent.navigationBackRejected,
               context: AppLogContext(attributes: {'reason': 'no_back_stack'}),
             );
+            onBackResult?.call(false);
             return;
           }
           context.pop();
+          onBackResult?.call(true);
         case ResetToSessionRootNavigationIntent():
           const MenuRoute().go(context);
         case OpenDebugRouteNavigationIntent():
@@ -84,6 +88,7 @@ class NavigationIntentExecutor extends StatelessWidget {
           await context.push(intent.target.location);
       }
     } catch (error, stackTrace) {
+      if (intent is BackNavigationIntent) onBackResult?.call(false);
       final flowId = intent is OpenRouteNavigationIntent
           ? intent.pathParameters.where((value) => value.name == 'flowInstanceId').firstOrNull?.value
           : null;

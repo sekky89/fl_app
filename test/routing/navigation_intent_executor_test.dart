@@ -104,6 +104,34 @@ void main() {
     expect(find.text('root'), findsOneWidget);
     expect(consumed, [const UiEffectId('back-effect')]);
   });
+
+  testWidgets('rejected back intent reports failure while keeping the current screen', (tester) async {
+    final results = <bool>[];
+    final logger = _RecordingLogger();
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => NavigationIntentExecutor(
+            configuration: fixtureSessionConfiguration,
+            intent: const BackNavigationIntent(id: UiEffectId('rejected-back-effect')),
+            onConsumed: (_) {},
+            onBackResult: results.add,
+            logger: logger,
+            child: const Text('root'),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pump();
+
+    expect(find.text('root'), findsOneWidget);
+    expect(results, [false]);
+    expect(logger.warnings, [AppLogEvent.navigationBackRejected]);
+  });
 }
 
 final class _RecordingLogger implements AppLogger {

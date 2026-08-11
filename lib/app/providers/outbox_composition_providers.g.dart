@@ -13,12 +13,7 @@ part of 'outbox_composition_providers.dart';
 final outboxRepositoryHandleProvider = OutboxRepositoryHandleProvider._();
 
 final class OutboxRepositoryHandleProvider
-    extends
-        $FunctionalProvider<
-          OutboxRepositoryHandle,
-          OutboxRepositoryHandle,
-          OutboxRepositoryHandle
-        >
+    extends $FunctionalProvider<OutboxRepositoryHandle, OutboxRepositoryHandle, OutboxRepositoryHandle>
     with $Provider<OutboxRepositoryHandle> {
   OutboxRepositoryHandleProvider._()
     : super(
@@ -36,9 +31,7 @@ final class OutboxRepositoryHandleProvider
 
   @$internal
   @override
-  $ProviderElement<OutboxRepositoryHandle> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<OutboxRepositoryHandle> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   OutboxRepositoryHandle create(Ref ref) {
@@ -47,15 +40,11 @@ final class OutboxRepositoryHandleProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxRepositoryHandle value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxRepositoryHandle>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxRepositoryHandle>(value));
   }
 }
 
-String _$outboxRepositoryHandleHash() =>
-    r'f9968dbf449f37d5e0592b2ba35908a1aea9cee1';
+String _$outboxRepositoryHandleHash() => r'f9968dbf449f37d5e0592b2ba35908a1aea9cee1';
 
 /// Exposes the status capability of the platform-selected outbox without
 /// leaking Drift into Login-session UI.
@@ -67,12 +56,7 @@ final outboxStatusRepositoryProvider = OutboxStatusRepositoryProvider._();
 /// leaking Drift into Login-session UI.
 
 final class OutboxStatusRepositoryProvider
-    extends
-        $FunctionalProvider<
-          OutboxStatusRepository,
-          OutboxStatusRepository,
-          OutboxStatusRepository
-        >
+    extends $FunctionalProvider<OutboxStatusRepository, OutboxStatusRepository, OutboxStatusRepository>
     with $Provider<OutboxStatusRepository> {
   /// Exposes the status capability of the platform-selected outbox without
   /// leaking Drift into Login-session UI.
@@ -92,9 +76,7 @@ final class OutboxStatusRepositoryProvider
 
   @$internal
   @override
-  $ProviderElement<OutboxStatusRepository> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<OutboxStatusRepository> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   OutboxStatusRepository create(Ref ref) {
@@ -103,21 +85,16 @@ final class OutboxStatusRepositoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxStatusRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxStatusRepository>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxStatusRepository>(value));
   }
 }
 
-String _$outboxStatusRepositoryHash() =>
-    r'9afa26ca116f167ae2aab907a30d440c1fe98939';
+String _$outboxStatusRepositoryHash() => r'9afa26ca116f167ae2aab907a30d440c1fe98939';
 
 @ProviderFor(outboxSender)
 final outboxSenderProvider = OutboxSenderProvider._();
 
-final class OutboxSenderProvider
-    extends $FunctionalProvider<OutboxSender, OutboxSender, OutboxSender>
+final class OutboxSenderProvider extends $FunctionalProvider<OutboxSender, OutboxSender, OutboxSender>
     with $Provider<OutboxSender> {
   OutboxSenderProvider._()
     : super(
@@ -135,8 +112,7 @@ final class OutboxSenderProvider
 
   @$internal
   @override
-  $ProviderElement<OutboxSender> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<OutboxSender> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   OutboxSender create(Ref ref) {
@@ -145,10 +121,7 @@ final class OutboxSenderProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxSender value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxSender>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxSender>(value));
   }
 }
 
@@ -158,12 +131,7 @@ String _$outboxSenderHash() => r'a5e17304d347a025999b25a6275a9d560d8eb3f4';
 final outboxRetryPoliciesProvider = OutboxRetryPoliciesProvider._();
 
 final class OutboxRetryPoliciesProvider
-    extends
-        $FunctionalProvider<
-          OutboxRetryPolicyRegistry,
-          OutboxRetryPolicyRegistry,
-          OutboxRetryPolicyRegistry
-        >
+    extends $FunctionalProvider<OutboxRetryPolicyRegistry, OutboxRetryPolicyRegistry, OutboxRetryPolicyRegistry>
     with $Provider<OutboxRetryPolicyRegistry> {
   OutboxRetryPoliciesProvider._()
     : super(
@@ -181,9 +149,7 @@ final class OutboxRetryPoliciesProvider
 
   @$internal
   @override
-  $ProviderElement<OutboxRetryPolicyRegistry> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<OutboxRetryPolicyRegistry> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   OutboxRetryPolicyRegistry create(Ref ref) {
@@ -192,12 +158,8 @@ final class OutboxRetryPoliciesProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxRetryPolicyRegistry value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxRetryPolicyRegistry>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxRetryPolicyRegistry>(value));
   }
 }
 
-String _$outboxRetryPoliciesHash() =>
-    r'e1c80f7a63963d3c575a9f771c275d412c702b86';
+String _$outboxRetryPoliciesHash() => r'e1c80f7a63963d3c575a9f771c275d412c702b86';

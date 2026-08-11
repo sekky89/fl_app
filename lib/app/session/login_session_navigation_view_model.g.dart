@@ -10,12 +10,10 @@ part of 'login_session_navigation_view_model.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(LoginSessionNavigationViewModel)
-final loginSessionNavigationViewModelProvider =
-    LoginSessionNavigationViewModelFamily._();
+final loginSessionNavigationViewModelProvider = LoginSessionNavigationViewModelFamily._();
 
 final class LoginSessionNavigationViewModelProvider
-    extends
-        $NotifierProvider<LoginSessionNavigationViewModel, NavigationIntent?> {
+    extends $NotifierProvider<LoginSessionNavigationViewModel, NavigationIntent?> {
   LoginSessionNavigationViewModelProvider._({
     required LoginSessionNavigationViewModelFamily super.from,
     required LoginSessionId super.argument,
@@ -43,16 +41,12 @@ final class LoginSessionNavigationViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(NavigationIntent? value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<NavigationIntent?>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<NavigationIntent?>(value));
   }
 
   @override
   bool operator ==(Object other) {
-    return other is LoginSessionNavigationViewModelProvider &&
-        other.argument == argument;
+    return other is LoginSessionNavigationViewModelProvider && other.argument == argument;
   }
 
   @override
@@ -61,8 +55,7 @@ final class LoginSessionNavigationViewModelProvider
   }
 }
 
-String _$loginSessionNavigationViewModelHash() =>
-    r'49fff4ac0c17505198b9ef423ec06ac56f750519';
+String _$loginSessionNavigationViewModelHash() => r'49fff4ac0c17505198b9ef423ec06ac56f750519';
 
 final class LoginSessionNavigationViewModelFamily extends $Family
     with
@@ -83,17 +76,13 @@ final class LoginSessionNavigationViewModelFamily extends $Family
       );
 
   LoginSessionNavigationViewModelProvider call(LoginSessionId sessionId) =>
-      LoginSessionNavigationViewModelProvider._(
-        argument: sessionId,
-        from: this,
-      );
+      LoginSessionNavigationViewModelProvider._(argument: sessionId, from: this);
 
   @override
   String toString() => r'loginSessionNavigationViewModelProvider';
 }
 
-abstract class _$LoginSessionNavigationViewModel
-    extends $Notifier<NavigationIntent?> {
+abstract class _$LoginSessionNavigationViewModel extends $Notifier<NavigationIntent?> {
   late final _$args = ref.$arg as LoginSessionId;
   LoginSessionId get sessionId => _$args;
 

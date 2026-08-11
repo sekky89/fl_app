@@ -40,8 +40,8 @@ typedef BusinessFlowTermination = void Function(FlowInstanceId flowInstanceId);
 
 @Riverpod(keepAlive: true)
 BusinessFlowTermination businessFlowTermination(Ref ref) => (flowInstanceId) {
-  // Page and flow providers are owned by route hosts and auto-dispose when
-  // those hosts leave the tree. Only feature state without a direct host is
-  // explicitly discarded here.
+  // Page providers auto-dispose with their route listeners. Flow feature state
+  // without a direct host is discarded after flow-exit navigation settles.
+  if (!ref.mounted) return;
   ref.invalidate(inventoryViewModelProvider(flowInstanceId));
 };

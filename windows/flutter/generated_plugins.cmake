@@ -5,8 +5,6 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   auth0_flutter
   connectivity_plus
-  firebase_core
-  firebase_remote_config
   url_launcher_windows
 )
 

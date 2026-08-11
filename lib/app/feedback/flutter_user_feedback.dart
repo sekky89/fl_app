@@ -39,7 +39,7 @@ final class SoLoudAudioFeedbackService implements AudioFeedbackService {
           androidWillPauseWhenDucked: false,
         ),
       );
-      await _player.init(automaticCleanup: false, bufferSize: 512, lowLatency: true);
+      await _player.init();
       for (final cue in AudioFeedbackCue.values) {
         _sources[cue] = await _player.loadMem('generated-feedback-${cue.name}.wav', buildFeedbackTone(cue));
       }
@@ -87,7 +87,6 @@ final class FlutterHapticFeedbackService implements HapticFeedbackService {
 
   @override
   Future<void> perform(HapticFeedbackCue cue) async {
-    if (kIsWeb) return;
     await switch (cue) {
       HapticFeedbackCue.selection => HapticFeedback.selectionClick(),
       HapticFeedbackCue.scanAccepted => HapticFeedback.mediumImpact(),

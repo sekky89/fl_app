@@ -21,8 +21,7 @@ final appClockProvider = AppClockProvider._();
 /// Production uses the system clock. Tests and deterministic harnesses replace
 /// this provider instead of depending on the process wall clock.
 
-final class AppClockProvider extends $FunctionalProvider<Clock, Clock, Clock>
-    with $Provider<Clock> {
+final class AppClockProvider extends $FunctionalProvider<Clock, Clock, Clock> with $Provider<Clock> {
   /// App-owned wall-clock boundary.
   ///
   /// Production uses the system clock. Tests and deterministic harnesses replace
@@ -43,8 +42,7 @@ final class AppClockProvider extends $FunctionalProvider<Clock, Clock, Clock>
 
   @$internal
   @override
-  $ProviderElement<Clock> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<Clock> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   Clock create(Ref ref) {
@@ -53,10 +51,7 @@ final class AppClockProvider extends $FunctionalProvider<Clock, Clock, Clock>
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Clock value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<Clock>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Clock>(value));
   }
 }
 

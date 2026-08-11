@@ -22,12 +22,7 @@ final inventoryRepositoryProvider = InventoryRepositoryProvider._();
 /// selection and concrete construction stay at the application boundary.
 
 final class InventoryRepositoryProvider
-    extends
-        $FunctionalProvider<
-          InventoryRepository,
-          InventoryRepository,
-          InventoryRepository
-        >
+    extends $FunctionalProvider<InventoryRepository, InventoryRepository, InventoryRepository>
     with $Provider<InventoryRepository> {
   /// Composition root for the inventory repository implementation.
   ///
@@ -49,9 +44,7 @@ final class InventoryRepositoryProvider
 
   @$internal
   @override
-  $ProviderElement<InventoryRepository> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<InventoryRepository> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   InventoryRepository create(Ref ref) {
@@ -60,12 +53,8 @@ final class InventoryRepositoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<InventoryRepository>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventoryRepository>(value));
   }
 }
 
-String _$inventoryRepositoryHash() =>
-    r'7d0ad9ffcb710b8da3dc911c383703dd91cc7f1f';
+String _$inventoryRepositoryHash() => r'7d0ad9ffcb710b8da3dc911c383703dd91cc7f1f';

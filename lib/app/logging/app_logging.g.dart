@@ -12,9 +12,7 @@ part of 'app_logging.dart';
 @ProviderFor(appLogger)
 final appLoggerProvider = AppLoggerProvider._();
 
-final class AppLoggerProvider
-    extends $FunctionalProvider<AppLogger, AppLogger, AppLogger>
-    with $Provider<AppLogger> {
+final class AppLoggerProvider extends $FunctionalProvider<AppLogger, AppLogger, AppLogger> with $Provider<AppLogger> {
   AppLoggerProvider._()
     : super(
         from: null,
@@ -31,8 +29,7 @@ final class AppLoggerProvider
 
   @$internal
   @override
-  $ProviderElement<AppLogger> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<AppLogger> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   AppLogger create(Ref ref) {
@@ -41,10 +38,7 @@ final class AppLoggerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AppLogger value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<AppLogger>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AppLogger>(value));
   }
 }
 
@@ -54,12 +48,7 @@ String _$appLoggerHash() => r'd4d0d7fea50cdc0022e269b86c3fb83edb6ddbfa';
 final navigatorObserversProvider = NavigatorObserversProvider._();
 
 final class NavigatorObserversProvider
-    extends
-        $FunctionalProvider<
-          List<NavigatorObserver>,
-          List<NavigatorObserver>,
-          List<NavigatorObserver>
-        >
+    extends $FunctionalProvider<List<NavigatorObserver>, List<NavigatorObserver>, List<NavigatorObserver>>
     with $Provider<List<NavigatorObserver>> {
   NavigatorObserversProvider._()
     : super(
@@ -77,9 +66,7 @@ final class NavigatorObserversProvider
 
   @$internal
   @override
-  $ProviderElement<List<NavigatorObserver>> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<List<NavigatorObserver>> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   List<NavigatorObserver> create(Ref ref) {
@@ -88,26 +75,17 @@ final class NavigatorObserversProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(List<NavigatorObserver> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<NavigatorObserver>>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<List<NavigatorObserver>>(value));
   }
 }
 
-String _$navigatorObserversHash() =>
-    r'39a041e01cb553cd60a999d06dfe541e7ae562cb';
+String _$navigatorObserversHash() => r'39a041e01cb553cd60a999d06dfe541e7ae562cb';
 
 @ProviderFor(developmentDioDiagnostics)
 final developmentDioDiagnosticsProvider = DevelopmentDioDiagnosticsProvider._();
 
 final class DevelopmentDioDiagnosticsProvider
-    extends
-        $FunctionalProvider<
-          DevelopmentDioDiagnostics?,
-          DevelopmentDioDiagnostics?,
-          DevelopmentDioDiagnostics?
-        >
+    extends $FunctionalProvider<DevelopmentDioDiagnostics?, DevelopmentDioDiagnostics?, DevelopmentDioDiagnostics?>
     with $Provider<DevelopmentDioDiagnostics?> {
   DevelopmentDioDiagnosticsProvider._()
     : super(
@@ -125,9 +103,7 @@ final class DevelopmentDioDiagnosticsProvider
 
   @$internal
   @override
-  $ProviderElement<DevelopmentDioDiagnostics?> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<DevelopmentDioDiagnostics?> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   DevelopmentDioDiagnostics? create(Ref ref) {
@@ -136,26 +112,17 @@ final class DevelopmentDioDiagnosticsProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(DevelopmentDioDiagnostics? value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<DevelopmentDioDiagnostics?>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<DevelopmentDioDiagnostics?>(value));
   }
 }
 
-String _$developmentDioDiagnosticsHash() =>
-    r'13a071b7bbf39fa2ec51d8481ccc5a74950d0fde';
+String _$developmentDioDiagnosticsHash() => r'13a071b7bbf39fa2ec51d8481ccc5a74950d0fde';
 
 @ProviderFor(appPerformanceLogger)
 final appPerformanceLoggerProvider = AppPerformanceLoggerProvider._();
 
 final class AppPerformanceLoggerProvider
-    extends
-        $FunctionalProvider<
-          AppPerformanceLogger,
-          AppPerformanceLogger,
-          AppPerformanceLogger
-        >
+    extends $FunctionalProvider<AppPerformanceLogger, AppPerformanceLogger, AppPerformanceLogger>
     with $Provider<AppPerformanceLogger> {
   AppPerformanceLoggerProvider._()
     : super(
@@ -173,9 +140,7 @@ final class AppPerformanceLoggerProvider
 
   @$internal
   @override
-  $ProviderElement<AppPerformanceLogger> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<AppPerformanceLogger> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   AppPerformanceLogger create(Ref ref) {
@@ -184,12 +149,8 @@ final class AppPerformanceLoggerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AppPerformanceLogger value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<AppPerformanceLogger>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AppPerformanceLogger>(value));
   }
 }
 
-String _$appPerformanceLoggerHash() =>
-    r'0f0a8e07edae567dd3c3e7153bedc4e0a3f04219';
+String _$appPerformanceLoggerHash() => r'0f0a8e07edae567dd3c3e7153bedc4e0a3f04219';

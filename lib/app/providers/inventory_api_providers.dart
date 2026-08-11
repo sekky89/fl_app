@@ -3,7 +3,7 @@ import 'package:fl_app/app/providers/app_locale_provider.dart';
 import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
-import 'package:fl_app/data/api/measured_api_client.dart';
+import 'package:fl_app/data/api/api_client_factory.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/api_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
@@ -21,10 +21,9 @@ ApiClient? inventoryApiClient(Ref ref) {
   final source = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeDataSource));
   if (source == InventoryDataSource.fixture) return null;
   final baseUrl = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeApiBaseUrl));
-  final client = MeasuredApiClientFactory(
+  final client = ApiClientFactory(
     diagnostics: ref.watch(developmentDioDiagnosticsProvider),
     logger: ref.watch(appLoggerProvider),
-    performanceLogger: ref.watch(appPerformanceLoggerProvider),
   ).create(baseUrl);
   ref.onDispose(() => client.dio.close(force: true));
   return client;

@@ -13,17 +13,11 @@ class DevelopmentDioDiagnostics {
       _logger = TalkerDioLogger(
         talker: talker,
         settings: const TalkerDioLoggerSettings(
-          printRequestData: true,
           printRequestHeaders: true,
           printRequestExtra: true,
-          printResponseData: true,
           printResponseHeaders: true,
-          printResponseMessage: true,
           printResponseRedirects: true,
           printResponseTime: true,
-          printErrorData: true,
-          printErrorHeaders: true,
-          printErrorMessage: true,
         ),
       );
 

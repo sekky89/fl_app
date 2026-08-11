@@ -4,11 +4,13 @@ import 'package:flutter/foundation.dart';
 
 typedef UserFeedbackServices = ({AudioFeedbackService audio, HapticFeedbackService haptic});
 
-/// Creates the shell-owned feedback services while keeping Web an explicitly
-/// unsupported no-op target. [web] is injectable so the platform choice is a
-/// unit-testable contract rather than an implicit branch in `main`.
-UserFeedbackServices createUserFeedbackServices({bool web = kIsWeb}) {
-  if (web) {
+/// Creates native feedback only on the supported mobile targets.
+///
+/// [web] and [platform] are injectable so the platform choice remains a
+/// unit-testable composition contract.
+UserFeedbackServices createUserFeedbackServices({bool web = kIsWeb, TargetPlatform? platform}) {
+  final targetPlatform = platform ?? defaultTargetPlatform;
+  if (web || (targetPlatform != TargetPlatform.android && targetPlatform != TargetPlatform.iOS)) {
     return (audio: const NoOpAudioFeedbackService(), haptic: const NoOpHapticFeedbackService());
   }
   return (

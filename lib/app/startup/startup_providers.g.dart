@@ -12,19 +12,13 @@ part of 'startup_providers.dart';
 /// bootstrap overrides this with the flavor-aware platform loader.
 
 @ProviderFor(startupConfigurationLoader)
-final startupConfigurationLoaderProvider =
-    StartupConfigurationLoaderProvider._();
+final startupConfigurationLoaderProvider = StartupConfigurationLoaderProvider._();
 
 /// Safe local default for widget tests and development hosts. Application
 /// bootstrap overrides this with the flavor-aware platform loader.
 
 final class StartupConfigurationLoaderProvider
-    extends
-        $FunctionalProvider<
-          StartupConfigurationLoader,
-          StartupConfigurationLoader,
-          StartupConfigurationLoader
-        >
+    extends $FunctionalProvider<StartupConfigurationLoader, StartupConfigurationLoader, StartupConfigurationLoader>
     with $Provider<StartupConfigurationLoader> {
   /// Safe local default for widget tests and development hosts. Application
   /// bootstrap overrides this with the flavor-aware platform loader.
@@ -44,9 +38,7 @@ final class StartupConfigurationLoaderProvider
 
   @$internal
   @override
-  $ProviderElement<StartupConfigurationLoader> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<StartupConfigurationLoader> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   StartupConfigurationLoader create(Ref ref) {
@@ -55,15 +47,11 @@ final class StartupConfigurationLoaderProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StartupConfigurationLoader value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StartupConfigurationLoader>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StartupConfigurationLoader>(value));
   }
 }
 
-String _$startupConfigurationLoaderHash() =>
-    r'8ceba9d470cd2b9eb060fb7bc491a09907388870';
+String _$startupConfigurationLoaderHash() => r'8ceba9d470cd2b9eb060fb7bc491a09907388870';
 
 /// Persistent mobile storage verification is supplied by bootstrap. Web and
 /// isolated widget tests intentionally use this no-op implementation.
@@ -75,12 +63,7 @@ final startupOutboxInitializerProvider = StartupOutboxInitializerProvider._();
 /// isolated widget tests intentionally use this no-op implementation.
 
 final class StartupOutboxInitializerProvider
-    extends
-        $FunctionalProvider<
-          StartupOutboxInitializer,
-          StartupOutboxInitializer,
-          StartupOutboxInitializer
-        >
+    extends $FunctionalProvider<StartupOutboxInitializer, StartupOutboxInitializer, StartupOutboxInitializer>
     with $Provider<StartupOutboxInitializer> {
   /// Persistent mobile storage verification is supplied by bootstrap. Web and
   /// isolated widget tests intentionally use this no-op implementation.
@@ -100,9 +83,7 @@ final class StartupOutboxInitializerProvider
 
   @$internal
   @override
-  $ProviderElement<StartupOutboxInitializer> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<StartupOutboxInitializer> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   StartupOutboxInitializer create(Ref ref) {
@@ -111,31 +92,21 @@ final class StartupOutboxInitializerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StartupOutboxInitializer value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StartupOutboxInitializer>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StartupOutboxInitializer>(value));
   }
 }
 
-String _$startupOutboxInitializerHash() =>
-    r'9f7136516e09f2877017baa9626b1abbfff853a0';
+String _$startupOutboxInitializerHash() => r'9f7136516e09f2877017baa9626b1abbfff853a0';
 
 /// Auth0 composition can replace this boundary without changing startup state.
 
 @ProviderFor(startupAuthenticationService)
-final startupAuthenticationServiceProvider =
-    StartupAuthenticationServiceProvider._();
+final startupAuthenticationServiceProvider = StartupAuthenticationServiceProvider._();
 
 /// Auth0 composition can replace this boundary without changing startup state.
 
 final class StartupAuthenticationServiceProvider
-    extends
-        $FunctionalProvider<
-          AuthenticationService,
-          AuthenticationService,
-          AuthenticationService
-        >
+    extends $FunctionalProvider<AuthenticationService, AuthenticationService, AuthenticationService>
     with $Provider<AuthenticationService> {
   /// Auth0 composition can replace this boundary without changing startup state.
   StartupAuthenticationServiceProvider._()
@@ -154,9 +125,7 @@ final class StartupAuthenticationServiceProvider
 
   @$internal
   @override
-  $ProviderElement<AuthenticationService> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<AuthenticationService> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   AuthenticationService create(Ref ref) {
@@ -165,33 +134,24 @@ final class StartupAuthenticationServiceProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AuthenticationService value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<AuthenticationService>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AuthenticationService>(value));
   }
 }
 
-String _$startupAuthenticationServiceHash() =>
-    r'4220febdefd5ae28dc75d784d457085dce10480a';
+String _$startupAuthenticationServiceHash() => r'4220febdefd5ae28dc75d784d457085dce10480a';
 
 /// Required native SDK initialization is supplied by bootstrap. Tests can
 /// inject deterministic completion and failure behavior.
 
 @ProviderFor(startupRequiredSdkInitializer)
-final startupRequiredSdkInitializerProvider =
-    StartupRequiredSdkInitializerProvider._();
+final startupRequiredSdkInitializerProvider = StartupRequiredSdkInitializerProvider._();
 
 /// Required native SDK initialization is supplied by bootstrap. Tests can
 /// inject deterministic completion and failure behavior.
 
 final class StartupRequiredSdkInitializerProvider
     extends
-        $FunctionalProvider<
-          StartupRequiredSdkInitializer,
-          StartupRequiredSdkInitializer,
-          StartupRequiredSdkInitializer
-        >
+        $FunctionalProvider<StartupRequiredSdkInitializer, StartupRequiredSdkInitializer, StartupRequiredSdkInitializer>
     with $Provider<StartupRequiredSdkInitializer> {
   /// Required native SDK initialization is supplied by bootstrap. Tests can
   /// inject deterministic completion and failure behavior.
@@ -211,9 +171,7 @@ final class StartupRequiredSdkInitializerProvider
 
   @$internal
   @override
-  $ProviderElement<StartupRequiredSdkInitializer> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<StartupRequiredSdkInitializer> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   StartupRequiredSdkInitializer create(Ref ref) {
@@ -222,14 +180,8 @@ final class StartupRequiredSdkInitializerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StartupRequiredSdkInitializer value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StartupRequiredSdkInitializer>(
-        value,
-      ),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StartupRequiredSdkInitializer>(value));
   }
 }
 
-String _$startupRequiredSdkInitializerHash() =>
-    r'ece1070c1d48f91cbae749f25ea8281fe0fa14be';
+String _$startupRequiredSdkInitializerHash() => r'ece1070c1d48f91cbae749f25ea8281fe0fa14be';

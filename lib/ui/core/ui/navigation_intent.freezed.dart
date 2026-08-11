@@ -208,7 +208,7 @@ return $default(_that.name,_that.value);case _:
 
 class _RouteParameter implements RouteParameter {
   const _RouteParameter({required this.name, required this.value}): assert(name != ''),assert(value != '');
-  
+
 
 @override final  String name;
 @override final  String value;
@@ -470,7 +470,7 @@ return $default(_that.id,_that.routeId,_that.pathParameters,_that.queryParameter
 
 class _OpenRouteNavigationIntent extends OpenRouteNavigationIntent {
    _OpenRouteNavigationIntent({required this.id, required this.routeId, final  List<RouteParameter> pathParameters = const [], final  List<RouteParameter> queryParameters = const []}): assert(routeId != ''),assert(_hasUniqueNames(pathParameters)),assert(_hasUniqueNames(queryParameters)),_pathParameters = pathParameters,_queryParameters = queryParameters,super._();
-  
+
 
 @override final  UiEffectId id;
 @override final  String routeId;
@@ -745,7 +745,7 @@ return $default(_that.id);case _:
 
 class _BackNavigationIntent extends BackNavigationIntent {
   const _BackNavigationIntent({required this.id}): super._();
-  
+
 
 @override final  UiEffectId id;
 
@@ -1002,7 +1002,7 @@ return $default(_that.id);case _:
 
 class _ResetToSessionRootNavigationIntent extends ResetToSessionRootNavigationIntent {
   const _ResetToSessionRootNavigationIntent({required this.id}): super._();
-  
+
 
 @override final  UiEffectId id;
 
@@ -1260,7 +1260,7 @@ return $default(_that.id,_that.target);case _:
 
 class _OpenDebugRouteNavigationIntent extends OpenDebugRouteNavigationIntent {
   const _OpenDebugRouteNavigationIntent({required this.id, required this.target}): super._();
-  
+
 
 @override final  UiEffectId id;
 @override final  DebugNavigationTarget target;

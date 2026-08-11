@@ -319,9 +319,9 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 - Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
 - Login session scopeはログイン成功後の`sessionId`をkeyとするprovider／Repository stateとしてcurrent user、権限、メニュー、ユーザー依存cache等を保持する。logout／認証期限切れ時は対応familyと依存cacheを明示的にinvalidateし、別ユーザーへ引き継がない。
-- Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとするauto-dispose familyで、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態を保持する。業務用`ShellRoute`のhostがflow中だけwatchし、メニューへ戻ってShellが外れた時にdisposeする。
+- Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose familyを作る。stateのない論理寿命を表すためだけのmarker providerは作らない。flow stateをhostから直接watchできない構成では、通常のflow exit navigationが確定した後に該当keyを明示的にinvalidateし、logout／認証期限切れではsession終了処理から破棄する。
 - Page scopeは各route pageの`pageInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。pageをpopして最後のlistenerが外れた時にdisposeする。
-- Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。route hostのwatchとkey付きproviderによって関係を明示する。
+- Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。stateがある場合はroute hostのwatchとkey付きprovider、またはflow exit navigationの確定後に実行する明示的なinvalidateによって関係を示す。
 - 子画面をpushしている間は親のPage scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のPage scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのPage scopeとTree scopeを破棄する。
 - `@riverpod`／code generationのauto-disposeをBusiness flow／Pageの短命な状態の既定とする。Business flow host等、必要な期間だけwatchを維持する所有者を明示し、偶発的なWidgetのwatch状態だけに業務stateの寿命を依存させない。
 - 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。

@@ -4,6 +4,7 @@ import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,12 +15,14 @@ import '../support/business_app_test_harness.dart';
 void main() {
   testWidgets('route pop disposes page scope before flow scope', (tester) async {
     final lifecycle = _RecordingLifecycleObserver();
+    final terminatedFlows = <FlowInstanceId>[];
     await pumpBusinessApp(
       tester,
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
         workflowScopeLifecycleObserverProvider.overrideWithValue(lifecycle),
+        businessFlowTerminationProvider.overrideWithValue(terminatedFlows.add),
       ],
     );
 
@@ -50,8 +53,10 @@ void main() {
 
     final flowInstanceId = pageDisposalsAfterCountPop.single.pageInstanceId.flowInstanceId;
     await tester.tap(find.byType(BackButton));
+    expect(terminatedFlows, isEmpty);
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(terminatedFlows, [flowInstanceId]);
 
     expect(
       lifecycle.disposals.whereType<PageScopeDisposed>().map((event) => event.pageInstanceId.value),

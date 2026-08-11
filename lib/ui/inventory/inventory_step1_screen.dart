@@ -9,7 +9,6 @@ import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
-import 'package:fl_app/routing/scopes/business_flow_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +27,7 @@ class InventoryStep1Screen extends ConsumerStatefulWidget {
 
 class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
   bool _allowExit = false;
+  BusinessFlowTermination? _terminateFlow;
 
   @override
   void initState() {
@@ -39,6 +39,16 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
         }
       }),
     );
+  }
+
+  @override
+  void dispose() {
+    final terminateFlow = _terminateFlow;
+    if (terminateFlow != null) {
+      final flowInstanceId = widget.flowInstanceId;
+      unawaited(Future<void>.microtask(() => terminateFlow(flowInstanceId)));
+    }
+    super.dispose();
   }
 
   @override
@@ -108,6 +118,7 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
       intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
       onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
       logger: ref.watch(appLoggerProvider),
+      onBackResult: _handleBackResult,
       child: PopScope(
         canPop: _allowExit,
         onPopInvokedWithResult: (didPop, _) {
@@ -128,17 +139,24 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
 
   Future<void> _exitFlow() async {
     if (_allowExit) return;
+    _terminateFlow = ref.read(businessFlowTerminationProvider);
     setState(() => _allowExit = true);
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'shelf-list');
     ref.read(workflowPageViewModelProvider(pageId).notifier).back();
-    ref.read(businessFlowTerminationProvider)(widget.flowInstanceId);
+  }
+
+  void _handleBackResult(bool didPop) {
+    if (didPop || !mounted) return;
+    setState(() {
+      _allowExit = false;
+      _terminateFlow = null;
+    });
   }
 
   Future<void> _selectShelf(String shelfId) async {
     final provider = inventoryViewModelProvider(widget.flowInstanceId);
     await ref.read(provider.notifier).selectShelf(shelfId);
     if (!mounted || ref.read(provider).phase != InventoryPhase.counting) return;
-    ref.read(businessFlowViewModelProvider(widget.flowInstanceId).notifier).selectItem(shelfId);
     final configuration = ref.read(sessionControllerProvider).configuration!;
     final workflow = configuration.workflows.singleWhere((value) => value.workflowId == widget.workflowId);
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'shelf-list');

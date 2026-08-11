@@ -208,7 +208,7 @@ return $default(_that.query,_that.selectedValues);case _:
 
 class _AppFilterState implements AppFilterState {
   const _AppFilterState({this.query = '', final  Set<String> selectedValues = const <String>{}}): _selectedValues = selectedValues;
-  
+
 
 @override@JsonKey() final  String query;
  final  Set<String> _selectedValues;

@@ -191,31 +191,14 @@ class AppLogging {
     : logger = TalkerAppLogger(talker),
       providerObserver = TalkerRiverpodObserver(
         talker: talker,
-        settings: const TalkerRiverpodLoggerSettings(
-          enabled: !kReleaseMode,
-          printProviderAdded: true,
-          printProviderUpdated: true,
-          printProviderDisposed: true,
-          printProviderFailed: true,
-          printStateFullData: true,
-          printFailFullData: true,
-        ),
+        settings: const TalkerRiverpodLoggerSettings(printProviderDisposed: true),
       ),
       routeObserver = SafeTalkerRouteObserver(talker),
       dioDiagnostics = DevelopmentDioDiagnostics(talker),
       performanceLogger = TalkerPerformanceLogger(talker);
 
   factory AppLogging.create() {
-    return AppLogging._(
-      Talker(
-        settings: TalkerSettings(
-          enabled: !kReleaseMode,
-          useConsoleLogs: !kReleaseMode,
-          useHistory: !kReleaseMode,
-          maxHistoryItems: 500,
-        ),
-      ),
-    );
+    return AppLogging._(Talker(settings: TalkerSettings(maxHistoryItems: 500)));
   }
 
   final Talker talker;

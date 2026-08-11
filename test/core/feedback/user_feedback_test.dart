@@ -1,6 +1,7 @@
 import 'package:fl_app/app/feedback/user_feedback.dart';
 import 'package:fl_app/app/feedback/flutter_user_feedback.dart';
 import 'package:fl_app/app/feedback/user_feedback_factory.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -27,6 +28,13 @@ void main() {
     await services.audio.play(AudioFeedbackCue.scanAccepted);
     await services.haptic.perform(HapticFeedbackCue.scanAccepted);
     await services.audio.dispose();
+  });
+
+  test('unsupported desktop selects no-op adapters without initializing native plugins', () {
+    final services = createUserFeedbackServices(web: false, platform: TargetPlatform.macOS);
+
+    expect(services.audio, isA<NoOpAudioFeedbackService>());
+    expect(services.haptic, isA<NoOpHapticFeedbackService>());
   });
 
   test('generated cues are valid, distinct mono PCM WAV files', () {

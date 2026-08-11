@@ -14,19 +14,16 @@ part of 'outbox_status_view_model.dart';
 final outboxStatusViewModelProvider = OutboxStatusViewModelFamily._();
 
 /// Page-scoped projection of one authenticated user's durable queue.
-final class OutboxStatusViewModelProvider
-    extends $NotifierProvider<OutboxStatusViewModel, OutboxStatusViewState> {
+final class OutboxStatusViewModelProvider extends $NotifierProvider<OutboxStatusViewModel, OutboxStatusViewState> {
   /// Page-scoped projection of one authenticated user's durable queue.
-  OutboxStatusViewModelProvider._({
-    required OutboxStatusViewModelFamily super.from,
-    required String super.argument,
-  }) : super(
-         retry: null,
-         name: r'outboxStatusViewModelProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  OutboxStatusViewModelProvider._({required OutboxStatusViewModelFamily super.from, required String super.argument})
+    : super(
+        retry: null,
+        name: r'outboxStatusViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$outboxStatusViewModelHash();
@@ -44,10 +41,7 @@ final class OutboxStatusViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxStatusViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxStatusViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxStatusViewState>(value));
   }
 
   @override
@@ -61,8 +55,7 @@ final class OutboxStatusViewModelProvider
   }
 }
 
-String _$outboxStatusViewModelHash() =>
-    r'f3e685912d3b4bf98bdf51123b6783204467b655';
+String _$outboxStatusViewModelHash() => r'f3e685912d3b4bf98bdf51123b6783204467b655';
 
 /// Page-scoped projection of one authenticated user's durable queue.
 
@@ -86,8 +79,7 @@ final class OutboxStatusViewModelFamily extends $Family
 
   /// Page-scoped projection of one authenticated user's durable queue.
 
-  OutboxStatusViewModelProvider call(String userId) =>
-      OutboxStatusViewModelProvider._(argument: userId, from: this);
+  OutboxStatusViewModelProvider call(String userId) => OutboxStatusViewModelProvider._(argument: userId, from: this);
 
   @override
   String toString() => r'outboxStatusViewModelProvider';
@@ -95,8 +87,7 @@ final class OutboxStatusViewModelFamily extends $Family
 
 /// Page-scoped projection of one authenticated user's durable queue.
 
-abstract class _$OutboxStatusViewModel
-    extends $Notifier<OutboxStatusViewState> {
+abstract class _$OutboxStatusViewModel extends $Notifier<OutboxStatusViewState> {
   late final _$args = ref.$arg as String;
   String get userId => _$args;
 

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WorkflowPageState {
 
- String get searchQuery; Set<String> get selectedItemIds; NavigationIntent? get navigationIntent;
+ NavigationIntent? get navigationIntent;
 /// Create a copy of WorkflowPageState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $WorkflowPageStateCopyWith<WorkflowPageState> get copyWith => _$WorkflowPageStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowPageState&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&const DeepCollectionEquality().equals(other.selectedItemIds, selectedItemIds)&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowPageState&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,searchQuery,const DeepCollectionEquality().hash(selectedItemIds),navigationIntent);
+int get hashCode => Object.hash(runtimeType,navigationIntent);
 
 @override
 String toString() {
-  return 'WorkflowPageState(searchQuery: $searchQuery, selectedItemIds: $selectedItemIds, navigationIntent: $navigationIntent)';
+  return 'WorkflowPageState(navigationIntent: $navigationIntent)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $WorkflowPageStateCopyWith<$Res>  {
   factory $WorkflowPageStateCopyWith(WorkflowPageState value, $Res Function(WorkflowPageState) _then) = _$WorkflowPageStateCopyWithImpl;
 @useResult
 $Res call({
- String searchQuery, Set<String> selectedItemIds, NavigationIntent? navigationIntent
+ NavigationIntent? navigationIntent
 });
 
 
@@ -62,11 +62,9 @@ class _$WorkflowPageStateCopyWithImpl<$Res>
 
 /// Create a copy of WorkflowPageState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? searchQuery = null,Object? selectedItemIds = null,Object? navigationIntent = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? navigationIntent = freezed,}) {
   return _then(_self.copyWith(
-searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,selectedItemIds: null == selectedItemIds ? _self.selectedItemIds : selectedItemIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,navigationIntent: freezed == navigationIntent ? _self.navigationIntent : navigationIntent // ignore: cast_nullable_to_non_nullable
+navigationIntent: freezed == navigationIntent ? _self.navigationIntent : navigationIntent // ignore: cast_nullable_to_non_nullable
 as NavigationIntent?,
   ));
 }
@@ -152,10 +150,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String searchQuery,  Set<String> selectedItemIds,  NavigationIntent? navigationIntent)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NavigationIntent? navigationIntent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WorkflowPageState() when $default != null:
-return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);case _:
+return $default(_that.navigationIntent);case _:
   return orElse();
 
 }
@@ -173,10 +171,10 @@ return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String searchQuery,  Set<String> selectedItemIds,  NavigationIntent? navigationIntent)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NavigationIntent? navigationIntent)  $default,) {final _that = this;
 switch (_that) {
 case _WorkflowPageState():
-return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);case _:
+return $default(_that.navigationIntent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +191,10 @@ return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String searchQuery,  Set<String> selectedItemIds,  NavigationIntent? navigationIntent)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NavigationIntent? navigationIntent)?  $default,) {final _that = this;
 switch (_that) {
 case _WorkflowPageState() when $default != null:
-return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);case _:
+return $default(_that.navigationIntent);case _:
   return null;
 
 }
@@ -208,16 +206,8 @@ return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);
 
 
 class _WorkflowPageState implements WorkflowPageState {
-  const _WorkflowPageState({this.searchQuery = '', final  Set<String> selectedItemIds = const {}, this.navigationIntent}): _selectedItemIds = selectedItemIds;
+  const _WorkflowPageState({this.navigationIntent});
   
-
-@override@JsonKey() final  String searchQuery;
- final  Set<String> _selectedItemIds;
-@override@JsonKey() Set<String> get selectedItemIds {
-  if (_selectedItemIds is EqualUnmodifiableSetView) return _selectedItemIds;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_selectedItemIds);
-}
 
 @override final  NavigationIntent? navigationIntent;
 
@@ -231,16 +221,16 @@ _$WorkflowPageStateCopyWith<_WorkflowPageState> get copyWith => __$WorkflowPageS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowPageState&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&const DeepCollectionEquality().equals(other._selectedItemIds, _selectedItemIds)&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowPageState&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,searchQuery,const DeepCollectionEquality().hash(_selectedItemIds),navigationIntent);
+int get hashCode => Object.hash(runtimeType,navigationIntent);
 
 @override
 String toString() {
-  return 'WorkflowPageState(searchQuery: $searchQuery, selectedItemIds: $selectedItemIds, navigationIntent: $navigationIntent)';
+  return 'WorkflowPageState(navigationIntent: $navigationIntent)';
 }
 
 
@@ -251,7 +241,7 @@ abstract mixin class _$WorkflowPageStateCopyWith<$Res> implements $WorkflowPageS
   factory _$WorkflowPageStateCopyWith(_WorkflowPageState value, $Res Function(_WorkflowPageState) _then) = __$WorkflowPageStateCopyWithImpl;
 @override @useResult
 $Res call({
- String searchQuery, Set<String> selectedItemIds, NavigationIntent? navigationIntent
+ NavigationIntent? navigationIntent
 });
 
 
@@ -268,11 +258,9 @@ class __$WorkflowPageStateCopyWithImpl<$Res>
 
 /// Create a copy of WorkflowPageState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? searchQuery = null,Object? selectedItemIds = null,Object? navigationIntent = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? navigationIntent = freezed,}) {
   return _then(_WorkflowPageState(
-searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,selectedItemIds: null == selectedItemIds ? _self._selectedItemIds : selectedItemIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,navigationIntent: freezed == navigationIntent ? _self.navigationIntent : navigationIntent // ignore: cast_nullable_to_non_nullable
+navigationIntent: freezed == navigationIntent ? _self.navigationIntent : navigationIntent // ignore: cast_nullable_to_non_nullable
 as NavigationIntent?,
   ));
 }

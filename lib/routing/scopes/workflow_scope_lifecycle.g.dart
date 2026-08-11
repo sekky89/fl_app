@@ -10,8 +10,7 @@ part of 'workflow_scope_lifecycle.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(workflowScopeLifecycleObserver)
-final workflowScopeLifecycleObserverProvider =
-    WorkflowScopeLifecycleObserverProvider._();
+final workflowScopeLifecycleObserverProvider = WorkflowScopeLifecycleObserverProvider._();
 
 final class WorkflowScopeLifecycleObserverProvider
     extends
@@ -37,9 +36,8 @@ final class WorkflowScopeLifecycleObserverProvider
 
   @$internal
   @override
-  $ProviderElement<WorkflowScopeLifecycleObserver> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<WorkflowScopeLifecycleObserver> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   WorkflowScopeLifecycleObserver create(Ref ref) {
@@ -48,14 +46,8 @@ final class WorkflowScopeLifecycleObserverProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(WorkflowScopeLifecycleObserver value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<WorkflowScopeLifecycleObserver>(
-        value,
-      ),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<WorkflowScopeLifecycleObserver>(value));
   }
 }
 
-String _$workflowScopeLifecycleObserverHash() =>
-    r'a8911e8ca1466a6f4505af5d397544f059f75f58';
+String _$workflowScopeLifecycleObserverHash() => r'a8911e8ca1466a6f4505af5d397544f059f75f58';

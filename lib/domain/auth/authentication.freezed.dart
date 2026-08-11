@@ -208,7 +208,7 @@ return $default(_that.userId,_that.displayName);case _:
 
 class _AuthenticatedUser implements AuthenticatedUser {
   const _AuthenticatedUser({required this.userId, required this.displayName});
-  
+
 
 @override final  String userId;
 @override final  String displayName;
@@ -436,7 +436,7 @@ return $default();case _:
 
 class _AuthenticationSignedOut extends AuthenticationSignedOut {
   const _AuthenticationSignedOut(): super._();
-  
+
 
 
 
@@ -525,7 +525,7 @@ as AuthenticatedUser,
 @override
 @pragma('vm:prefer-inline')
 $AuthenticatedUserCopyWith<$Res> get user {
-  
+
   return $AuthenticatedUserCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
@@ -668,7 +668,7 @@ return $default(_that.user);case _:
 
 class _AuthenticationSignedIn extends AuthenticationSignedIn {
   const _AuthenticationSignedIn(this.user): super._();
-  
+
 
 @override final  AuthenticatedUser user;
 
@@ -731,7 +731,7 @@ as AuthenticatedUser,
 @override
 @pragma('vm:prefer-inline')
 $AuthenticatedUserCopyWith<$Res> get user {
-  
+
   return $AuthenticatedUserCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
@@ -903,7 +903,7 @@ return $default();case _:
 
 class _AuthenticationExpired extends AuthenticationExpired {
   const _AuthenticationExpired(): super._();
-  
+
 
 
 

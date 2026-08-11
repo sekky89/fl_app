@@ -10,16 +10,10 @@ part of 'inventory_view_model.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(inventoryOperationIdFactory)
-final inventoryOperationIdFactoryProvider =
-    InventoryOperationIdFactoryProvider._();
+final inventoryOperationIdFactoryProvider = InventoryOperationIdFactoryProvider._();
 
 final class InventoryOperationIdFactoryProvider
-    extends
-        $FunctionalProvider<
-          InventoryOperationIdFactory,
-          InventoryOperationIdFactory,
-          InventoryOperationIdFactory
-        >
+    extends $FunctionalProvider<InventoryOperationIdFactory, InventoryOperationIdFactory, InventoryOperationIdFactory>
     with $Provider<InventoryOperationIdFactory> {
   InventoryOperationIdFactoryProvider._()
     : super(
@@ -37,9 +31,7 @@ final class InventoryOperationIdFactoryProvider
 
   @$internal
   @override
-  $ProviderElement<InventoryOperationIdFactory> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<InventoryOperationIdFactory> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   InventoryOperationIdFactory create(Ref ref) {
@@ -48,31 +40,24 @@ final class InventoryOperationIdFactoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryOperationIdFactory value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<InventoryOperationIdFactory>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventoryOperationIdFactory>(value));
   }
 }
 
-String _$inventoryOperationIdFactoryHash() =>
-    r'2d58180584f295ac2f797590483a8b9bcf97e15e';
+String _$inventoryOperationIdFactoryHash() => r'bd35b32dc9cbcfa6a19ba39531518fc8ae77fcd3';
 
 @ProviderFor(InventoryViewModel)
 final inventoryViewModelProvider = InventoryViewModelFamily._();
 
-final class InventoryViewModelProvider
-    extends $NotifierProvider<InventoryViewModel, InventoryState> {
-  InventoryViewModelProvider._({
-    required InventoryViewModelFamily super.from,
-    required FlowInstanceId super.argument,
-  }) : super(
-         retry: null,
-         name: r'inventoryViewModelProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+final class InventoryViewModelProvider extends $NotifierProvider<InventoryViewModel, InventoryState> {
+  InventoryViewModelProvider._({required InventoryViewModelFamily super.from, required FlowInstanceId super.argument})
+    : super(
+        retry: null,
+        name: r'inventoryViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$inventoryViewModelHash();
@@ -90,10 +75,7 @@ final class InventoryViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<InventoryState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventoryState>(value));
   }
 
   @override
@@ -107,18 +89,10 @@ final class InventoryViewModelProvider
   }
 }
 
-String _$inventoryViewModelHash() =>
-    r'eebde2f1cf8db9c368d40e700c184d15528ce775';
+String _$inventoryViewModelHash() => r'b4926ac1f02047fb8ff5b0c8034862981da389aa';
 
 final class InventoryViewModelFamily extends $Family
-    with
-        $ClassFamilyOverride<
-          InventoryViewModel,
-          InventoryState,
-          InventoryState,
-          InventoryState,
-          FlowInstanceId
-        > {
+    with $ClassFamilyOverride<InventoryViewModel, InventoryState, InventoryState, InventoryState, FlowInstanceId> {
   InventoryViewModelFamily._()
     : super(
         retry: null,
@@ -128,8 +102,7 @@ final class InventoryViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  InventoryViewModelProvider call(FlowInstanceId flowId) =>
-      InventoryViewModelProvider._(argument: flowId, from: this);
+  InventoryViewModelProvider call(FlowInstanceId flowId) => InventoryViewModelProvider._(argument: flowId, from: this);
 
   @override
   String toString() => r'inventoryViewModelProvider';
@@ -146,12 +119,7 @@ abstract class _$InventoryViewModel extends $Notifier<InventoryState> {
     final ref = this.ref as $Ref<InventoryState, InventoryState>;
     final element =
         ref.element
-            as $ClassProviderElement<
-              AnyNotifier<InventoryState, InventoryState>,
-              InventoryState,
-              Object?,
-              Object?
-            >;
+            as $ClassProviderElement<AnyNotifier<InventoryState, InventoryState>, InventoryState, Object?, Object?>;
     return element.handleCreate(ref, () => build(_$args));
   }
 }

@@ -14,19 +14,14 @@ part of 'outbox_storage_recovery_controller.dart';
 /// and verifies a newly constructed handle before allowing session sync.
 
 @ProviderFor(OutboxStorageRecoveryController)
-final outboxStorageRecoveryControllerProvider =
-    OutboxStorageRecoveryControllerProvider._();
+final outboxStorageRecoveryControllerProvider = OutboxStorageRecoveryControllerProvider._();
 
 /// App-scoped owner for the native outbox storage lifecycle.
 ///
 /// A reset closes and quarantines the current storage, invalidates its handle,
 /// and verifies a newly constructed handle before allowing session sync.
 final class OutboxStorageRecoveryControllerProvider
-    extends
-        $NotifierProvider<
-          OutboxStorageRecoveryController,
-          OutboxStorageRecoveryState
-        > {
+    extends $NotifierProvider<OutboxStorageRecoveryController, OutboxStorageRecoveryState> {
   /// App-scoped owner for the native outbox storage lifecycle.
   ///
   /// A reset closes and quarantines the current storage, invalidates its handle,
@@ -51,37 +46,27 @@ final class OutboxStorageRecoveryControllerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(OutboxStorageRecoveryState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<OutboxStorageRecoveryState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxStorageRecoveryState>(value));
   }
 }
 
-String _$outboxStorageRecoveryControllerHash() =>
-    r'79a903757e1f1cca7a54b860be3e1fe40963e2b0';
+String _$outboxStorageRecoveryControllerHash() => r'79a903757e1f1cca7a54b860be3e1fe40963e2b0';
 
 /// App-scoped owner for the native outbox storage lifecycle.
 ///
 /// A reset closes and quarantines the current storage, invalidates its handle,
 /// and verifies a newly constructed handle before allowing session sync.
 
-abstract class _$OutboxStorageRecoveryController
-    extends $Notifier<OutboxStorageRecoveryState> {
+abstract class _$OutboxStorageRecoveryController extends $Notifier<OutboxStorageRecoveryState> {
   OutboxStorageRecoveryState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref
-            as $Ref<OutboxStorageRecoveryState, OutboxStorageRecoveryState>;
+    final ref = this.ref as $Ref<OutboxStorageRecoveryState, OutboxStorageRecoveryState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<
-                OutboxStorageRecoveryState,
-                OutboxStorageRecoveryState
-              >,
+              AnyNotifier<OutboxStorageRecoveryState, OutboxStorageRecoveryState>,
               OutboxStorageRecoveryState,
               Object?,
               Object?
