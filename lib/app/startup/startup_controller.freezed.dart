@@ -210,7 +210,7 @@ return $default(_that.step,_that.kind,_that.retryable,_that.canSignOut);case _:
 
 class _StartupFailure implements StartupFailure {
   const _StartupFailure({required this.step, required this.kind, required this.retryable, this.canSignOut = false});
-
+  
 
 @override final  StartupStep step;
 @override final  StartupFailureKind kind;
@@ -490,7 +490,7 @@ return $default(_that.phase,_that.activeStep,_that.completedSteps,_that.configur
 
 class _StartupState implements StartupState {
   const _StartupState({this.phase = StartupPhase.idle, this.activeStep, final  List<StartupStep> completedSteps = const [], this.configuration, this.authentication, this.failure}): _completedSteps = completedSteps;
-
+  
 
 @override@JsonKey() final  StartupPhase phase;
 @override final  StartupStep? activeStep;

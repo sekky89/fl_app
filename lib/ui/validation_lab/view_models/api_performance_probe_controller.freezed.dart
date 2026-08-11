@@ -212,7 +212,7 @@ return $default(_that.phase,_that.baseUrl,_that.payload,_that.gzip,_that.delay,_
 
 class _ApiPerformanceProbeState extends ApiPerformanceProbeState {
   const _ApiPerformanceProbeState({this.phase = ApiPerformanceProbePhase.idle, this.baseUrl = 'http://127.0.0.1:8080', this.payload = ApiProbePayload.large, this.gzip = true, this.delay = Duration.zero, this.result}): super._();
-
+  
 
 @override@JsonKey() final  ApiPerformanceProbePhase phase;
 @override@JsonKey() final  String baseUrl;

@@ -211,7 +211,7 @@ return $default(_that.productId,_that.rawValue,_that.value,_that.errorCode,_that
 
 class _InventoryQuantityFieldState implements InventoryQuantityFieldState {
   const _InventoryQuantityFieldState({required this.productId, required this.rawValue, required this.value, required this.errorCode, required this.isDirty});
-
+  
 
 @override final  String productId;
 @override final  String rawValue;
@@ -489,7 +489,7 @@ return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that
 
 class _InventoryState extends InventoryState {
   const _InventoryState({required this.flowId, this.phase = InventoryPhase.initial, final  List<InventoryShelf> shelves = const [], this.selectedShelf, final  List<InventoryCountLine> lines = const [], final  Set<String> appliedScanEventIds = const {}, final  List<InventoryValidationIssue> validationIssues = const [], final  List<InventorySubmissionFieldError> submissionFieldErrors = const [], final  Map<String, int?> baselineQuantities = const {}, final  Map<String, String> quantityInputValues = const {}, this.submissionFailureKind, this.receipt, this.queuedOperationId, this.submissionNavigationIntent}): _shelves = shelves,_lines = lines,_appliedScanEventIds = appliedScanEventIds,_validationIssues = validationIssues,_submissionFieldErrors = submissionFieldErrors,_baselineQuantities = baselineQuantities,_quantityInputValues = quantityInputValues,super._();
-
+  
 
 @override final  FlowInstanceId flowId;
 @override@JsonKey() final  InventoryPhase phase;

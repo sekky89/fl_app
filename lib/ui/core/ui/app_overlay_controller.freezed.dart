@@ -209,7 +209,7 @@ return $default(_that.active,_that.queued,_that.isForeground);case _:
 
 class _AppOverlayState implements AppOverlayState {
   const _AppOverlayState({this.active, final  List<GlobalOverlayEffect> queued = const [], this.isForeground = true}): _queued = queued;
-
+  
 
 @override final  GlobalOverlayEffect? active;
  final  List<GlobalOverlayEffect> _queued;

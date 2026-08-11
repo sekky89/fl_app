@@ -74,7 +74,7 @@ as FeedbackProbeFixture,
 @override
 @pragma('vm:prefer-inline')
 $ValidationProbeConfigCopyWith<$Res> get config {
-
+  
   return $ValidationProbeConfigCopyWith<$Res>(_self.config, (value) {
     return _then(_self.copyWith(config: value));
   });
@@ -217,7 +217,7 @@ return $default(_that.config,_that.feedbackProbeFixture);case _:
 
 class _ValidationLabState extends ValidationLabState {
   const _ValidationLabState({required this.config, required this.feedbackProbeFixture}): super._();
-
+  
 
 @override final  ValidationProbeConfig config;
 @override final  FeedbackProbeFixture feedbackProbeFixture;
@@ -282,7 +282,7 @@ as FeedbackProbeFixture,
 @override
 @pragma('vm:prefer-inline')
 $ValidationProbeConfigCopyWith<$Res> get config {
-
+  
   return $ValidationProbeConfigCopyWith<$Res>(_self.config, (value) {
     return _then(_self.copyWith(config: value));
   });

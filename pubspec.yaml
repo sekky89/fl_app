@@ -56,7 +56,7 @@ dependencies:
 
 dev_dependencies:
   # 2.34.1+ requires analyzer 13, while riverpod_generator 4.0.4 requires analyzer 12.
-  drift_dev: 2.34.0
+  drift_dev: ^2.34.0
   flutter_test:
     sdk: flutter
   integration_test:

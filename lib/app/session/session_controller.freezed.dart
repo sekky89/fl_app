@@ -228,7 +228,7 @@ return configurationError(_that.issues,_that.status,_that.sessionId,_that.config
 
 class SessionSplash implements SessionState {
   const SessionSplash({this.status = SessionStatus.splash, this.sessionId, this.configuration, final  List<ConfigurationIssue> issues = const []}): _issues = issues;
-
+  
 
 @override@JsonKey() final  SessionStatus status;
 @override final  LoginSessionId? sessionId;
@@ -306,7 +306,7 @@ as List<ConfigurationIssue>,
 
 class SessionUnauthenticated implements SessionState {
   const SessionUnauthenticated({this.status = SessionStatus.unauthenticated, this.sessionId, this.configuration, final  List<ConfigurationIssue> issues = const []}): _issues = issues;
-
+  
 
 @override@JsonKey() final  SessionStatus status;
 @override final  LoginSessionId? sessionId;
@@ -384,7 +384,7 @@ as List<ConfigurationIssue>,
 
 class SessionLoading implements SessionState {
   const SessionLoading({this.status = SessionStatus.loading, this.sessionId, this.configuration, final  List<ConfigurationIssue> issues = const []}): _issues = issues;
-
+  
 
 @override@JsonKey() final  SessionStatus status;
 @override final  LoginSessionId? sessionId;
@@ -462,7 +462,7 @@ as List<ConfigurationIssue>,
 
 class SessionReady implements SessionState {
   const SessionReady(this.sessionId, this.configuration, {this.status = SessionStatus.ready, final  List<ConfigurationIssue> issues = const []}): _issues = issues;
-
+  
 
 @override final  LoginSessionId sessionId;
 @override final  SessionConfiguration configuration;
@@ -540,7 +540,7 @@ as List<ConfigurationIssue>,
 
 class SessionConfigurationError implements SessionState {
   const SessionConfigurationError(final  List<ConfigurationIssue> issues, {this.status = SessionStatus.configurationError, this.sessionId, this.configuration}): _issues = issues;
-
+  
 
  final  List<ConfigurationIssue> _issues;
 @override List<ConfigurationIssue> get issues {

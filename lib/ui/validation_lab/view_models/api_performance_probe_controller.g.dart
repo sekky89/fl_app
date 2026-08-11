@@ -10,10 +10,15 @@ part of 'api_performance_probe_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(ApiPerformanceProbeController)
-final apiPerformanceProbeControllerProvider = ApiPerformanceProbeControllerProvider._();
+final apiPerformanceProbeControllerProvider =
+    ApiPerformanceProbeControllerProvider._();
 
 final class ApiPerformanceProbeControllerProvider
-    extends $NotifierProvider<ApiPerformanceProbeController, ApiPerformanceProbeState> {
+    extends
+        $NotifierProvider<
+          ApiPerformanceProbeController,
+          ApiPerformanceProbeState
+        > {
   ApiPerformanceProbeControllerProvider._()
     : super(
         from: null,
@@ -34,18 +39,24 @@ final class ApiPerformanceProbeControllerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ApiPerformanceProbeState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ApiPerformanceProbeState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ApiPerformanceProbeState>(value),
+    );
   }
 }
 
-String _$apiPerformanceProbeControllerHash() => r'c4c969a253b5442dc041001d936320de27f81a46';
+String _$apiPerformanceProbeControllerHash() =>
+    r'c4c969a253b5442dc041001d936320de27f81a46';
 
-abstract class _$ApiPerformanceProbeController extends $Notifier<ApiPerformanceProbeState> {
+abstract class _$ApiPerformanceProbeController
+    extends $Notifier<ApiPerformanceProbeState> {
   ApiPerformanceProbeState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<ApiPerformanceProbeState, ApiPerformanceProbeState>;
+    final ref =
+        this.ref as $Ref<ApiPerformanceProbeState, ApiPerformanceProbeState>;
     final element =
         ref.element
             as $ClassProviderElement<

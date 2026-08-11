@@ -208,7 +208,7 @@ return $default(_that.selectedItemId,_that.isProcessing);case _:
 
 class _BusinessFlowState implements BusinessFlowState {
   const _BusinessFlowState({this.selectedItemId, this.isProcessing = false});
-
+  
 
 @override final  String? selectedItemId;
 @override@JsonKey() final  bool isProcessing;

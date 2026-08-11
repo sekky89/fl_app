@@ -12,7 +12,8 @@ part of 'startup_controller.dart';
 @ProviderFor(StartupController)
 final startupControllerProvider = StartupControllerProvider._();
 
-final class StartupControllerProvider extends $NotifierProvider<StartupController, StartupState> {
+final class StartupControllerProvider
+    extends $NotifierProvider<StartupController, StartupState> {
   StartupControllerProvider._()
     : super(
         from: null,
@@ -33,7 +34,10 @@ final class StartupControllerProvider extends $NotifierProvider<StartupControlle
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StartupState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StartupState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<StartupState>(value),
+    );
   }
 }
 
@@ -46,7 +50,13 @@ abstract class _$StartupController extends $Notifier<StartupState> {
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<StartupState, StartupState>;
     final element =
-        ref.element as $ClassProviderElement<AnyNotifier<StartupState, StartupState>, StartupState, Object?, Object?>;
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<StartupState, StartupState>,
+              StartupState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

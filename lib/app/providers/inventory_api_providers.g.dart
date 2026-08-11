@@ -15,7 +15,8 @@ final inventoryApiClientProvider = InventoryApiClientProvider._();
 
 /// Owns the generated client for one active validation session.
 
-final class InventoryApiClientProvider extends $FunctionalProvider<ApiClient?, ApiClient?, ApiClient?>
+final class InventoryApiClientProvider
+    extends $FunctionalProvider<ApiClient?, ApiClient?, ApiClient?>
     with $Provider<ApiClient?> {
   /// Owns the generated client for one active validation session.
   InventoryApiClientProvider._()
@@ -34,7 +35,8 @@ final class InventoryApiClientProvider extends $FunctionalProvider<ApiClient?, A
 
   @$internal
   @override
-  $ProviderElement<ApiClient?> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<ApiClient?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   ApiClient? create(Ref ref) {
@@ -43,16 +45,22 @@ final class InventoryApiClientProvider extends $FunctionalProvider<ApiClient?, A
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ApiClient? value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ApiClient?>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ApiClient?>(value),
+    );
   }
 }
 
-String _$inventoryApiClientHash() => r'4fe0fbc0cd6b849e02169402bdf89df0585a8851';
+String _$inventoryApiClientHash() =>
+    r'4fe0fbc0cd6b849e02169402bdf89df0585a8851';
 
 @ProviderFor(inventoryApiAcceptLanguage)
-final inventoryApiAcceptLanguageProvider = InventoryApiAcceptLanguageProvider._();
+final inventoryApiAcceptLanguageProvider =
+    InventoryApiAcceptLanguageProvider._();
 
-final class InventoryApiAcceptLanguageProvider extends $FunctionalProvider<String, String, String>
+final class InventoryApiAcceptLanguageProvider
+    extends $FunctionalProvider<String, String, String>
     with $Provider<String> {
   InventoryApiAcceptLanguageProvider._()
     : super(
@@ -70,7 +78,8 @@ final class InventoryApiAcceptLanguageProvider extends $FunctionalProvider<Strin
 
   @$internal
   @override
-  $ProviderElement<String> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<String> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   String create(Ref ref) {
@@ -79,17 +88,26 @@ final class InventoryApiAcceptLanguageProvider extends $FunctionalProvider<Strin
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(String value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<String>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
   }
 }
 
-String _$inventoryApiAcceptLanguageHash() => r'7ec7831c91ad429322a6c49c8f9e7902fadfa8d3';
+String _$inventoryApiAcceptLanguageHash() =>
+    r'7ec7831c91ad429322a6c49c8f9e7902fadfa8d3';
 
 @ProviderFor(inventoryApiReadHeaders)
 final inventoryApiReadHeadersProvider = InventoryApiReadHeadersProvider._();
 
 final class InventoryApiReadHeadersProvider
-    extends $FunctionalProvider<Map<String, dynamic>, Map<String, dynamic>, Map<String, dynamic>>
+    extends
+        $FunctionalProvider<
+          Map<String, dynamic>,
+          Map<String, dynamic>,
+          Map<String, dynamic>
+        >
     with $Provider<Map<String, dynamic>> {
   InventoryApiReadHeadersProvider._()
     : super(
@@ -107,7 +125,9 @@ final class InventoryApiReadHeadersProvider
 
   @$internal
   @override
-  $ProviderElement<Map<String, dynamic>> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Map<String, dynamic>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   Map<String, dynamic> create(Ref ref) {
@@ -116,17 +136,27 @@ final class InventoryApiReadHeadersProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Map<String, dynamic> value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Map<String, dynamic>>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<String, dynamic>>(value),
+    );
   }
 }
 
-String _$inventoryApiReadHeadersHash() => r'5599a38dcf2703e8cad3f9414f9de6aa94daeb28';
+String _$inventoryApiReadHeadersHash() =>
+    r'5599a38dcf2703e8cad3f9414f9de6aa94daeb28';
 
 @ProviderFor(inventoryApiSubmissionHeaders)
-final inventoryApiSubmissionHeadersProvider = InventoryApiSubmissionHeadersProvider._();
+final inventoryApiSubmissionHeadersProvider =
+    InventoryApiSubmissionHeadersProvider._();
 
 final class InventoryApiSubmissionHeadersProvider
-    extends $FunctionalProvider<Map<String, dynamic>, Map<String, dynamic>, Map<String, dynamic>>
+    extends
+        $FunctionalProvider<
+          Map<String, dynamic>,
+          Map<String, dynamic>,
+          Map<String, dynamic>
+        >
     with $Provider<Map<String, dynamic>> {
   InventoryApiSubmissionHeadersProvider._()
     : super(
@@ -144,7 +174,9 @@ final class InventoryApiSubmissionHeadersProvider
 
   @$internal
   @override
-  $ProviderElement<Map<String, dynamic>> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Map<String, dynamic>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   Map<String, dynamic> create(Ref ref) {
@@ -153,14 +185,19 @@ final class InventoryApiSubmissionHeadersProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Map<String, dynamic> value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Map<String, dynamic>>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<String, dynamic>>(value),
+    );
   }
 }
 
-String _$inventoryApiSubmissionHeadersHash() => r'755e5de59e4025d4266d5f6872223432c0cc61e7';
+String _$inventoryApiSubmissionHeadersHash() =>
+    r'755e5de59e4025d4266d5f6872223432c0cc61e7';
 
 @ProviderFor(inventoryRemoteSubmissionService)
-final inventoryRemoteSubmissionServiceProvider = InventoryRemoteSubmissionServiceProvider._();
+final inventoryRemoteSubmissionServiceProvider =
+    InventoryRemoteSubmissionServiceProvider._();
 
 final class InventoryRemoteSubmissionServiceProvider
     extends
@@ -186,8 +223,9 @@ final class InventoryRemoteSubmissionServiceProvider
 
   @$internal
   @override
-  $ProviderElement<InventoryRemoteSubmissionService> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<InventoryRemoteSubmissionService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   InventoryRemoteSubmissionService create(Ref ref) {
@@ -198,9 +236,12 @@ final class InventoryRemoteSubmissionServiceProvider
   Override overrideWithValue(InventoryRemoteSubmissionService value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<InventoryRemoteSubmissionService>(value),
+      providerOverride: $SyncValueProvider<InventoryRemoteSubmissionService>(
+        value,
+      ),
     );
   }
 }
 
-String _$inventoryRemoteSubmissionServiceHash() => r'ff43c55018aacd4fa090f4419ca2cc46c0dad674';
+String _$inventoryRemoteSubmissionServiceHash() =>
+    r'ff43c55018aacd4fa090f4419ca2cc46c0dad674';

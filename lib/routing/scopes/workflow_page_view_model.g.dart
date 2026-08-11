@@ -12,7 +12,8 @@ part of 'workflow_page_view_model.dart';
 @ProviderFor(WorkflowPageViewModel)
 final workflowPageViewModelProvider = WorkflowPageViewModelFamily._();
 
-final class WorkflowPageViewModelProvider extends $NotifierProvider<WorkflowPageViewModel, WorkflowPageState> {
+final class WorkflowPageViewModelProvider
+    extends $NotifierProvider<WorkflowPageViewModel, WorkflowPageState> {
   WorkflowPageViewModelProvider._({
     required WorkflowPageViewModelFamily super.from,
     required PageInstanceId super.argument,
@@ -40,7 +41,10 @@ final class WorkflowPageViewModelProvider extends $NotifierProvider<WorkflowPage
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(WorkflowPageState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<WorkflowPageState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WorkflowPageState>(value),
+    );
   }
 
   @override
@@ -54,7 +58,8 @@ final class WorkflowPageViewModelProvider extends $NotifierProvider<WorkflowPage
   }
 }
 
-String _$workflowPageViewModelHash() => r'8fa0b68463694f9c4b80c93e51212f59b8d02e4f';
+String _$workflowPageViewModelHash() =>
+    r'8fa0b68463694f9c4b80c93e51212f59b8d02e4f';
 
 final class WorkflowPageViewModelFamily extends $Family
     with

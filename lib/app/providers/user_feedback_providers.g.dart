@@ -13,7 +13,12 @@ part of 'user_feedback_providers.dart';
 final audioFeedbackServiceProvider = AudioFeedbackServiceProvider._();
 
 final class AudioFeedbackServiceProvider
-    extends $FunctionalProvider<AudioFeedbackService, AudioFeedbackService, AudioFeedbackService>
+    extends
+        $FunctionalProvider<
+          AudioFeedbackService,
+          AudioFeedbackService,
+          AudioFeedbackService
+        >
     with $Provider<AudioFeedbackService> {
   AudioFeedbackServiceProvider._()
     : super(
@@ -31,7 +36,9 @@ final class AudioFeedbackServiceProvider
 
   @$internal
   @override
-  $ProviderElement<AudioFeedbackService> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<AudioFeedbackService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   AudioFeedbackService create(Ref ref) {
@@ -40,17 +47,26 @@ final class AudioFeedbackServiceProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AudioFeedbackService value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AudioFeedbackService>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AudioFeedbackService>(value),
+    );
   }
 }
 
-String _$audioFeedbackServiceHash() => r'ad8e14f2de196cb0cd7026db9108cb00e873cd99';
+String _$audioFeedbackServiceHash() =>
+    r'ad8e14f2de196cb0cd7026db9108cb00e873cd99';
 
 @ProviderFor(hapticFeedbackService)
 final hapticFeedbackServiceProvider = HapticFeedbackServiceProvider._();
 
 final class HapticFeedbackServiceProvider
-    extends $FunctionalProvider<HapticFeedbackService, HapticFeedbackService, HapticFeedbackService>
+    extends
+        $FunctionalProvider<
+          HapticFeedbackService,
+          HapticFeedbackService,
+          HapticFeedbackService
+        >
     with $Provider<HapticFeedbackService> {
   HapticFeedbackServiceProvider._()
     : super(
@@ -68,7 +84,9 @@ final class HapticFeedbackServiceProvider
 
   @$internal
   @override
-  $ProviderElement<HapticFeedbackService> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<HapticFeedbackService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   HapticFeedbackService create(Ref ref) {
@@ -77,8 +95,12 @@ final class HapticFeedbackServiceProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(HapticFeedbackService value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<HapticFeedbackService>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<HapticFeedbackService>(value),
+    );
   }
 }
 
-String _$hapticFeedbackServiceHash() => r'befea1d3fa4f3a06ce928399887853c64d0101eb';
+String _$hapticFeedbackServiceHash() =>
+    r'befea1d3fa4f3a06ce928399887853c64d0101eb';

@@ -12,7 +12,9 @@ part of 'app_config_provider.dart';
 @ProviderFor(appConfig)
 final appConfigProvider = AppConfigProvider._();
 
-final class AppConfigProvider extends $FunctionalProvider<AppConfig, AppConfig, AppConfig> with $Provider<AppConfig> {
+final class AppConfigProvider
+    extends $FunctionalProvider<AppConfig, AppConfig, AppConfig>
+    with $Provider<AppConfig> {
   AppConfigProvider._()
     : super(
         from: null,
@@ -29,7 +31,8 @@ final class AppConfigProvider extends $FunctionalProvider<AppConfig, AppConfig, 
 
   @$internal
   @override
-  $ProviderElement<AppConfig> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<AppConfig> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   AppConfig create(Ref ref) {
@@ -38,7 +41,10 @@ final class AppConfigProvider extends $FunctionalProvider<AppConfig, AppConfig, 
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AppConfig value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AppConfig>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppConfig>(value),
+    );
   }
 }
 

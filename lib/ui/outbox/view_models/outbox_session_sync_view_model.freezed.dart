@@ -208,7 +208,7 @@ return $default(_that.pendingCount,_that.lastSummary);case _:
 
 class _OutboxSessionSyncIdle extends OutboxSessionSyncIdle {
   const _OutboxSessionSyncIdle({this.pendingCount = 0, this.lastSummary}): super._();
-
+  
 
 @override@JsonKey() final  int pendingCount;
 @override final  OutboxSessionSyncSummary? lastSummary;
@@ -468,7 +468,7 @@ return $default(_that.pendingCount,_that.lastSummary);case _:
 
 class _OutboxSessionSyncing extends OutboxSessionSyncing {
   const _OutboxSessionSyncing({required this.pendingCount, this.lastSummary}): super._();
-
+  
 
 @override final  int pendingCount;
 @override final  OutboxSessionSyncSummary? lastSummary;
@@ -728,7 +728,7 @@ return $default(_that.pendingCount,_that.summary);case _:
 
 class _OutboxSessionSyncCompleted extends OutboxSessionSyncCompleted {
   const _OutboxSessionSyncCompleted({required this.pendingCount, required this.summary}): super._();
-
+  
 
 @override final  int pendingCount;
 @override final  OutboxSessionSyncSummary summary;
@@ -989,7 +989,7 @@ return $default(_that.pendingCount,_that.lastSummary,_that.stage);case _:
 
 class _OutboxSessionSyncFailed extends OutboxSessionSyncFailed {
   const _OutboxSessionSyncFailed({required this.pendingCount, required this.lastSummary, required this.stage}): super._();
-
+  
 
 @override final  int pendingCount;
 @override final  OutboxSessionSyncSummary? lastSummary;

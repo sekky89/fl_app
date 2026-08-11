@@ -12,7 +12,8 @@ part of 'business_flow_view_model.dart';
 @ProviderFor(BusinessFlowViewModel)
 final businessFlowViewModelProvider = BusinessFlowViewModelFamily._();
 
-final class BusinessFlowViewModelProvider extends $NotifierProvider<BusinessFlowViewModel, BusinessFlowState> {
+final class BusinessFlowViewModelProvider
+    extends $NotifierProvider<BusinessFlowViewModel, BusinessFlowState> {
   BusinessFlowViewModelProvider._({
     required BusinessFlowViewModelFamily super.from,
     required FlowInstanceId super.argument,
@@ -40,7 +41,10 @@ final class BusinessFlowViewModelProvider extends $NotifierProvider<BusinessFlow
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(BusinessFlowState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<BusinessFlowState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BusinessFlowState>(value),
+    );
   }
 
   @override
@@ -54,7 +58,8 @@ final class BusinessFlowViewModelProvider extends $NotifierProvider<BusinessFlow
   }
 }
 
-String _$businessFlowViewModelHash() => r'256b3e70bc5490054aff75edba8139047222da67';
+String _$businessFlowViewModelHash() =>
+    r'256b3e70bc5490054aff75edba8139047222da67';
 
 final class BusinessFlowViewModelFamily extends $Family
     with

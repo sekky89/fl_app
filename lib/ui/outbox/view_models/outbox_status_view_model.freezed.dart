@@ -211,7 +211,7 @@ return $default(_that.status,_that.failedOperations,_that.isLoading,_that.active
 
 class _OutboxStatusViewState implements OutboxStatusViewState {
   const _OutboxStatusViewState({this.status, final  List<FailedOutboxOperation> failedOperations = const [], this.isLoading = true, this.activeOperationId, this.failure}): _failedOperations = failedOperations;
-
+  
 
 @override final  OutboxQueueStatus? status;
  final  List<FailedOutboxOperation> _failedOperations;

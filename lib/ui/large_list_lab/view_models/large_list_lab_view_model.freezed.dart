@@ -210,7 +210,7 @@ return $default(_that.phase,_that.selectedRecordCount,_that.loadedRecordCount,_t
 
 class _LargeListLabState implements LargeListLabState {
   const _LargeListLabState({this.phase = LargeListLoadPhase.idle, this.selectedRecordCount = 3000, this.loadedRecordCount = 0, this.reachedEnd = false});
-
+  
 
 @override@JsonKey() final  LargeListLoadPhase phase;
 @override@JsonKey() final  int selectedRecordCount;

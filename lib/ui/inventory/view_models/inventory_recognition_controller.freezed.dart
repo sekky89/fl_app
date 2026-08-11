@@ -176,7 +176,7 @@ return $default();case _:
 
 class _InventoryRecognitionRunning extends InventoryRecognitionRunning {
   const _InventoryRecognitionRunning(): super._();
-
+  
 
 
 
@@ -399,7 +399,7 @@ return $default(_that.scanResult);case _:
 
 class _InventoryRecognitionAcceptedState extends InventoryRecognitionAcceptedState {
   const _InventoryRecognitionAcceptedState(this.scanResult): super._();
-
+  
 
 @override final  InventoryScanResult scanResult;
 
@@ -657,7 +657,7 @@ return $default(_that.adapterReason,_that.inventoryResult);case _:
 
 class _InventoryRecognitionRejectedState extends InventoryRecognitionRejectedState {
   const _InventoryRecognitionRejectedState({this.adapterReason, this.inventoryResult}): assert((adapterReason == null) != (inventoryResult == null), 'Exactly one rejection source must be provided.'),super._();
-
+  
 
 @override final  InventoryRecognitionRejection? adapterReason;
 @override final  InventoryActionResult? inventoryResult;
@@ -916,7 +916,7 @@ return $default(_that.failure);case _:
 
 class _InventoryRecognitionFailureState extends InventoryRecognitionFailureState {
   const _InventoryRecognitionFailureState(this.failure): super._();
-
+  
 
 @override final  RecognitionFailure failure;
 

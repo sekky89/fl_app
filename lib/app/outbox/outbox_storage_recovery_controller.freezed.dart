@@ -208,7 +208,7 @@ return $default(_that.phase,_that.failure);case _:
 
 class _OutboxStorageRecoveryState implements OutboxStorageRecoveryState {
   const _OutboxStorageRecoveryState({this.phase = OutboxStorageRecoveryPhase.checking, this.failure});
-
+  
 
 @override@JsonKey() final  OutboxStorageRecoveryPhase phase;
 @override final  OutboxStorageRecoveryFailure? failure;

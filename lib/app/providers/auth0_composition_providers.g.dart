@@ -16,7 +16,12 @@ final auth0AuthenticationServiceProvider = Auth0AuthenticationServiceFamily._();
 /// Creates one app-owned authentication service for an injected environment configuration.
 
 final class Auth0AuthenticationServiceProvider
-    extends $FunctionalProvider<Auth0AuthenticationService, Auth0AuthenticationService, Auth0AuthenticationService>
+    extends
+        $FunctionalProvider<
+          Auth0AuthenticationService,
+          Auth0AuthenticationService,
+          Auth0AuthenticationService
+        >
     with $Provider<Auth0AuthenticationService> {
   /// Creates one app-owned authentication service for an injected environment configuration.
   Auth0AuthenticationServiceProvider._({
@@ -42,7 +47,9 @@ final class Auth0AuthenticationServiceProvider
 
   @$internal
   @override
-  $ProviderElement<Auth0AuthenticationService> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Auth0AuthenticationService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   Auth0AuthenticationService create(Ref ref) {
@@ -52,12 +59,16 @@ final class Auth0AuthenticationServiceProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Auth0AuthenticationService value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Auth0AuthenticationService>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Auth0AuthenticationService>(value),
+    );
   }
 
   @override
   bool operator ==(Object other) {
-    return other is Auth0AuthenticationServiceProvider && other.argument == argument;
+    return other is Auth0AuthenticationServiceProvider &&
+        other.argument == argument;
   }
 
   @override
@@ -66,12 +77,17 @@ final class Auth0AuthenticationServiceProvider
   }
 }
 
-String _$auth0AuthenticationServiceHash() => r'cba0c843a9b478be5421fad908dac62dbb78ec8f';
+String _$auth0AuthenticationServiceHash() =>
+    r'cba0c843a9b478be5421fad908dac62dbb78ec8f';
 
 /// Creates one app-owned authentication service for an injected environment configuration.
 
 final class Auth0AuthenticationServiceFamily extends $Family
-    with $FunctionalFamilyOverride<Auth0AuthenticationService, Auth0Configuration> {
+    with
+        $FunctionalFamilyOverride<
+          Auth0AuthenticationService,
+          Auth0Configuration
+        > {
   Auth0AuthenticationServiceFamily._()
     : super(
         retry: null,
@@ -94,7 +110,12 @@ final class Auth0AuthenticationServiceFamily extends $Family
 final authenticationServiceProvider = AuthenticationServiceFamily._();
 
 final class AuthenticationServiceProvider
-    extends $FunctionalProvider<AuthenticationService, AuthenticationService, AuthenticationService>
+    extends
+        $FunctionalProvider<
+          AuthenticationService,
+          AuthenticationService,
+          AuthenticationService
+        >
     with $Provider<AuthenticationService> {
   AuthenticationServiceProvider._({
     required AuthenticationServiceFamily super.from,
@@ -119,7 +140,9 @@ final class AuthenticationServiceProvider
 
   @$internal
   @override
-  $ProviderElement<AuthenticationService> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<AuthenticationService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   AuthenticationService create(Ref ref) {
@@ -129,7 +152,10 @@ final class AuthenticationServiceProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AuthenticationService value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AuthenticationService>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthenticationService>(value),
+    );
   }
 
   @override
@@ -143,7 +169,8 @@ final class AuthenticationServiceProvider
   }
 }
 
-String _$authenticationServiceHash() => r'eddd445fa309128baa869c9ec2f79afae203dac8';
+String _$authenticationServiceHash() =>
+    r'eddd445fa309128baa869c9ec2f79afae203dac8';
 
 final class AuthenticationServiceFamily extends $Family
     with $FunctionalFamilyOverride<AuthenticationService, Auth0Configuration> {
@@ -167,7 +194,12 @@ final class AuthenticationServiceFamily extends $Family
 final accessTokenProviderProvider = AccessTokenProviderFamily._();
 
 final class AccessTokenProviderProvider
-    extends $FunctionalProvider<AccessTokenProvider, AccessTokenProvider, AccessTokenProvider>
+    extends
+        $FunctionalProvider<
+          AccessTokenProvider,
+          AccessTokenProvider,
+          AccessTokenProvider
+        >
     with $Provider<AccessTokenProvider> {
   AccessTokenProviderProvider._({
     required AccessTokenProviderFamily super.from,
@@ -192,7 +224,9 @@ final class AccessTokenProviderProvider
 
   @$internal
   @override
-  $ProviderElement<AccessTokenProvider> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<AccessTokenProvider> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   AccessTokenProvider create(Ref ref) {
@@ -202,7 +236,10 @@ final class AccessTokenProviderProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AccessTokenProvider value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AccessTokenProvider>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AccessTokenProvider>(value),
+    );
   }
 
   @override
@@ -216,7 +253,8 @@ final class AccessTokenProviderProvider
   }
 }
 
-String _$accessTokenProviderHash() => r'8d02b2ebd28fc937fdd0a4e3f41c317b80700a59';
+String _$accessTokenProviderHash() =>
+    r'8d02b2ebd28fc937fdd0a4e3f41c317b80700a59';
 
 final class AccessTokenProviderFamily extends $Family
     with $FunctionalFamilyOverride<AccessTokenProvider, Auth0Configuration> {

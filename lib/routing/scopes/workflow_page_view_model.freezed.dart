@@ -209,7 +209,7 @@ return $default(_that.searchQuery,_that.selectedItemIds,_that.navigationIntent);
 
 class _WorkflowPageState implements WorkflowPageState {
   const _WorkflowPageState({this.searchQuery = '', final  Set<String> selectedItemIds = const {}, this.navigationIntent}): _selectedItemIds = selectedItemIds;
-
+  
 
 @override@JsonKey() final  String searchQuery;
  final  Set<String> _selectedItemIds;

@@ -3,12 +3,15 @@
 part of 'outbox_database.dart';
 
 // ignore_for_file: type=lint
-class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTable, OutboxEntry> {
+class $OutboxEntriesTable extends OutboxEntries
+    with TableInfo<$OutboxEntriesTable, OutboxEntry> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $OutboxEntriesTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _operationIdMeta = const VerificationMeta('operationId');
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
   @override
   late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
     'operation_id',
@@ -35,7 +38,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _payloadJsonMeta = const VerificationMeta('payloadJson');
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
   @override
   late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
     'payload_json',
@@ -44,7 +49,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _configVersionMeta = const VerificationMeta('configVersion');
+  static const VerificationMeta _configVersionMeta = const VerificationMeta(
+    'configVersion',
+  );
   @override
   late final GeneratedColumn<String> configVersion = GeneratedColumn<String>(
     'config_version',
@@ -53,7 +60,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta('idempotencyKey');
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
   @override
   late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
     'idempotency_key',
@@ -63,7 +72,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
   );
-  static const VerificationMeta _retryPolicyIdMeta = const VerificationMeta('retryPolicyId');
+  static const VerificationMeta _retryPolicyIdMeta = const VerificationMeta(
+    'retryPolicyId',
+  );
   @override
   late final GeneratedColumn<String> retryPolicyId = GeneratedColumn<String>(
     'retry_policy_id',
@@ -81,7 +92,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _attemptsMeta = const VerificationMeta('attempts');
+  static const VerificationMeta _attemptsMeta = const VerificationMeta(
+    'attempts',
+  );
   @override
   late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
     'attempts',
@@ -91,7 +104,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -100,34 +115,44 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta('nextAttemptAt');
-  @override
-  late final GeneratedColumn<DateTime> nextAttemptAt = GeneratedColumn<DateTime>(
-    'next_attempt_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
+  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta(
+    'nextAttemptAt',
   );
-  static const VerificationMeta _sendingStartedAtMeta = const VerificationMeta('sendingStartedAt');
   @override
-  late final GeneratedColumn<DateTime> sendingStartedAt = GeneratedColumn<DateTime>(
-    'sending_started_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
+  late final GeneratedColumn<DateTime> nextAttemptAt =
+      GeneratedColumn<DateTime>(
+        'next_attempt_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _sendingStartedAtMeta = const VerificationMeta(
+    'sendingStartedAt',
   );
-  static const VerificationMeta _failureClassificationMeta = const VerificationMeta('failureClassification');
   @override
-  late final GeneratedColumn<String> failureClassification = GeneratedColumn<String>(
-    'failure_classification',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
+  late final GeneratedColumn<DateTime> sendingStartedAt =
+      GeneratedColumn<DateTime>(
+        'sending_started_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _failureClassificationMeta =
+      const VerificationMeta('failureClassification');
+  @override
+  late final GeneratedColumn<String> failureClassification =
+      GeneratedColumn<String>(
+        'failure_classification',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _failureCauseMeta = const VerificationMeta(
+    'failureCause',
   );
-  static const VerificationMeta _failureCauseMeta = const VerificationMeta('failureCause');
   @override
   late final GeneratedColumn<String> failureCause = GeneratedColumn<String>(
     'failure_cause',
@@ -136,7 +161,9 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _failureCodeMeta = const VerificationMeta('failureCode');
+  static const VerificationMeta _failureCodeMeta = const VerificationMeta(
+    'failureCode',
+  );
   @override
   late final GeneratedColumn<String> failureCode = GeneratedColumn<String>(
     'failure_code',
@@ -169,33 +196,57 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
   String get actualTableName => $name;
   static const String $name = 'outbox_entries';
   @override
-  VerificationContext validateIntegrity(Insertable<OutboxEntry> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<OutboxEntry> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('operation_id')) {
-      context.handle(_operationIdMeta, operationId.isAcceptableOrUnknown(data['operation_id']!, _operationIdMeta));
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
     } else if (isInserting) {
       context.missing(_operationIdMeta);
     }
     if (data.containsKey('user_id')) {
-      context.handle(_userIdMeta, userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta));
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_userIdMeta);
     }
     if (data.containsKey('type')) {
-      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
     } else if (isInserting) {
       context.missing(_typeMeta);
     }
     if (data.containsKey('payload_json')) {
-      context.handle(_payloadJsonMeta, payloadJson.isAcceptableOrUnknown(data['payload_json']!, _payloadJsonMeta));
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
     } else if (isInserting) {
       context.missing(_payloadJsonMeta);
     }
     if (data.containsKey('config_version')) {
       context.handle(
         _configVersionMeta,
-        configVersion.isAcceptableOrUnknown(data['config_version']!, _configVersionMeta),
+        configVersion.isAcceptableOrUnknown(
+          data['config_version']!,
+          _configVersionMeta,
+        ),
       );
     } else if (isInserting) {
       context.missing(_configVersionMeta);
@@ -203,7 +254,10 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     if (data.containsKey('idempotency_key')) {
       context.handle(
         _idempotencyKeyMeta,
-        idempotencyKey.isAcceptableOrUnknown(data['idempotency_key']!, _idempotencyKeyMeta),
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
       );
     } else if (isInserting) {
       context.missing(_idempotencyKeyMeta);
@@ -211,47 +265,80 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     if (data.containsKey('retry_policy_id')) {
       context.handle(
         _retryPolicyIdMeta,
-        retryPolicyId.isAcceptableOrUnknown(data['retry_policy_id']!, _retryPolicyIdMeta),
+        retryPolicyId.isAcceptableOrUnknown(
+          data['retry_policy_id']!,
+          _retryPolicyIdMeta,
+        ),
       );
     } else if (isInserting) {
       context.missing(_retryPolicyIdMeta);
     }
     if (data.containsKey('state')) {
-      context.handle(_stateMeta, state.isAcceptableOrUnknown(data['state']!, _stateMeta));
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
     } else if (isInserting) {
       context.missing(_stateMeta);
     }
     if (data.containsKey('attempts')) {
-      context.handle(_attemptsMeta, attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta));
+      context.handle(
+        _attemptsMeta,
+        attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta),
+      );
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('next_attempt_at')) {
       context.handle(
         _nextAttemptAtMeta,
-        nextAttemptAt.isAcceptableOrUnknown(data['next_attempt_at']!, _nextAttemptAtMeta),
+        nextAttemptAt.isAcceptableOrUnknown(
+          data['next_attempt_at']!,
+          _nextAttemptAtMeta,
+        ),
       );
     }
     if (data.containsKey('sending_started_at')) {
       context.handle(
         _sendingStartedAtMeta,
-        sendingStartedAt.isAcceptableOrUnknown(data['sending_started_at']!, _sendingStartedAtMeta),
+        sendingStartedAt.isAcceptableOrUnknown(
+          data['sending_started_at']!,
+          _sendingStartedAtMeta,
+        ),
       );
     }
     if (data.containsKey('failure_classification')) {
       context.handle(
         _failureClassificationMeta,
-        failureClassification.isAcceptableOrUnknown(data['failure_classification']!, _failureClassificationMeta),
+        failureClassification.isAcceptableOrUnknown(
+          data['failure_classification']!,
+          _failureClassificationMeta,
+        ),
       );
     }
     if (data.containsKey('failure_cause')) {
-      context.handle(_failureCauseMeta, failureCause.isAcceptableOrUnknown(data['failure_cause']!, _failureCauseMeta));
+      context.handle(
+        _failureCauseMeta,
+        failureCause.isAcceptableOrUnknown(
+          data['failure_cause']!,
+          _failureCauseMeta,
+        ),
+      );
     }
     if (data.containsKey('failure_code')) {
-      context.handle(_failureCodeMeta, failureCode.isAcceptableOrUnknown(data['failure_code']!, _failureCodeMeta));
+      context.handle(
+        _failureCodeMeta,
+        failureCode.isAcceptableOrUnknown(
+          data['failure_code']!,
+          _failureCodeMeta,
+        ),
+      );
     }
     return context;
   }
@@ -262,19 +349,46 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
   OutboxEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutboxEntry(
-      operationId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}operation_id'])!,
-      userId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}user_id'])!,
-      type: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}type'])!,
-      payloadJson: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}payload_json'])!,
-      configVersion: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}config_version'])!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      configVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}config_version'],
+      )!,
       idempotencyKey: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}idempotency_key'],
       )!,
-      retryPolicyId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}retry_policy_id'])!,
-      state: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}state'])!,
-      attempts: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}attempts'])!,
-      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      retryPolicyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}retry_policy_id'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      attempts: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attempts'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
       nextAttemptAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}next_attempt_at'],
@@ -287,8 +401,14 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
         DriftSqlType.string,
         data['${effectivePrefix}failure_classification'],
       ),
-      failureCause: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}failure_cause']),
-      failureCode: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}failure_code']),
+      failureCause: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}failure_cause'],
+      ),
+      failureCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}failure_code'],
+      ),
     );
   }
 
@@ -374,17 +494,28 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       state: Value(state),
       attempts: Value(attempts),
       createdAt: Value(createdAt),
-      nextAttemptAt: nextAttemptAt == null && nullToAbsent ? const Value.absent() : Value(nextAttemptAt),
-      sendingStartedAt: sendingStartedAt == null && nullToAbsent ? const Value.absent() : Value(sendingStartedAt),
+      nextAttemptAt: nextAttemptAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextAttemptAt),
+      sendingStartedAt: sendingStartedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sendingStartedAt),
       failureClassification: failureClassification == null && nullToAbsent
           ? const Value.absent()
           : Value(failureClassification),
-      failureCause: failureCause == null && nullToAbsent ? const Value.absent() : Value(failureCause),
-      failureCode: failureCode == null && nullToAbsent ? const Value.absent() : Value(failureCode),
+      failureCause: failureCause == null && nullToAbsent
+          ? const Value.absent()
+          : Value(failureCause),
+      failureCode: failureCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(failureCode),
     );
   }
 
-  factory OutboxEntry.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory OutboxEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutboxEntry(
       operationId: serializer.fromJson<String>(json['operationId']),
@@ -398,8 +529,12 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       attempts: serializer.fromJson<int>(json['attempts']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       nextAttemptAt: serializer.fromJson<DateTime?>(json['nextAttemptAt']),
-      sendingStartedAt: serializer.fromJson<DateTime?>(json['sendingStartedAt']),
-      failureClassification: serializer.fromJson<String?>(json['failureClassification']),
+      sendingStartedAt: serializer.fromJson<DateTime?>(
+        json['sendingStartedAt'],
+      ),
+      failureClassification: serializer.fromJson<String?>(
+        json['failureClassification'],
+      ),
       failureCause: serializer.fromJson<String?>(json['failureCause']),
       failureCode: serializer.fromJson<String?>(json['failureCode']),
     );
@@ -420,7 +555,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'nextAttemptAt': serializer.toJson<DateTime?>(nextAttemptAt),
       'sendingStartedAt': serializer.toJson<DateTime?>(sendingStartedAt),
-      'failureClassification': serializer.toJson<String?>(failureClassification),
+      'failureClassification': serializer.toJson<String?>(
+        failureClassification,
+      ),
       'failureCause': serializer.toJson<String?>(failureCause),
       'failureCode': serializer.toJson<String?>(failureCode),
     };
@@ -453,31 +590,55 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     state: state ?? this.state,
     attempts: attempts ?? this.attempts,
     createdAt: createdAt ?? this.createdAt,
-    nextAttemptAt: nextAttemptAt.present ? nextAttemptAt.value : this.nextAttemptAt,
-    sendingStartedAt: sendingStartedAt.present ? sendingStartedAt.value : this.sendingStartedAt,
-    failureClassification: failureClassification.present ? failureClassification.value : this.failureClassification,
+    nextAttemptAt: nextAttemptAt.present
+        ? nextAttemptAt.value
+        : this.nextAttemptAt,
+    sendingStartedAt: sendingStartedAt.present
+        ? sendingStartedAt.value
+        : this.sendingStartedAt,
+    failureClassification: failureClassification.present
+        ? failureClassification.value
+        : this.failureClassification,
     failureCause: failureCause.present ? failureCause.value : this.failureCause,
     failureCode: failureCode.present ? failureCode.value : this.failureCode,
   );
   OutboxEntry copyWithCompanion(OutboxEntriesCompanion data) {
     return OutboxEntry(
-      operationId: data.operationId.present ? data.operationId.value : this.operationId,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
       userId: data.userId.present ? data.userId.value : this.userId,
       type: data.type.present ? data.type.value : this.type,
-      payloadJson: data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
-      configVersion: data.configVersion.present ? data.configVersion.value : this.configVersion,
-      idempotencyKey: data.idempotencyKey.present ? data.idempotencyKey.value : this.idempotencyKey,
-      retryPolicyId: data.retryPolicyId.present ? data.retryPolicyId.value : this.retryPolicyId,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      configVersion: data.configVersion.present
+          ? data.configVersion.value
+          : this.configVersion,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      retryPolicyId: data.retryPolicyId.present
+          ? data.retryPolicyId.value
+          : this.retryPolicyId,
       state: data.state.present ? data.state.value : this.state,
       attempts: data.attempts.present ? data.attempts.value : this.attempts,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      nextAttemptAt: data.nextAttemptAt.present ? data.nextAttemptAt.value : this.nextAttemptAt,
-      sendingStartedAt: data.sendingStartedAt.present ? data.sendingStartedAt.value : this.sendingStartedAt,
+      nextAttemptAt: data.nextAttemptAt.present
+          ? data.nextAttemptAt.value
+          : this.nextAttemptAt,
+      sendingStartedAt: data.sendingStartedAt.present
+          ? data.sendingStartedAt.value
+          : this.sendingStartedAt,
       failureClassification: data.failureClassification.present
           ? data.failureClassification.value
           : this.failureClassification,
-      failureCause: data.failureCause.present ? data.failureCause.value : this.failureCause,
-      failureCode: data.failureCode.present ? data.failureCode.value : this.failureCode,
+      failureCause: data.failureCause.present
+          ? data.failureCause.value
+          : this.failureCause,
+      failureCode: data.failureCode.present
+          ? data.failureCode.value
+          : this.failureCode,
     );
   }
 
@@ -634,7 +795,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       if (createdAt != null) 'created_at': createdAt,
       if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
       if (sendingStartedAt != null) 'sending_started_at': sendingStartedAt,
-      if (failureClassification != null) 'failure_classification': failureClassification,
+      if (failureClassification != null)
+        'failure_classification': failureClassification,
       if (failureCause != null) 'failure_cause': failureCause,
       if (failureCode != null) 'failure_code': failureCode,
       if (rowid != null) 'rowid': rowid,
@@ -672,7 +834,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       createdAt: createdAt ?? this.createdAt,
       nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
       sendingStartedAt: sendingStartedAt ?? this.sendingStartedAt,
-      failureClassification: failureClassification ?? this.failureClassification,
+      failureClassification:
+          failureClassification ?? this.failureClassification,
       failureCause: failureCause ?? this.failureCause,
       failureCode: failureCode ?? this.failureCode,
       rowid: rowid ?? this.rowid,
@@ -719,7 +882,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       map['sending_started_at'] = Variable<DateTime>(sendingStartedAt.value);
     }
     if (failureClassification.present) {
-      map['failure_classification'] = Variable<String>(failureClassification.value);
+      map['failure_classification'] = Variable<String>(
+        failureClassification.value,
+      );
     }
     if (failureCause.present) {
       map['failure_cause'] = Variable<String>(failureCause.value);
@@ -757,7 +922,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
   }
 }
 
-class $OutboxSyncStatusesTable extends OutboxSyncStatuses with TableInfo<$OutboxSyncStatusesTable, OutboxSyncStatuse> {
+class $OutboxSyncStatusesTable extends OutboxSyncStatuses
+    with TableInfo<$OutboxSyncStatusesTable, OutboxSyncStatuse> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -771,15 +937,18 @@ class $OutboxSyncStatusesTable extends OutboxSyncStatuses with TableInfo<$Outbox
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _lastCompletedAtMeta = const VerificationMeta('lastCompletedAt');
-  @override
-  late final GeneratedColumn<DateTime> lastCompletedAt = GeneratedColumn<DateTime>(
-    'last_completed_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
+  static const VerificationMeta _lastCompletedAtMeta = const VerificationMeta(
+    'lastCompletedAt',
   );
+  @override
+  late final GeneratedColumn<DateTime> lastCompletedAt =
+      GeneratedColumn<DateTime>(
+        'last_completed_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
   @override
   List<GeneratedColumn> get $columns => [userId, lastCompletedAt];
   @override
@@ -788,18 +957,27 @@ class $OutboxSyncStatusesTable extends OutboxSyncStatuses with TableInfo<$Outbox
   String get actualTableName => $name;
   static const String $name = 'outbox_sync_statuses';
   @override
-  VerificationContext validateIntegrity(Insertable<OutboxSyncStatuse> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<OutboxSyncStatuse> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('user_id')) {
-      context.handle(_userIdMeta, userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta));
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_userIdMeta);
     }
     if (data.containsKey('last_completed_at')) {
       context.handle(
         _lastCompletedAtMeta,
-        lastCompletedAt.isAcceptableOrUnknown(data['last_completed_at']!, _lastCompletedAtMeta),
+        lastCompletedAt.isAcceptableOrUnknown(
+          data['last_completed_at']!,
+          _lastCompletedAtMeta,
+        ),
       );
     } else if (isInserting) {
       context.missing(_lastCompletedAtMeta);
@@ -813,7 +991,10 @@ class $OutboxSyncStatusesTable extends OutboxSyncStatuses with TableInfo<$Outbox
   OutboxSyncStatuse map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutboxSyncStatuse(
-      userId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}user_id'])!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
       lastCompletedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_completed_at'],
@@ -827,10 +1008,14 @@ class $OutboxSyncStatusesTable extends OutboxSyncStatuses with TableInfo<$Outbox
   }
 }
 
-class OutboxSyncStatuse extends DataClass implements Insertable<OutboxSyncStatuse> {
+class OutboxSyncStatuse extends DataClass
+    implements Insertable<OutboxSyncStatuse> {
   final String userId;
   final DateTime lastCompletedAt;
-  const OutboxSyncStatuse({required this.userId, required this.lastCompletedAt});
+  const OutboxSyncStatuse({
+    required this.userId,
+    required this.lastCompletedAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -840,10 +1025,16 @@ class OutboxSyncStatuse extends DataClass implements Insertable<OutboxSyncStatus
   }
 
   OutboxSyncStatusesCompanion toCompanion(bool nullToAbsent) {
-    return OutboxSyncStatusesCompanion(userId: Value(userId), lastCompletedAt: Value(lastCompletedAt));
+    return OutboxSyncStatusesCompanion(
+      userId: Value(userId),
+      lastCompletedAt: Value(lastCompletedAt),
+    );
   }
 
-  factory OutboxSyncStatuse.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory OutboxSyncStatuse.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutboxSyncStatuse(
       userId: serializer.fromJson<String>(json['userId']),
@@ -860,11 +1051,16 @@ class OutboxSyncStatuse extends DataClass implements Insertable<OutboxSyncStatus
   }
 
   OutboxSyncStatuse copyWith({String? userId, DateTime? lastCompletedAt}) =>
-      OutboxSyncStatuse(userId: userId ?? this.userId, lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt);
+      OutboxSyncStatuse(
+        userId: userId ?? this.userId,
+        lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
+      );
   OutboxSyncStatuse copyWithCompanion(OutboxSyncStatusesCompanion data) {
     return OutboxSyncStatuse(
       userId: data.userId.present ? data.userId.value : this.userId,
-      lastCompletedAt: data.lastCompletedAt.present ? data.lastCompletedAt.value : this.lastCompletedAt,
+      lastCompletedAt: data.lastCompletedAt.present
+          ? data.lastCompletedAt.value
+          : this.lastCompletedAt,
     );
   }
 
@@ -882,7 +1078,9 @@ class OutboxSyncStatuse extends DataClass implements Insertable<OutboxSyncStatus
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is OutboxSyncStatuse && other.userId == this.userId && other.lastCompletedAt == this.lastCompletedAt);
+      (other is OutboxSyncStatuse &&
+          other.userId == this.userId &&
+          other.lastCompletedAt == this.lastCompletedAt);
 }
 
 class OutboxSyncStatusesCompanion extends UpdateCompanion<OutboxSyncStatuse> {
@@ -912,7 +1110,11 @@ class OutboxSyncStatusesCompanion extends UpdateCompanion<OutboxSyncStatuse> {
     });
   }
 
-  OutboxSyncStatusesCompanion copyWith({Value<String>? userId, Value<DateTime>? lastCompletedAt, Value<int>? rowid}) {
+  OutboxSyncStatusesCompanion copyWith({
+    Value<String>? userId,
+    Value<DateTime>? lastCompletedAt,
+    Value<int>? rowid,
+  }) {
     return OutboxSyncStatusesCompanion(
       userId: userId ?? this.userId,
       lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
@@ -950,11 +1152,16 @@ abstract class _$OutboxDatabase extends GeneratedDatabase {
   _$OutboxDatabase(QueryExecutor e) : super(e);
   $OutboxDatabaseManager get managers => $OutboxDatabaseManager(this);
   late final $OutboxEntriesTable outboxEntries = $OutboxEntriesTable(this);
-  late final $OutboxSyncStatusesTable outboxSyncStatuses = $OutboxSyncStatusesTable(this);
+  late final $OutboxSyncStatusesTable outboxSyncStatuses =
+      $OutboxSyncStatusesTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [outboxEntries, outboxSyncStatuses];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    outboxEntries,
+    outboxSyncStatuses,
+  ];
 }
 
 typedef $$OutboxEntriesTableCreateCompanionBuilder =
@@ -996,7 +1203,8 @@ typedef $$OutboxEntriesTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-class $$OutboxEntriesTableFilterComposer extends Composer<_$OutboxDatabase, $OutboxEntriesTable> {
+class $$OutboxEntriesTableFilterComposer
+    extends Composer<_$OutboxDatabase, $OutboxEntriesTable> {
   $$OutboxEntriesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1004,52 +1212,84 @@ class $$OutboxEntriesTableFilterComposer extends Composer<_$OutboxDatabase, $Out
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get operationId =>
-      $composableBuilder(column: $table.operationId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get type => $composableBuilder(column: $table.type, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get payloadJson =>
-      $composableBuilder(column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get configVersion =>
-      $composableBuilder(column: $table.configVersion, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get configVersion => $composableBuilder(
+    column: $table.configVersion,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get idempotencyKey =>
-      $composableBuilder(column: $table.idempotencyKey, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get retryPolicyId =>
-      $composableBuilder(column: $table.retryPolicyId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get retryPolicyId => $composableBuilder(
+    column: $table.retryPolicyId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get state =>
-      $composableBuilder(column: $table.state, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get attempts =>
-      $composableBuilder(column: $table.attempts, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get attempts => $composableBuilder(
+    column: $table.attempts,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get nextAttemptAt =>
-      $composableBuilder(column: $table.nextAttemptAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get sendingStartedAt =>
-      $composableBuilder(column: $table.sendingStartedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get sendingStartedAt => $composableBuilder(
+    column: $table.sendingStartedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get failureClassification =>
-      $composableBuilder(column: $table.failureClassification, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get failureClassification => $composableBuilder(
+    column: $table.failureClassification,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get failureCause =>
-      $composableBuilder(column: $table.failureCause, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get failureCause => $composableBuilder(
+    column: $table.failureCause,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get failureCode =>
-      $composableBuilder(column: $table.failureCode, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get failureCode => $composableBuilder(
+    column: $table.failureCode,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
-class $$OutboxEntriesTableOrderingComposer extends Composer<_$OutboxDatabase, $OutboxEntriesTable> {
+class $$OutboxEntriesTableOrderingComposer
+    extends Composer<_$OutboxDatabase, $OutboxEntriesTable> {
   $$OutboxEntriesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1057,53 +1297,84 @@ class $$OutboxEntriesTableOrderingComposer extends Composer<_$OutboxDatabase, $O
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get operationId =>
-      $composableBuilder(column: $table.operationId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get payloadJson =>
-      $composableBuilder(column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get configVersion =>
-      $composableBuilder(column: $table.configVersion, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get configVersion => $composableBuilder(
+    column: $table.configVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get idempotencyKey =>
-      $composableBuilder(column: $table.idempotencyKey, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get retryPolicyId =>
-      $composableBuilder(column: $table.retryPolicyId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get retryPolicyId => $composableBuilder(
+    column: $table.retryPolicyId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get state =>
-      $composableBuilder(column: $table.state, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get attempts =>
-      $composableBuilder(column: $table.attempts, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get attempts => $composableBuilder(
+    column: $table.attempts,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get nextAttemptAt =>
-      $composableBuilder(column: $table.nextAttemptAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get sendingStartedAt =>
-      $composableBuilder(column: $table.sendingStartedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get sendingStartedAt => $composableBuilder(
+    column: $table.sendingStartedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get failureClassification =>
-      $composableBuilder(column: $table.failureClassification, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get failureClassification => $composableBuilder(
+    column: $table.failureClassification,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get failureCause =>
-      $composableBuilder(column: $table.failureCause, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get failureCause => $composableBuilder(
+    column: $table.failureCause,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get failureCode =>
-      $composableBuilder(column: $table.failureCode, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get failureCode => $composableBuilder(
+    column: $table.failureCode,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$OutboxEntriesTableAnnotationComposer extends Composer<_$OutboxDatabase, $OutboxEntriesTable> {
+class $$OutboxEntriesTableAnnotationComposer
+    extends Composer<_$OutboxDatabase, $OutboxEntriesTable> {
   $$OutboxEntriesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1111,45 +1382,70 @@ class $$OutboxEntriesTableAnnotationComposer extends Composer<_$OutboxDatabase, 
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get operationId =>
-      $composableBuilder(column: $table.operationId, builder: (column) => column);
+  GeneratedColumn<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get userId => $composableBuilder(column: $table.userId, builder: (column) => column);
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
 
-  GeneratedColumn<String> get type => $composableBuilder(column: $table.type, builder: (column) => column);
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
 
-  GeneratedColumn<String> get payloadJson =>
-      $composableBuilder(column: $table.payloadJson, builder: (column) => column);
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get configVersion =>
-      $composableBuilder(column: $table.configVersion, builder: (column) => column);
+  GeneratedColumn<String> get configVersion => $composableBuilder(
+    column: $table.configVersion,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get idempotencyKey =>
-      $composableBuilder(column: $table.idempotencyKey, builder: (column) => column);
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get retryPolicyId =>
-      $composableBuilder(column: $table.retryPolicyId, builder: (column) => column);
+  GeneratedColumn<String> get retryPolicyId => $composableBuilder(
+    column: $table.retryPolicyId,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get state => $composableBuilder(column: $table.state, builder: (column) => column);
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
 
-  GeneratedColumn<int> get attempts => $composableBuilder(column: $table.attempts, builder: (column) => column);
+  GeneratedColumn<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get nextAttemptAt =>
-      $composableBuilder(column: $table.nextAttemptAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get sendingStartedAt =>
-      $composableBuilder(column: $table.sendingStartedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get sendingStartedAt => $composableBuilder(
+    column: $table.sendingStartedAt,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get failureClassification =>
-      $composableBuilder(column: $table.failureClassification, builder: (column) => column);
+  GeneratedColumn<String> get failureClassification => $composableBuilder(
+    column: $table.failureClassification,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get failureCause =>
-      $composableBuilder(column: $table.failureCause, builder: (column) => column);
+  GeneratedColumn<String> get failureCause => $composableBuilder(
+    column: $table.failureCause,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get failureCode =>
-      $composableBuilder(column: $table.failureCode, builder: (column) => column);
+  GeneratedColumn<String> get failureCode => $composableBuilder(
+    column: $table.failureCode,
+    builder: (column) => column,
+  );
 }
 
 class $$OutboxEntriesTableTableManager
@@ -1163,18 +1459,26 @@ class $$OutboxEntriesTableTableManager
           $$OutboxEntriesTableAnnotationComposer,
           $$OutboxEntriesTableCreateCompanionBuilder,
           $$OutboxEntriesTableUpdateCompanionBuilder,
-          (OutboxEntry, BaseReferences<_$OutboxDatabase, $OutboxEntriesTable, OutboxEntry>),
+          (
+            OutboxEntry,
+            BaseReferences<_$OutboxDatabase, $OutboxEntriesTable, OutboxEntry>,
+          ),
           OutboxEntry,
           PrefetchHooks Function()
         > {
-  $$OutboxEntriesTableTableManager(_$OutboxDatabase db, $OutboxEntriesTable table)
-    : super(
+  $$OutboxEntriesTableTableManager(
+    _$OutboxDatabase db,
+    $OutboxEntriesTable table,
+  ) : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$OutboxEntriesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$OutboxEntriesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$OutboxEntriesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$OutboxEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutboxEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutboxEntriesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> operationId = const Value.absent(),
@@ -1247,7 +1551,9 @@ class $$OutboxEntriesTableTableManager
                 failureCode: failureCode,
                 rowid: rowid,
               ),
-          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
           prefetchHooksCallback: null,
         ),
       );
@@ -1263,16 +1569,28 @@ typedef $$OutboxEntriesTableProcessedTableManager =
       $$OutboxEntriesTableAnnotationComposer,
       $$OutboxEntriesTableCreateCompanionBuilder,
       $$OutboxEntriesTableUpdateCompanionBuilder,
-      (OutboxEntry, BaseReferences<_$OutboxDatabase, $OutboxEntriesTable, OutboxEntry>),
+      (
+        OutboxEntry,
+        BaseReferences<_$OutboxDatabase, $OutboxEntriesTable, OutboxEntry>,
+      ),
       OutboxEntry,
       PrefetchHooks Function()
     >;
 typedef $$OutboxSyncStatusesTableCreateCompanionBuilder =
-    OutboxSyncStatusesCompanion Function({required String userId, required DateTime lastCompletedAt, Value<int> rowid});
+    OutboxSyncStatusesCompanion Function({
+      required String userId,
+      required DateTime lastCompletedAt,
+      Value<int> rowid,
+    });
 typedef $$OutboxSyncStatusesTableUpdateCompanionBuilder =
-    OutboxSyncStatusesCompanion Function({Value<String> userId, Value<DateTime> lastCompletedAt, Value<int> rowid});
+    OutboxSyncStatusesCompanion Function({
+      Value<String> userId,
+      Value<DateTime> lastCompletedAt,
+      Value<int> rowid,
+    });
 
-class $$OutboxSyncStatusesTableFilterComposer extends Composer<_$OutboxDatabase, $OutboxSyncStatusesTable> {
+class $$OutboxSyncStatusesTableFilterComposer
+    extends Composer<_$OutboxDatabase, $OutboxSyncStatusesTable> {
   $$OutboxSyncStatusesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1280,14 +1598,19 @@ class $$OutboxSyncStatusesTableFilterComposer extends Composer<_$OutboxDatabase,
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get lastCompletedAt =>
-      $composableBuilder(column: $table.lastCompletedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get lastCompletedAt => $composableBuilder(
+    column: $table.lastCompletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
-class $$OutboxSyncStatusesTableOrderingComposer extends Composer<_$OutboxDatabase, $OutboxSyncStatusesTable> {
+class $$OutboxSyncStatusesTableOrderingComposer
+    extends Composer<_$OutboxDatabase, $OutboxSyncStatusesTable> {
   $$OutboxSyncStatusesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1295,14 +1618,19 @@ class $$OutboxSyncStatusesTableOrderingComposer extends Composer<_$OutboxDatabas
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get lastCompletedAt =>
-      $composableBuilder(column: $table.lastCompletedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get lastCompletedAt => $composableBuilder(
+    column: $table.lastCompletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$OutboxSyncStatusesTableAnnotationComposer extends Composer<_$OutboxDatabase, $OutboxSyncStatusesTable> {
+class $$OutboxSyncStatusesTableAnnotationComposer
+    extends Composer<_$OutboxDatabase, $OutboxSyncStatusesTable> {
   $$OutboxSyncStatusesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1310,10 +1638,13 @@ class $$OutboxSyncStatusesTableAnnotationComposer extends Composer<_$OutboxDatab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get userId => $composableBuilder(column: $table.userId, builder: (column) => column);
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get lastCompletedAt =>
-      $composableBuilder(column: $table.lastCompletedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get lastCompletedAt => $composableBuilder(
+    column: $table.lastCompletedAt,
+    builder: (column) => column,
+  );
 }
 
 class $$OutboxSyncStatusesTableTableManager
@@ -1327,28 +1658,56 @@ class $$OutboxSyncStatusesTableTableManager
           $$OutboxSyncStatusesTableAnnotationComposer,
           $$OutboxSyncStatusesTableCreateCompanionBuilder,
           $$OutboxSyncStatusesTableUpdateCompanionBuilder,
-          (OutboxSyncStatuse, BaseReferences<_$OutboxDatabase, $OutboxSyncStatusesTable, OutboxSyncStatuse>),
+          (
+            OutboxSyncStatuse,
+            BaseReferences<
+              _$OutboxDatabase,
+              $OutboxSyncStatusesTable,
+              OutboxSyncStatuse
+            >,
+          ),
           OutboxSyncStatuse,
           PrefetchHooks Function()
         > {
-  $$OutboxSyncStatusesTableTableManager(_$OutboxDatabase db, $OutboxSyncStatusesTable table)
-    : super(
+  $$OutboxSyncStatusesTableTableManager(
+    _$OutboxDatabase db,
+    $OutboxSyncStatusesTable table,
+  ) : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$OutboxSyncStatusesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$OutboxSyncStatusesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$OutboxSyncStatusesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$OutboxSyncStatusesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutboxSyncStatusesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutboxSyncStatusesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
           updateCompanionCallback:
               ({
                 Value<String> userId = const Value.absent(),
                 Value<DateTime> lastCompletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => OutboxSyncStatusesCompanion(userId: userId, lastCompletedAt: lastCompletedAt, rowid: rowid),
+              }) => OutboxSyncStatusesCompanion(
+                userId: userId,
+                lastCompletedAt: lastCompletedAt,
+                rowid: rowid,
+              ),
           createCompanionCallback:
-              ({required String userId, required DateTime lastCompletedAt, Value<int> rowid = const Value.absent()}) =>
-                  OutboxSyncStatusesCompanion.insert(userId: userId, lastCompletedAt: lastCompletedAt, rowid: rowid),
-          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+              ({
+                required String userId,
+                required DateTime lastCompletedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => OutboxSyncStatusesCompanion.insert(
+                userId: userId,
+                lastCompletedAt: lastCompletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
           prefetchHooksCallback: null,
         ),
       );
@@ -1364,7 +1723,14 @@ typedef $$OutboxSyncStatusesTableProcessedTableManager =
       $$OutboxSyncStatusesTableAnnotationComposer,
       $$OutboxSyncStatusesTableCreateCompanionBuilder,
       $$OutboxSyncStatusesTableUpdateCompanionBuilder,
-      (OutboxSyncStatuse, BaseReferences<_$OutboxDatabase, $OutboxSyncStatusesTable, OutboxSyncStatuse>),
+      (
+        OutboxSyncStatuse,
+        BaseReferences<
+          _$OutboxDatabase,
+          $OutboxSyncStatusesTable,
+          OutboxSyncStatuse
+        >,
+      ),
       OutboxSyncStatuse,
       PrefetchHooks Function()
     >;
@@ -1372,7 +1738,8 @@ typedef $$OutboxSyncStatusesTableProcessedTableManager =
 class $OutboxDatabaseManager {
   final _$OutboxDatabase _db;
   $OutboxDatabaseManager(this._db);
-  $$OutboxEntriesTableTableManager get outboxEntries => $$OutboxEntriesTableTableManager(_db, _db.outboxEntries);
+  $$OutboxEntriesTableTableManager get outboxEntries =>
+      $$OutboxEntriesTableTableManager(_db, _db.outboxEntries);
   $$OutboxSyncStatusesTableTableManager get outboxSyncStatuses =>
       $$OutboxSyncStatusesTableTableManager(_db, _db.outboxSyncStatuses);
 }

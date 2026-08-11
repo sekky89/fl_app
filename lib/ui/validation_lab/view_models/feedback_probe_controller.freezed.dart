@@ -216,7 +216,7 @@ return idle(_that.phase,_that.fixture,_that.elapsed,_that.failureType);case _:
 
 class _FeedbackProbeState extends FeedbackProbeState {
   const _FeedbackProbeState({required this.phase, required this.fixture, required this.elapsed, this.failureType}): super._();
-
+  
 
 @override final  FeedbackProbePhase phase;
 @override final  FeedbackProbeFixture fixture;
@@ -288,7 +288,7 @@ as String?,
 
 class _FeedbackProbeStateIdle extends FeedbackProbeState {
   const _FeedbackProbeStateIdle({this.phase = FeedbackProbePhase.idle, this.fixture = FeedbackProbeFixture.audioAndHaptic, this.elapsed = Duration.zero, this.failureType}): super._();
-
+  
 
 @override@JsonKey() final  FeedbackProbePhase phase;
 @override@JsonKey() final  FeedbackProbeFixture fixture;
