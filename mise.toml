@@ -48,7 +48,7 @@ run = "dart run tool/flutter_task.dart build web"
 description = "Run the integrated design system Widgetbook with a browser-independent Web server"
 dir = "{{config_root}}/packages/design_system"
 raw_args = true
-run = "flutter run -d web-server -t lib/widgetbook.dart"
+run = "flutter run -d web-server --web-port 8081 -t lib/widgetbook.dart"
 
 [tasks."build:widgetbook:web"]
 description = "Build the integrated design system Widgetbook for Web"
@@ -76,6 +76,12 @@ run = "flutter gen-l10n"
 [tasks."generate:dart"]
 description = "Generate application and Widgetbook annotation-driven Dart sources"
 run = "dart run tooling/dart/check_dart_generation.dart . packages/design_system"
+
+[tasks."generate:widgetbook:watch"]
+description = "Watch and regenerate Widgetbook annotation-driven Dart sources"
+dir = "{{config_root}}/packages/design_system"
+raw_args = true
+run = "dart run build_runner watch"
 
 [tasks."generate:dart:check"]
 description = "Regenerate Dart code and fail when committed generated outputs were stale"

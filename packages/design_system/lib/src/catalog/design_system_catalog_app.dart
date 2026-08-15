@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -14,7 +15,17 @@ class DesignSystemCatalogApp extends StatelessWidget {
     return Widgetbook.material(
       directories: designSystemCatalogDirectories,
       addons: [
-        ViewportAddon(Viewports.all),
+        ViewportAddon([
+          IosViewports.iPhone13,
+          ...Viewports.all.where(
+            (viewport) => viewport.name != IosViewports.iPhone13.name,
+          ),
+        ]),
+        LocalizationAddon(
+          locales: const [Locale('en'), Locale('ja')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          initialLocale: const Locale('ja'),
+        ),
         MaterialThemeAddon(
           themes: [
             WidgetbookTheme(name: 'Light', data: AppTheme.light()),
@@ -28,7 +39,7 @@ class DesignSystemCatalogApp extends StatelessWidget {
       lightTheme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       header: const Text(
-        'FieldFlow Design System',
+        'Design System',
         style: TextStyle(fontWeight: FontWeight.w700),
       ),
       headerPadding: const EdgeInsets.all(16),

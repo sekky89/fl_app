@@ -10,6 +10,22 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:design_system/src/catalog/material_components/material_actions_catalog_page.dart'
+    as _design_system_src_catalog_material_components_material_actions_catalog_page;
+import 'package:design_system/src/catalog/material_components/material_components_overview_page.dart'
+    as _design_system_src_catalog_material_components_material_components_overview_page;
+import 'package:design_system/src/catalog/material_components/material_content_data_catalog_page.dart'
+    as _design_system_src_catalog_material_components_material_content_data_catalog_page;
+import 'package:design_system/src/catalog/material_components/material_feedback_catalog_page.dart'
+    as _design_system_src_catalog_material_components_material_feedback_catalog_page;
+import 'package:design_system/src/catalog/material_components/material_navigation_catalog_page.dart'
+    as _design_system_src_catalog_material_components_material_navigation_catalog_page;
+import 'package:design_system/src/catalog/material_components/material_screen_patterns_catalog.dart'
+    as _design_system_src_catalog_material_components_material_screen_patterns_catalog;
+import 'package:design_system/src/catalog/material_components/material_selection_input_catalog_page.dart'
+    as _design_system_src_catalog_material_components_material_selection_input_catalog_page;
+import 'package:design_system/src/catalog/material_components/material_utility_catalog_page.dart'
+    as _design_system_src_catalog_material_components_material_utility_catalog_page;
 import 'package:design_system/src/foundations/app_tokens.dart'
     as _design_system_src_foundations_app_tokens;
 import 'package:design_system/src/widgets/app_blocking_overlay.dart'
@@ -29,6 +45,127 @@ import 'package:design_system/src/widgets/app_state_card.dart'
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
 
 final directories = <_widgetbook.WidgetbookNode>[
+  _widgetbook.WidgetbookCategory(
+    name: 'Material',
+    children: [
+      _widgetbook.WidgetbookFolder(
+        name: 'components',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialActionsCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_actions_catalog_page
+                        .materialActionsOverview,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialComponentsCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_components_overview_page
+                        .materialComponentsOverview,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialContentDataCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_content_data_catalog_page
+                        .materialContentDataOverview,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialFeedbackCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_feedback_catalog_page
+                        .materialFeedbackOverview,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialNavigationCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_navigation_catalog_page
+                        .materialNavigationOverview,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialSelectionInputCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_selection_input_catalog_page
+                        .materialSelectionInputOverview,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialUtilityCatalogPage',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Overview',
+                builder:
+                    _design_system_src_catalog_material_components_material_utility_catalog_page
+                        .materialUtilityOverview,
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'patterns',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'MaterialScreenPatternsCatalog',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Details',
+                builder:
+                    _design_system_src_catalog_material_components_material_screen_patterns_catalog
+                        .materialDetailsPattern,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Form',
+                builder:
+                    _design_system_src_catalog_material_components_material_screen_patterns_catalog
+                        .materialFormPattern,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'List and search',
+                builder:
+                    _design_system_src_catalog_material_components_material_screen_patterns_catalog
+                        .materialListAndSearchPattern,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'List, tabs and search',
+                builder:
+                    _design_system_src_catalog_material_components_material_screen_patterns_catalog
+                        .materialTabbedListAndSearchPattern,
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  ),
   _widgetbook.WidgetbookFolder(
     name: 'foundations',
     children: [

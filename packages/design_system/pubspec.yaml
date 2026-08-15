@@ -10,6 +10,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  google_fonts: ^8.2.1
   widgetbook: 3.25.0
   widgetbook_annotation: 3.11.0
 
