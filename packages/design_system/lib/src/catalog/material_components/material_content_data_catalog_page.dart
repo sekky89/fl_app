@@ -112,44 +112,39 @@ class _MaterialContentDataCatalogPageState
         MaterialCatalogSection(
           id: 'content-data.list-tiles',
           title: text('List tiles', 'リストタイル'),
-          child: Card.outlined(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ListTile(title: Text(text('One-line list tile', '1行リストタイル'))),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.person)),
-                  title: Text(text('Two-line list tile', '2行リストタイル')),
-                  subtitle: Text(text('Supporting text', '補足テキスト')),
-                  trailing: const Icon(Icons.chevron_right),
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  isThreeLine: true,
-                  leading: const Icon(Icons.article_outlined),
-                  title: Text(text('Three-line list tile', '3行リストタイル')),
-                  subtitle: Text(
-                    text(
-                      'Supporting text that wraps onto another line for comparison.',
-                      '比較用に別の行へ折り返される補足テキスト。',
-                    ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(title: Text(text('One-line list tile', '1行リストタイル'))),
+              ListTile(
+                leading: const CircleAvatar(child: Icon(Icons.person)),
+                title: Text(text('Two-line list tile', '2行リストタイル')),
+                subtitle: Text(text('Supporting text', '補足テキスト')),
+                trailing: const Icon(Icons.chevron_right),
+              ),
+              ListTile(
+                isThreeLine: true,
+                leading: const Icon(Icons.article_outlined),
+                title: Text(text('Three-line list tile', '3行リストタイル')),
+                subtitle: Text(
+                  text(
+                    'Supporting text that wraps onto another line for comparison.',
+                    '比較用に別の行へ折り返される補足テキスト。',
                   ),
-                  trailing: const Checkbox(value: true, onChanged: _ignoreBool),
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  selected: true,
-                  leading: const Icon(Icons.check_circle_outline),
-                  title: Text(text('Selected list tile', '選択済みのリストタイル')),
-                ),
-                ListTile(
-                  enabled: false,
-                  leading: const Icon(Icons.block),
-                  title: Text(text('Disabled list tile', '無効なリストタイル')),
-                ),
-              ],
-            ),
+                trailing: const Checkbox(value: true, onChanged: _ignoreBool),
+              ),
+              ListTile(
+                selected: true,
+                leading: const Icon(Icons.check_circle_outline),
+                title: Text(text('Selected list tile', '選択済みのリストタイル')),
+              ),
+              ListTile(
+                enabled: false,
+                leading: const Icon(Icons.block),
+                title: Text(text('Disabled list tile', '無効なリストタイル')),
+              ),
+            ],
           ),
         ),
         MaterialCatalogSection(

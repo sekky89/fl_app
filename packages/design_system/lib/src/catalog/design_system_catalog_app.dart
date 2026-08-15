@@ -12,6 +12,10 @@ class DesignSystemCatalogApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lightVariantTheme = WidgetbookTheme(
+      name: 'Light variant',
+      data: AppTheme.lightVariant(),
+    );
     return Widgetbook.material(
       directories: designSystemCatalogDirectories,
       addons: [
@@ -29,8 +33,10 @@ class DesignSystemCatalogApp extends StatelessWidget {
         MaterialThemeAddon(
           themes: [
             WidgetbookTheme(name: 'Light', data: AppTheme.light()),
+            lightVariantTheme,
             WidgetbookTheme(name: 'Dark', data: AppTheme.dark()),
           ],
+          initialTheme: lightVariantTheme,
         ),
         TextScaleAddon(min: 1, max: 3, divisions: 4),
         AlignmentAddon(),

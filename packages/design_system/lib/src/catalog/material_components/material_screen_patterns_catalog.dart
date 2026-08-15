@@ -1,42 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
+import '../../automation/automation_id.dart';
+import '../../foundations/app_layout_theme.dart';
 import '../../foundations/app_tokens.dart';
+import '../../widgets/app_bar_title.dart';
+import '../../widgets/app_progress_indicator.dart';
 
 abstract final class MaterialScreenPatternsCatalog {}
 
-@widgetbook.UseCase(
-  name: 'List and search',
-  type: MaterialScreenPatternsCatalog,
-  path: '[Material]/patterns',
-)
+@widgetbook.UseCase(name: 'List and search', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialListAndSearchPattern(BuildContext context) {
   return const _ListAndSearchScreen();
 }
 
-@widgetbook.UseCase(
-  name: 'List, tabs and search',
-  type: MaterialScreenPatternsCatalog,
-  path: '[Material]/patterns',
-)
+@widgetbook.UseCase(name: 'List, tabs and search', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialTabbedListAndSearchPattern(BuildContext context) {
   return const _TabbedListAndSearchScreen();
 }
 
-@widgetbook.UseCase(
-  name: 'Details',
-  type: MaterialScreenPatternsCatalog,
-  path: '[Material]/patterns',
-)
+@widgetbook.UseCase(name: 'Details', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialDetailsPattern(BuildContext context) {
   return const _DetailsScreen();
 }
 
-@widgetbook.UseCase(
-  name: 'Form',
-  type: MaterialScreenPatternsCatalog,
-  path: '[Material]/patterns',
-)
+@widgetbook.UseCase(name: 'Form', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialFormPattern(BuildContext context) {
   return const _FormScreen();
 }
@@ -55,20 +43,16 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
   @override
   Widget build(BuildContext context) {
     final japanese = _isJapanese(context);
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(text('Items', '項目一覧')),
+        title: AppBarTitle(child: Text(text('Items', '項目一覧'))),
         actions: [
           IconButton(
             tooltip: text('Notifications', '通知'),
             onPressed: _doNothing,
-            icon: const Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications_outlined),
-            ),
+            icon: const Badge(label: Text('3'), child: Icon(Icons.notifications_outlined)),
           ),
         ],
       ),
@@ -78,7 +62,7 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
         children: [
           SearchBar(
             hintText: text('Search items', '項目を検索'),
-            leading: const Icon(Icons.search),
+            leading: const _SearchLeadingIcon(),
             trailing: [
               IconButton(
                 tooltip: text('More filters', 'その他の絞り込み'),
@@ -109,21 +93,15 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
             Icons.article_outlined,
             Icons.inventory_2_outlined,
             Icons.folder_outlined,
-          ].indexed) ...[
-            Card(
-              key: index == 2
-                  ? const ValueKey<String>('material.patterns.list.end')
-                  : null,
-              child: ListTile(
-                leading: Icon(icon),
-                title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
-                subtitle: Text(text('Supporting description', '補足説明')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: _doNothing,
-              ),
+          ].indexed)
+            ListTile(
+              key: index == 2 ? const ValueKey<String>('material.patterns.list.end') : null,
+              leading: Icon(icon),
+              title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
+              subtitle: Text(text('Supporting description', '補足説明')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _doNothing,
             ),
-            if (index != 2) const SizedBox(height: AppSpacing.small),
-          ],
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -133,8 +111,7 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _navigationIndex,
-        onDestinationSelected: (index) =>
-            setState(() => _navigationIndex = index),
+        onDestinationSelected: (index) => setState(() => _navigationIndex = index),
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.list_outlined),
@@ -161,122 +138,112 @@ class _TabbedListAndSearchScreen extends StatefulWidget {
   const _TabbedListAndSearchScreen();
 
   @override
-  State<_TabbedListAndSearchScreen> createState() =>
-      _TabbedListAndSearchScreenState();
+  State<_TabbedListAndSearchScreen> createState() => _TabbedListAndSearchScreenState();
 }
 
-class _TabbedListAndSearchScreenState
-    extends State<_TabbedListAndSearchScreen> {
-  int _navigationIndex = 0;
+class _TabbedListAndSearchScreenState extends State<_TabbedListAndSearchScreen> {
   int _filterIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     final japanese = _isJapanese(context);
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        body: CustomScrollView(
-          key: const ValueKey<String>('material.patterns.tabbed-list.scroll'),
-          slivers: [
-            SliverAppBar(
-              pinned: true,
-              title: Text(text('Items', '項目一覧')),
-              actions: [
-                IconButton(
-                  tooltip: text('Notifications', '通知'),
-                  onPressed: _doNothing,
-                  icon: const Badge(
-                    label: Text('3'),
-                    child: Icon(Icons.notifications_outlined),
+        extendBody: true,
+        body: Builder(
+          builder: (bodyContext) {
+            final actionPanelInset = MediaQuery.paddingOf(bodyContext).bottom;
+            return CustomScrollView(
+              key: const ValueKey<String>('material.patterns.tabbed-list.scroll'),
+              slivers: [
+                SliverAppBar(
+                  pinned: true,
+                  toolbarHeight: Theme.of(context).appBarTheme.toolbarHeight ?? kToolbarHeight,
+                  titleSpacing: Theme.of(context).extension<AppLayoutThemeData>()?.appBarTitleSpacingWithLeading,
+                  leading: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 16),
+                      child: IconButton(
+                        tooltip: text('Back', '戻る'),
+                        onPressed: _doNothing,
+                        iconSize: 24,
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints.tightFor(width: 24, height: 24),
+                        style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                        icon: const Icon(Icons.arrow_back),
+                      ),
+                    ),
+                  ),
+                  title: AppBarTitle(child: Text(text('Items', '項目一覧'))),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SearchBar(
+                          hintText: text('Search items', '項目を検索'),
+                          leading: const _SearchLeadingIcon(),
+                          trailing: [
+                            IconButton(
+                              tooltip: text('More filters', 'その他の絞り込み'),
+                              onPressed: _doNothing,
+                              icon: const Icon(Icons.tune),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.medium),
+                        Wrap(
+                          spacing: AppSpacing.small,
+                          runSpacing: AppSpacing.small,
+                          children: [
+                            for (final (index, label) in [
+                              text('All', 'すべて'),
+                              text('Active', '有効'),
+                              text('Archived', 'アーカイブ'),
+                            ].indexed)
+                              FilterChip(
+                                label: Text(label),
+                                selected: _filterIndex == index,
+                                onSelected: (_) => setState(() => _filterIndex = index),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.small),
+                      ],
+                    ),
                   ),
                 ),
-              ],
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.medium,
-                AppSpacing.medium,
-                AppSpacing.medium,
-                0,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SearchBar(
-                      hintText: text('Search items', '項目を検索'),
-                      leading: const Icon(Icons.search),
-                      trailing: [
-                        IconButton(
-                          tooltip: text('More filters', 'その他の絞り込み'),
-                          onPressed: _doNothing,
-                          icon: const Icon(Icons.tune),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.medium),
-                    Wrap(
-                      spacing: AppSpacing.small,
-                      runSpacing: AppSpacing.small,
-                      children: [
-                        for (final (index, label) in [
-                          text('All', 'すべて'),
-                          text('Active', '有効'),
-                          text('Archived', 'アーカイブ'),
-                        ].indexed)
-                          FilterChip(
-                            label: Text(label),
-                            selected: _filterIndex == index,
-                            onSelected: (_) =>
-                                setState(() => _filterIndex = index),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.small),
-                  ],
+                SliverAppBar(
+                  pinned: true,
+                  primary: false,
+                  automaticallyImplyLeading: false,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  toolbarHeight: 0,
+                  bottom: TabBar.secondary(
+                    tabs: [
+                      Tab(text: text('Recent', '最近')),
+                      Tab(text: text('Assigned', '担当')),
+                      Tab(text: text('All', 'すべて')),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-            SliverAppBar(
-              pinned: true,
-              primary: false,
-              automaticallyImplyLeading: false,
-              toolbarHeight: 0,
-              bottom: TabBar.secondary(
-                tabs: [
-                  Tab(text: text('Recent', '最近')),
-                  Tab(text: text('Assigned', '担当')),
-                  Tab(text: text('All', 'すべて')),
-                ],
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.medium,
-                AppSpacing.small,
-                AppSpacing.medium,
-                AppSpacing.medium,
-              ),
-              sliver: SliverList.builder(
-                itemCount: 30,
-                itemBuilder: (context, index) => Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.small),
-                  child: Card(
-                    key: index == 29
-                        ? const ValueKey<String>(
-                            'material.patterns.tabbed-list.end',
-                          )
-                        : null,
-                    child: ListTile(
-                      leading: Icon(switch (index % 3) {
-                        0 => Icons.article_outlined,
-                        1 => Icons.inventory_2_outlined,
-                        _ => Icons.folder_outlined,
-                      }),
+                SliverPadding(
+                  padding: EdgeInsets.only(bottom: actionPanelInset + AppSpacing.medium),
+                  sliver: SliverList.builder(
+                    itemCount: 200,
+                    itemBuilder: (context, index) => ListTile(
+                      key: index == 199 ? const ValueKey<String>('material.patterns.tabbed-list.end') : null,
+                      leading: AppProgressIndicator(
+                        automationId: AutomationId('material.patterns.tabbed-list.progress.$index'),
+                        percent: (index * 17 + 20) % 101,
+                        semanticsLabel: text('Progress', '進捗'),
+                      ),
                       title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
                       subtitle: Text(text('Supporting description', '補足説明')),
                       trailing: const Icon(Icons.chevron_right),
@@ -284,36 +251,42 @@ class _TabbedListAndSearchScreenState
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         ),
-        floatingActionButton: FloatingActionButton(
-          tooltip: text('Add item', '項目を追加'),
-          onPressed: _doNothing,
-          child: const Icon(Icons.add),
-        ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _navigationIndex,
-          onDestinationSelected: (index) =>
-              setState(() => _navigationIndex = index),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.list_outlined),
-              selectedIcon: const Icon(Icons.list),
-              label: text('Items', '一覧'),
+        bottomNavigationBar: DecoratedBox(
+          key: const ValueKey<String>('material.patterns.tabbed-list.actions'),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Theme.of(context).colorScheme.surfaceContainerLowest.withValues(alpha: 0),
+                Theme.of(context).colorScheme.surfaceContainerLowest.withValues(alpha: 0.92),
+                Theme.of(context).colorScheme.surfaceContainerLowest,
+              ],
+              stops: const [0, 0.35, 1],
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.favorite_outline),
-              selectedIcon: const Icon(Icons.favorite),
-              label: text('Saved', '保存済み'),
+          ),
+          child: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(
+              AppSpacing.medium,
+              AppSpacing.large,
+              AppSpacing.medium,
+              AppSpacing.medium,
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: text('Settings', '設定'),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FilledButton.tonal(onPressed: _doNothing, child: Text(text('Reset filters', '条件をリセット'))),
+                const SizedBox(height: AppSpacing.small),
+                FilledButton(onPressed: _doNothing, child: Text(text('Apply filters', '検索条件を適用'))),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -326,18 +299,13 @@ class _DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final japanese = _isJapanese(context);
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(text('Details', '詳細')),
+        title: AppBarTitle(child: Text(text('Details', '詳細'))),
         actions: [
-          IconButton(
-            tooltip: text('More actions', 'その他の操作'),
-            onPressed: _doNothing,
-            icon: const Icon(Icons.more_vert),
-          ),
+          IconButton(tooltip: text('More actions', 'その他の操作'), onPressed: _doNothing, icon: const Icon(Icons.more_vert)),
         ],
       ),
       body: ListView(
@@ -385,9 +353,7 @@ class _DetailsScreen extends StatelessWidget {
                 ListTile(
                   leading: const Icon(Icons.notes_outlined),
                   title: Text(text('Notes', 'メモ')),
-                  subtitle: Text(
-                    text('Supporting details for this item.', 'この項目の補足情報です。'),
-                  ),
+                  subtitle: Text(text('Supporting details for this item.', 'この項目の補足情報です。')),
                 ),
               ],
             ),
@@ -430,18 +396,13 @@ class _FormScreenState extends State<_FormScreen> {
   @override
   Widget build(BuildContext context) {
     final japanese = _isJapanese(context);
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(text('Create', '作成')),
+        title: AppBarTitle(child: Text(text('Create', '作成'))),
         actions: [
-          IconButton(
-            tooltip: text('Save', '保存'),
-            onPressed: _doNothing,
-            icon: const Icon(Icons.save_outlined),
-          ),
+          IconButton(tooltip: text('Save', '保存'), onPressed: _doNothing, icon: const Icon(Icons.save_outlined)),
         ],
       ),
       body: ListView(
@@ -449,18 +410,12 @@ class _FormScreenState extends State<_FormScreen> {
         padding: const EdgeInsets.all(AppSpacing.medium),
         children: [
           TextFormField(
-            decoration: InputDecoration(
-              labelText: text('Title', 'タイトル'),
-              hintText: text('Enter a title', 'タイトルを入力'),
-            ),
+            decoration: InputDecoration(labelText: text('Title', 'タイトル'), hintText: text('Enter a title', 'タイトルを入力')),
           ),
           const SizedBox(height: AppSpacing.medium),
           TextFormField(
             maxLines: 3,
-            decoration: InputDecoration(
-              labelText: text('Description', '説明'),
-              alignLabelWithHint: true,
-            ),
+            decoration: InputDecoration(labelText: text('Description', '説明'), alignLabelWithHint: true),
           ),
           const SizedBox(height: AppSpacing.medium),
           LayoutBuilder(
@@ -469,14 +424,8 @@ class _FormScreenState extends State<_FormScreen> {
               label: Text(text('Category', 'カテゴリ')),
               initialSelection: 'general',
               dropdownMenuEntries: [
-                DropdownMenuEntry(
-                  value: 'general',
-                  label: text('General', '一般'),
-                ),
-                DropdownMenuEntry(
-                  value: 'planning',
-                  label: text('Planning', '計画'),
-                ),
+                DropdownMenuEntry(value: 'general', label: text('General', '一般')),
+                DropdownMenuEntry(value: 'planning', label: text('Planning', '計画')),
                 DropdownMenuEntry(value: 'review', label: text('Review', '確認')),
               ],
             ),
@@ -487,15 +436,11 @@ class _FormScreenState extends State<_FormScreen> {
             child: SegmentedButton<String>(
               segments: [
                 ButtonSegment(value: 'low', label: Text(text('Low', '低'))),
-                ButtonSegment(
-                  value: 'normal',
-                  label: Text(text('Normal', '標準')),
-                ),
+                ButtonSegment(value: 'normal', label: Text(text('Normal', '標準'))),
                 ButtonSegment(value: 'high', label: Text(text('High', '高'))),
               ],
               selected: {_priority},
-              onSelectionChanged: (selection) =>
-                  setState(() => _priority = selection.single),
+              onSelectionChanged: (selection) => setState(() => _priority = selection.single),
             ),
           ),
           const SizedBox(height: AppSpacing.small),
@@ -523,7 +468,20 @@ class _FormScreenState extends State<_FormScreen> {
   }
 }
 
-bool _isJapanese(BuildContext context) =>
-    Localizations.localeOf(context).languageCode == 'ja';
+class _SearchLeadingIcon extends StatelessWidget {
+  const _SearchLeadingIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    final padding = Theme.of(context).extension<AppLayoutThemeData>()?.searchLeadingPadding ?? EdgeInsets.zero;
+    return Padding(
+      key: const ValueKey<String>('material.patterns.search.leading'),
+      padding: padding,
+      child: const Icon(Icons.search),
+    );
+  }
+}
+
+bool _isJapanese(BuildContext context) => Localizations.localeOf(context).languageCode == 'ja';
 
 void _doNothing() {}

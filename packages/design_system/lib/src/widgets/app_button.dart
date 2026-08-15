@@ -47,22 +47,28 @@ class AppButton extends StatelessWidget {
               mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.small)],
+                if (leading != null) ...[
+                  leading!,
+                  const SizedBox(width: AppSpacing.small),
+                ],
                 Flexible(child: Text(label, textAlign: TextAlign.center)),
               ],
             ),
     );
     const style = ButtonStyle(
       minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)),
-      padding: WidgetStatePropertyAll<EdgeInsets>(
-        EdgeInsets.symmetric(horizontal: AppSpacing.medium, vertical: AppSpacing.small),
-      ),
       shape: WidgetStatePropertyAll<OutlinedBorder>(
-        RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium)),
+        ),
       ),
     );
     final button = switch (variant) {
-      AppButtonVariant.primary => FilledButton(onPressed: effectiveOnPressed, style: style, child: child),
+      AppButtonVariant.primary => FilledButton(
+        onPressed: effectiveOnPressed,
+        style: style,
+        child: child,
+      ),
       AppButtonVariant.destructive => FilledButton(
         onPressed: effectiveOnPressed,
         style: style.merge(
@@ -73,14 +79,20 @@ class AppButton extends StatelessWidget {
         ),
         child: child,
       ),
-      AppButtonVariant.secondary => OutlinedButton(onPressed: effectiveOnPressed, style: style, child: child),
+      AppButtonVariant.secondary => OutlinedButton(
+        onPressed: effectiveOnPressed,
+        style: style,
+        child: child,
+      ),
     };
 
     return Semantics(
       key: ValueKey<String>(automationId.value),
       identifier: automationId.value,
       label: label,
-      value: isLoading ? 'loading' : (effectiveOnPressed == null ? 'disabled' : 'idle'),
+      value: isLoading
+          ? 'loading'
+          : (effectiveOnPressed == null ? 'disabled' : 'idle'),
       button: true,
       enabled: effectiveOnPressed != null,
       onTap: effectiveOnPressed,
@@ -95,7 +107,9 @@ class AppButton extends StatelessWidget {
 Widget appButtonPlayground(BuildContext context) => AppButton(
   automationId: const AutomationId('catalog.app-button'),
   label: context.knobs.string(label: 'Label', initialValue: 'Label'),
-  onPressed: context.knobs.boolean(label: 'Enabled', initialValue: true) ? () {} : null,
+  onPressed: context.knobs.boolean(label: 'Enabled', initialValue: true)
+      ? () {}
+      : null,
   variant: context.knobs.object.dropdown<AppButtonVariant>(
     label: 'Variant',
     options: AppButtonVariant.values,

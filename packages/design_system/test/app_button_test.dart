@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'test_automation_ids.dart';
 
 void main() {
-  Widget buildSubject(Widget child, {double textScaleFactor = 1}) {
+  Widget buildSubject(Widget child, {double textScaleFactor = 1, ThemeData? theme}) {
     return MaterialApp(
-      theme: AppTheme.light(),
+      theme: theme ?? AppTheme.light(),
       home: MediaQuery(
         data: MediaQueryData(textScaler: TextScaler.linear(textScaleFactor)),
         child: Scaffold(body: Center(child: child)),
@@ -46,6 +46,31 @@ void main() {
 
     expect(find.byType(OutlinedButton), findsOneWidget);
     expect(tester.getSize(find.byType(OutlinedButton)).height, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets('light variant weights primary above secondary labels', (tester) async {
+    await tester.pumpWidget(
+      buildSubject(
+        AppButton(automationId: TestAutomationIds.primary, label: 'Save', onPressed: () {}),
+        theme: AppTheme.lightVariant(),
+      ),
+    );
+    expect(DefaultTextStyle.of(tester.element(find.text('Save'))).style.fontWeight, FontWeight.w500);
+    expect(DefaultTextStyle.of(tester.element(find.text('Save'))).style.fontSize, 16);
+
+    await tester.pumpWidget(
+      buildSubject(
+        AppButton(
+          automationId: TestAutomationIds.secondary,
+          label: 'Cancel',
+          variant: AppButtonVariant.secondary,
+          onPressed: () {},
+        ),
+        theme: AppTheme.lightVariant(),
+      ),
+    );
+    expect(DefaultTextStyle.of(tester.element(find.text('Cancel'))).style.fontWeight, FontWeight.w400);
+    expect(DefaultTextStyle.of(tester.element(find.text('Cancel'))).style.fontSize, 16);
   });
 
   testWidgets('disabled button cannot be invoked', (tester) async {

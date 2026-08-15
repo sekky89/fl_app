@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+
+/// Layout values that Flutter's built-in component themes do not expose.
+@immutable
+final class AppLayoutThemeData extends ThemeExtension<AppLayoutThemeData> {
+  const AppLayoutThemeData({
+    required this.appBarTitlePadding,
+    required this.appBarTitleSpacingWithLeading,
+    required this.searchLeadingPadding,
+  });
+
+  final EdgeInsets appBarTitlePadding;
+  final double appBarTitleSpacingWithLeading;
+  final EdgeInsets searchLeadingPadding;
+
+  @override
+  AppLayoutThemeData copyWith({
+    EdgeInsets? appBarTitlePadding,
+    double? appBarTitleSpacingWithLeading,
+    EdgeInsets? searchLeadingPadding,
+  }) {
+    return AppLayoutThemeData(
+      appBarTitlePadding: appBarTitlePadding ?? this.appBarTitlePadding,
+      appBarTitleSpacingWithLeading: appBarTitleSpacingWithLeading ?? this.appBarTitleSpacingWithLeading,
+      searchLeadingPadding: searchLeadingPadding ?? this.searchLeadingPadding,
+    );
+  }
+
+  @override
+  AppLayoutThemeData lerp(covariant AppLayoutThemeData? other, double t) {
+    if (other == null) {
+      return this;
+    }
+    return AppLayoutThemeData(
+      appBarTitlePadding: EdgeInsets.lerp(appBarTitlePadding, other.appBarTitlePadding, t)!,
+      appBarTitleSpacingWithLeading:
+          appBarTitleSpacingWithLeading + (other.appBarTitleSpacingWithLeading - appBarTitleSpacingWithLeading) * t,
+      searchLeadingPadding: EdgeInsets.lerp(searchLeadingPadding, other.searchLeadingPadding, t)!,
+    );
+  }
+}
