@@ -8,7 +8,7 @@ import 'app_tokens.dart';
 /// Creates the application Material themes from one seed color.
 abstract final class AppTheme {
   static const _brandSeed = Color(0xFF006B68);
-  static const _variantSeed = Color(0xFF181C32);
+  static const _variantSeed = Color(0xFF381B20);
 
   static ThemeData light({Color seedColor = _brandSeed}) {
     return _build(seedColor: seedColor, brightness: Brightness.light);

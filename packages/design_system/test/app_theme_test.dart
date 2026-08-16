@@ -21,7 +21,7 @@ void main() {
 
     expect(variant.brightness, Brightness.light);
     expect(variant.colorScheme.primary, isNot(light.colorScheme.primary));
-    expect(variant.colorScheme.primary, const Color(0xFF181C32));
+    expect(variant.colorScheme.primary, const Color(0xFF381B20));
     expect(variant.colorScheme.onPrimary, Colors.white);
     expect(light.appBarTheme.centerTitle, isNull);
     expect(variant.appBarTheme.centerTitle, isFalse);
