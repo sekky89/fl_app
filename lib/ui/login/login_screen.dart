@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ class LoginScreen extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       body: Semantics(
-        identifier: ScreenAutomationIds.login.value,
+        identifier: ScreenSemanticIds.login.value,
         container: true,
         child: Center(
           child: SingleChildScrollView(
@@ -43,12 +43,18 @@ class LoginScreen extends ConsumerWidget {
                       const SizedBox(height: ds.AppSpacing.small),
                       Text(l10n.loginDescription, textAlign: TextAlign.center),
                       const SizedBox(height: ds.AppSpacing.large),
-                      ds.Button(
-                        automationId: LoginAutomationIds.submit,
+                      Semantics(
+                        key: ValueKey<String>(LoginSemanticIds.submit.value),
+                        identifier: LoginSemanticIds.submit.value,
                         label: l10n.loginAction,
-                        leading: const Icon(Icons.login),
-                        expand: true,
-                        onPressed: ref.read(sessionControllerProvider.notifier).login,
+                        button: true,
+                        onTap: ref.read(sessionControllerProvider.notifier).login,
+                        excludeSemantics: true,
+                        child: FilledButton.icon(
+                          onPressed: ref.read(sessionControllerProvider.notifier).login,
+                          icon: const Icon(Icons.login),
+                          label: Text(l10n.loginAction),
+                        ),
                       ),
                     ],
                   ),
@@ -73,7 +79,7 @@ class SessionLoadingScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ds.LoadingIndicator(automationId: LoginAutomationIds.sessionLoading, size: 40),
+            const ds.LoadingIndicator(semanticId: LoginSemanticIds.sessionLoading, size: 40),
             const SizedBox(height: ds.AppSpacing.medium),
             Text(l10n.loadingSession),
           ],
@@ -100,19 +106,25 @@ class ConfigurationErrorScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ds.StateCard(
-                  automationId: LoginAutomationIds.error,
-                  actionAutomationId: FeedbackAutomationIds.errorRetry,
+                  semanticId: LoginSemanticIds.error,
+                  actionSemanticId: FeedbackSemanticIds.errorRetry,
                   variant: ds.StateCardVariant.error,
                   title: l10n.configurationError,
                   actionLabel: l10n.retry,
                   onAction: ref.read(sessionControllerProvider.notifier).login,
                 ),
                 const SizedBox(height: ds.AppSpacing.medium),
-                ds.Button(
-                  automationId: LoginAutomationIds.configurationLogout,
+                Semantics(
+                  key: ValueKey<String>(LoginSemanticIds.configurationLogout.value),
+                  identifier: LoginSemanticIds.configurationLogout.value,
                   label: l10n.logout,
-                  variant: ds.ButtonVariant.secondary,
-                  onPressed: ref.read(sessionControllerProvider.notifier).logout,
+                  button: true,
+                  onTap: ref.read(sessionControllerProvider.notifier).logout,
+                  excludeSemantics: true,
+                  child: OutlinedButton(
+                    onPressed: ref.read(sessionControllerProvider.notifier).logout,
+                    child: Text(l10n.logout),
+                  ),
                 ),
               ],
             ),

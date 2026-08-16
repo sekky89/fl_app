@@ -5,7 +5,7 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,13 +27,13 @@ void main() {
     );
 
     await loginBusinessApp(tester);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
 
     await openFirstWorkflow(tester);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
 
     await openFirstInventoryItem(tester);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
     expect(lifecycle.disposals, isEmpty);
 
     await tester.enterText(find.byType(TextFormField).first, '1');
@@ -44,7 +44,7 @@ void main() {
 
     await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton)));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
 
     final pageDisposalsAfterCountPop = lifecycle.disposals.whereType<PageScopeDisposed>().toList();
     expect(pageDisposalsAfterCountPop, hasLength(1));
@@ -55,7 +55,7 @@ void main() {
     await tester.tap(find.byType(BackButton));
     expect(terminatedFlows, isEmpty);
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
     expect(terminatedFlows, [flowInstanceId]);
 
     expect(

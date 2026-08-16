@@ -1,4 +1,4 @@
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
@@ -27,32 +27,32 @@ void main() {
     );
 
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.login.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value).first);
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value).first);
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
 
-    final inventoryRows = find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value);
+    final inventoryRows = find.bySemanticsIdentifier(InventorySemanticIds.listItem.value);
     expect(inventoryRows, findsNWidgets(2));
     await tester.enterText(find.descendant(of: inventoryRows.at(0), matching: find.byType(TextFormField)), '24');
     await tester.enterText(find.descendant(of: inventoryRows.at(1), matching: find.byType(TextFormField)), '8');
 
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.reviewSubmit.value));
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.reviewSubmit.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryReview.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryReview.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.reviewSubmit.value));
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.reviewSubmit.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventorySubmit.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.submitSuccess.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventorySubmit.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.submitSuccess.value), findsOneWidget);
   });
 }

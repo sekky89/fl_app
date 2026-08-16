@@ -257,8 +257,10 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 - Color、Typography、Spacing、Radius、Elevationなどのdesign token
 - Theme／ThemeExtension
-- Button、TextField、Dialog、Loading、Empty Stateなど、業務知識を持たないUI primitive
+- Dialog、Loading、Empty Stateなど、Material標準Widgetだけでは表せない共有UI primitive
 - 一貫したタップ領域、Semantics、エラー表示、disabled／loading状態
+
+Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た目を統一し、単なる転送wrapperをDesign Systemに作らない。強調度は画面内の役割に応じてMaterial標準variantから選び、安定した`SemanticId`は呼び出し側の`Semantics.identifier`へ明示する。複数featureで同じ独自状態と操作契約が実際に共有された場合だけ、責務を限定したcomponentへの昇格を再検討する。
 
 `design_system` には以下を含めない。
 
@@ -282,9 +284,9 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 ### Design system catalog／Widgetbook
 
-- Design SystemのUse Caseは`packages/design_system`の所有Widget sourceへ同居させ、追加漏れをarchitecture validationで拒否する。この配置はアプリScreen catalog導入後も移設しない。
-- 実行可能なWidgetbookの`main()`は`apps/app_widgetbook`だけに置く。この単一catalogはDesign Systemが生成したnavigation treeと、アプリScreenのUse Caseを合成する。root applicationの`pubspec.yaml`、production entrypoint、View、ViewModelからWidgetbookを参照しない。
-- アプリScreenのUse Caseとfixtureは`apps/app_widgetbook`で所有する。Use Caseは実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。navigationでは`[App Screens]` category配下へ置き、Design System componentと所有境界を混同させない。
+- Design Systemのprimitive／componentのUse Caseは`packages/design_system`の所有Widget sourceへ同居させ、追加漏れをarchitecture validationで拒否する。この配置はアプリScreen catalog導入後も移設しない。一方、検索、tab、filter等のアプリ状態と操作を組み合わせるfull-screen patternは、業務データをfixtureで表していてもDesign Systemの所有物とはせず、root applicationのScreenとViewModelへ移す。
+- 実行可能なWidgetbookの`main()`は`apps/app_widgetbook`だけに置く。この単一catalogはDesign Systemが生成したnavigation treeと、アプリScreenのUse Caseを合成する。aggregate navigationではアプリScreenを`[App Screens]`、Design System treeを`[Design System]` category配下へ明示的に分ける。root applicationの`pubspec.yaml`、production entrypoint、View、ViewModelからWidgetbookを参照しない。
+- アプリScreenおよびアプリ所有のfull-screen patternのUse Caseとfixtureは`apps/app_widgetbook`で所有する。Use Caseはroot applicationにある実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。navigationでは`[App Screens]` category配下へ置き、Design System componentと所有境界を混同させない。
 - `lib/src/widgets`の公開`StatelessWidget`と同じsource内に、公式の`@UseCase(type: ...)`をWidget定義の直後へ置く。Knobとconstructor引数の対応を所有Widgetから離れた中央ファイルや独自generatorへ移さない。複数引数のconstructor不変条件は、一つのUse Case内で関連引数をまとめて構築し、独立Knobから不正な組み合わせを作らない。
 - catalog entrypoint、同居Use Case、fixture、viewport等は`design_system` package内で所有する。通常の公開entrypointはproduction symbolだけを`show`で列挙し、Use Case関数とcatalog専用specimenを公開しない。business app、Riverpod、Repository、外部SDK、flavor、secretへ依存しない。
 - 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。

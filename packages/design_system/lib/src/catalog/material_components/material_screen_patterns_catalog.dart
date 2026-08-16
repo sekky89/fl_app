@@ -1,23 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../automation/automation_id.dart';
 import '../../foundations/app_layout_theme.dart';
 import '../../foundations/app_tokens.dart';
 import '../../widgets/app_bar_title.dart';
 import '../../widgets/app_list_tile.dart' as ds;
-import '../../widgets/app_progress_indicator.dart' as ds;
 
 abstract final class MaterialScreenPatternsCatalog {}
 
 @widgetbook.UseCase(name: 'List and search', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialListAndSearchPattern(BuildContext context) {
   return const _ListAndSearchScreen();
-}
-
-@widgetbook.UseCase(name: 'List, tabs and search', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
-Widget materialTabbedListAndSearchPattern(BuildContext context) {
-  return const _TabbedListAndSearchScreen();
 }
 
 @widgetbook.UseCase(name: 'Details', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
@@ -130,165 +123,6 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
             label: text('Settings', '設定'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _TabbedListAndSearchScreen extends StatefulWidget {
-  const _TabbedListAndSearchScreen();
-
-  @override
-  State<_TabbedListAndSearchScreen> createState() => _TabbedListAndSearchScreenState();
-}
-
-class _TabbedListAndSearchScreenState extends State<_TabbedListAndSearchScreen> {
-  int _filterIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    final japanese = _isJapanese(context);
-    String text(String english, String japaneseText) => japanese ? japaneseText : english;
-
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        extendBody: true,
-        body: Builder(
-          builder: (bodyContext) {
-            final actionPanelInset = MediaQuery.paddingOf(bodyContext).bottom;
-            return CustomScrollView(
-              key: const ValueKey<String>('material.patterns.tabbed-list.scroll'),
-              slivers: [
-                SliverAppBar(
-                  pinned: true,
-                  toolbarHeight: Theme.of(context).appBarTheme.toolbarHeight ?? kToolbarHeight,
-                  titleSpacing: Theme.of(context).extension<AppLayoutThemeData>()?.appBarTitleSpacingWithLeading,
-                  leading: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 16),
-                      child: IconButton(
-                        tooltip: text('Back', '戻る'),
-                        onPressed: _doNothing,
-                        iconSize: 24,
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints.tightFor(width: 24, height: 24),
-                        style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                        icon: const Icon(Icons.arrow_back),
-                      ),
-                    ),
-                  ),
-                  title: AppBarTitle(child: Text(text('Items', '項目一覧'))),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
-                  sliver: SliverToBoxAdapter(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SearchBar(
-                          hintText: text('Search items', '項目を検索'),
-                          leading: const _SearchLeadingIcon(),
-                          trailing: [
-                            IconButton(
-                              tooltip: text('More filters', 'その他の絞り込み'),
-                              onPressed: _doNothing,
-                              icon: const Icon(Icons.tune),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.medium),
-                        Wrap(
-                          spacing: AppSpacing.small,
-                          runSpacing: AppSpacing.small,
-                          children: [
-                            for (final (index, label) in [
-                              text('All', 'すべて'),
-                              text('Active', '有効'),
-                              text('Archived', 'アーカイブ'),
-                            ].indexed)
-                              FilterChip(
-                                label: Text(label),
-                                selected: _filterIndex == index,
-                                onSelected: (_) => setState(() => _filterIndex = index),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.small),
-                      ],
-                    ),
-                  ),
-                ),
-                SliverAppBar(
-                  pinned: true,
-                  primary: false,
-                  automaticallyImplyLeading: false,
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                  toolbarHeight: 0,
-                  bottom: TabBar.secondary(
-                    tabs: [
-                      Tab(text: text('Recent', '最近')),
-                      Tab(text: text('Assigned', '担当')),
-                      Tab(text: text('All', 'すべて')),
-                    ],
-                  ),
-                ),
-                SliverPadding(
-                  padding: EdgeInsets.only(bottom: actionPanelInset + AppSpacing.medium),
-                  sliver: SliverList.builder(
-                    itemCount: 200,
-                    itemBuilder: (context, index) => ds.ListTile(
-                      key: index == 199 ? const ValueKey<String>('material.patterns.tabbed-list.end') : null,
-                      leading: ds.ProgressIndicator(
-                        automationId: AutomationId('material.patterns.tabbed-list.progress.$index'),
-                        percent: (index * 17 + 20) % 101,
-                        semanticsLabel: text('Progress', '進捗'),
-                      ),
-                      title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
-                      subtitle: _listTileSubtitle(index: index, text: text),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: _doNothing,
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-        bottomNavigationBar: DecoratedBox(
-          key: const ValueKey<String>('material.patterns.tabbed-list.actions'),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Theme.of(context).colorScheme.surfaceContainerLowest.withValues(alpha: 0),
-                Theme.of(context).colorScheme.surfaceContainerLowest.withValues(alpha: 0.92),
-                Theme.of(context).colorScheme.surfaceContainerLowest,
-              ],
-              stops: const [0, 0.35, 1],
-            ),
-          ),
-          child: SafeArea(
-            top: false,
-            minimum: const EdgeInsets.fromLTRB(
-              AppSpacing.medium,
-              AppSpacing.large,
-              AppSpacing.medium,
-              AppSpacing.medium,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                FilledButton.tonal(onPressed: _doNothing, child: Text(text('Reset filters', '条件をリセット'))),
-                const SizedBox(height: AppSpacing.small),
-                FilledButton(onPressed: _doNothing, child: Text(text('Apply filters', '検索条件を適用'))),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

@@ -12,38 +12,43 @@ class AppWidgetbookApp extends StatelessWidget {
   const AppWidgetbookApp({super.key});
 
   @override
-  Widget build(BuildContext context) => Widgetbook.material(
-    directories: aggregateCatalogDirectories,
-    addons: [
-      ViewportAddon([
-        IosViewports.iPhone13,
-        ...Viewports.all.where((viewport) => viewport.name != IosViewports.iPhone13.name),
-      ]),
-      LocalizationAddon(
-        locales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        initialLocale: const Locale('ja'),
-      ),
-      MaterialThemeAddon(
-        themes: [
-          WidgetbookTheme(name: 'Light', data: ds.AppTheme.light()),
-          WidgetbookTheme(name: 'Dark', data: ds.AppTheme.dark()),
-        ],
-      ),
-      TextScaleAddon(min: 1, max: 3, divisions: 4),
-      AlignmentAddon(),
-      InspectorAddon(),
-    ],
-    lightTheme: ds.AppTheme.light(),
-    darkTheme: ds.AppTheme.dark(),
-    header: const Text('Application Catalog', style: TextStyle(fontWeight: FontWeight.w700)),
-    headerPadding: const EdgeInsets.all(16),
-  );
+  Widget build(BuildContext context) {
+    final lightVariantTheme = WidgetbookTheme(name: 'Light variant', data: ds.AppTheme.lightVariant());
+    return Widgetbook.material(
+      directories: aggregateCatalogDirectories,
+      addons: [
+        ViewportAddon([
+          IosViewports.iPhone13,
+          ...Viewports.all.where((viewport) => viewport.name != IosViewports.iPhone13.name),
+        ]),
+        LocalizationAddon(
+          locales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          initialLocale: const Locale('ja'),
+        ),
+        MaterialThemeAddon(
+          themes: [
+            WidgetbookTheme(name: 'Light', data: ds.AppTheme.light()),
+            lightVariantTheme,
+            WidgetbookTheme(name: 'Dark', data: ds.AppTheme.dark()),
+          ],
+          initialTheme: lightVariantTheme,
+        ),
+        TextScaleAddon(min: 1, max: 3, divisions: 4),
+        AlignmentAddon(),
+        InspectorAddon(),
+      ],
+      lightTheme: ds.AppTheme.light(),
+      darkTheme: ds.AppTheme.dark(),
+      header: const Text('Application Catalog', style: TextStyle(fontWeight: FontWeight.w700)),
+      headerPadding: const EdgeInsets.all(16),
+    );
+  }
 }
 
 List<WidgetbookNode> get appScreenCatalogDirectories => directories;
 
 List<WidgetbookNode> get aggregateCatalogDirectories => [
   ...appScreenCatalogDirectories,
-  ...design_system_catalog.designSystemCatalogDirectories,
+  WidgetbookCategory(name: 'Design System', children: design_system_catalog.designSystemCatalogDirectories),
 ];

@@ -3,7 +3,7 @@ import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
 import 'package:fl_app/ui/large_list_lab/view_models/large_list_lab_view_model.dart';
 import 'package:flutter/material.dart';
@@ -43,16 +43,16 @@ void main() {
     await load;
     await tester.pump();
 
-    final count = tester.widget<Semantics>(find.bySemanticsIdentifier(LargeListLabAutomationIds.recordCount.value));
+    final count = tester.widget<Semantics>(find.bySemanticsIdentifier(LargeListLabSemanticIds.recordCount.value));
     expect(count.properties.value, '100000 items');
     expect(find.byType(ListTile).evaluate().length, lessThan(100));
     expect(find.byKey(const ValueKey('record-100000')), findsNothing);
 
-    await tester.tap(find.bySemanticsIdentifier(LargeListLabAutomationIds.jumpToEnd.value));
+    await tester.tap(find.bySemanticsIdentifier(LargeListLabSemanticIds.jumpToEnd.value));
     await tester.pump();
 
     expect(find.byKey(const ValueKey('record-100000')), findsOneWidget);
-    final endReached = tester.widget<Semantics>(find.bySemanticsIdentifier(LargeListLabAutomationIds.endReached.value));
+    final endReached = tester.widget<Semantics>(find.bySemanticsIdentifier(LargeListLabSemanticIds.endReached.value));
     expect(endReached.properties.value, 'Last record reached');
     expect(find.byType(ListTile).evaluate().length, lessThan(100));
   });
@@ -69,12 +69,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.largeListLab.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.largeListLab.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.largeListLab.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.largeListLab.value), findsOneWidget);
   });
 }

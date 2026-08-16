@@ -5,7 +5,7 @@ import 'package:fl_app/app/providers/inventory_repository_providers.dart';
 import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_recognition/image_recognition.dart';
@@ -27,23 +27,23 @@ void main() {
       await loginBusinessApp(tester);
 
       expect(find.text(localeCase.menu), findsOneWidget);
-      expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
-      expect(find.bySemanticsIdentifier(MenuAutomationIds.option.value), findsOneWidget);
+      expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
+      expect(find.bySemanticsIdentifier(MenuSemanticIds.option.value), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await openFirstWorkflow(tester);
 
       expect(find.text(localeCase.shelfTitle), findsOneWidget);
-      expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
-      expect(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value), findsNWidgets(2));
+      expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
+      expect(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value), findsNWidgets(2));
       expect(tester.takeException(), isNull);
 
       await openFirstInventoryItem(tester);
 
       expect(find.text(localeCase.countTitle), findsOneWidget);
-      expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
-      expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanOpen.value), findsOneWidget);
-      expect(find.bySemanticsIdentifier(InventoryAutomationIds.reviewSubmit.value), findsOneWidget);
+      expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
+      expect(find.bySemanticsIdentifier(InventorySemanticIds.scanOpen.value), findsOneWidget);
+      expect(find.bySemanticsIdentifier(InventorySemanticIds.reviewSubmit.value), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -62,44 +62,44 @@ void main() {
 
     await _pumpApp(tester, inventoryDelay: const Duration(seconds: 10));
     await loginBusinessApp(tester);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
     expect(tester.takeException(), isNull);
 
-    final menuOption = find.bySemanticsIdentifier(MenuAutomationIds.option.value);
+    final menuOption = find.bySemanticsIdentifier(MenuSemanticIds.option.value);
     await tester.ensureVisible(menuOption);
     _performSemanticsTap(tester, menuOption);
     await tester.pump();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(FeedbackAutomationIds.loading.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
-    final shelf = find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first;
+    final shelf = find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first;
     await tester.ensureVisible(shelf);
     _performSemanticsTap(tester, shelf);
     await tester.pump();
     await tester.pump();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanOpen.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.scanOpen.value), findsOneWidget);
 
-    final review = find.bySemanticsIdentifier(InventoryAutomationIds.reviewSubmit.value);
+    final review = find.bySemanticsIdentifier(InventorySemanticIds.reviewSubmit.value);
     await tester.ensureVisible(review);
     await tester.tap(review);
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.editError.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.editError.value), findsOneWidget);
     expect(find.text('Enter a quantity for every item.'), findsWidgets);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -125,17 +125,17 @@ void main() {
 
     await openFirstWorkflow(tester);
     await openFirstInventoryItem(tester);
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.scanOpen.value));
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.scanOpen.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryScan.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanViewport.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryScan.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.scanViewport.value), findsOneWidget);
     expect(session.state, RecognitionSessionState.running);
 
-    final replay = find.bySemanticsIdentifier(InventoryAutomationIds.scanConfirm.value);
+    final replay = find.bySemanticsIdentifier(InventorySemanticIds.scanConfirm.value);
     await tester.tap(replay);
     await tester.pump();
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanResult.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.scanResult.value), findsOneWidget);
     expect(find.text('The scanned item was added.'), findsOneWidget);
     expect(audio.cues, [AudioFeedbackCue.scanAccepted]);
     expect(haptic.cues, [HapticFeedbackCue.scanAccepted]);
@@ -149,20 +149,20 @@ void main() {
 
     await tester.tap(replay);
     await tester.pump();
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.scanError.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.scanError.value), findsOneWidget);
     expect(audio.cues, [AudioFeedbackCue.scanAccepted, AudioFeedbackCue.error]);
     expect(haptic.cues, [HapticFeedbackCue.scanAccepted, HapticFeedbackCue.error]);
 
     final released = session.states.firstWhere(
       (state) => state == RecognitionSessionState.stopped || state == RecognitionSessionState.disposed,
     );
-    final scanCancel = find.bySemanticsIdentifier(InventoryAutomationIds.scanCancel.value);
+    final scanCancel = find.bySemanticsIdentifier(InventorySemanticIds.scanCancel.value);
     await tester.ensureVisible(scanCancel);
     _performSemanticsTap(tester, scanCancel);
     await tester.pump();
     await tester.pumpAndSettle();
     await released;
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryScan.value), findsNothing);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryScan.value), findsNothing);
     expect(session.state, isIn([RecognitionSessionState.stopped, RecognitionSessionState.disposed]));
 
     await tester.tap(find.byType(BackButton));

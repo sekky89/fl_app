@@ -3,19 +3,19 @@ import 'package:flutter/material.dart' as material show ChoiceChip;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_choice_chip_theme.dart';
-import '../automation/automation_id.dart';
+import '../automation/semantic_id.dart';
 
 /// A compact single-selection control backed by Material [ChoiceChip].
 class ChoiceChip extends StatelessWidget {
   const ChoiceChip({
-    required this.automationId,
+    required this.semanticId,
     required this.label,
     required this.selected,
     required this.onSelected,
     super.key,
   });
 
-  final AutomationId automationId;
+  final SemanticId semanticId;
   final String label;
   final bool selected;
   final ValueChanged<bool>? onSelected;
@@ -27,7 +27,7 @@ class ChoiceChip extends StatelessWidget {
     final baseLabelStyle = theme.chipTheme.labelStyle ?? theme.textTheme.labelMedium;
 
     return Semantics(
-      identifier: automationId.value,
+      identifier: semanticId.value,
       child: material.ChoiceChip(
         label: Text(label),
         selected: selected,
@@ -87,7 +87,7 @@ class _AppChoiceChipCatalogSpecimenState extends State<_AppChoiceChipCatalogSpec
       children: [
         for (var index = 0; index < 3; index++)
           ChoiceChip(
-            automationId: AutomationId('catalog.app-choice-chip.$index'),
+            semanticId: SemanticId('catalog.app-choice-chip.$index'),
             label: ['Option A', 'Option B', 'Option C'][index],
             selected: _selectedIndex == index,
             onSelected: (selected) {

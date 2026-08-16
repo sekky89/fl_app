@@ -44,7 +44,7 @@
 - [x] `config/flavors.json`を正本としてfnox／Android／iOSのidentifier、表示名、icon、callback schemeの静的材料を検証し、不明flavor、暗黙prod、直接`--flavor`上書きをFlutter起動前に拒否できる。Auth0 tenant上の完全なcallback URLは外部環境で検証する。
 - [x] App scopeのFilterを生成Riverpod／Freezedで保持し、Filter ID間の分離と新しいroot `ProviderScope`で非復元になることを確認できる。
 - [x] Navigator stack内の同一screen重複pushを検出し、現在画面を維持して型付き診断イベントを記録できる。
-- [x] 共有操作／表示Widgetのautomation IDを文字列ではなく`AutomationId` catalog型でコンパイル時に必須化できる。
+- [x] 共有操作／表示Widgetのautomation IDを文字列ではなく`SemanticId` catalog型でコンパイル時に必須化できる。
 - [x] route、Auth0、outbox、性能計測を型付きlog event／contextへ接続する。
 - [x] 実Dio `FusedTransformer`のresponse decode失敗を型付き性能境界で計測し、親loggerへ集約する。生成model変換は既存artifactの近似計測を維持する。
 - [x] Flutter標準`Form`と生成Riverpod／Freezed stateをInventory Step 2へ統合し、入力中validation、dirty、二重送信抑止、error focusを同じ契約で確認できる。
@@ -313,7 +313,7 @@ Pixel 10 Pro Android emulatorのHTTP profile 96 sampleはmobile runtime上の暫
 
 lintより確実なものは型とconstructorで防ぐ。
 
-- 主要な共有Button、入力、動的表示Widgetの`automationId`を`required`にする。
+- 主要操作、入力、動的表示Widgetの`SemanticId`を型付きcatalogから`Semantics.identifier`へ指定する。
 - automation ID、route ID、screen ID、log event ID、retry policy IDを文字列ではなく型付きcatalogにする。
 - Navigation Intent、UiEffect、AppError、Form error、retry policyをsealed class／enumで表す。
 - ViewModelが受け取る依存をRepository／Service interfaceに限定し、Dio、GoRouter、BuildContext、native SDK型を公開APIへ出さない。

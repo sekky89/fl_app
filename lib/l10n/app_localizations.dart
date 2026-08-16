@@ -500,6 +500,102 @@ abstract class AppLocalizations {
   /// **'最終レコードへ未到達です'**
   String get largeListLabEndNotReached;
 
+  /// No description provided for @tabbedListSearchTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'項目一覧'**
+  String get tabbedListSearchTitle;
+
+  /// No description provided for @tabbedListSearchBack.
+  ///
+  /// In ja, this message translates to:
+  /// **'戻る'**
+  String get tabbedListSearchBack;
+
+  /// No description provided for @tabbedListSearchHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'項目を検索'**
+  String get tabbedListSearchHint;
+
+  /// No description provided for @tabbedListSearchMoreFilters.
+  ///
+  /// In ja, this message translates to:
+  /// **'その他の絞り込み'**
+  String get tabbedListSearchMoreFilters;
+
+  /// No description provided for @tabbedListSearchFilterAll.
+  ///
+  /// In ja, this message translates to:
+  /// **'すべて'**
+  String get tabbedListSearchFilterAll;
+
+  /// No description provided for @tabbedListSearchFilterActive.
+  ///
+  /// In ja, this message translates to:
+  /// **'有効'**
+  String get tabbedListSearchFilterActive;
+
+  /// No description provided for @tabbedListSearchFilterArchived.
+  ///
+  /// In ja, this message translates to:
+  /// **'アーカイブ'**
+  String get tabbedListSearchFilterArchived;
+
+  /// No description provided for @tabbedListSearchTabRecent.
+  ///
+  /// In ja, this message translates to:
+  /// **'最近'**
+  String get tabbedListSearchTabRecent;
+
+  /// No description provided for @tabbedListSearchTabAssigned.
+  ///
+  /// In ja, this message translates to:
+  /// **'担当'**
+  String get tabbedListSearchTabAssigned;
+
+  /// No description provided for @tabbedListSearchTabAll.
+  ///
+  /// In ja, this message translates to:
+  /// **'すべて'**
+  String get tabbedListSearchTabAll;
+
+  /// No description provided for @tabbedListSearchReset.
+  ///
+  /// In ja, this message translates to:
+  /// **'条件をリセット'**
+  String get tabbedListSearchReset;
+
+  /// No description provided for @tabbedListSearchApply.
+  ///
+  /// In ja, this message translates to:
+  /// **'検索条件を適用'**
+  String get tabbedListSearchApply;
+
+  /// No description provided for @tabbedListSearchProgress.
+  ///
+  /// In ja, this message translates to:
+  /// **'進捗'**
+  String get tabbedListSearchProgress;
+
+  /// No description provided for @tabbedListSearchItem.
+  ///
+  /// In ja, this message translates to:
+  /// **'項目 {number}'**
+  String tabbedListSearchItem(int number);
+
+  /// No description provided for @tabbedListSearchSupportingDescription.
+  ///
+  /// In ja, this message translates to:
+  /// **'補足説明'**
+  String get tabbedListSearchSupportingDescription;
+
+  /// No description provided for @tabbedListSearchAdditionalDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'追加情報'**
+  String get tabbedListSearchAdditionalDetails;
+
   /// No description provided for @validationLabDescription.
   ///
   /// In ja, this message translates to:

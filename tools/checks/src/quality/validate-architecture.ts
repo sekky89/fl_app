@@ -23,7 +23,7 @@ export const REQUIRED_FILES = new Set([
   "bootstrap/app_config.dart",
   "bootstrap/bootstrap.dart",
   "measurement_main.dart",
-  "ui/core/automation/automation_ids.dart",
+  "ui/core/automation/semantic_ids.dart",
 ]);
 export const REQUIRED_DIRECTORIES = new Set(["ui/core/ui", "ui/login", "ui/menu", "ui/splash"]);
 export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
@@ -48,10 +48,7 @@ const CATALOG_ALLOWED_DEV_DEPENDENCIES = new Set([
   "widgetbook_generator",
 ]);
 const RAW_UI_PRIMITIVES = new Map<RegExp, string>([
-  [/(?<![A-Za-z0-9_])FilledButton\(/, "ds.Button"],
   [/(?<![A-Za-z0-9_])(?<!ds\.)IconButton\(/, "ds.IconButton"],
-  [/(?<![A-Za-z0-9_])OutlinedButton\(/, "ds.Button"],
-  [/(?<![A-Za-z0-9_])TextButton\(/, "ds.Button"],
   [/(?<![A-Za-z0-9_])showDialog</, "ds.showConfirmDialog or a typed UiEffect handler"],
   [/(?<![A-Za-z0-9_])showModalBottomSheet</, "ds.showBottomSheet or a typed UiEffect handler"],
   [/ScaffoldMessenger\.of\(/, "ds.showSnackbar or a typed UiEffect handler"],
@@ -68,7 +65,7 @@ const PROVIDER_OWNER_CLASS = /\bclass\s+(_?[A-Za-z0-9_]*(?:ViewModel|Controller)
 const VIEW_MODEL_STATE_CLASS = /\bclass\s+([A-Z][A-Za-z0-9_]*State)\b/g;
 const SEALED_STATE_CLASS = /\bsealed\s+class\s+([A-Z][A-Za-z0-9_]*State)\b/g;
 const FREEZED_STATE_CLASS = /@freezed\s+(?:(?:sealed|abstract|final)\s+)*class\s+([A-Za-z0-9_]+State)\b/gm;
-const AUTOMATION_ID_CATALOG = "ui/core/automation/automation_ids.dart";
+const SEMANTIC_ID_CATALOG = "ui/core/automation/semantic_ids.dart";
 const ADR_FILE_NAME = /^(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const ADR_REQUIRED_HEADINGS = [
   ["## 背景", "## 文脈"],
@@ -453,14 +450,14 @@ export const validateUiPrimitives = (appLib = join(REPOSITORY_ROOT, "lib")): str
       );
   });
 
-export const validateAutomationIds = (appLib = join(REPOSITORY_ROOT, "lib")): string[] =>
+export const validateSemanticIds = (appLib = join(REPOSITORY_ROOT, "lib")): string[] =>
   dartFiles(appLib).flatMap((path) => {
     if (path.endsWith(".g.dart") || path.endsWith(".freezed.dart")) return [];
     const relativePath = posixRelative(appLib, path);
     const content = readFileSync(path, "utf8");
     return [
-      ...(relativePath !== AUTOMATION_ID_CATALOG && /\bAutomationId\s*\(/.test(content)
-        ? [`${relativePath}: AutomationId values must be declared in ${AUTOMATION_ID_CATALOG}`]
+      ...(relativePath !== SEMANTIC_ID_CATALOG && /\bSemanticId\s*\(/.test(content)
+        ? [`${relativePath}: SemanticId values must be declared in ${SEMANTIC_ID_CATALOG}`]
         : []),
       ...(relativePath.startsWith("ui/") && /\bidentifier\s*:\s*['"]/.test(content)
         ? [`${relativePath}: Semantics.identifier must use the typed application automation catalog`]
@@ -584,7 +581,7 @@ export const validateArchitecture = (root = REPOSITORY_ROOT): string[] => {
     ...validateWorkspace(root),
     ...validateDesignSystemCatalog(root),
     ...validateUiPrimitives(appLib),
-    ...validateAutomationIds(appLib),
+    ...validateSemanticIds(appLib),
     ...validateCodeGeneration(appLib),
     ...validateAdrs(root),
   ];

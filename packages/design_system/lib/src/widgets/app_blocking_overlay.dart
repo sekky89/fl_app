@@ -3,8 +3,7 @@ import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_tokens.dart';
-import '../automation/automation_id.dart';
-import 'app_button.dart';
+import '../automation/semantic_id.dart';
 
 /// A presentational, application-blocking surface.
 ///
@@ -12,39 +11,39 @@ import 'app_button.dart';
 /// remain outside the design system.
 class BlockingOverlay extends StatelessWidget {
   const BlockingOverlay({
-    required this.automationId,
+    required this.semanticId,
     required this.title,
     required this.message,
     required this.primaryActionLabel,
     required this.onPrimaryAction,
-    required this.primaryActionAutomationId,
+    required this.primaryActionSemanticId,
     this.secondaryActionLabel,
     this.onSecondaryAction,
-    this.secondaryActionAutomationId,
+    this.secondaryActionSemanticId,
     super.key,
   }) : assert(
          (secondaryActionLabel == null) == (onSecondaryAction == null),
          'secondaryActionLabel and onSecondaryAction must both be supplied or omitted.',
        ),
        assert(
-         (secondaryActionLabel == null) == (secondaryActionAutomationId == null),
-         'secondaryActionAutomationId is required exactly when a secondary action is present.',
+         (secondaryActionLabel == null) == (secondaryActionSemanticId == null),
+         'secondaryActionSemanticId is required exactly when a secondary action is present.',
        );
 
-  final AutomationId automationId;
+  final SemanticId semanticId;
   final String title;
   final String message;
   final String primaryActionLabel;
   final VoidCallback? onPrimaryAction;
-  final AutomationId primaryActionAutomationId;
+  final SemanticId primaryActionSemanticId;
   final String? secondaryActionLabel;
   final VoidCallback? onSecondaryAction;
-  final AutomationId? secondaryActionAutomationId;
+  final SemanticId? secondaryActionSemanticId;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      identifier: automationId.value,
+      identifier: semanticId.value,
       container: true,
       explicitChildNodes: true,
       scopesRoute: true,
@@ -75,20 +74,36 @@ class BlockingOverlay extends StatelessWidget {
                             Text(message),
                             const SizedBox(height: AppSpacing.large),
                             if (secondaryActionLabel != null) ...[
-                              Button(
-                                automationId: secondaryActionAutomationId!,
+                              Semantics(
+                                key: ValueKey<String>(secondaryActionSemanticId!.value),
+                                identifier: secondaryActionSemanticId!.value,
                                 label: secondaryActionLabel!,
-                                onPressed: onSecondaryAction,
-                                variant: ButtonVariant.secondary,
-                                expand: true,
+                                button: true,
+                                enabled: onSecondaryAction != null,
+                                onTap: onSecondaryAction,
+                                excludeSemantics: true,
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  child: OutlinedButton(
+                                    onPressed: onSecondaryAction,
+                                    child: Text(secondaryActionLabel!),
+                                  ),
+                                ),
                               ),
                               const SizedBox(height: AppSpacing.small),
                             ],
-                            Button(
-                              automationId: primaryActionAutomationId,
+                            Semantics(
+                              key: ValueKey<String>(primaryActionSemanticId.value),
+                              identifier: primaryActionSemanticId.value,
                               label: primaryActionLabel,
-                              onPressed: onPrimaryAction,
-                              expand: true,
+                              button: true,
+                              enabled: onPrimaryAction != null,
+                              onTap: onPrimaryAction,
+                              excludeSemantics: true,
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: FilledButton(onPressed: onPrimaryAction, child: Text(primaryActionLabel)),
+                              ),
                             ),
                           ],
                         ),
@@ -109,7 +124,7 @@ class BlockingOverlay extends StatelessWidget {
 Widget appBlockingOverlayUseCase(BuildContext context) {
   final hasSecondaryAction = context.knobs.boolean(label: 'Secondary action', initialValue: true);
   return BlockingOverlay(
-    automationId: const AutomationId('catalog.blocking-overlay'),
+    semanticId: const SemanticId('catalog.blocking-overlay'),
     title: context.knobs.string(label: 'Title', initialValue: 'Update required'),
     message: context.knobs.string(
       label: 'Message',
@@ -118,11 +133,11 @@ Widget appBlockingOverlayUseCase(BuildContext context) {
     ),
     primaryActionLabel: context.knobs.string(label: 'Primary action label', initialValue: 'Update'),
     onPrimaryAction: () {},
-    primaryActionAutomationId: const AutomationId('catalog.blocking-overlay.primary'),
+    primaryActionSemanticId: const SemanticId('catalog.blocking-overlay.primary'),
     secondaryActionLabel: hasSecondaryAction
         ? context.knobs.string(label: 'Secondary action label', initialValue: 'Later')
         : null,
     onSecondaryAction: hasSecondaryAction ? () {} : null,
-    secondaryActionAutomationId: hasSecondaryAction ? const AutomationId('catalog.blocking-overlay.secondary') : null,
+    secondaryActionSemanticId: hasSecondaryAction ? const SemanticId('catalog.blocking-overlay.secondary') : null,
   );
 }

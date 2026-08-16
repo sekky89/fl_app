@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/domain/validation/api_performance_probe.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -24,7 +24,7 @@ class ValidationLabScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.validationLabTitle)),
       body: Semantics(
-        identifier: ScreenAutomationIds.validationLab.value,
+        identifier: ScreenSemanticIds.validationLab.value,
         container: true,
         child: ResponsiveContent(
           child: Column(
@@ -35,7 +35,7 @@ class ValidationLabScreen extends ConsumerWidget {
               Text(l10n.validationLabDataSource, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.dataSource.value,
+                identifier: ValidationLabSemanticIds.dataSource.value,
                 value: state.pendingDataSource.name,
                 child: SegmentedButton<InventoryDataSource>(
                   showSelectedIcon: false,
@@ -52,7 +52,7 @@ class ValidationLabScreen extends ConsumerWidget {
               if (state.pendingDataSource == InventoryDataSource.mockApi) ...[
                 const SizedBox(height: ds.AppSpacing.small),
                 Semantics(
-                  identifier: ValidationLabAutomationIds.workflowApiBaseUrl.value,
+                  identifier: ValidationLabSemanticIds.workflowApiBaseUrl.value,
                   textField: true,
                   child: TextFormField(
                     initialValue: state.pendingApiBaseUrl,
@@ -67,7 +67,7 @@ class ValidationLabScreen extends ConsumerWidget {
               Text(l10n.validationLabDataProfile, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.dataProfile.value,
+                identifier: ValidationLabSemanticIds.dataProfile.value,
                 value: state.pendingDataProfile.name,
                 child: SegmentedButton<InventoryDataProfile>(
                   showSelectedIcon: false,
@@ -88,7 +88,7 @@ class ValidationLabScreen extends ConsumerWidget {
               Text(l10n.validationLabSendOutcome, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.sendOutcome.value,
+                identifier: ValidationLabSemanticIds.sendOutcome.value,
                 value: state.pendingSendOutcome.name,
                 child: DropdownButtonFormField<SendOutcomeFixture>(
                   initialValue: state.pendingSendOutcome,
@@ -126,7 +126,7 @@ class ValidationLabScreen extends ConsumerWidget {
               if (state.hasPendingChanges) ...[
                 const SizedBox(height: ds.AppSpacing.medium),
                 Semantics(
-                  identifier: ValidationLabAutomationIds.pending.value,
+                  identifier: ValidationLabSemanticIds.pending.value,
                   liveRegion: true,
                   child: Text(l10n.validationLabPendingNotice),
                 ),
@@ -137,7 +137,7 @@ class ValidationLabScreen extends ConsumerWidget {
               Text(l10n.validationLabFeedbackDescription),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.feedbackFixture.value,
+                identifier: ValidationLabSemanticIds.feedbackFixture.value,
                 value: state.feedbackProbeFixture.name,
                 child: DropdownButtonFormField<FeedbackProbeFixture>(
                   initialValue: state.feedbackProbeFixture,
@@ -167,10 +167,13 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: ds.AppSpacing.medium),
-              ds.Button(
-                automationId: ValidationLabAutomationIds.feedbackRun,
+              Semantics(
+                key: ValueKey<String>(ValidationLabSemanticIds.feedbackRun.value),
+                identifier: ValidationLabSemanticIds.feedbackRun.value,
                 label: l10n.validationLabFeedbackRun,
-                onPressed: feedbackProbe.phase == FeedbackProbePhase.running
+                button: true,
+                enabled: feedbackProbe.phase != FeedbackProbePhase.running,
+                onTap: feedbackProbe.phase == FeedbackProbePhase.running
                     ? null
                     : () {
                         unawaited(
@@ -179,10 +182,23 @@ class ValidationLabScreen extends ConsumerWidget {
                               .run(ref.read(validationLabControllerProvider).feedbackProbeFixture),
                         );
                       },
+                excludeSemantics: true,
+                child: FilledButton(
+                  onPressed: feedbackProbe.phase == FeedbackProbePhase.running
+                      ? null
+                      : () {
+                          unawaited(
+                            ref
+                                .read(feedbackProbeControllerProvider.notifier)
+                                .run(ref.read(validationLabControllerProvider).feedbackProbeFixture),
+                          );
+                        },
+                  child: Text(l10n.validationLabFeedbackRun),
+                ),
               ),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.feedbackStatus.value,
+                identifier: ValidationLabSemanticIds.feedbackStatus.value,
                 value: feedbackProbe.observableValue,
                 liveRegion: true,
                 child: Text(_feedbackProbeLabel(l10n, feedbackProbe.phase)),
@@ -193,7 +209,7 @@ class ValidationLabScreen extends ConsumerWidget {
               Text(l10n.validationLabApiDescription),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.apiBaseUrl.value,
+                identifier: ValidationLabSemanticIds.apiBaseUrl.value,
                 textField: true,
                 child: TextFormField(
                   initialValue: apiProbe.baseUrl,
@@ -206,7 +222,7 @@ class ValidationLabScreen extends ConsumerWidget {
               ),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.apiPayload.value,
+                identifier: ValidationLabSemanticIds.apiPayload.value,
                 value: apiProbe.payload.name,
                 child: SegmentedButton<ApiProbePayload>(
                   showSelectedIcon: false,
@@ -223,7 +239,7 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               Semantics(
-                identifier: ValidationLabAutomationIds.apiGzip.value,
+                identifier: ValidationLabSemanticIds.apiGzip.value,
                 toggled: apiProbe.gzip,
                 child: SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -237,7 +253,7 @@ class ValidationLabScreen extends ConsumerWidget {
               Text(l10n.validationLabApiDelay),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.apiDelay.value,
+                identifier: ValidationLabSemanticIds.apiDelay.value,
                 value: apiProbe.delay.inMilliseconds.toString(),
                 child: SegmentedButton<int>(
                   showSelectedIcon: false,
@@ -257,16 +273,26 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: ds.AppSpacing.medium),
-              ds.Button(
-                automationId: ValidationLabAutomationIds.apiRun,
+              Semantics(
+                key: ValueKey<String>(ValidationLabSemanticIds.apiRun.value),
+                identifier: ValidationLabSemanticIds.apiRun.value,
                 label: l10n.validationLabApiRun,
-                onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
+                button: true,
+                enabled: apiProbe.phase != ApiPerformanceProbePhase.running,
+                onTap: apiProbe.phase == ApiPerformanceProbePhase.running
                     ? null
                     : ref.read(apiPerformanceProbeControllerProvider.notifier).run,
+                excludeSemantics: true,
+                child: FilledButton(
+                  onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
+                      ? null
+                      : ref.read(apiPerformanceProbeControllerProvider.notifier).run,
+                  child: Text(l10n.validationLabApiRun),
+                ),
               ),
               const SizedBox(height: ds.AppSpacing.small),
               Semantics(
-                identifier: ValidationLabAutomationIds.apiStatus.value,
+                identifier: ValidationLabSemanticIds.apiStatus.value,
                 value: apiProbe.observableValue,
                 liveRegion: true,
                 child: Text(_apiProbeLabel(l10n, apiProbe)),
@@ -321,7 +347,7 @@ class _ProfileSummary extends StatelessWidget {
       InventoryDataProfile.large => (shelves: 100, products: 5960),
     };
     return Semantics(
-      identifier: ValidationLabAutomationIds.dataSummary.value,
+      identifier: ValidationLabSemanticIds.dataSummary.value,
       value: '$shelves/$products',
       child: Text(l10n.validationLabProfileSummary(shelves, products)),
     );

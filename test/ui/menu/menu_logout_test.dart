@@ -1,4 +1,4 @@
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,21 +15,21 @@ void main() {
 
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(FeedbackAutomationIds.dialog.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsOneWidget);
     expect(find.text('2 unsent updates remain. Signing out will discard them.'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.dialogCancel.value));
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogCancel.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
     expect(service.discardCalls, 0);
 
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.dialogConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogConfirm.value));
     await tester.pumpAndSettle();
 
     expect(service.discardCalls, 1);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.login.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -42,12 +42,12 @@ void main() {
 
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.dialogConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogConfirm.value));
     await tester.pumpAndSettle();
 
     expect(service.discardCalls, 1);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsNothing);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.login.value), findsNothing);
     expect(find.text('The unsent updates could not be checked or discarded.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

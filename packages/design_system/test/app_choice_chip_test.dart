@@ -8,7 +8,7 @@ void main() {
       theme: theme,
       home: Scaffold(
         body: ds.ChoiceChip(
-          automationId: const ds.AutomationId('test.choice-chip'),
+          semanticId: const ds.SemanticId('test.choice-chip'),
           label: 'Option',
           selected: selected,
           onSelected: onSelected,

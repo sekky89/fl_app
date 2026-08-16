@@ -4,15 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/automation_id.dart';
-import 'app_button.dart';
+import '../automation/semantic_id.dart';
 
 /// Provider-free confirmation primitive shared by feature effect handlers.
 class ConfirmDialog extends StatelessWidget {
   const ConfirmDialog({
-    required this.automationId,
-    required this.cancelAutomationId,
-    required this.confirmAutomationId,
+    required this.semanticId,
+    required this.cancelSemanticId,
+    required this.confirmSemanticId,
     required this.title,
     required this.message,
     required this.cancelLabel,
@@ -21,9 +20,9 @@ class ConfirmDialog extends StatelessWidget {
     super.key,
   });
 
-  final AutomationId automationId;
-  final AutomationId cancelAutomationId;
-  final AutomationId confirmAutomationId;
+  final SemanticId semanticId;
+  final SemanticId cancelSemanticId;
+  final SemanticId confirmSemanticId;
   final String title;
   final String message;
   final String cancelLabel;
@@ -32,24 +31,39 @@ class ConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    key: ValueKey<String>(automationId.value),
-    identifier: automationId.value,
+    key: ValueKey<String>(semanticId.value),
+    identifier: semanticId.value,
     container: true,
     child: AlertDialog(
       title: Text(title),
       content: Text(message),
       actions: [
-        Button(
-          automationId: cancelAutomationId,
+        Semantics(
+          key: ValueKey<String>(cancelSemanticId.value),
+          identifier: cancelSemanticId.value,
           label: cancelLabel,
-          variant: ButtonVariant.secondary,
-          onPressed: () => Navigator.of(context).pop(false),
+          button: true,
+          onTap: () => Navigator.of(context).pop(false),
+          excludeSemantics: true,
+          child: TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(cancelLabel)),
         ),
-        Button(
-          automationId: confirmAutomationId,
+        Semantics(
+          key: ValueKey<String>(confirmSemanticId.value),
+          identifier: confirmSemanticId.value,
           label: confirmLabel,
-          variant: isDestructive ? ButtonVariant.destructive : ButtonVariant.primary,
-          onPressed: () => Navigator.of(context).pop(true),
+          button: true,
+          onTap: () => Navigator.of(context).pop(true),
+          excludeSemantics: true,
+          child: FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: isDestructive
+                ? FilledButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.error,
+                    foregroundColor: Theme.of(context).colorScheme.onError,
+                  )
+                : null,
+            child: Text(confirmLabel),
+          ),
         ),
       ],
     ),
@@ -87,21 +101,40 @@ class _ConfirmDialogLauncher extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.transparent,
     body: Center(
-      child: Button(
-        automationId: const AutomationId('catalog.dialog.launcher'),
+      child: Semantics(
+        key: const ValueKey<String>('catalog.dialog.launcher'),
+        identifier: const SemanticId('catalog.dialog.launcher').value,
         label: launcherLabel,
-        onPressed: () => unawaited(
+        button: true,
+        onTap: () => unawaited(
           showConfirmDialog(
             context: context,
-            automationId: const AutomationId('catalog.dialog'),
-            cancelAutomationId: const AutomationId('catalog.dialog.cancel'),
-            confirmAutomationId: const AutomationId('catalog.dialog.confirm'),
+            semanticId: const SemanticId('catalog.dialog'),
+            cancelSemanticId: const SemanticId('catalog.dialog.cancel'),
+            confirmSemanticId: const SemanticId('catalog.dialog.confirm'),
             title: title,
             message: message,
             cancelLabel: cancelLabel,
             confirmLabel: confirmLabel,
             isDestructive: isDestructive,
           ),
+        ),
+        excludeSemantics: true,
+        child: FilledButton(
+          onPressed: () => unawaited(
+            showConfirmDialog(
+              context: context,
+              semanticId: const SemanticId('catalog.dialog'),
+              cancelSemanticId: const SemanticId('catalog.dialog.cancel'),
+              confirmSemanticId: const SemanticId('catalog.dialog.confirm'),
+              title: title,
+              message: message,
+              cancelLabel: cancelLabel,
+              confirmLabel: confirmLabel,
+              isDestructive: isDestructive,
+            ),
+          ),
+          child: Text(launcherLabel),
         ),
       ),
     ),
@@ -110,9 +143,9 @@ class _ConfirmDialogLauncher extends StatelessWidget {
 
 Future<bool> showConfirmDialog({
   required BuildContext context,
-  required AutomationId automationId,
-  required AutomationId cancelAutomationId,
-  required AutomationId confirmAutomationId,
+  required SemanticId semanticId,
+  required SemanticId cancelSemanticId,
+  required SemanticId confirmSemanticId,
   required String title,
   required String message,
   required String cancelLabel,
@@ -122,9 +155,9 @@ Future<bool> showConfirmDialog({
     await showDialog<bool>(
       context: context,
       builder: (_) => ConfirmDialog(
-        automationId: automationId,
-        cancelAutomationId: cancelAutomationId,
-        confirmAutomationId: confirmAutomationId,
+        semanticId: semanticId,
+        cancelSemanticId: cancelSemanticId,
+        confirmSemanticId: confirmSemanticId,
         title: title,
         message: message,
         cancelLabel: cancelLabel,

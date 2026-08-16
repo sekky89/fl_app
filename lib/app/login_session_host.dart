@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/ui/menu/menu_screen.dart';
@@ -105,7 +105,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     if (state is OutboxSessionSyncFailed) {
       ds.showSnackbar(
         context: context,
-        automationId: FeedbackAutomationIds.error,
+        semanticId: FeedbackSemanticIds.error,
         message: AppLocalizations.of(context).logoutQueueError,
       );
       return;
@@ -118,9 +118,9 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     final l10n = AppLocalizations.of(context);
     final confirmed = await ds.showConfirmDialog(
       context: context,
-      automationId: FeedbackAutomationIds.dialog,
-      cancelAutomationId: FeedbackAutomationIds.dialogCancel,
-      confirmAutomationId: FeedbackAutomationIds.dialogConfirm,
+      semanticId: FeedbackSemanticIds.dialog,
+      cancelSemanticId: FeedbackSemanticIds.dialogCancel,
+      confirmSemanticId: FeedbackSemanticIds.dialogConfirm,
       title: l10n.logoutPendingTitle,
       message: l10n.logoutPendingMessage(state.pendingCount),
       cancelLabel: l10n.cancel,
@@ -135,7 +135,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     } else {
       ds.showSnackbar(
         context: context,
-        automationId: FeedbackAutomationIds.error,
+        semanticId: FeedbackSemanticIds.error,
         message: AppLocalizations.of(context).logoutQueueError,
       );
     }

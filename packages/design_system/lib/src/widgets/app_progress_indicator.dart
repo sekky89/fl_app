@@ -2,22 +2,22 @@ import 'package:flutter/material.dart' hide ProgressIndicator;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/automation_id.dart';
+import '../automation/semantic_id.dart';
 
 /// A compact determinate progress indicator with a centered percentage label.
 class ProgressIndicator extends StatelessWidget {
-  const ProgressIndicator({required this.automationId, required this.percent, required this.semanticsLabel, super.key})
+  const ProgressIndicator({required this.semanticId, required this.percent, required this.semanticsLabel, super.key})
     : assert(percent >= 0 && percent <= 100);
 
-  final AutomationId automationId;
+  final SemanticId semanticId;
   final int percent;
   final String semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      key: ValueKey<String>(automationId.value),
-      identifier: automationId.value,
+      key: ValueKey<String>(semanticId.value),
+      identifier: semanticId.value,
       label: semanticsLabel,
       value: '$percent%',
       child: ExcludeSemantics(
@@ -51,7 +51,7 @@ class ProgressIndicator extends StatelessWidget {
 Widget appProgressIndicatorUseCase(BuildContext context) {
   final percent = context.knobs.double.slider(label: 'Percent', initialValue: 42, min: 0, max: 100, divisions: 100);
   return ProgressIndicator(
-    automationId: const AutomationId('catalog.progress-indicator'),
+    semanticId: const SemanticId('catalog.progress-indicator'),
     percent: percent.round(),
     semanticsLabel: 'Progress',
   );

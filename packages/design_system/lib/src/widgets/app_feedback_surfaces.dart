@@ -5,15 +5,14 @@ import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_tokens.dart';
-import '../automation/automation_id.dart';
-import 'app_button.dart';
+import '../automation/semantic_id.dart';
 
-void showSnackbar({required BuildContext context, required AutomationId automationId, required String message}) {
+void showSnackbar({required BuildContext context, required SemanticId semanticId, required String message}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Semantics(
-        key: ValueKey<String>(automationId.value),
-        identifier: automationId.value,
+        key: ValueKey<String>(semanticId.value),
+        identifier: semanticId.value,
         liveRegion: true,
         child: Text(message),
       ),
@@ -23,7 +22,7 @@ void showSnackbar({required BuildContext context, required AutomationId automati
 
 Future<T?> showBottomSheet<T>({
   required BuildContext context,
-  required AutomationId automationId,
+  required SemanticId semanticId,
   required WidgetBuilder builder,
   bool isScrollControlled = false,
   bool useSafeArea = true,
@@ -32,8 +31,8 @@ Future<T?> showBottomSheet<T>({
   isScrollControlled: isScrollControlled,
   useSafeArea: useSafeArea,
   builder: (context) => Semantics(
-    key: ValueKey<String>(automationId.value),
-    identifier: automationId.value,
+    key: ValueKey<String>(semanticId.value),
+    identifier: semanticId.value,
     container: true,
     explicitChildNodes: true,
     child: builder(context),
@@ -54,11 +53,18 @@ class SnackbarCatalogLauncher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _FeedbackLauncherSurface(
-    child: Button(
-      automationId: const AutomationId('catalog.snackbar.launcher'),
+    child: Semantics(
+      key: const ValueKey<String>('catalog.snackbar.launcher'),
+      identifier: const SemanticId('catalog.snackbar.launcher').value,
       label: launcherLabel,
-      onPressed: () =>
-          showSnackbar(context: context, automationId: const AutomationId('catalog.snackbar'), message: message),
+      button: true,
+      onTap: () => showSnackbar(context: context, semanticId: const SemanticId('catalog.snackbar'), message: message),
+      excludeSemantics: true,
+      child: FilledButton(
+        onPressed: () =>
+            showSnackbar(context: context, semanticId: const SemanticId('catalog.snackbar'), message: message),
+        child: Text(launcherLabel),
+      ),
     ),
   );
 }
@@ -88,13 +94,15 @@ class BottomSheetCatalogLauncher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _FeedbackLauncherSurface(
-    child: Button(
-      automationId: const AutomationId('catalog.sheet.launcher'),
+    child: Semantics(
+      key: const ValueKey<String>('catalog.sheet.launcher'),
+      identifier: const SemanticId('catalog.sheet.launcher').value,
       label: launcherLabel,
-      onPressed: () => unawaited(
+      button: true,
+      onTap: () => unawaited(
         showBottomSheet<void>(
           context: context,
-          automationId: const AutomationId('catalog.sheet'),
+          semanticId: const SemanticId('catalog.sheet'),
           builder: (context) => Padding(
             padding: const EdgeInsets.all(AppSpacing.large),
             child: Column(
@@ -108,6 +116,28 @@ class BottomSheetCatalogLauncher extends StatelessWidget {
             ),
           ),
         ),
+      ),
+      excludeSemantics: true,
+      child: FilledButton(
+        onPressed: () => unawaited(
+          showBottomSheet<void>(
+            context: context,
+            semanticId: const SemanticId('catalog.sheet'),
+            builder: (context) => Padding(
+              padding: const EdgeInsets.all(AppSpacing.large),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: AppSpacing.small),
+                  Text(message),
+                ],
+              ),
+            ),
+          ),
+        ),
+        child: Text(launcherLabel),
       ),
     ),
   );

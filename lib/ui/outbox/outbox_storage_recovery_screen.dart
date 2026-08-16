@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +25,7 @@ class OutboxStorageRecoveryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.outboxRecoveryTitle)),
       body: Semantics(
-        identifier: ScreenAutomationIds.outboxStorageRecovery.value,
+        identifier: ScreenSemanticIds.outboxStorageRecovery.value,
         container: true,
         value: _recoveryStateLabel(l10n, state),
         child: SafeArea(
@@ -33,7 +33,7 @@ class OutboxStorageRecoveryScreen extends StatelessWidget {
             child: isBusy
                 ? Center(
                     child: ds.LoadingIndicator(
-                      automationId: OutboxStorageRecoveryAutomationIds.loading,
+                      semanticId: OutboxStorageRecoverySemanticIds.loading,
                       semanticsLabel: state.phase == OutboxStorageRecoveryPhase.resetting
                           ? l10n.outboxRecoveryResetting
                           : l10n.outboxRecoveryChecking,
@@ -75,29 +75,41 @@ class _RecoveryActions extends StatelessWidget {
       ),
     };
     return Semantics(
-      identifier: OutboxStorageRecoveryAutomationIds.status.value,
+      identifier: OutboxStorageRecoverySemanticIds.status.value,
       container: true,
       value: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ds.StateCard(
-            automationId: OutboxStorageRecoveryAutomationIds.error,
+            semanticId: OutboxStorageRecoverySemanticIds.error,
             variant: ds.StateCardVariant.error,
             title: title,
             message: message,
             actionLabel: l10n.retry,
-            actionAutomationId: OutboxStorageRecoveryAutomationIds.retry,
+            actionSemanticId: OutboxStorageRecoverySemanticIds.retry,
             onAction: onRetry,
           ),
           if (canReset) ...[
             const SizedBox(height: ds.AppSpacing.medium),
-            ds.Button(
-              automationId: OutboxStorageRecoveryAutomationIds.reset,
+            Semantics(
+              key: ValueKey<String>(OutboxStorageRecoverySemanticIds.reset.value),
+              identifier: OutboxStorageRecoverySemanticIds.reset.value,
               label: l10n.outboxRecoveryReset,
-              onPressed: () => _confirmReset(context),
-              variant: ds.ButtonVariant.destructive,
-              expand: true,
+              button: true,
+              onTap: () => _confirmReset(context),
+              excludeSemantics: true,
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => _confirmReset(context),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.error,
+                    foregroundColor: Theme.of(context).colorScheme.onError,
+                  ),
+                  child: Text(l10n.outboxRecoveryReset),
+                ),
+              ),
             ),
           ],
         ],
@@ -109,9 +121,9 @@ class _RecoveryActions extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final confirmed = await ds.showConfirmDialog(
       context: context,
-      automationId: OutboxStorageRecoveryAutomationIds.resetDialog,
-      cancelAutomationId: OutboxStorageRecoveryAutomationIds.resetCancel,
-      confirmAutomationId: OutboxStorageRecoveryAutomationIds.resetConfirm,
+      semanticId: OutboxStorageRecoverySemanticIds.resetDialog,
+      cancelSemanticId: OutboxStorageRecoverySemanticIds.resetCancel,
+      confirmSemanticId: OutboxStorageRecoverySemanticIds.resetConfirm,
       title: l10n.outboxRecoveryResetDialogTitle,
       message: l10n.outboxRecoveryResetDialogMessage,
       cancelLabel: l10n.cancel,

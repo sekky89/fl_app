@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
@@ -20,7 +20,7 @@ class OutboxStatusScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.outboxLabTitle)),
       body: Semantics(
-        identifier: ScreenAutomationIds.outboxLab.value,
+        identifier: ScreenSemanticIds.outboxLab.value,
         container: true,
         child: ResponsiveContent(
           child: Column(
@@ -31,7 +31,7 @@ class OutboxStatusScreen extends ConsumerWidget {
               if (state.isLoading && state.status == null)
                 Center(
                   child: ds.LoadingIndicator(
-                    automationId: OutboxLabAutomationIds.loading,
+                    semanticId: OutboxLabSemanticIds.loading,
                     semanticsLabel: l10n.loadingSession,
                   ),
                 )
@@ -40,8 +40,8 @@ class OutboxStatusScreen extends ConsumerWidget {
                 if (state.failure != null) ...[
                   const SizedBox(height: ds.AppSpacing.medium),
                   ds.StateCard(
-                    automationId: OutboxLabAutomationIds.error,
-                    actionAutomationId: FeedbackAutomationIds.errorRetry,
+                    semanticId: OutboxLabSemanticIds.error,
+                    actionSemanticId: FeedbackSemanticIds.errorRetry,
                     variant: ds.StateCardVariant.error,
                     title:
                         state.failure == OutboxStatusLoadFailure.retry ||
@@ -57,13 +57,13 @@ class OutboxStatusScreen extends ConsumerWidget {
                 const SizedBox(height: ds.AppSpacing.small),
                 if (state.failedOperations.isEmpty)
                   ds.StateCard(
-                    automationId: OutboxLabAutomationIds.failedList,
+                    semanticId: OutboxLabSemanticIds.failedList,
                     variant: ds.StateCardVariant.empty,
                     title: l10n.outboxNoFailures,
                   )
                 else
                   Semantics(
-                    identifier: OutboxLabAutomationIds.failedList.value,
+                    identifier: OutboxLabSemanticIds.failedList.value,
                     container: true,
                     explicitChildNodes: true,
                     child: Column(
@@ -89,9 +89,9 @@ class OutboxStatusScreen extends ConsumerWidget {
   Future<void> _confirmDiscard(BuildContext context, WidgetRef ref, FailedOutboxOperation operation) async {
     final confirmed = await ds.showConfirmDialog(
       context: context,
-      automationId: FeedbackAutomationIds.dialog,
-      cancelAutomationId: FeedbackAutomationIds.dialogCancel,
-      confirmAutomationId: FeedbackAutomationIds.dialogConfirm,
+      semanticId: FeedbackSemanticIds.dialog,
+      cancelSemanticId: FeedbackSemanticIds.dialogCancel,
+      confirmSemanticId: FeedbackSemanticIds.dialogConfirm,
       title: AppLocalizations.of(context).outboxDiscardTitle,
       message: AppLocalizations.of(context).outboxDiscardMessage,
       cancelLabel: AppLocalizations.of(context).cancel,
@@ -113,7 +113,7 @@ class _StatusSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Semantics(
-      identifier: OutboxLabAutomationIds.status.value,
+      identifier: OutboxLabSemanticIds.status.value,
       container: true,
       value: [
         l10n.outboxPendingCount(status.pendingCount),
@@ -128,17 +128,17 @@ class _StatusSummary extends StatelessWidget {
             runSpacing: ds.AppSpacing.small,
             children: [
               Semantics(
-                identifier: OutboxLabAutomationIds.pendingCount.value,
+                identifier: OutboxLabSemanticIds.pendingCount.value,
                 value: l10n.outboxPendingCount(status.pendingCount),
                 child: Text(l10n.outboxPendingCount(status.pendingCount)),
               ),
               Semantics(
-                identifier: OutboxLabAutomationIds.failedCount.value,
+                identifier: OutboxLabSemanticIds.failedCount.value,
                 value: l10n.outboxFailedCount(status.failedCount),
                 child: Text(l10n.outboxFailedCount(status.failedCount)),
               ),
               Semantics(
-                identifier: OutboxLabAutomationIds.synchronizing.value,
+                identifier: OutboxLabSemanticIds.synchronizing.value,
                 value: status.isSynchronizing ? l10n.outboxSynchronizing : l10n.outboxIdle,
                 child: Text(status.isSynchronizing ? l10n.outboxSynchronizing : l10n.outboxIdle),
               ),
@@ -169,7 +169,7 @@ class _FailedOperationCard extends StatelessWidget {
     final failureCode = operation.failureCode;
     final summary = l10n.outboxOperationSummary(operation.type, operation.attempts);
     return Semantics(
-      identifier: OutboxLabAutomationIds.failedItem.value,
+      identifier: OutboxLabSemanticIds.failedItem.value,
       container: true,
       value: failureCode == null ? summary : '$summary, ${l10n.outboxFailureCode(failureCode)}',
       child: Card(
@@ -190,7 +190,7 @@ class _FailedOperationCard extends StatelessWidget {
                 alignment: WrapAlignment.end,
                 children: [
                   Semantics(
-                    identifier: OutboxLabAutomationIds.retry.value,
+                    identifier: OutboxLabSemanticIds.retry.value,
                     child: OutlinedButton.icon(
                       onPressed: operation.canRetry && !isBusy ? onRetry : null,
                       icon: const Icon(Icons.refresh),
@@ -198,7 +198,7 @@ class _FailedOperationCard extends StatelessWidget {
                     ),
                   ),
                   Semantics(
-                    identifier: OutboxLabAutomationIds.discard.value,
+                    identifier: OutboxLabSemanticIds.discard.value,
                     child: TextButton.icon(
                       onPressed: isBusy ? null : onDiscard,
                       icon: const Icon(Icons.delete_outline),

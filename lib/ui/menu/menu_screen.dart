@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
@@ -38,27 +38,27 @@ class MenuScreen extends ConsumerWidget {
         actions: [
           if (kDebugMode)
             ds.IconButton(
-              automationId: MenuAutomationIds.validationLab,
+              semanticId: MenuSemanticIds.validationLab,
               tooltip: l10n.validationLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.validationLab),
               icon: const Icon(Icons.science_outlined),
             ),
           if (kDebugMode)
             ds.IconButton(
-              automationId: MenuAutomationIds.outboxLab,
+              semanticId: MenuSemanticIds.outboxLab,
               tooltip: l10n.outboxLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.outboxLab),
               icon: const Icon(Icons.outbox_outlined),
             ),
           if (kDebugMode)
             ds.IconButton(
-              automationId: MenuAutomationIds.largeListLab,
+              semanticId: MenuSemanticIds.largeListLab,
               tooltip: l10n.largeListLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.largeListLab),
               icon: const Icon(Icons.view_list_outlined),
             ),
           ds.IconButton(
-            automationId: MenuAutomationIds.logout,
+            semanticId: MenuSemanticIds.logout,
             tooltip: l10n.logout,
             onPressed: () => unawaited(onLogoutRequested(context)),
             icon: const Icon(Icons.logout),
@@ -66,7 +66,7 @@ class MenuScreen extends ConsumerWidget {
         ],
       ),
       body: Semantics(
-        identifier: ScreenAutomationIds.menu.value,
+        identifier: ScreenSemanticIds.menu.value,
         container: true,
         child: ResponsiveContent(
           child: Column(
@@ -144,7 +144,7 @@ class _WorkflowCard extends StatelessWidget {
     }
 
     return Semantics(
-      identifier: MenuAutomationIds.option.value,
+      identifier: MenuSemanticIds.option.value,
       button: true,
       label: label,
       onTap: openWorkflow,

@@ -1,7 +1,7 @@
 import 'package:app_widgetbook/src/app_widgetbook_app.dart';
 import 'package:app_widgetbook/src/screens/large_list_lab_screen_use_cases.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/large_list_lab/view_models/large_list_lab_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,9 +21,21 @@ void main() {
     );
   });
 
-  test('aggregate catalog includes Design System component Use Cases', () {
+  test('tabbed list and search has an app-owned Widgetbook path', () {
     expect(
-      _useCaseAt(aggregateCatalogDirectories, const ['widgets', 'Button', 'Playground']),
+      _useCaseAt(appScreenCatalogDirectories, const [
+        'App Screens',
+        'List, Tabs and Search',
+        'TabbedListSearchScreen',
+        'Default',
+      ]),
+      isA<WidgetbookUseCase>(),
+    );
+  });
+
+  test('aggregate catalog namespaces Design System component Use Cases', () {
+    expect(
+      _useCaseAt(aggregateCatalogDirectories, const ['Design System', 'widgets', 'IconButton', 'Playground']),
       isA<WidgetbookUseCase>(),
     );
   });
@@ -50,7 +62,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.largeListLab.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.largeListLab.value), findsOneWidget);
     expect(find.text('3000 items'), findsNWidgets(2));
   });
 
@@ -59,6 +71,10 @@ void main() {
     await tester.pump();
 
     expect(find.byType(Widgetbook), findsOneWidget);
+    final widgetbook = tester.widget<Widgetbook>(find.byType(Widgetbook));
+    final themeAddon = widgetbook.addons!.whereType<MaterialThemeAddon>().single;
+    expect(themeAddon.themes.map((theme) => theme.name), orderedEquals(const ['Light', 'Light variant', 'Dark']));
+    expect(themeAddon.initialTheme?.name, 'Light variant');
   });
 }
 

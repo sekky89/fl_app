@@ -1,5 +1,5 @@
 import 'package:fl_app/app/providers/api_performance_probe_providers.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
@@ -31,15 +31,15 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(MenuAutomationIds.option.value), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.validationLab.value));
+    expect(find.bySemanticsIdentifier(MenuSemanticIds.option.value), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.validationLab.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.validationLab.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(MenuAutomationIds.option.value), findsNothing);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.validationLab.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(MenuSemanticIds.option.value), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -57,19 +57,19 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.validationLab.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.validationLab.value), findsOneWidget);
     expect(find.text('2 shelves / 4 products'), findsOneWidget);
 
     await tester.tap(
       find.descendant(
-        of: find.bySemanticsIdentifier(ValidationLabAutomationIds.dataProfile.value),
+        of: find.bySemanticsIdentifier(ValidationLabSemanticIds.dataProfile.value),
         matching: find.text('Large'),
       ),
     );
     await tester.pump();
 
     expect(find.text('100 shelves / 5960 products'), findsOneWidget);
-    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.pending.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ValidationLabSemanticIds.pending.value), findsOneWidget);
     final state = container.read(validationLabControllerProvider);
     expect(state.pendingDataProfile, InventoryDataProfile.large);
     expect(state.activeDataProfile, InventoryDataProfile.small);
@@ -83,7 +83,7 @@ void main() {
     await tester.tap(find.text('Strict mock API'));
     await tester.pump();
 
-    final baseUrl = find.bySemanticsIdentifier(ValidationLabAutomationIds.workflowApiBaseUrl.value);
+    final baseUrl = find.bySemanticsIdentifier(ValidationLabSemanticIds.workflowApiBaseUrl.value);
     expect(baseUrl, findsOneWidget);
     await tester.enterText(baseUrl, 'http://192.0.2.20:8080');
 
@@ -91,7 +91,7 @@ void main() {
     expect(state.pendingDataSource, InventoryDataSource.mockApi);
     expect(state.pendingApiBaseUrl, 'http://192.0.2.20:8080');
     expect(state.activeDataSource, InventoryDataSource.fixture);
-    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.pending.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ValidationLabSemanticIds.pending.value), findsOneWidget);
   });
 
   testWidgets('selects a typed send failure fixture without activating it immediately', (tester) async {
@@ -108,7 +108,7 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.sendOutcome.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ValidationLabSemanticIds.sendOutcome.value), findsOneWidget);
     await tester.tap(find.text('Online success'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pessimistic lock conflict (retryable)').last);
@@ -117,7 +117,7 @@ void main() {
     final state = container.read(validationLabControllerProvider);
     expect(state.pendingSendOutcome, SendOutcomeFixture.pessimisticLockConflict);
     expect(state.activeSendOutcome, SendOutcomeFixture.onlineSuccess);
-    expect(find.bySemanticsIdentifier(ValidationLabAutomationIds.pending.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ValidationLabSemanticIds.pending.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -132,17 +132,17 @@ void main() {
       ],
     );
     await tester.pumpWidget(_testApp(container));
-    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackRun.value);
+    final run = find.bySemanticsIdentifier(ValidationLabSemanticIds.feedbackRun.value);
     await tester.ensureVisible(run);
     await tester.tap(run);
     await tester.pump();
 
-    var semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackStatus.value));
+    var semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabSemanticIds.feedbackStatus.value));
     expect(semantics.value, contains('phase=running'));
     expect(semantics.value, contains('fixture=audioAndHaptic'));
 
     await tester.pump(const Duration(milliseconds: 40));
-    semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackStatus.value));
+    semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabSemanticIds.feedbackStatus.value));
     expect(semantics.value, contains('phase=completed'));
     expect(semantics.value, contains('elapsedMs='));
     expect(audio.calls, 1);
@@ -160,7 +160,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(_testApp(container));
-    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackRun.value);
+    final run = find.bySemanticsIdentifier(ValidationLabSemanticIds.feedbackRun.value);
     await tester.ensureVisible(run);
     await tester.tap(run);
     await tester.pump();
@@ -180,12 +180,12 @@ void main() {
       ],
     );
     await tester.pumpWidget(_testApp(container));
-    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackRun.value);
+    final run = find.bySemanticsIdentifier(ValidationLabSemanticIds.feedbackRun.value);
     await tester.ensureVisible(run);
     await tester.tap(run);
     await tester.pumpAndSettle();
 
-    final semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.feedbackStatus.value));
+    final semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabSemanticIds.feedbackStatus.value));
     expect(semantics.value, contains('phase=failed'));
     expect(semantics.value, contains('failure=StateError'));
     expect(semantics.value, contains('elapsedMs='));
@@ -195,12 +195,12 @@ void main() {
     final runner = _ImmediateApiProbeRunner();
     final container = ProviderContainer.test(overrides: [apiPerformanceProbeRunnerProvider.overrideWithValue(runner)]);
     await tester.pumpWidget(_testApp(container));
-    final run = find.bySemanticsIdentifier(ValidationLabAutomationIds.apiRun.value);
+    final run = find.bySemanticsIdentifier(ValidationLabSemanticIds.apiRun.value);
     await tester.ensureVisible(run);
     await tester.tap(run);
     await tester.pumpAndSettle();
 
-    final semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabAutomationIds.apiStatus.value));
+    final semantics = tester.getSemantics(find.bySemanticsIdentifier(ValidationLabSemanticIds.apiStatus.value));
     expect(semantics.value, contains('phase=completed'));
     expect(semantics.value, contains('items=5000'));
     expect(semantics.value, contains('asyncWaitMs=7.0'));

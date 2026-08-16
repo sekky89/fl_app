@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -62,13 +62,13 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
     final pageState = switch (state.phase) {
       InventoryPhase.initial || InventoryPhase.loadingShelves => AppPageLoading(
         semanticsLabel: l10n.inventorySelectShelfDescription,
-        automationId: FeedbackAutomationIds.loading,
+        semanticId: FeedbackSemanticIds.loading,
       ),
       InventoryPhase.loadFailure => AppPageFailure(
         title: l10n.loadError,
         retryLabel: l10n.retry,
         onRetry: () => unawaited(ref.read(provider.notifier).loadShelves()),
-        automationId: FeedbackAutomationIds.error,
+        semanticId: FeedbackSemanticIds.error,
       ),
       _ => AppPageReady(
         CustomScrollView(
@@ -88,7 +88,7 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
                   final shelf = state.shelves[index];
                   void selectShelf() => _selectShelf(shelf.id);
                   return Semantics(
-                    identifier: InventoryAutomationIds.listItem.value,
+                    identifier: InventorySemanticIds.listItem.value,
                     label: shelf.name,
                     value: l10n.inventoryShelfLocations(shelf.locationCount),
                     button: true,
@@ -125,10 +125,10 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
           if (!didPop) unawaited(_exitFlow());
         },
         child: AppPageFrame(
-          automationId: ScreenAutomationIds.inventoryList,
+          semanticId: ScreenSemanticIds.inventoryList,
           title: Text(l10n.inventorySelectShelfTitle),
           leading: Semantics(
-            identifier: InventoryAutomationIds.flowBack.value,
+            identifier: InventorySemanticIds.flowBack.value,
             child: BackButton(onPressed: () => unawaited(_exitFlow())),
           ),
           state: pageState,

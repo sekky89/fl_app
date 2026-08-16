@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
@@ -39,12 +39,12 @@ class InventoryReviewScreen extends ConsumerWidget {
         onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
         logger: ref.watch(appLoggerProvider),
         child: AppPageFrame(
-          automationId: state.phase == InventoryPhase.completed
-              ? ScreenAutomationIds.inventorySubmit
-              : ScreenAutomationIds.inventoryReview,
+          semanticId: state.phase == InventoryPhase.completed
+              ? ScreenSemanticIds.inventorySubmit
+              : ScreenSemanticIds.inventoryReview,
           title: Text(l10n.inventoryReviewTitle),
           leading: ds.IconButton(
-            automationId: InventoryAutomationIds.reviewBack,
+            semanticId: InventorySemanticIds.reviewBack,
             tooltip: l10n.backToEdit,
             onPressed: state.phase == InventoryPhase.submitting
                 ? null
@@ -58,11 +58,20 @@ class InventoryReviewScreen extends ConsumerWidget {
               ? SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(ds.AppSpacing.medium),
-                    child: ds.Button(
-                      automationId: InventoryAutomationIds.reviewSubmit,
+                    child: Semantics(
+                      key: ValueKey<String>(InventorySemanticIds.reviewSubmit.value),
+                      identifier: InventorySemanticIds.reviewSubmit.value,
                       label: l10n.inventorySubmit,
-                      expand: true,
-                      onPressed: () => unawaited(ref.read(provider.notifier).submit()),
+                      button: true,
+                      onTap: () => unawaited(ref.read(provider.notifier).submit()),
+                      excludeSemantics: true,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () => unawaited(ref.read(provider.notifier).submit()),
+                          child: Text(l10n.inventorySubmit),
+                        ),
+                      ),
                     ),
                   ),
                 )
@@ -79,7 +88,7 @@ class InventoryReviewScreen extends ConsumerWidget {
           },
           state: switch (state.phase) {
             InventoryPhase.submitting => AppPageLoading(
-              automationId: InventoryAutomationIds.submitLoading,
+              semanticId: InventorySemanticIds.submitLoading,
               semanticsLabel: l10n.inventorySubmitting,
             ),
             InventoryPhase.completed => AppPageReady(
@@ -87,11 +96,11 @@ class InventoryReviewScreen extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(ds.AppSpacing.large),
                   child: ds.StateCard(
-                    automationId: InventoryAutomationIds.submitSuccess,
+                    semanticId: InventorySemanticIds.submitSuccess,
                     variant: ds.StateCardVariant.empty,
                     title: state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
                     actionLabel: l10n.inventoryFinish,
-                    actionAutomationId: InventoryAutomationIds.submitFinish,
+                    actionSemanticId: InventorySemanticIds.submitFinish,
                     onAction: () => ref.read(pageProvider.notifier).resetToSessionRoot(),
                   ),
                 ),
@@ -115,7 +124,7 @@ class InventoryReviewScreen extends ConsumerWidget {
                           if (state.phase == InventoryPhase.submitFailure) ...[
                             const SizedBox(height: ds.AppSpacing.medium),
                             ds.StateCard(
-                              automationId: InventoryAutomationIds.submitError,
+                              semanticId: InventorySemanticIds.submitError,
                               variant: ds.StateCardVariant.error,
                               title:
                                   state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded

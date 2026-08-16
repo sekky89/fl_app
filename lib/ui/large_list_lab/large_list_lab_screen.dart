@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/large_list_lab/view_models/large_list_lab_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,7 +39,7 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.largeListLabTitle)),
       body: Semantics(
-        identifier: ScreenAutomationIds.largeListLab.value,
+        identifier: ScreenSemanticIds.largeListLab.value,
         container: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -66,39 +66,56 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: ds.Button(
-                          automationId: LargeListLabAutomationIds.load,
+                        child: Semantics(
+                          key: ValueKey<String>(LargeListLabSemanticIds.load.value),
+                          identifier: LargeListLabSemanticIds.load.value,
                           label: l10n.largeListLabLoad,
-                          onPressed: state.phase == LargeListLoadPhase.loading
+                          button: true,
+                          enabled: state.phase != LargeListLoadPhase.loading,
+                          onTap: state.phase == LargeListLoadPhase.loading
                               ? null
                               : () => unawaited(ref.read(largeListLabViewModelProvider.notifier).loadSelected()),
+                          excludeSemantics: true,
+                          child: FilledButton(
+                            onPressed: state.phase == LargeListLoadPhase.loading
+                                ? null
+                                : () => unawaited(ref.read(largeListLabViewModelProvider.notifier).loadSelected()),
+                            child: Text(l10n.largeListLabLoad),
+                          ),
                         ),
                       ),
                       const SizedBox(width: ds.AppSpacing.small),
                       Expanded(
-                        child: ds.Button(
-                          automationId: LargeListLabAutomationIds.jumpToEnd,
+                        child: Semantics(
+                          key: ValueKey<String>(LargeListLabSemanticIds.jumpToEnd.value),
+                          identifier: LargeListLabSemanticIds.jumpToEnd.value,
                           label: l10n.largeListLabJumpToEnd,
-                          variant: ds.ButtonVariant.secondary,
-                          onPressed: state.phase == LargeListLoadPhase.ready ? _jumpToEnd : null,
+                          button: true,
+                          enabled: state.phase == LargeListLoadPhase.ready,
+                          onTap: state.phase == LargeListLoadPhase.ready ? _jumpToEnd : null,
+                          excludeSemantics: true,
+                          child: OutlinedButton(
+                            onPressed: state.phase == LargeListLoadPhase.ready ? _jumpToEnd : null,
+                            child: Text(l10n.largeListLabJumpToEnd),
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: ds.AppSpacing.small),
                   Semantics(
-                    identifier: LargeListLabAutomationIds.status.value,
+                    identifier: LargeListLabSemanticIds.status.value,
                     value: _phaseLabel(l10n, state.phase),
                     liveRegion: true,
                     child: Text(_phaseLabel(l10n, state.phase)),
                   ),
                   Semantics(
-                    identifier: LargeListLabAutomationIds.recordCount.value,
+                    identifier: LargeListLabSemanticIds.recordCount.value,
                     value: l10n.itemsCount(state.loadedRecordCount),
                     child: Text(l10n.itemsCount(state.loadedRecordCount)),
                   ),
                   Semantics(
-                    identifier: LargeListLabAutomationIds.endReached.value,
+                    identifier: LargeListLabSemanticIds.endReached.value,
                     value: state.reachedEnd ? l10n.largeListLabEndReached : l10n.largeListLabEndNotReached,
                     liveRegion: true,
                     child: Text(state.reachedEnd ? l10n.largeListLabEndReached : l10n.largeListLabEndNotReached),
@@ -115,7 +132,7 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
 
   Widget _buildList(LargeListLabState state) {
     if (state.phase == LargeListLoadPhase.loading) {
-      return const Center(child: ds.LoadingIndicator(automationId: LargeListLabAutomationIds.loading));
+      return const Center(child: ds.LoadingIndicator(semanticId: LargeListLabSemanticIds.loading));
     }
     if (state.phase != LargeListLoadPhase.ready) return const SizedBox.shrink();
     return CustomScrollView(
@@ -127,7 +144,7 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
           itemBuilder: (context, index) {
             final record = ref.read(largeListLabViewModelProvider.notifier).recordAt(index);
             return Semantics(
-              identifier: LargeListLabAutomationIds.row.value,
+              identifier: LargeListLabSemanticIds.row.value,
               value: record.id,
               child: ListTile(
                 key: ValueKey(record.id),

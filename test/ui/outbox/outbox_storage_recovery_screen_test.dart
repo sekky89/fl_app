@@ -1,6 +1,6 @@
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/outbox/outbox_storage_recovery_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,31 +26,29 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.status.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.retry.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value), findsOneWidget);
-    final screen = tester.widget<Semantics>(
-      find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value),
-    );
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.outboxStorageRecovery.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.status.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.retry.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value), findsOneWidget);
+    final screen = tester.widget<Semantics>(find.bySemanticsIdentifier(ScreenSemanticIds.outboxStorageRecovery.value));
     expect(screen.properties.value, 'Unsent data could not be read');
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.retry.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.retry.value));
     await tester.pump();
     expect(retryCalls, 1);
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetDialog.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.resetDialog.value), findsOneWidget);
     expect(find.textContaining('never deleted or sent automatically'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetCancel.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.resetCancel.value));
     await tester.pumpAndSettle();
     expect(resetCalls, 0);
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.resetConfirm.value));
     await tester.pumpAndSettle();
     expect(resetCalls, 1);
   });
@@ -69,8 +67,8 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.retry.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value), findsNothing);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.retry.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value), findsNothing);
     expect(
       find.text('Device storage is temporarily unavailable. Retry later without discarding the data.'),
       findsOneWidget,
@@ -91,9 +89,9 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.loading.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.retry.value), findsNothing);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value), findsNothing);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.loading.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.retry.value), findsNothing);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value), findsNothing);
   });
 
   testWidgets('recovery actions remain reachable in a short viewport', (tester) async {
@@ -115,12 +113,12 @@ void main() {
       ),
     );
 
-    final reset = find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value);
+    final reset = find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value);
     await tester.ensureVisible(reset);
     await tester.tap(reset);
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetDialog.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.resetDialog.value), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -32,8 +32,6 @@ import 'package:design_system/src/widgets/app_bar_title.dart'
     as _design_system_src_widgets_app_bar_title;
 import 'package:design_system/src/widgets/app_blocking_overlay.dart'
     as _design_system_src_widgets_app_blocking_overlay;
-import 'package:design_system/src/widgets/app_button.dart'
-    as _design_system_src_widgets_app_button;
 import 'package:design_system/src/widgets/app_choice_chip.dart'
     as _design_system_src_widgets_app_choice_chip;
 import 'package:design_system/src/widgets/app_confirm_dialog.dart'
@@ -162,12 +160,6 @@ final directories = <_widgetbook.WidgetbookNode>[
                     _design_system_src_catalog_material_components_material_screen_patterns_catalog
                         .materialListAndSearchPattern,
               ),
-              _widgetbook.WidgetbookUseCase(
-                name: 'List, tabs and search',
-                builder:
-                    _design_system_src_catalog_material_components_material_screen_patterns_catalog
-                        .materialTabbedListAndSearchPattern,
-              ),
             ],
           ),
         ],
@@ -239,15 +231,6 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'Safe-area sheet',
             builder: _design_system_src_widgets_app_feedback_surfaces
                 .bottomSheetUseCase,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'Button',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Playground',
-            builder: _design_system_src_widgets_app_button.appButtonPlayground,
           ),
         ],
       ),

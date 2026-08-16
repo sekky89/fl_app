@@ -1,11 +1,10 @@
 library;
 
-export 'src/automation/automation_id.dart' show AutomationId;
+export 'src/automation/semantic_id.dart' show SemanticId;
 export 'src/foundations/app_theme.dart' show AppTheme;
 export 'src/foundations/app_choice_chip_theme.dart' show AppChoiceChipThemeData;
 export 'src/foundations/app_layout_theme.dart' show AppLayoutThemeData;
 export 'src/foundations/app_tokens.dart' show AppSpacing, AppRadii, AppColors, AppThemeData;
-export 'src/widgets/app_button.dart' show ButtonVariant, Button;
 export 'src/widgets/app_bar_title.dart' show AppBarTitle;
 export 'src/widgets/app_choice_chip.dart' show ChoiceChip;
 export 'src/widgets/app_confirm_dialog.dart' show ConfirmDialog, showConfirmDialog;

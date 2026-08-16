@@ -1,4 +1,4 @@
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_host.dart';
@@ -37,10 +37,10 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.bySemanticsIdentifier(OverlayAutomationIds.global.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OverlaySemanticIds.global.value), findsOneWidget);
     expect(find.text('メンテナンス中です'), findsOneWidget);
     expect(find.text('アプリを起動できませんでした'), findsNothing);
-    await tester.tap(find.bySemanticsIdentifier(OverlayAutomationIds.primary.value));
+    await tester.tap(find.bySemanticsIdentifier(OverlaySemanticIds.primary.value));
     await tester.pump();
 
     expect(find.text('メンテナンス中です'), findsNothing);
@@ -69,12 +69,12 @@ void main() {
     );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await tester.pump();
-    expect(find.bySemanticsIdentifier(OverlayAutomationIds.global.value), findsNothing);
+    expect(find.bySemanticsIdentifier(OverlaySemanticIds.global.value), findsNothing);
     expect(container.read(appOverlayControllerProvider).isForeground, isFalse);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
-    expect(find.bySemanticsIdentifier(OverlayAutomationIds.global.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OverlaySemanticIds.global.value), findsOneWidget);
     expect(container.read(appOverlayControllerProvider).isForeground, isTrue);
   });
 }

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
@@ -35,9 +35,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
     final screen = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen));
@@ -68,7 +68,7 @@ void main() {
     expect(tester.widget<InputDecorator>(inputDecorator).decoration.errorText, isNotEmpty);
     expect(tester.state<FormState>(find.byType(Form)).validate(), isFalse);
 
-    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
     await tester.pump();
 
     expect(tester.widget<InputDecorator>(inputDecorator).decoration.errorText, isNotEmpty);
@@ -97,38 +97,38 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
     await tester.pump();
 
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.editError.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.editError.value), findsOneWidget);
     final firstTextField = find.descendant(of: find.byType(TextFormField).first, matching: find.byType(TextField));
     expect(tester.widget<TextField>(firstTextField).focusNode?.hasFocus, isTrue);
 
     await tester.enterText(find.byType(TextFormField).at(0), '24');
     await tester.enterText(find.byType(TextFormField).at(1), '8');
-    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryReview.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryReview.value), findsOneWidget);
 
-    final submit = find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value));
+    final submit = find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value));
     await tester.tap(submit);
     await tester.tap(submit);
     await tester.pump();
 
     expect(gateway.commands, hasLength(1));
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.submitLoading.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.submitLoading.value), findsOneWidget);
     expect(submit, findsNothing);
 
     gateway.completer.complete(
       const InventorySubmissionConfirmed(InventorySubmissionReceipt(submissionId: 'submission-1')),
     );
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(InventoryAutomationIds.submitSuccess.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.submitSuccess.value), findsOneWidget);
   });
 
   testWidgets('server field validation scrolls to and focuses its offscreen target item', (tester) async {
@@ -169,9 +169,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
     final flowId = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen)).flowInstanceId;
@@ -179,10 +179,10 @@ void main() {
     for (final line in container.read(inventoryViewModelProvider(flowId)).lines) {
       inventory.setCountedQuantity(line.product.id, 1);
     }
-    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(ValueKey<String>(InventoryAutomationIds.reviewSubmit.value)));
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
     await tester.pumpAndSettle();
 
     expect(
@@ -190,7 +190,7 @@ void main() {
       targetProduct.id,
     );
     expect(container.read(inventoryViewModelProvider(flowId)).submissionNavigationIntent, isNull);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryEdit.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
     expect(find.text(targetProduct.name), findsOneWidget);
     final targetCard = find.ancestor(of: find.text(targetProduct.name), matching: find.byType(Card));
     final targetTextField = find.descendant(of: targetCard, matching: find.byType(TextField));

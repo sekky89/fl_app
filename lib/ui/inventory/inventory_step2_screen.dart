@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
@@ -81,9 +81,9 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
           if (didPop) return;
           final discard = await ds.showConfirmDialog(
             context: context,
-            automationId: FeedbackAutomationIds.dialog,
-            cancelAutomationId: FeedbackAutomationIds.dialogCancel,
-            confirmAutomationId: FeedbackAutomationIds.dialogConfirm,
+            semanticId: FeedbackSemanticIds.dialog,
+            cancelSemanticId: FeedbackSemanticIds.dialogCancel,
+            confirmSemanticId: FeedbackSemanticIds.dialogConfirm,
             title: l10n.inventoryDiscardTitle,
             message: l10n.inventoryDiscardMessage,
             cancelLabel: l10n.cancel,
@@ -95,23 +95,32 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
           ref.read(pageProvider.notifier).back();
         },
         child: AppPageFrame(
-          automationId: ScreenAutomationIds.inventoryEdit,
+          semanticId: ScreenSemanticIds.inventoryEdit,
           title: Text(l10n.inventoryCountingTitle),
           bottomNavigationBar: summary.phase == InventoryPhase.counting
               ? SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(ds.AppSpacing.medium),
-                    child: ds.Button(
-                      automationId: InventoryAutomationIds.reviewSubmit,
+                    child: Semantics(
+                      key: ValueKey<String>(InventorySemanticIds.reviewSubmit.value),
+                      identifier: InventorySemanticIds.reviewSubmit.value,
                       label: l10n.inventoryReviewAction,
-                      expand: true,
-                      onPressed: () => _review(context, ref),
+                      button: true,
+                      onTap: () => _review(context, ref),
+                      excludeSemantics: true,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () => _review(context, ref),
+                          child: Text(l10n.inventoryReviewAction),
+                        ),
+                      ),
                     ),
                   ),
                 )
               : null,
           state: summary.phase == InventoryPhase.loadingProducts
-              ? const AppPageLoading(automationId: FeedbackAutomationIds.loading)
+              ? const AppPageLoading(semanticId: FeedbackSemanticIds.loading)
               : AppPageReady(
                   Form(
                     key: _formKey,
@@ -131,11 +140,18 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                               children: [
                                 Text(l10n.inventoryCountingDescription, style: Theme.of(context).textTheme.bodyLarge),
                                 const SizedBox(height: ds.AppSpacing.medium),
-                                ds.Button(
-                                  automationId: InventoryAutomationIds.scanOpen,
+                                Semantics(
+                                  key: ValueKey<String>(InventorySemanticIds.scanOpen.value),
+                                  identifier: InventorySemanticIds.scanOpen.value,
                                   label: l10n.inventorySimulateScan,
-                                  variant: ds.ButtonVariant.secondary,
-                                  onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
+                                  button: true,
+                                  enabled: summary.lineCount != 0,
+                                  onTap: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
+                                  excludeSemantics: true,
+                                  child: OutlinedButton(
+                                    onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
+                                    child: Text(l10n.inventorySimulateScan),
+                                  ),
                                 ),
                                 if (summary.quantityError != null || summary.hasServerQuantityError) ...[
                                   const SizedBox(height: ds.AppSpacing.medium),
@@ -211,7 +227,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
     );
     await ds.showBottomSheet<void>(
       context: context,
-      automationId: InventoryAutomationIds.scanSheet,
+      semanticId: InventorySemanticIds.scanSheet,
       isScrollControlled: true,
       builder: (_) => InventoryScanSheet(flowInstanceId: widget.flowInstanceId, productCode: line.product.code),
     );
@@ -378,7 +394,7 @@ class _InventoryLineCardState extends State<_InventoryLineCard> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Semantics(
-      identifier: InventoryAutomationIds.listItem.value,
+      identifier: InventorySemanticIds.listItem.value,
       label: widget.line.product.name,
       value: widget.quantityField.rawValue,
       child: Card(
@@ -442,11 +458,7 @@ class _ValidationSummary extends StatelessWidget {
         : errorCode == InventoryQuantityErrorCode.negative
         ? l10n.inventoryQuantityNegative
         : l10n.inventoryQuantityRequired;
-    return ds.StateCard(
-      automationId: InventoryAutomationIds.editError,
-      variant: ds.StateCardVariant.error,
-      title: message,
-    );
+    return ds.StateCard(semanticId: InventorySemanticIds.editError, variant: ds.StateCardVariant.error, title: message);
   }
 }
 

@@ -223,6 +223,56 @@ class AppLocalizationsJa extends AppLocalizations {
   String get largeListLabEndNotReached => '最終レコードへ未到達です';
 
   @override
+  String get tabbedListSearchTitle => '項目一覧';
+
+  @override
+  String get tabbedListSearchBack => '戻る';
+
+  @override
+  String get tabbedListSearchHint => '項目を検索';
+
+  @override
+  String get tabbedListSearchMoreFilters => 'その他の絞り込み';
+
+  @override
+  String get tabbedListSearchFilterAll => 'すべて';
+
+  @override
+  String get tabbedListSearchFilterActive => '有効';
+
+  @override
+  String get tabbedListSearchFilterArchived => 'アーカイブ';
+
+  @override
+  String get tabbedListSearchTabRecent => '最近';
+
+  @override
+  String get tabbedListSearchTabAssigned => '担当';
+
+  @override
+  String get tabbedListSearchTabAll => 'すべて';
+
+  @override
+  String get tabbedListSearchReset => '条件をリセット';
+
+  @override
+  String get tabbedListSearchApply => '検索条件を適用';
+
+  @override
+  String get tabbedListSearchProgress => '進捗';
+
+  @override
+  String tabbedListSearchItem(int number) {
+    return '項目 $number';
+  }
+
+  @override
+  String get tabbedListSearchSupportingDescription => '補足説明';
+
+  @override
+  String get tabbedListSearchAdditionalDetails => '追加情報';
+
+  @override
   String get validationLabDescription => '次回のログインセッションで使用する決定的fixtureを選択します。進行中の業務データは変化しません。';
 
   @override

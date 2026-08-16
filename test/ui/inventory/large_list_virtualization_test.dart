@@ -1,4 +1,4 @@
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
@@ -85,11 +85,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
     expect(find.text(firstProduct.name), findsOneWidget);
@@ -133,11 +133,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.option.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first);
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, '9');

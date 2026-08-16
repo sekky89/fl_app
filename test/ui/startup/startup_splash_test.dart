@@ -9,7 +9,7 @@ import 'package:fl_app/config/app_config.dart';
 import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,17 +32,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.splash.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(SplashAutomationIds.error.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(SplashAutomationIds.retry.value), findsOneWidget);
-    final status = tester.widget<Semantics>(find.bySemanticsIdentifier(SplashAutomationIds.status.value));
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.splash.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(SplashSemanticIds.error.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(SplashSemanticIds.retry.value), findsOneWidget);
+    final status = tester.widget<Semantics>(find.bySemanticsIdentifier(SplashSemanticIds.status.value));
     expect(status.properties.value, 'Service unavailable');
 
-    await tester.tap(find.bySemanticsIdentifier(SplashAutomationIds.retry.value));
+    await tester.tap(find.bySemanticsIdentifier(SplashSemanticIds.retry.value));
     await tester.pumpAndSettle();
 
     expect(attempts, 2);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.login.value), findsOneWidget);
   });
 
   testWidgets('invalid configuration is classified as fatal without retry', (tester) async {
@@ -59,9 +59,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(SplashAutomationIds.error.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(SplashAutomationIds.retry.value), findsNothing);
-    final status = tester.widget<Semantics>(find.bySemanticsIdentifier(SplashAutomationIds.status.value));
+    expect(find.bySemanticsIdentifier(SplashSemanticIds.error.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(SplashSemanticIds.retry.value), findsNothing);
+    final status = tester.widget<Semantics>(find.bySemanticsIdentifier(SplashSemanticIds.status.value));
     expect(status.properties.value, 'Could not start the app');
   });
 
@@ -104,18 +104,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value));
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.outboxStorageRecovery.value), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.resetConfirm.value));
     await tester.pump();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.loading.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.outboxStorageRecovery.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.loading.value), findsOneWidget);
 
     resetRelease.complete();
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.login.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.login.value), findsOneWidget);
   });
 }
 

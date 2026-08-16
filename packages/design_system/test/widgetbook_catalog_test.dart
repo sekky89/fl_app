@@ -48,19 +48,13 @@ void main() {
     ]),
     _MaterialCatalogCase('utility', 'MaterialUtilityCatalogPage', ['refresh', 'reorderable', 'selection', 'ink']),
   ];
-  const screenPatterns = <(String, String)>[
-    ('List and search', 'list'),
-    ('List, tabs and search', 'tabbed-list'),
-    ('Details', 'details'),
-    ('Form', 'form'),
-  ];
+  const screenPatterns = <(String, String)>[('List and search', 'list'), ('Details', 'details'), ('Form', 'form')];
 
   test('generated catalog contains every integrated design-system component', () {
     expect(
       _components(designSystemCatalogDirectories).toSet(),
       containsAll(<String>{
         'BlockingOverlay',
-        'Button',
         'ConfirmDialog',
         'IconButton',
         'ProgressIndicator',
@@ -151,91 +145,6 @@ void main() {
       expect(find.byType(ds.ListTile), findsNWidgets(3));
       expect(tester.takeException(), isNull);
     }
-  });
-
-  testWidgets('tabbed list uses a fixed two-tier action panel', (tester) async {
-    final useCase = _useCaseAt(designSystemCatalogDirectories, [
-      'Material',
-      'patterns',
-      'MaterialScreenPatternsCatalog',
-      'List, tabs and search',
-    ]);
-
-    await tester.pumpWidget(_UseCaseHost(useCase: useCase, theme: ds.AppTheme.lightVariant()));
-    await tester.pump();
-
-    expect(find.byType(FloatingActionButton), findsNothing);
-    expect(find.byType(NavigationBar), findsNothing);
-    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
-    expect(tester.getSize(find.widgetWithIcon(IconButton, Icons.arrow_back)), const Size.square(24));
-    expect(
-      tester.getTopLeft(find.widgetWithIcon(IconButton, Icons.arrow_back)).dx -
-          tester.getTopLeft(find.byKey(const ValueKey<String>('material.patterns.tabbed-list.scroll'))).dx,
-      16,
-    );
-    expect(
-      tester.getTopLeft(find.text('Items')).dx -
-          tester.getTopRight(find.widgetWithIcon(IconButton, Icons.arrow_back)).dx,
-      8,
-    );
-    expect(find.byType(Badge), findsNothing);
-    final firstProgress = find.byKey(const ValueKey<String>('material.patterns.tabbed-list.progress.0'));
-    expect(firstProgress, findsOneWidget);
-    expect(find.descendant(of: firstProgress, matching: find.byType(CircularProgressIndicator)), findsOneWidget);
-    expect(
-      tester
-          .widget<CircularProgressIndicator>(
-            find.descendant(of: firstProgress, matching: find.byType(CircularProgressIndicator)),
-          )
-          .value,
-      0.2,
-    );
-    expect(find.descendant(of: firstProgress, matching: find.text('20%')), findsOneWidget);
-    final listTiles = tester.widgetList<ds.ListTile>(find.byType(ds.ListTile)).take(3).toList();
-    expect(listTiles, hasLength(3));
-    expect(listTiles[0].subtitle, isNull);
-    expect(listTiles[1].subtitle, isA<Text>());
-    expect((listTiles[2].subtitle! as Text).data, contains('\n'));
-    for (var index = 0; index < 3; index += 1) {
-      final tile = find.widgetWithText(ds.ListTile, 'Item ${index + 1}');
-      final tileRect = tester.getRect(tile);
-      final titleRect = tester.getRect(find.text('Item ${index + 1}'));
-      final content = find.descendant(of: tile, matching: find.byType(Row));
-      final contentRect = tester.getRect(content);
-      final leading = find.descendant(of: tile, matching: find.byType(ds.ProgressIndicator));
-      final trailing = find.descendant(of: tile, matching: find.byIcon(Icons.chevron_right));
-      expect(contentRect.top - tileRect.top, closeTo(16, 0.1));
-      expect(tileRect.bottom - contentRect.bottom, closeTo(16, 0.1));
-      expect(tester.getRect(leading).center.dy, closeTo(tileRect.center.dy, 0.5));
-      expect(tester.getRect(trailing).center.dy, closeTo(tileRect.center.dy, 0.5));
-      if (index == 0) {
-        expect(titleRect.center.dy, closeTo(tileRect.center.dy, 0.5));
-      }
-    }
-    final panel = find.byKey(const ValueKey<String>('material.patterns.tabbed-list.actions'));
-    expect(panel, findsOneWidget);
-    expect(find.descendant(of: panel, matching: find.byType(OutlinedButton)), findsNothing);
-    expect(find.descendant(of: panel, matching: find.byType(FilledButton)), findsNWidgets(2));
-    expect(find.ancestor(of: find.text('Reset filters'), matching: find.byType(FilledButton)), findsOneWidget);
-    expect(find.text('Reset filters'), findsOneWidget);
-    expect(find.text('Apply filters'), findsOneWidget);
-
-    final scroll = find.byKey(const ValueKey<String>('material.patterns.tabbed-list.scroll'));
-    final scrollable = tester.state<ScrollableState>(
-      find.descendant(of: scroll, matching: find.byType(Scrollable)).first,
-    );
-    final end = find.byKey(const ValueKey<String>('material.patterns.tabbed-list.end'));
-    for (var attempt = 0; end.evaluate().isEmpty; attempt += 1) {
-      expect(attempt, lessThan(400), reason: 'end was never built');
-      final position = scrollable.position;
-      position.jumpTo((position.pixels + 600).clamp(position.minScrollExtent, position.maxScrollExtent));
-      await tester.pump();
-    }
-    await Scrollable.ensureVisible(tester.element(end));
-    await tester.pump();
-
-    expect(tester.getBottomRight(end).dy, lessThanOrEqualTo(tester.getTopLeft(panel).dy));
-    expect(tester.takeException(), isNull);
   });
 
   for (final (index, useCase) in useCases.indexed) {

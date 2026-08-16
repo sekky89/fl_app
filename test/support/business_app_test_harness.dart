@@ -2,7 +2,7 @@ import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -25,7 +25,7 @@ Future<void> pumpBusinessApp(WidgetTester tester, {List<Override> overrides = co
 }
 
 Future<void> loginBusinessApp(WidgetTester tester) async {
-  final submit = find.bySemanticsIdentifier(LoginAutomationIds.submit.value);
+  final submit = find.bySemanticsIdentifier(LoginSemanticIds.submit.value);
   expect(submit, findsOneWidget);
   await tester.ensureVisible(submit);
   await tester.tap(submit);
@@ -33,7 +33,7 @@ Future<void> loginBusinessApp(WidgetTester tester) async {
 }
 
 Future<void> openFirstWorkflow(WidgetTester tester) async {
-  final option = find.bySemanticsIdentifier(MenuAutomationIds.option.value);
+  final option = find.bySemanticsIdentifier(MenuSemanticIds.option.value);
   expect(option, findsOneWidget);
   await tester.ensureVisible(option);
   await tester.tap(option);
@@ -41,7 +41,7 @@ Future<void> openFirstWorkflow(WidgetTester tester) async {
 }
 
 Future<void> openFirstInventoryItem(WidgetTester tester) async {
-  final item = find.bySemanticsIdentifier(InventoryAutomationIds.listItem.value).first;
+  final item = find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first;
   expect(item, findsOneWidget);
   await tester.ensureVisible(item);
   await tester.tap(item);

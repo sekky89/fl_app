@@ -10,7 +10,7 @@ void main() {
         theme: ds.AppTheme.lightVariant(),
         home: const Scaffold(
           body: ds.ProgressIndicator(
-            automationId: ds.AutomationId('test.list-progress'),
+            semanticId: ds.SemanticId('test.list-progress'),
             percent: 37,
             semanticsLabel: 'Progress',
           ),
@@ -31,7 +31,7 @@ void main() {
   test('rejects percentages outside zero through one hundred', () {
     expect(
       () => ds.ProgressIndicator(
-        automationId: const ds.AutomationId('test.negative'),
+        semanticId: const ds.SemanticId('test.negative'),
         percent: -1,
         semanticsLabel: 'Progress',
       ),
@@ -39,7 +39,7 @@ void main() {
     );
     expect(
       () => ds.ProgressIndicator(
-        automationId: const ds.AutomationId('test.over-one-hundred'),
+        semanticId: const ds.SemanticId('test.over-one-hundred'),
         percent: 101,
         semanticsLabel: 'Progress',
       ),

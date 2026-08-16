@@ -235,6 +235,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get largeListLabEndNotReached => 'Last record not reached';
 
   @override
+  String get tabbedListSearchTitle => 'Items';
+
+  @override
+  String get tabbedListSearchBack => 'Back';
+
+  @override
+  String get tabbedListSearchHint => 'Search items';
+
+  @override
+  String get tabbedListSearchMoreFilters => 'More filters';
+
+  @override
+  String get tabbedListSearchFilterAll => 'All';
+
+  @override
+  String get tabbedListSearchFilterActive => 'Active';
+
+  @override
+  String get tabbedListSearchFilterArchived => 'Archived';
+
+  @override
+  String get tabbedListSearchTabRecent => 'Recent';
+
+  @override
+  String get tabbedListSearchTabAssigned => 'Assigned';
+
+  @override
+  String get tabbedListSearchTabAll => 'All';
+
+  @override
+  String get tabbedListSearchReset => 'Reset filters';
+
+  @override
+  String get tabbedListSearchApply => 'Apply filters';
+
+  @override
+  String get tabbedListSearchProgress => 'Progress';
+
+  @override
+  String tabbedListSearchItem(int number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get tabbedListSearchSupportingDescription => 'Supporting description';
+
+  @override
+  String get tabbedListSearchAdditionalDetails => 'Additional details';
+
+  @override
   String get validationLabDescription =>
       'Choose deterministic fixtures for the next login session. The active business flow will not change.';
 

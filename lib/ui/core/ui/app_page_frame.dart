@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 
 sealed class AppPageBodyState {
@@ -13,10 +13,10 @@ final class AppPageReady extends AppPageBodyState {
 }
 
 final class AppPageLoading extends AppPageBodyState {
-  const AppPageLoading({required this.automationId, this.semanticsLabel});
+  const AppPageLoading({required this.semanticId, this.semanticsLabel});
 
   final String? semanticsLabel;
-  final ds.AutomationId automationId;
+  final ds.SemanticId semanticId;
 }
 
 final class AppPageFailure extends AppPageBodyState {
@@ -24,7 +24,7 @@ final class AppPageFailure extends AppPageBodyState {
     required this.title,
     required this.retryLabel,
     required this.onRetry,
-    required this.automationId,
+    required this.semanticId,
     this.message,
   });
 
@@ -32,13 +32,13 @@ final class AppPageFailure extends AppPageBodyState {
   final String? message;
   final String retryLabel;
   final VoidCallback onRetry;
-  final ds.AutomationId automationId;
+  final ds.SemanticId semanticId;
 }
 
 /// App-specific page behavior composed from provider-free design primitives.
 class AppPageFrame extends StatelessWidget {
   const AppPageFrame({
-    required this.automationId,
+    required this.semanticId,
     required this.title,
     required this.state,
     this.actions = const [],
@@ -49,7 +49,7 @@ class AppPageFrame extends StatelessWidget {
     super.key,
   });
 
-  final ds.AutomationId automationId;
+  final ds.SemanticId semanticId;
   final Widget title;
   final AppPageBodyState state;
   final List<Widget> actions;
@@ -65,7 +65,7 @@ class AppPageFrame extends StatelessWidget {
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: bottomNavigationBar,
       body: Semantics(
-        identifier: automationId.value,
+        identifier: semanticId.value,
         container: true,
         value: semanticsValue,
         child: SafeArea(
@@ -75,26 +75,26 @@ class AppPageFrame extends StatelessWidget {
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: switch (state) {
               AppPageReady(:final child) => child,
-              AppPageLoading(:final semanticsLabel, automationId: final loadingAutomationId) => Center(
-                child: ds.LoadingIndicator(automationId: loadingAutomationId, semanticsLabel: semanticsLabel),
+              AppPageLoading(:final semanticsLabel, semanticId: final loadingSemanticId) => Center(
+                child: ds.LoadingIndicator(semanticId: loadingSemanticId, semanticsLabel: semanticsLabel),
               ),
               AppPageFailure(
                 :final title,
                 :final message,
                 :final retryLabel,
                 :final onRetry,
-                automationId: final failureAutomationId,
+                semanticId: final failureSemanticId,
               ) =>
                 Center(
                   child: Padding(
                     padding: const EdgeInsets.all(ds.AppSpacing.medium),
                     child: ds.StateCard(
-                      automationId: failureAutomationId,
+                      semanticId: failureSemanticId,
                       variant: ds.StateCardVariant.error,
                       title: title,
                       message: message,
                       actionLabel: retryLabel,
-                      actionAutomationId: FeedbackAutomationIds.errorRetry,
+                      actionSemanticId: FeedbackSemanticIds.errorRetry,
                       onAction: onRetry,
                     ),
                   ),

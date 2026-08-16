@@ -13,6 +13,8 @@ YAGNI、KISS、手書きproduction code量の最小化、SOLIDを共通の設計
 
 抽象化は、複数実装、外部I/O境界、独立したlifecycle、再利用、反復する変更軸のいずれかを確認できる場合に導入する。自動生成コードは手書きコード量の評価から除外するが、依存、生成時間、binary size、公開API、保守性は評価する。
 
+Material標準Widgetの引数を転送するだけのDesign System wrapperは作らない。Buttonの見た目とshapeはThemeをsource of truthとし、画面内の強調度に応じて`FilledButton`、`FilledButton.tonal`、`OutlinedButton`、`TextButton`を直接選ぶ。安定した`SemanticId`は呼び出し側で明示し、loading等の独自契約が複数featureで反復した時だけ専用componentを再検討する。
+
 ## 却下案
 
 - 将来の中〜大規模化を見越して、Clean Architectureの層やinterfaceを一律に先行実装する。
@@ -25,6 +27,7 @@ YAGNI、KISS、手書きproduction code量の最小化、SOLIDを共通の設計
 
 - UseCase、package、共有Widget、provider、adapterは必要性を説明できる場合だけ追加する。
 - Flutter／Dart標準機能と採用済みlibraryの標準構成を優先する。
+- Material Buttonの標準variantとThemeを直接利用し、Design System componentがThemeを上書きしない。
 - reviewでは、新しい抽象化やdependencyが解決する現在の問題と、より単純な代替案を確認する。
 - 外部I/O、native SDK、永続化、時刻等の差し替えが必要な境界では、少量のinterface追加を許容する。
 

@@ -1,6 +1,6 @@
 import 'dart:ui' show SemanticsAction;
 
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: AppPageFrame(
-          automationId: ScreenAutomationIds.inventoryList,
+          semanticId: ScreenSemanticIds.inventoryList,
           title: const Text('Fixture'),
           state: AppPageReady(
             Center(
@@ -21,14 +21,14 @@ void main() {
       ),
     );
 
-    final pageSemantics = tester.getSemantics(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value));
+    final pageSemantics = tester.getSemantics(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value));
     expect(pageSemantics.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
     expect(tester.getSemantics(find.byType(ElevatedButton)).getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
   });
 
   testWidgets('renders typed loading, ready, and failure states under one screen contract', (tester) async {
     AppPageBodyState bodyState = const AppPageLoading(
-      automationId: FeedbackAutomationIds.loading,
+      semanticId: FeedbackSemanticIds.loading,
       semanticsLabel: 'Loading records',
     );
     late StateSetter setState;
@@ -39,7 +39,7 @@ void main() {
           builder: (context, update) {
             setState = update;
             return AppPageFrame(
-              automationId: ScreenAutomationIds.inventoryList,
+              semanticId: ScreenSemanticIds.inventoryList,
               title: const Text('Fixture'),
               state: bodyState,
               semanticsValue: 'Fixture state',
@@ -50,30 +50,30 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
     expect(
-      tester.getSemantics(find.bySemanticsIdentifier(ScreenAutomationIds.inventoryList.value)).value,
+      tester.getSemantics(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value)).value,
       'Fixture state',
     );
     expect(find.text('Bottom action'), findsOneWidget);
-    expect(find.bySemanticsIdentifier(FeedbackAutomationIds.loading.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsOneWidget);
 
     setState(() => bodyState = const AppPageReady(Text('Ready content')));
     await tester.pump();
     expect(find.text('Ready content'), findsOneWidget);
-    expect(find.bySemanticsIdentifier(FeedbackAutomationIds.loading.value), findsNothing);
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsNothing);
 
     setState(
       () => bodyState = AppPageFailure(
-        automationId: FeedbackAutomationIds.error,
+        semanticId: FeedbackSemanticIds.error,
         title: 'Could not load',
         retryLabel: 'Retry',
         onRetry: () => retries++,
       ),
     );
     await tester.pump();
-    expect(find.bySemanticsIdentifier(FeedbackAutomationIds.error.value), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.errorRetry.value));
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.error.value), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.errorRetry.value));
     expect(retries, 1);
   });
 }

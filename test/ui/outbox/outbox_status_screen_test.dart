@@ -1,4 +1,4 @@
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
@@ -28,15 +28,15 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(MenuAutomationIds.outboxLab.value));
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.outboxLab.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxLab.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.outboxLab.value), findsOneWidget);
     expect(repository.watchedUsers, ['fixture-user']);
-    expect(find.bySemanticsIdentifier(OutboxLabAutomationIds.pendingCount.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(OutboxLabAutomationIds.failedItem.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxLabSemanticIds.pendingCount.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(OutboxLabSemanticIds.failedItem.value), findsOneWidget);
   });
 
   testWidgets('shows localized observable state and retries a retryable operation', (tester) async {
@@ -47,12 +47,12 @@ void main() {
     expect(find.text('送信待ち: 2件'), findsOneWidget);
     expect(find.text('失敗: 1件'), findsOneWidget);
     expect(find.text('失敗コード: network.timeout'), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier(OutboxLabAutomationIds.retry.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxLabSemanticIds.retry.value));
     await tester.pumpAndSettle();
 
     expect(repository.retried, [('user-a', 'failed-1')]);
     expect(find.text('失敗した更新はありません。'), findsOneWidget);
-    final status = tester.getSemantics(find.bySemanticsIdentifier(OutboxLabAutomationIds.status.value));
+    final status = tester.getSemantics(find.bySemanticsIdentifier(OutboxLabSemanticIds.status.value));
     expect(status.value, contains('送信待ち: 3件'));
     expect(status.value, contains('失敗: 0件'));
   });
@@ -62,20 +62,20 @@ void main() {
     addTearDown(repository.dispose);
     await _pumpScreen(tester, repository);
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxLabAutomationIds.discard.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxLabSemanticIds.discard.value));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(FeedbackAutomationIds.dialog.value), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.dialogCancel.value));
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogCancel.value));
     await tester.pumpAndSettle();
     expect(repository.discarded, isEmpty);
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxLabAutomationIds.discard.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxLabSemanticIds.discard.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(FeedbackAutomationIds.dialogConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogConfirm.value));
     await tester.pumpAndSettle();
 
     expect(repository.discarded, [('user-a', 'failed-1')]);
-    expect(find.bySemanticsIdentifier(OutboxLabAutomationIds.failedItem.value), findsNothing);
+    expect(find.bySemanticsIdentifier(OutboxLabSemanticIds.failedItem.value), findsNothing);
   });
 }
 

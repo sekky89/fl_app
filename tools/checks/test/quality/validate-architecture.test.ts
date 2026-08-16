@@ -8,7 +8,7 @@ import {
   REQUIRED_FILES,
   REQUIRED_FIXED_ROUTE_TYPES,
   validateAdrs,
-  validateAutomationIds,
+  validateSemanticIds,
   validateCodeGeneration,
   validateDesignSystemCatalog,
   validateImportBoundaries,
@@ -244,10 +244,14 @@ test("design-system public exports need show lists and colocated Widgetbook use 
     );
   }));
 
-test("UI primitive validator allows design-system controls and rejects raw feedback and navigation", () =>
+test("UI primitive validator allows Material buttons and rejects raw feedback and navigation", () =>
   withRoot((root) => {
     const appLib = createAppStructure(root);
-    write(appLib, "ui/inventory/valid.dart", "ds.IconButton(onPressed: null, icon: icon);\n");
+    write(
+      appLib,
+      "ui/inventory/valid.dart",
+      "ds.IconButton(onPressed: null, icon: icon);\nFilledButton(onPressed: null, child: text);\nFilledButton.tonal(onPressed: null, child: text);\nOutlinedButton(onPressed: null, child: text);\nTextButton(onPressed: null, child: text);\n",
+    );
     expect(validateUiPrimitives(appLib)).toEqual([]);
 
     write(
@@ -266,13 +270,13 @@ test("automation identifiers must come from the typed catalog", () =>
     write(
       appLib,
       "ui/inventory/page.dart",
-      "const id = AutomationId('inventory.runtime');\nfinal widget = Semantics(identifier: 'inventory.raw');\n",
+      "const id = SemanticId('inventory.runtime');\nfinal widget = Semantics(identifier: 'inventory.raw');\n",
     );
-    expect(validateAutomationIds(appLib)).toHaveLength(2);
+    expect(validateSemanticIds(appLib)).toHaveLength(2);
 
-    write(appLib, "ui/inventory/page.dart", "Semantics(identifier: InventoryAutomationIds.action.value);\n");
-    write(appLib, "ui/core/automation/automation_ids.dart", "const action = AutomationId('inventory.action');\n");
-    expect(validateAutomationIds(appLib)).toEqual([]);
+    write(appLib, "ui/inventory/page.dart", "Semantics(identifier: InventorySemanticIds.action.value);\n");
+    write(appLib, "ui/core/automation/semantic_ids.dart", "const action = SemanticId('inventory.action');\n");
+    expect(validateSemanticIds(appLib)).toEqual([]);
   }));
 
 test("code generation validator rejects handwritten providers, states, and missing generated outputs", () =>

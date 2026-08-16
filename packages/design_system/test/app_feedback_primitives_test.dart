@@ -4,7 +4,7 @@ import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'test_automation_ids.dart';
+import 'test_semantic_ids.dart';
 
 void main() {
   testWidgets('icon action exposes its stable identifier and disabled state', (tester) async {
@@ -12,7 +12,7 @@ void main() {
       const MaterialApp(
         home: Scaffold(
           body: ds.IconButton(
-            automationId: TestAutomationIds.primary,
+            semanticId: TestSemanticIds.primary,
             tooltip: 'Logout',
             icon: Icon(Icons.logout),
             onPressed: null,
@@ -21,7 +21,7 @@ void main() {
       ),
     );
 
-    final semantics = tester.getSemantics(find.bySemanticsIdentifier(TestAutomationIds.primary.value));
+    final semantics = tester.getSemantics(find.bySemanticsIdentifier(TestSemanticIds.primary.value));
     expect(semantics.label, 'Logout');
     expect(semantics.flagsCollection.isEnabled, ui.Tristate.isFalse);
   });
@@ -35,9 +35,9 @@ void main() {
             onPressed: () async {
               result = await ds.showConfirmDialog(
                 context: context,
-                automationId: TestAutomationIds.dialog,
-                cancelAutomationId: TestAutomationIds.dialogCancel,
-                confirmAutomationId: TestAutomationIds.dialogConfirm,
+                semanticId: TestSemanticIds.dialog,
+                cancelSemanticId: TestSemanticIds.dialogCancel,
+                confirmSemanticId: TestSemanticIds.dialogConfirm,
                 title: 'Discard?',
                 message: 'Changes will be lost.',
                 cancelLabel: 'Cancel',
@@ -53,9 +53,9 @@ void main() {
 
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsIdentifier(TestAutomationIds.dialog.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(TestSemanticIds.dialog.value), findsOneWidget);
 
-    await tester.tap(find.bySemanticsIdentifier(TestAutomationIds.dialogConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(TestSemanticIds.dialogConfirm.value));
     await tester.pumpAndSettle();
     expect(result, isTrue);
   });
@@ -67,7 +67,7 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => ds.showBottomSheet<void>(
               context: context,
-              automationId: TestAutomationIds.sheet,
+              semanticId: TestSemanticIds.sheet,
               builder: (_) => Semantics(identifier: 'sheet.inventory.scan.content', child: const Text('Scanner')),
             ),
             child: const Text('Open sheet'),
@@ -79,7 +79,7 @@ void main() {
     await tester.tap(find.text('Open sheet'));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(TestAutomationIds.sheet.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(TestSemanticIds.sheet.value), findsOneWidget);
     expect(find.bySemanticsIdentifier('sheet.inventory.scan.content'), findsOneWidget);
   });
 }

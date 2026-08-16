@@ -7,7 +7,7 @@ import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,22 +49,22 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(LoginAutomationIds.submit.value));
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.submit.value));
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.outboxStorageRecovery.value), findsOneWidget);
     expect(sync.startCalls, 0);
 
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.reset.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.reset.value));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoveryAutomationIds.resetConfirm.value));
+    await tester.tap(find.bySemanticsIdentifier(OutboxStorageRecoverySemanticIds.resetConfirm.value));
     await tester.pumpAndSettle();
 
     expect(resetCalls, 1);
     expect(handleCreations, 2);
     expect(sync.startCalls, 1);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.menu.value), findsOneWidget);
-    expect(find.bySemanticsIdentifier(ScreenAutomationIds.outboxStorageRecovery.value), findsNothing);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.outboxStorageRecovery.value), findsNothing);
   });
 }
 

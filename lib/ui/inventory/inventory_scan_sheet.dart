@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/automation_ids.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
@@ -76,7 +76,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
     });
 
     return Semantics(
-      identifier: ScreenAutomationIds.inventoryScan.value,
+      identifier: ScreenSemanticIds.inventoryScan.value,
       container: true,
       child: SafeArea(
         child: Padding(
@@ -90,7 +90,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                   children: [
                     Expanded(child: Text(l10n.inventoryScanTitle, style: Theme.of(context).textTheme.headlineSmall)),
                     ds.IconButton(
-                      automationId: InventoryAutomationIds.scanDismiss,
+                      semanticId: InventorySemanticIds.scanDismiss,
                       tooltip: l10n.cancel,
                       onPressed: _closing ? null : _close,
                       icon: const Icon(Icons.close),
@@ -104,7 +104,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxHeight: 280),
                     child: Semantics(
-                      identifier: InventoryAutomationIds.scanViewport.value,
+                      identifier: InventorySemanticIds.scanViewport.value,
                       label: l10n.inventoryScanViewport,
                       container: true,
                       child: AspectRatio(
@@ -123,17 +123,29 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                 const SizedBox(height: ds.AppSpacing.medium),
                 _RecognitionStatus(state: recognition),
                 const SizedBox(height: ds.AppSpacing.medium),
-                ds.Button(
-                  automationId: InventoryAutomationIds.scanConfirm,
+                Semantics(
+                  key: ValueKey<String>(InventorySemanticIds.scanConfirm.value),
+                  identifier: InventorySemanticIds.scanConfirm.value,
                   label: l10n.inventoryScanReplayFixture,
-                  onPressed: _closing ? null : _replayNextFixtureEvent,
+                  button: true,
+                  enabled: !_closing,
+                  onTap: _closing ? null : _replayNextFixtureEvent,
+                  excludeSemantics: true,
+                  child: FilledButton(
+                    onPressed: _closing ? null : _replayNextFixtureEvent,
+                    child: Text(l10n.inventoryScanReplayFixture),
+                  ),
                 ),
                 const SizedBox(height: ds.AppSpacing.small),
-                ds.Button(
-                  automationId: InventoryAutomationIds.scanCancel,
+                Semantics(
+                  key: ValueKey<String>(InventorySemanticIds.scanCancel.value),
+                  identifier: InventorySemanticIds.scanCancel.value,
                   label: l10n.inventoryScanClose,
-                  variant: ds.ButtonVariant.secondary,
-                  onPressed: _closing ? null : _close,
+                  button: true,
+                  enabled: !_closing,
+                  onTap: _closing ? null : _close,
+                  excludeSemantics: true,
+                  child: OutlinedButton(onPressed: _closing ? null : _close, child: Text(l10n.inventoryScanClose)),
                 ),
               ],
             ),
@@ -184,24 +196,24 @@ class _RecognitionStatus extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return switch (state) {
       InventoryRecognitionRunning() => Semantics(
-        identifier: InventoryAutomationIds.scanLoading.value,
+        identifier: InventorySemanticIds.scanLoading.value,
         liveRegion: true,
         child: Text(l10n.inventoryScanReady),
       ),
       InventoryRecognitionAcceptedState() => Semantics(
-        identifier: InventoryAutomationIds.scanResult.value,
+        identifier: InventorySemanticIds.scanResult.value,
         liveRegion: true,
         value: l10n.inventoryScanAccepted,
         child: Text(l10n.inventoryScanAccepted),
       ),
       InventoryRecognitionRejectedState(:final adapterReason, :final inventoryResult) => Semantics(
-        identifier: InventoryAutomationIds.scanResult.value,
+        identifier: InventorySemanticIds.scanResult.value,
         liveRegion: true,
         value: _rejectionMessage(l10n, adapterReason, inventoryResult),
         child: Text(_rejectionMessage(l10n, adapterReason, inventoryResult)),
       ),
       InventoryRecognitionFailureState() => Semantics(
-        identifier: InventoryAutomationIds.scanError.value,
+        identifier: InventorySemanticIds.scanError.value,
         liveRegion: true,
         value: l10n.inventoryScanFailure,
         child: Text(l10n.inventoryScanFailure),

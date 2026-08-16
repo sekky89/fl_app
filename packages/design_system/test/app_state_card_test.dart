@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'test_automation_ids.dart';
+import 'test_semantic_ids.dart';
 
 void main() {
   Widget buildSubject(Widget child, {double textScaleFactor = 1}) {
@@ -19,7 +19,7 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         const ds.StateCard(
-          automationId: TestAutomationIds.state,
+          semanticId: TestSemanticIds.state,
           variant: ds.StateCardVariant.empty,
           title: 'No results',
           message: 'Change the filter and try again.',
@@ -27,8 +27,8 @@ void main() {
       ),
     );
 
-    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.state.value)));
-    expect(semantics.identifier, TestAutomationIds.state.value);
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestSemanticIds.state.value)));
+    expect(semantics.identifier, TestSemanticIds.state.value);
     expect(semantics.value, 'empty');
     expect(find.text('No results'), findsOneWidget);
   });
@@ -38,21 +38,21 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         ds.StateCard(
-          automationId: TestAutomationIds.state,
+          semanticId: TestSemanticIds.state,
           variant: ds.StateCardVariant.error,
           title: 'Could not load',
           message: 'Check the connection and try again.',
           actionLabel: 'Retry',
-          actionAutomationId: TestAutomationIds.stateAction,
+          actionSemanticId: TestSemanticIds.stateAction,
           onAction: () => retries += 1,
         ),
       ),
     );
 
-    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.state.value)));
-    expect(semantics.identifier, TestAutomationIds.state.value);
+    final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestSemanticIds.state.value)));
+    expect(semantics.identifier, TestSemanticIds.state.value);
     expect(semantics.value, 'error');
-    expect(find.byKey(ValueKey<String>(TestAutomationIds.stateAction.value)), findsOneWidget);
+    expect(find.byKey(ValueKey<String>(TestSemanticIds.stateAction.value)), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
     expect(retries, 1);
@@ -65,7 +65,7 @@ void main() {
     await tester.pumpWidget(
       buildSubject(
         const ds.StateCard(
-          automationId: TestAutomationIds.state,
+          semanticId: TestSemanticIds.state,
           variant: ds.StateCardVariant.error,
           title: 'The requested information could not be loaded',
           message: 'Check the network connection, then return here and try this operation one more time.',
