@@ -63,8 +63,6 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "dependencies:\n"
             "  flutter:\n"
             "    sdk: flutter\n"
-            "  flutter_localizations:\n"
-            "    sdk: flutter\n"
             "  google_fonts: 8.2.1\n"
             "  widgetbook: 3.25.0\n"
             "  widgetbook_annotation: 3.11.0\n"
@@ -72,6 +70,8 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "  build_runner: 2.15.1\n"
             "  flutter_lints: 6.0.0\n"
             "  flutter_test:\n"
+            "    sdk: flutter\n"
+            "  flutter_localizations:\n"
             "    sdk: flutter\n"
             "  widgetbook_generator: 3.24.0\n",
             encoding="utf-8",
@@ -87,12 +87,11 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "Widget exampleUseCase(context) => Example();\n",
             encoding="utf-8",
         )
-        (self.catalog_root / "lib" / "widgetbook.dart").write_text(
-            "void main() {}\n",
+        (self.catalog_root / "lib" / "catalog.dart").write_text(
+            "export 'src/catalog/design_system_catalog_app.dart';\n",
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.dart").write_text(
-            "import 'package:flutter_localizations/flutter_localizations.dart';\n"
             "@widgetbook.App()\nclass DesignSystemCatalogApp {}\n",
             encoding="utf-8",
         )
@@ -393,6 +392,20 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertTrue(any("data must not import" in error for error in errors))
         self.assertTrue(any("must not import feature workflow" in error for error in errors))
         self.assertTrue(any("UI must depend on an abstract provider" in error for error in errors))
+
+    def test_rejects_widgetbook_import_from_application_code(self) -> None:
+        self._write(
+            "ui/menu/page.dart",
+            "import 'package:widgetbook/widgetbook.dart';\n"
+            "// import 'package:widgetbook_annotation/widgetbook_annotation.dart';\n",
+        )
+
+        errors = validator.validate_import_boundaries(self.app_lib)
+
+        self.assertEqual(
+            errors,
+            ["ui/menu/page.dart: application must not import package:widgetbook/widgetbook.dart"],
+        )
 
     def test_rejects_measurement_import_from_normal_application(self) -> None:
         self._write(

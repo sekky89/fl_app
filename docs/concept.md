@@ -278,12 +278,14 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 
 ### Design system catalog／Widgetbook
 
-- Widgetbookは`packages/design_system`へ統合し、通常の`lib/design_system.dart`とは別の`lib/widgetbook.dart`を開発専用entrypointとする。business appから到達しないcatalog codeはrelease buildのtree shaking対象とし、packageを分けるためだけのmirror sourceを作らない。
+- Design SystemのUse Caseは`packages/design_system`の所有Widget sourceへ同居させ、追加漏れをarchitecture validationで拒否する。この配置はアプリScreen catalog導入後も移設しない。
+- 実行可能なWidgetbookの`main()`は`apps/app_widgetbook`だけに置く。この単一catalogはDesign Systemが生成したnavigation treeと、アプリScreenのUse Caseを合成する。root applicationの`pubspec.yaml`、production entrypoint、View、ViewModelからWidgetbookを参照しない。
+- アプリScreenのUse Caseとfixtureは`apps/app_widgetbook`で所有する。Use Caseは実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。navigationでは`[App Screens]` category配下へ置き、Design System componentと所有境界を混同させない。
 - `lib/src/widgets`の公開`StatelessWidget`と同じsource内に、公式の`@UseCase(type: ...)`をWidget定義の直後へ置く。Knobとconstructor引数の対応を所有Widgetから離れた中央ファイルや独自generatorへ移さない。複数引数のconstructor不変条件は、一つのUse Case内で関連引数をまとめて構築し、独立Knobから不正な組み合わせを作らない。
 - catalog entrypoint、同居Use Case、fixture、viewport等は`design_system` package内で所有する。通常の公開entrypointはproduction symbolだけを`show`で列挙し、Use Case関数とcatalog専用specimenを公開しない。business app、Riverpod、Repository、外部SDK、flavor、secretへ依存しない。
 - 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。
 - Widgetbookは探索とdesign reviewの補助であり、widget／Semantics test、golden test、VoiceOver／TalkBack、実機layout検証を代替しない。Widgetbook Cloudや外部visual regression serviceは初期範囲に含めない。
-- 開発者向け起動、test、Web buildは`mise` taskを入口とする。独自Use Case generatorは持たず、`widgetbook_generator`のnavigation tree生成と生成差分検査だけを一組で維持する。
+- 開発者向け起動、test、Web buildは`mise` taskを入口とする。`mise run widgetbook`は`apps/app_widgetbook`にある唯一の実行可能catalogを起動する。独自Use Case generatorは持たず、`widgetbook_generator`のnavigation tree生成と生成差分検査だけを一組で維持する。
 
 ### Dialog／BottomSheet／Loadingの階層
 

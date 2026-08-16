@@ -117,7 +117,8 @@
 
 ### P1: Design system catalogとコード最適化
 
-- [x] Widgetbookを`packages/design_system`へ統合し、production APIと分離した開発専用entrypointから起動する`mise run widgetbook`を用意する。
+- [x] Design System WidgetのUse Caseを所有sourceへ同居させ、production APIと分離した生成catalog treeを維持する。
+- [x] Design System Use CaseのWidget同居は維持し、唯一のWidgetbook `main()`だけを`apps/app_widgetbook`へ移して、実アプリScreenを`ProviderScope` fixture付きで`[App Screens]`配下に合成する。
 - [x] foundationと公開visual primitiveを手書きcatalogへ登録し、light／dark、phone／tablet viewport、text scale、alignment、通常／loading／disabled／error／長文の代表状態を確認可能にする。
 - [x] catalogのtestとWeb buildをworkspace品質gateへ接続し、business app、Riverpod、外部service、flavor／secretへ依存させない。
 - [x] Widgetbookとwidget／Semantics test、golden、実機accessibility検証の責任分界を文書化する。

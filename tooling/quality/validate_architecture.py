@@ -38,9 +38,13 @@ REQUIRED_DIRECTORIES = {
     "ui/splash",
 }
 PACKAGE_IMPORT = re.compile(r"import\s+['\"]package:fl_app/([^'\"]+)['\"]")
+APP_FORBIDDEN_PACKAGE_IMPORTS = {
+    "widgetbook",
+    "widgetbook_annotation",
+    "widgetbook_generator",
+}
 CATALOG_ALLOWED_DEPENDENCIES = {
     "flutter",
-    "flutter_localizations",
     "google_fonts",
     "widgetbook",
     "widgetbook_annotation",
@@ -57,6 +61,7 @@ CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS |
 CATALOG_ALLOWED_DEV_DEPENDENCIES = {
     "build_runner",
     "flutter_lints",
+    "flutter_localizations",
     "flutter_test",
     "widgetbook_generator",
 }
@@ -128,6 +133,9 @@ def validate_import_boundaries(app_lib: Path = APP_LIB) -> list[str]:
         relative = path.relative_to(app_lib)
         parts = relative.parts
         content = path.read_text(encoding="utf-8")
+        for package, imported in _dart_package_directives(content):
+            if package in APP_FORBIDDEN_PACKAGE_IMPORTS:
+                errors.append(f"{relative}: application must not import package:{package}/{imported}")
         imports = PACKAGE_IMPORT.findall(content)
         for imported in imports:
             imported_parts = Path(imported).parts
@@ -370,7 +378,7 @@ def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
     catalog_app_path = lib_root / "src" / "catalog" / "design_system_catalog_app.dart"
     catalog_generated_path = lib_root / "src" / "catalog" / "design_system_catalog_app.directories.g.dart"
     design_system_api_path = lib_root / "design_system.dart"
-    widgetbook_entrypoint_path = lib_root / "widgetbook.dart"
+    catalog_library_path = lib_root / "catalog.dart"
     root_pubspec_path = root / "pubspec.yaml"
 
     if not pubspec_path.is_file():
@@ -467,8 +475,8 @@ def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
                         f"{widget_path.relative_to(root)}: {widget} must declare its @widgetbook.UseCase in the same source"
                     )
 
-    if not widgetbook_entrypoint_path.is_file():
-        errors.append(f"{widgetbook_entrypoint_path.relative_to(root)}: Widgetbook entrypoint is missing")
+    if not catalog_library_path.is_file():
+        errors.append(f"{catalog_library_path.relative_to(root)}: generated catalog tree library is missing")
     if not catalog_app_path.is_file() or "@widgetbook.App()" not in catalog_app_path.read_text(encoding="utf-8"):
         errors.append(f"{catalog_app_path.relative_to(root)}: catalog app must declare @widgetbook.App()")
     if not catalog_generated_path.is_file():

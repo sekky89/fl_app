@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:design_system/widgetbook.dart';
+import 'package:design_system/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -249,14 +249,6 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
-
-  testWidgets('Widgetbook boots without a composition exception', (tester) async {
-    await tester.pumpWidget(const DesignSystemCatalogApp());
-    await tester.pump();
-
-    expect(find.byType(Widgetbook), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
 
   for (final materialCase in materialCases) {
     testWidgets('${materialCase.id} renders every section with large text', (tester) async {
