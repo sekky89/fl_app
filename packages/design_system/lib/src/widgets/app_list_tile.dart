@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide ListTile;
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 /// A flat list row with a fixed 16px content inset.
 ///
@@ -54,3 +55,12 @@ class ListTile extends StatelessWidget {
     );
   }
 }
+
+@widgetbook.UseCase(name: 'Default', type: ListTile)
+Widget listTileDefault(BuildContext context) => ListTile(
+  leading: const Icon(Icons.inventory_2_outlined),
+  title: const Text('Item title'),
+  subtitle: const Text('Supporting text'),
+  trailing: const Icon(Icons.chevron_right),
+  onTap: () {},
+);

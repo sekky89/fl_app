@@ -63,6 +63,9 @@ class ArchitectureValidatorTest(unittest.TestCase):
             "dependencies:\n"
             "  flutter:\n"
             "    sdk: flutter\n"
+            "  flutter_localizations:\n"
+            "    sdk: flutter\n"
+            "  google_fonts: 8.2.1\n"
             "  widgetbook: 3.25.0\n"
             "  widgetbook_annotation: 3.11.0\n"
             "dev_dependencies:\n"
@@ -89,7 +92,13 @@ class ArchitectureValidatorTest(unittest.TestCase):
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.dart").write_text(
+            "import 'package:flutter_localizations/flutter_localizations.dart';\n"
             "@widgetbook.App()\nclass DesignSystemCatalogApp {}\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "foundations").mkdir(parents=True)
+        (self.catalog_root / "lib" / "src" / "foundations" / "theme.dart").write_text(
+            "import 'package:google_fonts/google_fonts.dart';\n",
             encoding="utf-8",
         )
         (self.catalog_root / "lib" / "src" / "catalog" / "design_system_catalog_app.directories.g.dart").write_text(
@@ -297,6 +306,22 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(len(errors), 2)
         self.assertTrue(any("flutter_riverpod" in error for error in errors))
         self.assertTrue(any("package:fl_app/app/app.dart" in error for error in errors))
+
+    def test_rejects_visual_dependencies_outside_their_owned_paths(self) -> None:
+        (self.catalog_root / "lib" / "src" / "widgets" / "font_leak.dart").write_text(
+            "import 'package:google_fonts/google_fonts.dart';\n",
+            encoding="utf-8",
+        )
+        (self.catalog_root / "lib" / "src" / "foundations" / "localization_leak.dart").write_text(
+            "import 'package:flutter_localizations/flutter_localizations.dart';\n",
+            encoding="utf-8",
+        )
+
+        errors = validator.validate_design_system_catalog(self.root)
+
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("font_leak.dart" in error and "google_fonts" in error for error in errors))
+        self.assertTrue(any("localization_leak.dart" in error and "flutter_localizations" in error for error in errors))
 
     def test_rejects_public_widget_missing_colocated_use_case(self) -> None:
         (self.catalog_root / "lib" / "src" / "widgets" / "example.dart").write_text(

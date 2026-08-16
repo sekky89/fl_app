@@ -14,3 +14,7 @@ The generated catalog entrypoint is not imported by the package's production
 API, so release builds can tree-shake it as unreachable code. Business
 application providers, repositories, routes, and external services do not
 belong here.
+
+The integrated catalog may use Flutter's official localization delegates.
+Production visual foundations may use the declared font package, while catalog
+localization imports remain confined to catalog sources and catalog tests.

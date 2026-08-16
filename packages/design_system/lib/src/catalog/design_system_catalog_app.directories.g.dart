@@ -28,6 +28,8 @@ import 'package:design_system/src/catalog/material_components/material_utility_c
     as _design_system_src_catalog_material_components_material_utility_catalog_page;
 import 'package:design_system/src/foundations/app_tokens.dart'
     as _design_system_src_foundations_app_tokens;
+import 'package:design_system/src/widgets/app_bar_title.dart'
+    as _design_system_src_widgets_app_bar_title;
 import 'package:design_system/src/widgets/app_blocking_overlay.dart'
     as _design_system_src_widgets_app_blocking_overlay;
 import 'package:design_system/src/widgets/app_button.dart'
@@ -40,6 +42,8 @@ import 'package:design_system/src/widgets/app_feedback_surfaces.dart'
     as _design_system_src_widgets_app_feedback_surfaces;
 import 'package:design_system/src/widgets/app_icon_button.dart'
     as _design_system_src_widgets_app_icon_button;
+import 'package:design_system/src/widgets/app_list_tile.dart'
+    as _design_system_src_widgets_app_list_tile;
 import 'package:design_system/src/widgets/app_loading_indicator.dart'
     as _design_system_src_widgets_app_loading_indicator;
 import 'package:design_system/src/widgets/app_progress_indicator.dart'
@@ -209,6 +213,16 @@ final directories = <_widgetbook.WidgetbookNode>[
     name: 'widgets',
     children: [
       _widgetbook.WidgetbookComponent(
+        name: 'AppBarTitle',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Default',
+            builder:
+                _design_system_src_widgets_app_bar_title.appBarTitleDefault,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'BlockingOverlay',
         useCases: [
           _widgetbook.WidgetbookUseCase(
@@ -264,6 +278,15 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'Playground',
             builder: _design_system_src_widgets_app_icon_button
                 .appIconButtonPlayground,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ListTile',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Default',
+            builder: _design_system_src_widgets_app_list_tile.listTileDefault,
           ),
         ],
       ),

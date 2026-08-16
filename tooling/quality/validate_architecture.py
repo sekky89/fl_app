@@ -40,11 +40,20 @@ REQUIRED_DIRECTORIES = {
 PACKAGE_IMPORT = re.compile(r"import\s+['\"]package:fl_app/([^'\"]+)['\"]")
 CATALOG_ALLOWED_DEPENDENCIES = {
     "flutter",
+    "flutter_localizations",
+    "google_fonts",
     "widgetbook",
     "widgetbook_annotation",
 }
-CATALOG_ALLOWED_PACKAGE_IMPORTS = CATALOG_ALLOWED_DEPENDENCIES | {"design_system"}
-CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS | {"flutter_test"}
+CATALOG_ALLOWED_PACKAGE_IMPORTS = {
+    "design_system",
+    "flutter",
+    "widgetbook",
+    "widgetbook_annotation",
+}
+CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS | {"google_fonts"}
+CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS | {"flutter_localizations"}
+CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS | {"flutter_test"}
 CATALOG_ALLOWED_DEV_DEPENDENCIES = {
     "build_runner",
     "flutter_lints",
@@ -398,16 +407,24 @@ def validate_design_system_catalog(root: Path = ROOT) -> list[str]:
             + ", ".join(sorted(unexpected_dev_dependencies))
         )
 
-    for source_root, allowed_imports in (
-        (lib_root, CATALOG_ALLOWED_PACKAGE_IMPORTS),
-        (design_system_root / "test", CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS),
-    ):
-        for path in _dart_files(source_root):
-            relative = path.relative_to(root)
-            content = path.read_text(encoding="utf-8")
-            for package, imported in _dart_package_directives(content):
-                if package not in allowed_imports:
-                    errors.append(f"{relative}: design system must not import package:{package}/{imported}")
+    for path in _dart_files(lib_root):
+        allowed_imports = CATALOG_ALLOWED_PACKAGE_IMPORTS
+        if path.is_relative_to(lib_root / "src" / "foundations"):
+            allowed_imports = CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS
+        elif path.is_relative_to(lib_root / "src" / "catalog"):
+            allowed_imports = CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS
+        relative = path.relative_to(root)
+        content = path.read_text(encoding="utf-8")
+        for package, imported in _dart_package_directives(content):
+            if package not in allowed_imports:
+                errors.append(f"{relative}: design system must not import package:{package}/{imported}")
+
+    for path in _dart_files(design_system_root / "test"):
+        relative = path.relative_to(root)
+        content = path.read_text(encoding="utf-8")
+        for package, imported in _dart_package_directives(content):
+            if package not in CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS:
+                errors.append(f"{relative}: design system must not import package:{package}/{imported}")
 
     if not design_system_api_path.is_file():
         errors.append("packages/design_system/lib/design_system.dart: public design-system API is missing")
