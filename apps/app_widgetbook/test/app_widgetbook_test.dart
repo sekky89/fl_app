@@ -1,8 +1,7 @@
-import 'package:app_widgetbook/src/app_widgetbook_app.dart';
+import 'package:app_widgetbook/src/app.dart';
 import 'package:app_widgetbook/src/screens/large_list_lab_screen_use_cases.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/large_list_lab/view_models/large_list_lab_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,22 +41,11 @@ void main() {
 
   testWidgets('app Screen use case renders the real Screen with a ProviderScope fixture', (tester) async {
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          largeListLabViewModelProvider.overrideWithBuild(
-            (ref, notifier) => const LargeListLabState(
-              phase: LargeListLoadPhase.ready,
-              selectedRecordCount: 3000,
-              loadedRecordCount: 3000,
-            ),
-          ),
-        ],
-        child: const MaterialApp(
-          locale: Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(builder: largeListLabScreenLoadedUseCase),
-        ),
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(builder: largeListLabScreenLoadedUseCase),
       ),
     );
     await tester.pump();
@@ -67,7 +55,7 @@ void main() {
   });
 
   testWidgets('the single aggregate Widgetbook boots', (tester) async {
-    await tester.pumpWidget(const AppWidgetbookApp());
+    await tester.pumpWidget(const ProviderScope(child: App()));
     await tester.pump();
 
     expect(find.byType(Widgetbook), findsOneWidget);
@@ -75,6 +63,29 @@ void main() {
     final themeAddon = widgetbook.addons!.whereType<MaterialThemeAddon>().single;
     expect(themeAddon.themes.map((theme) => theme.name), orderedEquals(const ['Light', 'Light variant', 'Dark']));
     expect(themeAddon.initialTheme?.name, 'Light variant');
+  });
+
+  testWidgets('the root ProviderScope supplies Riverpod to app Screen use cases', (tester) async {
+    final useCase = _useCaseAt(appScreenCatalogDirectories, const [
+      'App Screens',
+      'List, Tabs and Search',
+      'TabbedListSearchScreen',
+      'Default',
+    ]);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(builder: useCase.build),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.tabbedListSearch.value), findsOneWidget);
   });
 }
 

@@ -250,7 +250,11 @@ class _FormScreenState extends State<_FormScreen> {
           const SizedBox(height: AppSpacing.medium),
           TextFormField(
             maxLines: 3,
-            decoration: InputDecoration(labelText: text('Description', '説明'), alignLabelWithHint: true),
+            decoration: InputDecoration(
+              labelText: text('Description', '説明'),
+              alignLabelWithHint: true,
+              border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
+            ),
           ),
           const SizedBox(height: AppSpacing.medium),
           LayoutBuilder(

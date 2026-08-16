@@ -299,6 +299,11 @@ class _MaterialSelectionInputCatalogPageState
                   decoration: InputDecoration(
                     labelText: text('Multiline', '複数行'),
                     alignLabelWithHint: true,
+                    border: const OutlineInputBorder(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(AppRadii.medium),
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:design_system/design_system.dart' as ds;
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -54,6 +55,17 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(TestSemanticIds.dialog.value), findsOneWidget);
+    expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+    expect(find.byType(CupertinoDialogAction), findsNWidgets(2));
+    expect(find.byType(AlertDialog), findsNothing);
+
+    final confirmAction = tester.widget<CupertinoDialogAction>(
+      find.descendant(
+        of: find.bySemanticsIdentifier(TestSemanticIds.dialogConfirm.value),
+        matching: find.byType(CupertinoDialogAction),
+      ),
+    );
+    expect(confirmAction.isDestructiveAction, isTrue);
 
     await tester.tap(find.bySemanticsIdentifier(TestSemanticIds.dialogConfirm.value));
     await tester.pumpAndSettle();

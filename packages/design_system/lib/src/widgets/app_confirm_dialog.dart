@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -34,7 +35,7 @@ class ConfirmDialog extends StatelessWidget {
     key: ValueKey<String>(semanticId.value),
     identifier: semanticId.value,
     container: true,
-    child: AlertDialog(
+    child: CupertinoAlertDialog(
       title: Text(title),
       content: Text(message),
       actions: [
@@ -45,7 +46,7 @@ class ConfirmDialog extends StatelessWidget {
           button: true,
           onTap: () => Navigator.of(context).pop(false),
           excludeSemantics: true,
-          child: TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(cancelLabel)),
+          child: CupertinoDialogAction(onPressed: () => Navigator.of(context).pop(false), child: Text(cancelLabel)),
         ),
         Semantics(
           key: ValueKey<String>(confirmSemanticId.value),
@@ -54,14 +55,10 @@ class ConfirmDialog extends StatelessWidget {
           button: true,
           onTap: () => Navigator.of(context).pop(true),
           excludeSemantics: true,
-          child: FilledButton(
+          child: CupertinoDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
-            style: isDestructive
-                ? FilledButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.error,
-                    foregroundColor: Theme.of(context).colorScheme.onError,
-                  )
-                : null,
+            isDefaultAction: !isDestructive,
+            isDestructiveAction: isDestructive,
             child: Text(confirmLabel),
           ),
         ),
@@ -152,8 +149,9 @@ Future<bool> showConfirmDialog({
   required String confirmLabel,
   bool isDestructive = false,
 }) async =>
-    await showDialog<bool>(
+    await showCupertinoDialog<bool>(
       context: context,
+      barrierDismissible: true,
       builder: (_) => ConfirmDialog(
         semanticId: semanticId,
         cancelSemanticId: cancelSemanticId,

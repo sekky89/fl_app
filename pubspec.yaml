@@ -42,6 +42,7 @@ dependencies:
   marionette_flutter: ^0.6.0
   path_provider: ^2.1.6
   riverpod_annotation: ^4.0.3
+  riverpod_devtools: ^1.1.2
   talker: ^5.1.19
   talker_dio_logger: ^5.1.19
   talker_riverpod_logger: ^5.1.19

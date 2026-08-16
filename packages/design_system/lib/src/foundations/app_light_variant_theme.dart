@@ -108,7 +108,11 @@ ThemeData buildLightVariantTheme({required Color seedColor}) {
       hintStyle: WidgetStatePropertyAll(
         theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.38)),
       ),
-      overlayColor: overlayColor,
+      overlayColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.pressed)
+            ? theme.colorScheme.onSurface.withValues(alpha: 0.1)
+            : Colors.transparent,
+      ),
       side: WidgetStatePropertyAll(BorderSide(color: theme.colorScheme.outlineVariant)),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(overlayColor: overlayColor)),

@@ -14,6 +14,7 @@ import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_devtools/riverpod_devtools.dart';
 
 Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLoader()}) async {
   initializeAppBinding();
@@ -32,7 +33,10 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
 
   runApp(
     ProviderScope(
-      observers: [if (logging != null) logging.providerObserver],
+      observers: [
+        if (kDebugMode) RiverpodDevToolsObserver(),
+        if (logging != null) logging.providerObserver,
+      ],
       overrides: [
         startupConfigurationLoaderProvider.overrideWithValue(configLoader.load),
         startupOutboxInitializerProvider.overrideWith(

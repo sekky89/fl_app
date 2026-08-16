@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import 'package:app_widgetbook/src/app_widgetbook_app.directories.g.dart';
+import 'package:app_widgetbook/src/app.directories.g.dart';
 
 @widgetbook.App()
-class AppWidgetbookApp extends StatelessWidget {
-  const AppWidgetbookApp({super.key});
+class App extends StatelessWidget {
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
