@@ -148,7 +148,7 @@ void main() {
       await tester.pump();
 
       expect(find.byType(Card), findsNothing);
-      expect(find.byType(ListTile), findsNWidgets(3));
+      expect(find.byType(AppListTile), findsNWidgets(3));
       expect(tester.takeException(), isNull);
     }
   });
@@ -191,14 +191,27 @@ void main() {
       0.2,
     );
     expect(find.descendant(of: firstProgress, matching: find.text('20%')), findsOneWidget);
-    final listTiles = tester.widgetList<ListTile>(find.byType(ListTile)).take(3).toList();
+    final listTiles = tester.widgetList<AppListTile>(find.byType(AppListTile)).take(3).toList();
     expect(listTiles, hasLength(3));
     expect(listTiles[0].subtitle, isNull);
-    expect(listTiles[0].isThreeLine, isFalse);
     expect(listTiles[1].subtitle, isA<Text>());
-    expect(listTiles[1].isThreeLine, isFalse);
     expect((listTiles[2].subtitle! as Text).data, contains('\n'));
-    expect(listTiles[2].isThreeLine, isTrue);
+    for (var index = 0; index < 3; index += 1) {
+      final tile = find.widgetWithText(AppListTile, 'Item ${index + 1}');
+      final tileRect = tester.getRect(tile);
+      final titleRect = tester.getRect(find.text('Item ${index + 1}'));
+      final content = find.descendant(of: tile, matching: find.byType(Row));
+      final contentRect = tester.getRect(content);
+      final leading = find.descendant(of: tile, matching: find.byType(AppProgressIndicator));
+      final trailing = find.descendant(of: tile, matching: find.byIcon(Icons.chevron_right));
+      expect(contentRect.top - tileRect.top, closeTo(16, 0.1));
+      expect(tileRect.bottom - contentRect.bottom, closeTo(16, 0.1));
+      expect(tester.getRect(leading).center.dy, closeTo(tileRect.center.dy, 0.5));
+      expect(tester.getRect(trailing).center.dy, closeTo(tileRect.center.dy, 0.5));
+      if (index == 0) {
+        expect(titleRect.center.dy, closeTo(tileRect.center.dy, 0.5));
+      }
+    }
     final panel = find.byKey(const ValueKey<String>('material.patterns.tabbed-list.actions'));
     expect(panel, findsOneWidget);
     expect(find.descendant(of: panel, matching: find.byType(OutlinedButton)), findsNothing);

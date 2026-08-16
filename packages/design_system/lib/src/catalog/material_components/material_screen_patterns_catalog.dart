@@ -5,6 +5,7 @@ import '../../automation/automation_id.dart';
 import '../../foundations/app_layout_theme.dart';
 import '../../foundations/app_tokens.dart';
 import '../../widgets/app_bar_title.dart';
+import '../../widgets/app_list_tile.dart';
 import '../../widgets/app_progress_indicator.dart';
 
 abstract final class MaterialScreenPatternsCatalog {}
@@ -94,12 +95,11 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
             Icons.inventory_2_outlined,
             Icons.folder_outlined,
           ].indexed)
-            ListTile(
+            AppListTile(
               key: index == 2 ? const ValueKey<String>('material.patterns.list.end') : null,
               leading: Icon(icon),
               title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
               subtitle: _listTileSubtitle(index: index, text: text),
-              isThreeLine: index % 3 == 2,
               trailing: const Icon(Icons.chevron_right),
               onTap: _doNothing,
             ),
@@ -238,7 +238,7 @@ class _TabbedListAndSearchScreenState extends State<_TabbedListAndSearchScreen> 
                   padding: EdgeInsets.only(bottom: actionPanelInset + AppSpacing.medium),
                   sliver: SliverList.builder(
                     itemCount: 200,
-                    itemBuilder: (context, index) => ListTile(
+                    itemBuilder: (context, index) => AppListTile(
                       key: index == 199 ? const ValueKey<String>('material.patterns.tabbed-list.end') : null,
                       leading: AppProgressIndicator(
                         automationId: AutomationId('material.patterns.tabbed-list.progress.$index'),
@@ -247,7 +247,6 @@ class _TabbedListAndSearchScreenState extends State<_TabbedListAndSearchScreen> 
                       ),
                       title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
                       subtitle: _listTileSubtitle(index: index, text: text),
-                      isThreeLine: index % 3 == 2,
                       trailing: const Icon(Icons.chevron_right),
                       onTap: _doNothing,
                     ),
