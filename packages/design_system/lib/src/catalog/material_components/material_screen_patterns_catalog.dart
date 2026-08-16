@@ -98,7 +98,8 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
               key: index == 2 ? const ValueKey<String>('material.patterns.list.end') : null,
               leading: Icon(icon),
               title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
-              subtitle: Text(text('Supporting description', '補足説明')),
+              subtitle: _listTileSubtitle(index: index, text: text),
+              isThreeLine: index % 3 == 2,
               trailing: const Icon(Icons.chevron_right),
               onTap: _doNothing,
             ),
@@ -245,7 +246,8 @@ class _TabbedListAndSearchScreenState extends State<_TabbedListAndSearchScreen> 
                         semanticsLabel: text('Progress', '進捗'),
                       ),
                       title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
-                      subtitle: Text(text('Supporting description', '補足説明')),
+                      subtitle: _listTileSubtitle(index: index, text: text),
+                      isThreeLine: index % 3 == 2,
                       trailing: const Icon(Icons.chevron_right),
                       onTap: _doNothing,
                     ),
@@ -483,5 +485,13 @@ class _SearchLeadingIcon extends StatelessWidget {
 }
 
 bool _isJapanese(BuildContext context) => Localizations.localeOf(context).languageCode == 'ja';
+
+Text? _listTileSubtitle({required int index, required String Function(String, String) text}) {
+  return switch (index % 3) {
+    0 => null,
+    1 => Text(text('Supporting description', '補足説明')),
+    _ => Text(text('Supporting description\nAdditional details', '補足説明\n追加情報')),
+  };
+}
 
 void _doNothing() {}

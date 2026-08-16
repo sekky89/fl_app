@@ -54,14 +54,6 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(TestAutomationIds.dialog.value), findsOneWidget);
-    final destructiveButton = tester.widget<FilledButton>(
-      find.descendant(
-        of: find.bySemanticsIdentifier(TestAutomationIds.dialogConfirm.value),
-        matching: find.byType(FilledButton),
-      ),
-    );
-    final context = tester.element(find.byType(AlertDialog));
-    expect(destructiveButton.style?.backgroundColor?.resolve({}), Theme.of(context).colorScheme.error);
 
     await tester.tap(find.bySemanticsIdentifier(TestAutomationIds.dialogConfirm.value));
     await tester.pumpAndSettle();

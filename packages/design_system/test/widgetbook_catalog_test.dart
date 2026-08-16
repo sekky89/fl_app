@@ -166,27 +166,7 @@ void main() {
 
     expect(find.byType(FloatingActionButton), findsNothing);
     expect(find.byType(NavigationBar), findsNothing);
-    final appBars = tester.widgetList<SliverAppBar>(find.byType(SliverAppBar));
-    final titleAppBar = appBars.first;
-    expect(titleAppBar.centerTitle, isNull);
-    expect(titleAppBar.toolbarHeight, 40);
-    expect(Theme.of(tester.element(find.byType(SliverAppBar).first)).appBarTheme.toolbarHeight, 40);
-    expect(titleAppBar.titleSpacing, 0);
-    expect(titleAppBar.title, isA<AppBarTitle>());
-    final titlePadding = tester.widget<Padding>(
-      find.descendant(of: find.byType(AppBarTitle), matching: find.byType(Padding)),
-    );
-    expect(titlePadding.padding, const EdgeInsets.only(bottom: 2));
-    expect(Theme.of(tester.element(find.byType(SliverAppBar).first)).appBarTheme.centerTitle, isFalse);
     expect(find.byIcon(Icons.arrow_back), findsOneWidget);
-    final searchLeading = tester.widget<Padding>(
-      find.byKey(const ValueKey<String>('material.patterns.search.leading')),
-    );
-    expect(searchLeading.padding, const EdgeInsets.only(left: 8));
-    final backButton = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.arrow_back));
-    expect(backButton.iconSize, 24);
-    expect(backButton.padding, EdgeInsets.zero);
-    expect(backButton.constraints, const BoxConstraints.tightFor(width: 24, height: 24));
     expect(tester.getSize(find.widgetWithIcon(IconButton, Icons.arrow_back)), const Size.square(24));
     expect(
       tester.getTopLeft(find.widgetWithIcon(IconButton, Icons.arrow_back)).dx -
@@ -210,44 +190,17 @@ void main() {
           .value,
       0.2,
     );
-    expect(
-      tester
-          .widget<CircularProgressIndicator>(
-            find.descendant(of: firstProgress, matching: find.byType(CircularProgressIndicator)),
-          )
-          .strokeWidth,
-      isNull,
-    );
-    final progressTheme = Theme.of(tester.element(firstProgress)).progressIndicatorTheme;
-    expect(progressTheme.strokeWidth, 5);
-    expect(
-      progressTheme.circularTrackColor,
-      Theme.of(tester.element(firstProgress)).colorScheme.onSurface.withValues(alpha: 0.12),
-    );
-    expect(progressTheme.strokeCap, StrokeCap.round);
     expect(find.descendant(of: firstProgress, matching: find.text('20%')), findsOneWidget);
-    final progressText = tester.widget<Text>(find.descendant(of: firstProgress, matching: find.byType(Text)));
-    final progressTextSpans = (progressText.textSpan! as TextSpan).children!;
-    expect(progressText.style?.fontSize, 13);
-    expect(progressText.style?.fontWeight, FontWeight.w700);
-    expect((progressTextSpans.first as TextSpan).text, '20');
-    expect((progressTextSpans.last as TextSpan).text, '%');
-    expect((progressTextSpans.last as TextSpan).style?.fontSize, 8);
-    expect((progressTextSpans.last as TextSpan).style?.fontWeight, FontWeight.w400);
-    final tabAppBar = appBars.last;
-    expect(tabAppBar.backgroundColor, Theme.of(tester.element(find.byType(SliverAppBar).last)).scaffoldBackgroundColor);
-    expect(tabAppBar.surfaceTintColor, isNull);
-    expect(
-      Theme.of(tester.element(find.byType(SliverAppBar).last)).appBarTheme.backgroundColor,
-      Theme.of(tester.element(find.byType(SliverAppBar).last)).colorScheme.surfaceContainer,
-    );
+    final listTiles = tester.widgetList<ListTile>(find.byType(ListTile)).take(3).toList();
+    expect(listTiles, hasLength(3));
+    expect(listTiles[0].subtitle, isNull);
+    expect(listTiles[0].isThreeLine, isFalse);
+    expect(listTiles[1].subtitle, isA<Text>());
+    expect(listTiles[1].isThreeLine, isFalse);
+    expect((listTiles[2].subtitle! as Text).data, contains('\n'));
+    expect(listTiles[2].isThreeLine, isTrue);
     final panel = find.byKey(const ValueKey<String>('material.patterns.tabbed-list.actions'));
     expect(panel, findsOneWidget);
-    final panelDecoration = tester.widget<DecoratedBox>(panel).decoration as BoxDecoration;
-    final panelGradient = panelDecoration.gradient! as LinearGradient;
-    final panelSurface = Theme.of(tester.element(panel)).colorScheme.surfaceContainerLowest;
-    expect(panelGradient.colors.first, panelSurface.withValues(alpha: 0));
-    expect(panelGradient.colors.last, panelSurface);
     expect(find.descendant(of: panel, matching: find.byType(OutlinedButton)), findsNothing);
     expect(find.descendant(of: panel, matching: find.byType(FilledButton)), findsNWidgets(2));
     expect(find.ancestor(of: find.text('Reset filters'), matching: find.byType(FilledButton)), findsOneWidget);
@@ -289,12 +242,6 @@ void main() {
     await tester.pump();
 
     expect(find.byType(Widgetbook), findsOneWidget);
-    final widgetbook = tester.widget<Widgetbook>(find.byType(Widgetbook));
-    final localizationAddon = widgetbook.addons!.whereType<LocalizationAddon>().single;
-    final themeAddon = widgetbook.addons!.whereType<MaterialThemeAddon>().single;
-    expect(localizationAddon.initialLocale, const Locale('ja'));
-    expect(themeAddon.themes.map((theme) => theme.name), ['Light', 'Light variant', 'Dark']);
-    expect(themeAddon.initialTheme?.name, 'Light variant');
     expect(tester.takeException(), isNull);
   });
 

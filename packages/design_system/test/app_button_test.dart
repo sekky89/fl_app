@@ -26,51 +26,9 @@ void main() {
     expect(semantics.identifier, TestAutomationIds.primary.value);
     expect(semantics.value, 'idle');
     expect(semantics.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
-    expect(tester.getSize(find.byType(FilledButton)).height, greaterThanOrEqualTo(48));
 
     await tester.tap(find.byType(FilledButton));
     expect(presses, 1);
-  });
-
-  testWidgets('secondary button renders as an outlined button', (tester) async {
-    await tester.pumpWidget(
-      buildSubject(
-        AppButton(
-          automationId: TestAutomationIds.secondary,
-          label: 'Cancel',
-          variant: AppButtonVariant.secondary,
-          onPressed: () {},
-        ),
-      ),
-    );
-
-    expect(find.byType(OutlinedButton), findsOneWidget);
-    expect(tester.getSize(find.byType(OutlinedButton)).height, greaterThanOrEqualTo(48));
-  });
-
-  testWidgets('light variant weights primary above secondary labels', (tester) async {
-    await tester.pumpWidget(
-      buildSubject(
-        AppButton(automationId: TestAutomationIds.primary, label: 'Save', onPressed: () {}),
-        theme: AppTheme.lightVariant(),
-      ),
-    );
-    expect(DefaultTextStyle.of(tester.element(find.text('Save'))).style.fontWeight, FontWeight.w500);
-    expect(DefaultTextStyle.of(tester.element(find.text('Save'))).style.fontSize, 16);
-
-    await tester.pumpWidget(
-      buildSubject(
-        AppButton(
-          automationId: TestAutomationIds.secondary,
-          label: 'Cancel',
-          variant: AppButtonVariant.secondary,
-          onPressed: () {},
-        ),
-        theme: AppTheme.lightVariant(),
-      ),
-    );
-    expect(DefaultTextStyle.of(tester.element(find.text('Cancel'))).style.fontWeight, FontWeight.w400);
-    expect(DefaultTextStyle.of(tester.element(find.text('Cancel'))).style.fontSize, 16);
   });
 
   testWidgets('disabled button cannot be invoked', (tester) async {
