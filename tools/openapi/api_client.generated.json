@@ -67,6 +67,6 @@
   "packages/api_client/lib/src/model/workflow_definition.g.dart": "a75dc69eb7479bf7c7afc4e0647792fbfd7442e05cfe47830804888bceb3d0ce",
   "packages/api_client/lib/src/serializers.dart": "5fd6e0f2bb5ff1e4aaf014e20282e4af1f2d69bb3d34c24ccda7d8e6e8b00cd9",
   "packages/api_client/lib/src/serializers.g.dart": "c959cf505a77a4b32d8f9838207b0e79e61038138ce3a5532dd8f2fdad8974f1",
-  "tooling/openapi/config.yaml": "73bccf531350ad006f19e3edfa759c70e5bc07998d3e5e709edcde30bb071db9",
-  "tooling/openapi/generate.dart": "b66143d8cd2ed71fd7ccb1291abe384a9a8e378a3c3dc5029c147ab6474ca6c5"
+  "tools/openapi/config.yaml": "6bb17d550e3e3f7bfdc35915ce5dfb0ba5848c7a99ed1fb1799810dd2a0cd946",
+  "tools/openapi/generate.dart": "ad7ceda4fe337af4f4ab1344b93689911ab57a14a50eb38ff7a6e0332f3c1b7b"
 }

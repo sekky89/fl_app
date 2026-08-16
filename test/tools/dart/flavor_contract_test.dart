@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../tool/flutter_task.dart' as flutter_task;
-import '../../tool/src/flavor_contract.dart';
+import '../../../tools/dart/flutter_task.dart' as flutter_task;
+import '../../../tools/dart/src/flavor_contract.dart';
 
 void main() {
   test('repository flavor contract matches fnox and native projects', () {

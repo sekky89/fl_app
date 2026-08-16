@@ -1,0 +1,30 @@
+{
+  "name": "@fl-app/checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun run typecheck && bun run test && bun run lint && bun run format:check",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "test": "bun test",
+    "typecheck": "tsgo --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
+    "@messageformat/parser": "5.1.1",
+    "@openapitools/openapi-generator-cli": "2.40.1",
+    "execa": "10.0.1",
+    "fast-glob": "3.3.3",
+    "fast-xml-parser": "5.11.0",
+    "gray-matter": "4.0.3",
+    "smol-toml": "1.8.0",
+    "yaml": "2.9.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.8",
+    "@types/bun": "1.3.11",
+    "@types/moo": "0.5.10",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2"
+  }
+}

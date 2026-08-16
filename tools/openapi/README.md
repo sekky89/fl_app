@@ -10,11 +10,11 @@ Run generation from the repository root:
 mise run api:client:generate
 ```
 
-The runner downloads the pinned CLI through `uvx`, replaces only generated
+The runner downloads the pinned CLI through the Bun tooling project, replaces only generated
 output under `packages/api_client/lib`, resolves package dependencies, runs
 `build_runner`, removes OpenAPI Generator's transient metadata, and formats the
 package sources and tests. The committed
-`tooling/openapi/api_client.generated.json` manifest records input and output
+`tools/openapi/api_client.generated.json` manifest records input and output
 hashes for `mise run api:client:generate:check`. Do not place
 hand-written code under the generated `lib` directory.
 

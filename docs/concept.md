@@ -162,7 +162,11 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── api_runtime/
 │   ├── design_system/
 │   └── image_recognition/
-├── tooling/
+├── tools/
+│   ├── checks/
+│   ├── dart/
+│   ├── mock_api/
+│   └── openapi/
 ├── pubspec.yaml
 ├── mise.toml
 └── fnox.toml
@@ -178,7 +182,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `domain`: 業務領域単位のディレクトリに、複数ViewModel／Repositoryから利用する業務モデル、抽象Repository、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
 - `data`: data sourceまたは業務領域単位のディレクトリに、Repository実装、Service、API DTOを配置する。Repositoryはsource of truth、Serviceは外部システムとの接続を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
-- `tooling`: コード生成、検証、CI補助など、アプリ本体へ含めないスクリプトや設定を配置する。
+- `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。

@@ -5,9 +5,8 @@ java = "25"
 go = "1.26.5"
 jujutsu = "0.43.0"
 lefthook = "2.1.9"
-python = "3.14.6"
 ruby = "4"
-uv = "0.11.29"
+bun = "1.3.14"
 
 [settings.ruby]
 compile = false
@@ -17,32 +16,32 @@ description = "Run on ios, android, or web (FNOX_PROFILE defaults to dev)"
 dir = "{{config_root}}"
 raw = true
 raw_args = true
-run = "dart run tool/flutter_task.dart debug"
+run = "dart run tools/dart/flutter_task.dart debug"
 
 [tasks."debug:web"]
 description = "Run the web app and open the default browser (FNOX_PROFILE defaults to dev)"
 dir = "{{config_root}}"
 raw = true
 raw_args = true
-run = "dart run tool/flutter_task.dart debug web"
+run = "dart run tools/dart/flutter_task.dart debug web"
 
 [tasks."build:ios"]
 description = "Build iOS (FNOX_PROFILE defaults to dev)"
 dir = "{{config_root}}"
 raw_args = true
-run = "dart run tool/flutter_task.dart build ios"
+run = "dart run tools/dart/flutter_task.dart build ios"
 
 [tasks."build:android"]
 description = "Build an Android App Bundle (FNOX_PROFILE defaults to dev)"
 dir = "{{config_root}}"
 raw_args = true
-run = "dart run tool/flutter_task.dart build android"
+run = "dart run tools/dart/flutter_task.dart build android"
 
 [tasks."build:web"]
 description = "Build web (FNOX_PROFILE defaults to dev)"
 dir = "{{config_root}}"
 raw_args = true
-run = "dart run tool/flutter_task.dart build web"
+run = "dart run tools/dart/flutter_task.dart build web"
 
 [tasks.widgetbook]
 description = "Run the single app Screen and Design System Widgetbook"
@@ -75,7 +74,7 @@ run = "flutter gen-l10n"
 
 [tasks."generate:dart"]
 description = "Generate application and Widgetbook annotation-driven Dart sources"
-run = "dart run tooling/dart/check_dart_generation.dart . packages/design_system apps/app_widgetbook"
+run = "dart run tools/dart/check_dart_generation.dart . packages/design_system apps/app_widgetbook"
 
 [tasks."generate:widgetbook:watch"]
 description = "Watch and regenerate app Screen Widgetbook navigation sources"
@@ -85,16 +84,17 @@ run = "dart run build_runner watch"
 
 [tasks."generate:dart:check"]
 description = "Regenerate Dart code and fail when committed generated outputs were stale"
-run = "dart run tooling/dart/check_dart_generation.dart --check . packages/design_system apps/app_widgetbook"
+run = "dart run tools/dart/check_dart_generation.dart --check . packages/design_system apps/app_widgetbook"
 
 [tasks."l10n:validate"]
 description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"
-run = ["uv run tooling/quality/test_validate_l10n.py", "uv run tooling/quality/validate_l10n.py"]
+dir = "{{config_root}}/tools/checks"
+run = ["bun test test/quality/validate-l10n.test.ts", "bun run src/quality/validate-l10n.ts {{config_root}}"]
 
 [tasks."flavor:validate"]
 description = "Validate the canonical flavor mapping against fnox, Android, and iOS configuration"
 dir = "{{config_root}}"
-run = "dart run tool/validate_flavor_contract.dart"
+run = "dart run tools/dart/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
@@ -151,28 +151,28 @@ description = "Profile the opt-in HTTP measurement entrypoint with a non-product
 dir = "{{config_root}}"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "profile", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tool/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true"
+run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true"
 
 [tasks."measure:http:debug"]
 description = "Measure HTTP processing in debug mode when profile is unavailable; never use as a release-performance baseline"
 dir = "{{config_root}}"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "debug", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tool/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true"
+run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true"
 
 [tasks."profile:http:heavy"]
 description = "Profile the explicit 100,000-record HTTP scenario; not part of the routine matrix"
 dir = "{{config_root}}"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "profile", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tool/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
+run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
 
 [tasks."measure:http:heavy:debug"]
 description = "Diagnose the explicit 100,000-record HTTP scenario in debug mode; never use as a release baseline"
 dir = "{{config_root}}"
 raw_args = true
 env = { HTTP_PROFILE_BUILD_MODE = "debug", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tool/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
+run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
 
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"
@@ -189,27 +189,32 @@ run = [
   "mise run flavor:validate",
   "mise run architecture:validate",
   "mise run codex:validate",
+  "mise run tools:checks",
 ]
 
 [tasks."architecture:validate"]
 description = "Validate agreed application directories, workspace membership, UI primitives, and import boundaries"
-run = ["uv run tooling/quality/test_validate_architecture.py", "uv run tooling/quality/validate_architecture.py"]
+dir = "{{config_root}}/tools/checks"
+run = ["bun test test/quality/validate-architecture.test.ts", "bun run src/quality/validate-architecture.ts"]
 
 [tasks."codex:validate"]
 description = "Validate repository Codex skills and configuration"
-run = "uv run tooling/codex/validate.py"
+dir = "{{config_root}}/tools/checks"
+run = ["bun test test/codex/validate.test.ts", "bun run src/codex/validate.ts"]
 
 [tasks."api:validate"]
 description = "Validate the OpenAPI contract"
-run = "uvx --from openapi-spec-validator==0.9.0 openapi-spec-validator openapi/openapi.yaml"
+dir = "{{config_root}}/tools/checks"
+run = "bun run src/openapi/validate-openapi.ts {{config_root}}"
 
 [tasks."api:client:generate"]
 description = "Regenerate packages/api_client and its synchronization manifest"
-run = "dart run tooling/openapi/generate.dart"
+run = "dart run tools/openapi/generate.dart"
 
 [tasks."api:client:generate:check"]
 description = "Verify packages/api_client matches its recorded OpenAPI generation"
-run = "uv run tooling/quality/check_api_client_generated.py"
+dir = "{{config_root}}/tools/checks"
+run = "bun run src/quality/check-api-client-generated.ts {{config_root}}"
 
 [tasks."api:mock:generate"]
 description = "Regenerate the measurement mock API from OpenAPI"
@@ -236,7 +241,17 @@ run = "go test ./..."
 [tasks."test:mock-api-client"]
 description = "Run the generated Dart client against the strict Go mock API"
 dir = "{{config_root}}"
-run = "dart run tool/run_mock_api_client_integration.dart"
+run = "dart run tools/dart/run_mock_api_client_integration.dart"
+
+[tasks."tools:checks"]
+description = "Type-check, test, lint, and format-check the Bun TypeScript tooling project"
+dir = "{{config_root}}/tools/checks"
+run = "bun run check"
+
+[tasks."tools:format"]
+description = "Format the Bun TypeScript tooling project with Biome"
+dir = "{{config_root}}/tools/checks"
+run = "bun run format"
 
 [tasks.push]
 description = "Run pre-push checks, then push with jj"

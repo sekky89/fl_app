@@ -41,7 +41,7 @@ Future<void> main(List<String> arguments) async {
       '--',
       'dart',
       'run',
-      'tool/flutter_task.dart',
+      'tools/dart/flutter_task.dart',
       '--resolved',
       ...args,
     ], mode: ProcessStartMode.inheritStdio);

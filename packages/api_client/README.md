@@ -9,5 +9,5 @@ logging, and domain-model conversion belong outside this package.
 Regenerate from the repository root with:
 
 ```console
-mise exec -- dart run tooling/openapi/generate.dart
+mise exec -- dart run tools/openapi/generate.dart
 ```

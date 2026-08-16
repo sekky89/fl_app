@@ -1,0 +1,339 @@
+import { expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import {
+  dartPackageDirectives,
+  REQUIRED_DIRECTORIES,
+  REQUIRED_FILES,
+  REQUIRED_FIXED_ROUTE_TYPES,
+  validateAdrs,
+  validateAutomationIds,
+  validateCodeGeneration,
+  validateDesignSystemCatalog,
+  validateImportBoundaries,
+  validateMeasurementBoundary,
+  validateStructure,
+  validateUiPrimitives,
+  validateWorkspace,
+} from "../../src/quality/validate-architecture";
+
+const write = (root: string, path: string, content = ""): void => {
+  const destination = join(root, path);
+  mkdirSync(dirname(destination), { recursive: true });
+  writeFileSync(destination, content, "utf8");
+};
+
+const withRoot = (assertions: (root: string) => void): void => {
+  const root = mkdtempSync(join(tmpdir(), "validate-architecture-"));
+  try {
+    assertions(root);
+  } finally {
+    rmSync(root, { force: true, recursive: true });
+  }
+};
+
+const createAppStructure = (root: string): string => {
+  const appLib = join(root, "lib");
+  [...REQUIRED_FILES].forEach((path) => {
+    write(appLib, path);
+  });
+  [...REQUIRED_DIRECTORIES].forEach((path) => {
+    mkdirSync(join(appLib, path), { recursive: true });
+  });
+  return appLib;
+};
+
+const createFixedRouting = (appLib: string): void => {
+  const routes = [...REQUIRED_FIXED_ROUTE_TYPES]
+    .sort()
+    .map((route) => `@TypedGoRoute<${route}>(path: '/${route}')\nclass ${route} {}`)
+    .join("\n");
+  write(appLib, "routing/fixed_routes.dart", `part 'fixed_routes.g.dart';\n${routes}\n`);
+  write(appLib, "routing/fixed_routes.g.dart", "// generated\n");
+  write(appLib, "routing/app_router.dart", "final router = GoRouter.routingConfig(routes: [...$appRoutes]);\n");
+};
+
+const createWorkspace = (root: string): void => {
+  write(root, "pubspec.yaml", "name: root_app\nworkspace:\n  - packages/api_client\n  - packages/design_system\n");
+  write(root, "packages/api_client/pubspec.yaml", "name: api_client\nresolution: workspace\n");
+  write(root, "packages/design_system/pubspec.yaml", "name: design_system\nresolution: workspace\n");
+  write(root, "mise.toml", "[tasks.test]\nrun = []\n");
+};
+
+const createCatalog = (root: string): void => {
+  write(
+    root,
+    "packages/design_system/pubspec.yaml",
+    "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  google_fonts: any\n  widgetbook: any\n  widgetbook_annotation: any\n",
+  );
+  write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart' show Example;\n");
+  write(
+    root,
+    "packages/design_system/lib/src/widgets/example.dart",
+    "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget example() => Example();\nclass Example extends StatelessWidget {}\n",
+  );
+  write(root, "packages/design_system/lib/catalog.dart", "// generated catalog\n");
+  write(
+    root,
+    "packages/design_system/lib/src/catalog/design_system_catalog_app.dart",
+    "@widgetbook.App()\nclass DesignSystemCatalogApp {}\n",
+  );
+  write(root, "packages/design_system/lib/src/catalog/design_system_catalog_app.directories.g.dart", "// generated\n");
+};
+
+test("Dart directive scanner ignores comments and strings, including nested block comments", () => {
+  const source = [
+    "// import 'package:ignored/line.dart';",
+    "/* import 'package:ignored/block.dart'; /* export 'package:ignored/nested.dart'; */ */",
+    `const text = "import 'package:ignored/string.dart';";`,
+    "import 'package:allowed/real.dart';",
+    'export "package:second/public.dart";',
+  ].join("\n");
+
+  expect(dartPackageDirectives(source)).toEqual([
+    ["allowed", "real.dart"],
+    ["second", "public.dart"],
+  ]);
+});
+
+test("structure validator accepts the contract and reports missing or unowned paths", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    expect(validateStructure(appLib)).toEqual([]);
+
+    mkdirSync(join(appLib, "providers"));
+    rmSync(join(appLib, "bootstrap/bootstrap.dart"));
+    expect(validateStructure(appLib)).toEqual(
+      expect.arrayContaining([
+        "lib/providers: top-level directory is not part of the agreed structure",
+        "lib/bootstrap/bootstrap.dart: required architecture file is missing",
+      ]),
+    );
+  }));
+
+test("import boundaries reject layer, cross-feature, and application Widgetbook imports", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    write(appLib, "data/inventory/repository.dart", "import 'package:fl_app/app/providers/repository.dart';\n");
+    write(appLib, "ui/inventory/page.dart", "import 'package:fl_app/ui/workflow/page.dart';\n");
+    write(appLib, "ui/menu/page.dart", "import 'package:fl_app/data/session/repository.dart';\n");
+    write(
+      appLib,
+      "ui/splash/page.dart",
+      "import 'package:widgetbook/widgetbook.dart';\n// import 'package:widgetbook_annotation/widgetbook_annotation.dart';\n",
+    );
+
+    const errors = validateImportBoundaries(appLib);
+    expect(errors).toHaveLength(4);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("data must not import"),
+        expect.stringContaining("must not import feature workflow"),
+        expect.stringContaining("UI must depend on an abstract provider"),
+        "ui/splash/page.dart: application must not import package:widgetbook/widgetbook.dart",
+      ]),
+    );
+  }));
+
+test("measurement graph remains opt-in and requires its composition dependencies", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    write(appLib, "app/app.dart", "import 'package:fl_app/measurement/http_performance_profile.dart';\n");
+    write(appLib, "measurement_main.dart", "void main() {}\n");
+
+    const errors = validateMeasurementBoundary(appLib);
+    expect(errors).toHaveLength(4);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("ENABLE_HTTP_MEASUREMENT"),
+        expect.stringContaining("ApiPerformanceProbe("),
+        expect.stringContaining("FlutterHttpRuntimePerformanceMonitor()"),
+        expect.stringContaining("must not root the opt-in measurement graph"),
+      ]),
+    );
+  }));
+
+test("workspace validator accepts declared packages without owned tests or generation", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    expect(validateWorkspace(root)).toEqual([]);
+  }));
+
+test("workspace validator reports discovered packages and unowned tests", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    write(root, "packages/forgotten/pubspec.yaml", "name: forgotten\nresolution: workspace\n");
+    write(root, "packages/api_client/test/client_test.dart", "void main() {}\n");
+
+    expect(validateWorkspace(root)).toEqual(
+      expect.arrayContaining([
+        "pubspec.yaml: discovered Dart package packages/forgotten is missing from workspace",
+        "mise.toml: workspace member packages/api_client has tests but no owning test task",
+      ]),
+    );
+  }));
+
+test("workspace validator requires build_runner generation and check ownership", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    write(
+      root,
+      "packages/api_client/pubspec.yaml",
+      "name: api_client\nresolution: workspace\ndev_dependencies:\n  build_runner: any\n",
+    );
+    expect(validateWorkspace(root)).toEqual(
+      expect.arrayContaining([
+        "mise.toml: build_runner workspace member packages/api_client has no owning generation task",
+        "mise.toml: build_runner workspace member packages/api_client has no owning generation check task",
+      ]),
+    );
+
+    write(
+      root,
+      "mise.toml",
+      '[tasks."api:generate"]\nrun = "dart run build_runner build packages/api_client"\n' +
+        '[tasks."api:generate:check"]\ndir = "{{config_root}}/tools/checks"\nrun = "bun run src/check.ts"\n' +
+        "[tasks.test]\nrun = []\n",
+    );
+    write(root, "tools/checks/src/check.ts", 'const packagePath = "packages/api_client";\n');
+    expect(validateWorkspace(root)).toEqual([]);
+  }));
+
+test("design-system catalog accepts its owned dependency and Widgetbook boundaries", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    createCatalog(root);
+    expect(validateDesignSystemCatalog(root)).toEqual([]);
+  }));
+
+test("design-system catalog rejects business dependencies and visual dependency leaks", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    createCatalog(root);
+    write(
+      root,
+      "packages/design_system/pubspec.yaml",
+      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  google_fonts: any\n  widgetbook: any\n  widgetbook_annotation: any\n  flutter_riverpod: any\n",
+    );
+    write(root, "packages/design_system/lib/business.dart", "import 'package:fl_app/app/app.dart';\n");
+    write(
+      root,
+      "packages/design_system/lib/src/widgets/font_leak.dart",
+      "import 'package:google_fonts/google_fonts.dart';\n",
+    );
+
+    const errors = validateDesignSystemCatalog(root);
+    expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("flutter_riverpod")]));
+    expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("package:fl_app/app/app.dart")]));
+    expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("font_leak.dart")]));
+  }));
+
+test("design-system public exports need show lists and colocated Widgetbook use cases", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    createCatalog(root);
+    write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart';\n");
+    write(root, "packages/design_system/lib/src/widgets/example.dart", "class NewBanner extends StatelessWidget {}\n");
+
+    expect(validateDesignSystemCatalog(root)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("must use an explicit show list"),
+        expect.stringContaining("NewBanner must declare its @widgetbook.UseCase in the same source"),
+      ]),
+    );
+  }));
+
+test("UI primitive validator allows design-system controls and rejects raw feedback and navigation", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    write(appLib, "ui/inventory/valid.dart", "ds.IconButton(onPressed: null, icon: icon);\n");
+    expect(validateUiPrimitives(appLib)).toEqual([]);
+
+    write(
+      appLib,
+      "ui/inventory/invalid.dart",
+      "IconButton(onPressed: null, icon: icon);\nshowDialog<bool>(context: context);\ncontext.push('/unsafe');\n",
+    );
+    const errors = validateUiPrimitives(appLib);
+    expect(errors).toHaveLength(3);
+    expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("NavigationIntent")]));
+  }));
+
+test("automation identifiers must come from the typed catalog", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    write(
+      appLib,
+      "ui/inventory/page.dart",
+      "const id = AutomationId('inventory.runtime');\nfinal widget = Semantics(identifier: 'inventory.raw');\n",
+    );
+    expect(validateAutomationIds(appLib)).toHaveLength(2);
+
+    write(appLib, "ui/inventory/page.dart", "Semantics(identifier: InventoryAutomationIds.action.value);\n");
+    write(appLib, "ui/core/automation/automation_ids.dart", "const action = AutomationId('inventory.action');\n");
+    expect(validateAutomationIds(appLib)).toEqual([]);
+  }));
+
+test("code generation validator rejects handwritten providers, states, and missing generated outputs", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    createFixedRouting(appLib);
+    write(
+      appLib,
+      "ui/inventory/view_models/inventory_view_model.dart",
+      "final inventoryProvider = NotifierProvider(InventoryViewModel.new);\nclass InventoryViewModel {}\nclass InventoryState {}\n",
+    );
+    const handwrittenErrors = validateCodeGeneration(appLib);
+    expect(handwrittenErrors).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("handwritten Riverpod provider"),
+        expect.stringContaining("must use @riverpod"),
+        expect.stringContaining("must use @freezed"),
+      ]),
+    );
+
+    write(
+      appLib,
+      "ui/inventory/view_models/inventory_view_model.dart",
+      "part 'inventory_view_model.g.dart';\npart 'inventory_view_model.freezed.dart';\n@freezed\nclass InventoryState {}\n@riverpod\nclass InventoryViewModel extends _$InventoryViewModel {}\n",
+    );
+    const generatedErrors = validateCodeGeneration(appLib);
+    expect(generatedErrors).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("generated Riverpod output"),
+        expect.stringContaining("generated Freezed output"),
+      ]),
+    );
+  }));
+
+test("fixed routes must use generated route types and runtime RoutingConfig", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    expect(validateCodeGeneration(appLib)).toEqual([
+      expect.stringContaining("fixed application routes must use go_router_builder"),
+    ]);
+
+    createFixedRouting(appLib);
+    expect(validateCodeGeneration(appLib)).toEqual([]);
+  }));
+
+test("ADR validator accepts the template and sections, then reports misplaced ADRs", () =>
+  withRoot((root) => {
+    write(root, "docs/adr/template.md", "# ADR NNNN: title\n");
+    write(
+      root,
+      "docs/adr/0001-valid-decision.md",
+      "# ADR 0001: Valid decision\n\n- Status: Accepted\n- Date: 2026-07-20\n\n## 文脈\ncontext\n## 決定\ndecision\n## 却下案\nalternative\n## 帰結\nconsequence\n## 検証\nverification\n## 再評価条件\ncondition\n",
+    );
+    expect(validateAdrs(root)).toEqual([]);
+
+    write(root, "docs/0002-misplaced-decision.md", "# ADR 0002: misplaced\n");
+    rmSync(join(root, "docs/adr/template.md"));
+    expect(validateAdrs(root)).toEqual(
+      expect.arrayContaining([
+        "docs/adr/template.md: ADR template is missing",
+        "docs/0002-misplaced-decision.md: numbered ADRs must be placed in docs/adr",
+      ]),
+    );
+  }));

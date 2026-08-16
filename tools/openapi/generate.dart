@@ -1,7 +1,5 @@
 import 'dart:io';
 
-const _generatorVersion = '7.23.0';
-
 Future<void> main() async {
   final root = File.fromUri(Platform.script).parent.parent.parent;
   final package = Directory.fromUri(root.uri.resolve('packages/api_client/'));
@@ -19,21 +17,27 @@ Future<void> main() async {
     }
   }
 
-  await _run(Platform.environment['UVX'] ?? 'uvx', [
-    '--from',
-    'openapi-generator-cli==$_generatorVersion',
+  await _run('bun', [
+    'x',
     'openapi-generator-cli',
+    '--openapitools',
+    'openapitools.json',
     'generate',
     '--config',
-    'tooling/openapi/config.yaml',
-  ], workingDirectory: root.path);
+    '../openapi/config.yaml',
+  ], workingDirectory: Directory.fromUri(root.uri.resolve('tools/checks/')).path);
   if (generatorMetadata.existsSync()) {
     generatorMetadata.deleteSync(recursive: true);
   }
   await _run(Platform.resolvedExecutable, ['pub', 'get'], workingDirectory: package.path);
   await _run(Platform.resolvedExecutable, ['run', 'build_runner', 'build'], workingDirectory: package.path);
   await _run(Platform.resolvedExecutable, ['format', 'lib', 'test'], workingDirectory: package.path);
-  await _run('uv', ['run', 'tooling/quality/check_api_client_generated.py', '--write'], workingDirectory: root.path);
+  await _run('bun', [
+    'run',
+    'tools/checks/src/quality/check-api-client-generated.ts',
+    root.path,
+    '--write',
+  ], workingDirectory: root.path);
 }
 
 Future<void> _run(String executable, List<String> arguments, {required String workingDirectory}) async {

@@ -94,9 +94,7 @@ final class FlavorContract {
     final schemesDirectory = Directory.fromUri(
       repositoryRoot.uri.resolve('ios/Runner.xcodeproj/xcshareddata/xcschemes/'),
     );
-    final androidResources = Directory.fromUri(
-      repositoryRoot.uri.resolve('android/app/src/main/res/drawable/'),
-    );
+    final androidResources = Directory.fromUri(repositoryRoot.uri.resolve('android/app/src/main/res/drawable/'));
     final iosAssets = Directory.fromUri(repositoryRoot.uri.resolve('ios/Runner/Assets.xcassets/'));
 
     for (final flavor in flavors.values) {

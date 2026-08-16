@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../tool/flutter_task.dart' as flutter_task;
+import '../../../tools/dart/flutter_task.dart' as flutter_task;
 
 void main() {
   test('drops the mise argument separator before forwarding Flutter arguments', () {

@@ -249,7 +249,7 @@ apps/
 packages/
   design_system/
   image_recognition/
-tooling/
+tools/
 ```
 
 最初に分離するpackageは以下の2つとする。

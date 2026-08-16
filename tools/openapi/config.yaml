@@ -1,6 +1,6 @@
 generatorName: dart-dio
-inputSpec: openapi/openapi.yaml
-outputDir: packages/api_client
+inputSpec: ../../openapi/openapi.yaml
+outputDir: ../../packages/api_client
 
 additionalProperties:
   pubName: api_client
