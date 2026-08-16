@@ -8,8 +8,8 @@ import '../automation/automation_id.dart';
 import 'app_button.dart';
 
 /// Provider-free confirmation primitive shared by feature effect handlers.
-class AppConfirmDialog extends StatelessWidget {
-  const AppConfirmDialog({
+class ConfirmDialog extends StatelessWidget {
+  const ConfirmDialog({
     required this.automationId,
     required this.cancelAutomationId,
     required this.confirmAutomationId,
@@ -39,16 +39,16 @@ class AppConfirmDialog extends StatelessWidget {
       title: Text(title),
       content: Text(message),
       actions: [
-        AppButton(
+        Button(
           automationId: cancelAutomationId,
           label: cancelLabel,
-          variant: AppButtonVariant.secondary,
+          variant: ButtonVariant.secondary,
           onPressed: () => Navigator.of(context).pop(false),
         ),
-        AppButton(
+        Button(
           automationId: confirmAutomationId,
           label: confirmLabel,
-          variant: isDestructive ? AppButtonVariant.destructive : AppButtonVariant.primary,
+          variant: isDestructive ? ButtonVariant.destructive : ButtonVariant.primary,
           onPressed: () => Navigator.of(context).pop(true),
         ),
       ],
@@ -56,7 +56,7 @@ class AppConfirmDialog extends StatelessWidget {
   );
 }
 
-@widgetbook.UseCase(name: 'Destructive confirmation', type: AppConfirmDialog)
+@widgetbook.UseCase(name: 'Destructive confirmation', type: ConfirmDialog)
 Widget appConfirmDialogUseCase(BuildContext context) => _ConfirmDialogLauncher(
   launcherLabel: context.knobs.string(label: 'Launcher label', initialValue: 'Open confirmation'),
   title: context.knobs.string(label: 'Title', initialValue: 'Discard changes?'),
@@ -87,11 +87,11 @@ class _ConfirmDialogLauncher extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.transparent,
     body: Center(
-      child: AppButton(
+      child: Button(
         automationId: const AutomationId('catalog.dialog.launcher'),
         label: launcherLabel,
         onPressed: () => unawaited(
-          showAppConfirmDialog(
+          showConfirmDialog(
             context: context,
             automationId: const AutomationId('catalog.dialog'),
             cancelAutomationId: const AutomationId('catalog.dialog.cancel'),
@@ -108,7 +108,7 @@ class _ConfirmDialogLauncher extends StatelessWidget {
   );
 }
 
-Future<bool> showAppConfirmDialog({
+Future<bool> showConfirmDialog({
   required BuildContext context,
   required AutomationId automationId,
   required AutomationId cancelAutomationId,
@@ -121,7 +121,7 @@ Future<bool> showAppConfirmDialog({
 }) async =>
     await showDialog<bool>(
       context: context,
-      builder: (_) => AppConfirmDialog(
+      builder: (_) => ConfirmDialog(
         automationId: automationId,
         cancelAutomationId: cancelAutomationId,
         confirmAutomationId: confirmAutomationId,

@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide IconButton;
+import 'package:flutter/material.dart' as material show IconButton;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../automation/automation_id.dart';
 
 /// Standard icon-only action with a stable automation contract.
-class AppIconButton extends StatelessWidget {
-  const AppIconButton({
+class IconButton extends StatelessWidget {
+  const IconButton({
     required this.automationId,
     required this.tooltip,
     required this.icon,
@@ -28,13 +29,13 @@ class AppIconButton extends StatelessWidget {
     enabled: onPressed != null,
     onTap: onPressed,
     child: ExcludeSemantics(
-      child: IconButton(tooltip: tooltip, onPressed: onPressed, icon: icon),
+      child: material.IconButton(tooltip: tooltip, onPressed: onPressed, icon: icon),
     ),
   );
 }
 
-@widgetbook.UseCase(name: 'Playground', type: AppIconButton)
-Widget appIconButtonPlayground(BuildContext context) => AppIconButton(
+@widgetbook.UseCase(name: 'Playground', type: IconButton)
+Widget appIconButtonPlayground(BuildContext context) => IconButton(
   automationId: const AutomationId('catalog.app-icon-button'),
   tooltip: context.knobs.string(label: 'Tooltip', initialValue: 'Tooltip'),
   icon: const Icon(Icons.widgets_outlined),

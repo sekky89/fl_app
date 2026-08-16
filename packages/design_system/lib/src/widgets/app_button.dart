@@ -5,18 +5,18 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 import '../foundations/app_tokens.dart';
 import '../automation/automation_id.dart';
 
-enum AppButtonVariant { primary, secondary, destructive }
+enum ButtonVariant { primary, secondary, destructive }
 
 /// The standard application action button.
 ///
 /// [automationId] is stable and locale-independent. A loading button is
 /// disabled until the caller supplies [isLoading] as false again.
-class AppButton extends StatelessWidget {
-  const AppButton({
+class Button extends StatelessWidget {
+  const Button({
     required this.automationId,
     required this.label,
     required this.onPressed,
-    this.variant = AppButtonVariant.primary,
+    this.variant = ButtonVariant.primary,
     this.isLoading = false,
     this.leading,
     this.expand = false,
@@ -26,7 +26,7 @@ class AppButton extends StatelessWidget {
   final AutomationId automationId;
   final String label;
   final VoidCallback? onPressed;
-  final AppButtonVariant variant;
+  final ButtonVariant variant;
   final bool isLoading;
   final Widget? leading;
   final bool expand;
@@ -47,10 +47,7 @@ class AppButton extends StatelessWidget {
               mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (leading != null) ...[
-                  leading!,
-                  const SizedBox(width: AppSpacing.small),
-                ],
+                if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.small)],
                 Flexible(child: Text(label, textAlign: TextAlign.center)),
               ],
             ),
@@ -58,18 +55,12 @@ class AppButton extends StatelessWidget {
     const style = ButtonStyle(
       minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)),
       shape: WidgetStatePropertyAll<OutlinedBorder>(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium)),
-        ),
+        RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
       ),
     );
     final button = switch (variant) {
-      AppButtonVariant.primary => FilledButton(
-        onPressed: effectiveOnPressed,
-        style: style,
-        child: child,
-      ),
-      AppButtonVariant.destructive => FilledButton(
+      ButtonVariant.primary => FilledButton(onPressed: effectiveOnPressed, style: style, child: child),
+      ButtonVariant.destructive => FilledButton(
         onPressed: effectiveOnPressed,
         style: style.merge(
           FilledButton.styleFrom(
@@ -79,20 +70,14 @@ class AppButton extends StatelessWidget {
         ),
         child: child,
       ),
-      AppButtonVariant.secondary => OutlinedButton(
-        onPressed: effectiveOnPressed,
-        style: style,
-        child: child,
-      ),
+      ButtonVariant.secondary => OutlinedButton(onPressed: effectiveOnPressed, style: style, child: child),
     };
 
     return Semantics(
       key: ValueKey<String>(automationId.value),
       identifier: automationId.value,
       label: label,
-      value: isLoading
-          ? 'loading'
-          : (effectiveOnPressed == null ? 'disabled' : 'idle'),
+      value: isLoading ? 'loading' : (effectiveOnPressed == null ? 'disabled' : 'idle'),
       button: true,
       enabled: effectiveOnPressed != null,
       onTap: effectiveOnPressed,
@@ -103,17 +88,15 @@ class AppButton extends StatelessWidget {
   }
 }
 
-@widgetbook.UseCase(name: 'Playground', type: AppButton)
-Widget appButtonPlayground(BuildContext context) => AppButton(
+@widgetbook.UseCase(name: 'Playground', type: Button)
+Widget appButtonPlayground(BuildContext context) => Button(
   automationId: const AutomationId('catalog.app-button'),
   label: context.knobs.string(label: 'Label', initialValue: 'Label'),
-  onPressed: context.knobs.boolean(label: 'Enabled', initialValue: true)
-      ? () {}
-      : null,
-  variant: context.knobs.object.dropdown<AppButtonVariant>(
+  onPressed: context.knobs.boolean(label: 'Enabled', initialValue: true) ? () {} : null,
+  variant: context.knobs.object.dropdown<ButtonVariant>(
     label: 'Variant',
-    options: AppButtonVariant.values,
-    initialOption: AppButtonVariant.primary,
+    options: ButtonVariant.values,
+    initialOption: ButtonVariant.primary,
   ),
   isLoading: context.knobs.boolean(label: 'Loading', initialValue: false),
   leading: context.knobs.boolean(label: 'Leading icon', initialValue: false)

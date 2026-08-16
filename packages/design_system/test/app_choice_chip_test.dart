@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,8 +7,8 @@ void main() {
     return MaterialApp(
       theme: theme,
       home: Scaffold(
-        body: AppChoiceChip(
-          automationId: const AutomationId('test.choice-chip'),
+        body: ds.ChoiceChip(
+          automationId: const ds.AutomationId('test.choice-chip'),
           label: 'Option',
           selected: selected,
           onSelected: onSelected,
@@ -20,7 +20,7 @@ void main() {
   testWidgets('selection stays caller-owned', (tester) async {
     bool? nextValue;
     await tester.pumpWidget(
-      buildSubject(theme: AppTheme.lightVariant(), selected: false, onSelected: (value) => nextValue = value),
+      buildSubject(theme: ds.AppTheme.lightVariant(), selected: false, onSelected: (value) => nextValue = value),
     );
 
     await tester.tap(find.byType(ChoiceChip));

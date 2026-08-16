@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/providers/app_locale_provider.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
@@ -17,8 +17,8 @@ class App extends ConsumerWidget {
       child: MaterialApp.router(
         locale: appLocale.locale,
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
+        theme: ds.AppTheme.light(),
+        darkTheme: ds.AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => AppOverlayHost(child: child ?? const SizedBox.shrink()),

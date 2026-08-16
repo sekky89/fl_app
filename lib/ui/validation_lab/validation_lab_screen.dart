@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/domain/validation/api_performance_probe.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
@@ -31,9 +31,9 @@ class ValidationLabScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l10n.validationLabDescription, style: Theme.of(context).textTheme.bodyLarge),
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               Text(l10n.validationLabDataSource, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.dataSource.value,
                 value: state.pendingDataSource.name,
@@ -50,7 +50,7 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               if (state.pendingDataSource == InventoryDataSource.mockApi) ...[
-                const SizedBox(height: AppSpacing.small),
+                const SizedBox(height: ds.AppSpacing.small),
                 Semantics(
                   identifier: ValidationLabAutomationIds.workflowApiBaseUrl.value,
                   textField: true,
@@ -63,9 +63,9 @@ class ValidationLabScreen extends ConsumerWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               Text(l10n.validationLabDataProfile, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.dataProfile.value,
                 value: state.pendingDataProfile.name,
@@ -82,11 +82,11 @@ class ValidationLabScreen extends ConsumerWidget {
                   },
                 ),
               ),
-              const SizedBox(height: AppSpacing.medium),
+              const SizedBox(height: ds.AppSpacing.medium),
               _ProfileSummary(profile: state.pendingDataProfile),
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               Text(l10n.validationLabSendOutcome, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.sendOutcome.value,
                 value: state.pendingSendOutcome.name,
@@ -124,18 +124,18 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               if (state.hasPendingChanges) ...[
-                const SizedBox(height: AppSpacing.medium),
+                const SizedBox(height: ds.AppSpacing.medium),
                 Semantics(
                   identifier: ValidationLabAutomationIds.pending.value,
                   liveRegion: true,
                   child: Text(l10n.validationLabPendingNotice),
                 ),
               ],
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               Text(l10n.validationLabFeedbackTitle, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Text(l10n.validationLabFeedbackDescription),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.feedbackFixture.value,
                 value: state.feedbackProbeFixture.name,
@@ -166,8 +166,8 @@ class ValidationLabScreen extends ConsumerWidget {
                         },
                 ),
               ),
-              const SizedBox(height: AppSpacing.medium),
-              AppButton(
+              const SizedBox(height: ds.AppSpacing.medium),
+              ds.Button(
                 automationId: ValidationLabAutomationIds.feedbackRun,
                 label: l10n.validationLabFeedbackRun,
                 onPressed: feedbackProbe.phase == FeedbackProbePhase.running
@@ -180,18 +180,18 @@ class ValidationLabScreen extends ConsumerWidget {
                         );
                       },
               ),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.feedbackStatus.value,
                 value: feedbackProbe.observableValue,
                 liveRegion: true,
                 child: Text(_feedbackProbeLabel(l10n, feedbackProbe.phase)),
               ),
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               Text(l10n.validationLabApiTitle, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Text(l10n.validationLabApiDescription),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.apiBaseUrl.value,
                 textField: true,
@@ -204,7 +204,7 @@ class ValidationLabScreen extends ConsumerWidget {
                   onChanged: ref.read(apiPerformanceProbeControllerProvider.notifier).setBaseUrl,
                 ),
               ),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.apiPayload.value,
                 value: apiProbe.payload.name,
@@ -235,7 +235,7 @@ class ValidationLabScreen extends ConsumerWidget {
                 ),
               ),
               Text(l10n.validationLabApiDelay),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.apiDelay.value,
                 value: apiProbe.delay.inMilliseconds.toString(),
@@ -256,15 +256,15 @@ class ValidationLabScreen extends ConsumerWidget {
                         },
                 ),
               ),
-              const SizedBox(height: AppSpacing.medium),
-              AppButton(
+              const SizedBox(height: ds.AppSpacing.medium),
+              ds.Button(
                 automationId: ValidationLabAutomationIds.apiRun,
                 label: l10n.validationLabApiRun,
                 onPressed: apiProbe.phase == ApiPerformanceProbePhase.running
                     ? null
                     : ref.read(apiPerformanceProbeControllerProvider.notifier).run,
               ),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Semantics(
                 identifier: ValidationLabAutomationIds.apiStatus.value,
                 value: apiProbe.observableValue,

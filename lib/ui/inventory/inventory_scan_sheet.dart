@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
@@ -80,7 +80,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
       container: true,
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
+          padding: const EdgeInsets.all(ds.AppSpacing.medium),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -89,7 +89,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.inventoryScanTitle, style: Theme.of(context).textTheme.headlineSmall)),
-                    AppIconButton(
+                    ds.IconButton(
                       automationId: InventoryAutomationIds.scanDismiss,
                       tooltip: l10n.cancel,
                       onPressed: _closing ? null : _close,
@@ -97,9 +97,9 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.small),
+                const SizedBox(height: ds.AppSpacing.small),
                 Text(l10n.inventoryScanFixtureDescription),
-                const SizedBox(height: AppSpacing.medium),
+                const SizedBox(height: ds.AppSpacing.medium),
                 Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxHeight: 280),
@@ -112,7 +112,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(AppRadii.large),
+                            borderRadius: BorderRadius.circular(ds.AppRadii.large),
                           ),
                           child: const Center(child: Icon(Icons.qr_code_scanner_rounded, size: 80)),
                         ),
@@ -120,19 +120,19 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
                     ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.medium),
+                const SizedBox(height: ds.AppSpacing.medium),
                 _RecognitionStatus(state: recognition),
-                const SizedBox(height: AppSpacing.medium),
-                AppButton(
+                const SizedBox(height: ds.AppSpacing.medium),
+                ds.Button(
                   automationId: InventoryAutomationIds.scanConfirm,
                   label: l10n.inventoryScanReplayFixture,
                   onPressed: _closing ? null : _replayNextFixtureEvent,
                 ),
-                const SizedBox(height: AppSpacing.small),
-                AppButton(
+                const SizedBox(height: ds.AppSpacing.small),
+                ds.Button(
                   automationId: InventoryAutomationIds.scanCancel,
                   label: l10n.inventoryScanClose,
-                  variant: AppButtonVariant.secondary,
+                  variant: ds.ButtonVariant.secondary,
                   onPressed: _closing ? null : _close,
                 ),
               ],

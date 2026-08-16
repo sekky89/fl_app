@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -21,7 +21,7 @@ class SplashScreen extends ConsumerWidget {
         container: true,
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.large),
+            padding: const EdgeInsets.all(ds.AppSpacing.large),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Column(
@@ -29,9 +29,9 @@ class SplashScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Icon(Icons.qr_code_scanner_rounded, size: 72, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: AppSpacing.medium),
+                  const SizedBox(height: ds.AppSpacing.medium),
                   Text('FieldFlow', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
-                  const SizedBox(height: AppSpacing.large),
+                  const SizedBox(height: ds.AppSpacing.large),
                   Semantics(
                     identifier: SplashAutomationIds.status.value,
                     value: _startupStatusLabel(l10n, state),
@@ -41,8 +41,8 @@ class SplashScreen extends ConsumerWidget {
                         : Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const AppLoadingIndicator(automationId: SplashAutomationIds.loading),
-                              const SizedBox(height: AppSpacing.medium),
+                              const ds.LoadingIndicator(automationId: SplashAutomationIds.loading),
+                              const SizedBox(height: ds.AppSpacing.medium),
                               Text(l10n.loadingSession, textAlign: TextAlign.center),
                             ],
                           ),
@@ -70,21 +70,21 @@ final class _StartupFailureContent extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppStateCard(
+        ds.StateCard(
           automationId: SplashAutomationIds.error,
           actionAutomationId: retryable ? SplashAutomationIds.retry : null,
-          variant: AppStateCardVariant.error,
+          variant: ds.StateCardVariant.error,
           title: retryable ? l10n.globalServiceUnavailableTitle : l10n.globalFatalInitializationTitle,
           message: retryable ? l10n.globalServiceUnavailableMessage : l10n.globalFatalInitializationMessage,
           actionLabel: retryable ? l10n.retry : null,
           onAction: retryable ? () => unawaited(ref.read(sessionControllerProvider.notifier).retryBootstrap()) : null,
         ),
         if (failure.canSignOut) ...[
-          const SizedBox(height: AppSpacing.medium),
-          AppButton(
+          const SizedBox(height: ds.AppSpacing.medium),
+          ds.Button(
             automationId: SplashAutomationIds.signOut,
             label: l10n.logout,
-            variant: AppButtonVariant.secondary,
+            variant: ds.ButtonVariant.secondary,
             onPressed: () => unawaited(ref.read(sessionControllerProvider.notifier).signOutAfterBootstrapFailure()),
           ),
         ],

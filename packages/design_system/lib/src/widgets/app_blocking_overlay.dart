@@ -10,8 +10,8 @@ import 'app_button.dart';
 ///
 /// Queueing, priorities, localization, and business decisions intentionally
 /// remain outside the design system.
-class AppBlockingOverlay extends StatelessWidget {
-  const AppBlockingOverlay({
+class BlockingOverlay extends StatelessWidget {
+  const BlockingOverlay({
     required this.automationId,
     required this.title,
     required this.message,
@@ -75,16 +75,16 @@ class AppBlockingOverlay extends StatelessWidget {
                             Text(message),
                             const SizedBox(height: AppSpacing.large),
                             if (secondaryActionLabel != null) ...[
-                              AppButton(
+                              Button(
                                 automationId: secondaryActionAutomationId!,
                                 label: secondaryActionLabel!,
                                 onPressed: onSecondaryAction,
-                                variant: AppButtonVariant.secondary,
+                                variant: ButtonVariant.secondary,
                                 expand: true,
                               ),
                               const SizedBox(height: AppSpacing.small),
                             ],
-                            AppButton(
+                            Button(
                               automationId: primaryActionAutomationId,
                               label: primaryActionLabel,
                               onPressed: onPrimaryAction,
@@ -105,10 +105,10 @@ class AppBlockingOverlay extends StatelessWidget {
   }
 }
 
-@widgetbook.UseCase(name: 'Actions', type: AppBlockingOverlay)
+@widgetbook.UseCase(name: 'Actions', type: BlockingOverlay)
 Widget appBlockingOverlayUseCase(BuildContext context) {
   final hasSecondaryAction = context.knobs.boolean(label: 'Secondary action', initialValue: true);
-  return AppBlockingOverlay(
+  return BlockingOverlay(
     automationId: const AutomationId('catalog.blocking-overlay'),
     title: context.knobs.string(label: 'Title', initialValue: 'Update required'),
     message: context.knobs.string(

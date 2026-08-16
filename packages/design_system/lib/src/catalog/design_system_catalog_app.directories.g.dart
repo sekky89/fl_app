@@ -209,81 +209,12 @@ final directories = <_widgetbook.WidgetbookNode>[
     name: 'widgets',
     children: [
       _widgetbook.WidgetbookComponent(
-        name: 'AppBlockingOverlay',
+        name: 'BlockingOverlay',
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Actions',
             builder: _design_system_src_widgets_app_blocking_overlay
                 .appBlockingOverlayUseCase,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppButton',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Playground',
-            builder: _design_system_src_widgets_app_button.appButtonPlayground,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppChoiceChip',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Single selection',
-            builder:
-                _design_system_src_widgets_app_choice_chip.appChoiceChipUseCase,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppConfirmDialog',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Destructive confirmation',
-            builder: _design_system_src_widgets_app_confirm_dialog
-                .appConfirmDialogUseCase,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppIconButton',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Playground',
-            builder: _design_system_src_widgets_app_icon_button
-                .appIconButtonPlayground,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppLoadingIndicator',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Progress',
-            builder: _design_system_src_widgets_app_loading_indicator
-                .appLoadingIndicatorUseCase,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppProgressIndicator',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Progress',
-            builder: _design_system_src_widgets_app_progress_indicator
-                .appProgressIndicatorUseCase,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'AppStateCard',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Empty or error',
-            builder:
-                _design_system_src_widgets_app_state_card.appStateCardUseCase,
           ),
         ],
       ),
@@ -298,12 +229,81 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'Button',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Playground',
+            builder: _design_system_src_widgets_app_button.appButtonPlayground,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ChoiceChip',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Single selection',
+            builder:
+                _design_system_src_widgets_app_choice_chip.appChoiceChipUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ConfirmDialog',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Destructive confirmation',
+            builder: _design_system_src_widgets_app_confirm_dialog
+                .appConfirmDialogUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'IconButton',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Playground',
+            builder: _design_system_src_widgets_app_icon_button
+                .appIconButtonPlayground,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LoadingIndicator',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Progress',
+            builder: _design_system_src_widgets_app_loading_indicator
+                .appLoadingIndicatorUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ProgressIndicator',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Progress',
+            builder: _design_system_src_widgets_app_progress_indicator
+                .appProgressIndicatorUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'SnackbarCatalogLauncher',
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Live region message',
             builder: _design_system_src_widgets_app_feedback_surfaces
                 .snackbarUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'StateCard',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Empty or error',
+            builder:
+                _design_system_src_widgets_app_state_card.appStateCardUseCase,
           ),
         ],
       ),

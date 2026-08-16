@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -76,9 +76,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
   }
 
   Future<void> _resetStorageAndStartSync(String userId) async {
-    final recovered = await ref
-        .read(outboxStorageRecoveryControllerProvider.notifier)
-        .resetAfterDataLossConfirmation();
+    final recovered = await ref.read(outboxStorageRecoveryControllerProvider.notifier).resetAfterDataLossConfirmation();
     if (!mounted || !recovered) return;
     await _startSyncAndRecheckStorage(userId, restartAfterRecovery: true);
   }
@@ -105,7 +103,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     if (!context.mounted) return;
     final state = ref.read(provider);
     if (state is OutboxSessionSyncFailed) {
-      showAppSnackbar(
+      ds.showSnackbar(
         context: context,
         automationId: FeedbackAutomationIds.error,
         message: AppLocalizations.of(context).logoutQueueError,
@@ -118,7 +116,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     }
 
     final l10n = AppLocalizations.of(context);
-    final confirmed = await showAppConfirmDialog(
+    final confirmed = await ds.showConfirmDialog(
       context: context,
       automationId: FeedbackAutomationIds.dialog,
       cancelAutomationId: FeedbackAutomationIds.dialogCancel,
@@ -135,7 +133,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     if (discarded) {
       ref.read(sessionControllerProvider.notifier).logout();
     } else {
-      showAppSnackbar(
+      ds.showSnackbar(
         context: context,
         automationId: FeedbackAutomationIds.error,
         message: AppLocalizations.of(context).logoutQueueError,

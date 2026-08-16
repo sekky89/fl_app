@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:design_system/widgetbook.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -59,13 +59,13 @@ void main() {
     expect(
       _components(designSystemCatalogDirectories).toSet(),
       containsAll(<String>{
-        'AppBlockingOverlay',
-        'AppButton',
-        'AppConfirmDialog',
-        'AppIconButton',
-        'AppProgressIndicator',
-        'AppLoadingIndicator',
-        'AppStateCard',
+        'BlockingOverlay',
+        'Button',
+        'ConfirmDialog',
+        'IconButton',
+        'ProgressIndicator',
+        'LoadingIndicator',
+        'StateCard',
         'BottomSheetCatalogLauncher',
         'ColorPaletteCatalogSpecimen',
         for (final materialCase in materialCases) materialCase.component,
@@ -109,7 +109,7 @@ void main() {
               useCase: useCase,
               locale: locale,
               textScaler: const TextScaler.linear(3),
-              theme: brightness == Brightness.light ? AppTheme.light() : AppTheme.dark(),
+              theme: brightness == Brightness.light ? ds.AppTheme.light() : ds.AppTheme.dark(),
             ),
           );
 
@@ -143,12 +143,12 @@ void main() {
       'List and search',
     ]);
 
-    for (final theme in [AppTheme.light(), AppTheme.dark(), AppTheme.lightVariant()]) {
+    for (final theme in [ds.AppTheme.light(), ds.AppTheme.dark(), ds.AppTheme.lightVariant()]) {
       await tester.pumpWidget(_UseCaseHost(useCase: useCase, theme: theme));
       await tester.pump();
 
       expect(find.byType(Card), findsNothing);
-      expect(find.byType(AppListTile), findsNWidgets(3));
+      expect(find.byType(ds.ListTile), findsNWidgets(3));
       expect(tester.takeException(), isNull);
     }
   });
@@ -161,7 +161,7 @@ void main() {
       'List, tabs and search',
     ]);
 
-    await tester.pumpWidget(_UseCaseHost(useCase: useCase, theme: AppTheme.lightVariant()));
+    await tester.pumpWidget(_UseCaseHost(useCase: useCase, theme: ds.AppTheme.lightVariant()));
     await tester.pump();
 
     expect(find.byType(FloatingActionButton), findsNothing);
@@ -191,18 +191,18 @@ void main() {
       0.2,
     );
     expect(find.descendant(of: firstProgress, matching: find.text('20%')), findsOneWidget);
-    final listTiles = tester.widgetList<AppListTile>(find.byType(AppListTile)).take(3).toList();
+    final listTiles = tester.widgetList<ds.ListTile>(find.byType(ds.ListTile)).take(3).toList();
     expect(listTiles, hasLength(3));
     expect(listTiles[0].subtitle, isNull);
     expect(listTiles[1].subtitle, isA<Text>());
     expect((listTiles[2].subtitle! as Text).data, contains('\n'));
     for (var index = 0; index < 3; index += 1) {
-      final tile = find.widgetWithText(AppListTile, 'Item ${index + 1}');
+      final tile = find.widgetWithText(ds.ListTile, 'Item ${index + 1}');
       final tileRect = tester.getRect(tile);
       final titleRect = tester.getRect(find.text('Item ${index + 1}'));
       final content = find.descendant(of: tile, matching: find.byType(Row));
       final contentRect = tester.getRect(content);
-      final leading = find.descendant(of: tile, matching: find.byType(AppProgressIndicator));
+      final leading = find.descendant(of: tile, matching: find.byType(ds.ProgressIndicator));
       final trailing = find.descendant(of: tile, matching: find.byIcon(Icons.chevron_right));
       expect(contentRect.top - tileRect.top, closeTo(16, 0.1));
       expect(tileRect.bottom - contentRect.bottom, closeTo(16, 0.1));
@@ -433,7 +433,7 @@ class _UseCaseHostState extends State<_UseCaseHost> {
       locale: widget.locale,
       supportedLocales: const [Locale('en'), Locale('ja')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: widget.theme ?? AppTheme.light(),
+      theme: widget.theme ?? ds.AppTheme.light(),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(textScaler: widget.textScaler),
         child: child!,
@@ -441,7 +441,7 @@ class _UseCaseHostState extends State<_UseCaseHost> {
       home: Scaffold(
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.medium),
+            padding: const EdgeInsets.all(ds.AppSpacing.medium),
             child: Builder(builder: widget.useCase.builder),
           ),
         ),

@@ -288,7 +288,7 @@ Widgetは最初から共通化せず、最も狭い利用範囲で所有する�
 ### Dialog／BottomSheet／Loadingの階層
 
 - 表示フィードバックは、`design_system` のUI primitive、アプリ共通の `ui/core`、feature固有UIの3階層に分ける。
-- `design_system` は `AppDialog`、`AppConfirmDialog`、`AppErrorDialog`、`AppBottomSheet`、`AppLoadingIndicator`、`AppBlockingOverlay`、`AppSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
+- `design_system` は `ConfirmDialog`、`LoadingIndicator`、`BlockingOverlay`、`showBottomSheet`、`showSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
 - `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Page loading、エラー領域、Semantics等の画面共通動作を担う `AppPageFrame` を提供する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
 - feature固有のDialog／BottomSheet／Snackbarは、ViewModelが型付きの `UiEffect` を一度限りの副作用として公開し、Page scopeのView／`AppPageFrame`が`ref.listen`で受け取って表示する。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
 - Loadingはcomponent、page、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。

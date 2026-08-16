@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -37,27 +37,27 @@ class MenuScreen extends ConsumerWidget {
         title: Text(l10n.menuTitle),
         actions: [
           if (kDebugMode)
-            AppIconButton(
+            ds.IconButton(
               automationId: MenuAutomationIds.validationLab,
               tooltip: l10n.validationLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.validationLab),
               icon: const Icon(Icons.science_outlined),
             ),
           if (kDebugMode)
-            AppIconButton(
+            ds.IconButton(
               automationId: MenuAutomationIds.outboxLab,
               tooltip: l10n.outboxLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.outboxLab),
               icon: const Icon(Icons.outbox_outlined),
             ),
           if (kDebugMode)
-            AppIconButton(
+            ds.IconButton(
               automationId: MenuAutomationIds.largeListLab,
               tooltip: l10n.largeListLabTitle,
               onPressed: () => onOpenDebugRoute(DebugNavigationTarget.largeListLab),
               icon: const Icon(Icons.view_list_outlined),
             ),
-          AppIconButton(
+          ds.IconButton(
             automationId: MenuAutomationIds.logout,
             tooltip: l10n.logout,
             onPressed: () => unawaited(onLogoutRequested(context)),
@@ -76,9 +76,9 @@ class MenuScreen extends ConsumerWidget {
                 l10n.menuGreeting(configuration.currentUser.displayName),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              const SizedBox(height: AppSpacing.xSmall),
+              const SizedBox(height: ds.AppSpacing.xSmall),
               Text(l10n.menuDescription, style: Theme.of(context).textTheme.bodyLarge),
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final useIntrinsicList = constraints.maxWidth < 400 || MediaQuery.textScalerOf(context).scale(1) >= 2;
@@ -91,7 +91,7 @@ class MenuScreen extends ConsumerWidget {
                             createFlowInstanceId: createFlowInstanceId,
                             onOpenRoute: onOpenRoute,
                           ),
-                          const SizedBox(height: AppSpacing.medium),
+                          const SizedBox(height: ds.AppSpacing.medium),
                         ],
                       ],
                     );
@@ -103,8 +103,8 @@ class MenuScreen extends ConsumerWidget {
                     itemCount: workflows.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: columns,
-                      crossAxisSpacing: AppSpacing.medium,
-                      mainAxisSpacing: AppSpacing.medium,
+                      crossAxisSpacing: ds.AppSpacing.medium,
+                      mainAxisSpacing: ds.AppSpacing.medium,
                       mainAxisExtent: 200,
                     ),
                     itemBuilder: (context, index) => _WorkflowCard(
@@ -152,14 +152,14 @@ class _WorkflowCard extends StatelessWidget {
         child: InkWell(
           onTap: openWorkflow,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.medium),
+            padding: const EdgeInsets.all(ds.AppSpacing.medium),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(Icons.inventory_2_outlined, color: Theme.of(context).colorScheme.primary, size: 32),
-                const SizedBox(height: AppSpacing.large),
+                const SizedBox(height: ds.AppSpacing.large),
                 Text(label, style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: AppSpacing.xSmall),
+                const SizedBox(height: ds.AppSpacing.xSmall),
                 Row(
                   children: [
                     Expanded(
@@ -169,7 +169,7 @@ class _WorkflowCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.small),
+                    const SizedBox(width: ds.AppSpacing.small),
                     const Icon(Icons.arrow_forward),
                   ],
                 ),

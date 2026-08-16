@@ -29,7 +29,9 @@ linter:
     use_key_in_widget_constructors: true
 
 plugins:
-  riverpod_lint: ^3.1.4
+  # Analyzer plugins resolve outside pubspec.lock. Keep this aligned with the
+  # analyzer 12 / Riverpod 3.3 dependency generation used by this workspace.
+  riverpod_lint: 3.1.4
 
 formatter:
   page_width: 120

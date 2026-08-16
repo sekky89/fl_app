@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -74,16 +74,16 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
         CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
+              padding: const EdgeInsets.fromLTRB(ds.AppSpacing.medium, ds.AppSpacing.medium, ds.AppSpacing.medium, 0),
               sliver: SliverToBoxAdapter(
                 child: Text(l10n.inventorySelectShelfDescription, style: Theme.of(context).textTheme.bodyLarge),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.all(AppSpacing.medium),
+              padding: const EdgeInsets.all(ds.AppSpacing.medium),
               sliver: SliverList.separated(
                 itemCount: state.shelves.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
+                separatorBuilder: (_, _) => const SizedBox(height: ds.AppSpacing.small),
                 itemBuilder: (context, index) {
                   final shelf = state.shelves[index];
                   void selectShelf() => _selectShelf(shelf.id);

@@ -8,7 +8,7 @@ import '../foundations/app_tokens.dart';
 import '../automation/automation_id.dart';
 import 'app_button.dart';
 
-void showAppSnackbar({required BuildContext context, required AutomationId automationId, required String message}) {
+void showSnackbar({required BuildContext context, required AutomationId automationId, required String message}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Semantics(
@@ -21,7 +21,7 @@ void showAppSnackbar({required BuildContext context, required AutomationId autom
   );
 }
 
-Future<T?> showAppBottomSheet<T>({
+Future<T?> showBottomSheet<T>({
   required BuildContext context,
   required AutomationId automationId,
   required WidgetBuilder builder,
@@ -54,11 +54,11 @@ class SnackbarCatalogLauncher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _FeedbackLauncherSurface(
-    child: AppButton(
+    child: Button(
       automationId: const AutomationId('catalog.snackbar.launcher'),
       label: launcherLabel,
       onPressed: () =>
-          showAppSnackbar(context: context, automationId: const AutomationId('catalog.snackbar'), message: message),
+          showSnackbar(context: context, automationId: const AutomationId('catalog.snackbar'), message: message),
     ),
   );
 }
@@ -88,11 +88,11 @@ class BottomSheetCatalogLauncher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _FeedbackLauncherSurface(
-    child: AppButton(
+    child: Button(
       automationId: const AutomationId('catalog.sheet.launcher'),
       label: launcherLabel,
       onPressed: () => unawaited(
-        showAppBottomSheet<void>(
+        showBottomSheet<void>(
           context: context,
           automationId: const AutomationId('catalog.sheet'),
           builder: (context) => Padding(

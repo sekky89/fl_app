@@ -6,11 +6,11 @@ import '../foundations/app_tokens.dart';
 import '../automation/automation_id.dart';
 import 'app_button.dart';
 
-enum AppStateCardVariant { empty, error }
+enum StateCardVariant { empty, error }
 
 /// A non-blocking empty or error state suitable for lists and content areas.
-class AppStateCard extends StatelessWidget {
-  const AppStateCard({
+class StateCard extends StatelessWidget {
+  const StateCard({
     required this.automationId,
     required this.variant,
     required this.title,
@@ -30,7 +30,7 @@ class AppStateCard extends StatelessWidget {
        );
 
   final AutomationId automationId;
-  final AppStateCardVariant variant;
+  final StateCardVariant variant;
   final String title;
   final String? message;
   final String? actionLabel;
@@ -41,7 +41,7 @@ class AppStateCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isError = variant == AppStateCardVariant.error;
+    final isError = variant == StateCardVariant.error;
     final foreground = isError ? colorScheme.onErrorContainer : colorScheme.onSurfaceVariant;
     final background = isError ? colorScheme.errorContainer : colorScheme.surfaceContainerHighest;
     final effectiveIcon = icon ?? (isError ? Icons.error_outline : Icons.inbox_outlined);
@@ -76,11 +76,11 @@ class AppStateCard extends StatelessWidget {
               ],
               if (actionLabel != null) ...[
                 const SizedBox(height: AppSpacing.medium),
-                AppButton(
+                Button(
                   automationId: actionAutomationId!,
                   label: actionLabel!,
                   onPressed: onAction,
-                  variant: AppButtonVariant.secondary,
+                  variant: ButtonVariant.secondary,
                 ),
               ],
             ],
@@ -91,15 +91,15 @@ class AppStateCard extends StatelessWidget {
   }
 }
 
-@widgetbook.UseCase(name: 'Empty or error', type: AppStateCard)
+@widgetbook.UseCase(name: 'Empty or error', type: StateCard)
 Widget appStateCardUseCase(BuildContext context) {
   final hasAction = context.knobs.boolean(label: 'Action', initialValue: true);
-  return AppStateCard(
+  return StateCard(
     automationId: const AutomationId('catalog.state-card'),
-    variant: context.knobs.object.dropdown<AppStateCardVariant>(
+    variant: context.knobs.object.dropdown<StateCardVariant>(
       label: 'Variant',
-      options: AppStateCardVariant.values,
-      initialOption: AppStateCardVariant.empty,
+      options: StateCardVariant.values,
+      initialOption: StateCardVariant.empty,
     ),
     title: context.knobs.string(label: 'Title', initialValue: 'No items yet'),
     message: context.knobs.stringOrNull(label: 'Message', initialValue: 'Items will appear here after they are added.'),

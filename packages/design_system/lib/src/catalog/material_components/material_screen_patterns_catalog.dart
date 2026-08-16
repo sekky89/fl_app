@@ -5,8 +5,8 @@ import '../../automation/automation_id.dart';
 import '../../foundations/app_layout_theme.dart';
 import '../../foundations/app_tokens.dart';
 import '../../widgets/app_bar_title.dart';
-import '../../widgets/app_list_tile.dart';
-import '../../widgets/app_progress_indicator.dart';
+import '../../widgets/app_list_tile.dart' as ds;
+import '../../widgets/app_progress_indicator.dart' as ds;
 
 abstract final class MaterialScreenPatternsCatalog {}
 
@@ -95,7 +95,7 @@ class _ListAndSearchScreenState extends State<_ListAndSearchScreen> {
             Icons.inventory_2_outlined,
             Icons.folder_outlined,
           ].indexed)
-            AppListTile(
+            ds.ListTile(
               key: index == 2 ? const ValueKey<String>('material.patterns.list.end') : null,
               leading: Icon(icon),
               title: Text(text('Item ${index + 1}', '項目 ${index + 1}')),
@@ -238,9 +238,9 @@ class _TabbedListAndSearchScreenState extends State<_TabbedListAndSearchScreen> 
                   padding: EdgeInsets.only(bottom: actionPanelInset + AppSpacing.medium),
                   sliver: SliverList.builder(
                     itemCount: 200,
-                    itemBuilder: (context, index) => AppListTile(
+                    itemBuilder: (context, index) => ds.ListTile(
                       key: index == 199 ? const ValueKey<String>('material.patterns.tabbed-list.end') : null,
-                      leading: AppProgressIndicator(
+                      leading: ds.ProgressIndicator(
                         automationId: AutomationId('material.patterns.tabbed-list.progress.$index'),
                         percent: (index * 17 + 20) % 101,
                         semanticsLabel: text('Progress', '進捗'),

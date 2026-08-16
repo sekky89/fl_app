@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -41,7 +41,7 @@ class _AppOverlayHostState extends ConsumerState<AppOverlayHost> with WidgetsBin
       children: [
         widget.child,
         if (effect != null)
-          AppBlockingOverlay(
+          ds.BlockingOverlay(
             automationId: OverlayAutomationIds.global,
             primaryActionAutomationId: OverlayAutomationIds.primary,
             title: _title(AppLocalizations.of(context), effect.kind),

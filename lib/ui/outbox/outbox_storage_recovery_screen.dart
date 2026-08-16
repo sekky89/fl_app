@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
@@ -32,7 +32,7 @@ class OutboxStorageRecoveryScreen extends StatelessWidget {
           child: ResponsiveContent(
             child: isBusy
                 ? Center(
-                    child: AppLoadingIndicator(
+                    child: ds.LoadingIndicator(
                       automationId: OutboxStorageRecoveryAutomationIds.loading,
                       semanticsLabel: state.phase == OutboxStorageRecoveryPhase.resetting
                           ? l10n.outboxRecoveryResetting
@@ -81,9 +81,9 @@ class _RecoveryActions extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppStateCard(
+          ds.StateCard(
             automationId: OutboxStorageRecoveryAutomationIds.error,
-            variant: AppStateCardVariant.error,
+            variant: ds.StateCardVariant.error,
             title: title,
             message: message,
             actionLabel: l10n.retry,
@@ -91,12 +91,12 @@ class _RecoveryActions extends StatelessWidget {
             onAction: onRetry,
           ),
           if (canReset) ...[
-            const SizedBox(height: AppSpacing.medium),
-            AppButton(
+            const SizedBox(height: ds.AppSpacing.medium),
+            ds.Button(
               automationId: OutboxStorageRecoveryAutomationIds.reset,
               label: l10n.outboxRecoveryReset,
               onPressed: () => _confirmReset(context),
-              variant: AppButtonVariant.destructive,
+              variant: ds.ButtonVariant.destructive,
               expand: true,
             ),
           ],
@@ -107,7 +107,7 @@ class _RecoveryActions extends StatelessWidget {
 
   Future<void> _confirmReset(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await showAppConfirmDialog(
+    final confirmed = await ds.showConfirmDialog(
       context: context,
       automationId: OutboxStorageRecoveryAutomationIds.resetDialog,
       cancelAutomationId: OutboxStorageRecoveryAutomationIds.resetCancel,

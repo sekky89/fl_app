@@ -388,16 +388,27 @@ class ArchitectureValidatorTest(unittest.TestCase):
         self.assertEqual(len(errors), 3)
         self.assertTrue(any("ENABLE_HTTP_MEASUREMENT" in error for error in errors))
 
+    def test_allows_design_system_icon_button(self) -> None:
+        self._write(
+            "ui/inventory/widgets/page.dart",
+            "ds.IconButton(onPressed: null, icon: icon);\n",
+        )
+
+        errors = validator.validate_ui_primitives(self.app_lib)
+
+        self.assertEqual(errors, [])
+
     def test_rejects_raw_operation_and_feedback_primitives(self) -> None:
         self._write(
             "ui/inventory/widgets/page.dart",
-            "IconButton(onPressed: null, icon: icon);\nshowDialog<bool>(context: context, builder: builder);\n",
+            "IconButton(onPressed: null, icon: icon);\n"
+            "showDialog<bool>(context: context, builder: builder);\n",
         )
 
         errors = validator.validate_ui_primitives(self.app_lib)
 
         self.assertEqual(len(errors), 2)
-        self.assertTrue(any("AppIconButton" in error for error in errors))
+        self.assertTrue(any("ds.IconButton" in error for error in errors))
         self.assertTrue(any("typed UiEffect" in error for error in errors))
 
     def test_rejects_direct_ui_navigation(self) -> None:

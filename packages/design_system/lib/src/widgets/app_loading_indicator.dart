@@ -5,8 +5,8 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 import '../automation/automation_id.dart';
 
 /// A consistently sized progress indicator with an automation identifier.
-class AppLoadingIndicator extends StatelessWidget {
-  const AppLoadingIndicator({
+class LoadingIndicator extends StatelessWidget {
+  const LoadingIndicator({
     required this.automationId,
     this.semanticsLabel,
     this.size = 24,
@@ -34,8 +34,8 @@ class AppLoadingIndicator extends StatelessWidget {
   }
 }
 
-@widgetbook.UseCase(name: 'Progress', type: AppLoadingIndicator)
-Widget appLoadingIndicatorUseCase(BuildContext context) => AppLoadingIndicator(
+@widgetbook.UseCase(name: 'Progress', type: LoadingIndicator)
+Widget appLoadingIndicatorUseCase(BuildContext context) => LoadingIndicator(
   automationId: const AutomationId('catalog.loading-indicator'),
   semanticsLabel: context.knobs.stringOrNull(label: 'Semantics label', initialValue: 'Loading'),
   size: context.knobs.double.slider(label: 'Size', initialValue: 24, min: 12, max: 96, divisions: 14),

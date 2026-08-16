@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide ChoiceChip;
+import 'package:flutter/material.dart' as material show ChoiceChip;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_choice_chip_theme.dart';
 import '../automation/automation_id.dart';
 
 /// A compact single-selection control backed by Material [ChoiceChip].
-class AppChoiceChip extends StatelessWidget {
-  const AppChoiceChip({
+class ChoiceChip extends StatelessWidget {
+  const ChoiceChip({
     required this.automationId,
     required this.label,
     required this.selected,
@@ -23,12 +24,11 @@ class AppChoiceChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appTheme = theme.extension<AppChoiceChipThemeData>();
-    final baseLabelStyle =
-        theme.chipTheme.labelStyle ?? theme.textTheme.labelMedium;
+    final baseLabelStyle = theme.chipTheme.labelStyle ?? theme.textTheme.labelMedium;
 
     return Semantics(
       identifier: automationId.value,
-      child: ChoiceChip(
+      child: material.ChoiceChip(
         label: Text(label),
         selected: selected,
         onSelected: onSelected,
@@ -67,20 +67,17 @@ class AppChoiceChip extends StatelessWidget {
   }
 }
 
-@widgetbook.UseCase(name: 'Single selection', type: AppChoiceChip)
-Widget appChoiceChipUseCase(BuildContext context) =>
-    const _AppChoiceChipCatalogSpecimen();
+@widgetbook.UseCase(name: 'Single selection', type: ChoiceChip)
+Widget appChoiceChipUseCase(BuildContext context) => const _AppChoiceChipCatalogSpecimen();
 
 class _AppChoiceChipCatalogSpecimen extends StatefulWidget {
   const _AppChoiceChipCatalogSpecimen();
 
   @override
-  State<_AppChoiceChipCatalogSpecimen> createState() =>
-      _AppChoiceChipCatalogSpecimenState();
+  State<_AppChoiceChipCatalogSpecimen> createState() => _AppChoiceChipCatalogSpecimenState();
 }
 
-class _AppChoiceChipCatalogSpecimenState
-    extends State<_AppChoiceChipCatalogSpecimen> {
+class _AppChoiceChipCatalogSpecimenState extends State<_AppChoiceChipCatalogSpecimen> {
   var _selectedIndex = 0;
 
   @override
@@ -89,7 +86,7 @@ class _AppChoiceChipCatalogSpecimenState
       spacing: 8,
       children: [
         for (var index = 0; index < 3; index++)
-          AppChoiceChip(
+          ChoiceChip(
             automationId: AutomationId('catalog.app-choice-chip.$index'),
             label: ['Option A', 'Option B', 'Option C'][index],
             selected: _selectedIndex == index,

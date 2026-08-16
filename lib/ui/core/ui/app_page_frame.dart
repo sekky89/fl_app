@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +16,7 @@ final class AppPageLoading extends AppPageBodyState {
   const AppPageLoading({required this.automationId, this.semanticsLabel});
 
   final String? semanticsLabel;
-  final AutomationId automationId;
+  final ds.AutomationId automationId;
 }
 
 final class AppPageFailure extends AppPageBodyState {
@@ -32,7 +32,7 @@ final class AppPageFailure extends AppPageBodyState {
   final String? message;
   final String retryLabel;
   final VoidCallback onRetry;
-  final AutomationId automationId;
+  final ds.AutomationId automationId;
 }
 
 /// App-specific page behavior composed from provider-free design primitives.
@@ -49,7 +49,7 @@ class AppPageFrame extends StatelessWidget {
     super.key,
   });
 
-  final AutomationId automationId;
+  final ds.AutomationId automationId;
   final Widget title;
   final AppPageBodyState state;
   final List<Widget> actions;
@@ -76,7 +76,7 @@ class AppPageFrame extends StatelessWidget {
             child: switch (state) {
               AppPageReady(:final child) => child,
               AppPageLoading(:final semanticsLabel, automationId: final loadingAutomationId) => Center(
-                child: AppLoadingIndicator(automationId: loadingAutomationId, semanticsLabel: semanticsLabel),
+                child: ds.LoadingIndicator(automationId: loadingAutomationId, semanticsLabel: semanticsLabel),
               ),
               AppPageFailure(
                 :final title,
@@ -87,10 +87,10 @@ class AppPageFrame extends StatelessWidget {
               ) =>
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.medium),
-                    child: AppStateCard(
+                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
+                    child: ds.StateCard(
                       automationId: failureAutomationId,
-                      variant: AppStateCardVariant.error,
+                      variant: ds.StateCardVariant.error,
                       title: title,
                       message: message,
                       actionLabel: retryLabel,

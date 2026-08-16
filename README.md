@@ -44,7 +44,7 @@ Auth0について静的に検証するのは、fnox上のdomain/client ID宣言�
 
 ## Marionette／Patrol MCP
 
-Debug buildでは`MarionetteBinding`を初期化し、design systemの`AppButton`を操作対象として登録します。Release buildは通常のFlutter bindingを使用します。Patrol／integration testのentrypointは専用bindingを使用し、Marionette bindingと同じprocessで併用しません。
+Debug buildでは`MarionetteBinding`を初期化し、design systemの`ds.Button`を操作対象として登録します。Release buildは通常のFlutter bindingを使用します。Patrol／integration testのentrypointは専用bindingを使用し、Marionette bindingと同じprocessで併用しません。
 
 MCP serverはアプリやリポジトリで管理する依存ではありません。各開発者が利用するAI toolへglobalに導入・登録します。
 

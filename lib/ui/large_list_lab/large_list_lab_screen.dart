@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/ui/large_list_lab/view_models/large_list_lab_view_model.dart';
@@ -45,12 +45,12 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.medium),
+              padding: const EdgeInsets.all(ds.AppSpacing.medium),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(l10n.largeListLabDescription),
-                  const SizedBox(height: AppSpacing.medium),
+                  const SizedBox(height: ds.AppSpacing.medium),
                   SegmentedButton<int>(
                     segments: [
                       for (final count in LargeListLabViewModel.supportedRecordCounts)
@@ -62,11 +62,11 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
                         : (selection) =>
                               ref.read(largeListLabViewModelProvider.notifier).selectRecordCount(selection.single),
                   ),
-                  const SizedBox(height: AppSpacing.small),
+                  const SizedBox(height: ds.AppSpacing.small),
                   Row(
                     children: [
                       Expanded(
-                        child: AppButton(
+                        child: ds.Button(
                           automationId: LargeListLabAutomationIds.load,
                           label: l10n.largeListLabLoad,
                           onPressed: state.phase == LargeListLoadPhase.loading
@@ -74,18 +74,18 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
                               : () => unawaited(ref.read(largeListLabViewModelProvider.notifier).loadSelected()),
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.small),
+                      const SizedBox(width: ds.AppSpacing.small),
                       Expanded(
-                        child: AppButton(
+                        child: ds.Button(
                           automationId: LargeListLabAutomationIds.jumpToEnd,
                           label: l10n.largeListLabJumpToEnd,
-                          variant: AppButtonVariant.secondary,
+                          variant: ds.ButtonVariant.secondary,
                           onPressed: state.phase == LargeListLoadPhase.ready ? _jumpToEnd : null,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: AppSpacing.small),
+                  const SizedBox(height: ds.AppSpacing.small),
                   Semantics(
                     identifier: LargeListLabAutomationIds.status.value,
                     value: _phaseLabel(l10n, state.phase),
@@ -115,7 +115,7 @@ class _LargeListLabScreenState extends ConsumerState<LargeListLabScreen> {
 
   Widget _buildList(LargeListLabState state) {
     if (state.phase == LargeListLoadPhase.loading) {
-      return const Center(child: AppLoadingIndicator(automationId: LargeListLabAutomationIds.loading));
+      return const Center(child: ds.LoadingIndicator(automationId: LargeListLabAutomationIds.loading));
     }
     if (state.phase != LargeListLoadPhase.ready) return const SizedBox.shrink();
     return CustomScrollView(

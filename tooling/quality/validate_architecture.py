@@ -52,13 +52,13 @@ CATALOG_ALLOWED_DEV_DEPENDENCIES = {
     "widgetbook_generator",
 }
 RAW_UI_PRIMITIVES = {
-    r"(?<![A-Za-z0-9_])FilledButton\(": "AppButton",
-    r"(?<![A-Za-z0-9_])IconButton\(": "AppIconButton",
-    r"(?<![A-Za-z0-9_])OutlinedButton\(": "AppButton",
-    r"(?<![A-Za-z0-9_])TextButton\(": "AppButton",
-    r"(?<![A-Za-z0-9_])showDialog<": "showAppConfirmDialog or a typed UiEffect handler",
-    r"(?<![A-Za-z0-9_])showModalBottomSheet<": "the design-system bottom-sheet primitive or a typed UiEffect handler",
-    r"ScaffoldMessenger\.of\(": "the design-system snackbar primitive or a typed UiEffect handler",
+    r"(?<![A-Za-z0-9_])FilledButton\(": "ds.Button",
+    r"(?<![A-Za-z0-9_])(?<!ds\.)IconButton\(": "ds.IconButton",
+    r"(?<![A-Za-z0-9_])OutlinedButton\(": "ds.Button",
+    r"(?<![A-Za-z0-9_])TextButton\(": "ds.Button",
+    r"(?<![A-Za-z0-9_])showDialog<": "ds.showConfirmDialog or a typed UiEffect handler",
+    r"(?<![A-Za-z0-9_])showModalBottomSheet<": "ds.showBottomSheet or a typed UiEffect handler",
+    r"ScaffoldMessenger\.of\(": "ds.showSnackbar or a typed UiEffect handler",
     r"\bcontext\.(?:go|goNamed|push|pushNamed|pop)\(": "a typed NavigationIntent handled by routing/navigation_intent_executor.dart",
     r"\bGoRouter\.of\(": "a typed NavigationIntent handled by routing/navigation_intent_executor.dart",
 }

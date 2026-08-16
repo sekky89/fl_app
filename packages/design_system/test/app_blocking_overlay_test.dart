@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,7 +11,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: AppBlockingOverlay(
+          body: ds.BlockingOverlay(
             automationId: TestAutomationIds.overlay,
             primaryActionAutomationId: TestAutomationIds.overlayPrimary,
             title: 'Update required',

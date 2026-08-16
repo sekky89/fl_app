@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
@@ -79,7 +79,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
         canPop: !summary.isDirty,
         onPopInvokedWithResult: (didPop, _) async {
           if (didPop) return;
-          final discard = await showAppConfirmDialog(
+          final discard = await ds.showConfirmDialog(
             context: context,
             automationId: FeedbackAutomationIds.dialog,
             cancelAutomationId: FeedbackAutomationIds.dialogCancel,
@@ -100,8 +100,8 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
           bottomNavigationBar: summary.phase == InventoryPhase.counting
               ? SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.medium),
-                    child: AppButton(
+                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
+                    child: ds.Button(
                       automationId: InventoryAutomationIds.reviewSubmit,
                       label: l10n.inventoryReviewAction,
                       expand: true,
@@ -120,9 +120,9 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                       slivers: [
                         SliverPadding(
                           padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.medium,
-                            AppSpacing.medium,
-                            AppSpacing.medium,
+                            ds.AppSpacing.medium,
+                            ds.AppSpacing.medium,
+                            ds.AppSpacing.medium,
                             0,
                           ),
                           sliver: SliverToBoxAdapter(
@@ -130,15 +130,15 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(l10n.inventoryCountingDescription, style: Theme.of(context).textTheme.bodyLarge),
-                                const SizedBox(height: AppSpacing.medium),
-                                AppButton(
+                                const SizedBox(height: ds.AppSpacing.medium),
+                                ds.Button(
                                   automationId: InventoryAutomationIds.scanOpen,
                                   label: l10n.inventorySimulateScan,
-                                  variant: AppButtonVariant.secondary,
+                                  variant: ds.ButtonVariant.secondary,
                                   onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
                                 ),
                                 if (summary.quantityError != null || summary.hasServerQuantityError) ...[
-                                  const SizedBox(height: AppSpacing.medium),
+                                  const SizedBox(height: ds.AppSpacing.medium),
                                   _ValidationSummary(
                                     errorCode: summary.quantityError,
                                     hasServerQuantityError: summary.hasServerQuantityError,
@@ -149,10 +149,10 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
                           ),
                         ),
                         SliverPadding(
-                          padding: const EdgeInsets.all(AppSpacing.medium),
+                          padding: const EdgeInsets.all(ds.AppSpacing.medium),
                           sliver: SliverList.separated(
                             itemCount: summary.lineCount,
-                            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.small),
+                            separatorBuilder: (_, _) => const SizedBox(height: ds.AppSpacing.small),
                             itemBuilder: (context, index) {
                               final productId = ref.read(inventoryProvider).lines[index].product.id;
                               return Consumer(
@@ -209,7 +209,7 @@ class _InventoryStep2ScreenState extends ConsumerState<InventoryStep2Screen> {
       (candidate) => candidate.countedQuantity == null,
       orElse: () => state.lines.first,
     );
-    await showAppBottomSheet<void>(
+    await ds.showBottomSheet<void>(
       context: context,
       automationId: InventoryAutomationIds.scanSheet,
       isScrollControlled: true,
@@ -383,14 +383,14 @@ class _InventoryLineCardState extends State<_InventoryLineCard> {
       value: widget.quantityField.rawValue,
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
+          padding: const EdgeInsets.all(ds.AppSpacing.medium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(widget.line.product.name, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.xSmall),
+              const SizedBox(height: ds.AppSpacing.xSmall),
               Text(l10n.inventoryExpectedQuantity(widget.line.product.expectedQuantity, widget.line.product.unit)),
-              const SizedBox(height: AppSpacing.medium),
+              const SizedBox(height: ds.AppSpacing.medium),
               TextFormField(
                 key: _fieldKey,
                 focusNode: _focusNode,
@@ -442,9 +442,9 @@ class _ValidationSummary extends StatelessWidget {
         : errorCode == InventoryQuantityErrorCode.negative
         ? l10n.inventoryQuantityNegative
         : l10n.inventoryQuantityRequired;
-    return AppStateCard(
+    return ds.StateCard(
       automationId: InventoryAutomationIds.editError,
-      variant: AppStateCardVariant.error,
+      variant: ds.StateCardVariant.error,
       title: message,
     );
   }

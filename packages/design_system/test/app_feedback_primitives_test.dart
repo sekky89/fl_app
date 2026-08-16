@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,7 +11,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: AppIconButton(
+          body: ds.IconButton(
             automationId: TestAutomationIds.primary,
             tooltip: 'Logout',
             icon: Icon(Icons.logout),
@@ -33,7 +33,7 @@ void main() {
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () async {
-              result = await showAppConfirmDialog(
+              result = await ds.showConfirmDialog(
                 context: context,
                 automationId: TestAutomationIds.dialog,
                 cancelAutomationId: TestAutomationIds.dialogCancel,
@@ -65,7 +65,7 @@ void main() {
       MaterialApp(
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () => showAppBottomSheet<void>(
+            onPressed: () => ds.showBottomSheet<void>(
               context: context,
               automationId: TestAutomationIds.sheet,
               builder: (_) => Semantics(identifier: 'sheet.inventory.scan.content', child: const Text('Scanner')),

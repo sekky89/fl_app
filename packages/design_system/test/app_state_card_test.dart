@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,7 +7,7 @@ import 'test_automation_ids.dart';
 void main() {
   Widget buildSubject(Widget child, {double textScaleFactor = 1}) {
     return MaterialApp(
-      theme: AppTheme.light(),
+      theme: ds.AppTheme.light(),
       home: MediaQuery(
         data: MediaQueryData(textScaler: TextScaler.linear(textScaleFactor)),
         child: Scaffold(body: SingleChildScrollView(child: child)),
@@ -18,9 +18,9 @@ void main() {
   testWidgets('empty state exposes stable empty semantics', (tester) async {
     await tester.pumpWidget(
       buildSubject(
-        const AppStateCard(
+        const ds.StateCard(
           automationId: TestAutomationIds.state,
-          variant: AppStateCardVariant.empty,
+          variant: ds.StateCardVariant.empty,
           title: 'No results',
           message: 'Change the filter and try again.',
         ),
@@ -37,9 +37,9 @@ void main() {
     var retries = 0;
     await tester.pumpWidget(
       buildSubject(
-        AppStateCard(
+        ds.StateCard(
           automationId: TestAutomationIds.state,
-          variant: AppStateCardVariant.error,
+          variant: ds.StateCardVariant.error,
           title: 'Could not load',
           message: 'Check the connection and try again.',
           actionLabel: 'Retry',
@@ -64,9 +64,9 @@ void main() {
 
     await tester.pumpWidget(
       buildSubject(
-        const AppStateCard(
+        const ds.StateCard(
           automationId: TestAutomationIds.state,
-          variant: AppStateCardVariant.error,
+          variant: ds.StateCardVariant.error,
           title: 'The requested information could not be loaded',
           message: 'Check the network connection, then return here and try this operation one more time.',
         ),

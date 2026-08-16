@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide ListTile;
 
 /// A flat list row with a fixed 16px content inset.
 ///
 /// Unlike Material's [ListTile], the row height is derived only from its
 /// content plus the fixed inset. This keeps one-, two-, and three-line rows
 /// consistent and centers [leading] and [trailing] against the whole row.
-class AppListTile extends StatelessWidget {
-  const AppListTile({required this.title, this.leading, this.subtitle, this.trailing, this.onTap, super.key});
+class ListTile extends StatelessWidget {
+  const ListTile({required this.title, this.leading, this.subtitle, this.trailing, this.onTap, super.key});
 
   final Widget title;
   final Widget? leading;

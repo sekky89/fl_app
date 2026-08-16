@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -43,7 +43,7 @@ class InventoryReviewScreen extends ConsumerWidget {
               ? ScreenAutomationIds.inventorySubmit
               : ScreenAutomationIds.inventoryReview,
           title: Text(l10n.inventoryReviewTitle),
-          leading: AppIconButton(
+          leading: ds.IconButton(
             automationId: InventoryAutomationIds.reviewBack,
             tooltip: l10n.backToEdit,
             onPressed: state.phase == InventoryPhase.submitting
@@ -57,8 +57,8 @@ class InventoryReviewScreen extends ConsumerWidget {
           bottomNavigationBar: state.phase == InventoryPhase.reviewing || state.phase == InventoryPhase.submitFailure
               ? SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.medium),
-                    child: AppButton(
+                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
+                    child: ds.Button(
                       automationId: InventoryAutomationIds.reviewSubmit,
                       label: l10n.inventorySubmit,
                       expand: true,
@@ -85,10 +85,10 @@ class InventoryReviewScreen extends ConsumerWidget {
             InventoryPhase.completed => AppPageReady(
               Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.large),
-                  child: AppStateCard(
+                  padding: const EdgeInsets.all(ds.AppSpacing.large),
+                  child: ds.StateCard(
                     automationId: InventoryAutomationIds.submitSuccess,
-                    variant: AppStateCardVariant.empty,
+                    variant: ds.StateCardVariant.empty,
                     title: state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
                     actionLabel: l10n.inventoryFinish,
                     actionAutomationId: InventoryAutomationIds.submitFinish,
@@ -101,17 +101,22 @@ class InventoryReviewScreen extends ConsumerWidget {
               CustomScrollView(
                 slivers: [
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.medium, AppSpacing.medium, AppSpacing.medium, 0),
+                    padding: const EdgeInsets.fromLTRB(
+                      ds.AppSpacing.medium,
+                      ds.AppSpacing.medium,
+                      ds.AppSpacing.medium,
+                      0,
+                    ),
                     sliver: SliverToBoxAdapter(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(l10n.inventoryReviewDescription, style: Theme.of(context).textTheme.bodyLarge),
                           if (state.phase == InventoryPhase.submitFailure) ...[
-                            const SizedBox(height: AppSpacing.medium),
-                            AppStateCard(
+                            const SizedBox(height: ds.AppSpacing.medium),
+                            ds.StateCard(
                               automationId: InventoryAutomationIds.submitError,
-                              variant: AppStateCardVariant.error,
+                              variant: ds.StateCardVariant.error,
                               title:
                                   state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded
                                   ? l10n.inventoryOutboxCapacityExceeded
@@ -123,7 +128,7 @@ class InventoryReviewScreen extends ConsumerWidget {
                     ),
                   ),
                   SliverPadding(
-                    padding: const EdgeInsets.all(AppSpacing.medium),
+                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
                     sliver: SliverList.separated(
                       itemCount: state.lines.length,
                       separatorBuilder: (_, _) => const Divider(),

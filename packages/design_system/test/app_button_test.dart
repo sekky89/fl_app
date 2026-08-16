@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +8,7 @@ import 'test_automation_ids.dart';
 void main() {
   Widget buildSubject(Widget child, {double textScaleFactor = 1, ThemeData? theme}) {
     return MaterialApp(
-      theme: theme ?? AppTheme.light(),
+      theme: theme ?? ds.AppTheme.light(),
       home: MediaQuery(
         data: MediaQueryData(textScaler: TextScaler.linear(textScaleFactor)),
         child: Scaffold(body: Center(child: child)),
@@ -19,7 +19,7 @@ void main() {
   testWidgets('primary button exposes a stable identifier and invokes its callback', (tester) async {
     var presses = 0;
     await tester.pumpWidget(
-      buildSubject(AppButton(automationId: TestAutomationIds.primary, label: 'Save', onPressed: () => presses += 1)),
+      buildSubject(ds.Button(automationId: TestAutomationIds.primary, label: 'Save', onPressed: () => presses += 1)),
     );
 
     final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.primary.value)));
@@ -33,7 +33,7 @@ void main() {
 
   testWidgets('disabled button cannot be invoked', (tester) async {
     await tester.pumpWidget(
-      buildSubject(const AppButton(automationId: TestAutomationIds.disabled, label: 'Unavailable', onPressed: null)),
+      buildSubject(const ds.Button(automationId: TestAutomationIds.disabled, label: 'Unavailable', onPressed: null)),
     );
 
     final semantics = tester.getSemantics(find.byKey(ValueKey<String>(TestAutomationIds.disabled.value)));
@@ -45,7 +45,7 @@ void main() {
     var presses = 0;
     await tester.pumpWidget(
       buildSubject(
-        AppButton(
+        ds.Button(
           automationId: TestAutomationIds.loading,
           label: 'Submit',
           isLoading: true,
@@ -69,7 +69,7 @@ void main() {
 
     await tester.pumpWidget(
       buildSubject(
-        AppButton(
+        ds.Button(
           automationId: TestAutomationIds.primary,
           label: 'Continue with this intentionally long action label',
           expand: true,

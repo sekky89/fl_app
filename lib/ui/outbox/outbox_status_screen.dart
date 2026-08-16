@@ -1,4 +1,4 @@
-import 'package:design_system/design_system.dart';
+import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/automation_ids.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -27,10 +27,10 @@ class OutboxStatusScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l10n.outboxLabDescription, style: Theme.of(context).textTheme.bodyLarge),
-              const SizedBox(height: AppSpacing.large),
+              const SizedBox(height: ds.AppSpacing.large),
               if (state.isLoading && state.status == null)
                 Center(
-                  child: AppLoadingIndicator(
+                  child: ds.LoadingIndicator(
                     automationId: OutboxLabAutomationIds.loading,
                     semanticsLabel: l10n.loadingSession,
                   ),
@@ -38,11 +38,11 @@ class OutboxStatusScreen extends ConsumerWidget {
               else ...[
                 if (state.status case final status?) _StatusSummary(status: status),
                 if (state.failure != null) ...[
-                  const SizedBox(height: AppSpacing.medium),
-                  AppStateCard(
+                  const SizedBox(height: ds.AppSpacing.medium),
+                  ds.StateCard(
                     automationId: OutboxLabAutomationIds.error,
                     actionAutomationId: FeedbackAutomationIds.errorRetry,
-                    variant: AppStateCardVariant.error,
+                    variant: ds.StateCardVariant.error,
                     title:
                         state.failure == OutboxStatusLoadFailure.retry ||
                             state.failure == OutboxStatusLoadFailure.discard
@@ -52,13 +52,13 @@ class OutboxStatusScreen extends ConsumerWidget {
                     onAction: () => ref.read(provider.notifier).refresh(),
                   ),
                 ],
-                const SizedBox(height: AppSpacing.large),
+                const SizedBox(height: ds.AppSpacing.large),
                 Text(l10n.outboxFailedOperations, style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: AppSpacing.small),
+                const SizedBox(height: ds.AppSpacing.small),
                 if (state.failedOperations.isEmpty)
-                  AppStateCard(
+                  ds.StateCard(
                     automationId: OutboxLabAutomationIds.failedList,
-                    variant: AppStateCardVariant.empty,
+                    variant: ds.StateCardVariant.empty,
                     title: l10n.outboxNoFailures,
                   )
                 else
@@ -87,7 +87,7 @@ class OutboxStatusScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmDiscard(BuildContext context, WidgetRef ref, FailedOutboxOperation operation) async {
-    final confirmed = await showAppConfirmDialog(
+    final confirmed = await ds.showConfirmDialog(
       context: context,
       automationId: FeedbackAutomationIds.dialog,
       cancelAutomationId: FeedbackAutomationIds.dialogCancel,
@@ -122,10 +122,10 @@ class _StatusSummary extends StatelessWidget {
       ].join(', '),
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
+          padding: const EdgeInsets.all(ds.AppSpacing.medium),
           child: Wrap(
-            spacing: AppSpacing.large,
-            runSpacing: AppSpacing.small,
+            spacing: ds.AppSpacing.large,
+            runSpacing: ds.AppSpacing.small,
             children: [
               Semantics(
                 identifier: OutboxLabAutomationIds.pendingCount.value,
@@ -174,19 +174,19 @@ class _FailedOperationCard extends StatelessWidget {
       value: failureCode == null ? summary : '$summary, ${l10n.outboxFailureCode(failureCode)}',
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
+          padding: const EdgeInsets.all(ds.AppSpacing.medium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(summary, style: Theme.of(context).textTheme.titleMedium),
               if (failureCode != null) ...[
-                const SizedBox(height: AppSpacing.xSmall),
+                const SizedBox(height: ds.AppSpacing.xSmall),
                 Text(l10n.outboxFailureCode(failureCode)),
               ],
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: ds.AppSpacing.small),
               Wrap(
-                spacing: AppSpacing.small,
-                runSpacing: AppSpacing.small,
+                spacing: ds.AppSpacing.small,
+                runSpacing: ds.AppSpacing.small,
                 alignment: WrapAlignment.end,
                 children: [
                   Semantics(
