@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+// Dev-only catalog support; Widgetbook remains a package dev dependency.
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook/widgetbook.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_tokens.dart';
 import '../automation/semantic_id.dart';
@@ -116,4 +121,26 @@ class BlockingOverlay extends StatelessWidget {
       ),
     );
   }
+}
+
+@widgetbook.UseCase(name: 'Actions', type: BlockingOverlay, path: '[Components]')
+Widget blockingOverlayUseCase(BuildContext context) {
+  final hasSecondaryAction = context.knobs.boolean(label: 'Secondary action', initialValue: true);
+  return BlockingOverlay(
+    semanticId: const SemanticId('catalog.blocking-overlay'),
+    title: context.knobs.string(label: 'Title', initialValue: 'Update required'),
+    message: context.knobs.string(
+      label: 'Message',
+      initialValue: 'Install the latest version to continue.',
+      maxLines: 4,
+    ),
+    primaryActionLabel: context.knobs.string(label: 'Primary action label', initialValue: 'Update'),
+    onPrimaryAction: () {},
+    primaryActionSemanticId: const SemanticId('catalog.blocking-overlay.primary'),
+    secondaryActionLabel: hasSecondaryAction
+        ? context.knobs.string(label: 'Secondary action label', initialValue: 'Later')
+        : null,
+    onSecondaryAction: hasSecondaryAction ? () {} : null,
+    secondaryActionSemanticId: hasSecondaryAction ? const SemanticId('catalog.blocking-overlay.secondary') : null,
+  );
 }

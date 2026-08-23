@@ -68,7 +68,12 @@ const createCatalog = (root: string): void => {
     "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n",
   );
   write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart' show Example;\n");
-  write(root, "packages/design_system/lib/src/widgets/example.dart", "class Example extends StatelessWidget {}\n");
+  write(
+    root,
+    "packages/design_system/lib/src/widgets/example.dart",
+    "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget preview(context) => Example();\n" +
+      "class Example extends StatelessWidget {}\n",
+  );
 };
 
 test("Dart directive scanner ignores comments and strings, including nested block comments", () => {
@@ -111,11 +116,13 @@ test("import boundaries reject layer, cross-feature, and application Widgetbook 
     write(
       appLib,
       "ui/splash/page.dart",
-      "import 'package:widgetbook/widgetbook.dart';\n// import 'package:widgetbook_annotation/widgetbook_annotation.dart';\n",
+      "import 'package:widgetbook/widgetbook.dart';\n" +
+        "import 'package:design_system/widgetbook_catalog.dart';\n" +
+        "// import 'package:widgetbook_annotation/widgetbook_annotation.dart';\n",
     );
 
     const errors = validateImportBoundaries(appLib);
-    expect(errors).toHaveLength(5);
+    expect(errors).toHaveLength(6);
     expect(errors).toEqual(
       expect.arrayContaining([
         expect.stringContaining("data must not import"),
@@ -123,6 +130,7 @@ test("import boundaries reject layer, cross-feature, and application Widgetbook 
         expect.stringContaining("must not import feature workflow"),
         expect.stringContaining("UI must depend on an abstract provider"),
         "ui/splash/page.dart: application must not import package:widgetbook/widgetbook.dart",
+        "ui/splash/page.dart: application must not import package:design_system/widgetbook_catalog.dart",
       ]),
     );
   }));
@@ -218,6 +226,30 @@ test("design-system accepts production-only dependencies without Widgetbook", ()
     expect(validateDesignSystemCatalog(root)).toEqual([]);
   }));
 
+test("design-system accepts Widgetbook in dev dependencies and colocated owner sources", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    createCatalog(root);
+    write(
+      root,
+      "packages/design_system/pubspec.yaml",
+      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\ndev_dependencies:\n" +
+        "  build_runner: any\n  flutter_lints: any\n  flutter_localizations: any\n  flutter_test: any\n" +
+        "  widgetbook: any\n  widgetbook_annotation: any\n  widgetbook_generator: any\n",
+    );
+    write(
+      root,
+      "packages/design_system/lib/src/widgets/example.dart",
+      "import 'package:design_system/design_system.dart';\n" +
+        "import 'package:flutter/widgets.dart';\n" +
+        "import 'package:widgetbook/widgetbook.dart';\n" +
+        "import 'package:widgetbook_annotation/widgetbook_annotation.dart';\n" +
+        "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget preview(context) => Example();\n",
+    );
+
+    expect(validateDesignSystemCatalog(root)).toEqual([]);
+  }));
+
 test("design-system catalog rejects business dependencies and visual dependency leaks", () =>
   withRoot((root) => {
     createWorkspace(root);
@@ -233,7 +265,6 @@ test("design-system catalog rejects business dependencies and visual dependency 
       "packages/design_system/lib/src/widgets/font_leak.dart",
       "import 'package:google_fonts/google_fonts.dart';\n",
     );
-
     const errors = validateDesignSystemCatalog(root);
     expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("flutter_riverpod")]));
     expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("package:fl_app/app/app.dart")]));
@@ -245,10 +276,27 @@ test("design-system public exports need show lists", () =>
     createWorkspace(root);
     createCatalog(root);
     write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart';\n");
-    write(root, "packages/design_system/lib/src/widgets/example.dart", "class NewBanner extends StatelessWidget {}\n");
+    write(
+      root,
+      "packages/design_system/lib/src/widgets/example.dart",
+      "@widgetbook.UseCase(name: 'Default', type: NewBanner)\nWidget preview(context) => NewBanner();\n" +
+        "class NewBanner extends StatelessWidget {}\n",
+    );
 
     expect(validateDesignSystemCatalog(root)).toEqual(
       expect.arrayContaining([expect.stringContaining("must use an explicit show list")]),
+    );
+  }));
+
+test("design-system exported widget sources must colocate a Widgetbook UseCase", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    createCatalog(root);
+    write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart' show NewBanner;\n");
+    write(root, "packages/design_system/lib/src/widgets/example.dart", "class NewBanner extends StatelessWidget {}\n");
+
+    expect(validateDesignSystemCatalog(root)).toEqual(
+      expect.arrayContaining([expect.stringContaining("must colocate a Widgetbook UseCase")]),
     );
   }));
 

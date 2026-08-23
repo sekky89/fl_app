@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart' hide ProgressIndicator;
+// Dev-only catalog support; Widgetbook remains a package dev dependency.
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook/widgetbook.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../automation/semantic_id.dart';
 
@@ -44,3 +49,10 @@ class ProgressIndicator extends StatelessWidget {
     );
   }
 }
+
+@widgetbook.UseCase(name: 'Progress', type: ProgressIndicator, path: '[Components]')
+Widget progressIndicatorUseCase(BuildContext context) => ProgressIndicator(
+  semanticId: const SemanticId('catalog.progress-indicator'),
+  percent: context.knobs.double.slider(label: 'Percent', initialValue: 42, min: 0, max: 100, divisions: 100).round(),
+  semanticsLabel: 'Progress',
+);

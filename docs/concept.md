@@ -297,11 +297,11 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 
 ### Design system catalog／Widgetbook
 
-- Widgetbook runtime、annotation、generator、Use Case、生成navigation treeは開発専用の`apps/widgetbook`だけが所有する。`packages/design_system`の通常依存、source、test、公開production APIからWidgetbookを参照せず、transitive native pluginをproduction applicationのplugin graphへ登録させない。
+- 実行可能なWidgetbook runtimeと単一`main()`は開発専用の`apps/widgetbook`だけが所有する。Design SystemのWidgetbook runtime、annotation、generatorは`packages/design_system`のdev dependencyに限定し、通常依存と公開production APIへ露出させない。所有sourceに同居するUse Case symbolはproduction向けの`show` exportから除外し、production applicationのplugin graphにtransitive native pluginが登録されていないことを生成済みplugin metadataで検査する。
 - 実行可能なWidgetbookの`main()`は`apps/widgetbook`だけに置く。この単一catalogはDesign System primitive／componentとアプリScreenのUse Caseを一つのnavigation treeとして生成する。aggregate navigationではアプリScreenを`[App Screens]`、Design Systemを`[Design System]` category配下へ明示的に分ける。
-- Design SystemのUse Caseは`apps/widgetbook/lib/src/design_system`でproduction APIに対して定義する。Knobとconstructor引数の対応を明示し、複数引数のconstructor不変条件は一つのUse Case内で関連引数をまとめて構築する。catalog専用specimenをproduction APIから必要とする場合は、Widgetbook型へ依存しない限定entrypointからのみ公開する。
+- Design SystemのUse CaseはWidget、Foundation、function-based surface、Material specimenそれぞれの所有sourceへ同居させ、dev-only生成treeだけを専用`widgetbook_catalog.dart` entrypointから`apps/widgetbook`の単一catalogへ合成する。Knobとconstructor引数の対応を明示し、複数引数のconstructor不変条件は一つのUse Case内で関連引数をまとめて構築する。Use Case symbolと生成treeを通常の`design_system.dart` production APIからexportしない。
 - アプリScreenおよびアプリ所有のfull-screen patternのUse Caseとfixtureも`apps/widgetbook`で所有する。Use Caseはroot applicationにある実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。
-- root applicationと`design_system`はWidgetbook packageを知らず、`widgetbook_catalog`からroot applicationとDesign Systemへの一方向依存だけを許可する。business app、Riverpod、Repository、外部SDK、flavor、secretをDesign System catalog specimenへ持ち込まない。
+- root applicationとDesign Systemのproduction APIはWidgetbook packageを知らず、`widgetbook_catalog`からroot applicationとDesign Systemへの一方向依存だけを許可する。Design Systemの所有sourceでは同居Use Caseのためにdev dependencyのWidgetbook importだけを限定許可し、business app、Riverpod、Repository、外部SDK、flavor、secretを持ち込まない。
 - 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。
 - Widgetbookは探索とdesign reviewの補助であり、widget／Semantics test、golden test、VoiceOver／TalkBack、実機layout検証を代替しない。Widgetbook Cloudや外部visual regression serviceは初期範囲に含めない。
 - 開発者向け起動、test、Web buildは`mise` taskを入口とする。`mise run widgetbook`は`apps/widgetbook`にある唯一の実行可能catalogを起動する。独自Use Case generatorは持たず、`widgetbook_generator`のnavigation tree生成と生成差分検査だけを一組で維持する。

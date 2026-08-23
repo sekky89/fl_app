@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+// Dev-only catalog metadata; production exports only [AppBarTitle].
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_layout_theme.dart';
 
@@ -14,3 +17,8 @@ class AppBarTitle extends StatelessWidget {
     return Padding(padding: padding, child: child);
   }
 }
+
+@widgetbook.UseCase(name: 'Default', type: AppBarTitle, path: '[Components]')
+Widget appBarTitleUseCase(BuildContext context) => Scaffold(
+  appBar: AppBar(title: const AppBarTitle(child: Text('Page title'))),
+);

@@ -2,12 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-08-16
-- Updated: 2026-08-23
+- Updated: 2026-08-24
 
 ## 文脈
 
-ADR 0015ではDesign System primitive／componentのUse Caseを所有Widget sourceへ同居させたが、
-Widgetbook runtimeのtransitive native pluginはDart tree shakingと独立してproduction applicationへ登録される。
+ADR 0015ではDesign System primitive／componentのUse Caseを所有sourceへ同居させる。
+Widgetbook runtimeのtransitive native pluginをproduction applicationへ登録させない境界も維持する必要がある。
 production依存境界を守りながら、Riverpodやアプリlocalizationへ依存する実Screenと、
 検索、tab、filter等のアプリ状態を組み合わせるfull-screen patternも同じWidgetbookから確認する
 必要がある。後者をDesign Systemに置くと画面状態の所有境界が曖昧になり、Design Systemからroot
@@ -16,11 +16,11 @@ packageへ開発toolが混在する。
 
 ## 決定
 
-- Design System primitive／componentの`@UseCase`、Widgetbook runtime／annotation／generator、生成navigation treeは`apps/widgetbook`に置く。
-- `packages/design_system`はWidgetbookに依存せず、production APIとWidgetbook型を含まない限定的なcatalog specimen entrypointだけを提供する。
+- Design System primitive／component／foundation／specimenの`@UseCase`は各所有sourceへ同居させ、生成navigation fragmentだけを`packages/design_system/lib/src/catalog/widgetbook`に置く。
+- `packages/design_system`のWidgetbook runtime／annotation／generatorはdev dependencyに限定する。Use Case symbolは通常の`design_system.dart`の明示的`show` exportから除外し、生成fragmentは専用`widgetbook_catalog.dart` entrypointだけをcatalog appへ公開する。
 - アプリ状態と操作を組み合わせるfull-screen patternはroot applicationのScreenとViewModelが所有し、
   Design System catalogにspecimenとして残さない。
-- 実行可能なWidgetbook `main()`、Web shell、全Use Caseを`apps/widgetbook`に集約し、Widgetbookの実行・生成プロジェクトを一つに保つ。
+- 実行可能なWidgetbook `main()`とWeb shellは`apps/widgetbook`だけに置き、Design Systemの生成fragmentとアプリUse Caseを一つのtreeへ合成する。
 - `widgetbook_catalog`はroot applicationとDesign Systemへ一方向に依存し、一つのUse Case treeを生成する。
 - アプリScreenとアプリ所有のfull-screen patternのUse Caseとfixtureは`widgetbook_catalog`が所有する。Use Caseは実Screenだけを定義し、
   唯一の`main()`に置くroot `ProviderScope`から、決定的なViewModel stateまたはRepository mockを注入する。
@@ -30,21 +30,22 @@ packageへ開発toolが混在する。
 
 ## 却下案
 
-- Design System primitive／componentのUse Caseをproduction sourceへ同居させ続ける案は、transitive native pluginのproduction登録を防げないため採用しない。
+- Design System Use Caseを中央のcatalog sourceへ集約する案は、所有sourceとの往復と追加漏れを再導入するため採用しない。
 - 二つ目のWidgetbook executableを追加する案はcatalogを分断するため採用しない。
 - root applicationへWidgetbookを直接依存させる案はproduction依存境界を侵食するため採用しない。
 
 ## 帰結
 
-- Design Systemのproduction依存graphからWidgetbookとそのtransitive native pluginを除外しつつ、単一Widgetbookの探索体験を維持できる。
+- Design Systemの通常依存とproduction applicationのplugin graphからWidgetbook由来pluginを除外しつつ、単一Widgetbookの探索体験を維持できる。
+- Design System部品とUse Caseを同じpackageで変更でき、追加漏れと別directoryを探すコストを減らせる。
 - full-screen patternの状態と操作はroot applicationのMVVM境界で実装され、Design Systemは
   業務知識を持たないprimitive／componentに留まる。
 - root applicationはWidgetbookを知らず、app catalogだけが実Screenと開発fixtureを知る。
-- Design Systemとapp Screenのnavigation treeは開発専用appで一度だけ生成する。
+- Design System fragmentはDesign System package、app Screen treeは開発専用appで生成し、実行時に単一catalogへ合成する。
 
 ## 検証
 
-- architecture validationでroot applicationとDesign SystemにWidgetbook依存・importがなく、実行可能mainが一つだけであることを確認する。
+- architecture validationでroot applicationとDesign Systemの通常依存／production APIにWidgetbookが露出せず、所有source以外へ漏れず、実行可能mainが一つだけであることを確認する。production applicationのplugin metadataにWidgetbook由来pluginがないことも確認する。
 - widget testで`[App Screens]` path、ProviderScope fixture、`[Design System]`配下のtree合成を確認する。
 - `mise run generate:dart:check`と`mise run build:widgetbook:web`を実行する。
 

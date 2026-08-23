@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+// Dev-only catalog support; Widgetbook remains a package dev dependency.
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook/widgetbook.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 /// Spacing values used by shared application components.
 abstract final class AppSpacing {
@@ -95,6 +100,9 @@ class ColorPaletteCatalogSpecimen extends StatelessWidget {
   }
 }
 
+@widgetbook.UseCase(name: 'Semantic palette', type: ColorPaletteCatalogSpecimen, path: '[Foundations]')
+Widget colorPaletteUseCase(BuildContext context) => const SingleChildScrollView(child: ColorPaletteCatalogSpecimen());
+
 class TypographyCatalogSpecimen extends StatelessWidget {
   const TypographyCatalogSpecimen({required this.sampleText, super.key});
 
@@ -126,6 +134,17 @@ class TypographyCatalogSpecimen extends StatelessWidget {
     );
   }
 }
+
+@widgetbook.UseCase(name: 'Material type scale', type: TypographyCatalogSpecimen, path: '[Foundations]')
+Widget typographyUseCase(BuildContext context) => SingleChildScrollView(
+  child: TypographyCatalogSpecimen(
+    sampleText: context.knobs.string(
+      label: 'Sample text',
+      initialValue: 'The quick brown fox jumps over the lazy dog.',
+      maxLines: 3,
+    ),
+  ),
+);
 
 class TokenScaleCatalogSpecimen extends StatelessWidget {
   const TokenScaleCatalogSpecimen({super.key});
@@ -185,3 +204,6 @@ class TokenScaleCatalogSpecimen extends StatelessWidget {
     );
   }
 }
+
+@widgetbook.UseCase(name: 'Token scale', type: TokenScaleCatalogSpecimen, path: '[Foundations]')
+Widget tokenScaleUseCase(BuildContext context) => const SingleChildScrollView(child: TokenScaleCatalogSpecimen());

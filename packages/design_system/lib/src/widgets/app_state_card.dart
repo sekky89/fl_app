@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+// Dev-only catalog support; Widgetbook remains a package dev dependency.
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook/widgetbook.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_tokens.dart';
 import '../automation/semantic_id.dart';
@@ -90,4 +95,22 @@ class StateCard extends StatelessWidget {
       ),
     );
   }
+}
+
+@widgetbook.UseCase(name: 'Empty or error', type: StateCard, path: '[Components]')
+Widget stateCardUseCase(BuildContext context) {
+  final hasAction = context.knobs.boolean(label: 'Action', initialValue: true);
+  return StateCard(
+    semanticId: const SemanticId('catalog.state-card'),
+    variant: context.knobs.object.dropdown<StateCardVariant>(
+      label: 'Variant',
+      options: StateCardVariant.values,
+      initialOption: StateCardVariant.empty,
+    ),
+    title: context.knobs.string(label: 'Title', initialValue: 'No items yet'),
+    message: context.knobs.stringOrNull(label: 'Message', initialValue: 'Items will appear here after they are added.'),
+    actionLabel: hasAction ? context.knobs.string(label: 'Action label', initialValue: 'Retry') : null,
+    actionSemanticId: hasAction ? const SemanticId('catalog.state-card.action') : null,
+    onAction: hasAction ? () {} : null,
+  );
 }

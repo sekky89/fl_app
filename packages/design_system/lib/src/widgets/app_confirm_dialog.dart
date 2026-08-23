@@ -1,4 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart' show Center, FilledButton, Scaffold, Text;
+// Dev-only catalog support; Widgetbook remains a package dev dependency.
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook/widgetbook.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../automation/semantic_id.dart';
 
@@ -88,3 +96,25 @@ Future<bool> showConfirmDialog({
       ),
     ) ??
     false;
+
+@widgetbook.UseCase(name: 'Destructive confirmation', type: ConfirmDialog, path: '[Components]')
+Widget confirmDialogUseCase(BuildContext context) => Scaffold(
+  body: Center(
+    child: FilledButton(
+      onPressed: () => unawaited(
+        showConfirmDialog(
+          context: context,
+          semanticId: const SemanticId('catalog.dialog'),
+          cancelSemanticId: const SemanticId('catalog.dialog.cancel'),
+          confirmSemanticId: const SemanticId('catalog.dialog.confirm'),
+          title: context.knobs.string(label: 'Title', initialValue: 'Discard changes?'),
+          message: context.knobs.string(label: 'Message', initialValue: 'This action cannot be undone.', maxLines: 4),
+          cancelLabel: context.knobs.string(label: 'Cancel label', initialValue: 'Cancel'),
+          confirmLabel: context.knobs.string(label: 'Confirm label', initialValue: 'Discard'),
+          isDestructive: context.knobs.boolean(label: 'Destructive', initialValue: true),
+        ),
+      ),
+      child: Text(context.knobs.string(label: 'Launcher label', initialValue: 'Open confirmation')),
+    ),
+  ),
+);

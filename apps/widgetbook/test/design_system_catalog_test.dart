@@ -57,9 +57,12 @@ void main() {
     expect(
       _components(designSystemCatalogDirectories).toSet(),
       containsAll(<String>{
+        'AppBarTitle',
         'BlockingOverlay',
+        'ChoiceChip',
         'ConfirmDialog',
         'IconButton',
+        'ListTile',
         'ProgressIndicator',
         'LoadingIndicator',
         'StateCard',

@@ -36,16 +36,30 @@ export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
 ]);
 
 const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotation", "widgetbook_generator"]);
+const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
 const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter"]);
 const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter"]);
+const CATALOG_ALLOWED_COMPONENT_PACKAGE_IMPORTS = new Set([
+  ...CATALOG_ALLOWED_PACKAGE_IMPORTS,
+  "widgetbook",
+  "widgetbook_annotation",
+]);
 const CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS;
 const CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS = new Set([...CATALOG_ALLOWED_PACKAGE_IMPORTS, "flutter_localizations"]);
+const CATALOG_ALLOWED_WIDGETBOOK_PACKAGE_IMPORTS = new Set([
+  ...CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS,
+  "widgetbook",
+  "widgetbook_annotation",
+]);
 const CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = new Set([...CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS, "flutter_test"]);
 const CATALOG_ALLOWED_DEV_DEPENDENCIES = new Set([
   "build_runner",
   "flutter_lints",
   "flutter_localizations",
   "flutter_test",
+  "widgetbook",
+  "widgetbook_annotation",
+  "widgetbook_generator",
 ]);
 const RAW_UI_PRIMITIVES = new Map<RegExp, string>([
   [/(?<![A-Za-z0-9_])(?<!ds\.)IconButton\(/, "ds.IconButton"],
@@ -182,7 +196,11 @@ export const validateImportBoundaries = (appLib = join(REPOSITORY_ROOT, "lib")):
     const parts = relativePath.split("/");
     const content = readFileSync(path, "utf8");
     const forbiddenPackageErrors = dartPackageDirectives(content)
-      .filter(([packageName]) => APP_FORBIDDEN_PACKAGE_IMPORTS.has(packageName))
+      .filter(
+        ([packageName, imported]) =>
+          APP_FORBIDDEN_PACKAGE_IMPORTS.has(packageName) ||
+          APP_FORBIDDEN_PACKAGE_DIRECTIVES.has(`${packageName}/${imported}`),
+      )
       .map(
         ([packageName, imported]) => `${relativePath}: application must not import package:${packageName}/${imported}`,
       );
@@ -384,12 +402,21 @@ export const validateDesignSystemCatalog = (root = REPOSITORY_ROOT): string[] =>
   }
   errors.push(
     ...dartFiles(libRoot).flatMap((path) => {
-      const allowed = isWithin(path, join(libRoot, "src", "foundations"))
-        ? CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS
-        : isWithin(path, join(libRoot, "src", "catalog"))
-          ? CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS
-          : CATALOG_ALLOWED_PACKAGE_IMPORTS;
-      return dartPackageDirectives(readFileSync(path, "utf8"))
+      const source = readFileSync(path, "utf8");
+      const ownsUseCase = source.includes("@widgetbook.UseCase");
+      const allowed = isWithin(path, join(libRoot, "src", "catalog", "widgetbook"))
+        ? CATALOG_ALLOWED_WIDGETBOOK_PACKAGE_IMPORTS
+        : ownsUseCase && isWithin(path, join(libRoot, "src", "catalog"))
+          ? CATALOG_ALLOWED_WIDGETBOOK_PACKAGE_IMPORTS
+          : ownsUseCase &&
+              (isWithin(path, join(libRoot, "src", "widgets")) || isWithin(path, join(libRoot, "src", "foundations")))
+            ? CATALOG_ALLOWED_COMPONENT_PACKAGE_IMPORTS
+            : isWithin(path, join(libRoot, "src", "foundations"))
+              ? CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS
+              : isWithin(path, join(libRoot, "src", "catalog"))
+                ? CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS
+                : CATALOG_ALLOWED_PACKAGE_IMPORTS;
+      return dartPackageDirectives(source)
         .filter(([packageName]) => !allowed.has(packageName))
         .map(
           ([packageName, imported]) =>
@@ -427,7 +454,13 @@ export const validateDesignSystemCatalog = (root = REPOSITORY_ROOT): string[] =>
         if (!existsSync(widgetPath)) {
           return [...showListErrors, `${posixRelative(root, widgetPath)}: exported widget source is missing`];
         }
-        return showListErrors;
+        const widgetSource = readFileSync(widgetPath, "utf8");
+        return [
+          ...showListErrors,
+          ...(!widgetSource.includes("@widgetbook.UseCase")
+            ? [`${posixRelative(root, widgetPath)}: exported widget source must colocate a Widgetbook UseCase`]
+            : []),
+        ];
       }),
     );
   }

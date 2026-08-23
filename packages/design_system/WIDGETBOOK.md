@@ -1,8 +1,12 @@
 # Design System Catalog
 
-Design System component Use Cases and the only executable Widgetbook live in
-`apps/widgetbook`. This production package has no Widgetbook runtime,
-annotation, generator, generated navigation tree, or executable entrypoint.
+Design System component, foundation, and specimen Use Cases are colocated in
+their owning source files. Widgetbook runtime, annotations, and generation
+are dev-only dependencies. The generated fragment is exposed only through the
+dedicated `widgetbook_catalog.dart` entrypoint, not the normal
+`design_system.dart` production API. The only executable Widgetbook remains in
+`apps/widgetbook`, which composes this fragment with application Screen Use
+Cases.
 
 ```bash
 mise run widgetbook

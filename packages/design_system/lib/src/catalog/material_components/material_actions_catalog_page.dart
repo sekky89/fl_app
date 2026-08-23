@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
+@widgetbook.UseCase(name: 'Overview', type: MaterialActionsCatalogPage, path: '[Material]/components')
 Widget materialActionsOverview(BuildContext context) {
   return MaterialActionsCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }

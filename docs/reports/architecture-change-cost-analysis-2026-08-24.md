@@ -83,7 +83,8 @@
 | AOT cold | 約25.3秒 | 許容可能だが頻発させない。builder entrypoint cacheがない状態で、pub package downloadの全削除までは行っていない |
 | package／workspace名変更後のAPI client cold AOT | 144秒 | package identityとbuilder cacheを一度に失効したrename固有値。生成器本体は0.369秒 |
 | 同API clientの直後の生成check | 7.92秒 | no-changeの日常経路へ復帰 |
-| root／Design System／Widgetbook全生成check | 34.09秒 | root 2秒、Design System 1秒に対してWidgetbook generatorが19秒を占めた。catalog source未変更時の再解析抑制は追加調査対象 |
+| package rename直後のroot／Design System／Widgetbook全生成check | 34.09秒 | root 2秒、Design System 1秒に対して、package identityを変更したWidgetbook generatorが19秒を占めた |
+| Use Case近接配置後の完全no-change全生成check | 5.65秒 | root、Design System、Widgetbookの全入力をskipし、0 outputs。日常のincremental経路として利用可能 |
 
 `build_runner`自体はincrementalである。AOTのcoldは、アプリrelease buildのAOTではなく、Freezed、JSON serialization、Retrofit、source_gen等のbuilder実行programを再コンパイルする状態を指す。通常のsource変更ではasset graphとbuilder entrypointを再利用できる。
 
@@ -159,7 +160,7 @@ state field実験で、生成器は575 outputsを処理し、後段formatterと�
 | A-04 Repository | abstract contract、stateless service、fixture／API adapter、typed errorを実装 | 検証済み。新規Repository追加もdownstream 0で局所化。実外部service未接続分は別 |
 | A-05 Dio／OpenAPI | Dio、`swagger_parser`、OpenAPI 3.1、strict mock、adapter contractを実装 | 検証済み。比較で劣勢だったOpenAPI Generatorは削除。異なる200／202 success model制約はadapter testで保持 |
 | A-06 MVVM | View→ViewModel→Repository→Service、Navigation Intent、UiEffectを代表featureで実装 | 検証済み。UseCaseは共有またはmulti-Repository orchestrationだけに限定 |
-| A-07 Design System／Widgetbook | `packages/design_system`と単一`apps/widgetbook`、代表Goldenを実装 | 概ね検証済み。部品とUse Caseの近接配置をdev dependencyだけで復元できるか再検証中 |
+| A-07 Design System／Widgetbook | `packages/design_system`と単一`apps/widgetbook`、代表Goldenを実装。Use CaseはWidget、Foundation、function-based surface、Material specimenの各所有sourceへ同居し、生成fragmentだけをdev-only entrypointから公開 | 検証済み。production plugin graphにWidgetbook／`url_launcher`を登録せず、catalog app側だけへ隔離できることを確認 |
 | A-08 Semantics／E2E | typed `SemanticId`を動的表示、入力、action、全row内項目へ適用。10,000 rowでviewport-boundを確認 | host PoCは検証済み。iOS／Android release実機のaccessibility／性能は未検証 |
 | A-09 test／CI gate | unit、widget、contract、architecture、generation、Golden、integration入口と`verify:poc`を実装 | host gateは検証済み。GitHub Actions、cross-host Golden、coverage差分gateはDeferred |
 | A-10 typed routing | fixed routeはgo_router_builder、業務routeはimmutable login-session snapshotから動的合成 | 検証済み。別アプリ固有のScandit transitionはこのPoC対象外 |
@@ -173,7 +174,7 @@ state field実験で、生成器は575 outputsを処理し、後段formatterと�
 ### concept適合レビュー
 
 - **適合**: layer方向、生成Provider／State／fixed route、scope lifecycle、immutable route snapshot、Repository error境界、Dio／OpenAPI、typed Semantics、Design Systemのproduction境界は静的検査と代表testを持つ。
-- **構造上の要確認**: Design System部品のUse Caseが部品sourceから離れ、追加漏れを招き得る。production plugin graphを汚さずdev-onlyで近接配置できるなら、現在の`apps/widgetbook/lib/src/design_system`所有よりそちらを優先する。
+- **是正済み**: Design System部品、Foundation、function-based surface、Material specimenのUse Caseをdev-only依存のまま各所有sourceへ同居させ、追加漏れを招く中央ファイル所有を解消した。production APIとplugin graphの隔離はarchitecture validatorとplugin metadataで維持する。
 - **意図的Deferred**: CI／release pipeline、cross-host Golden、coverage gate、OTA、production image SDK、実機performance／accessibility。必要性が未確定なfeature package分割とMelosも導入しない。
 - **外部接続待ち**: Auth0 tenant、Firebase／Crashlytics、signing／Store。本番adapter未接続をarchitecture不適合とは扱わない。
 - **今回の対象外**: offline／outboxの追加scenario。既存実装と回帰testだけを維持する。

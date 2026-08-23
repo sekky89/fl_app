@@ -3,6 +3,7 @@ import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
+import 'package:design_system/widgetbook_catalog.dart' as design_system_catalog;
 
 import 'package:widgetbook_catalog/src/app.directories.g.dart';
 
@@ -55,8 +56,7 @@ List<WidgetbookNode> get aggregateCatalogDirectories => [
         .expand((node) => node.children!)
         .toList(),
   ),
-  WidgetbookCategory(
-    name: 'Design System',
-    children: appScreenCatalogDirectories.where((node) => node.name != 'App Screens').toList(),
-  ),
+  WidgetbookCategory(name: 'Design System', children: designSystemCatalogDirectories),
 ];
+
+List<WidgetbookNode> get designSystemCatalogDirectories => design_system_catalog.directories;

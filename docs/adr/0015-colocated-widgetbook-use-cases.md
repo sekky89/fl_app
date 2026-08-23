@@ -1,9 +1,9 @@
 # ADR 0015: Widgetbook Use Caseを所有Widgetへ同居させる
 
-- Status: Superseded
+- Status: Accepted
 - Date: 2026-07-26
 - Supersedes: ADR 0014
-- Superseded by: ADR 0018
+- Updated: 2026-08-24
 
 ## 文脈
 
@@ -48,8 +48,9 @@ Widgetの変更時に所有sourceと中央生成物を往復する構造は、�
   安定した自動生成方式が提供された場合。
 - component数の増加により、同居Use Caseの保守コストが反復して問題化した場合。
 
-## 置換理由
+## ADR 0018との関係
 
-Widgetbook runtimeのtransitive dependencyに含まれるnative pluginは、Dart symbolのtree shakingとは別に
-production applicationのplugin graphへ登録される。このため「公開APIへ露出せずtree shakingする」だけでは
-production境界を保証できず、ADR 0018の改訂でUse Caseとgeneratorを開発専用catalog appへ移した。
+実行可能な`main()`とアプリScreen Use CaseはADR 0018どおり`apps/widgetbook`が所有する。
+Design System側はWidgetbookをdev dependencyに限定し、同居Use Caseをproductionの`show` exportから除外する。
+production applicationのplugin metadataにWidgetbook由来pluginが入らないことを検査し、この境界が崩れた場合は
+隣接するdev-only sourceへの分離を再評価する。

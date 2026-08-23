@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+// ignore: depend_on_referenced_packages
+import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_layout_theme.dart';
 import '../../foundations/app_tokens.dart';
@@ -7,14 +9,17 @@ import '../../widgets/app_list_tile.dart' as ds;
 
 abstract final class MaterialScreenPatternsCatalog {}
 
+@widgetbook.UseCase(name: 'List and search', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialListAndSearchPattern(BuildContext context) {
   return const _ListAndSearchScreen();
 }
 
+@widgetbook.UseCase(name: 'Details', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialDetailsPattern(BuildContext context) {
   return const _DetailsScreen();
 }
 
+@widgetbook.UseCase(name: 'Form', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
 Widget materialFormPattern(BuildContext context) {
   return const _FormScreen();
 }
