@@ -42,6 +42,9 @@
 | domain enumへcase追加 | downstream 85 files、20 modules、31 tests、増幅85.0 | analyzerが未対応のexhaustive switch 1箇所を失敗として検出 | 閉じた状態をenum／sealed型で表すと、広い影響候補を人手で読む前に必要修正を1箇所へ絞れる | caseに新しいdata／behaviorが伴う変更では、test fixtureやUI契約の追加が別途必要 |
 | design token rename | downstream 118 files、20 modules、3 packages、40 tests。実際のhandwritten consumerは27 paths、analyzerは174 diagnostics | compile errorでrename漏れは検出できた | 中央token変更は広域変更であり、graphは注意喚起にはなるが、174 diagnosticsはcascadeを含み概念的修正数を過大表示する | 視覚的妥当性はanalyzerでは証明できず、選択的Goldenまたは目視reviewが必要 |
 | OpenAPI optional field追加 | 初期change-impactはdownstream 0、test候補0 | `api:validate`は成功したが、Dart graphだけではschema→generator→adapterの依存を追えなかった。既存change-impactへOpenAPI path専用のtask mappingを追加 | schema変更はimport graphではなく、構造検証、生成差分、client／mock／adapter contractの一組で選ぶ必要がある | optional field一例のみ。意味的な200／202差、idempotency、error分類はfixture／contract testが必要 |
+| 画面追加 | 15 files、`+676/-2`。手書き9 files／`+224/-2`、生成6 files／`+452`。既存変更7、新規8 | typed fixed route、Page scope ViewModel、l10n、全動的表示／actionのSemantics、route／widget testを追加。focused test、analyze、architecture、l10nは成功 | 画面単体でもroute、l10n、生成、Semanticsを含むためfile数は増えるが、業務Repository／UseCaseを伴わないUI追加の手書き量は224行に収まった | downstream 91 files、21 modules、35 testsはl10n生成物と中央routerを起点にした保守的な上限で、91 filesの修正を意味しない。cold生成は二重起動競合のため除外 |
+| UseCase追加 | 3 files、`+570`。手書き2 files／265行、Freezed生成1 file／305行 | 既存RepositoryとGatewayを協調し、成功、stale reject、Repository failureのplain unit test 3件、analyze、architectureが成功。downstream 0、impacted test 1 | shared／multi-Repository orchestrationはfeature内に局所化できる。一方、UseCaseごとに独自draft／outcome／failure型を増やすと、追加時点で契約記述量が実処理を上回り得る | 実験用に型を完全に閉じた結果であり、既存domain request／resultを再利用できる実案件では小さくなる。競合したcold生成555.93秒は代表値から除外 |
+| Repository追加 | 7 files、`+720`。手書き5 files／120行、Freezed／Riverpod生成2 files／600行 | domain carrier、stateless contract、deterministic fixture、composition provider、immutability／provider test 2件を追加。downstream 0、impacted test 2、analyze、architectureが成功 | Repository境界の手書き契約は小さく局所化できるが、Freezedとprovider生成物は行数ベースで5倍になる。generated行数をreview量や設計複雑度と同一視しない | service／実I/Oを持たないfixture Repository。production adapter、wire mapping、error分類を加える変更コストは別に必要 |
 | `DevelopmentTrace`撤去 | 対応revision全体で51 files、`+166/-1265`行。専用annotation、runtime、renderer、generator package、生成proxy、DI分岐を削除 | Repository／UseCase契約は既存unit／contract test、外部I/O診断はDio等の境界観測へ分離 | runtime logは契約保証にならず、全method自動traceは新規Repository／UseCaseごとの変更面積を増やしていた | revision統計にはSemantics PoCと文書更新も含むため、全削減行をtrace固有効果とはみなさない |
 | OpenAPI Generator比較client撤去 | 対応revision全体で181 files、`+1945/-11001`行。未使用client、Java wrapper、Bun依存、manifest checker、専用test／gateを削除 | `swagger_parser` client、OpenAPI validation、mock、adapter contractへ一本化。isolated workspaceでは同名placeholder packageを実行し得るfail-open経路も発見 | rollback候補の常時保守は二重生成・二重testの費用に見合わず、revision historyからの復元で足りる | revision統計にはgenerator出力の一回限りの正規化と文書更新も含む。`swagger_parser`の200／202 model制約は残る |
 
@@ -50,6 +53,21 @@
 新機能追加の16 filesは直ちに「多すぎる」とは判断しない。View、ViewModel State、provider、route、Semantics、testを別責務として持つためであり、同じ中央fileへの変更集中とは性質が異なる。見るべき指標はfile数単体ではなく、別featureへのhandwritten変更、中央file変更、無関係な生成差分、focused testで閉じられるかである。
 
 一方、state field、enum、tokenで73〜118のdownstream候補が出たことは、change-impact reportを自動test実行器へ昇格させるべき根拠にはならない。enum追加ではanalyzerが実修正を1箇所へ絞り、token renameではcascade diagnosticsが件数を膨らませた。候補一覧はreview範囲の上限として使い、analyzerと契約testによって狭めるのが妥当である。
+
+### 追加コストと将来の変更コスト
+
+画面、UseCase、Repositoryの初回追加file数だけでは、採用後の変更容易性を評価できない。今回の実測から変更パターンごとに次を区別する。
+
+| 変更パターン | 主な既存file変更 | 変更漏れの検出 | コスト判断 |
+| --- | --- | --- | --- |
+| 同じ画面へ表示／actionを追加 | View、ViewModel State／method、l10n、Semantics catalog、focused test | analyzer、生成差分、Semantics/widget test | Page内に閉じる限り局所的。新しいl10n keyは中央ARBを触るが、全下流testの実行は不要 |
+| 新画面を固定routeへ追加 | 上記に加えroute宣言／生成router | go_router_builder、architecture validator、route test | fixed route registryは中央変更点になる。動的業務画面ならsession snapshotとscreen registry側の契約を使い、route mapを画面ごとに増殖させない |
+| UseCaseの入力field／failure variant追加 | UseCase source、Freezed生成物、呼び出し側switch、test fixture | analyzerのexhaustive switch、生成差分、unit test | sealed／Freezedにより漏れはfail-closedになるが、UseCase固有DTOを無条件に作ると型の増殖コストが高い。既存domain契約を優先する |
+| Repository method／result追加 | contract、production／fixture implementation、provider override、contract test | interface compile error、Freezed／Riverpod生成差分、adapter test | interface変更は全implementationへ意図的に波及する。fixtureを同じcontract testへ通し、method単位のruntime traceは追加しない |
+| API schema変更 | OpenAPI、生成client、mock、adapter fixture | schema validation、client／mock generation check、wire／adapter contract | Dart import graphだけでは選別できないため専用task mappingを維持する。二つ目のgeneratorは持たない |
+| token／共有Widget変更 | design system sourceと代表Golden／widget test | analyzer、選択的Golden、catalog test | import下流は広いが、全画面手修正とは限らない。視覚契約だけは型検査で閉じないため代表caseを選ぶ |
+
+追加実験では、中央fileへの接触数とgenerated比率が単純な総file数より説明力を持った。生成物はreview時にhandwritten diffと分け、変更コスト指標には「既存handwritten fileを何件直したか」「別featureへ修正が漏れたか」「focused testで閉じたか」を優先する。
 
 ## Code generationの変更コスト
 
@@ -63,6 +81,9 @@
 | root package warm AOT | 約1.61秒 | 反復実行では最速 |
 | root package warm JIT | 約4.30秒 | 短命な新規workspaceでは選択肢だが通常反復では不利 |
 | AOT cold | 約25.3秒 | 許容可能だが頻発させない。builder entrypoint cacheがない状態で、pub package downloadの全削除までは行っていない |
+| package／workspace名変更後のAPI client cold AOT | 144秒 | package identityとbuilder cacheを一度に失効したrename固有値。生成器本体は0.369秒 |
+| 同API clientの直後の生成check | 7.92秒 | no-changeの日常経路へ復帰 |
+| root／Design System／Widgetbook全生成check | 34.09秒 | root 2秒、Design System 1秒に対してWidgetbook generatorが19秒を占めた。catalog source未変更時の再解析抑制は追加調査対象 |
 
 `build_runner`自体はincrementalである。AOTのcoldは、アプリrelease buildのAOTではなく、Freezed、JSON serialization、Retrofit、source_gen等のbuilder実行programを再コンパイルする状態を指す。通常のsource変更ではasset graphとbuilder entrypointを再利用できる。
 
@@ -125,6 +146,37 @@ state field実験で、生成器は575 outputsを処理し、後段formatterと�
 | change-impact report | 限定的な独自補助toolとして妥当 | import解決と既存task推薦だけに留め、自動runnerや正解判定器へ拡張しない |
 | architecture validator／Semgrep／official analyzer plugin | 標準toolだけでは表せないrepository固有policyの機械化 | 既存checkを維持。意味判断まで独自lintへ詰め込まない |
 | Golden／Semantics PoC | Flutter標準test APIによるrepository固有contract | 少数の代表caseを維持し、全catalog snapshotや独自画像基盤へ拡張しない |
+
+## 別アプリのリファクタ計画との対応
+
+`ARCHITECTURE_REFACTORING_PLAN.md`のA-01〜A-16は別アプリ向けの提案であり、このPoCへの指示ではない。共通する検証観点について、現時点の状態を次のように整理する。
+
+| 施策 | このPoCの状態 | 判定／残り |
+| --- | --- | --- |
+| A-01 境界と静的強制 | `app`、`bootstrap`、`data`、`domain`、`routing`、`ui`とworkspace packageをarchitecture validator／Semgrepで検査 | 検証済み。featureごとのpackage分割や独自analyzer pluginは不要。module内directory境界で十分 |
+| A-02 Riverpod codegen | Riverpod 3、生成Provider、Freezed State、typed owner ID／auto-dispose familyを採用 | 検証済み。scope lifecycleはchild pop、flow exit、logout、auth expiryを別testで保持 |
+| A-03 Freezed／sealed result | DTO、ViewModel State、Repository carrierにFreezed、有限variantにsealed／enumを使用 | 検証済み。追加実験ではgenerated比率が高いため、強い不変条件やUseCase固有DTOへの機械採用は避ける |
+| A-04 Repository | abstract contract、stateless service、fixture／API adapter、typed errorを実装 | 検証済み。新規Repository追加もdownstream 0で局所化。実外部service未接続分は別 |
+| A-05 Dio／OpenAPI | Dio、`swagger_parser`、OpenAPI 3.1、strict mock、adapter contractを実装 | 検証済み。比較で劣勢だったOpenAPI Generatorは削除。異なる200／202 success model制約はadapter testで保持 |
+| A-06 MVVM | View→ViewModel→Repository→Service、Navigation Intent、UiEffectを代表featureで実装 | 検証済み。UseCaseは共有またはmulti-Repository orchestrationだけに限定 |
+| A-07 Design System／Widgetbook | `packages/design_system`と単一`apps/widgetbook`、代表Goldenを実装 | 概ね検証済み。部品とUse Caseの近接配置をdev dependencyだけで復元できるか再検証中 |
+| A-08 Semantics／E2E | typed `SemanticId`を動的表示、入力、action、全row内項目へ適用。10,000 rowでviewport-boundを確認 | host PoCは検証済み。iOS／Android release実機のaccessibility／性能は未検証 |
+| A-09 test／CI gate | unit、widget、contract、architecture、generation、Golden、integration入口と`verify:poc`を実装 | host gateは検証済み。GitHub Actions、cross-host Golden、coverage差分gateはDeferred |
+| A-10 typed routing | fixed routeはgo_router_builder、業務routeはimmutable login-session snapshotから動的合成 | 検証済み。別アプリ固有のScandit transitionはこのPoC対象外 |
+| A-11 impact可視化 | lightweightなimport逆依存と既存mise task推薦を実装 | 補助用途として検証済み。PR comment bot、dashboard、自動test selectorへは拡張しない |
+| A-12 YAGNI／dead code | `DevelopmentTrace`、劣勢generator、独立HTTP harness等を撤去 | 継続方針。coverage 0だけによる自動削除は行わない |
+| A-13 Shorebird | OTA境界と後付け方針のみ | 未検証／Deferred。基本機能、Store配布、実hotfix分類より先に導入しない |
+| A-14 AI開発基盤 | `docs/concept.md`、ADR、AGENTS、repository skill、mise入口、architecture／generation checkを整備 | 検証済み。新しいorchestrator／DSL／万能scaffoldは追加しない |
+| A-15 HAL抽象 | image recognition、audio、hapticにinterface、fixture、lifecycle契約を実装 | 境界は検証済み。本番SDK／実端末adapterとRFID／printer固有要件は未検証 |
+| A-16 Talker | typed event、Router／Dio／provider等のadapterを実装 | 基本境界は検証済み。全UseCase／Repository traceは撤去。debug payload表示、native SDK log、実Crashlyticsは未接続 |
+
+### concept適合レビュー
+
+- **適合**: layer方向、生成Provider／State／fixed route、scope lifecycle、immutable route snapshot、Repository error境界、Dio／OpenAPI、typed Semantics、Design Systemのproduction境界は静的検査と代表testを持つ。
+- **構造上の要確認**: Design System部品のUse Caseが部品sourceから離れ、追加漏れを招き得る。production plugin graphを汚さずdev-onlyで近接配置できるなら、現在の`apps/widgetbook/lib/src/design_system`所有よりそちらを優先する。
+- **意図的Deferred**: CI／release pipeline、cross-host Golden、coverage gate、OTA、production image SDK、実機performance／accessibility。必要性が未確定なfeature package分割とMelosも導入しない。
+- **外部接続待ち**: Auth0 tenant、Firebase／Crashlytics、signing／Store。本番adapter未接続をarchitecture不適合とは扱わない。
+- **今回の対象外**: offline／outboxの追加scenario。既存実装と回帰testだけを維持する。
 
 ## 未検証と次の判断
 
