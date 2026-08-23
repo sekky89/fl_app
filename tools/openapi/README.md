@@ -1,7 +1,7 @@
 # OpenAPI client generation
 
 The API client is generated from `openapi/openapi.yaml` with OpenAPI Generator
-`7.23.0` and the stable `dart-dio` generator. The generated package deliberately
+`7.24.0` and the stable `dart-dio` generator. The generated package deliberately
 uses the generator's default `built_value` serialization path.
 
 Run generation from the repository root:

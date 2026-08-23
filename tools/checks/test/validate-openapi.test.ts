@@ -19,14 +19,16 @@ afterEach(async () => {
 });
 
 describe("validateOpenApi", () => {
-  test("accepts a structurally valid OpenAPI document", async () => {
-    const root = await repositoryWith("openapi: 3.0.3\ninfo:\n  title: Example\n  version: 1.0.0\npaths: {}\n");
+  test("accepts an OpenAPI 3.1 document with JSON Schema nullability", async () => {
+    const root = await repositoryWith(
+      'openapi: 3.1.0\ninfo:\n  title: Example\n  version: 1.0.0\npaths: {}\ncomponents:\n  schemas:\n    OptionalText:\n      type: [string, "null"]\n',
+    );
 
     await expect(validateOpenApi(root)).resolves.toBeUndefined();
   });
 
   test("rejects an invalid OpenAPI document", async () => {
-    const root = await repositoryWith("openapi: 3.0.3\ninfo:\n  title: Example\npaths: {}\n");
+    const root = await repositoryWith("openapi: 3.1.0\ninfo:\n  title: Example\npaths: {}\n");
 
     await expect(validateOpenApi(root)).rejects.toThrow();
   });

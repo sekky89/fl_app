@@ -4,6 +4,8 @@ Future<void> main() async {
   final root = File.fromUri(Platform.script).parent.parent.parent;
   final package = Directory.fromUri(root.uri.resolve('packages/api_client/'));
   final generatorMetadata = Directory.fromUri(package.uri.resolve('.openapi-generator/'));
+  final generatorConfiguration = File.fromUri(root.uri.resolve('tools/checks/openapitools.json'));
+  final clientConfiguration = File.fromUri(root.uri.resolve('tools/openapi/config.yaml'));
 
   if (!File.fromUri(root.uri.resolve('openapi/openapi.yaml')).existsSync()) {
     stderr.writeln('Run this tool from a checkout containing openapi/openapi.yaml.');
@@ -21,10 +23,10 @@ Future<void> main() async {
     'x',
     'openapi-generator-cli',
     '--openapitools',
-    'openapitools.json',
+    generatorConfiguration.path,
     'generate',
     '--config',
-    '../openapi/config.yaml',
+    clientConfiguration.path,
   ], workingDirectory: Directory.fromUri(root.uri.resolve('tools/checks/')).path);
   if (generatorMetadata.existsSync()) {
     generatorMetadata.deleteSync(recursive: true);

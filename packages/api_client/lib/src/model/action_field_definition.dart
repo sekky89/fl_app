@@ -130,15 +130,18 @@ class _$ActionFieldDefinitionSerializer implements PrimitiveSerializer<ActionFie
           result.required_ = valueDes;
           break;
         case r'maxLength':
-          final valueDes = serializers.deserialize(value, specifiedType: const FullType(int)) as int;
+          final valueDes = serializers.deserialize(value, specifiedType: const FullType.nullable(int)) as int?;
+          if (valueDes == null) continue;
           result.maxLength = valueDes;
           break;
         case r'minimum':
-          final valueDes = serializers.deserialize(value, specifiedType: const FullType(num)) as num;
+          final valueDes = serializers.deserialize(value, specifiedType: const FullType.nullable(num)) as num?;
+          if (valueDes == null) continue;
           result.minimum = valueDes;
           break;
         case r'maximum':
-          final valueDes = serializers.deserialize(value, specifiedType: const FullType(num)) as num;
+          final valueDes = serializers.deserialize(value, specifiedType: const FullType.nullable(num)) as num?;
+          if (valueDes == null) continue;
           result.maximum = valueDes;
           break;
         default:

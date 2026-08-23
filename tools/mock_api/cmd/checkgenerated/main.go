@@ -9,7 +9,7 @@ import (
 	"strconv"
 )
 
-const generator = "github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.5.0"
+const generator = "github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.8.0"
 
 func main() {
 	want, err := os.ReadFile("internal/api/api.gen.go")

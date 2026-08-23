@@ -88,7 +88,8 @@ class _$FieldErrorSerializer implements PrimitiveSerializer<FieldError> {
       final value = serializedList[i + 1];
       switch (key) {
         case r'targetItemId':
-          final valueDes = serializers.deserialize(value, specifiedType: const FullType(String)) as String;
+          final valueDes = serializers.deserialize(value, specifiedType: const FullType.nullable(String)) as String?;
+          if (valueDes == null) continue;
           result.targetItemId = valueDes;
           break;
         case r'fieldId':

@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
   title: FieldFlow PoC API
   version: 0.1.0
@@ -532,9 +532,9 @@ components:
           type: string
           pattern: '^/[-a-zA-Z0-9_/:]+$'
         parentRouteId:
-          allOf:
+          anyOf:
             - $ref: '#/components/schemas/TechnicalId'
-          nullable: true
+            - type: 'null'
         presentation:
           type: string
           enum: [page, fullscreen_dialog]
@@ -552,8 +552,7 @@ components:
           items:
             $ref: '#/components/schemas/Step1Item'
         nextCursor:
-          type: string
-          nullable: true
+          type: [string, 'null']
         hasMore:
           type: boolean
 
@@ -569,8 +568,7 @@ components:
           items:
             $ref: '#/components/schemas/Step2Item'
         nextCursor:
-          type: string
-          nullable: true
+          type: [string, 'null']
         hasMore:
           type: boolean
 
@@ -592,8 +590,7 @@ components:
           minLength: 1
           maxLength: 300
         subtitle:
-          type: string
-          nullable: true
+          type: [string, 'null']
           maxLength: 500
         status:
           $ref: '#/components/schemas/TechnicalId'
@@ -621,8 +618,7 @@ components:
           minLength: 1
           maxLength: 300
         subtitle:
-          type: string
-          nullable: true
+          type: [string, 'null']
           maxLength: 500
         status:
           $ref: '#/components/schemas/TechnicalId'
@@ -762,13 +758,13 @@ components:
           type: string
           format: date-time
         result:
-          allOf:
+          anyOf:
             - $ref: '#/components/schemas/ActionExecutionResult'
-          nullable: true
+            - type: 'null'
         error:
-          allOf:
+          anyOf:
             - $ref: '#/components/schemas/ErrorResponse'
-          nullable: true
+            - type: 'null'
 
     ActionItemResult:
       type: object
@@ -783,12 +779,10 @@ components:
           type: string
           enum: [completed, failed]
         newVersion:
-          type: string
-          nullable: true
+          type: [string, 'null']
           maxLength: 128
         errorCode:
-          type: string
-          nullable: true
+          type: [string, 'null']
           maxLength: 128
 
     ItemReference:

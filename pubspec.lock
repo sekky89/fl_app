@@ -636,6 +636,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.0"
+  json_serializable:
+    dependency: transitive
+    description:
+      name: json_serializable
+      sha256: e45aefa0324f08c683caafbb94b72837aa6193c61822799c916e45f4a263113d
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.14.1"
   leak_tracker:
     dependency: transitive
     description:
@@ -924,6 +932,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.5"
+  protobuf:
+    dependency: transitive
+    description:
+      name: protobuf
+      sha256: "75ec242d22e950bdcc79ee38dd520ce4ee0bc491d7fadc4ea47694604d22bf06"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.0.0"
   pub_semver:
     dependency: transitive
     description:
@@ -972,6 +988,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.5"
+  retrofit:
+    dependency: transitive
+    description:
+      name: retrofit
+      sha256: d700c1e7599bc6327cbe19ec7a2c87b595f6063ce888e8015f30cab655972331
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.10.0"
+  retrofit_generator:
+    dependency: transitive
+    description:
+      name: retrofit_generator
+      sha256: b130dd5a2325ed2bd55dc31a83fe54dd76a87d1a35f1f7d302c8b74b5dbb3d04
+      url: "https://pub.dev"
+    source: hosted
+    version: "10.2.9"
   riverpod:
     dependency: transitive
     description:
@@ -1169,6 +1201,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  swagger_parser:
+    dependency: transitive
+    description:
+      name: swagger_parser
+      sha256: "21e69dc826a9302802f943a581eae51c8290bc4a79cc80681c914ade2538131e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.44.1"
   sync_http:
     dependency: transitive
     description:

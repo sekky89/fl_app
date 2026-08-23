@@ -15,7 +15,7 @@ const repository = async (): Promise<string> => {
     mkdir(resolve(root, "packages/api_client/lib/src"), { recursive: true }),
   ]);
   await Promise.all([
-    writeFile(resolve(root, "openapi/openapi.yaml"), "openapi: 3.0.3\n"),
+    writeFile(resolve(root, "openapi/openapi.yaml"), "openapi: 3.1.0\n"),
     writeFile(resolve(root, "tools/openapi/config.yaml"), "generatorName: dart\n"),
     writeFile(resolve(root, "tools/openapi/generate.dart"), "void main() {}\n"),
     writeFile(resolve(root, "packages/api_client/lib/api.dart"), "export 'src/model.dart';\n"),

@@ -83,7 +83,7 @@ func (s *Server) GetSessionConfiguration(ctx context.Context, _ api.GetSessionCo
 	case "forbidden":
 		return api.GetSessionConfiguration403JSONResponse{ForbiddenJSONResponse: api.ForbiddenJSONResponse(errorResponse("auth.forbidden", false))}, nil
 	case "unavailable":
-		return api.GetSessionConfiguration503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: 1}}}, nil
+		return api.GetSessionConfiguration503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: pointer(1)}}}, nil
 	}
 
 	filterIDs := []string{"all", "ready"}
@@ -106,7 +106,7 @@ func (s *Server) GetSessionConfiguration(ctx context.Context, _ api.GetSessionCo
 			{RouteId: "inventory.step2", ScreenId: "workflow.step2.list", Path: "/workflows/:workflowId/step-2/:step1ItemId", ParentRouteId: pointer("inventory.step1"), Presentation: api.RouteDefinitionPresentationPage, Scope: api.RouteDefinitionScopePage},
 		},
 	}
-	return api.GetSessionConfiguration200JSONResponse{Body: configuration, Headers: api.GetSessionConfiguration200ResponseHeaders{ETag: `"mock-1"`}}, nil
+	return api.GetSessionConfiguration200JSONResponse{Body: configuration, Headers: api.GetSessionConfiguration200ResponseHeaders{ETag: pointer(`"mock-1"`)}}, nil
 }
 
 func (s *Server) ListStep1Items(ctx context.Context, request api.ListStep1ItemsRequestObject) (api.ListStep1ItemsResponseObject, error) {
@@ -160,7 +160,7 @@ func (s *Server) ExecuteWorkflowAction(ctx context.Context, request api.ExecuteW
 	if record.async {
 		return api.ExecuteWorkflowAction202JSONResponse{
 			Body:    api.ActionAccepted{OperationId: record.operationID, ClientOperationId: record.clientOperationID, State: api.ActionAcceptedStateAccepted, AcceptedAt: fixtureTime},
-			Headers: api.ExecuteWorkflowAction202ResponseHeaders{Location: "/v1/operations/" + record.operationID.String()},
+			Headers: api.ExecuteWorkflowAction202ResponseHeaders{Location: pointer("/v1/operations/" + record.operationID.String())},
 		}, nil
 	}
 	return api.ExecuteWorkflowAction200JSONResponse(completedResult(record)), nil
@@ -176,7 +176,7 @@ func (s *Server) GetOperation(ctx context.Context, request api.GetOperationReque
 	case "not_found":
 		return api.GetOperation404JSONResponse{NotFoundJSONResponse: api.NotFoundJSONResponse(errorResponse("operation.not_found", false))}, nil
 	case "unavailable":
-		return api.GetOperation503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: 1}}}, nil
+		return api.GetOperation503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: pointer(1)}}}, nil
 	}
 	record, ok := s.operation(request.OperationId)
 	if !ok {
@@ -262,7 +262,7 @@ func step1Error(kind string) api.ListStep1ItemsResponseObject {
 	case "not_found":
 		return api.ListStep1Items404JSONResponse{NotFoundJSONResponse: api.NotFoundJSONResponse(errorResponse("workflow.not_found", false))}
 	case "unavailable":
-		return api.ListStep1Items503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: 1}}}
+		return api.ListStep1Items503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: pointer(1)}}}
 	default:
 		return nil
 	}
@@ -309,16 +309,16 @@ func actionError(kind string, targetItemID *string) api.ExecuteWorkflowActionRes
 	case "validation":
 		return api.ExecuteWorkflowAction422JSONResponse{ValidationFailedJSONResponse: api.ValidationFailedJSONResponse(api.ValidationErrorResponse{ErrorId: uuid.MustParse("00000000-0000-4000-8000-000000000004"), Code: "validation.failed", Parameters: []api.ErrorParameter{}, Retryable: false, FieldErrors: []api.FieldError{{TargetItemId: targetItemID, FieldId: "quantity", Code: "quantity.out_of_range", Parameters: []api.ErrorParameter{{Name: "maximum", Value: "999"}}}}})}
 	case "rate_limit":
-		return api.ExecuteWorkflowAction429JSONResponse{TooManyRequestsJSONResponse: api.TooManyRequestsJSONResponse{Body: errorResponse("rate_limit.exceeded", true), Headers: api.TooManyRequestsResponseHeaders{RetryAfter: 1}}}
+		return api.ExecuteWorkflowAction429JSONResponse{TooManyRequestsJSONResponse: api.TooManyRequestsJSONResponse{Body: errorResponse("rate_limit.exceeded", true), Headers: api.TooManyRequestsResponseHeaders{RetryAfter: pointer(1)}}}
 	case "unavailable":
-		return api.ExecuteWorkflowAction503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: 1}}}
+		return api.ExecuteWorkflowAction503JSONResponse{ServiceUnavailableJSONResponse: api.ServiceUnavailableJSONResponse{Body: errorResponse("service.unavailable", true), Headers: api.ServiceUnavailableResponseHeaders{RetryAfter: pointer(1)}}}
 	default:
 		return nil
 	}
 }
 
 func conflictResponse(code string, retryable bool) api.ExecuteWorkflowActionResponseObject {
-	return api.ExecuteWorkflowAction409JSONResponse{ConflictJSONResponse: api.ConflictJSONResponse{Body: errorResponse(code, retryable), Headers: api.ConflictResponseHeaders{RetryAfter: 1}}}
+	return api.ExecuteWorkflowAction409JSONResponse{ConflictJSONResponse: api.ConflictJSONResponse{Body: errorResponse(code, retryable), Headers: api.ConflictResponseHeaders{RetryAfter: pointer(1)}}}
 }
 
 func errorResponse(code string, retryable bool) api.ErrorResponse {

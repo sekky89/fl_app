@@ -1,0 +1,323 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'session_configuration.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$SessionConfiguration {
+
+ int get schemaVersion; String get configurationVersion; DateTime get generatedAt; CurrentUser get currentUser; List<WorkflowDefinition> get workflows; List<RouteDefinition> get routes;
+/// Create a copy of SessionConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<SessionConfiguration> get copyWith => _$SessionConfigurationCopyWithImpl<SessionConfiguration>(this as SessionConfiguration, _$identity);
+
+  /// Serializes this SessionConfiguration to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.generatedAt, generatedAt) || other.generatedAt == generatedAt)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other.workflows, workflows)&&const DeepCollectionEquality().equals(other.routes, routes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,schemaVersion,configurationVersion,generatedAt,currentUser,const DeepCollectionEquality().hash(workflows),const DeepCollectionEquality().hash(routes));
+
+@override
+String toString() {
+  return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, generatedAt: $generatedAt, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SessionConfigurationCopyWith<$Res>  {
+  factory $SessionConfigurationCopyWith(SessionConfiguration value, $Res Function(SessionConfiguration) _then) = _$SessionConfigurationCopyWithImpl;
+@useResult
+$Res call({
+ int schemaVersion, String configurationVersion, DateTime generatedAt, CurrentUser currentUser, List<WorkflowDefinition> workflows, List<RouteDefinition> routes
+});
+
+
+$CurrentUserCopyWith<$Res> get currentUser;
+
+}
+/// @nodoc
+class _$SessionConfigurationCopyWithImpl<$Res>
+    implements $SessionConfigurationCopyWith<$Res> {
+  _$SessionConfigurationCopyWithImpl(this._self, this._then);
+
+  final SessionConfiguration _self;
+  final $Res Function(SessionConfiguration) _then;
+
+/// Create a copy of SessionConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? configurationVersion = null,Object? generatedAt = null,Object? currentUser = null,Object? workflows = null,Object? routes = null,}) {
+  return _then(SessionConfiguration(
+schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
+as int,configurationVersion: null == configurationVersion ? _self.configurationVersion : configurationVersion // ignore: cast_nullable_to_non_nullable
+as String,generatedAt: null == generatedAt ? _self.generatedAt : generatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,currentUser: null == currentUser ? _self.currentUser : currentUser // ignore: cast_nullable_to_non_nullable
+as CurrentUser,workflows: null == workflows ? _self.workflows : workflows // ignore: cast_nullable_to_non_nullable
+as List<WorkflowDefinition>,routes: null == routes ? _self.routes : routes // ignore: cast_nullable_to_non_nullable
+as List<RouteDefinition>,
+  ));
+}
+/// Create a copy of SessionConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CurrentUserCopyWith<$Res> get currentUser {
+  
+  return $CurrentUserCopyWith<$Res>(_self.currentUser, (value) {
+    return _then(_self.copyWith(currentUser: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [SessionConfiguration].
+extension SessionConfigurationPatterns on SessionConfiguration {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SessionConfiguration value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SessionConfiguration() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SessionConfiguration value)  $default,){
+final _that = this;
+switch (_that) {
+case _SessionConfiguration():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SessionConfiguration value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SessionConfiguration() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  String configurationVersion,  DateTime generatedAt,  CurrentUser currentUser,  List<WorkflowDefinition> workflows,  List<RouteDefinition> routes)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SessionConfiguration() when $default != null:
+return $default(_that.schemaVersion,_that.configurationVersion,_that.generatedAt,_that.currentUser,_that.workflows,_that.routes);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  String configurationVersion,  DateTime generatedAt,  CurrentUser currentUser,  List<WorkflowDefinition> workflows,  List<RouteDefinition> routes)  $default,) {final _that = this;
+switch (_that) {
+case _SessionConfiguration():
+return $default(_that.schemaVersion,_that.configurationVersion,_that.generatedAt,_that.currentUser,_that.workflows,_that.routes);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  String configurationVersion,  DateTime generatedAt,  CurrentUser currentUser,  List<WorkflowDefinition> workflows,  List<RouteDefinition> routes)?  $default,) {final _that = this;
+switch (_that) {
+case _SessionConfiguration() when $default != null:
+return $default(_that.schemaVersion,_that.configurationVersion,_that.generatedAt,_that.currentUser,_that.workflows,_that.routes);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SessionConfiguration implements SessionConfiguration {
+  const _SessionConfiguration({required this.schemaVersion, required this.configurationVersion, required this.generatedAt, required this.currentUser, required  List<WorkflowDefinition> workflows, required  List<RouteDefinition> routes}): _workflows = workflows,_routes = routes;
+  factory _SessionConfiguration.fromJson(Map<String, dynamic> json) => _$SessionConfigurationFromJson(json);
+
+@override final  int schemaVersion;
+@override final  String configurationVersion;
+@override final  DateTime generatedAt;
+@override final  CurrentUser currentUser;
+ final  List<WorkflowDefinition> _workflows;
+@override List<WorkflowDefinition> get workflows {
+  if (_workflows is EqualUnmodifiableListView) return _workflows;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_workflows);
+}
+
+ final  List<RouteDefinition> _routes;
+@override List<RouteDefinition> get routes {
+  if (_routes is EqualUnmodifiableListView) return _routes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_routes);
+}
+
+
+/// Create a copy of SessionConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SessionConfigurationCopyWith<_SessionConfiguration> get copyWith => __$SessionConfigurationCopyWithImpl<_SessionConfiguration>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SessionConfigurationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.generatedAt, generatedAt) || other.generatedAt == generatedAt)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other._workflows, _workflows)&&const DeepCollectionEquality().equals(other._routes, _routes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,schemaVersion,configurationVersion,generatedAt,currentUser,const DeepCollectionEquality().hash(_workflows),const DeepCollectionEquality().hash(_routes));
+
+@override
+String toString() {
+  return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, generatedAt: $generatedAt, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SessionConfigurationCopyWith<$Res> implements $SessionConfigurationCopyWith<$Res> {
+  factory _$SessionConfigurationCopyWith(_SessionConfiguration value, $Res Function(_SessionConfiguration) _then) = __$SessionConfigurationCopyWithImpl;
+@override @useResult
+$Res call({
+ int schemaVersion, String configurationVersion, DateTime generatedAt, CurrentUser currentUser, List<WorkflowDefinition> workflows, List<RouteDefinition> routes
+});
+
+
+@override $CurrentUserCopyWith<$Res> get currentUser;
+
+}
+/// @nodoc
+class __$SessionConfigurationCopyWithImpl<$Res>
+    implements _$SessionConfigurationCopyWith<$Res> {
+  __$SessionConfigurationCopyWithImpl(this._self, this._then);
+
+  final _SessionConfiguration _self;
+  final $Res Function(_SessionConfiguration) _then;
+
+/// Create a copy of SessionConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? configurationVersion = null,Object? generatedAt = null,Object? currentUser = null,Object? workflows = null,Object? routes = null,}) {
+  return _then(_SessionConfiguration(
+schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
+as int,configurationVersion: null == configurationVersion ? _self.configurationVersion : configurationVersion // ignore: cast_nullable_to_non_nullable
+as String,generatedAt: null == generatedAt ? _self.generatedAt : generatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,currentUser: null == currentUser ? _self.currentUser : currentUser // ignore: cast_nullable_to_non_nullable
+as CurrentUser,workflows: null == workflows ? _self._workflows : workflows // ignore: cast_nullable_to_non_nullable
+as List<WorkflowDefinition>,routes: null == routes ? _self._routes : routes // ignore: cast_nullable_to_non_nullable
+as List<RouteDefinition>,
+  ));
+}
+
+/// Create a copy of SessionConfiguration
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CurrentUserCopyWith<$Res> get currentUser {
+  
+  return $CurrentUserCopyWith<$Res>(_self.currentUser, (value) {
+    return _then(_self.copyWith(currentUser: value));
+  });
+}
+}
+
+// dart format on

@@ -9,6 +9,7 @@ environment:
 workspace:
   - apps/app_widgetbook
   - packages/api_client
+  - packages/api_client_swagger_poc
   - packages/api_runtime
   - packages/design_system
   - packages/image_recognition

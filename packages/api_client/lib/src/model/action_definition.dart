@@ -110,7 +110,8 @@ class _$ActionDefinitionSerializer implements PrimitiveSerializer<ActionDefiniti
           result.target = valueDes;
           break;
         case r'requiresConfirmation':
-          final valueDes = serializers.deserialize(value, specifiedType: const FullType(bool)) as bool;
+          final valueDes = serializers.deserialize(value, specifiedType: const FullType.nullable(bool)) as bool?;
+          if (valueDes == null) continue;
           result.requiresConfirmation = valueDes;
           break;
         case r'inputFields':

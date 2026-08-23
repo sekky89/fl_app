@@ -1,0 +1,24 @@
+swagger_parser:
+  schema_path: ../../openapi/openapi.yaml
+  output_directory: lib/src/generated
+  name: api
+  language: dart
+  json_serializer: freezed
+  use_freezed3: true
+  default_content_type: application/json
+  extras_parameter_by_default: true
+  add_openapi_metadata: true
+  dio_options_parameter_by_default: true
+  root_client: true
+  root_client_name: ApiClient
+  export_file: true
+  put_in_folder: true
+  put_clients_in_folder: true
+  merge_clients: false
+  path_method_name: false
+  enums_parent_prefix: true
+  unknown_enum_value: true
+  mark_files_as_generated: true
+  original_http_response: true
+  include_if_null: false
+  use_flutter_compute: false

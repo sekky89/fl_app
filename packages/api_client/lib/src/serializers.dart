@@ -73,6 +73,37 @@ part 'serializers.g.dart';
 ])
 Serializers serializers =
     (_$serializers.toBuilder()
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(ActionDefinition)]),
+            () => ListBuilder<ActionDefinition>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(ActionFieldDefinition)]),
+            () => ListBuilder<ActionFieldDefinition>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltSet, [FullType(WorkflowDefinition)]),
+            () => SetBuilder<WorkflowDefinition>(),
+          )
+          ..addBuilderFactory(const FullType(BuiltSet, [FullType(String)]), () => SetBuilder<String>())
+          ..addBuilderFactory(const FullType(BuiltList, [FullType(FieldError)]), () => ListBuilder<FieldError>())
+          ..addBuilderFactory(const FullType(BuiltList, [FullType(Step1Item)]), () => ListBuilder<Step1Item>())
+          ..addBuilderFactory(const FullType(BuiltList, [FullType(DisplayValue)]), () => ListBuilder<DisplayValue>())
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(RouteDefinition)]),
+            () => ListBuilder<RouteDefinition>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(ActionItemResult)]),
+            () => ListBuilder<ActionItemResult>(),
+          )
+          ..addBuilderFactory(const FullType(BuiltList, [FullType(ActionTarget)]), () => ListBuilder<ActionTarget>())
+          ..addBuilderFactory(
+            const FullType(BuiltList, [FullType(ErrorParameter)]),
+            () => ListBuilder<ErrorParameter>(),
+          )
+          ..addBuilderFactory(const FullType(BuiltList, [FullType(Step2Item)]), () => ListBuilder<Step2Item>())
+          ..addBuilderFactory(const FullType(BuiltList, [FullType(ActionInput)]), () => ListBuilder<ActionInput>())
           ..add(const OneOfSerializer())
           ..add(const AnyOfSerializer())
           ..add(const DateSerializer())

@@ -115,8 +115,9 @@ class _$ListStepDefinitionSerializer implements PrimitiveSerializer<ListStepDefi
           break;
         case r'filterIds':
           final valueDes =
-              serializers.deserialize(value, specifiedType: const FullType(BuiltSet, [FullType(String)]))
-                  as BuiltSet<String>;
+              serializers.deserialize(value, specifiedType: const FullType.nullable(BuiltSet, [FullType(String)]))
+                  as BuiltSet<String>?;
+          if (valueDes == null) continue;
           result.filterIds.replace(valueDes);
           break;
         default:
