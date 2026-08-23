@@ -107,7 +107,7 @@ run = "dart run tools/dart/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:app-widgetbook", "mise run test:design-system", "mise run test:development-trace-generator", "mise run test:image-recognition", "mise run test:api-client", "mise run test:api-client:swagger-poc", "mise run test:api-runtime", "mise run test:mock-api", "mise run test:mock-api-client"]
+run = ["mise run test:business-app", "mise run test:app-widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:api-client:swagger-poc", "mise run test:api-runtime", "mise run test:mock-api", "mise run test:mock-api-client"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
@@ -131,11 +131,6 @@ run = [
 description = "Regenerate the representative Widgetbook Golden baselines intentionally"
 dir = "{{config_root}}/apps/app_widgetbook"
 run = "flutter test --update-goldens test/golden_stability_test.dart"
-
-[tasks."test:development-trace-generator"]
-description = "Run development trace generator tests"
-dir = "{{config_root}}/packages/development_trace_generator"
-run = "dart test"
 
 [tasks."build:http-measurement:android"]
 description = "Build the opt-in HTTP measurement entrypoint for Android debug"

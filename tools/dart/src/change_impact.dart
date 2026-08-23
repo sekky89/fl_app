@@ -283,7 +283,6 @@ List<String> _recommendedTasks({
         'packages/api_client_swagger_poc' => 'mise run test:api-client:swagger-poc',
         'packages/api_runtime' => 'mise run test:api-runtime',
         'packages/design_system' => 'mise run test:design-system',
-        'packages/development_trace_generator' => 'mise run test:development-trace-generator',
         'packages/image_recognition' => 'mise run test:image-recognition',
         _ => 'mise run test:business-app',
       });

@@ -1,9 +1,7 @@
-import 'package:fl_app/domain/observability/development_trace.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'outbox_status_repository.freezed.dart';
-part 'outbox_status_repository.g.dart';
 
 enum OutboxFailureKind {
   transientExhausted,
@@ -43,7 +41,6 @@ abstract class FailedOutboxOperation with _$FailedOutboxOperation {
 }
 
 /// Observable, user-scoped queue state consumed by synchronization UI.
-@DevelopmentTrace()
 abstract interface class OutboxStatusRepository {
   Stream<OutboxQueueStatus> watchStatus(String userId);
 

@@ -9,10 +9,8 @@ import 'package:fl_app/bootstrap/marionette_bootstrap.dart';
 import 'package:fl_app/bootstrap/app_config.dart';
 import 'package:fl_app/app/feedback/user_feedback_factory.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
-import 'package:fl_app/app/logging/development_trace_logging.dart';
 import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
-import 'package:fl_app/domain/observability/development_trace.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter/foundation.dart';
@@ -66,10 +64,6 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
         if (logging != null) navigatorObserversProvider.overrideWithValue([logging.routeObserver]),
         if (logging != null) developmentDioDiagnosticsProvider.overrideWithValue(logging.dioDiagnostics),
         if (logging != null) appPerformanceLoggerProvider.overrideWithValue(logging.performanceLogger),
-        if (logging != null)
-          developmentTraceRuntimeProvider.overrideWithValue(
-            DevelopmentTraceRuntime(DevelopmentTraceAppLogSink(logging.logger)),
-          ),
       ],
       child: const App(),
     ),

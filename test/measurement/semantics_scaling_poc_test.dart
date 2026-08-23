@@ -8,7 +8,7 @@ const _rowCount = 10000;
 const _rowExtent = 56.0;
 const _timingSampleCount = 5;
 
-enum _IdentifierStrategy { none, viewportContract, everyBuiltRow }
+enum _IdentifierStrategy { none, viewportContract, everyRequiredRowElement }
 
 void main() {
   testWidgets('Semantics identifier strategies preserve lazy construction and expose their structural cost', (
@@ -48,7 +48,7 @@ Future<void> _runProbe(WidgetTester tester) async {
 
   final noIdentifiers = results[_IdentifierStrategy.none]!;
   final viewportContract = results[_IdentifierStrategy.viewportContract]!;
-  final everyBuiltRow = results[_IdentifierStrategy.everyBuiltRow]!;
+  final everyRequiredRowElement = results[_IdentifierStrategy.everyRequiredRowElement]!;
 
   for (final result in results.values) {
     expect(result.initialUniqueBuiltRows, isPositive);
@@ -60,8 +60,11 @@ Future<void> _runProbe(WidgetTester tester) async {
 
   expect(noIdentifiers.initialIdentifierCount, 0);
   expect(viewportContract.initialIdentifierCount, 2);
-  expect(everyBuiltRow.initialIdentifierCount, greaterThanOrEqualTo(everyBuiltRow.initialUniqueBuiltRows));
-  expect(everyBuiltRow.initialIdentifierCount, greaterThan(viewportContract.initialIdentifierCount));
+  expect(
+    everyRequiredRowElement.initialIdentifierCount,
+    greaterThanOrEqualTo(everyRequiredRowElement.initialUniqueBuiltRows * 4),
+  );
+  expect(everyRequiredRowElement.initialIdentifierCount, greaterThan(viewportContract.initialIdentifierCount));
 
   // Timings are deliberately emitted as diagnostic evidence only. Host load,
   // debug-mode assertions, and the test renderer make fixed thresholds flaky
@@ -157,21 +160,19 @@ class _ProbeApp extends StatelessWidget {
       itemExtent: _rowExtent,
       itemBuilder: (context, index) {
         onRowBuilt(index);
-        final row = ListTile(title: Text('Record ${index + 1}'), subtitle: const Text('Available'));
+        final row = _ProbeRow(
+          index: index,
+          includeIdentifiers: strategy == _IdentifierStrategy.everyRequiredRowElement,
+        );
         return switch (strategy) {
           _IdentifierStrategy.none || _IdentifierStrategy.viewportContract => row,
-          _IdentifierStrategy.everyBuiltRow => Semantics(
-            identifier: 'poc.large-list.row',
-            value: '${index + 1}',
-            container: true,
-            child: row,
-          ),
+          _IdentifierStrategy.everyRequiredRowElement => row,
         };
       },
     );
 
     final body = switch (strategy) {
-      _IdentifierStrategy.none || _IdentifierStrategy.everyBuiltRow => list,
+      _IdentifierStrategy.none || _IdentifierStrategy.everyRequiredRowElement => list,
       _IdentifierStrategy.viewportContract => Column(
         children: [
           Semantics(identifier: 'poc.large-list.status', value: 'ready', child: const Text('Ready')),
@@ -189,6 +190,45 @@ class _ProbeApp extends StatelessWidget {
 
     return MaterialApp(
       home: Scaffold(body: SizedBox(height: 600, child: body)),
+    );
+  }
+}
+
+class _ProbeRow extends StatelessWidget {
+  const _ProbeRow({required this.index, required this.includeIdentifiers});
+
+  final int index;
+  final bool includeIdentifiers;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = Text('Record ${index + 1}');
+    final status = Text(index.isEven ? 'Available' : 'Reserved');
+    final input = Checkbox(value: index.isEven, onChanged: (_) {});
+    final action = IconButton(tooltip: 'Open', onPressed: () {}, icon: const Icon(Icons.open_in_new));
+    return Row(
+      children: [
+        Expanded(
+          child: includeIdentifiers
+              ? Semantics(
+                  identifier: 'poc.large-list.row.name',
+                  value: 'Record ${index + 1}',
+                  child: ExcludeSemantics(child: name),
+                )
+              : name,
+        ),
+        Expanded(
+          child: includeIdentifiers
+              ? Semantics(
+                  identifier: 'poc.large-list.row.status',
+                  value: index.isEven ? 'Available' : 'Reserved',
+                  child: ExcludeSemantics(child: status),
+                )
+              : status,
+        ),
+        if (includeIdentifiers) Semantics(identifier: 'poc.large-list.row.selected', child: input) else input,
+        if (includeIdentifiers) Semantics(identifier: 'poc.large-list.row.open', child: action) else action,
+      ],
     );
   }
 }

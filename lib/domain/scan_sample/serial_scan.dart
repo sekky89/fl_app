@@ -1,8 +1,6 @@
-import 'package:fl_app/domain/observability/development_trace.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'serial_scan.freezed.dart';
-part 'serial_scan.g.dart';
 
 extension type const SerialNumber(String value) {
   factory SerialNumber.parse(String value) {
@@ -40,7 +38,6 @@ abstract class SerialReferenceSnapshot with _$SerialReferenceSnapshot {
   SerialReference? find(SerialNumber serial) => references[serial];
 }
 
-@DevelopmentTrace()
 abstract interface class SerialReferenceRepository {
   Future<SerialReferenceSnapshot?> readSnapshot();
 }

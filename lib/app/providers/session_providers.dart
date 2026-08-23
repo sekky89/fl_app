@@ -1,12 +1,10 @@
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
-import 'package:fl_app/app/logging/development_trace_logging.dart';
 import 'package:fl_app/application/session/use_cases/load_session_configuration_use_case.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
-import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -14,18 +12,12 @@ part 'session_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 SessionRepository sessionRepository(Ref ref) {
-  const repository = FakeSessionRepository();
-  if (!kDebugMode) return repository;
-  final runtime = ref.watch(developmentTraceRuntimeProvider);
-  return runtime == null ? repository : SessionRepositoryDevelopmentTraceProxy(repository, runtime);
+  return const FakeSessionRepository();
 }
 
 @Riverpod(keepAlive: true)
 LoadSessionConfigurationUseCase loadSessionConfigurationUseCase(Ref ref) {
-  final useCase = LoadSessionConfigurationUseCase(ref.watch(sessionRepositoryProvider));
-  if (!kDebugMode) return useCase;
-  final runtime = ref.watch(developmentTraceRuntimeProvider);
-  return runtime == null ? useCase : LoadSessionConfigurationUseCaseDevelopmentTraceProxy(useCase, runtime);
+  return LoadSessionConfigurationUseCase(ref.watch(sessionRepositoryProvider));
 }
 
 @Riverpod(keepAlive: true)

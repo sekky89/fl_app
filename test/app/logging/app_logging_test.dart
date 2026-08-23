@@ -1,6 +1,4 @@
 import 'package:fl_app/app/logging/app_logging.dart';
-import 'package:fl_app/app/logging/development_trace_logging.dart';
-import 'package:fl_app/domain/observability/development_trace.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,26 +19,6 @@ void main() {
     );
 
     expect(talker.history.single.message, 'outbox.send.started operationId=operation-1 flowId=flow-1 attempt=2');
-  });
-
-  test('development trace serializes method input and output into Talker', () async {
-    final talker = Talker(settings: TalkerSettings(useConsoleLogs: false));
-    final runtime = DevelopmentTraceRuntime(DevelopmentTraceAppLogSink(TalkerAppLogger(talker)));
-
-    await runtime.future(
-      layer: 'useCase',
-      target: 'ExampleUseCase',
-      method: 'execute',
-      positionalArguments: const ['serial-1'],
-      namedArguments: const {'stale': true},
-      invoke: () async => const ['accepted'],
-    );
-
-    expect(talker.history, hasLength(2));
-    expect(talker.history.first.message, contains('development.trace.started'));
-    expect(talker.history.first.message, contains('positional=[serial-1]'));
-    expect(talker.history.first.message, contains('named={stale: true}'));
-    expect(talker.history.last.message, contains('result=[accepted]'));
   });
 
   test('release AppLogger classifies caught errors as non-fatal', () async {

@@ -57,7 +57,7 @@ final class InventoryRepositoryProvider
   }
 }
 
-String _$inventoryRepositoryHash() => r'ced8c9438e559fa5c0b6b710afdfa6ffe63f30a0';
+String _$inventoryRepositoryHash() => r'8285e5c8f2c2c7d2b2f5f9ba94f9fb0a66d6d633';
 
 @ProviderFor(loadInventoryShelvesUseCase)
 final loadInventoryShelvesUseCaseProvider = LoadInventoryShelvesUseCaseProvider._();
@@ -94,7 +94,7 @@ final class LoadInventoryShelvesUseCaseProvider
   }
 }
 
-String _$loadInventoryShelvesUseCaseHash() => r'90d3a5812f69cd28c2528b73819e406033ca0af7';
+String _$loadInventoryShelvesUseCaseHash() => r'b0dd5fc89fafca84ef7e9b8fa13436b584796fd3';
 
 @ProviderFor(loadInventoryProductsUseCase)
 final loadInventoryProductsUseCaseProvider = LoadInventoryProductsUseCaseProvider._();
@@ -132,4 +132,4 @@ final class LoadInventoryProductsUseCaseProvider
   }
 }
 
-String _$loadInventoryProductsUseCaseHash() => r'4798eb869d7c8405c97661e7fb4436e4769a38b5';
+String _$loadInventoryProductsUseCaseHash() => r'3663d3896dfd5ddde8bf8dee57c96e3a2d1f2af4';

@@ -1,9 +1,5 @@
-import 'package:fl_app/domain/observability/development_trace.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 
-part 'outbox_status_use_cases.g.dart';
-
-@DevelopmentTrace()
 abstract interface class OutboxStatusUseCases {
   const factory OutboxStatusUseCases(OutboxStatusRepository repository) = _OutboxStatusUseCases;
 

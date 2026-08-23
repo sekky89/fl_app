@@ -1,7 +1,4 @@
 import 'package:fl_app/domain/inventory/inventory_models.dart';
-import 'package:fl_app/domain/observability/development_trace.dart';
-
-part 'inventory_repository.g.dart';
 
 enum InventoryRepositoryFailureKind {
   cancelled,
@@ -54,7 +51,6 @@ final class InventoryRequestCancellation {
   }
 }
 
-@DevelopmentTrace()
 abstract interface class InventoryRepository {
   Future<List<InventoryShelf>> loadShelves({InventoryRequestCancellation? cancellation});
 

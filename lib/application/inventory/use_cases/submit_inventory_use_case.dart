@@ -1,7 +1,4 @@
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:fl_app/domain/observability/development_trace.dart';
-
-part 'submit_inventory_use_case.g.dart';
 
 final class InventorySubmissionContext {
   const InventorySubmissionContext({
@@ -25,7 +22,6 @@ final class InventorySubmissionContext {
 ///
 /// The gateway decides whether the command is confirmed online or durably
 /// queued. Presentation state only depends on this action contract.
-@DevelopmentTrace()
 abstract interface class SubmitInventoryUseCase {
   const factory SubmitInventoryUseCase(InventorySubmissionGateway gateway) = _SubmitInventoryUseCase;
 

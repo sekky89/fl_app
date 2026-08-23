@@ -44,7 +44,7 @@ final class SessionRepositoryProvider
   }
 }
 
-String _$sessionRepositoryHash() => r'aba672766ff20da2268f7cb63c7ebdc31069c456';
+String _$sessionRepositoryHash() => r'1d8bebc79d9ab387408c7f4839580a3d6a3f8ef9';
 
 @ProviderFor(loadSessionConfigurationUseCase)
 final loadSessionConfigurationUseCaseProvider = LoadSessionConfigurationUseCaseProvider._();
@@ -90,7 +90,7 @@ final class LoadSessionConfigurationUseCaseProvider
   }
 }
 
-String _$loadSessionConfigurationUseCaseHash() => r'40bf25c5140e563cfbe851693c3530145dd1510b';
+String _$loadSessionConfigurationUseCaseHash() => r'ec615a9d440b02029f6e40dfca3279045c3d311b';
 
 @ProviderFor(uuid)
 final uuidProvider = UuidProvider._();

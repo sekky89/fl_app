@@ -1,10 +1,6 @@
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
-import 'package:fl_app/domain/observability/development_trace.dart';
 
-part 'inventory_read_use_cases.g.dart';
-
-@DevelopmentTrace()
 abstract interface class LoadInventoryShelvesUseCase {
   const factory LoadInventoryShelvesUseCase(InventoryRepository repository) = _LoadInventoryShelvesUseCase;
 
@@ -21,7 +17,6 @@ final class _LoadInventoryShelvesUseCase implements LoadInventoryShelvesUseCase 
       _repository.loadShelves(cancellation: cancellation);
 }
 
-@DevelopmentTrace()
 abstract interface class LoadInventoryProductsUseCase {
   const factory LoadInventoryProductsUseCase(InventoryRepository repository) = _LoadInventoryProductsUseCase;
 

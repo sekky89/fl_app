@@ -104,7 +104,6 @@
   - `api_runtime`: timeout、cancel、Dio transport error正規化等の手書き通信基盤
   - `auth`: Auth0 の抽象化と認証状態管理
   - `design_system`: Theme と共通 Widget
-  - `development_trace_generator`: Repository／UseCaseのdebug実行trace proxy生成
   - `image_recognition`: 画像認識インターフェースとスタブ
 - 過度な細分化は避け、独立した責務、テスト境界または再利用性がある単位だけを package 化する。
 
@@ -164,7 +163,6 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── api_client/
 │   ├── api_runtime/
 │   ├── design_system/
-│   ├── development_trace_generator/
 │   └── image_recognition/
 ├── tools/
 │   ├── checks/
@@ -493,7 +491,7 @@ Native Launch Screen（flutter_native_splash）
 - アプリ固有のlogger／telemetry interfaceを定義し、debug consoleとCrashlyticsの実装を差し替え可能にする。ViewModel、Repository、routing、outboxから特定ベンダーのSDKを直接呼び出さない。
 - 開発中の診断ログ基盤にはTalkerを採用し、`kDebugMode`のときだけ初期化する。追加の診断flagは設けず、profile／releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
 - Talker導入後に一度だけrelease buildのsize analysisと成果物を確認し、Talkerの到達可能codeやnative pluginが含まれないことを検証する。仕組みを確認した後はpackage構成や初期化条件を変更しない限り、毎回のCI gateにはしない。
-- Repository／UseCaseの開発時の入出力traceは、publicなabstract interfaceのclassまたはmethodへ`@DevelopmentTrace()`を付け、build_runnerで生成したdecorator proxyをcomposition rootで挿入する。annotationと生成runtimeはTalkerへ依存せず、Talker adapterはapp logging層だけに置く。class annotationは全public method、method annotationは選択したmethodだけを対象とし、開始、正常終了、失敗、引数、戻り値、経過時間を記録する。binary／typed dataは内容を展開せず型とbyte数だけを出力し、長い文字列、collection、mapには固定上限を設ける。循環参照は常に検出して停止する一方、Hasura relation等の正規な深いgraphを欠落させないため再帰深度は既定で制限せず、必要な呼び出し元だけ明示的に上限を構成する。業務型固有の省略が必要な場合はrendererのredactor境界で安全なsummaryへ変換する。`kDebugMode`以外では元のRepository／UseCaseを直接返し、proxyとTalker adapterをprofile／releaseから到達不能にしてtree shaking対象とする。trace失敗が業務処理の結果や例外を変更してはならない。
+- Repository／UseCaseが契約どおり動作することはunit test／contract testで担保し、debug logをその代替にしない。全methodの引数と戻り値を一律にtraceするproxyや独自AOP generatorは設けない。実行時にしか得られない外部I/Oの成否、所要時間、timeout、retry、cancel、非同期状態遷移は、Dio diagnostics、performance logger、型付き境界eventで要約して記録する。詳細payloadの診断が必要な場合も対象境界へ一時的かつ明示的に追加し、機密情報と巨大値を既定で出力しない。
 - RiverpodはTalkerの`ProviderObserver`連携によりproviderの生成、更新、破棄、失敗とstate／errorの実値をdebugで自動記録する。既定では全providerを対象とし、実測でログ量または性能上の問題が確認された高頻度providerだけを例外的にfilterする。
 - Routerは`NavigatorObserver`でpush／popを自動記録する。ログ対象は固定のroute ID／screen IDに限定し、route arguments、location、path parameter、query parameterを記録しない。
 - debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。
@@ -707,19 +705,19 @@ Native Launch Screen（flutter_native_splash）
 - `marionette_mcp` と `patrol_mcp` はアプリの依存へ含めず、利用する開発者が各自の環境へ global に導入し、使用する AI ツールへ MCP server として登録する。
 - Marionette MCP の実行結果だけを品質ゲートとせず、継続的に保証する重要フローは Patrol のテストとしてコード化する。
 - MarionetteBinding と Patrol／integration test の Binding は同一プロセスで併用せず、アプリ構築処理を共通化した上で起動経路を分離する。
-- 自動操作の対象となる主要な画面、入力欄、ボタンなどのアクション要素と、業務上重要な状態・表示領域には、安定した Key と Semantics.identifier を明示的に付与する。Key から Semantics.identifier への自動変換は前提としない。
+- 主要画面に加え、動的な表示項目、入力項目、ボタン等のアクション項目の全要素へ、安定した Key と Semantics.identifier を明示的に付与する。lazy listの各row内に同種の項目が反復する場合も省略しない。Key から Semantics.identifier への自動変換は前提としない。
 - Semantics.identifier は表示内容や状態によって変化させず、非局在化・非機密の固定値とする。個人情報、認証情報、画像認識結果などの動的な業務データを識別子へ含めない。
 - 動的な表示内容は固定の Semantics.identifier と Semantics.label／value を組み合わせて表現する。checked、selected、enabled などの標準プロパティも使用し、画面読み上げと自動テストの双方から状態を確認できるようにする。
 - Semantics.liveRegion は、画像認識完了やエラーなど利用者へ通知すべき意味のある状態遷移に限定する。音声の再生位置、タイマー、カメラ解析途中の値など、頻繁に更新される情報へ無条件には適用しない。
 - 共有 Widget は必要に応じて automation ID を受け取り、内部で Key と Semantics.identifier の両方へ反映できる構成とする。標準 Widget が持つロール、操作、読み上げ情報を維持し、自動操作を表示文言や座標へ過度に依存させない。
-- 装飾目的だけの要素には識別子を付与せず、主要画面の widget test で重要な識別子の存在と重複がないことを検証する。
-- 自動テストから検証可能にする範囲は、主要操作、重要な表示結果、現在の画面、非同期処理の状態、エラー状態を基本とする。細かなレイアウト、装飾、内部の途中計算値まで Semantics で公開しない。
+- 装飾目的だけの要素と自動操作・状態観測の対象にならない固定文言には識別子を付与しない。widget testでは、各画面の動的表示、入力、アクションの識別子が網羅され、意図しない重複がないことを検証する。
+- 自動テストから検証可能にする範囲は、すべての動的表示、入力、アクションに加え、現在の画面、非同期処理の状態、エラー状態を基本とする。細かなレイアウト、装飾、内部の途中計算値まで Semantics で公開しない。
 - 主要画面には画面を一意に識別できる固定の識別子を設け、画面遷移、ダイアログの表示・終了、ローディング表示の終了、要素の非表示・非活性も検証可能にする。
 - 非同期処理は固定時間の待機へ依存せず、idle、loading、processing、completed、failed、cancelled などの有限な状態を Semantics.value 等から待機・検証できる構成とする。
 - バリデーション、通信失敗、認証期限切れ、権限拒否などのエラーは、ローカライズされた表示文言だけに依存せず、種類を安定して判別可能にする。
 - 保存、送信、ログアウト、スキャン確定などの副作用は、画面上の結果に加えて unit test／integration test で Repository や API への要求を検証する。権限ダイアログ、WebView、background 復帰、カメラ、音声割り込みなどのネイティブ連携は Patrol で検証する。
 - Semantics の付与漏れはレビューだけに依存せず、共有 Widget の API 制約、Analyzer Plugin、widget test の順で可能な限り機械的に検出する。
-- 主要な操作用共有 Widget と動的表示用共有 Widget は automation ID を必須引数とし、コンパイル時に指定漏れを防ぐ。識別子は型付きの共通カタログから選択し、画面ごとの文字列リテラルや動的生成を避ける。
+- 入力用、アクション用、動的表示用の共有 Widget は automation ID を必須引数とし、コンパイル時に指定漏れを防ぐ。識別子は型付きの共通カタログから選択し、画面ごとの文字列リテラルや業務値を含む動的生成を避ける。反復rowでは各項目instanceへidentifierを付与し、動的な内容はlabel／valueで表現する。
 - Dart の公式 Analyzer Plugin をプロジェクト内で管理し、UI 層からの未許可な生の操作 Widget の使用、automation ID の欠落、識別子への文字列補間などを検出対象とする。例外を認める場合は ignore と理由をコード上へ明記する。
 - `riverpod_lint`を新しい公式Analyzer Plugin形式で導入し、family parameter、scoped providerのdependencies、providerの誤用を`flutter analyze`とIDEで検出する。Riverpod本体、annotation、generator、lintの互換versionを一組として更新する。
 - Analyzer だけでは判断できない識別子の重複、実際の Semantics tree への反映、重要な状態の存在は widget test で検証し、`flutter analyze` とテストを pre-push／CI の品質ゲートに含める。

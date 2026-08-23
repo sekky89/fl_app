@@ -44,7 +44,7 @@ final class SerialReferenceRepositoryProvider
   }
 }
 
-String _$serialReferenceRepositoryHash() => r'a16d1ea84b1c8ff69637301e3c86e119057cf015';
+String _$serialReferenceRepositoryHash() => r'007f8c40cc70900b4e7df81f4630cf516ce64d89';
 
 @ProviderFor(loadSerialReferenceSnapshotUseCase)
 final loadSerialReferenceSnapshotUseCaseProvider = LoadSerialReferenceSnapshotUseCaseProvider._();
@@ -90,4 +90,4 @@ final class LoadSerialReferenceSnapshotUseCaseProvider
   }
 }
 
-String _$loadSerialReferenceSnapshotUseCaseHash() => r'99dc778e702aef442951db404123ebdc50942a21';
+String _$loadSerialReferenceSnapshotUseCaseHash() => r'35ec202b184bf3b752bb08b6a29956820522bd1d';

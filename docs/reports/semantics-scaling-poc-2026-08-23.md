@@ -4,7 +4,7 @@
 
 10,000件のlazy listでは、Semantics node数とidentifier数は総件数ではなく、viewport内でbuildされた行数に追従した。この条件では、行ごとのSemantics付与が10,000 nodeを常駐させる現象は確認されなかった。
 
-主要な画面・状態だけにidentifierを付ける方式は、identifierなしの対照群に対して2 nodeの増加だった。表示中の全行へidentifierを付ける方式は、表示中11行に対応して11 identifierとなり、対照群より11 node増えた。したがって、原則は画面・主要操作・重要状態へ固定identifierを付け、行identifierは自動操作で行を直接扱う必要があるlistに限定する。
+viewportと状態だけにidentifierを付ける方式は、identifierなしの対照群に対して2 nodeの増加だった。各row内の動的表示2項目、入力1項目、アクション1項目のすべてへidentifierを付ける方式は、表示中11行に対応して44 identifier、72 nodeとなった。対照群より44 node増えたが、総件数10,000には比例しない。したがって、動的表示・入力・アクションの全要素をautomation contractにする方針は、lazy constructionを維持する限り実用的である。
 
 このPoCはFlutter widget testのdebug host診断であり、iOS／Android実機のframe、memory、VoiceOver／TalkBack性能を証明しない。
 
@@ -16,7 +16,7 @@
 - 方式:
   - `none`: Material標準Semanticsのみで、明示的なautomation identifierは付与しない対照群
   - `viewportContract`: list viewportとready状態の2か所だけに固定identifierを付与
-  - `everyBuiltRow`: 表示中の各行をSemantics containerにし、同一の固定row identifierと動的valueを付与
+  - `everyRequiredRowElement`: 表示中の各rowで、動的なname／status、入力checkbox、open actionの4要素すべてへ固定identifierを付与
 - 環境: macOS 26.6.2 arm64、Flutter 3.47.1、widget test debug host
 - elapsed time: framework warm-up後、方式順をroundごとにrotateして各5 sampleを採取
 
@@ -34,14 +34,14 @@ mise exec -- flutter test test/measurement/semantics_scaling_poc_test.dart --rep
 
 | 方式 | 初期build行 | scroll後までにbuildした一意行 | 初期Semantics node | scroll後node | 初期identifier | scroll後identifier |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `none` | 11 | 22 | 17 | 17 | 0 | 0 |
-| `viewportContract` | 11 | 22 | 19 | 19 | 2 | 2 |
-| `everyBuiltRow` | 11 | 22 | 28 | 28 | 11 | 11 |
+| `none` | 11 | 22 | 28 | 28 | 0 | 0 |
+| `viewportContract` | 11 | 22 | 30 | 30 | 2 | 2 |
+| `everyRequiredRowElement` | 11 | 22 | 72 | 72 | 44 | 44 |
 
 - 3方式すべてで、初期buildは総件数の0.11%に留まった。
 - scrollによって累積22行がbuildされたが、treeに存在するnode数は増えなかった。viewport外の行が保持されていないためである。
-- `viewportContract`は対照群比で2 node、約11.8%増加した。
-- `everyBuiltRow`は対照群比で11 node、約64.7%増加した。ただし絶対数は28で、総件数10,000には比例していない。
+- `viewportContract`は対照群比で2 node、約7.1%増加した。
+- `everyRequiredRowElement`は対照群比で44 node、約157.1%増加した。ただし絶対数は72で、総件数10,000には比例していない。
 
 ### 診断用elapsed time
 
@@ -49,17 +49,17 @@ mise exec -- flutter test test/measurement/semantics_scaling_poc_test.dart --rep
 
 | 方式 | 初期build | scroll update |
 | --- | ---: | ---: |
-| `none` | 49,296 [33,898–95,089] | 53,819 [35,080–133,561] |
-| `viewportContract` | 62,688 [44,444–213,868] | 43,599 [37,960–64,772] |
-| `everyBuiltRow` | 48,942 [45,523–67,232] | 53,134 [39,900–323,313] |
+| `none` | 128,076 [83,351–214,138] | 126,691 [83,669–144,088] |
+| `viewportContract` | 142,639 [87,656–251,742] | 96,366 [60,739–236,311] |
+| `everyRequiredRowElement` | 125,327 [76,387–171,301] | 123,530 [75,729–172,469] |
 
 sample範囲が重なり、付与量とelapsed timeに一貫した順序はなく、大きな外れ値もある。このためhost上のelapsed timeから方式間の速度優劣は判断しない。行Semanticsの実行時間を判断材料にする場合はrelease実機で再計測する。
 
 ## アーキテクチャへの示唆
 
 1. lazy builderを維持する限り、行Semanticsの常駐コストはデータ総件数よりviewportとcache範囲に支配される。
-2. automation都合だけで全行を個別contractにする必要はない。画面、状態、主要操作を優先する。
-3. 業務上、表示中の行を自動操作する必要がある場合は、localeや業務値をidentifierへ埋め込まず、固定row identifierとSemantics valueを組み合わせる。重複identifierを許容するlist操作では、可視範囲や順序を含むtest helper側の契約を明示する。
+2. 各row内を含む動的表示、入力、アクションの全要素へidentifierを付与する。重要度の主観で対象を削らない。
+3. localeや業務値をidentifierへ埋め込まず、項目種別ごとの固定identifierとSemantics valueを組み合わせる。反復するidentifierを扱うlist操作では、祖先row、可視範囲、順序、valueを含むtest helper側の契約を明示する。
 4. identifierなし方式は比較用であり、採用推奨ではない。自動操作と重要状態の観測契約を失うためである。
 5. 高頻度にvalueが変わるrow、可変高、複数action、`cacheExtent`拡大、nested scrollでは結果が変わり得る。必要になった時点で別scenarioを追加する。
 
@@ -67,7 +67,7 @@ sample範囲が重なり、付与量とelapsed timeに一貫した順序はな�
 
 - iOS／Android release buildのframe timing、memory、battery
 - VoiceOver／TalkBack有効時のscrollと読み上げ応答
-- 実アプリの大量inventory formのような入力Widgetを含むrow
+- 実アプリの大量inventory formにあるTextField、validation、focus移動を含むrow
 - Semantics valueを高頻度更新した場合の更新コスト
 - 大画面やaccessibility text scaleによるviewport内build数の変化
 
