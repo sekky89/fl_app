@@ -24,6 +24,8 @@ annotationだけでinterceptする機能は提供しない。
 - composition providerは`kDebugMode`のときだけproxyを構築し、profile／releaseでは元のRepository／UseCaseを
   直接返す。bootstrapもdebug以外ではTalker sinkを提供しない。
 - sinkの例外はtrace runtime内で破棄し、観測対象の処理結果と例外を保存する。
+- binary／typed dataは内容を展開せず型名とbyte数だけを記録する。文字列、collection、map、再帰深度は
+  固定上限で打ち切り、業務型固有の省略はrendererへ注入するredactorで安全なsummaryへ変換する。
 - Repository interfaceはdomainが所有し、data実装は生成API DTO／Storage rowをdomain契約modelへ変換する。
   trace proxyも同じinterfaceを実装するだけで、data実装または生成DTOをdomainへ公開しない。
 
@@ -43,6 +45,7 @@ annotationだけでinterceptする機能は提供しない。
 - proxy生成対象は実装可能なpublic abstract interfaceに限定し、private実装詳細のproxy化は行わない。
 - 新しいsignature形状を使用するときはgenerator testを追加し、生成コードの型安全性を確認する。
 - 引数と戻り値を原則すべて出力するため、debug logは機密な開発データとして扱う。
+- binary payloadと巨大値を省略するため、byte列そのものの再現には元のfixtureや別の診断成果物を使用する。
 - generator、annotation、composition条件を変えた場合はprofile／releaseへの到達可能性を再検証する。
 
 ## 検証
@@ -55,6 +58,6 @@ annotationだけでinterceptする機能は提供しない。
 
 ## 再評価条件
 
-- Streamの各event、isolateを跨ぐ相関、引数の選択的mask等が複数の実利用箇所で必要になった場合。
+- Streamの各event、isolateを跨ぐ相関、field単位の選択的mask等が複数の実利用箇所で必要になった場合。
 - Dart macro等の標準的な仕組みがAOT対応の型安全なmethod decoratorを提供した場合。
 - profile環境でも同じtraceを明示的に必要とする性能調査要件が生じた場合。
