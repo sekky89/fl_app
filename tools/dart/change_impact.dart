@@ -1,0 +1,95 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'src/change_impact.dart';
+
+void main(List<String> arguments) {
+  final options = _Options.parse(arguments);
+  final root = _findRepositoryRoot(Directory.current);
+  final changedPaths = options.changedPaths.isNotEmpty
+      ? options.changedPaths
+      : _changedPathsFromJj(root, options.fromRevision);
+  final report = ChangeImpactAnalyzer(root).analyze(changedPaths);
+  final output = options.format == 'json' ? report.toPrettyJson() : report.toMarkdown();
+
+  if (options.outputPath == null) {
+    stdout.write(output);
+  } else {
+    final file = File.fromUri(root.uri.resolve(options.outputPath!));
+    file.parent.createSync(recursive: true);
+    file.writeAsStringSync(output);
+    stdout.writeln(file.path);
+  }
+}
+
+List<String> _changedPathsFromJj(Directory root, String revision) {
+  final result = Process.runSync('jj', [
+    'diff',
+    '--name-only',
+    '--from',
+    revision,
+    '--color',
+    'never',
+  ], workingDirectory: root.path);
+  if (result.exitCode != 0) {
+    stderr.write(result.stderr);
+    throw ProcessException('jj', const ['diff'], 'Unable to read the changed paths.', result.exitCode);
+  }
+  return LineSplitter.split(
+    result.stdout as String,
+  ).map((line) => line.trim()).where((line) => line.isNotEmpty).toList();
+}
+
+Directory _findRepositoryRoot(Directory start) {
+  var current = start.absolute;
+  while (true) {
+    if (File.fromUri(current.uri.resolve('mise.toml')).existsSync() &&
+        File.fromUri(current.uri.resolve('pubspec.yaml')).existsSync()) {
+      return current;
+    }
+    if (current.parent.path == current.path) {
+      throw StateError('Could not find repository root from ${start.path}.');
+    }
+    current = current.parent;
+  }
+}
+
+final class _Options {
+  const _Options({required this.changedPaths, required this.fromRevision, required this.format, this.outputPath});
+
+  final List<String> changedPaths;
+  final String fromRevision;
+  final String format;
+  final String? outputPath;
+
+  static _Options parse(List<String> arguments) {
+    final changed = <String>[];
+    var from = '@-';
+    var format = 'markdown';
+    String? output;
+    for (var index = 0; index < arguments.length; index += 1) {
+      final argument = arguments[index];
+      if (argument == '--from') {
+        from = arguments[++index];
+      } else if (argument.startsWith('--from=')) {
+        from = argument.substring('--from='.length);
+      } else if (argument == '--format') {
+        format = arguments[++index];
+      } else if (argument.startsWith('--format=')) {
+        format = argument.substring('--format='.length);
+      } else if (argument == '--output') {
+        output = arguments[++index];
+      } else if (argument.startsWith('--output=')) {
+        output = argument.substring('--output='.length);
+      } else if (argument.startsWith('-')) {
+        throw FormatException('Unknown option: $argument');
+      } else {
+        changed.add(argument);
+      }
+    }
+    if (format != 'json' && format != 'markdown') {
+      throw const FormatException('--format must be json or markdown.');
+    }
+    return _Options(changedPaths: changed, fromRevision: from, format: format, outputPath: output);
+  }
+}

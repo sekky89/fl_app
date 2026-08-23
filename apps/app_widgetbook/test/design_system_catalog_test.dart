@@ -1,9 +1,12 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:design_system/catalog.dart';
+import 'package:app_widgetbook/src/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
+
+List<WidgetbookNode> get designSystemCatalogDirectories =>
+    aggregateCatalogDirectories.singleWhere((node) => node.name == 'Design System').children!;
 
 void main() {
   final useCases = _useCases(designSystemCatalogDirectories).toList();
@@ -60,11 +63,11 @@ void main() {
         'ProgressIndicator',
         'LoadingIndicator',
         'StateCard',
-        'BottomSheetCatalogLauncher',
+        'BottomSheetCatalogUseCase',
         'ColorPaletteCatalogSpecimen',
         for (final materialCase in materialCases) materialCase.component,
         'MaterialScreenPatternsCatalog',
-        'SnackbarCatalogLauncher',
+        'SnackbarCatalogUseCase',
         'TokenScaleCatalogSpecimen',
         'TypographyCatalogSpecimen',
       }),

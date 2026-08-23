@@ -4,8 +4,8 @@ import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
-import 'package:fl_app/app/providers/inventory_submission_providers.dart';
 import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/application/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -89,7 +89,8 @@ void main() {
           splashDelayProvider.overrideWithValue(Duration.zero),
           outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-          inventorySubmissionGatewayProvider.overrideWithValue(gateway),
+          submitInventoryUseCaseProvider.overrideWithValue(SubmitInventoryUseCase(gateway)),
+          inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
         ],
         child: const App(),
       ),
@@ -161,7 +162,10 @@ void main() {
             productsByShelf: {...dataset.productsByShelf, dataset.targetShelfId: targetShelfProducts},
           ),
         ),
-        inventorySubmissionGatewayProvider.overrideWithValue(_ServerValidationGateway(targetProduct.id)),
+        submitInventoryUseCaseProvider.overrideWithValue(
+          SubmitInventoryUseCase(_ServerValidationGateway(targetProduct.id)),
+        ),
+        inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
       ],
     );
     addTearDown(container.dispose);
@@ -197,6 +201,15 @@ void main() {
     expect(tester.widget<TextField>(targetTextField).focusNode?.hasFocus, isTrue);
   });
 }
+
+const _submissionContext = InventorySubmissionContext(
+  userId: 'user-1',
+  workflowId: 'inventory',
+  actionId: 'submit',
+  configurationVersion: 'test-v1',
+  actionContractVersion: 'inventory-submission-v2',
+  retryPolicyId: 'lock-retry',
+);
 
 final class _ControlledGateway implements InventorySubmissionGateway {
   final completer = Completer<InventorySubmissionOutcome>();

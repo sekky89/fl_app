@@ -121,6 +121,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inventoryScanReady => 'スキャンできます';
 
   @override
+  String get inventoryScanPermissionChecking => 'カメラ権限を確認しています…';
+
+  @override
+  String get inventoryScanPermissionDenied => 'スキャンにはカメラ権限が必要です。';
+
+  @override
+  String get inventoryScanPermissionSettings => 'カメラ権限がブロックされています。システム設定でカメラへのアクセスを許可してください。';
+
+  @override
   String get inventoryScanAccepted => '読み取った商品を加算しました。';
 
   @override

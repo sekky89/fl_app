@@ -78,7 +78,7 @@ profile mode対象外であるため、debug modeで同じ96サンプルを診�
 | 優先度 | 項目 | 理由／解除条件 |
 | --- | --- | --- |
 | 高 | iOS HTTP／音声／Hapticのframe、main thread、Hangs | Apple Developer登録後にDevelopment Team、証明書、provisioning、端末trustを設定。Simulator debug値は代替baselineにしない |
-| 高 | macOS Flutter profile | Patrol 4.7.1の`PatrolImpl` Swift module問題を解消またはmobile test packageへ分離 |
+| 解消済み | macOS Flutter profileの依存解決 | 2026-08-23にPatrol 4.9.0へ更新し、4.7.1の`PatrolImpl` Swift module問題を上流修正へ置換。mobile実機profile基準は別途必要 |
 | 高 | Android ANR／frame／permission／復帰 | emulator profileは暫定証拠のみ。USB debuggingとADB認可後のPixel 10実機でbaselineを取得 |
 | 高 | 生成model変換からstate更新、first frameまで | iOS／Android実機profile traceとFrameTimingを取得し、idle/control条件との差分で評価 |
 | 中 | gzip wire byte／展開CPUの独立計測 | transport／native metricを追加 |

@@ -22,9 +22,6 @@ pre-push:
     test:
       priority: 3
       run: mise run test
-    codex-validate:
-      priority: 4
-      run: mise run codex:validate
     architecture-validate:
       priority: 4
       run: mise run architecture:validate

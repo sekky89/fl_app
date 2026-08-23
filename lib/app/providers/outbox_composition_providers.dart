@@ -15,8 +15,8 @@ import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/application/outbox/use_cases/outbox_status_use_cases.dart';
+import 'package:fl_app/application/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
-import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -110,8 +110,10 @@ final class _OperationRoutingOutboxSender implements OutboxSender {
   final OutboxSender fallback;
 
   @override
-  Future<OutboxSendResult> send(operation) =>
-      operation.type == inventoryOperationType ? inventory.send(operation) : fallback.send(operation);
+  Future<OutboxSendResult> send(operation, {OutboxSendCancellation? cancellation}) =>
+      operation.type == inventoryOperationType
+      ? inventory.send(operation, cancellation: cancellation)
+      : fallback.send(operation, cancellation: cancellation);
 }
 
 final class _FixtureOutboxSender implements OutboxSender {
@@ -120,7 +122,7 @@ final class _FixtureOutboxSender implements OutboxSender {
   final SendOutcomeFixture outcome;
 
   @override
-  Future<OutboxSendResult> send(operation) async => switch (outcome) {
+  Future<OutboxSendResult> send(operation, {OutboxSendCancellation? cancellation}) async => switch (outcome) {
     SendOutcomeFixture.onlineSuccess => const OutboxSendResult.success(),
     SendOutcomeFixture.offline => const OutboxSendResult.transientFailure(failureCode: 'fixture.offline'),
     SendOutcomeFixture.transientFailure => const OutboxSendResult.transientFailure(failureCode: 'fixture.transient'),

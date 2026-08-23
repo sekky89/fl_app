@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart' hide ChoiceChip;
 import 'package:flutter/material.dart' as material show ChoiceChip;
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_choice_chip_theme.dart';
 import '../automation/semantic_id.dart';
@@ -63,40 +62,6 @@ class ChoiceChip extends StatelessWidget {
                 return BorderSide(color: color);
               }),
       ),
-    );
-  }
-}
-
-@widgetbook.UseCase(name: 'Single selection', type: ChoiceChip)
-Widget appChoiceChipUseCase(BuildContext context) => const _AppChoiceChipCatalogSpecimen();
-
-class _AppChoiceChipCatalogSpecimen extends StatefulWidget {
-  const _AppChoiceChipCatalogSpecimen();
-
-  @override
-  State<_AppChoiceChipCatalogSpecimen> createState() => _AppChoiceChipCatalogSpecimenState();
-}
-
-class _AppChoiceChipCatalogSpecimenState extends State<_AppChoiceChipCatalogSpecimen> {
-  var _selectedIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      children: [
-        for (var index = 0; index < 3; index++)
-          ChoiceChip(
-            semanticId: SemanticId('catalog.app-choice-chip.$index'),
-            label: ['Option A', 'Option B', 'Option C'][index],
-            selected: _selectedIndex == index,
-            onSelected: (selected) {
-              if (selected) {
-                setState(() => _selectedIndex = index);
-              }
-            },
-          ),
-      ],
     );
   }
 }

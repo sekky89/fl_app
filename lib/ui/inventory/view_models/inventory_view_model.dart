@@ -1,6 +1,6 @@
 import 'package:fl_app/app/providers/app_clock_provider.dart';
 import 'package:fl_app/app/providers/inventory_repository_providers.dart';
-import 'package:fl_app/app/providers/inventory_submission_providers.dart';
+import 'package:fl_app/application/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
@@ -14,6 +14,15 @@ import 'package:uuid/uuid.dart';
 
 part 'inventory_view_model.freezed.dart';
 part 'inventory_view_model.g.dart';
+
+/// Composition must supply the application action used by this ViewModel.
+@riverpod
+SubmitInventoryUseCase submitInventoryUseCase(Ref ref) => throw StateError('SubmitInventoryUseCase is not configured.');
+
+/// Composition must supply the login-session metadata for a submission.
+@riverpod
+InventorySubmissionContext inventorySubmissionContext(Ref ref) =>
+    throw StateError('InventorySubmissionContext is not configured.');
 
 enum InventoryPhase {
   initial,
@@ -304,7 +313,7 @@ final class InventoryViewModel extends _$InventoryViewModel {
       submissionNavigationIntent: null,
     );
     try {
-      final outcome = await ref.read(inventorySubmissionGatewayProvider).submit(command);
+      final outcome = await ref.read(submitInventoryUseCaseProvider).execute(command);
       if (!ref.mounted || generation != _generation) return;
       _pendingSubmissionCommand = null;
       switch (outcome) {

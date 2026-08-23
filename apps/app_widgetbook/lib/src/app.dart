@@ -1,5 +1,4 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:design_system/catalog.dart' as design_system_catalog;
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -49,6 +48,15 @@ class App extends StatelessWidget {
 List<WidgetbookNode> get appScreenCatalogDirectories => directories;
 
 List<WidgetbookNode> get aggregateCatalogDirectories => [
-  ...appScreenCatalogDirectories,
-  WidgetbookCategory(name: 'Design System', children: design_system_catalog.designSystemCatalogDirectories),
+  WidgetbookCategory(
+    name: 'App Screens',
+    children: appScreenCatalogDirectories
+        .where((node) => node.name == 'App Screens')
+        .expand((node) => node.children!)
+        .toList(),
+  ),
+  WidgetbookCategory(
+    name: 'Design System',
+    children: appScreenCatalogDirectories.where((node) => node.name != 'App Screens').toList(),
+  ),
 ];

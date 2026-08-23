@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
-@widgetbook.UseCase(
-  name: 'Overview',
-  type: MaterialFeedbackCatalogPage,
-  path: '[Material]/components',
-)
 Widget materialFeedbackOverview(BuildContext context) {
   return const MaterialFeedbackCatalogPage();
 }
@@ -17,12 +11,10 @@ class MaterialFeedbackCatalogPage extends StatefulWidget {
   const MaterialFeedbackCatalogPage({super.key});
 
   @override
-  State<MaterialFeedbackCatalogPage> createState() =>
-      _MaterialFeedbackCatalogPageState();
+  State<MaterialFeedbackCatalogPage> createState() => _MaterialFeedbackCatalogPageState();
 }
 
-class _MaterialFeedbackCatalogPageState
-    extends State<MaterialFeedbackCatalogPage> {
+class _MaterialFeedbackCatalogPageState extends State<MaterialFeedbackCatalogPage> {
   bool _menuChecked = true;
   int _menuRadio = 1;
 
@@ -38,11 +30,7 @@ class _MaterialFeedbackCatalogPageState
         body: Builder(
           builder: (context) => MaterialCatalogPage(
             id: 'feedback',
-            title: _localized(
-              isJapanese,
-              'Feedback and overlays',
-              'フィードバックとオーバーレイ',
-            ),
+            title: _localized(isJapanese, 'Feedback and overlays', 'フィードバックとオーバーレイ'),
             description: _localized(
               isJapanese,
               'Dialogs, sheets, banners, snackbars, menus, and progress indicators.',
@@ -59,22 +47,15 @@ class _MaterialFeedbackCatalogPageState
                   children: [
                     OutlinedButton(
                       onPressed: () => _showAlertDialog(context, isJapanese),
-                      child: Text(
-                        _localized(isJapanese, 'Alert dialog', 'アラートダイアログ'),
-                      ),
+                      child: Text(_localized(isJapanese, 'Alert dialog', 'アラートダイアログ')),
                     ),
                     OutlinedButton(
                       onPressed: () => _showSimpleDialog(context, isJapanese),
-                      child: Text(
-                        _localized(isJapanese, 'Simple dialog', 'シンプルダイアログ'),
-                      ),
+                      child: Text(_localized(isJapanese, 'Simple dialog', 'シンプルダイアログ')),
                     ),
                     OutlinedButton(
-                      onPressed: () =>
-                          _showFullscreenDialog(context, isJapanese),
-                      child: Text(
-                        _localized(isJapanese, 'Fullscreen dialog', '全画面ダイアログ'),
-                      ),
+                      onPressed: () => _showFullscreenDialog(context, isJapanese),
+                      child: Text(_localized(isJapanese, 'Fullscreen dialog', '全画面ダイアログ')),
                     ),
                   ],
                 ),
@@ -88,26 +69,12 @@ class _MaterialFeedbackCatalogPageState
                   runSpacing: AppSpacing.small,
                   children: [
                     OutlinedButton(
-                      onPressed: () =>
-                          _showModalBottomSheet(context, isJapanese),
-                      child: Text(
-                        _localized(
-                          isJapanese,
-                          'Modal bottom sheet',
-                          'モーダルボトムシート',
-                        ),
-                      ),
+                      onPressed: () => _showModalBottomSheet(context, isJapanese),
+                      child: Text(_localized(isJapanese, 'Modal bottom sheet', 'モーダルボトムシート')),
                     ),
                     OutlinedButton(
-                      onPressed: () =>
-                          _showPersistentBottomSheet(context, isJapanese),
-                      child: Text(
-                        _localized(
-                          isJapanese,
-                          'Persistent bottom sheet',
-                          '固定ボトムシート',
-                        ),
-                      ),
+                      onPressed: () => _showPersistentBottomSheet(context, isJapanese),
+                      child: Text(_localized(isJapanese, 'Persistent bottom sheet', '固定ボトムシート')),
                     ),
                   ],
                 ),
@@ -122,31 +89,15 @@ class _MaterialFeedbackCatalogPageState
                   children: [
                     OutlinedButton(
                       onPressed: () => _showSnackbar(context, isJapanese),
-                      child: Text(
-                        _localized(isJapanese, 'Fixed snackbar', '固定スナックバー'),
-                      ),
+                      child: Text(_localized(isJapanese, 'Fixed snackbar', '固定スナックバー')),
                     ),
                     OutlinedButton(
-                      onPressed: () =>
-                          _showSnackbar(context, isJapanese, floating: true),
-                      child: Text(
-                        _localized(
-                          isJapanese,
-                          'Floating snackbar',
-                          'フローティングスナックバー',
-                        ),
-                      ),
+                      onPressed: () => _showSnackbar(context, isJapanese, floating: true),
+                      child: Text(_localized(isJapanese, 'Floating snackbar', 'フローティングスナックバー')),
                     ),
                     OutlinedButton(
-                      onPressed: () =>
-                          _showSnackbar(context, isJapanese, withAction: true),
-                      child: Text(
-                        _localized(
-                          isJapanese,
-                          'Snackbar with action',
-                          'アクション付きスナックバー',
-                        ),
-                      ),
+                      onPressed: () => _showSnackbar(context, isJapanese, withAction: true),
+                      child: Text(_localized(isJapanese, 'Snackbar with action', 'アクション付きスナックバー')),
                     ),
                   ],
                 ),
@@ -164,14 +115,8 @@ class _MaterialFeedbackCatalogPageState
                     ),
                   ),
                   actions: [
-                    TextButton(
-                      onPressed: _doNothing,
-                      child: Text(_localized(isJapanese, 'Dismiss', '閉じる')),
-                    ),
-                    TextButton(
-                      onPressed: _doNothing,
-                      child: Text(_localized(isJapanese, 'Retry', '再試行')),
-                    ),
+                    TextButton(onPressed: _doNothing, child: Text(_localized(isJapanese, 'Dismiss', '閉じる'))),
+                    TextButton(onPressed: _doNothing, child: Text(_localized(isJapanese, 'Retry', '再試行'))),
                   ],
                 ),
               ),
@@ -190,33 +135,22 @@ class _MaterialFeedbackCatalogPageState
                               MenuItemButton(
                                 leadingIcon: const Icon(Icons.add),
                                 onPressed: _doNothing,
-                                child: Text(
-                                  _localized(isJapanese, 'New', '新規'),
-                                ),
+                                child: Text(_localized(isJapanese, 'New', '新規')),
                               ),
                               MenuItemButton(
                                 leadingIcon: const Icon(Icons.folder_open),
                                 onPressed: _doNothing,
-                                child: Text(
-                                  _localized(isJapanese, 'Open', '開く'),
-                                ),
+                                child: Text(_localized(isJapanese, 'Open', '開く')),
                               ),
                             ],
                             child: Text(_localized(isJapanese, 'File', 'ファイル')),
                           ),
-                          MenuItemButton(
-                            onPressed: _doNothing,
-                            child: Text(_localized(isJapanese, 'Edit', '編集')),
-                          ),
+                          MenuItemButton(onPressed: _doNothing, child: Text(_localized(isJapanese, 'Edit', '編集'))),
                         ],
                       ),
                     ),
                     MaterialVariantGroup(
-                      label: _localized(
-                        isJapanese,
-                        'Anchored and popup menus',
-                        'アンカーとポップアップメニュー',
-                      ),
+                      label: _localized(isJapanese, 'Anchored and popup menus', 'アンカーとポップアップメニュー'),
                       child: Wrap(
                         alignment: materialCatalogWrap,
                         spacing: AppSpacing.medium,
@@ -227,16 +161,8 @@ class _MaterialFeedbackCatalogPageState
                             menuChildren: [
                               CheckboxMenuButton(
                                 value: _menuChecked,
-                                onChanged: (value) => setState(
-                                  () => _menuChecked = value ?? false,
-                                ),
-                                child: Text(
-                                  _localized(
-                                    isJapanese,
-                                    'Checkbox item',
-                                    'チェックボックス項目',
-                                  ),
-                                ),
+                                onChanged: (value) => setState(() => _menuChecked = value ?? false),
+                                child: Text(_localized(isJapanese, 'Checkbox item', 'チェックボックス項目')),
                               ),
                               RadioMenuButton<int>(
                                 value: 1,
@@ -246,58 +172,29 @@ class _MaterialFeedbackCatalogPageState
                                     setState(() => _menuRadio = value);
                                   }
                                 },
-                                child: Text(
-                                  _localized(isJapanese, 'Radio item', 'ラジオ項目'),
-                                ),
+                                child: Text(_localized(isJapanese, 'Radio item', 'ラジオ項目')),
                               ),
                               MenuItemButton(
                                 onPressed: _doNothing,
-                                child: Text(
-                                  _localized(isJapanese, 'Menu item', 'メニュー項目'),
-                                ),
+                                child: Text(_localized(isJapanese, 'Menu item', 'メニュー項目')),
                               ),
                             ],
-                            builder: (context, controller, child) =>
-                                FilledButton.tonal(
-                                  onPressed: () => controller.isOpen
-                                      ? controller.close()
-                                      : controller.open(),
-                                  child: Text(
-                                    _localized(
-                                      isJapanese,
-                                      'Menu anchor',
-                                      'メニューアンカー',
-                                    ),
-                                  ),
-                                ),
+                            builder: (context, controller, child) => FilledButton.tonal(
+                              onPressed: () => controller.isOpen ? controller.close() : controller.open(),
+                              child: Text(_localized(isJapanese, 'Menu anchor', 'メニューアンカー')),
+                            ),
                           ),
                           PopupMenuButton<String>(
-                            tooltip: _localized(
-                              isJapanese,
-                              'Popup menu',
-                              'ポップアップメニュー',
-                            ),
+                            tooltip: _localized(isJapanese, 'Popup menu', 'ポップアップメニュー'),
                             itemBuilder: (context) => [
-                              PopupMenuItem(
-                                value: 'edit',
-                                child: Text(
-                                  _localized(isJapanese, 'Edit', '編集'),
-                                ),
-                              ),
+                              PopupMenuItem(value: 'edit', child: Text(_localized(isJapanese, 'Edit', '編集'))),
                               CheckedPopupMenuItem(
                                 value: 'selected',
                                 checked: true,
-                                child: Text(
-                                  _localized(isJapanese, 'Selected', '選択済み'),
-                                ),
+                                child: Text(_localized(isJapanese, 'Selected', '選択済み')),
                               ),
                               const PopupMenuDivider(),
-                              PopupMenuItem(
-                                value: 'delete',
-                                child: Text(
-                                  _localized(isJapanese, 'Delete', '削除'),
-                                ),
-                              ),
+                              PopupMenuItem(value: 'delete', child: Text(_localized(isJapanese, 'Delete', '削除'))),
                             ],
                           ),
                         ],
@@ -308,11 +205,7 @@ class _MaterialFeedbackCatalogPageState
               ),
               MaterialCatalogSection(
                 id: 'feedback.progress',
-                title: _localized(
-                  isJapanese,
-                  'Progress indicators',
-                  '進行状況インジケーター',
-                ),
+                title: _localized(isJapanese, 'Progress indicators', '進行状況インジケーター'),
                 child: Wrap(
                   alignment: materialCatalogWrap,
                   spacing: AppSpacing.large,
@@ -322,47 +215,27 @@ class _MaterialFeedbackCatalogPageState
                     SizedBox(
                       width: 180,
                       child: MaterialVariantGroup(
-                        label: _localized(
-                          isJapanese,
-                          'Linear determinate',
-                          '線形（確定）',
-                        ),
+                        label: _localized(isJapanese, 'Linear determinate', '線形（確定）'),
                         child: const LinearProgressIndicator(value: 0.65),
                       ),
                     ),
                     SizedBox(
                       width: 180,
                       child: MaterialVariantGroup(
-                        label: _localized(
-                          isJapanese,
-                          'Linear indeterminate',
-                          '線形（不確定）',
-                        ),
+                        label: _localized(isJapanese, 'Linear indeterminate', '線形（不確定）'),
                         child: const LinearProgressIndicator(),
                       ),
                     ),
                     MaterialVariantGroup(
-                      label: _localized(
-                        isJapanese,
-                        'Circular determinate',
-                        '円形（確定）',
-                      ),
+                      label: _localized(isJapanese, 'Circular determinate', '円形（確定）'),
                       child: const CircularProgressIndicator(value: 0.65),
                     ),
                     MaterialVariantGroup(
-                      label: _localized(
-                        isJapanese,
-                        'Circular indeterminate',
-                        '円形（不確定）',
-                      ),
+                      label: _localized(isJapanese, 'Circular indeterminate', '円形（不確定）'),
                       child: const CircularProgressIndicator(),
                     ),
                     MaterialVariantGroup(
-                      label: _localized(
-                        isJapanese,
-                        'Circular adaptive',
-                        '円形（適応型）',
-                      ),
+                      label: _localized(isJapanese, 'Circular adaptive', '円形（適応型）'),
                       child: const CircularProgressIndicator.adaptive(),
                     ),
                   ],
@@ -384,11 +257,7 @@ class _MaterialFeedbackCatalogPageState
         icon: const Icon(Icons.info_outline),
         title: Text(_localized(isJapanese, 'Alert dialog', 'アラートダイアログ')),
         content: Text(
-          _localized(
-            isJapanese,
-            'Supporting text explains the requested action.',
-            '補足テキストで要求された操作を説明します。',
-          ),
+          _localized(isJapanese, 'Supporting text explains the requested action.', '補足テキストで要求された操作を説明します。'),
         ),
         actions: [
           TextButton(
@@ -430,19 +299,9 @@ class _MaterialFeedbackCatalogPageState
         child: Scaffold(
           appBar: AppBar(
             leading: CloseButton(onPressed: () => Navigator.of(context).pop()),
-            title: Text(
-              _localized(isJapanese, 'Fullscreen dialog', '全画面ダイアログ'),
-            ),
+            title: Text(_localized(isJapanese, 'Fullscreen dialog', '全画面ダイアログ')),
           ),
-          body: Center(
-            child: Text(
-              _localized(
-                isJapanese,
-                'Fullscreen dialog content',
-                '全画面ダイアログの内容',
-              ),
-            ),
-          ),
+          body: Center(child: Text(_localized(isJapanese, 'Fullscreen dialog content', '全画面ダイアログの内容'))),
         ),
       ),
     );
@@ -454,19 +313,8 @@ class _MaterialFeedbackCatalogPageState
       showDragHandle: true,
       builder: (context) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.large,
-            AppSpacing.small,
-            AppSpacing.large,
-            AppSpacing.large,
-          ),
-          child: Text(
-            _localized(
-              isJapanese,
-              'Modal bottom sheet content',
-              'モーダルボトムシートの内容',
-            ),
-          ),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.large, AppSpacing.small, AppSpacing.large, AppSpacing.large),
+          child: Text(_localized(isJapanese, 'Modal bottom sheet content', 'モーダルボトムシートの内容')),
         ),
       ),
     );
@@ -478,47 +326,27 @@ class _MaterialFeedbackCatalogPageState
       showDragHandle: true,
       builder: (context) => Padding(
         padding: const EdgeInsets.all(AppSpacing.large),
-        child: Text(
-          _localized(
-            isJapanese,
-            'Persistent bottom sheet content',
-            '固定ボトムシートの内容',
-          ),
-        ),
+        child: Text(_localized(isJapanese, 'Persistent bottom sheet content', '固定ボトムシートの内容')),
       ),
     );
   }
 
-  void _showSnackbar(
-    BuildContext context,
-    bool isJapanese, {
-    bool floating = false,
-    bool withAction = false,
-  }) {
+  void _showSnackbar(BuildContext context, bool isJapanese, {bool floating = false, bool withAction = false}) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          behavior: floating
-              ? SnackBarBehavior.floating
-              : SnackBarBehavior.fixed,
+          behavior: floating ? SnackBarBehavior.floating : SnackBarBehavior.fixed,
           showCloseIcon: !withAction,
-          content: Text(
-            _localized(isJapanese, 'Snackbar message', 'スナックバーのメッセージ'),
-          ),
+          content: Text(_localized(isJapanese, 'Snackbar message', 'スナックバーのメッセージ')),
           action: withAction
-              ? SnackBarAction(
-                  label: _localized(isJapanese, 'Undo', '元に戻す'),
-                  onPressed: _doNothing,
-                )
+              ? SnackBarAction(label: _localized(isJapanese, 'Undo', '元に戻す'), onPressed: _doNothing)
               : null,
         ),
       );
   }
 }
 
-bool _isJapanese(BuildContext context) =>
-    Localizations.localeOf(context).languageCode == 'ja';
+bool _isJapanese(BuildContext context) => Localizations.localeOf(context).languageCode == 'ja';
 
-String _localized(bool isJapanese, String english, String japanese) =>
-    isJapanese ? japanese : english;
+String _localized(bool isJapanese, String english, String japanese) => isJapanese ? japanese : english;

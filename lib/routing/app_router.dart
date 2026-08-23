@@ -5,6 +5,7 @@ import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
+import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
 import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
@@ -145,6 +146,7 @@ class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
 }
 
 String resolveRouteLocation(
+  GoRouter router,
   SessionConfiguration configuration,
   String routeId,
   Map<String, String> pathParameters, {
@@ -152,19 +154,21 @@ String resolveRouteLocation(
 }) {
   final matchingRoutes = configuration.routes.where((route) => route.routeId == routeId).toList(growable: false);
   if (matchingRoutes.length != 1) throw StateError('Route ID is not registered exactly once: $routeId');
-  final definition = matchingRoutes.single;
-  var location = definition.path;
-  for (final entry in pathParameters.entries) {
-    location = location.replaceAll(':${entry.key}', Uri.encodeComponent(entry.value));
-  }
-  if (location.contains(':')) throw StateError('Missing path parameter for $routeId');
-  if (queryParameters.isEmpty) return location;
-  return Uri(path: location, queryParameters: queryParameters).toString();
+  return router.namedLocation(
+    dynamicRouteName(routeId),
+    pathParameters: pathParameters,
+    queryParameters: queryParameters,
+  );
 }
 
-String resolveScreenLocation(SessionConfiguration configuration, String screenId, Map<String, String> pathParameters) =>
-    resolveRouteLocation(
-      configuration,
-      configuration.routes.singleWhere((route) => route.screenId == screenId).routeId,
-      pathParameters,
-    );
+String resolveScreenLocation(
+  GoRouter router,
+  SessionConfiguration configuration,
+  String screenId,
+  Map<String, String> pathParameters,
+) => resolveRouteLocation(
+  router,
+  configuration,
+  configuration.routes.singleWhere((route) => route.screenId == screenId).routeId,
+  pathParameters,
+);

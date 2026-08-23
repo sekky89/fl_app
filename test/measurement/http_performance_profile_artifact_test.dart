@@ -32,12 +32,14 @@ void main() {
     expect(outputLines, hasLength(1));
     expect((jsonDecode(outputLines.single) as Map<String, dynamic>)['schemaVersion'], 3);
     final metadata = jsonDecode(await File('$outputPath.metadata.json').readAsString()) as Map<String, dynamic>;
+    expect(metadata['artifactSchemaVersion'], 2);
+    expect(metadata['valid'], isTrue);
     expect(metadata['capturedSampleCount'], 1);
     expect(metadata['profile'], {'buildMode': 'profile', 'deviceName': 'Pixel 10'});
     expect((metadata['summary'] as Map<String, dynamic>)['completed'], isTrue);
   });
 
-  test('writes partial samples before rejecting an incomplete run', () async {
+  test('does not publish partial samples when rejecting an incomplete run', () async {
     final outputPath = '${temporaryDirectory.path}/partial.ndjson';
     final data = _profileData(completed: false, expectedSampleCount: 2);
 
@@ -46,10 +48,8 @@ void main() {
       throwsA(isA<StateError>()),
     );
 
-    expect(await File(outputPath).readAsLines(), hasLength(1));
-    final metadata = jsonDecode(await File('$outputPath.metadata.json').readAsString()) as Map<String, dynamic>;
-    expect(metadata['capturedSampleCount'], 1);
-    expect((metadata['summary'] as Map<String, dynamic>)['completed'], isFalse);
+    expect(File(outputPath).existsSync(), isFalse);
+    expect(File('$outputPath.metadata.json').existsSync(), isFalse);
   });
 
   test('rejects a full-count artifact that was not marked completed', () async {

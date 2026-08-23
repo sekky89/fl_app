@@ -36,9 +36,9 @@ export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
 ]);
 
 const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotation", "widgetbook_generator"]);
-const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter", "google_fonts", "widgetbook", "widgetbook_annotation"]);
-const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter", "widgetbook", "widgetbook_annotation"]);
-const CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS = new Set([...CATALOG_ALLOWED_PACKAGE_IMPORTS, "google_fonts"]);
+const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter"]);
+const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter"]);
+const CATALOG_ALLOWED_FOUNDATION_PACKAGE_IMPORTS = CATALOG_ALLOWED_PACKAGE_IMPORTS;
 const CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS = new Set([...CATALOG_ALLOWED_PACKAGE_IMPORTS, "flutter_localizations"]);
 const CATALOG_ALLOWED_TEST_PACKAGE_IMPORTS = new Set([...CATALOG_ALLOWED_CATALOG_PACKAGE_IMPORTS, "flutter_test"]);
 const CATALOG_ALLOWED_DEV_DEPENDENCIES = new Set([
@@ -46,7 +46,6 @@ const CATALOG_ALLOWED_DEV_DEPENDENCIES = new Set([
   "flutter_lints",
   "flutter_localizations",
   "flutter_test",
-  "widgetbook_generator",
 ]);
 const RAW_UI_PRIMITIVES = new Map<RegExp, string>([
   [/(?<![A-Za-z0-9_])(?<!ds\.)IconButton\(/, "ds.IconButton"],
@@ -359,11 +358,8 @@ export const validateDesignSystemCatalog = (root = REPOSITORY_ROOT): string[] =>
       `${DESIGN_SYSTEM}/pubspec.yaml: design-system dependencies must not include ${unexpectedDependencies.join(", ")}`,
     );
   }
-  if (missingDependencies.length > 0) {
-    errors.push(
-      `${DESIGN_SYSTEM}/pubspec.yaml: integrated catalog dependencies are missing ${missingDependencies.join(", ")}`,
-    );
-  }
+  if (missingDependencies.length > 0)
+    errors.push(`${DESIGN_SYSTEM}/pubspec.yaml: design-system dependencies are missing ${missingDependencies.join(", ")}`);
   const unexpectedDevDependencies = sortedDifference(
     new Set(Object.keys(asRecord(pubspec.dev_dependencies))),
     CATALOG_ALLOWED_DEV_DEPENDENCIES,
@@ -418,31 +414,10 @@ export const validateDesignSystemCatalog = (root = REPOSITORY_ROOT): string[] =>
         if (!existsSync(widgetPath)) {
           return [...showListErrors, `${posixRelative(root, widgetPath)}: exported widget source is missing`];
         }
-        const source = readFileSync(widgetPath, "utf8");
-        const useCaseErrors = directMatches(source, /class\s+([A-Z][A-Za-z0-9_]*)\s+extends\s+StatelessWidget\b/g)
-          .sort()
-          .filter((widget) => {
-            const escaped = widget.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            return !new RegExp(`@widgetbook\\.UseCase\\([^)]*\\btype:\\s*${escaped}\\b`).test(source);
-          })
-          .map(
-            (widget) =>
-              `${posixRelative(root, widgetPath)}: ${widget} must declare its @widgetbook.UseCase in the same source`,
-          );
-        return [...showListErrors, ...useCaseErrors];
+        return showListErrors;
       }),
     );
   }
-  const catalogLibrary = join(libRoot, "catalog.dart");
-  const catalogApp = join(libRoot, "src", "catalog", "design_system_catalog_app.dart");
-  const catalogGenerated = join(libRoot, "src", "catalog", "design_system_catalog_app.directories.g.dart");
-  if (!existsSync(catalogLibrary))
-    errors.push(`${posixRelative(root, catalogLibrary)}: generated catalog tree library is missing`);
-  if (!existsSync(catalogApp) || !readFileSync(catalogApp, "utf8").includes("@widgetbook.App()")) {
-    errors.push(`${posixRelative(root, catalogApp)}: catalog app must declare @widgetbook.App()`);
-  }
-  if (!existsSync(catalogGenerated))
-    errors.push(`${posixRelative(root, catalogGenerated)}: generated Widgetbook directories are missing`);
   return errors;
 };
 

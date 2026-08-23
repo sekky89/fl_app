@@ -11,7 +11,10 @@ final class FixtureInventorySubmissionService implements InventoryRemoteSubmissi
   final Duration delay;
 
   @override
-  Future<InventorySubmissionReceipt> submit(InventorySubmissionCommand command) async {
+  Future<InventorySubmissionReceipt> submit(
+    InventorySubmissionCommand command, {
+    OutboxSendCancellation? cancellation,
+  }) async {
     await Future<void>.delayed(delay);
     switch (outcome) {
       case SendOutcomeFixture.onlineSuccess:

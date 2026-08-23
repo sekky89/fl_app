@@ -24,7 +24,6 @@
 - Use the narrowest verification that gives confidence while working, then run the relevant repository quality gate before handing off a completed implementation.
 - Do not add tests that merely read back static configuration values or mirror implementation constants. Test observable behavior, state transitions, semantics, rendered constraints, failure handling, or another contract that can detect a user-relevant regression.
 - Format tracked or explicitly targeted Dart sources only. Do not run an unbounded `dart format .` that can rewrite ignored build products, generated dependency checkouts, or tool caches.
-- Run `mise run codex:validate` after changing `AGENTS.md`, `.agents/`, `.codex/`, or the Codex validator itself.
 - Run `mise run api:validate` after changing the OpenAPI contract. Treat it as structural validation only; update representative contract fixtures or semantic tests when request or response behavior changes.
 
 ## Decisions that require semantic review

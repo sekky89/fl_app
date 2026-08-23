@@ -36,7 +36,6 @@ final class FlavorDefinition {
 
 final class FlavorContract {
   const FlavorContract({
-    required this.defaultProfile,
     required this.iosDeploymentTarget,
     required this.nativeBuildEnvironment,
     required this.webRuntimeEnvironment,
@@ -51,7 +50,6 @@ final class FlavorContract {
     final flavorValues = _requiredMap(decoded, 'flavors');
     if (flavorValues.isEmpty) throw const FormatException('Flavor contract must define at least one flavor');
     return FlavorContract(
-      defaultProfile: _requiredString(decoded, 'defaultProfile'),
       iosDeploymentTarget: _requiredString(decoded, 'iosDeploymentTarget'),
       nativeBuildEnvironment: _requiredStringList(requiredEnvironment, 'nativeBuild'),
       webRuntimeEnvironment: _requiredStringList(requiredEnvironment, 'webRuntime'),
@@ -62,7 +60,6 @@ final class FlavorContract {
     );
   }
 
-  final String defaultProfile;
   final String iosDeploymentTarget;
   final List<String> nativeBuildEnvironment;
   final List<String> webRuntimeEnvironment;
@@ -78,10 +75,6 @@ final class FlavorContract {
 
   List<String> validateRepository(Directory repositoryRoot) {
     final errors = <String>[];
-    if (defaultProfile == 'prod') errors.add('defaultProfile must not select prod implicitly');
-    if (!flavors.values.any((flavor) => flavor.fnoxProfile == defaultProfile)) {
-      errors.add('defaultProfile does not match a configured fnox profile: $defaultProfile');
-    }
     final profiles = flavors.values.map((flavor) => flavor.fnoxProfile).toList();
     if (profiles.toSet().length != profiles.length) errors.add('fnoxProfile values must be unique');
 

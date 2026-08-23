@@ -1,6 +1,5 @@
 {
   "schemaVersion": 1,
-  "defaultProfile": "dev",
   "iosDeploymentTarget": "15.0",
   "requiredEnvironment": {
     "nativeBuild": ["API_BASE_URL", "AUTH0_DOMAIN", "AUTH0_CLIENT_ID"],

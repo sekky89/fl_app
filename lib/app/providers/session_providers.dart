@@ -5,7 +5,6 @@ import 'package:fl_app/application/session/use_cases/load_session_configuration_
 import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -50,14 +49,4 @@ SessionTermination sessionTermination(Ref ref) => (userId) {
   ref.read(appOverlayControllerProvider.notifier).discardForLogout(userId);
   ref.invalidate(outboxSessionSyncViewModelProvider(userId));
   ref.invalidate(inventoryViewModelProvider);
-};
-
-typedef BusinessFlowTermination = void Function(FlowInstanceId flowInstanceId);
-
-@Riverpod(keepAlive: true)
-BusinessFlowTermination businessFlowTermination(Ref ref) => (flowInstanceId) {
-  // Page providers auto-dispose with their route listeners. Flow feature state
-  // without a direct host is discarded after flow-exit navigation settles.
-  if (!ref.mounted) return;
-  ref.invalidate(inventoryViewModelProvider(flowInstanceId));
 };

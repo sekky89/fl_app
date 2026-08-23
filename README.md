@@ -35,7 +35,8 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run verify:poc`: analyze、全test、Web build、architecture／OpenAPI／Codex設定検証をまとめて実行
 - `mise run test:integration -- -d <device-id>`: 指定deviceで主要なintegration smokeを実行
 
-flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`を選択します。未指定時は`dev`です。対応表の正本は
+flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`のいずれかを必ず選択します。未指定のdebug／buildは
+開始前に失敗します。対応表の正本は
 `config/flavors.json`で、debug／build開始前とpre-pushでfnox profile、native identifier、表示名、icon、Schemeとの
 不整合をfail-fastします。
 Auth0について静的に検証するのは、fnox上のdomain/client ID宣言とnative application ID／bundle ID、callback schemeの

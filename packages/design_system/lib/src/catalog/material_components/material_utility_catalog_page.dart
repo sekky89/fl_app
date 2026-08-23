@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
-@widgetbook.UseCase(
-  name: 'Overview',
-  type: MaterialUtilityCatalogPage,
-  path: '[Material]/components',
-)
 Widget materialUtilityOverview(BuildContext context) {
   return const MaterialUtilityCatalogPage();
 }
@@ -17,12 +11,10 @@ class MaterialUtilityCatalogPage extends StatefulWidget {
   const MaterialUtilityCatalogPage({super.key});
 
   @override
-  State<MaterialUtilityCatalogPage> createState() =>
-      _MaterialUtilityCatalogPageState();
+  State<MaterialUtilityCatalogPage> createState() => _MaterialUtilityCatalogPageState();
 }
 
-class _MaterialUtilityCatalogPageState
-    extends State<MaterialUtilityCatalogPage> {
+class _MaterialUtilityCatalogPageState extends State<MaterialUtilityCatalogPage> {
   final List<int> _items = <int>[0, 1, 2];
 
   @override
@@ -36,11 +28,7 @@ class _MaterialUtilityCatalogPageState
     return MaterialCatalogPage(
       id: 'utility',
       title: _localized(isJapanese, 'Utilities', 'ユーティリティ'),
-      description: _localized(
-        isJapanese,
-        'Material interaction and content utilities.',
-        'Materialの操作・コンテンツユーティリティ。',
-      ),
+      description: _localized(isJapanese, 'Material interaction and content utilities.', 'Materialの操作・コンテンツユーティリティ。'),
       sections: [
         MaterialCatalogSection(
           id: 'utility.refresh',
@@ -53,11 +41,7 @@ class _MaterialUtilityCatalogPageState
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: SizedBox(
                   height: 240,
-                  child: Center(
-                    child: Text(
-                      _localized(isJapanese, 'Pull to refresh', '引っ張って更新'),
-                    ),
-                  ),
+                  child: Center(child: Text(_localized(isJapanese, 'Pull to refresh', '引っ張って更新'))),
                 ),
               ),
             ),
@@ -102,20 +86,8 @@ class _MaterialUtilityCatalogPageState
                 child: Wrap(
                   spacing: AppSpacing.small,
                   children: [
-                    Text(
-                      _localized(
-                        isJapanese,
-                        'SelectionArea can contain',
-                        'SelectionAreaには',
-                      ),
-                    ),
-                    Text(
-                      _localized(
-                        isJapanese,
-                        'multiple text widgets.',
-                        '複数のテキストウィジェットを含められます。',
-                      ),
-                    ),
+                    Text(_localized(isJapanese, 'SelectionArea can contain', 'SelectionAreaには')),
+                    Text(_localized(isJapanese, 'multiple text widgets.', '複数のテキストウィジェットを含められます。')),
                   ],
                 ),
               ),
@@ -144,10 +116,7 @@ class _MaterialUtilityCatalogPageState
                 type: MaterialType.transparency,
                 child: InkResponse(
                   onTap: _doNothing,
-                  child: Padding(
-                    padding: EdgeInsets.all(AppSpacing.large),
-                    child: Icon(Icons.touch_app_outlined),
-                  ),
+                  child: Padding(padding: EdgeInsets.all(AppSpacing.large), child: Icon(Icons.touch_app_outlined)),
                 ),
               ),
             ],
@@ -161,8 +130,6 @@ class _MaterialUtilityCatalogPageState
   static void _doNothing() {}
 }
 
-bool _isJapanese(BuildContext context) =>
-    Localizations.localeOf(context).languageCode == 'ja';
+bool _isJapanese(BuildContext context) => Localizations.localeOf(context).languageCode == 'ja';
 
-String _localized(bool isJapanese, String english, String japanese) =>
-    isJapanese ? japanese : english;
+String _localized(bool isJapanese, String english, String japanese) => isJapanese ? japanese : english;

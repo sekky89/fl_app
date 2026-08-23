@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
-@widgetbook.UseCase(
-  name: 'Overview',
-  type: MaterialSelectionInputCatalogPage,
-  path: '[Material]/components',
-)
 Widget materialSelectionInputOverview(BuildContext context) {
-  return MaterialSelectionInputCatalogPage(
-    japanese: Localizations.localeOf(context).languageCode == 'ja',
-  );
+  return MaterialSelectionInputCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
 class MaterialSelectionInputCatalogPage extends StatefulWidget {
@@ -21,12 +13,10 @@ class MaterialSelectionInputCatalogPage extends StatefulWidget {
   final bool japanese;
 
   @override
-  State<MaterialSelectionInputCatalogPage> createState() =>
-      _MaterialSelectionInputCatalogPageState();
+  State<MaterialSelectionInputCatalogPage> createState() => _MaterialSelectionInputCatalogPageState();
 }
 
-class _MaterialSelectionInputCatalogPageState
-    extends State<MaterialSelectionInputCatalogPage> {
+class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInputCatalogPage> {
   bool _checked = true;
   bool _switched = true;
   int _radioValue = 1;
@@ -40,8 +30,7 @@ class _MaterialSelectionInputCatalogPageState
   @override
   Widget build(BuildContext context) {
     final japanese = widget.japanese;
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return MaterialCatalogPage(
       id: 'selection-input',
@@ -61,27 +50,14 @@ class _MaterialSelectionInputCatalogPageState
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _LabeledControl(
-                label: _checked
-                    ? text('Checked', 'チェック済み')
-                    : text('Unchecked', '未チェック'),
-                control: Checkbox(
-                  value: _checked,
-                  onChanged: (value) =>
-                      setState(() => _checked = value ?? false),
-                ),
+                label: _checked ? text('Checked', 'チェック済み') : text('Unchecked', '未チェック'),
+                control: Checkbox(value: _checked, onChanged: (value) => setState(() => _checked = value ?? false)),
               ),
               _LabeledControl(
                 label: text('Indeterminate', '中間状態'),
-                control: const Checkbox(
-                  tristate: true,
-                  value: null,
-                  onChanged: _ignoreBool,
-                ),
+                control: const Checkbox(tristate: true, value: null, onChanged: _ignoreBool),
               ),
-              _LabeledControl(
-                label: text('Disabled', '無効'),
-                control: const Checkbox(value: false, onChanged: null),
-              ),
+              _LabeledControl(label: text('Disabled', '無効'), control: const Checkbox(value: false, onChanged: null)),
               _LabeledControl(
                 label: _switched ? text('On', 'オン') : text('Off', 'オフ'),
                 control: Switch(
@@ -90,23 +66,14 @@ class _MaterialSelectionInputCatalogPageState
                   onChanged: (value) => setState(() => _switched = value),
                 ),
               ),
-              _LabeledControl(
-                label: text('Disabled', '無効'),
-                control: const Switch(value: false, onChanged: null),
-              ),
+              _LabeledControl(label: text('Disabled', '無効'), control: const Switch(value: false, onChanged: null)),
               _LabeledControl(
                 label: text('Adaptive checkbox', '適応型チェックボックス'),
-                control: const Checkbox.adaptive(
-                  value: true,
-                  onChanged: _ignoreBool,
-                ),
+                control: const Checkbox.adaptive(value: true, onChanged: _ignoreBool),
               ),
               _LabeledControl(
                 label: text('Adaptive switch', '適応型スイッチ'),
-                control: const Switch.adaptive(
-                  value: true,
-                  onChanged: _ignoreBool,
-                ),
+                control: const Switch.adaptive(value: true, onChanged: _ignoreBool),
               ),
             ],
           ),
@@ -124,22 +91,10 @@ class _MaterialSelectionInputCatalogPageState
               spacing: AppSpacing.medium,
               runSpacing: AppSpacing.small,
               children: [
-                _LabeledControl(
-                  label: text('Option A', '選択肢 A'),
-                  control: const Radio<int>(value: 1),
-                ),
-                _LabeledControl(
-                  label: text('Option B', '選択肢 B'),
-                  control: const Radio<int>(value: 2),
-                ),
-                _LabeledControl(
-                  label: text('Disabled', '無効'),
-                  control: const Radio<int>(value: 3, enabled: false),
-                ),
-                _LabeledControl(
-                  label: text('Adaptive', '適応型'),
-                  control: const Radio<int>.adaptive(value: 4),
-                ),
+                _LabeledControl(label: text('Option A', '選択肢 A'), control: const Radio<int>(value: 1)),
+                _LabeledControl(label: text('Option B', '選択肢 B'), control: const Radio<int>(value: 2)),
+                _LabeledControl(label: text('Disabled', '無効'), control: const Radio<int>(value: 3, enabled: false)),
+                _LabeledControl(label: text('Adaptive', '適応型'), control: const Radio<int>.adaptive(value: 4)),
               ],
             ),
           ),
@@ -159,18 +114,12 @@ class _MaterialSelectionInputCatalogPageState
                   onChanged: (value) => setState(() => _sliderValue = value),
                 ),
               ),
-              MaterialVariantGroup(
-                label: text('Disabled', '無効'),
-                child: const Slider(value: 0.4, onChanged: null),
-              ),
+              MaterialVariantGroup(label: text('Disabled', '無効'), child: const Slider(value: 0.4, onChanged: null)),
               MaterialVariantGroup(
                 label: text('Range', '範囲'),
                 child: RangeSlider(
                   values: _rangeValues,
-                  labels: RangeLabels(
-                    '${(_rangeValues.start * 100).round()}%',
-                    '${(_rangeValues.end * 100).round()}%',
-                  ),
+                  labels: RangeLabels('${(_rangeValues.start * 100).round()}%', '${(_rangeValues.end * 100).round()}%'),
                   divisions: 10,
                   onChanged: (value) => setState(() => _rangeValues = value),
                 ),
@@ -221,15 +170,8 @@ class _MaterialSelectionInputCatalogPageState
                 label: Text(text('Action', 'アクション')),
                 onPressed: _doNothing,
               ),
-              FilterChip(
-                label: Text(text('Disabled', '無効')),
-                selected: false,
-                onSelected: null,
-              ),
-              ActionChip.elevated(
-                label: Text(text('Elevated action', '立体アクション')),
-                onPressed: _doNothing,
-              ),
+              FilterChip(label: Text(text('Disabled', '無効')), selected: false, onSelected: null),
+              ActionChip.elevated(label: Text(text('Elevated action', '立体アクション')), onPressed: _doNothing),
               FilterChip.elevated(
                 label: Text(text('Elevated filter', '立体フィルター')),
                 selected: _filterSelected,
@@ -299,22 +241,13 @@ class _MaterialSelectionInputCatalogPageState
                   decoration: InputDecoration(
                     labelText: text('Multiline', '複数行'),
                     alignLabelWithHint: true,
-                    border: const OutlineInputBorder(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(AppRadii.medium),
-                      ),
-                    ),
+                    border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
                   ),
                 ),
               ),
               SizedBox(
                 width: 280,
-                child: TextField(
-                  enabled: false,
-                  decoration: InputDecoration(
-                    labelText: text('Disabled', '無効'),
-                  ),
-                ),
+                child: TextField(enabled: false, decoration: InputDecoration(labelText: text('Disabled', '無効'))),
               ),
             ],
           ),
@@ -335,18 +268,9 @@ class _MaterialSelectionInputCatalogPageState
                   label: Text(text('Dropdown menu', 'ドロップダウンメニュー')),
                   initialSelection: _dropdownValue,
                   dropdownMenuEntries: [
-                    DropdownMenuEntry(
-                      value: 'Compact',
-                      label: text('Compact', 'コンパクト'),
-                    ),
-                    DropdownMenuEntry(
-                      value: 'Standard',
-                      label: text('Standard', '標準'),
-                    ),
-                    DropdownMenuEntry(
-                      value: 'Comfortable',
-                      label: text('Comfortable', 'ゆったり'),
-                    ),
+                    DropdownMenuEntry(value: 'Compact', label: text('Compact', 'コンパクト')),
+                    DropdownMenuEntry(value: 'Standard', label: text('Standard', '標準')),
+                    DropdownMenuEntry(value: 'Comfortable', label: text('Comfortable', 'ゆったり')),
                   ],
                   onSelected: (value) {
                     if (value != null) setState(() => _dropdownValue = value);
@@ -359,12 +283,7 @@ class _MaterialSelectionInputCatalogPageState
                   enabled: false,
                   expandedInsets: EdgeInsets.zero,
                   label: Text(text('Disabled dropdown', '無効なドロップダウン')),
-                  dropdownMenuEntries: [
-                    DropdownMenuEntry(
-                      value: 'Disabled',
-                      label: text('Disabled', '無効'),
-                    ),
-                  ],
+                  dropdownMenuEntries: [DropdownMenuEntry(value: 'Disabled', label: text('Disabled', '無効'))],
                 ),
               ),
               SizedBox(
@@ -446,18 +365,12 @@ class _MaterialSelectionInputCatalogPageState
       context: context,
       firstDate: DateTime(2020),
       lastDate: DateTime(2030),
-      initialDateRange: DateTimeRange(
-        start: DateTime(2026, 8, 10),
-        end: DateTime(2026, 8, 15),
-      ),
+      initialDateRange: DateTimeRange(start: DateTime(2026, 8, 10), end: DateTime(2026, 8, 15)),
     );
   }
 
   Future<void> _showTimePicker(BuildContext context) async {
-    await showTimePicker(
-      context: context,
-      initialTime: const TimeOfDay(hour: 10, minute: 30),
-    );
+    await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 10, minute: 30));
   }
 }
 
@@ -469,9 +382,6 @@ class _LabeledControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [control, Text(label)],
-    );
+    return Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [control, Text(label)]);
   }
 }

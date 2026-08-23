@@ -74,7 +74,7 @@ void main() {
     expect((container.read(provider) as InventoryRecognitionFailureState).failure, failure);
   });
 
-  test('preserves a typed permission failure from the recognition adapter', () async {
+  test('requests permission and exposes a typed settings intent after permanent denial', () async {
     final session = FixtureImageRecognitionSession(
       initialPermissionState: RecognitionPermissionState.permanentlyDenied,
     );
@@ -86,8 +86,61 @@ void main() {
 
     await container.read(provider.notifier).start();
 
-    final failure = (container.read(provider) as InventoryRecognitionFailureState).failure;
-    expect(failure.kind, RecognitionFailureKind.permissionDenied);
+    final denied = container.read(provider) as InventoryRecognitionPermissionDeniedState;
+    expect(denied.permissionState, RecognitionPermissionState.permanentlyDenied);
+    expect(denied.settingsIntent, InventoryRecognitionSettingsIntent.openApplicationSettings);
+  });
+
+  test('pauses and resumes the active session without accepting background callbacks', () async {
+    final session = _TrackingSession();
+    final container = _container(session);
+    addTearDown(container.dispose);
+    const flowId = FlowInstanceId('flow-lifecycle');
+    await _prepareCounting(container, flowId);
+    final provider = inventoryRecognitionControllerProvider(flowId);
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+    final controller = container.read(provider.notifier);
+    await controller.start();
+    final foregroundToken = session.delegate.activeRunToken!;
+
+    await controller.pause();
+    expect(session.pauseCalls, 1);
+    expect(session.delegate.state, RecognitionSessionState.paused);
+    expect(
+      session.delegate.emitResult(
+        RecognitionResult(
+          id: 'background-result',
+          capturedAt: DateTime.utc(2026, 7, 20),
+          values: const [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: '490000000001')],
+        ),
+        runToken: foregroundToken,
+      ),
+      isFalse,
+    );
+
+    await controller.resume();
+    expect(session.resumeCalls, 1);
+    expect(session.delegate.state, RecognitionSessionState.running);
+  });
+
+  test('does not start or publish after disposal wins a pending permission request', () async {
+    final session = _DelayedPermissionSession();
+    final container = _container(session);
+    final provider = inventoryRecognitionControllerProvider(const FlowInstanceId('flow-disposed-permission'));
+    final subscription = container.listen(provider, (_, _) {});
+    final controller = container.read(provider.notifier);
+
+    final starting = controller.start();
+    await Future<void>.delayed(Duration.zero);
+    final disposing = controller.dispose();
+    session.permission.complete(RecognitionPermissionState.granted);
+    await Future.wait([starting, disposing]);
+
+    expect(session.startCalls, 0);
+    expect(session.disposeCalls, 1);
+    subscription.close();
+    container.dispose();
   });
 
   test('stops, disposes, and ignores callbacks from a superseded run', () async {
@@ -145,6 +198,8 @@ final class _TrackingSession implements ImageRecognitionSession {
   final _disposed = Completer<void>();
   int stopCalls = 0;
   int disposeCalls = 0;
+  int pauseCalls = 0;
+  int resumeCalls = 0;
 
   Future<void> get disposed => _disposed.future;
 
@@ -173,10 +228,16 @@ final class _TrackingSession implements ImageRecognitionSession {
   Future<RecognitionPermissionState> requestPermission() => delegate.requestPermission();
 
   @override
-  Future<void> pause() => delegate.pause();
+  Future<void> pause() async {
+    pauseCalls++;
+    await delegate.pause();
+  }
 
   @override
-  Future<void> resume() => delegate.resume();
+  Future<void> resume() async {
+    resumeCalls++;
+    await delegate.resume();
+  }
 
   @override
   Future<void> stop() async {
@@ -189,5 +250,41 @@ final class _TrackingSession implements ImageRecognitionSession {
     disposeCalls++;
     await delegate.dispose();
     _disposed.complete();
+  }
+}
+
+final class _DelayedPermissionSession implements ImageRecognitionSession {
+  final permission = Completer<RecognitionPermissionState>();
+  int startCalls = 0;
+  int disposeCalls = 0;
+
+  @override
+  Stream<RecognitionFailure> get failures => const Stream.empty();
+  @override
+  RecognitionPermissionState get permissionState => RecognitionPermissionState.notDetermined;
+  @override
+  Stream<RecognitionPermissionState> get permissionStates => const Stream.empty();
+  @override
+  Stream<RecognitionResult> get results => const Stream.empty();
+  @override
+  RecognitionSessionState get state => RecognitionSessionState.idle;
+  @override
+  Stream<RecognitionSessionState> get states => const Stream.empty();
+  @override
+  Future<void> start() async {
+    startCalls++;
+  }
+
+  @override
+  Future<RecognitionPermissionState> requestPermission() => permission.future;
+  @override
+  Future<void> pause() async {}
+  @override
+  Future<void> resume() async {}
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<void> dispose() async {
+    disposeCalls++;
   }
 }

@@ -34,7 +34,7 @@ void main() {
 
   test('aggregate catalog namespaces Design System component Use Cases', () {
     expect(
-      _useCaseAt(aggregateCatalogDirectories, const ['Design System', 'widgets', 'IconButton', 'Playground']),
+      _useCaseAt(aggregateCatalogDirectories, const ['Design System', 'Components', 'IconButton', 'Playground']),
       isA<WidgetbookUseCase>(),
     );
   });

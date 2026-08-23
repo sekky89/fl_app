@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fl_app/application/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

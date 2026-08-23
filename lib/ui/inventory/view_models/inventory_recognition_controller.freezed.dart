@@ -13,6 +13,458 @@ part of 'inventory_recognition_controller.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
+mixin _$InventoryRecognitionCheckingPermission {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionCheckingPermission);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'InventoryRecognitionCheckingPermission()';
+}
+
+
+}
+
+/// @nodoc
+class $InventoryRecognitionCheckingPermissionCopyWith<$Res>  {
+$InventoryRecognitionCheckingPermissionCopyWith(InventoryRecognitionCheckingPermission _, $Res Function(InventoryRecognitionCheckingPermission) __);
+}
+
+
+/// Adds pattern-matching-related methods to [InventoryRecognitionCheckingPermission].
+extension InventoryRecognitionCheckingPermissionPatterns on InventoryRecognitionCheckingPermission {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InventoryRecognitionCheckingPermission value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionCheckingPermission() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InventoryRecognitionCheckingPermission value)  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionCheckingPermission():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InventoryRecognitionCheckingPermission value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionCheckingPermission() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function()?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionCheckingPermission() when $default != null:
+return $default();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function()  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionCheckingPermission():
+return $default();case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function()?  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionCheckingPermission() when $default != null:
+return $default();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InventoryRecognitionCheckingPermission extends InventoryRecognitionCheckingPermission {
+  const _InventoryRecognitionCheckingPermission(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionCheckingPermission);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'InventoryRecognitionCheckingPermission()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+mixin _$InventoryRecognitionPermissionDeniedState {
+
+ RecognitionPermissionState get permissionState; InventoryRecognitionSettingsIntent? get settingsIntent;
+/// Create a copy of InventoryRecognitionPermissionDeniedState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InventoryRecognitionPermissionDeniedStateCopyWith<InventoryRecognitionPermissionDeniedState> get copyWith => _$InventoryRecognitionPermissionDeniedStateCopyWithImpl<InventoryRecognitionPermissionDeniedState>(this as InventoryRecognitionPermissionDeniedState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionPermissionDeniedState&&(identical(other.permissionState, permissionState) || other.permissionState == permissionState)&&(identical(other.settingsIntent, settingsIntent) || other.settingsIntent == settingsIntent));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,permissionState,settingsIntent);
+
+@override
+String toString() {
+  return 'InventoryRecognitionPermissionDeniedState(permissionState: $permissionState, settingsIntent: $settingsIntent)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InventoryRecognitionPermissionDeniedStateCopyWith<$Res>  {
+  factory $InventoryRecognitionPermissionDeniedStateCopyWith(InventoryRecognitionPermissionDeniedState value, $Res Function(InventoryRecognitionPermissionDeniedState) _then) = _$InventoryRecognitionPermissionDeniedStateCopyWithImpl;
+@useResult
+$Res call({
+ RecognitionPermissionState permissionState, InventoryRecognitionSettingsIntent? settingsIntent
+});
+
+
+
+
+}
+/// @nodoc
+class _$InventoryRecognitionPermissionDeniedStateCopyWithImpl<$Res>
+    implements $InventoryRecognitionPermissionDeniedStateCopyWith<$Res> {
+  _$InventoryRecognitionPermissionDeniedStateCopyWithImpl(this._self, this._then);
+
+  final InventoryRecognitionPermissionDeniedState _self;
+  final $Res Function(InventoryRecognitionPermissionDeniedState) _then;
+
+/// Create a copy of InventoryRecognitionPermissionDeniedState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? permissionState = null,Object? settingsIntent = freezed,}) {
+  return _then(InventoryRecognitionPermissionDeniedState(
+permissionState: null == permissionState ? _self.permissionState : permissionState // ignore: cast_nullable_to_non_nullable
+as RecognitionPermissionState,settingsIntent: freezed == settingsIntent ? _self.settingsIntent : settingsIntent // ignore: cast_nullable_to_non_nullable
+as InventoryRecognitionSettingsIntent?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [InventoryRecognitionPermissionDeniedState].
+extension InventoryRecognitionPermissionDeniedStatePatterns on InventoryRecognitionPermissionDeniedState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InventoryRecognitionPermissionDeniedState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionPermissionDeniedState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InventoryRecognitionPermissionDeniedState value)  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionPermissionDeniedState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InventoryRecognitionPermissionDeniedState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InventoryRecognitionPermissionDeniedState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( RecognitionPermissionState permissionState,  InventoryRecognitionSettingsIntent? settingsIntent)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionPermissionDeniedState() when $default != null:
+return $default(_that.permissionState,_that.settingsIntent);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( RecognitionPermissionState permissionState,  InventoryRecognitionSettingsIntent? settingsIntent)  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionPermissionDeniedState():
+return $default(_that.permissionState,_that.settingsIntent);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( RecognitionPermissionState permissionState,  InventoryRecognitionSettingsIntent? settingsIntent)?  $default,) {final _that = this;
+switch (_that) {
+case _InventoryRecognitionPermissionDeniedState() when $default != null:
+return $default(_that.permissionState,_that.settingsIntent);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InventoryRecognitionPermissionDeniedState extends InventoryRecognitionPermissionDeniedState {
+  const _InventoryRecognitionPermissionDeniedState({required this.permissionState, this.settingsIntent}): super._();
+  
+
+@override final  RecognitionPermissionState permissionState;
+@override final  InventoryRecognitionSettingsIntent? settingsIntent;
+
+/// Create a copy of InventoryRecognitionPermissionDeniedState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InventoryRecognitionPermissionDeniedStateCopyWith<_InventoryRecognitionPermissionDeniedState> get copyWith => __$InventoryRecognitionPermissionDeniedStateCopyWithImpl<_InventoryRecognitionPermissionDeniedState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionPermissionDeniedState&&(identical(other.permissionState, permissionState) || other.permissionState == permissionState)&&(identical(other.settingsIntent, settingsIntent) || other.settingsIntent == settingsIntent));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,permissionState,settingsIntent);
+
+@override
+String toString() {
+  return 'InventoryRecognitionPermissionDeniedState(permissionState: $permissionState, settingsIntent: $settingsIntent)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InventoryRecognitionPermissionDeniedStateCopyWith<$Res> implements $InventoryRecognitionPermissionDeniedStateCopyWith<$Res> {
+  factory _$InventoryRecognitionPermissionDeniedStateCopyWith(_InventoryRecognitionPermissionDeniedState value, $Res Function(_InventoryRecognitionPermissionDeniedState) _then) = __$InventoryRecognitionPermissionDeniedStateCopyWithImpl;
+@override @useResult
+$Res call({
+ RecognitionPermissionState permissionState, InventoryRecognitionSettingsIntent? settingsIntent
+});
+
+
+
+
+}
+/// @nodoc
+class __$InventoryRecognitionPermissionDeniedStateCopyWithImpl<$Res>
+    implements _$InventoryRecognitionPermissionDeniedStateCopyWith<$Res> {
+  __$InventoryRecognitionPermissionDeniedStateCopyWithImpl(this._self, this._then);
+
+  final _InventoryRecognitionPermissionDeniedState _self;
+  final $Res Function(_InventoryRecognitionPermissionDeniedState) _then;
+
+/// Create a copy of InventoryRecognitionPermissionDeniedState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? permissionState = null,Object? settingsIntent = freezed,}) {
+  return _then(_InventoryRecognitionPermissionDeniedState(
+permissionState: null == permissionState ? _self.permissionState : permissionState // ignore: cast_nullable_to_non_nullable
+as RecognitionPermissionState,settingsIntent: freezed == settingsIntent ? _self.settingsIntent : settingsIntent // ignore: cast_nullable_to_non_nullable
+as InventoryRecognitionSettingsIntent?,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$InventoryRecognitionRunning {
 
 

@@ -246,6 +246,44 @@ void main() {
     );
   });
 
+  test('bounds accepted-action polling by a whole-operation deadline', () async {
+    final service = _service(
+      (options, handler) {
+        _respond(
+          handler,
+          _response(
+            options,
+            options.method == 'POST' ? 202 : 200,
+            options.method == 'POST'
+                ? {
+                    'operationId': _serverOperationId,
+                    'clientOperationId': _clientOperationId,
+                    'state': 'accepted',
+                    'acceptedAt': '2026-07-20T00:00:00Z',
+                  }
+                : {
+                    'operationId': _serverOperationId,
+                    'clientOperationId': _clientOperationId,
+                    'state': 'processing',
+                    'updatedAt': '2026-07-20T00:00:00Z',
+                  },
+          ),
+        );
+      },
+      pollInterval: const Duration(hours: 1),
+      operationTimeout: const Duration(milliseconds: 5),
+    );
+
+    await expectLater(
+      service.submit(_command()),
+      throwsA(
+        isA<InventoryRemoteSubmissionException>()
+            .having((error) => error.failureKind, 'kind', InventorySubmissionFailureKind.timeout)
+            .having((error) => error.code, 'code', 'network.timeout'),
+      ),
+    );
+  });
+
   test('surfaces a failed asynchronous operation instead of confirming it', () async {
     final service = _service((options, handler) {
       _respond(
@@ -361,6 +399,8 @@ ApiInventorySubmissionService _service(
   Map<String, dynamic> additionalHeaders = const {},
   int maxPollAttempts = 120,
   Duration requestTimeout = const Duration(seconds: 30),
+  Duration operationTimeout = const Duration(minutes: 2),
+  Duration pollInterval = Duration.zero,
 }) {
   final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'));
   dio.interceptors.add(InterceptorsWrapper(onRequest: onRequest));
@@ -370,7 +410,8 @@ ApiInventorySubmissionService _service(
     acceptLanguage: 'ja',
     additionalHeaders: additionalHeaders,
     requestTimeout: requestTimeout,
-    pollInterval: Duration.zero,
+    operationTimeout: operationTimeout,
+    pollInterval: pollInterval,
     maxPollAttempts: maxPollAttempts,
   );
 }

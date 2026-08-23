@@ -63,7 +63,7 @@ dev_dependencies:
   development_trace_generator:
     path: packages/development_trace_generator
   go_router_builder: ^4.3.0
-  patrol: ^4.7.1
+  patrol: ^4.9.0
   riverpod_generator: ^4.0.8
   freezed: ^4.0.0
 

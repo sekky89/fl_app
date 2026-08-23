@@ -58,6 +58,7 @@ class NavigationIntentExecutor extends StatelessWidget {
             return;
           }
           final location = resolveRouteLocation(
+            GoRouter.of(context),
             activeConfiguration,
             intent.routeId,
             {for (final parameter in intent.pathParameters) parameter.name: parameter.value},

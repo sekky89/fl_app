@@ -31,7 +31,7 @@ class InventoryScanSheet extends ConsumerStatefulWidget {
   ConsumerState<InventoryScanSheet> createState() => _InventoryScanSheetState();
 }
 
-class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
+class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> with WidgetsBindingObserver {
   static const _eventId = 'fixture-scan-event';
 
   int _fixtureStep = 0;
@@ -45,6 +45,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
     super.initState();
     _controller = ref.read(inventoryRecognitionControllerProvider(widget.flowInstanceId).notifier);
     _fixtureControl = ref.read(inventoryRecognitionFixtureControlProvider(widget.flowInstanceId));
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_controller.start());
     });
@@ -52,8 +53,22 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     unawaited(_controller.dispose());
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        unawaited(_controller.resume());
+      case AppLifecycleState.inactive ||
+          AppLifecycleState.hidden ||
+          AppLifecycleState.paused ||
+          AppLifecycleState.detached:
+        unawaited(_controller.pause());
+    }
   }
 
   @override
@@ -199,6 +214,23 @@ class _RecognitionStatus extends StatelessWidget {
         identifier: InventorySemanticIds.scanLoading.value,
         liveRegion: true,
         child: Text(l10n.inventoryScanReady),
+      ),
+      InventoryRecognitionCheckingPermission() => Semantics(
+        identifier: InventorySemanticIds.scanLoading.value,
+        liveRegion: true,
+        child: Text(l10n.inventoryScanPermissionChecking),
+      ),
+      InventoryRecognitionPermissionDeniedState(:final settingsIntent) => Semantics(
+        identifier: InventorySemanticIds.scanError.value,
+        liveRegion: true,
+        value: settingsIntent == InventoryRecognitionSettingsIntent.openApplicationSettings
+            ? l10n.inventoryScanPermissionSettings
+            : l10n.inventoryScanPermissionDenied,
+        child: Text(
+          settingsIntent == InventoryRecognitionSettingsIntent.openApplicationSettings
+              ? l10n.inventoryScanPermissionSettings
+              : l10n.inventoryScanPermissionDenied,
+        ),
       ),
       InventoryRecognitionAcceptedState() => Semantics(
         identifier: InventorySemanticIds.scanResult.value,

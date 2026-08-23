@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook/widgetbook.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_tokens.dart';
 import '../automation/semantic_id.dart';
@@ -118,26 +116,4 @@ class BlockingOverlay extends StatelessWidget {
       ),
     );
   }
-}
-
-@widgetbook.UseCase(name: 'Actions', type: BlockingOverlay)
-Widget appBlockingOverlayUseCase(BuildContext context) {
-  final hasSecondaryAction = context.knobs.boolean(label: 'Secondary action', initialValue: true);
-  return BlockingOverlay(
-    semanticId: const SemanticId('catalog.blocking-overlay'),
-    title: context.knobs.string(label: 'Title', initialValue: 'Update required'),
-    message: context.knobs.string(
-      label: 'Message',
-      initialValue: 'Install the latest version to continue.',
-      maxLines: 4,
-    ),
-    primaryActionLabel: context.knobs.string(label: 'Primary action label', initialValue: 'Update'),
-    onPrimaryAction: () {},
-    primaryActionSemanticId: const SemanticId('catalog.blocking-overlay.primary'),
-    secondaryActionLabel: hasSecondaryAction
-        ? context.knobs.string(label: 'Secondary action label', initialValue: 'Later')
-        : null,
-    onSecondaryAction: hasSecondaryAction ? () {} : null,
-    secondaryActionSemanticId: hasSecondaryAction ? const SemanticId('catalog.blocking-overlay.secondary') : null,
-  );
 }

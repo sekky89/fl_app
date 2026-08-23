@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
-@widgetbook.UseCase(
-  name: 'Overview',
-  type: MaterialActionsCatalogPage,
-  path: '[Material]/components',
-)
 Widget materialActionsOverview(BuildContext context) {
-  return MaterialActionsCatalogPage(
-    japanese: Localizations.localeOf(context).languageCode == 'ja',
-  );
+  return MaterialActionsCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
 class MaterialActionsCatalogPage extends StatefulWidget {
@@ -21,19 +13,16 @@ class MaterialActionsCatalogPage extends StatefulWidget {
   final bool japanese;
 
   @override
-  State<MaterialActionsCatalogPage> createState() =>
-      _MaterialActionsCatalogPageState();
+  State<MaterialActionsCatalogPage> createState() => _MaterialActionsCatalogPageState();
 }
 
-class _MaterialActionsCatalogPageState
-    extends State<MaterialActionsCatalogPage> {
+class _MaterialActionsCatalogPageState extends State<MaterialActionsCatalogPage> {
   bool _iconSelected = true;
 
   @override
   Widget build(BuildContext context) {
     final japanese = widget.japanese;
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return MaterialCatalogPage(
       id: 'actions',
@@ -56,26 +45,11 @@ class _MaterialActionsCatalogPageState
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
-                    FilledButton(
-                      onPressed: _doNothing,
-                      child: Text(text('Filled', '塗りつぶし')),
-                    ),
-                    FilledButton.tonal(
-                      onPressed: _doNothing,
-                      child: Text(text('Tonal', 'トーン')),
-                    ),
-                    ElevatedButton(
-                      onPressed: _doNothing,
-                      child: Text(text('Elevated', '立体')),
-                    ),
-                    OutlinedButton(
-                      onPressed: _doNothing,
-                      child: Text(text('Outlined', 'アウトライン')),
-                    ),
-                    TextButton(
-                      onPressed: _doNothing,
-                      child: Text(text('Text', 'テキスト')),
-                    ),
+                    FilledButton(onPressed: _doNothing, child: Text(text('Filled', '塗りつぶし'))),
+                    FilledButton.tonal(onPressed: _doNothing, child: Text(text('Tonal', 'トーン'))),
+                    ElevatedButton(onPressed: _doNothing, child: Text(text('Elevated', '立体'))),
+                    OutlinedButton(onPressed: _doNothing, child: Text(text('Outlined', 'アウトライン'))),
+                    TextButton(onPressed: _doNothing, child: Text(text('Text', 'テキスト'))),
                   ],
                 ),
               ),
@@ -121,26 +95,11 @@ class _MaterialActionsCatalogPageState
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
-                    FilledButton(
-                      onPressed: null,
-                      child: Text(text('Filled', '塗りつぶし')),
-                    ),
-                    FilledButton.tonal(
-                      onPressed: null,
-                      child: Text(text('Tonal', 'トーン')),
-                    ),
-                    ElevatedButton(
-                      onPressed: null,
-                      child: Text(text('Elevated', '立体')),
-                    ),
-                    OutlinedButton(
-                      onPressed: null,
-                      child: Text(text('Outlined', 'アウトライン')),
-                    ),
-                    TextButton(
-                      onPressed: null,
-                      child: Text(text('Text', 'テキスト')),
-                    ),
+                    FilledButton(onPressed: null, child: Text(text('Filled', '塗りつぶし'))),
+                    FilledButton.tonal(onPressed: null, child: Text(text('Tonal', 'トーン'))),
+                    ElevatedButton(onPressed: null, child: Text(text('Elevated', '立体'))),
+                    OutlinedButton(onPressed: null, child: Text(text('Outlined', 'アウトライン'))),
+                    TextButton(onPressed: null, child: Text(text('Text', 'テキスト'))),
                   ],
                 ),
               ),
@@ -181,11 +140,7 @@ class _MaterialActionsCatalogPageState
                       onPressed: _doNothing,
                       icon: const Icon(Icons.share_outlined),
                     ),
-                    IconButton(
-                      tooltip: text('Disabled', '無効'),
-                      onPressed: null,
-                      icon: const Icon(Icons.block),
-                    ),
+                    IconButton(tooltip: text('Disabled', '無効'), onPressed: null, icon: const Icon(Icons.block)),
                   ],
                 ),
               ),
@@ -196,8 +151,7 @@ class _MaterialActionsCatalogPageState
                   tooltip: text('Favorite selection', 'お気に入りを選択'),
                   isSelected: _iconSelected,
                   selectedIcon: const Icon(Icons.favorite),
-                  onPressed: () =>
-                      setState(() => _iconSelected = !_iconSelected),
+                  onPressed: () => setState(() => _iconSelected = !_iconSelected),
                   icon: const Icon(Icons.favorite_outline),
                 ),
               ),

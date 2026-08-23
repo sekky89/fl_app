@@ -296,6 +296,24 @@ abstract class AppLocalizations {
   /// **'スキャンできます'**
   String get inventoryScanReady;
 
+  /// No description provided for @inventoryScanPermissionChecking.
+  ///
+  /// In ja, this message translates to:
+  /// **'カメラ権限を確認しています…'**
+  String get inventoryScanPermissionChecking;
+
+  /// No description provided for @inventoryScanPermissionDenied.
+  ///
+  /// In ja, this message translates to:
+  /// **'スキャンにはカメラ権限が必要です。'**
+  String get inventoryScanPermissionDenied;
+
+  /// No description provided for @inventoryScanPermissionSettings.
+  ///
+  /// In ja, this message translates to:
+  /// **'カメラ権限がブロックされています。システム設定でカメラへのアクセスを許可してください。'**
+  String get inventoryScanPermissionSettings;
+
   /// No description provided for @inventoryScanAccepted.
   ///
   /// In ja, this message translates to:

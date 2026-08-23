@@ -9,25 +9,25 @@ part of 'inventory_submission_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(inventorySubmissionContext)
-final inventorySubmissionContextProvider = InventorySubmissionContextProvider._();
+@ProviderFor(configuredInventorySubmissionContext)
+final configuredInventorySubmissionContextProvider = ConfiguredInventorySubmissionContextProvider._();
 
-final class InventorySubmissionContextProvider
+final class ConfiguredInventorySubmissionContextProvider
     extends $FunctionalProvider<InventorySubmissionContext, InventorySubmissionContext, InventorySubmissionContext>
     with $Provider<InventorySubmissionContext> {
-  InventorySubmissionContextProvider._()
+  ConfiguredInventorySubmissionContextProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'inventorySubmissionContextProvider',
+        name: r'configuredInventorySubmissionContextProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$inventorySubmissionContextHash();
+  String debugGetCreateSourceHash() => _$configuredInventorySubmissionContextHash();
 
   @$internal
   @override
@@ -35,7 +35,7 @@ final class InventorySubmissionContextProvider
 
   @override
   InventorySubmissionContext create(Ref ref) {
-    return inventorySubmissionContext(ref);
+    return configuredInventorySubmissionContext(ref);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -44,41 +44,41 @@ final class InventorySubmissionContextProvider
   }
 }
 
-String _$inventorySubmissionContextHash() => r'ad06c29e525998b191f0bc6b166ad6bec5c8584e';
+String _$configuredInventorySubmissionContextHash() => r'b6994435cb18771e469eb504803178f1cbcebc47';
 
-@ProviderFor(inventorySubmissionGateway)
-final inventorySubmissionGatewayProvider = InventorySubmissionGatewayProvider._();
+@ProviderFor(inventorySubmissionUseCase)
+final inventorySubmissionUseCaseProvider = InventorySubmissionUseCaseProvider._();
 
-final class InventorySubmissionGatewayProvider
-    extends $FunctionalProvider<InventorySubmissionGateway, InventorySubmissionGateway, InventorySubmissionGateway>
-    with $Provider<InventorySubmissionGateway> {
-  InventorySubmissionGatewayProvider._()
+final class InventorySubmissionUseCaseProvider
+    extends $FunctionalProvider<SubmitInventoryUseCase, SubmitInventoryUseCase, SubmitInventoryUseCase>
+    with $Provider<SubmitInventoryUseCase> {
+  InventorySubmissionUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'inventorySubmissionGatewayProvider',
+        name: r'inventorySubmissionUseCaseProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$inventorySubmissionGatewayHash();
+  String debugGetCreateSourceHash() => _$inventorySubmissionUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<InventorySubmissionGateway> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SubmitInventoryUseCase> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
-  InventorySubmissionGateway create(Ref ref) {
-    return inventorySubmissionGateway(ref);
+  SubmitInventoryUseCase create(Ref ref) {
+    return inventorySubmissionUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(InventorySubmissionGateway value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventorySubmissionGateway>(value));
+  Override overrideWithValue(SubmitInventoryUseCase value) {
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SubmitInventoryUseCase>(value));
   }
 }
 
-String _$inventorySubmissionGatewayHash() => r'd7ee614df8c68b5c7f33fd83a687732600c5e6af';
+String _$inventorySubmissionUseCaseHash() => r'f8d1e01e9f63de0fd83a2c7884f841f0adf38759';

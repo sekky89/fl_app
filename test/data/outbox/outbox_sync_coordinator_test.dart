@@ -38,6 +38,7 @@ void main() {
     trigger: trigger,
     clock: Clock(() => now),
     scheduler: scheduler,
+    jitterSource: () => 0.5,
   );
 
   Future<OutboxEntry> loadEntry(String operationId) =>
@@ -215,10 +216,61 @@ void main() {
       maximumBackoff: const Duration(seconds: 10),
     );
 
-    expect(policy.backoffAfter(completedAttempt: 1), const Duration(seconds: 3));
-    expect(policy.backoffAfter(completedAttempt: 2), const Duration(seconds: 6));
-    expect(policy.backoffAfter(completedAttempt: 3), const Duration(seconds: 10));
-    expect(policy.backoffAfter(completedAttempt: 8), const Duration(seconds: 10));
+    expect(policy.backoffAfter(completedAttempt: 1, jitterUnit: 0.5), const Duration(seconds: 3));
+    expect(policy.backoffAfter(completedAttempt: 2, jitterUnit: 0.5), const Duration(seconds: 6));
+    expect(policy.backoffAfter(completedAttempt: 3, jitterUnit: 0.5), const Duration(seconds: 10));
+    expect(policy.backoffAfter(completedAttempt: 8, jitterUnit: 0.5), const Duration(seconds: 10));
+  });
+
+  test('retry policy applies bounded jitter around exponential backoff', () {
+    final policy = OutboxRetryPolicy(
+      id: 'policy',
+      maxAttempts: 3,
+      initialBackoff: const Duration(seconds: 10),
+      maximumBackoff: const Duration(minutes: 1),
+      jitterRatio: 0.2,
+    );
+
+    expect(policy.backoffAfter(completedAttempt: 1, jitterUnit: 0), const Duration(seconds: 8));
+    expect(policy.backoffAfter(completedAttempt: 1, jitterUnit: 0.5), const Duration(seconds: 10));
+    expect(policy.backoffAfter(completedAttempt: 1, jitterUnit: 1), const Duration(seconds: 12));
+  });
+
+  test('send timeout cancels transport and schedules a retry', () async {
+    await repository.enqueue(operation(createdAt: now));
+    final sender = CancellationAwareSender();
+    final sync = coordinator(
+      sender,
+      policies: [
+        OutboxRetryPolicy(
+          id: 'standard-update',
+          maxAttempts: 3,
+          initialBackoff: const Duration(seconds: 10),
+          sendTimeout: const Duration(milliseconds: 1),
+        ),
+      ],
+    );
+
+    final summary = await sync.start();
+
+    expect(summary.scheduledForRetry, 1);
+    expect(sender.cancelled, isTrue);
+    expect((await repository.loadPending(userId: 'user-a')).single.failureCode, 'sender.timeout');
+    await sync.dispose();
+  });
+
+  test('dispose cancels an active send without persisting a false outcome', () async {
+    await repository.enqueue(operation(createdAt: now));
+    final sender = CancellationAwareSender();
+    final sync = coordinator(sender);
+
+    final processing = sync.processDue();
+    await sender.started.future;
+    await sync.dispose();
+    await processing;
+
+    expect(sender.cancelled, isTrue);
+    expect((await loadEntry('operation-1')).state, OutboxOperationState.sending.name);
   });
 }
 
@@ -255,7 +307,7 @@ final class SequenceSender implements OutboxSender {
   final List<OutboxOperation> sent = [];
 
   @override
-  Future<OutboxSendResult> send(OutboxOperation operation) async {
+  Future<OutboxSendResult> send(OutboxOperation operation, {OutboxSendCancellation? cancellation}) async {
     sent.add(operation);
     return _results.removeAt(0);
   }
@@ -267,13 +319,31 @@ final class BlockingSender implements OutboxSender {
   int calls = 0;
 
   @override
-  Future<OutboxSendResult> send(OutboxOperation operation) {
+  Future<OutboxSendResult> send(OutboxOperation operation, {OutboxSendCancellation? cancellation}) {
     calls++;
     if (!started.isCompleted) started.complete();
     return _result.future;
   }
 
   void complete(OutboxSendResult result) => _result.complete(result);
+}
+
+final class CancellationAwareSender implements OutboxSender {
+  final Completer<void> started = Completer<void>();
+  bool cancelled = false;
+
+  @override
+  Future<OutboxSendResult> send(OutboxOperation operation, {OutboxSendCancellation? cancellation}) {
+    final result = Completer<OutboxSendResult>();
+    cancellation?.addListener(() {
+      cancelled = true;
+      if (!result.isCompleted) {
+        result.complete(const OutboxSendResult.transientFailure(failureCode: 'sender.cancelled'));
+      }
+    });
+    started.complete();
+    return result.future;
+  }
 }
 
 final class ManualSyncTrigger implements OutboxSyncTrigger {

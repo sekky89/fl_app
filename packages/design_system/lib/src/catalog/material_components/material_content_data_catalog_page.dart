@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
-@widgetbook.UseCase(
-  name: 'Overview',
-  type: MaterialContentDataCatalogPage,
-  path: '[Material]/components',
-)
 Widget materialContentDataOverview(BuildContext context) {
-  return MaterialContentDataCatalogPage(
-    japanese: Localizations.localeOf(context).languageCode == 'ja',
-  );
+  return MaterialContentDataCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
 class MaterialContentDataCatalogPage extends StatefulWidget {
@@ -21,12 +13,10 @@ class MaterialContentDataCatalogPage extends StatefulWidget {
   final bool japanese;
 
   @override
-  State<MaterialContentDataCatalogPage> createState() =>
-      _MaterialContentDataCatalogPageState();
+  State<MaterialContentDataCatalogPage> createState() => _MaterialContentDataCatalogPageState();
 }
 
-class _MaterialContentDataCatalogPageState
-    extends State<MaterialContentDataCatalogPage> {
+class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCatalogPage> {
   late final _CatalogDataSource _dataSource;
   bool _panelExpanded = false;
   int _step = 1;
@@ -57,8 +47,7 @@ class _MaterialContentDataCatalogPageState
     final textScaler = MediaQuery.textScalerOf(context);
     final dataTableWidth = textScaler.scale(480);
     final paginatedTableWidth = textScaler.scale(720);
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return MaterialCatalogPage(
       id: 'content-data',
@@ -80,30 +69,21 @@ class _MaterialContentDataCatalogPageState
                 label: text('Elevated', '立体'),
                 japanese: japanese,
                 card: Card(
-                  child: _CardContents(
-                    label: text('Elevated', '立体'),
-                    japanese: japanese,
-                  ),
+                  child: _CardContents(label: text('Elevated', '立体'), japanese: japanese),
                 ),
               ),
               _ExampleCard(
                 label: text('Filled', '塗りつぶし'),
                 japanese: japanese,
                 card: Card.filled(
-                  child: _CardContents(
-                    label: text('Filled', '塗りつぶし'),
-                    japanese: japanese,
-                  ),
+                  child: _CardContents(label: text('Filled', '塗りつぶし'), japanese: japanese),
                 ),
               ),
               _ExampleCard(
                 label: text('Outlined', 'アウトライン'),
                 japanese: japanese,
                 card: Card.outlined(
-                  child: _CardContents(
-                    label: text('Outlined', 'アウトライン'),
-                    japanese: japanese,
-                  ),
+                  child: _CardContents(label: text('Outlined', 'アウトライン'), japanese: japanese),
                 ),
               ),
             ],
@@ -127,10 +107,7 @@ class _MaterialContentDataCatalogPageState
                 leading: const Icon(Icons.article_outlined),
                 title: Text(text('Three-line list tile', '3行リストタイル')),
                 subtitle: Text(
-                  text(
-                    'Supporting text that wraps onto another line for comparison.',
-                    '比較用に別の行へ折り返される補足テキスト。',
-                  ),
+                  text('Supporting text that wraps onto another line for comparison.', '比較用に別の行へ折り返される補足テキスト。'),
                 ),
                 trailing: const Checkbox(value: true, onChanged: _ignoreBool),
               ),
@@ -157,23 +134,17 @@ class _MaterialContentDataCatalogPageState
                   leading: const Icon(Icons.folder_outlined),
                   title: Text(text('Expansion tile', '展開タイル')),
                   subtitle: Text(text('Tap to reveal content', 'タップして内容を表示')),
-                  children: [
-                    ListTile(title: Text(text('Expanded child', '展開された子要素'))),
-                  ],
+                  children: [ListTile(title: Text(text('Expanded child', '展開された子要素')))],
                 ),
               ),
               const SizedBox(height: AppSpacing.medium),
               ExpansionPanelList(
-                expansionCallback: (index, expanded) =>
-                    setState(() => _panelExpanded = !expanded),
+                expansionCallback: (index, expanded) => setState(() => _panelExpanded = !expanded),
                 children: [
                   ExpansionPanel(
                     isExpanded: _panelExpanded,
-                    headerBuilder: (context, expanded) =>
-                        ListTile(title: Text(text('Expansion panel', '展開パネル'))),
-                    body: ListTile(
-                      title: Text(text('Panel content', 'パネルの内容')),
-                    ),
+                    headerBuilder: (context, expanded) => ListTile(title: Text(text('Expansion panel', '展開パネル'))),
+                    body: ListTile(title: Text(text('Panel content', 'パネルの内容'))),
                   ),
                 ],
               ),
@@ -251,14 +222,8 @@ class _MaterialContentDataCatalogPageState
                 spacing: AppSpacing.small,
                 runSpacing: AppSpacing.small,
                 children: [
-                  FilledButton(
-                    onPressed: details.onStepContinue,
-                    child: Text(text('Continue', '次へ')),
-                  ),
-                  TextButton(
-                    onPressed: details.onStepCancel,
-                    child: Text(text('Cancel', '戻る')),
-                  ),
+                  FilledButton(onPressed: details.onStepContinue, child: Text(text('Continue', '次へ'))),
+                  TextButton(onPressed: details.onStepCancel, child: Text(text('Cancel', '戻る'))),
                 ],
               ),
             ),
@@ -340,30 +305,17 @@ class _MaterialContentDataCatalogPageState
               const CircleAvatar(child: Text('A')),
               const CircleAvatar(child: Icon(Icons.person)),
               const Badge(child: Icon(Icons.mail_outline)),
-              Badge.count(
-                count: 12,
-                child: const Icon(Icons.notifications_outlined),
-              ),
-              const Badge(
-                isLabelVisible: false,
-                child: Icon(Icons.info_outline),
-              ),
-              Tooltip(
-                message: text('Tooltip message', 'ツールチップのメッセージ'),
-                child: const Icon(Icons.help_outline),
-              ),
+              Badge.count(count: 12, child: const Icon(Icons.notifications_outlined)),
+              const Badge(isLabelVisible: false, child: Icon(Icons.info_outline)),
+              Tooltip(message: text('Tooltip message', 'ツールチップのメッセージ'), child: const Icon(Icons.help_outline)),
               const SizedBox(width: 160, child: Divider()),
               const SizedBox(height: 64, child: VerticalDivider()),
               SizedBox(
                 width: 180,
                 height: 140,
                 child: GridTile(
-                  header: GridTileBar(
-                    title: Text(text('Grid header', 'グリッドのヘッダー')),
-                  ),
-                  footer: GridTileBar(
-                    title: Text(text('Grid footer', 'グリッドのフッター')),
-                  ),
+                  header: GridTileBar(title: Text(text('Grid header', 'グリッドのヘッダー'))),
+                  footer: GridTileBar(title: Text(text('Grid footer', 'グリッドのフッター'))),
                   child: const Icon(Icons.image_outlined, size: 56),
                 ),
               ),
@@ -378,11 +330,7 @@ class _MaterialContentDataCatalogPageState
 }
 
 class _ExampleCard extends StatelessWidget {
-  const _ExampleCard({
-    required this.label,
-    required this.card,
-    required this.japanese,
-  });
+  const _ExampleCard({required this.label, required this.card, required this.japanese});
 
   final String label;
   final Widget card;
@@ -454,11 +402,7 @@ class _CatalogDataSource extends DataTableSource {
     final row = _rows[index];
     return DataRow.byIndex(
       index: index,
-      cells: [
-        DataCell(Text(_name(row.$1))),
-        DataCell(Text(_status(row.$2))),
-        DataCell(Text('${row.$3}')),
-      ],
+      cells: [DataCell(Text(_name(row.$1))), DataCell(Text(_status(row.$2))), DataCell(Text('${row.$3}'))],
     );
   }
 

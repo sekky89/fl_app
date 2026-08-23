@@ -1,11 +1,11 @@
 [tools]
-flutter = { version = "3.47", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
-fnox = "latest"
+flutter = { version = "3.47.1", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
+fnox = "1.33.1"
 java = "25"
 go = "1.26.5"
 jujutsu = "0.43.0"
 lefthook = "2.1.9"
-ruby = "4"
+ruby = "4.0.6"
 bun = "1.3.14"
 python = "3.14.7"
 uv = "0.12.5"
@@ -15,33 +15,33 @@ uv = "0.12.5"
 compile = false
 
 [tasks.debug]
-description = "Run on ios, android, or web (FNOX_PROFILE defaults to dev)"
+description = "Run on ios, android, or web (FNOX_PROFILE is required)"
 dir = "{{config_root}}"
 raw = true
 raw_args = true
 run = "dart run tools/dart/flutter_task.dart debug"
 
 [tasks."debug:web"]
-description = "Run the web app and open the default browser (FNOX_PROFILE defaults to dev)"
+description = "Run the web app and open the default browser (FNOX_PROFILE is required)"
 dir = "{{config_root}}"
 raw = true
 raw_args = true
 run = "dart run tools/dart/flutter_task.dart debug web"
 
 [tasks."build:ios"]
-description = "Build iOS (FNOX_PROFILE defaults to dev)"
+description = "Build iOS (FNOX_PROFILE is required)"
 dir = "{{config_root}}"
 raw_args = true
 run = "dart run tools/dart/flutter_task.dart build ios"
 
 [tasks."build:android"]
-description = "Build an Android App Bundle (FNOX_PROFILE defaults to dev)"
+description = "Build an Android App Bundle (FNOX_PROFILE is required)"
 dir = "{{config_root}}"
 raw_args = true
 run = "dart run tools/dart/flutter_task.dart build android"
 
 [tasks."build:web"]
-description = "Build web (FNOX_PROFILE defaults to dev)"
+description = "Build web (FNOX_PROFILE is required)"
 dir = "{{config_root}}"
 raw_args = true
 run = "dart run tools/dart/flutter_task.dart build web"
@@ -69,6 +69,12 @@ run = "flutter pub get"
 [tasks.analyze]
 description = "Analyze every package in the Dart workspace"
 run = "dart analyze"
+
+[tasks."change:impact"]
+description = "Report dependency impact and verification cost for paths or the current jj diff"
+dir = "{{config_root}}"
+raw_args = true
+run = "dart run tools/dart/change_impact.dart"
 
 [tasks."generate:l10n"]
 description = "Generate business application localizations"
@@ -112,6 +118,19 @@ run = "flutter test"
 description = "Run the single Widgetbook project tests"
 dir = "{{config_root}}/apps/app_widgetbook"
 run = "flutter test"
+
+[tasks."test:golden-stability"]
+description = "Compare the representative Widgetbook Golden matrix twice on the current host"
+dir = "{{config_root}}/apps/app_widgetbook"
+run = [
+  "flutter test test/golden_stability_test.dart",
+  "flutter test test/golden_stability_test.dart",
+]
+
+[tasks."update:widgetbook-goldens"]
+description = "Regenerate the representative Widgetbook Golden baselines intentionally"
+dir = "{{config_root}}/apps/app_widgetbook"
+run = "flutter test --update-goldens test/golden_stability_test.dart"
 
 [tasks."test:development-trace-generator"]
 description = "Run development trace generator tests"
@@ -203,7 +222,6 @@ run = [
   "mise run flavor:validate",
   "mise run architecture:semgrep",
   "mise run architecture:validate",
-  "mise run codex:validate",
   "mise run tools:checks",
 ]
 
@@ -221,11 +239,6 @@ run = ["semgrep test tools/semgrep/rules", "semgrep scan --config tools/semgrep/
 description = "Run Semgrep rule tests"
 dir = "{{config_root}}"
 run = "semgrep test tools/semgrep/rules"
-
-[tasks."codex:validate"]
-description = "Validate repository Codex skills and configuration"
-dir = "{{config_root}}/tools/checks"
-run = ["bun test test/codex/validate.test.ts", "bun run src/codex/validate.ts"]
 
 [tasks."api:validate"]
 description = "Validate the OpenAPI contract"

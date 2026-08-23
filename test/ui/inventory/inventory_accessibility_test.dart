@@ -132,6 +132,15 @@ void main() {
     expect(find.bySemanticsIdentifier(InventorySemanticIds.scanViewport.value), findsOneWidget);
     expect(session.state, RecognitionSessionState.running);
 
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    expect(session.state, RecognitionSessionState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(session.state, RecognitionSessionState.running);
+
     final replay = find.bySemanticsIdentifier(InventorySemanticIds.scanConfirm.value);
     await tester.tap(replay);
     await tester.pump();

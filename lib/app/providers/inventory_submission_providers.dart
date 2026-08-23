@@ -1,35 +1,17 @@
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/application/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
 import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
-import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'inventory_submission_providers.g.dart';
 
-final class InventorySubmissionContext {
-  const InventorySubmissionContext({
-    required this.userId,
-    required this.workflowId,
-    required this.actionId,
-    required this.configurationVersion,
-    required this.actionContractVersion,
-    required this.retryPolicyId,
-  });
-
-  final String userId;
-  final String workflowId;
-  final String actionId;
-  final String configurationVersion;
-  final String actionContractVersion;
-  final String retryPolicyId;
-}
-
 @Riverpod(keepAlive: true)
-InventorySubmissionContext inventorySubmissionContext(Ref ref) {
+InventorySubmissionContext configuredInventorySubmissionContext(Ref ref) {
   final configuration = ref.watch(sessionControllerProvider.select((state) => state.configuration));
   if (configuration == null) throw StateError('Inventory submission requires a ready login session.');
   final workflow = configuration.workflows.singleWhere((candidate) => candidate.workflowId == 'inventory');
@@ -45,12 +27,13 @@ InventorySubmissionContext inventorySubmissionContext(Ref ref) {
 }
 
 @Riverpod(keepAlive: true)
-InventorySubmissionGateway inventorySubmissionGateway(Ref ref) {
-  return OfflineInventorySubmissionGateway(
+SubmitInventoryUseCase inventorySubmissionUseCase(Ref ref) {
+  final gateway = OfflineInventorySubmissionGateway(
     remote: ref.watch(inventoryRemoteSubmissionServiceProvider),
     outbox: ref.watch(outboxRepositoryHandleProvider).repository,
     codec: const InventorySubmissionCommandCodec(),
     retryPolicies: ref.watch(outboxRetryPoliciesProvider),
     logger: ref.watch(appLoggerProvider),
   );
+  return SubmitInventoryUseCase(gateway);
 }

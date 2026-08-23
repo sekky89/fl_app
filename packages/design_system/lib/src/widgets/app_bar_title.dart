@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../foundations/app_layout_theme.dart';
 
@@ -15,8 +14,3 @@ class AppBarTitle extends StatelessWidget {
     return Padding(padding: padding, child: child);
   }
 }
-
-@widgetbook.UseCase(name: 'Default', type: AppBarTitle)
-Widget appBarTitleDefault(BuildContext context) => Scaffold(
-  appBar: AppBar(title: const AppBarTitle(child: Text('Page title'))),
-);

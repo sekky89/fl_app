@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
@@ -14,11 +16,15 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     required String acceptLanguage,
     Map<String, dynamic> additionalHeaders = const {},
     Duration requestTimeout = const Duration(seconds: 30),
+    Duration operationTimeout = const Duration(minutes: 2),
     Duration pollInterval = const Duration(milliseconds: 250),
     int maxPollAttempts = 120,
   }) {
     if (requestTimeout <= Duration.zero) {
       throw ArgumentError.value(requestTimeout, 'requestTimeout', 'must be positive');
+    }
+    if (operationTimeout <= Duration.zero) {
+      throw ArgumentError.value(operationTimeout, 'operationTimeout', 'must be positive');
     }
     if (pollInterval < Duration.zero) {
       throw ArgumentError.value(pollInterval, 'pollInterval', 'must not be negative');
@@ -35,6 +41,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         reservedNames: const {'accept-language', 'idempotency-key', 'x-request-id'},
       ).values,
       ApiRequestExecutor(timeout: requestTimeout),
+      operationTimeout,
       pollInterval,
       maxPollAttempts,
     );
@@ -46,6 +53,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     this._acceptLanguage,
     this._additionalHeaders,
     this._requestExecutor,
+    this._operationTimeout,
     this._pollInterval,
     this._maxPollAttempts,
   );
@@ -55,11 +63,30 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   final String _acceptLanguage;
   final Map<String, dynamic> _additionalHeaders;
   final ApiRequestExecutor _requestExecutor;
+  final Duration _operationTimeout;
   final Duration _pollInterval;
   final int _maxPollAttempts;
 
   @override
-  Future<InventorySubmissionReceipt> submit(InventorySubmissionCommand command) async {
+  Future<InventorySubmissionReceipt> submit(
+    InventorySubmissionCommand command, {
+    OutboxSendCancellation? cancellation,
+  }) async {
+    final parent = cancellation == null
+        ? null
+        : ApiRequestCancellation(isCancelled: () => cancellation.isCancelled, addListener: cancellation.addListener);
+    final operationCancellation = ApiRequestCancellationController(parent: parent, timeout: _operationTimeout);
+    try {
+      return await _submit(command, operationCancellation);
+    } finally {
+      operationCancellation.dispose();
+    }
+  }
+
+  Future<InventorySubmissionReceipt> _submit(
+    InventorySubmissionCommand command,
+    ApiRequestCancellationController operationCancellation,
+  ) async {
     try {
       final response = await _requestWithTimeout(
         (cancelToken) => _api.executeWorkflowAction(
@@ -76,6 +103,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
             validateStatus: (status) => status == 200,
           ),
         ),
+        cancellation: operationCancellation.cancellation,
       );
       final result = response.data;
       return _receiptFromResult(result, command);
@@ -86,11 +114,11 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         final accepted = _deserializeAccepted(error.responseBody);
         if (accepted != null && accepted.clientOperationId == command.request.operationId) {
           try {
-            return await _waitForCompletion(accepted, command);
+            return await _waitForCompletion(accepted, command, operationCancellation);
           } on InventoryRemoteSubmissionException {
             rethrow;
           } on ApiTransportException catch (pollError) {
-            throw _normalizeTransport(pollError);
+            throw _normalizeTransport(_asDeadlineTimeout(pollError, operationCancellation));
           }
         }
         throw const InventoryRemoteSubmissionException(
@@ -99,7 +127,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
           code: 'response.accepted_invalid',
         );
       }
-      throw _normalizeTransport(error);
+      throw _normalizeTransport(_asDeadlineTimeout(error, operationCancellation));
     } on Object {
       throw const InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.permanentFailure,
@@ -112,10 +140,11 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   Future<InventorySubmissionReceipt> _waitForCompletion(
     ActionAccepted accepted,
     InventorySubmissionCommand command,
+    ApiRequestCancellationController operationCancellation,
   ) async {
     for (var attempt = 0; attempt < _maxPollAttempts; attempt++) {
       if (attempt > 0 && _pollInterval > Duration.zero) {
-        await Future<void>.delayed(_pollInterval);
+        await _cancellableDelay(_pollInterval, operationCancellation.cancellation);
       }
       final response = await _requestWithTimeout(
         (cancelToken) => _operationsApi.getOperation(
@@ -124,6 +153,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
           xRequestId: command.request.operationId,
           options: RequestOptions(path: '', cancelToken: cancelToken, headers: _additionalHeaders),
         ),
+        cancellation: operationCancellation.cancellation,
       );
       final operation = response.data;
       if (operation.operationId != accepted.operationId || operation.clientOperationId != command.request.operationId) {
@@ -198,9 +228,14 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     return InventorySubmissionReceipt(submissionId: result.operationId);
   }
 
-  Future<T> _requestWithTimeout<T>(ApiRequest<T> request) async {
-    return _requestExecutor.execute(request);
+  Future<T> _requestWithTimeout<T>(ApiRequest<T> request, {required ApiRequestCancellation cancellation}) async {
+    return _requestExecutor.execute(request, cancellation: cancellation);
   }
+
+  ApiTransportException _asDeadlineTimeout(
+    ApiTransportException error,
+    ApiRequestCancellationController operationCancellation,
+  ) => operationCancellation.timedOut ? const ApiTransportException(ApiTransportFailureKind.timeout) : error;
 
   ActionExecutionRequest _request(InventorySubmissionCommand command) => ActionExecutionRequest(
     clientOperationId: command.request.operationId,
@@ -361,3 +396,22 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 }
 
 Map<String, Object?>? _jsonObject(Object? value) => value is Map ? Map<String, Object?>.from(value) : null;
+
+Future<void> _cancellableDelay(Duration delay, ApiRequestCancellation cancellation) {
+  if (cancellation.isCancelled) {
+    return Future<void>.error(const ApiTransportException(ApiTransportFailureKind.cancelled));
+  }
+  final completer = Completer<void>();
+  late final ApiCancellationListenerRemoval removeListener;
+  Timer? timer;
+  removeListener = cancellation.addListener(() {
+    timer?.cancel();
+    if (!completer.isCompleted) {
+      completer.completeError(const ApiTransportException(ApiTransportFailureKind.cancelled));
+    }
+  });
+  if (!completer.isCompleted) {
+    timer = Timer(delay, completer.complete);
+  }
+  return completer.future.whenComplete(removeListener);
+}

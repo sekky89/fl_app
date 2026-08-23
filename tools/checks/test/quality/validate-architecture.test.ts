@@ -65,21 +65,14 @@ const createCatalog = (root: string): void => {
   write(
     root,
     "packages/design_system/pubspec.yaml",
-    "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  google_fonts: any\n  widgetbook: any\n  widgetbook_annotation: any\n",
+    "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n",
   );
   write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart' show Example;\n");
   write(
     root,
     "packages/design_system/lib/src/widgets/example.dart",
-    "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget example() => Example();\nclass Example extends StatelessWidget {}\n",
+    "class Example extends StatelessWidget {}\n",
   );
-  write(root, "packages/design_system/lib/catalog.dart", "// generated catalog\n");
-  write(
-    root,
-    "packages/design_system/lib/src/catalog/design_system_catalog_app.dart",
-    "@widgetbook.App()\nclass DesignSystemCatalogApp {}\n",
-  );
-  write(root, "packages/design_system/lib/src/catalog/design_system_catalog_app.directories.g.dart", "// generated\n");
 };
 
 test("Dart directive scanner ignores comments and strings, including nested block comments", () => {
@@ -202,7 +195,7 @@ test("workspace validator requires build_runner generation and check ownership",
     expect(validateWorkspace(root)).toEqual([]);
   }));
 
-test("design-system catalog accepts its owned dependency and Widgetbook boundaries", () =>
+test("design-system accepts production-only dependencies without Widgetbook", () =>
   withRoot((root) => {
     createWorkspace(root);
     createCatalog(root);
@@ -216,7 +209,7 @@ test("design-system catalog rejects business dependencies and visual dependency 
     write(
       root,
       "packages/design_system/pubspec.yaml",
-      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  google_fonts: any\n  widgetbook: any\n  widgetbook_annotation: any\n  flutter_riverpod: any\n",
+      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  flutter_riverpod: any\n  widgetbook: any\n",
     );
     write(root, "packages/design_system/lib/business.dart", "import 'package:fl_app/app/app.dart';\n");
     write(
@@ -231,7 +224,7 @@ test("design-system catalog rejects business dependencies and visual dependency 
     expect(errors).toEqual(expect.arrayContaining([expect.stringContaining("font_leak.dart")]));
   }));
 
-test("design-system public exports need show lists and colocated Widgetbook use cases", () =>
+test("design-system public exports need show lists", () =>
   withRoot((root) => {
     createWorkspace(root);
     createCatalog(root);
@@ -239,10 +232,7 @@ test("design-system public exports need show lists and colocated Widgetbook use 
     write(root, "packages/design_system/lib/src/widgets/example.dart", "class NewBanner extends StatelessWidget {}\n");
 
     expect(validateDesignSystemCatalog(root)).toEqual(
-      expect.arrayContaining([
-        expect.stringContaining("must use an explicit show list"),
-        expect.stringContaining("NewBanner must declare its @widgetbook.UseCase in the same source"),
-      ]),
+      expect.arrayContaining([expect.stringContaining("must use an explicit show list")]),
     );
   }));
 

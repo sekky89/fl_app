@@ -23,7 +23,10 @@ Future<void> main(List<String> arguments) async {
   final contract = FlavorContract.load(File.fromUri(repositoryRoot.uri.resolve('config/flavors.json')));
   final contractErrors = contract.validateRepository(repositoryRoot);
   if (contractErrors.isNotEmpty) _fail('Flavor configuration is inconsistent:\n${contractErrors.join('\n')}');
-  final profile = Platform.environment['FNOX_PROFILE'] ?? contract.defaultProfile;
+  final profile = Platform.environment['FNOX_PROFILE'];
+  if (profile == null || profile.trim().isEmpty) {
+    _fail('FNOX_PROFILE is required; select one configured flavor explicitly (dev, stg, or prod)');
+  }
   late final FlavorDefinition flavor;
   try {
     flavor = contract.requireFlavor(profile);

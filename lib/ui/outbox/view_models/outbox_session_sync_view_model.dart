@@ -1,41 +1,11 @@
 import 'dart:async';
 
+import 'package:fl_app/application/outbox/outbox_session_sync_service.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'outbox_session_sync_view_model.freezed.dart';
 part 'outbox_session_sync_view_model.g.dart';
-
-final class OutboxSessionSyncSummary {
-  const OutboxSessionSyncSummary({
-    this.succeeded = 0,
-    this.scheduledForRetry = 0,
-    this.failed = 0,
-    this.conflicted = 0,
-  });
-
-  final int succeeded;
-  final int scheduledForRetry;
-  final int failed;
-  final int conflicted;
-}
-
-/// The session-owned boundary around the durable outbox implementation.
-///
-/// The composition root supplies one instance per authenticated user. Keeping
-/// this interface independent of Drift allows Web and tests to provide an
-/// interface-compatible implementation without adding persistent Web storage.
-abstract interface class OutboxSessionSyncService {
-  Future<OutboxSessionSyncSummary> start();
-
-  Future<OutboxSessionSyncSummary> processDue();
-
-  Future<int> pendingCount();
-
-  Future<int> discardPending();
-
-  Future<void> dispose();
-}
 
 /// Must be overridden by the application composition root for a logged-in
 /// user. It intentionally has no default persistent database binding.

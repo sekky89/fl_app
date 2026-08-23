@@ -85,7 +85,7 @@ void main() {
     sender.result.complete(const OutboxSendResult.transientFailure());
     final summary = await sync;
 
-    expect(summary.scheduledForRetry, 1);
+    expect(summary.scheduledForRetry, 0);
     expect(await discard, 1);
     expect(await repository.countForUser('user-a'), 0);
     expect(await repository.countForUser('user-b'), 1);
@@ -112,7 +112,8 @@ final class _SuccessSender implements OutboxSender {
   const _SuccessSender();
 
   @override
-  Future<OutboxSendResult> send(OutboxOperation operation) async => const OutboxSendResult.success();
+  Future<OutboxSendResult> send(OutboxOperation operation, {OutboxSendCancellation? cancellation}) async =>
+      const OutboxSendResult.success();
 }
 
 final class _BlockingSender implements OutboxSender {
@@ -120,7 +121,7 @@ final class _BlockingSender implements OutboxSender {
   final Completer<OutboxSendResult> result = Completer<OutboxSendResult>();
 
   @override
-  Future<OutboxSendResult> send(OutboxOperation operation) {
+  Future<OutboxSendResult> send(OutboxOperation operation, {OutboxSendCancellation? cancellation}) {
     started.complete();
     return result.future;
   }

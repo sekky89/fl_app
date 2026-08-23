@@ -13,7 +13,7 @@
 | 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、OpenAPI生成client／`api_runtime`／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、専用HTTP harness、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
 | 一部実装 | Auth0 adapter（実tenant／SessionController接続前）、Crashlytics transport（正規化境界とNo-op compositionまで。実Firebase adapterは未接続）、Patrol smoke、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
 | 未実装 | Firebase／Store実設定、CI／Fastlane、OTA実装、本番画像認識SDK |
-| 要修正 | macOS integrationでPatrol 4.7.1の`PatrolImpl` moduleを解決できない問題 |
+| 解消済み | Patrol 4.9.0へ更新し、4.7.1のmacOS SPM `PatrolImpl` module解決不具合を上流修正へ置換 |
 
 ## 2026-07-20 棚卸結果
 
@@ -171,13 +171,13 @@
 - [x] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
 - [x] OpenAPIから`oapi-codegen` strict serverを生成し、2件／5,000件／100,000件payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。
 - [x] 計測mock APIへservice identity付きhealth endpointを設け、生成client結合testでは単なるport openをready扱いしない。
-- [x] HTTP計測成果物を専用driverへ分離し、部分成果物の保存、sample/schema/completed検証、device／mode／revision sidecarを実装する。
+- [x] HTTP計測成果物を専用driverへ分離し、sample/schema/completedを保存前に検証し、不完全な成果物を公開せず、device／mode／revision sidecarを実装する。
 - [x] 100,000件を通常matrixから分離したheavy scenarioとし、期待件数、response byte数、main-isolate event-loop観測が欠けた成果物を失敗扱いにする。
 - [x] Android emulatorのprofile modeで100,000件heavy scenario 2条件を採取し、件数／byte数／event-loop／FrameTimingを診断証拠として保存する。
 - [ ] 100,000件heavy scenarioをAndroid／iOS実機profileで採取し、main-isolate停滞、frame、native traceを評価する。emulator／Simulator debugは診断証拠に限定する。
 - [ ] `profile:http`をcross-platform Dart launcherへ移し、deviceとbuild modeの互換性、signing、deviceからのendpoint到達性、port/service identity、出力先をbuild前にpreflightする。
   - [x] business appのopt-in measurement entrypoint用にDart launcher (`tools/dart/profile_http_task.dart`) を追加し、HTTP_PROFILE_BUILD_MODE と `flutter drive` の `--profile/--debug`、`--driver/--target`、compile-time enable flag、dev native flavor、service health、service identity、schemaVersion、出力先ディレクトリをbuild前チェックする。
-  - [x] `HTTP_PROFILE_BASE_URL` 未指定時は `fnox` の `API_BASE_URL` を自動利用するfallbackを追加し、loopback URLのplatform依存到達性注意点を前段で提示する。
+  - [x] `HTTP_PROFILE_BASE_URL` 未指定時は `fnox` の `API_BASE_URL` を自動利用するfallbackを追加し、明示device IDを必須化し、Android emulatorの到達不能なloopback URLと出力先の実書き込み可否を前段で拒否する。
 - [x] 独立HTTP性能harnessを削除し、business appの`measurement_main.dart`からだけ具象probeとruntime monitorを注入する。通常entrypointからmeasurement sourceへのimportを構造検査で拒否し、通常release buildでは到達不能なDart codeとする。
 - [x] 生成clientを棚卸読取／更新adapterへ接続し、target単位の入力、version、timeout、cancel、typed HTTP errorを集約する。
 - [x] no-retry、一時障害、悲観ロック競合を表す型付きretry policyを実装する。

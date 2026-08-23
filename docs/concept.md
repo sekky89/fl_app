@@ -299,11 +299,11 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 
 ### Design system catalog／Widgetbook
 
-- Design Systemのprimitive／componentのUse Caseは`packages/design_system`の所有Widget sourceへ同居させ、追加漏れをarchitecture validationで拒否する。この配置はアプリScreen catalog導入後も移設しない。一方、検索、tab、filter等のアプリ状態と操作を組み合わせるfull-screen patternは、業務データをfixtureで表していてもDesign Systemの所有物とはせず、root applicationのScreenとViewModelへ移す。
-- 実行可能なWidgetbookの`main()`は`apps/app_widgetbook`だけに置く。この単一catalogはDesign Systemが生成したnavigation treeと、アプリScreenのUse Caseを合成する。aggregate navigationではアプリScreenを`[App Screens]`、Design System treeを`[Design System]` category配下へ明示的に分ける。root applicationの`pubspec.yaml`、production entrypoint、View、ViewModelからWidgetbookを参照しない。
-- アプリScreenおよびアプリ所有のfull-screen patternのUse Caseとfixtureは`apps/app_widgetbook`で所有する。Use Caseはroot applicationにある実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。navigationでは`[App Screens]` category配下へ置き、Design System componentと所有境界を混同させない。
-- `lib/src/widgets`の公開`StatelessWidget`と同じsource内に、公式の`@UseCase(type: ...)`をWidget定義の直後へ置く。Knobとconstructor引数の対応を所有Widgetから離れた中央ファイルや独自generatorへ移さない。複数引数のconstructor不変条件は、一つのUse Case内で関連引数をまとめて構築し、独立Knobから不正な組み合わせを作らない。
-- catalog entrypoint、同居Use Case、fixture、viewport等は`design_system` package内で所有する。通常の公開entrypointはproduction symbolだけを`show`で列挙し、Use Case関数とcatalog専用specimenを公開しない。business app、Riverpod、Repository、外部SDK、flavor、secretへ依存しない。
+- Widgetbook runtime、annotation、generator、Use Case、生成navigation treeは開発専用の`apps/app_widgetbook`だけが所有する。`packages/design_system`の通常依存、source、test、公開production APIからWidgetbookを参照せず、transitive native pluginをproduction applicationのplugin graphへ登録させない。
+- 実行可能なWidgetbookの`main()`は`apps/app_widgetbook`だけに置く。この単一catalogはDesign System primitive／componentとアプリScreenのUse Caseを一つのnavigation treeとして生成する。aggregate navigationではアプリScreenを`[App Screens]`、Design Systemを`[Design System]` category配下へ明示的に分ける。
+- Design SystemのUse Caseは`apps/app_widgetbook/lib/src/design_system`でproduction APIに対して定義する。Knobとconstructor引数の対応を明示し、複数引数のconstructor不変条件は一つのUse Case内で関連引数をまとめて構築する。catalog専用specimenをproduction APIから必要とする場合は、Widgetbook型へ依存しない限定entrypointからのみ公開する。
+- アプリScreenおよびアプリ所有のfull-screen patternのUse Caseとfixtureも`apps/app_widgetbook`で所有する。Use Caseはroot applicationにある実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。
+- root applicationと`design_system`はWidgetbook packageを知らず、`app_widgetbook`からroot applicationとDesign Systemへの一方向依存だけを許可する。business app、Riverpod、Repository、外部SDK、flavor、secretをDesign System catalog specimenへ持ち込まない。
 - 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。
 - Widgetbookは探索とdesign reviewの補助であり、widget／Semantics test、golden test、VoiceOver／TalkBack、実機layout検証を代替しない。Widgetbook Cloudや外部visual regression serviceは初期範囲に含めない。
 - 開発者向け起動、test、Web buildは`mise` taskを入口とする。`mise run widgetbook`は`apps/app_widgetbook`にある唯一の実行可能catalogを起動する。独自Use Case generatorは持たず、`widgetbook_generator`のnavigation tree生成と生成差分検査だけを一組で維持する。
@@ -435,6 +435,7 @@ Native Launch Screen（flutter_native_splash）
 - Session loadingで取得したメニュー／route graphのvalidationに失敗した場合は利用者が遭遇し得る起動エラーとして扱い、Menuへ進めず、設定の再取得とlogoutを選択できる汎用エラー画面を表示する。前回の設定snapshotは永続化しないため、未検証または古いgraphへfallbackしない。
 - 利用者向けには設定の内部構造やscreen IDを表示せず、再試行案内と問い合わせ用の非機密なerror IDを提示する。開発／stgではvalidationの詳細を出力し、本番ではconfig version、error ID、検証項目を監視ログへ記録する。
 - 画面遷移はロード・検証済みの menu／route model を起点とし、任意の文字列 path を UI 層へ散在させない。未知の route へ利用者が直接遷移する利用形態は初期要件に含めない。
+- 動的routeのlocation生成は登録済みroute nameと`GoRouter.namedLocation`の`pathParameters`／`queryParameters`へ一本化し、path templateの文字列置換や事前encodeを独自実装しない。
 - route経由で受け渡す値はpath parameterとquery parameterに限定する。必須の識別子はpath、任意の表示条件やfilterはqueryを基本とし、Router境界で型変換とvalidationを行う。
 - 親画面から子画面へ引き継ぐ具体的な業務データや入力状態は、routeの`extra`や任意のMapへ格納せず、Business flow scopeまたはPage scopeのproviderを介して共有する。route parameterには共有状態を特定するために必要な安定したIDだけを含める。
 - 子画面で選択・編集した具体的な業務データはTree／Page scopeのproviderを更新し、戻り先の画面が同じproviderを監視して反映する。Navigatorの戻り値へ業務modelや任意のMapを格納しない。
@@ -643,7 +644,7 @@ Native Launch Screen（flutter_native_splash）
 ## 音声再生
 
 - 主用途は画像認識の読み取り確定時に鳴らす短い検出音とする。画像認識SDKが低遅延のsound／vibration feedbackを提供する場合はSDK adapterからその機能を優先して使用し、アプリ側プレイヤーとの二重再生を避ける。
-- SDK非依存の検出音、スタブ、および低遅延比較検証には`flutter_soloud`を使用する。app scopeで一度初期化し、短い非圧縮WAVをメモリへ事前ロードして再利用する。読み取りのたびにengine、player、音源を生成・破棄しない。
+- SDK非依存の検出音、スタブ、および低遅延比較検証には`flutter_soloud`を使用する。app scopeで一度初期化し、短い検出音は標準のwaveform APIで事前生成して再利用する。読み取りのたびにengine、player、音源を生成・破棄しない。
 - AudioSessionは`audio_session`を介してapp scopeの単一policyとして管理する。画像認識SDKと音声engineの双方が設定を上書きし得るため、全native plugin初期化後に用途、silent mode、他音声とのmix／duck、割り込み復帰方針を適用し、featureから直接再設定しない。
 - iOS で音声再生開始時に約 250 ms のメインスレッドブロックが観測されているため、解消または許容値まで短縮することを PoC の評価項目とする。
 - 原因を利用ライブラリだけに限定せず、以下を個別に計測する。

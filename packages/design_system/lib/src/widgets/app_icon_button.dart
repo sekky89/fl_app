@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart' hide IconButton;
 import 'package:flutter/material.dart' as material show IconButton;
-import 'package:widgetbook/widgetbook.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../automation/semantic_id.dart';
 
@@ -49,11 +47,3 @@ class IconButton extends StatelessWidget {
     ),
   );
 }
-
-@widgetbook.UseCase(name: 'Playground', type: IconButton)
-Widget appIconButtonPlayground(BuildContext context) => IconButton(
-  semanticId: const SemanticId('catalog.app-icon-button'),
-  tooltip: context.knobs.string(label: 'Tooltip', initialValue: 'Tooltip'),
-  icon: const Icon(Icons.widgets_outlined),
-  onPressed: context.knobs.boolean(label: 'Enabled', initialValue: true) ? () {} : null,
-);

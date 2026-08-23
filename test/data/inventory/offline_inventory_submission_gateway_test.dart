@@ -168,7 +168,10 @@ final class _Remote implements InventoryRemoteSubmissionService {
   final commands = <InventorySubmissionCommand>[];
 
   @override
-  Future<InventorySubmissionReceipt> submit(InventorySubmissionCommand command) async {
+  Future<InventorySubmissionReceipt> submit(
+    InventorySubmissionCommand command, {
+    OutboxSendCancellation? cancellation,
+  }) async {
     commands.add(command);
     if (failure case final failure?) throw failure;
     return InventorySubmissionReceipt(submissionId: receipt!);

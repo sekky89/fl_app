@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_choice_chip_theme.dart';
 import 'app_layout_theme.dart';
@@ -172,6 +171,9 @@ ThemeData _buildBaseTheme(Color seedColor) {
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.medium))),
     ),
-    textTheme: GoogleFonts.notoSansJpTextTheme(ThemeData(brightness: Brightness.light).textTheme),
+    // Use each platform's bundled system font. Runtime font downloads make
+    // typography and layout depend on network availability, which is not an
+    // acceptable production dependency for the offline-capable app shell.
+    textTheme: ThemeData(brightness: Brightness.light).textTheme,
   );
 }

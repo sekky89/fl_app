@@ -22,12 +22,11 @@ void main(List<String> arguments) async {
     ' (source: ${explicitBaseUrl == null || explicitBaseUrl.trim().isEmpty ? "API_BASE_URL" : "HTTP_PROFILE_BASE_URL"})',
   );
 
-  _warnLocalhostReachabilityHints(baseUrl: baseUrl, forwarded: forwardedArguments);
-
-  _preflightOutputPath();
-  await _preflightApi(baseUrl: baseUrl);
   _validateRequestedMode(mode: mode, forwarded: forwardedArguments);
   _validateForwardedFlutterArguments(forwarded: forwardedArguments);
+  _validateDeviceReachability(baseUrl: baseUrl, forwarded: forwardedArguments);
+  _preflightOutputPath();
+  await _preflightApi(baseUrl: baseUrl);
   const profileName = 'dev,measurement';
   final command = [
     'fnox',
@@ -80,6 +79,9 @@ void _validateForwardedFlutterArguments({required List<String> forwarded}) {
   if (!hasTarget) {
     _fail('Missing required --target argument for flutter drive.');
   }
+  if (_extractFlagValue(forwarded, '--device-id', short: '-d') == null) {
+    _fail('HTTP measurement requires an explicit --device-id/-d target.');
+  }
   if (_extractFlagValue(forwarded, '--flavor') != 'dev') {
     _fail('HTTP measurement must use the canonical dev native flavor.');
   }
@@ -94,7 +96,7 @@ void _validateForwardedFlutterArguments({required List<String> forwarded}) {
   }
 }
 
-void _warnLocalhostReachabilityHints({required String baseUrl, required List<String> forwarded}) {
+void _validateDeviceReachability({required String baseUrl, required List<String> forwarded}) {
   final uri = Uri.tryParse(baseUrl);
   if (uri == null) return;
 
@@ -104,16 +106,19 @@ void _warnLocalhostReachabilityHints({required String baseUrl, required List<Str
   final targetDevice = _extractFlagValue(forwarded, '--device-id', short: '-d');
   final isAndroidEmulator = targetDevice != null && targetDevice.contains('emulator-');
   if (isAndroidEmulator) {
-    stdout.writeln(
-      '[http-profile] note: Android emulators cannot reach host loopback via $host. '
-      'Use 10.0.2.2 for API_BASE_URL/HTTP_PROFILE_BASE_URL when measuring on Android emulator.',
+    _fail(
+      'Android emulators cannot reach host loopback via $host. '
+      'Use 10.0.2.2 for API_BASE_URL/HTTP_PROFILE_BASE_URL.',
     );
-    return;
   }
 
-  if (targetDevice == null || targetDevice.startsWith('emulator-')) {
+  if (targetDevice == 'ios' || targetDevice == 'android') {
+    _fail('HTTP measurement requires a concrete device id, not the platform alias "$targetDevice".');
+  }
+  if (targetDevice != null) {
     stdout.writeln(
-      '[http-profile] note: base URL uses loopback host $host. On Android emulator, use 10.0.2.2; on iOS simulator localhost is usually reachable.',
+      '[http-profile] note: base URL uses host loopback $host. '
+      'Confirm it is reachable from the selected iOS target; physical devices normally require a LAN-reachable URL.',
     );
   }
 }
@@ -218,12 +223,17 @@ void _preflightOutputPath() {
     if (!outputFile.parent.existsSync()) {
       outputFile.parent.createSync(recursive: true);
     }
-    outputFile.parent.statSync();
+    final parentStat = outputFile.parent.statSync();
+    if (parentStat.type != FileSystemEntityType.directory) {
+      _fail('HTTP_PROFILE_OUTPUT_PATH parent must be a directory: ${outputFile.parent.path}');
+    }
+    final probe = File(
+      '${outputFile.parent.path}/.http-profile-write-probe-$pid-${DateTime.now().microsecondsSinceEpoch}',
+    );
+    probe.writeAsStringSync('write-probe', flush: true);
+    probe.deleteSync();
   } on FileSystemException catch (error) {
     _fail('HTTP_PROFILE_OUTPUT_PATH parent is not writable: ${outputFile.parent.path} ($error)');
-  }
-  if (outputFile.parent.statSync().type != FileSystemEntityType.directory) {
-    _fail('HTTP_PROFILE_OUTPUT_PATH parent must be a directory: ${outputFile.parent.path}');
   }
 }
 

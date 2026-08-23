@@ -2,6 +2,7 @@
 // ignore_for_file: prefer_initializing_formals
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:clock/clock.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
@@ -18,6 +19,12 @@ abstract interface class OutboxScheduledWake {
 abstract interface class OutboxWakeScheduler {
   OutboxScheduledWake schedule(Duration delay, void Function() callback);
 }
+
+typedef OutboxJitterSource = double Function();
+
+final math.Random _outboxJitterRandom = math.Random();
+
+double _nextOutboxJitter() => _outboxJitterRandom.nextDouble();
 
 final class TimerOutboxWakeScheduler implements OutboxWakeScheduler {
   const TimerOutboxWakeScheduler();
@@ -66,6 +73,7 @@ final class OutboxSyncCoordinator {
     OutboxWakeScheduler scheduler = const TimerOutboxWakeScheduler(),
     AppLogger? logger,
     AppPerformanceLogger? performanceLogger,
+    OutboxJitterSource jitterSource = _nextOutboxJitter,
     this.batchSize = 20,
   }) : _repository = repository,
        _sender = sender,
@@ -74,7 +82,8 @@ final class OutboxSyncCoordinator {
        _clock = clock ?? const Clock(),
        _scheduler = scheduler,
        _logger = logger,
-       _performanceLogger = performanceLogger {
+       _performanceLogger = performanceLogger,
+       _jitterSource = jitterSource {
     if (userId.isEmpty) throw ArgumentError.value(userId, 'userId', 'must not be empty');
     if (batchSize < 1) throw ArgumentError.value(batchSize, 'batchSize', 'must be at least one');
   }
@@ -89,11 +98,13 @@ final class OutboxSyncCoordinator {
   final OutboxWakeScheduler _scheduler;
   final AppLogger? _logger;
   final AppPerformanceLogger? _performanceLogger;
+  final OutboxJitterSource _jitterSource;
 
   StreamSubscription<void>? _triggerSubscription;
   OutboxScheduledWake? _scheduledWake;
   Future<OutboxSyncSummary>? _activeProcess;
   Future<void>? _startupRecovery;
+  OutboxSendCancellationSource? _activeCancellation;
   bool _processAgain = false;
   bool _disposed = false;
 
@@ -145,7 +156,16 @@ final class OutboxSyncCoordinator {
         claimedInBatch++;
         final context = AppLogContext(operationId: LogOperationId(operation.operationId));
         _logger?.info(AppLogEvent.outboxSendStarted, context: context);
-        final result = await _traceSend(operation, context);
+        final policy = _retryPolicies.find(operation.retryPolicyId);
+        final cancellation = OutboxSendCancellationSource();
+        _activeCancellation = cancellation;
+        late final OutboxSendResult result;
+        try {
+          result = await _traceSend(operation, context, cancellation, policy?.sendTimeout);
+        } finally {
+          if (identical(_activeCancellation, cancellation)) _activeCancellation = null;
+        }
+        if (_disposed) break;
         if (result.outcome == OutboxSendOutcome.success) {
           await _repository.deleteSucceeded(userId: userId, operationId: operation.operationId);
           _logger?.info(AppLogEvent.outboxSendSucceeded, context: context);
@@ -154,12 +174,13 @@ final class OutboxSyncCoordinator {
         }
 
         final completedAttempt = operation.attempts + 1;
-        final policy = _retryPolicies.find(operation.retryPolicyId);
         if (policy != null && policy.permitsRetry(result.outcome, completedAttempt: completedAttempt)) {
           await _repository.markForRetry(
             userId: userId,
             operationId: operation.operationId,
-            nextAttemptAt: _clock.now().add(policy.backoffAfter(completedAttempt: completedAttempt)),
+            nextAttemptAt: _clock.now().add(
+              policy.backoffAfter(completedAttempt: completedAttempt, jitterUnit: _jitterSource()),
+            ),
             cause: _failureCause(result.outcome),
             failureCode: result.failureCode,
           );
@@ -214,9 +235,21 @@ final class OutboxSyncCoordinator {
     OutboxSendOutcome.success => OutboxFailureCause.unknown,
   };
 
-  Future<OutboxSendResult> _send(OutboxOperation operation) async {
+  Future<OutboxSendResult> _send(
+    OutboxOperation operation,
+    OutboxSendCancellationSource cancellation,
+    Duration? timeout,
+  ) async {
     try {
-      return await _sender.send(operation);
+      final send = _sender.send(operation, cancellation: cancellation);
+      if (timeout == null) return await send;
+      return await send.timeout(
+        timeout,
+        onTimeout: () {
+          cancellation.cancel();
+          return const OutboxSendResult.transientFailure(failureCode: 'sender.timeout');
+        },
+      );
     } on Exception catch (error, stackTrace) {
       // Transport adapters should normally classify failures. An unexpected
       // sender exception is conservatively treated as transient and remains
@@ -231,10 +264,19 @@ final class OutboxSyncCoordinator {
     }
   }
 
-  Future<OutboxSendResult> _traceSend(OutboxOperation operation, AppLogContext context) {
+  Future<OutboxSendResult> _traceSend(
+    OutboxOperation operation,
+    AppLogContext context,
+    OutboxSendCancellationSource cancellation,
+    Duration? timeout,
+  ) {
     final performance = _performanceLogger;
-    if (performance == null) return _send(operation);
-    return performance.trace(AppPerformanceBoundary.outboxSend, () => _send(operation), context: context);
+    if (performance == null) return _send(operation, cancellation, timeout);
+    return performance.trace(
+      AppPerformanceBoundary.outboxSend,
+      () => _send(operation, cancellation, timeout),
+      context: context,
+    );
   }
 
   Future<void> _scheduleNextWake() async {
@@ -263,6 +305,7 @@ final class OutboxSyncCoordinator {
     _disposed = true;
     _scheduledWake?.cancel();
     _scheduledWake = null;
+    _activeCancellation?.cancel();
     await _triggerSubscription?.cancel();
     _triggerSubscription = null;
     await _activeProcess;

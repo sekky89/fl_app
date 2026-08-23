@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fl_app/app/providers/user_feedback_providers.dart';
 import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
 import 'package:fl_app/app/feedback/flutter_user_feedback.dart';
@@ -7,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:image_recognition/image_recognition.dart';
 import 'package:talker/talker.dart';
 
 void main() {
@@ -30,10 +33,29 @@ void main() {
     final subscription = container.listen(feedbackProbeControllerProvider, (_, _) {});
     addTearDown(subscription.close);
 
-    for (final fixture in FeedbackProbeFixture.values) {
-      await container.read(feedbackProbeControllerProvider.notifier).run(fixture);
-      final result = container.read(feedbackProbeControllerProvider);
-      expect(result.phase, FeedbackProbePhase.completed, reason: result.observableValue);
-    }
+    final scanner = FixtureImageRecognitionSession();
+    await scanner.start();
+    addTearDown(scanner.dispose);
+    final feedbackCompleted = Completer<void>();
+    final resultSubscription = scanner.results.listen((_) async {
+      await container.read(feedbackProbeControllerProvider.notifier).run(FeedbackProbeFixture.audioAndHaptic);
+      feedbackCompleted.complete();
+    });
+    addTearDown(resultSubscription.cancel);
+
+    final emitted = scanner.emitResult(
+      RecognitionResult(
+        id: 'profile-scan',
+        capturedAt: DateTime.now().toUtc(),
+        values: const [RecognitionValue(kind: RecognitionValueKind.machineReadableCode, text: 'profile-product')],
+      ),
+      runToken: scanner.activeRunToken!,
+    );
+    expect(emitted, isTrue);
+    await feedbackCompleted.future;
+
+    final result = container.read(feedbackProbeControllerProvider);
+    expect(result.fixture, FeedbackProbeFixture.audioAndHaptic);
+    expect(result.phase, FeedbackProbePhase.completed, reason: result.observableValue);
   });
 }

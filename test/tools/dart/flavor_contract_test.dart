@@ -12,22 +12,21 @@ void main() {
     final contract = FlavorContract.load(File.fromUri(root.uri.resolve('config/flavors.json')));
 
     expect(contract.validateRepository(root), isEmpty);
-    expect(contract.defaultProfile, 'dev');
     expect(contract.iosDeploymentTarget, '15.0');
     expect(contract.requireFlavor('stg').iosBundleIdentifier, 'jp.example.fieldflow.stg');
   });
 
-  test('rejects an unknown profile and implicit prod default', () {
+  test('rejects an unknown profile', () {
     final root = findRepositoryRoot(Directory.current);
     final original = jsonDecode(File.fromUri(root.uri.resolve('config/flavors.json')).readAsStringSync());
     final temporaryDirectory = Directory.systemTemp.createTempSync('flavor-contract-test-');
     addTearDown(() => temporaryDirectory.deleteSync(recursive: true));
-    final json = (original as Map<String, Object?>)..['defaultProfile'] = 'prod';
+    final json = original as Map<String, Object?>;
     final file = File.fromUri(temporaryDirectory.uri.resolve('flavors.json'))..writeAsStringSync(jsonEncode(json));
     final contract = FlavorContract.load(file);
 
     expect(() => contract.requireFlavor('unknown'), throwsFormatException);
-    expect(contract.validateRepository(root), contains('defaultProfile must not select prod implicitly'));
+    expect(contract.validateRepository(root), isEmpty);
   });
 
   test('detects a native mapping that differs from the canonical contract', () {

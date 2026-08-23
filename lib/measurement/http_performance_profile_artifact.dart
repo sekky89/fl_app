@@ -20,11 +20,14 @@ Future<void> writeHttpPerformanceProfileArtifact(
 }) async {
   final rawSamples = data?['httpProfileSamples'];
   final rawSummary = data?['httpProfileSummary'];
+  _validateCompletedArtifact(rawSamples: rawSamples, rawSummary: rawSummary);
+
   final samples = rawSamples is List<dynamic> ? rawSamples : const <dynamic>[];
   final output = samples.isEmpty ? '' : '${samples.map(jsonEncode).join('\n')}\n';
   final outputPath = environment[httpProfileOutputPathEnvironmentKey];
   final metadata = <String, Object?>{
-    'artifactSchemaVersion': 1,
+    'artifactSchemaVersion': 2,
+    'valid': true,
     'sampleSchemaVersion': 3,
     'capturedSampleCount': samples.length,
     'profile': _environmentMetadata(environment),
@@ -43,8 +46,6 @@ Future<void> writeHttpPerformanceProfileArtifact(
     stdout.writeln('HTTP profile samples written: ${file.absolute.path} (${samples.length} samples)');
     stdout.writeln('HTTP profile metadata written: ${metadataFile.absolute.path}');
   }
-
-  _validateCompletedArtifact(rawSamples: rawSamples, rawSummary: rawSummary);
 }
 
 Map<String, String> _environmentMetadata(Map<String, String> environment) => {

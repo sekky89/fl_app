@@ -29,5 +29,41 @@ final class OutboxSendResult {
 }
 
 abstract interface class OutboxSender {
-  Future<OutboxSendResult> send(OutboxOperation operation);
+  Future<OutboxSendResult> send(OutboxOperation operation, {OutboxSendCancellation? cancellation});
+}
+
+typedef OutboxCancellationListenerRemoval = void Function();
+
+/// Transport-neutral signal owned by the login-session outbox coordinator.
+abstract interface class OutboxSendCancellation {
+  bool get isCancelled;
+
+  OutboxCancellationListenerRemoval addListener(void Function() listener);
+}
+
+final class OutboxSendCancellationSource implements OutboxSendCancellation {
+  final Set<void Function()> _listeners = {};
+  bool _cancelled = false;
+
+  @override
+  bool get isCancelled => _cancelled;
+
+  @override
+  OutboxCancellationListenerRemoval addListener(void Function() listener) {
+    if (_cancelled) {
+      listener();
+      return () {};
+    }
+    _listeners.add(listener);
+    return () => _listeners.remove(listener);
+  }
+
+  void cancel() {
+    if (_cancelled) return;
+    _cancelled = true;
+    for (final listener in List.of(_listeners)) {
+      listener();
+    }
+    _listeners.clear();
+  }
 }

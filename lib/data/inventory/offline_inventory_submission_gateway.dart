@@ -21,7 +21,7 @@ final class InventoryRemoteSubmissionException implements Exception {
 }
 
 abstract interface class InventoryRemoteSubmissionService {
-  Future<InventorySubmissionReceipt> submit(InventorySubmissionCommand command);
+  Future<InventorySubmissionReceipt> submit(InventorySubmissionCommand command, {OutboxSendCancellation? cancellation});
 }
 
 final class OfflineInventorySubmissionGateway implements InventorySubmissionGateway {
@@ -115,12 +115,12 @@ final class InventorySubmissionOutboxSender implements OutboxSender {
   final OutboxOperationCodec<InventorySubmissionCommand> _codec;
 
   @override
-  Future<OutboxSendResult> send(operation) async {
+  Future<OutboxSendResult> send(operation, {OutboxSendCancellation? cancellation}) async {
     if (operation.type != _codec.operationType) {
       return const OutboxSendResult.permanentFailure(failureCode: 'outbox.unsupported_type');
     }
     try {
-      await _remote.submit(_codec.decode(operation));
+      await _remote.submit(_codec.decode(operation), cancellation: cancellation);
       return const OutboxSendResult.success();
     } on InventoryRemoteSubmissionException catch (error) {
       return switch (error.outcome) {

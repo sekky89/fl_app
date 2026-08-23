@@ -1,10 +1,12 @@
 import 'package:fl_app/app/feedback/user_feedback.dart';
 import 'package:fl_app/app/feedback/flutter_user_feedback.dart';
 import 'package:fl_app/app/feedback/user_feedback_factory.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('Web-compatible no-op feedback implements the complete lifecycle', () async {
     const audio = NoOpAudioFeedbackService();
     const haptic = NoOpHapticFeedbackService();
@@ -37,15 +39,22 @@ void main() {
     expect(services.haptic, isA<NoOpHapticFeedbackService>());
   });
 
-  test('generated cues are valid, distinct mono PCM WAV files', () {
-    final tones = {for (final cue in AudioFeedbackCue.values) cue: buildFeedbackTone(cue)};
+  test('native haptic failures remain non-fatal', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => throw PlatformException(code: 'haptic-unavailable'),
+    );
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
 
-    for (final bytes in tones.values) {
-      expect(String.fromCharCodes(bytes.take(4)), 'RIFF');
-      expect(String.fromCharCodes(bytes.skip(8).take(4)), 'WAVE');
-      expect(bytes.length, greaterThan(44));
+    const haptic = FlutterHapticFeedbackService();
+    for (final cue in HapticFeedbackCue.values) {
+      await expectLater(haptic.perform(cue), completes);
     }
-    expect(tones.values.map(Object.hashAll).toSet(), hasLength(AudioFeedbackCue.values.length));
   });
 
   test('rate limiter suppresses only the repeated semantic cue inside its interval', () async {

@@ -1,8 +1,5 @@
-import 'dart:math' as math;
-
 import 'package:audio_session/audio_session.dart';
 import 'package:fl_app/app/feedback/user_feedback.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 
@@ -26,6 +23,12 @@ final class SoLoudAudioFeedbackService implements AudioFeedbackService {
   Future<void> _initialize() async {
     if (_disposed || _ready) return;
     try {
+      await _player.init();
+      for (final cue in AudioFeedbackCue.values) {
+        final source = await _player.loadWaveform(WaveForm.sin, false, 1, 0);
+        _player.setWaveformFreq(source, _frequencyFor(cue));
+        _sources[cue] = source;
+      }
       final session = await AudioSession.instance;
       await session.configure(
         const AudioSessionConfiguration(
@@ -39,10 +42,6 @@ final class SoLoudAudioFeedbackService implements AudioFeedbackService {
           androidWillPauseWhenDucked: false,
         ),
       );
-      await _player.init();
-      for (final cue in AudioFeedbackCue.values) {
-        _sources[cue] = await _player.loadMem('generated-feedback-${cue.name}.wav', buildFeedbackTone(cue));
-      }
       _ready = true;
     } on Object {
       // Feedback is optional. Initialization failure must not block scanning or
@@ -57,7 +56,8 @@ final class SoLoudAudioFeedbackService implements AudioFeedbackService {
     final source = _sources[cue];
     if (source == null) return;
     try {
-      _player.play(source);
+      final handle = _player.play(source, volume: 0.22);
+      _player.scheduleStop(handle, const Duration(milliseconds: 55));
     } on Object {
       // A feedback failure is non-fatal and must not alter the business action.
     }
@@ -87,54 +87,22 @@ final class FlutterHapticFeedbackService implements HapticFeedbackService {
 
   @override
   Future<void> perform(HapticFeedbackCue cue) async {
-    await switch (cue) {
-      HapticFeedbackCue.selection => HapticFeedback.selectionClick(),
-      HapticFeedbackCue.scanAccepted => HapticFeedback.mediumImpact(),
-      HapticFeedbackCue.warning => HapticFeedback.heavyImpact(),
-      HapticFeedbackCue.error => HapticFeedback.vibrate(),
-    };
-  }
-}
-
-@visibleForTesting
-Uint8List buildFeedbackTone(AudioFeedbackCue cue) {
-  const sampleRate = 44100;
-  const durationMilliseconds = 55;
-  const amplitude = 0.22;
-  final frequency = switch (cue) {
-    AudioFeedbackCue.scanAccepted => 1046.5,
-    AudioFeedbackCue.warning => 659.3,
-    AudioFeedbackCue.error => 329.6,
-  };
-  const sampleCount = sampleRate * durationMilliseconds ~/ 1000;
-  final bytes = ByteData(44 + sampleCount * 2);
-
-  void ascii(int offset, String value) {
-    for (var index = 0; index < value.length; index++) {
-      bytes.setUint8(offset + index, value.codeUnitAt(index));
+    try {
+      await switch (cue) {
+        HapticFeedbackCue.selection => HapticFeedback.selectionClick(),
+        HapticFeedbackCue.scanAccepted => HapticFeedback.mediumImpact(),
+        HapticFeedbackCue.warning => HapticFeedback.heavyImpact(),
+        HapticFeedbackCue.error => HapticFeedback.vibrate(),
+      };
+    } on Object {
+      // Haptics are optional feedback. Platform failures must not fail the
+      // scan or submission that already completed successfully.
     }
   }
-
-  ascii(0, 'RIFF');
-  bytes.setUint32(4, 36 + sampleCount * 2, Endian.little);
-  ascii(8, 'WAVE');
-  ascii(12, 'fmt ');
-  bytes
-    ..setUint32(16, 16, Endian.little)
-    ..setUint16(20, 1, Endian.little)
-    ..setUint16(22, 1, Endian.little)
-    ..setUint32(24, sampleRate, Endian.little)
-    ..setUint32(28, sampleRate * 2, Endian.little)
-    ..setUint16(32, 2, Endian.little)
-    ..setUint16(34, 16, Endian.little);
-  ascii(36, 'data');
-  bytes.setUint32(40, sampleCount * 2, Endian.little);
-
-  for (var index = 0; index < sampleCount; index++) {
-    final progress = index / sampleCount;
-    final envelope = math.min(1.0, index / 80) * math.pow(1 - progress, 1.8);
-    final sample = math.sin(2 * math.pi * frequency * index / sampleRate) * amplitude * envelope;
-    bytes.setInt16(44 + index * 2, (sample * 32767).round(), Endian.little);
-  }
-  return bytes.buffer.asUint8List();
 }
+
+double _frequencyFor(AudioFeedbackCue cue) => switch (cue) {
+  AudioFeedbackCue.scanAccepted => 1046.5,
+  AudioFeedbackCue.warning => 659.3,
+  AudioFeedbackCue.error => 329.6,
+};

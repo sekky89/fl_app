@@ -130,6 +130,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryScanReady => 'Scanner ready';
 
   @override
+  String get inventoryScanPermissionChecking => 'Checking camera permission…';
+
+  @override
+  String get inventoryScanPermissionDenied => 'Camera permission is required to scan items.';
+
+  @override
+  String get inventoryScanPermissionSettings => 'Camera permission is blocked. Allow camera access in system settings.';
+
+  @override
   String get inventoryScanAccepted => 'The scanned item was added.';
 
   @override

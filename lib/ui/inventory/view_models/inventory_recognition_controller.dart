@@ -17,6 +17,27 @@ sealed class InventoryRecognitionState {
 }
 
 @freezed
+abstract class InventoryRecognitionCheckingPermission extends InventoryRecognitionState
+    with _$InventoryRecognitionCheckingPermission {
+  const InventoryRecognitionCheckingPermission._() : super();
+
+  const factory InventoryRecognitionCheckingPermission() = _InventoryRecognitionCheckingPermission;
+}
+
+enum InventoryRecognitionSettingsIntent { openApplicationSettings }
+
+@freezed
+abstract class InventoryRecognitionPermissionDeniedState extends InventoryRecognitionState
+    with _$InventoryRecognitionPermissionDeniedState {
+  const InventoryRecognitionPermissionDeniedState._() : super();
+
+  const factory InventoryRecognitionPermissionDeniedState({
+    required RecognitionPermissionState permissionState,
+    InventoryRecognitionSettingsIntent? settingsIntent,
+  }) = _InventoryRecognitionPermissionDeniedState;
+}
+
+@freezed
 abstract class InventoryRecognitionRunning extends InventoryRecognitionState with _$InventoryRecognitionRunning {
   const InventoryRecognitionRunning._() : super();
 
@@ -64,6 +85,8 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
   StreamSubscription<RecognitionFailure>? _failureSubscription;
   int _runGeneration = 0;
   bool _started = false;
+  bool _acceptingCallbacks = false;
+  bool _paused = false;
   bool _disposed = false;
   Future<void> _lifecycle = Future.value();
   Future<void>? _disposeFuture;
@@ -73,7 +96,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     _session = ref.watch(inventoryRecognitionSessionProvider(flowInstanceId));
     _adapter = ref.watch(inventoryRecognitionAdapterProvider(flowInstanceId));
     ref.onDispose(() => unawaited(_disposeResources()));
-    return const InventoryRecognitionRunning();
+    return const InventoryRecognitionCheckingPermission();
   }
 
   Future<void> start() {
@@ -87,8 +110,34 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     if (_disposed || _started) return;
 
     final generation = ++_runGeneration;
+    state = const InventoryRecognitionCheckingPermission();
+    try {
+      final permission = await _session.requestPermission();
+      if (_disposed || generation != _runGeneration) return;
+      if (permission != RecognitionPermissionState.granted) {
+        state = InventoryRecognitionPermissionDeniedState(
+          permissionState: permission,
+          settingsIntent: permission == RecognitionPermissionState.permanentlyDenied
+              ? InventoryRecognitionSettingsIntent.openApplicationSettings
+              : null,
+        );
+        return;
+      }
+    } on RecognitionFailure catch (failure) {
+      if (!_disposed && generation == _runGeneration) state = InventoryRecognitionFailureState(failure);
+      return;
+    } on Object catch (error) {
+      if (!_disposed && generation == _runGeneration) {
+        state = InventoryRecognitionFailureState(
+          RecognitionFailure(kind: RecognitionFailureKind.unknown, message: error.toString()),
+        );
+      }
+      return;
+    }
+
     _started = true;
-    state = const InventoryRecognitionRunning();
+    _paused = false;
+    _acceptingCallbacks = true;
     _resultSubscription = _session.results.listen(
       (result) => _handleResult(result, generation),
       onError: (Object error, StackTrace stackTrace) => _handleStreamError(error, generation),
@@ -97,12 +146,16 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
 
     try {
       await _session.start();
+      if (_disposed || generation != _runGeneration) return;
+      _acceptingCallbacks = true;
+      state = const InventoryRecognitionRunning();
     } on RecognitionFailure catch (failure) {
       if (_acceptsCallback(generation)) {
         state = InventoryRecognitionFailureState(failure);
       }
       await _cancelSubscriptions();
       _started = false;
+      _acceptingCallbacks = false;
     } on Object catch (error) {
       if (_acceptsCallback(generation)) {
         state = InventoryRecognitionFailureState(
@@ -111,6 +164,53 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
       }
       await _cancelSubscriptions();
       _started = false;
+      _acceptingCallbacks = false;
+    }
+  }
+
+  Future<void> pause() {
+    if (_disposed) return _disposeFuture ?? Future.value();
+    _acceptingCallbacks = false;
+    return _lifecycle = _lifecycle.then((_) => _pause());
+  }
+
+  Future<void> _pause() async {
+    if (!_started || _paused || _disposed) return;
+    try {
+      await _session.pause();
+      if (!_disposed && _started) _paused = true;
+    } on RecognitionFailure catch (failure) {
+      if (!_disposed && _started) state = InventoryRecognitionFailureState(failure);
+    } on Object catch (error) {
+      if (!_disposed && _started) {
+        state = InventoryRecognitionFailureState(
+          RecognitionFailure(kind: RecognitionFailureKind.unknown, message: error.toString()),
+        );
+      }
+    }
+  }
+
+  Future<void> resume() {
+    if (_disposed) return _disposeFuture ?? Future.value();
+    return _lifecycle = _lifecycle.then((_) => _resume());
+  }
+
+  Future<void> _resume() async {
+    if (!_started || !_paused || _disposed) return;
+    try {
+      await _session.resume();
+      if (_disposed || !_started) return;
+      _paused = false;
+      _acceptingCallbacks = true;
+      state = const InventoryRecognitionRunning();
+    } on RecognitionFailure catch (failure) {
+      if (!_disposed && _started) state = InventoryRecognitionFailureState(failure);
+    } on Object catch (error) {
+      if (!_disposed && _started) {
+        state = InventoryRecognitionFailureState(
+          RecognitionFailure(kind: RecognitionFailureKind.unknown, message: error.toString()),
+        );
+      }
     }
   }
 
@@ -122,6 +222,8 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
   Future<void> _stop() async {
     if (!_started) return;
     _started = false;
+    _acceptingCallbacks = false;
+    _paused = false;
     ++_runGeneration;
     await _cancelSubscriptions();
     await _session.stop();
@@ -155,7 +257,8 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     );
   }
 
-  bool _acceptsCallback(int generation) => !_disposed && _started && generation == _runGeneration;
+  bool _acceptsCallback(int generation) =>
+      !_disposed && _started && _acceptingCallbacks && generation == _runGeneration;
 
   Future<void> _cancelSubscriptions() async {
     final resultSubscription = _resultSubscription;
@@ -172,6 +275,8 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     if (_disposeFuture case final future?) return future;
     _disposed = true;
     _started = false;
+    _acceptingCallbacks = false;
+    _paused = false;
     ++_runGeneration;
     // Request native shutdown immediately. Waiting for an earlier lifecycle
     // future before issuing stop can leave a dismissed camera surface running

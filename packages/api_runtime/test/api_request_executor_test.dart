@@ -104,6 +104,30 @@ void main() {
       await expectLater(ApiRequestExecutor().execute<int>((_) => Future.error(failure)), throwsA(same(failure)));
     });
   });
+
+  group('ApiRequestCancellationController', () {
+    test('propagates parent cancellation and removes its listener on dispose', () {
+      final parent = _TestCancellation();
+      final controller = ApiRequestCancellationController(parent: parent.bridge);
+
+      parent.cancel();
+
+      expect(controller.isCancelled, isTrue);
+      controller.dispose();
+      expect(parent.listenerCount, 0);
+    });
+
+    test('marks deadline cancellation as timed out', () async {
+      final controller = ApiRequestCancellationController(timeout: const Duration(milliseconds: 1));
+      final cancelled = Completer<void>();
+      controller.cancellation.addListener(cancelled.complete);
+
+      await cancelled.future;
+
+      expect(controller.timedOut, isTrue);
+      controller.dispose();
+    });
+  });
 }
 
 Matcher _transportFailure(ApiTransportFailureKind kind) =>

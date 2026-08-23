@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
@@ -27,7 +26,6 @@ class InventoryStep1Screen extends ConsumerStatefulWidget {
 
 class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
   bool _allowExit = false;
-  BusinessFlowTermination? _terminateFlow;
 
   @override
   void initState() {
@@ -39,16 +37,6 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
         }
       }),
     );
-  }
-
-  @override
-  void dispose() {
-    final terminateFlow = _terminateFlow;
-    if (terminateFlow != null) {
-      final flowInstanceId = widget.flowInstanceId;
-      unawaited(Future<void>.microtask(() => terminateFlow(flowInstanceId)));
-    }
-    super.dispose();
   }
 
   @override
@@ -139,7 +127,6 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
 
   Future<void> _exitFlow() async {
     if (_allowExit) return;
-    _terminateFlow = ref.read(businessFlowTerminationProvider);
     setState(() => _allowExit = true);
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'shelf-list');
     ref.read(workflowPageViewModelProvider(pageId).notifier).back();
@@ -149,7 +136,6 @@ class _InventoryStep1ScreenState extends ConsumerState<InventoryStep1Screen> {
     if (didPop || !mounted) return;
     setState(() {
       _allowExit = false;
-      _terminateFlow = null;
     });
   }
 

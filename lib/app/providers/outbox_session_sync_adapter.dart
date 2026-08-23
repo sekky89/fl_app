@@ -1,6 +1,6 @@
+import 'package:fl_app/application/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/data/outbox/outbox_sync_coordinator.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
-import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 
 /// Adapts the sync coordinator and repository without deciding how either is
 /// constructed or persisted.

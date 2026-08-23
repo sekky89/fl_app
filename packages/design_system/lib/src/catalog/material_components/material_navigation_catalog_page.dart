@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../../foundations/app_tokens.dart';
 import 'material_catalog_shared.dart';
 
-@widgetbook.UseCase(
-  name: 'Overview',
-  type: MaterialNavigationCatalogPage,
-  path: '[Material]/components',
-)
 Widget materialNavigationOverview(BuildContext context) {
-  return MaterialNavigationCatalogPage(
-    japanese: Localizations.localeOf(context).languageCode == 'ja',
-  );
+  return MaterialNavigationCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
 class MaterialNavigationCatalogPage extends StatefulWidget {
@@ -21,12 +13,10 @@ class MaterialNavigationCatalogPage extends StatefulWidget {
   final bool japanese;
 
   @override
-  State<MaterialNavigationCatalogPage> createState() =>
-      _MaterialNavigationCatalogPageState();
+  State<MaterialNavigationCatalogPage> createState() => _MaterialNavigationCatalogPageState();
 }
 
-class _MaterialNavigationCatalogPageState
-    extends State<MaterialNavigationCatalogPage> {
+class _MaterialNavigationCatalogPageState extends State<MaterialNavigationCatalogPage> {
   int _navigationIndex = 0;
   int _railIndex = 0;
   int _drawerIndex = 0;
@@ -34,16 +24,12 @@ class _MaterialNavigationCatalogPageState
   @override
   Widget build(BuildContext context) {
     final japanese = widget.japanese;
-    String text(String english, String japaneseText) =>
-        japanese ? japaneseText : english;
+    String text(String english, String japaneseText) => japanese ? japaneseText : english;
 
     return MaterialCatalogPage(
       id: 'navigation',
       title: text('Navigation', 'ナビゲーション'),
-      description: text(
-        'App bars, tabs, navigation destinations, rails, and drawers.',
-        'アプリバー、タブ、ナビゲーション先、レール、ドロワー。',
-      ),
+      description: text('App bars, tabs, navigation destinations, rails, and drawers.', 'アプリバー、タブ、ナビゲーション先、レール、ドロワー。'),
       sections: [
         MaterialCatalogSection(
           id: 'navigation.app-bars',
@@ -71,8 +57,7 @@ class _MaterialNavigationCatalogPageState
           title: text('Navigation bar', 'ナビゲーションバー'),
           child: NavigationBar(
             selectedIndex: _navigationIndex,
-            onDestinationSelected: (index) =>
-                setState(() => _navigationIndex = index),
+            onDestinationSelected: (index) => setState(() => _navigationIndex = index),
             destinations: [
               NavigationDestination(
                 icon: const Icon(Icons.home_outlined),
@@ -143,8 +128,7 @@ class _MaterialNavigationCatalogPageState
                     onPressed: _doNothing,
                     child: Icon(Icons.add),
                   ),
-                  onDestinationSelected: (index) =>
-                      setState(() => _railIndex = index),
+                  onDestinationSelected: (index) => setState(() => _railIndex = index),
                   destinations: [
                     NavigationRailDestination(
                       icon: const Icon(Icons.home_outlined),
@@ -163,11 +147,7 @@ class _MaterialNavigationCatalogPageState
                     ),
                   ],
                 ),
-                Expanded(
-                  child: Center(
-                    child: Text(text('Destination content', '遷移先のコンテンツ')),
-                  ),
-                ),
+                Expanded(child: Center(child: Text(text('Destination content', '遷移先のコンテンツ')))),
               ],
             ),
           ),
@@ -185,8 +165,7 @@ class _MaterialNavigationCatalogPageState
                 height: 400,
                 child: NavigationDrawer(
                   selectedIndex: _drawerIndex,
-                  onDestinationSelected: (index) =>
-                      setState(() => _drawerIndex = index),
+                  onDestinationSelected: (index) => setState(() => _drawerIndex = index),
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
@@ -218,17 +197,9 @@ class _MaterialNavigationCatalogPageState
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
-                      DrawerHeader(
-                        child: Text(text('Standard drawer', '標準ドロワー')),
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.home_outlined),
-                        title: Text(text('Home', 'ホーム')),
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.settings_outlined),
-                        title: Text(text('Settings', '設定')),
-                      ),
+                      DrawerHeader(child: Text(text('Standard drawer', '標準ドロワー'))),
+                      ListTile(leading: const Icon(Icons.home_outlined), title: Text(text('Home', 'ホーム'))),
+                      ListTile(leading: const Icon(Icons.settings_outlined), title: Text(text('Settings', '設定'))),
                     ],
                   ),
                 ),
@@ -247,10 +218,7 @@ class _MaterialNavigationCatalogPageState
                   IconButton(onPressed: _doNothing, icon: Icon(Icons.menu)),
                   Spacer(),
                   IconButton(onPressed: _doNothing, icon: Icon(Icons.search)),
-                  IconButton(
-                    onPressed: _doNothing,
-                    icon: Icon(Icons.more_vert),
-                  ),
+                  IconButton(onPressed: _doNothing, icon: Icon(Icons.more_vert)),
                 ],
               ),
             ),
@@ -298,30 +266,15 @@ class _SliverAppBarSpecimen extends StatelessWidget {
           if (medium)
             SliverAppBar.medium(
               title: Text(japanese ? '中サイズのアプリバー' : 'Medium app bar'),
-              actions: [
-                const IconButton(
-                  onPressed: _doNothing,
-                  icon: Icon(Icons.search),
-                ),
-              ],
+              actions: [const IconButton(onPressed: _doNothing, icon: Icon(Icons.search))],
             )
           else
             SliverAppBar.large(
               title: Text(japanese ? '大サイズのアプリバー' : 'Large app bar'),
-              actions: [
-                const IconButton(
-                  onPressed: _doNothing,
-                  icon: Icon(Icons.search),
-                ),
-              ],
+              actions: [const IconButton(onPressed: _doNothing, icon: Icon(Icons.search))],
             ),
           SliverToBoxAdapter(
-            child: SizedBox(
-              height: 240,
-              child: Center(
-                child: Text(japanese ? 'スクロール可能なコンテンツ' : 'Scrollable content'),
-              ),
-            ),
+            child: SizedBox(height: 240, child: Center(child: Text(japanese ? 'スクロール可能なコンテンツ' : 'Scrollable content'))),
           ),
         ],
       ),
