@@ -1,4 +1,4 @@
-import 'package:api_client/api_client.dart';
+import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/app/providers/app_locale_provider.dart';
 import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -15,7 +15,7 @@ part 'inventory_api_providers.g.dart';
 
 /// Owns the generated client for one active validation session.
 @Riverpod(keepAlive: true)
-ApiClient? inventoryApiClient(Ref ref) {
+ApiClientConnection? inventoryApiClient(Ref ref) {
   final sessionStatus = ref.watch(sessionControllerProvider.select((state) => state.status));
   if (sessionStatus != SessionStatus.ready) return null;
   final source = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeDataSource));
@@ -25,7 +25,7 @@ ApiClient? inventoryApiClient(Ref ref) {
     diagnostics: ref.watch(developmentDioDiagnosticsProvider),
     logger: ref.watch(appLoggerProvider),
   ).create(baseUrl);
-  ref.onDispose(() => client.dio.close(force: true));
+  ref.onDispose(() => client.close(force: true));
   return client;
 }
 
@@ -65,8 +65,8 @@ InventoryRemoteSubmissionService inventoryRemoteSubmissionService(Ref ref) {
     return FixtureInventorySubmissionService(outcome);
   }
   return ApiInventorySubmissionService(
-    api: client.getWorkflowsApi(),
-    operationsApi: client.getOperationsApi(),
+    api: client.workflows,
+    operationsApi: client.operations,
     acceptLanguage: ref.watch(inventoryApiAcceptLanguageProvider),
     additionalHeaders: ref.watch(inventoryApiSubmissionHeadersProvider),
   );

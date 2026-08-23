@@ -57,4 +57,4 @@ final class InventoryRepositoryProvider
   }
 }
 
-String _$inventoryRepositoryHash() => r'7d0ad9ffcb710b8da3dc911c383703dd91cc7f1f';
+String _$inventoryRepositoryHash() => r'2646bf83f1083072139a68981c010a60394d7653';

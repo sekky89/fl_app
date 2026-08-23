@@ -1,5 +1,6 @@
-import 'package:api_client/api_client.dart';
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:dio/dio.dart';
+import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 
@@ -24,7 +25,7 @@ final class MeasuredApiClientFactory {
   final Duration sendTimeout;
   final Duration receiveTimeout;
 
-  ApiClient create(String baseUrl) {
+  ApiClientConnection create(String baseUrl) {
     final dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
@@ -51,7 +52,10 @@ final class MeasuredApiClientFactory {
         emitResponsePerformanceTrace: performanceLogger == null,
       );
     }
-    return ApiClient(dio: dio, basePathOverride: baseUrl);
+    return ApiClientConnection(
+      client: ApiClient(dio, baseUrl: baseUrl),
+      dio: dio,
+    );
   }
 }
 

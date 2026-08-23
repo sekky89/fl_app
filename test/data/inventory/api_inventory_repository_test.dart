@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:api_client/api_client.dart';
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/api_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
@@ -166,9 +166,9 @@ ApiInventoryRepository _repository(
   Map<String, dynamic> additionalHeaders = const {},
 }) {
   final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'))..httpClientAdapter = adapter;
-  final client = ApiClient(dio: dio, interceptors: const []);
+  final client = ApiClient(dio);
   return ApiInventoryRepository(
-    api: client.getWorkflowsApi(),
+    api: client.workflows,
     workflowId: 'inventory',
     acceptLanguage: 'ja',
     timeout: timeout,

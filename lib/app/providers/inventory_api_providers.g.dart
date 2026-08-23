@@ -15,8 +15,9 @@ final inventoryApiClientProvider = InventoryApiClientProvider._();
 
 /// Owns the generated client for one active validation session.
 
-final class InventoryApiClientProvider extends $FunctionalProvider<ApiClient?, ApiClient?, ApiClient?>
-    with $Provider<ApiClient?> {
+final class InventoryApiClientProvider
+    extends $FunctionalProvider<ApiClientConnection?, ApiClientConnection?, ApiClientConnection?>
+    with $Provider<ApiClientConnection?> {
   /// Owns the generated client for one active validation session.
   InventoryApiClientProvider._()
     : super(
@@ -34,20 +35,20 @@ final class InventoryApiClientProvider extends $FunctionalProvider<ApiClient?, A
 
   @$internal
   @override
-  $ProviderElement<ApiClient?> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<ApiClientConnection?> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
-  ApiClient? create(Ref ref) {
+  ApiClientConnection? create(Ref ref) {
     return inventoryApiClient(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(ApiClient? value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ApiClient?>(value));
+  Override overrideWithValue(ApiClientConnection? value) {
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ApiClientConnection?>(value));
   }
 }
 
-String _$inventoryApiClientHash() => r'02ad97d79a5dc8cdb489cab1ff476661a7f87d74';
+String _$inventoryApiClientHash() => r'bb5d8ca4537b9164b45d8dbc58134f696bd0f916';
 
 @ProviderFor(inventoryApiAcceptLanguage)
 final inventoryApiAcceptLanguageProvider = InventoryApiAcceptLanguageProvider._();
@@ -203,4 +204,4 @@ final class InventoryRemoteSubmissionServiceProvider
   }
 }
 
-String _$inventoryRemoteSubmissionServiceHash() => r'ff43c55018aacd4fa090f4419ca2cc46c0dad674';
+String _$inventoryRemoteSubmissionServiceHash() => r'd42a241a5a63e904d24e0cac1e5e5e60c45e04e7';

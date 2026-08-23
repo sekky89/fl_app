@@ -1,12 +1,13 @@
-import 'package:api_client/api_client.dart';
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:api_runtime/api_runtime.dart';
+import 'package:dio/dio.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
 /// Inventory read adapter backed by the generated OpenAPI client.
 final class ApiInventoryRepository implements InventoryRepository {
   factory ApiInventoryRepository({
-    required WorkflowsApi api,
+    required WorkflowsClient api,
     required String workflowId,
     required String acceptLanguage,
     Duration timeout = const Duration(seconds: 15),
@@ -32,7 +33,7 @@ final class ApiInventoryRepository implements InventoryRepository {
     required this.additionalHeaders,
   });
 
-  final WorkflowsApi _api;
+  final WorkflowsClient _api;
   final ApiRequestExecutor _requestExecutor;
   final String workflowId;
   final String acceptLanguage;
@@ -49,16 +50,14 @@ final class ApiInventoryRepository implements InventoryRepository {
       final response = await _execute(
         (cancelToken) => _api.listStep1Items(
           workflowId: workflowId,
-          acceptLanguage: acceptLanguage,
+          acceptLanguage: AcceptLanguage.fromJson(acceptLanguage),
           cursor: cursor,
           pageSize: pageSize,
-          cancelToken: cancelToken,
-          headers: additionalHeaders,
+          options: RequestOptions(path: '', cancelToken: cancelToken, headers: additionalHeaders),
         ),
         cancellation,
       );
       final page = response.data;
-      if (page == null) throw const InventoryRepositoryException(InventoryRepositoryFailureKind.invalidResponse);
       result.addAll(
         page.items.map(
           (item) => InventoryShelf(
@@ -83,17 +82,15 @@ final class ApiInventoryRepository implements InventoryRepository {
       final response = await _execute(
         (cancelToken) => _api.listStep2Items(
           workflowId: workflowId,
-          acceptLanguage: acceptLanguage,
+          acceptLanguage: AcceptLanguage.fromJson(acceptLanguage),
           step1ItemId: shelfId,
           cursor: cursor,
           pageSize: pageSize,
-          cancelToken: cancelToken,
-          headers: additionalHeaders,
+          options: RequestOptions(path: '', cancelToken: cancelToken, headers: additionalHeaders),
         ),
         cancellation,
       );
       final page = response.data;
-      if (page == null) throw const InventoryRepositoryException(InventoryRepositoryFailureKind.invalidResponse);
       result.addAll(
         page.items.map(
           (item) => InventoryProduct(

@@ -1,4 +1,6 @@
-import 'package:api_client/api_client.dart';
+import 'dart:convert';
+
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/api_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';
@@ -13,11 +15,11 @@ void main() {
     late RequestOptions captured;
     final service = _service((options, handler) {
       captured = options;
-      handler.resolve(_response(options, 200, _successBody));
+      _respond(handler, _response(options, 200, _successBody));
     }, additionalHeaders: const {'X-Mock-Error': 'none'});
 
     final receipt = await service.submit(_command());
-    final body = captured.data! as Map<String, Object?>;
+    final body = _wireBody(captured);
     final targets = body['targets']! as List<Object?>;
 
     expect(receipt.submissionId, _serverOperationId);
@@ -39,12 +41,12 @@ void main() {
     late RequestOptions captured;
     final service = _service((options, handler) {
       captured = options;
-      handler.resolve(_response(options, 200, _successBody));
+      _respond(handler, _response(options, 200, _successBody));
     });
     final sender = InventorySubmissionOutboxSender(remote: service, codec: const InventorySubmissionCommandCodec());
 
     final result = await sender.send(const InventorySubmissionCommandCodec().encode(_command()));
-    final target = ((captured.data! as Map<String, Object?>)['targets']! as List<Object?>).single;
+    final target = (_wireBody(captured)['targets']! as List<Object?>).single;
 
     expect(result.outcome, OutboxSendOutcome.success);
     expect(captured.headers['Idempotency-Key'], _idempotencyKey);
@@ -166,12 +168,7 @@ void main() {
   });
 
   test('keeps non-transport request failures classified as serialization', () async {
-    final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'));
-    final service = ApiInventorySubmissionService(
-      api: _ThrowingWorkflowsApi(StateError('serialization failed')),
-      operationsApi: OperationsApi(dio, standardSerializers),
-      acceptLanguage: 'ja',
-    );
+    final service = _service((options, handler) => _respond(handler, _response(options, 200, const {})));
 
     await expectLater(
       service.submit(_command()),
@@ -187,7 +184,8 @@ void main() {
     var operationPolls = 0;
     final service = _service((options, handler) {
       if (options.method == 'POST') {
-        handler.resolve(
+        _respond(
+          handler,
           _response(options, 202, {
             'operationId': _serverOperationId,
             'clientOperationId': _clientOperationId,
@@ -198,7 +196,8 @@ void main() {
         return;
       }
       operationPolls++;
-      handler.resolve(
+      _respond(
+        handler,
         _response(options, 200, {
           'operationId': _serverOperationId,
           'clientOperationId': _clientOperationId,
@@ -215,7 +214,8 @@ void main() {
 
   test('does not confirm an accepted action while operation resolution stays pending', () async {
     final service = _service((options, handler) {
-      handler.resolve(
+      _respond(
+        handler,
         _response(
           options,
           options.method == 'POST' ? 202 : 200,
@@ -248,7 +248,8 @@ void main() {
 
   test('surfaces a failed asynchronous operation instead of confirming it', () async {
     final service = _service((options, handler) {
-      handler.resolve(
+      _respond(
+        handler,
         _response(
           options,
           options.method == 'POST' ? 202 : 200,
@@ -282,7 +283,8 @@ void main() {
 
   test('does not report a failed 200 action result as confirmed', () async {
     final service = _service((options, handler) {
-      handler.resolve(
+      _respond(
+        handler,
         _response(options, 200, {
           ..._successBody,
           'state': 'failed',
@@ -305,7 +307,8 @@ void main() {
 
   test('does not report a completed action with a failed item as confirmed', () async {
     final service = _service((options, handler) {
-      handler.resolve(
+      _respond(
+        handler,
         _response(options, 200, {
           ..._successBody,
           'itemResults': [
@@ -327,7 +330,7 @@ void main() {
 
   test('rejects result item coverage that does not exactly match submitted targets', () async {
     final service = _service((options, handler) {
-      handler.resolve(_response(options, 200, {..._successBody, 'itemResults': <Object?>[]}));
+      _respond(handler, _response(options, 200, {..._successBody, 'itemResults': <Object?>[]}));
     });
 
     await expectLater(
@@ -343,8 +346,8 @@ void main() {
   test('additional headers cannot override the idempotency contract', () {
     expect(
       () => ApiInventorySubmissionService(
-        api: WorkflowsApi(Dio(), standardSerializers),
-        operationsApi: OperationsApi(Dio(), standardSerializers),
+        api: WorkflowsClient(Dio()),
+        operationsApi: OperationsClient(Dio()),
         acceptLanguage: 'ja',
         additionalHeaders: const {'idempotency-key': 'different'},
       ),
@@ -362,8 +365,8 @@ ApiInventorySubmissionService _service(
   final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'));
   dio.interceptors.add(InterceptorsWrapper(onRequest: onRequest));
   return ApiInventorySubmissionService(
-    api: WorkflowsApi(dio, standardSerializers),
-    operationsApi: OperationsApi(dio, standardSerializers),
+    api: WorkflowsClient(dio),
+    operationsApi: OperationsClient(dio),
     acceptLanguage: 'ja',
     additionalHeaders: additionalHeaders,
     requestTimeout: requestTimeout,
@@ -383,6 +386,19 @@ void Function(RequestOptions, RequestInterceptorHandler) _httpError(int status, 
 
 Response<Object?> _response(RequestOptions options, int status, Map<String, Object?> body) =>
     Response<Object?>(requestOptions: options, statusCode: status, data: body);
+
+void _respond(RequestInterceptorHandler handler, Response<Object?> response) {
+  if (!response.requestOptions.validateStatus(response.statusCode)) {
+    handler.reject(
+      DioException(requestOptions: response.requestOptions, response: response, type: DioExceptionType.badResponse),
+    );
+    return;
+  }
+  handler.resolve(response);
+}
+
+Map<String, Object?> _wireBody(RequestOptions options) =>
+    Map<String, Object?>.from(jsonDecode(jsonEncode(options.data)) as Map);
 
 Map<String, Object?> _errorBody(String code, {required bool retryable}) => {
   'errorId': '00000000-0000-4000-8000-000000000003',
@@ -406,28 +422,6 @@ InventorySubmissionCommand _command() => InventorySubmissionCommand(
   retryPolicyId: 'standard',
   createdAt: DateTime.utc(2026, 7, 20),
 );
-
-final class _ThrowingWorkflowsApi extends WorkflowsApi {
-  _ThrowingWorkflowsApi(this.failure) : super(Dio(), standardSerializers);
-
-  final Object failure;
-
-  @override
-  Future<Response<ActionExecutionResult>> executeWorkflowAction({
-    required String workflowId,
-    required String actionId,
-    required String acceptLanguage,
-    required String idempotencyKey,
-    required ActionExecutionRequest actionExecutionRequest,
-    String? xRequestId,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) => Future.error(failure);
-}
 
 const _clientOperationId = '10000000-0000-4000-8000-000000000001';
 const _serverOperationId = '00000000-0000-4000-8000-000000000001';

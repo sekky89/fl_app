@@ -81,7 +81,7 @@ Future<void> _verifyInventoryAdapters(MeasuredApiClientFactory factory) async {
   try {
     final headers = <String, dynamic>{'X-Mock-Count': '8', 'X-Mock-Gzip': 'true'};
     final repository = ApiInventoryRepository(
-      api: client.getWorkflowsApi(),
+      api: client.workflows,
       workflowId: 'inventory',
       acceptLanguage: 'ja',
       additionalHeaders: headers,
@@ -94,8 +94,8 @@ Future<void> _verifyInventoryAdapters(MeasuredApiClientFactory factory) async {
 
     const operationId = '10000000-0000-4000-8000-000000000001';
     final service = ApiInventorySubmissionService(
-      api: client.getWorkflowsApi(),
-      operationsApi: client.getOperationsApi(),
+      api: client.workflows,
+      operationsApi: client.operations,
       acceptLanguage: 'ja',
       additionalHeaders: const {'X-Mock-Async': 'true'},
       pollInterval: Duration.zero,
@@ -127,7 +127,7 @@ Future<void> _verifyInventoryAdapters(MeasuredApiClientFactory factory) async {
       throw StateError('Generated inventory submission adapter did not complete an idempotent async replay.');
     }
   } finally {
-    client.dio.close(force: true);
+    client.close(force: true);
   }
 }
 

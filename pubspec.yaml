@@ -15,8 +15,8 @@ workspace:
   - packages/image_recognition
 
 dependencies:
-  api_client:
-    path: packages/api_client
+  api_client_swagger_poc:
+    path: packages/api_client_swagger_poc
   api_runtime:
     path: packages/api_runtime
   audio_session: ^0.2.4

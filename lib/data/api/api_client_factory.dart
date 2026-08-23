@@ -1,5 +1,6 @@
-import 'package:api_client/api_client.dart';
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:dio/dio.dart';
+import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 
@@ -13,14 +14,17 @@ final class ApiClientFactory {
   final DevelopmentDioDiagnostics? diagnostics;
   final AppLogger? logger;
 
-  ApiClient create(String baseUrl) {
+  ApiClientConnection create(String baseUrl) {
     final dio = Dio(BaseOptions(baseUrl: baseUrl));
     final appLogger = logger;
     if (appLogger != null) {
       dio.transformer = _ResponseDecodeLoggingTransformer(dio.transformer, appLogger);
     }
     diagnostics?.attachTo(dio, responseTransformer: dio.transformer);
-    return ApiClient(dio: dio);
+    return ApiClientConnection(
+      client: ApiClient(dio, baseUrl: baseUrl),
+      dio: dio,
+    );
   }
 }
 

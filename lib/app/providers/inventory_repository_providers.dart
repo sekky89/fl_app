@@ -19,7 +19,7 @@ InventoryRepository inventoryRepository(Ref ref) {
   final client = ref.watch(inventoryApiClientProvider);
   if (client != null) {
     return ApiInventoryRepository(
-      api: client.getWorkflowsApi(),
+      api: client.workflows,
       workflowId: 'inventory',
       acceptLanguage: ref.watch(inventoryApiAcceptLanguageProvider),
       additionalHeaders: ref.watch(inventoryApiReadHeadersProvider),

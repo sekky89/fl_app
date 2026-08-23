@@ -1,4 +1,4 @@
-import 'package:api_client/api_client.dart';
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
 
@@ -15,29 +15,29 @@ final class ApiPerformanceProbe implements ClosableApiPerformanceProbeRunner {
   ApiPerformanceProbe({required this.isolateThresholdBytes});
 
   final int isolateThresholdBytes;
-  ApiClient? _client;
+  _MeasurementApiClient? _client;
   String? _clientBaseUrl;
 
   @override
   Future<ApiPerformanceProbeResult> run(ApiPerformanceProbeRequest request) async {
     final client = _clientFor(request.baseUrl);
     final stopwatch = Stopwatch()..start();
-    final response = await client.getWorkflowsApi().listStep1Items(
+    final response = await client.client.workflows.listStep1Items(
       workflowId: 'inventory',
-      acceptLanguage: 'ja',
+      acceptLanguage: AcceptLanguage.ja,
       pageSize: 100,
-      headers: apiPerformanceProbeHeaders(request),
+      options: RequestOptions(path: '', headers: apiPerformanceProbeHeaders(request)),
     );
     stopwatch.stop();
 
     return apiPerformanceProbeResult(
-      itemCount: response.data?.items.length ?? 0,
+      itemCount: response.data.items.length,
       total: stopwatch.elapsed,
-      requestOptions: response.requestOptions,
+      requestOptions: response.response.requestOptions,
     );
   }
 
-  ApiClient _clientFor(String baseUrl) {
+  _MeasurementApiClient _clientFor(String baseUrl) {
     final current = _client;
     if (current != null && _clientBaseUrl == baseUrl) return current;
     current?.dio.close(force: true);
@@ -55,7 +55,7 @@ final class ApiPerformanceProbe implements ClosableApiPerformanceProbeRunner {
       isolateThresholdBytes: isolateThresholdBytes,
     );
     dio.interceptors.add(HttpLifecycleTimingInterceptor());
-    return _client = ApiClient(dio: dio, basePathOverride: baseUrl);
+    return _client = _MeasurementApiClient(ApiClient(dio, baseUrl: baseUrl), dio);
   }
 
   @override
@@ -65,4 +65,11 @@ final class ApiPerformanceProbe implements ClosableApiPerformanceProbeRunner {
     _clientBaseUrl = null;
     client?.dio.close(force: true);
   }
+}
+
+final class _MeasurementApiClient {
+  const _MeasurementApiClient(this.client, this.dio);
+
+  final ApiClient client;
+  final Dio dio;
 }

@@ -1,8 +1,10 @@
-# swagger_parser API client PoC
+# swagger_parser API client
 
-This disposable package generates a side-by-side client from
+This package generates the Flutter application's selected API client from
 `openapi/openapi.yaml` using pinned `swagger_parser`, Freezed 4, Retrofit, and
-Dio versions. It does not replace `packages/api_client`.
+Dio versions. The package name retains its PoC suffix for now. The OpenAPI
+Generator client remains in `packages/api_client` as a side-by-side comparison
+and rollback candidate.
 
 Generate and test it from the repository root:
 

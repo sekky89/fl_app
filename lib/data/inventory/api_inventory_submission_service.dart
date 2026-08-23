@@ -1,5 +1,6 @@
-import 'package:api_client/api_client.dart';
+import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
 import 'package:api_runtime/api_runtime.dart';
+import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
@@ -8,8 +9,8 @@ import 'package:fl_app/domain/outbox/outbox_sender.dart';
 /// Generated-client adapter shared by foreground submission and outbox replay.
 final class ApiInventorySubmissionService implements InventoryRemoteSubmissionService {
   factory ApiInventorySubmissionService({
-    required WorkflowsApi api,
-    required OperationsApi operationsApi,
+    required WorkflowsClient api,
+    required OperationsClient operationsApi,
     required String acceptLanguage,
     Map<String, dynamic> additionalHeaders = const {},
     Duration requestTimeout = const Duration(seconds: 30),
@@ -49,8 +50,8 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     this._maxPollAttempts,
   );
 
-  final WorkflowsApi _api;
-  final OperationsApi _operationsApi;
+  final WorkflowsClient _api;
+  final OperationsClient _operationsApi;
   final String _acceptLanguage;
   final Map<String, dynamic> _additionalHeaders;
   final ApiRequestExecutor _requestExecutor;
@@ -64,12 +65,16 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         (cancelToken) => _api.executeWorkflowAction(
           workflowId: command.workflowId,
           actionId: command.actionId,
-          acceptLanguage: _acceptLanguage,
+          acceptLanguage: AcceptLanguage.fromJson(_acceptLanguage),
           idempotencyKey: command.idempotencyKey,
           xRequestId: command.request.operationId,
-          cancelToken: cancelToken,
-          headers: _additionalHeaders,
-          actionExecutionRequest: _request(command),
+          body: _request(command),
+          options: RequestOptions(
+            path: '',
+            cancelToken: cancelToken,
+            headers: _additionalHeaders,
+            validateStatus: (status) => status == 200,
+          ),
         ),
       );
       final result = response.data;
@@ -115,23 +120,20 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       final response = await _requestWithTimeout(
         (cancelToken) => _operationsApi.getOperation(
           operationId: accepted.operationId,
-          acceptLanguage: _acceptLanguage,
+          acceptLanguage: AcceptLanguage.fromJson(_acceptLanguage),
           xRequestId: command.request.operationId,
-          cancelToken: cancelToken,
-          headers: _additionalHeaders,
+          options: RequestOptions(path: '', cancelToken: cancelToken, headers: _additionalHeaders),
         ),
       );
       final operation = response.data;
-      if (operation == null ||
-          operation.operationId != accepted.operationId ||
-          operation.clientOperationId != command.request.operationId) {
+      if (operation.operationId != accepted.operationId || operation.clientOperationId != command.request.operationId) {
         throw const InventoryRemoteSubmissionException(
           outcome: OutboxSendOutcome.permanentFailure,
           failureKind: InventorySubmissionFailureKind.incompatibleContract,
           code: 'response.operation_invalid',
         );
       }
-      if (operation.state == OperationStatusStateEnum.completed) {
+      if (operation.state == OperationStatusState.completed) {
         final receipt = _receiptFromResult(operation.result, command);
         if (receipt.submissionId != accepted.operationId) {
           throw const InventoryRemoteSubmissionException(
@@ -142,7 +144,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         }
         return receipt;
       }
-      if (operation.state == OperationStatusStateEnum.failed) {
+      if (operation.state == OperationStatusState.failed) {
         final error = operation.error;
         throw InventoryRemoteSubmissionException(
           outcome: error?.retryable == true ? OutboxSendOutcome.transientFailure : OutboxSendOutcome.permanentFailure,
@@ -182,8 +184,8 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       );
     }
 
-    final failedItem = result.itemResults.where((item) => item.state == ActionItemResultStateEnum.failed).firstOrNull;
-    if (result.state != ActionExecutionResultStateEnum.completed || failedItem != null) {
+    final failedItem = result.itemResults.where((item) => item.state == ActionItemResultState.failed).firstOrNull;
+    if (result.state != ActionExecutionResultState.completed || failedItem != null) {
       throw InventoryRemoteSubmissionException(
         outcome: OutboxSendOutcome.permanentFailure,
         failureKind: InventorySubmissionFailureKind.invalidRequest,
@@ -201,29 +203,17 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   }
 
   ActionExecutionRequest _request(InventorySubmissionCommand command) => ActionExecutionRequest(
-    (builder) => builder
-      ..clientOperationId = command.request.operationId
-      ..step1ItemId = command.request.shelfId
-      ..targets.addAll(
-        command.request.lines.map(
-          (line) => ActionTarget(
-            (target) => target
-              ..itemId = line.productId
-              ..expectedVersion = line.expectedVersion
-              ..inputs.add(
-                ActionInput(
-                  (input) => input
-                    ..fieldId = 'quantity'
-                    ..value.replace(_quantityValue(line.quantity)),
-                ),
-              ),
-          ),
+    clientOperationId: command.request.operationId,
+    step1ItemId: command.request.shelfId,
+    targets: [
+      for (final line in command.request.lines)
+        ActionTarget(
+          itemId: line.productId,
+          expectedVersion: line.expectedVersion,
+          inputs: [ActionInput(fieldId: 'quantity', value: line.quantity)],
         ),
-      ),
+    ],
   );
-
-  ActionInputValue _quantityValue(int quantity) =>
-      standardSerializers.deserializeWith(ActionInputValue.serializer, quantity)!;
 
   InventoryRemoteSubmissionException _normalizeTransport(ApiTransportException error) {
     final status = error.statusCode;
@@ -325,9 +315,10 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 
   ActionAccepted? _deserializeAccepted(Object? value) {
     if (value is ActionAccepted) return value;
-    if (value == null) return null;
+    final json = _jsonObject(value);
+    if (json == null) return null;
     try {
-      return standardSerializers.deserializeWith(ActionAccepted.serializer, value);
+      return ActionAccepted.fromJson(json);
     } on Object {
       return null;
     }
@@ -335,9 +326,10 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 
   ErrorResponse? _deserializeError(Object? value) {
     if (value is ErrorResponse) return value;
-    if (value == null) return null;
+    final json = _jsonObject(value);
+    if (json == null) return null;
     try {
-      return standardSerializers.deserializeWith(ErrorResponse.serializer, value);
+      return ErrorResponse.fromJson(json);
     } on Object {
       return null;
     }
@@ -345,9 +337,10 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 
   ValidationErrorResponse? _deserializeValidation(Object? value) {
     if (value is ValidationErrorResponse) return value;
-    if (value == null) return null;
+    final json = _jsonObject(value);
+    if (json == null) return null;
     try {
-      return standardSerializers.deserializeWith(ValidationErrorResponse.serializer, value);
+      return ValidationErrorResponse.fromJson(json);
     } on Object {
       return null;
     }
@@ -366,3 +359,5 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     ];
   }
 }
+
+Map<String, Object?>? _jsonObject(Object? value) => value is Map ? Map<String, Object?>.from(value) : null;
