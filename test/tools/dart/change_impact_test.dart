@@ -81,6 +81,45 @@ void main() {
     expect(report.downstreamDartFiles, contains('lib/ui/shared_consumer.dart'));
     expect(report.impactedPackages, ['fl_app', 'packages/shared']);
   });
+
+  test('recommends contract and generated adapter checks for OpenAPI changes', () {
+    final report = ChangeImpactAnalyzer(fixture).analyze(['openapi/api.yaml']);
+
+    expect(report.centralFileTouches, ['openapi/api.yaml']);
+    expect(
+      report.recommendedTasks,
+      containsAll(const [
+        'mise run api:validate',
+        'mise run api:client:swagger-poc:generate:check',
+        'mise run test:api-client:swagger-poc',
+        'mise run api:mock:generate:check',
+        'mise run test:mock-api',
+        'mise run test:mock-api-client',
+      ]),
+    );
+  });
+
+  test('classifies generated directories and design tokens', () {
+    final report = ChangeImpactAnalyzer(fixture).analyze([
+      'packages/api_client_swagger_poc/lib/src/generated/models/item.dart',
+      'packages/design_system/lib/src/foundations/app_tokens.dart',
+    ]);
+
+    expect(report.changedGeneratedFiles, ['packages/api_client_swagger_poc/lib/src/generated/models/item.dart']);
+    expect(report.centralFileTouches, ['packages/design_system/lib/src/foundations/app_tokens.dart']);
+  });
+
+  test('includes changed tests and does not route docs or tooling to business tests', () {
+    final report = ChangeImpactAnalyzer(
+      fixture,
+    ).analyze(['docs/guide.md', 'tools/dart/src/tool.dart', 'test/tools/dart/tool_test.dart']);
+
+    expect(report.impactedTestFiles, ['test/tools/dart/tool_test.dart']);
+    expect(report.impactedPackages, ['docs', 'tools/dart']);
+    expect(report.recommendedTasks, contains('mise exec -- flutter test test/tools/dart/tool_test.dart'));
+    expect(report.recommendedTasks, contains('mise exec -- flutter test test/tools/dart'));
+    expect(report.recommendedTasks, isNot(contains('mise run test:business-app')));
+  });
 }
 
 void _write(Directory root, String path, String contents) {

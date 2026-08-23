@@ -19,7 +19,7 @@ pre-push:
       run: mise run analyze
     generate-l10n:
       priority: 2
-      run: mise run generate:l10n
+      run: mise run l10n:validate
     generate-dart-check:
       priority: 2
       run: mise run generate:dart:check

@@ -68,11 +68,7 @@ const createCatalog = (root: string): void => {
     "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n",
   );
   write(root, "packages/design_system/lib/design_system.dart", "export 'src/widgets/example.dart' show Example;\n");
-  write(
-    root,
-    "packages/design_system/lib/src/widgets/example.dart",
-    "class Example extends StatelessWidget {}\n",
-  );
+  write(root, "packages/design_system/lib/src/widgets/example.dart", "class Example extends StatelessWidget {}\n");
 };
 
 test("Dart directive scanner ignores comments and strings, including nested block comments", () => {
@@ -129,6 +125,26 @@ test("import boundaries reject layer, cross-feature, and application Widgetbook 
         "ui/splash/page.dart: application must not import package:widgetbook/widgetbook.dart",
       ]),
     );
+  }));
+
+test("import boundaries resolve relative directives and ignore relative-looking text", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    write(
+      appLib,
+      "domain/value.dart",
+      [
+        "import '../data/inventory/repository.dart';",
+        `const ignored = "import '../ui/menu/page.dart';";`,
+        "// import '../ui/menu/page.dart';",
+      ].join("\n"),
+    );
+    write(appLib, "ui/inventory/page.dart", "import '../../data/inventory/repository.dart';\n");
+
+    expect(validateImportBoundaries(appLib)).toEqual([
+      "domain/value.dart: domain must not import data/inventory/repository.dart",
+      "ui/inventory/page.dart: UI must depend on an abstract provider, not data/inventory/repository.dart",
+    ]);
   }));
 
 test("measurement graph remains opt-in and requires its composition dependencies", () =>

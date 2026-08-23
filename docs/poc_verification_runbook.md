@@ -5,6 +5,10 @@
 `docs/concept_validation_app_proposal.md`の合格条件を、継続実行できる自動検証、任意deviceで行うintegration検証、
 実機計測の3層に分ける。テスト件数の存在ではなく、どの振る舞いをどの入口で確認するかを固定する。
 
+offline／outboxは既存実装と回帰testを維持するが、現在のアーキテクチャ変更コストの追加検証では凍結対象とする。
+既存testは通常の`mise run test`で回帰を保ち、outbox、Drift永続化、offline分類の実装または契約を変更したときだけ、
+関連suiteのfocused verificationを変更中の必須ゲートにする。凍結は既存契約の削除を意味しない。
+
 ## Host-independent gate
 
 ```console
@@ -17,8 +21,8 @@ mise run verify:poc
 | --- | --- |
 | `mise run analyze` | package境界、型、lint上の整合性 |
 | `mise run test` | provider lifecycle、routing、form、outbox、scanner contract、feedback、Semantics、大量list |
-| `mise run test:mock-api` | OpenAPI生成のGo strict server、large payload、gzip、遅延、typed error |
-| `mise run test:mock-api-client` | strict mock serverと生成Dart clientによる5,000件の実通信・decode計測 |
+| `mise run test:mock-api` | OpenAPIから生成したGo strict server、large payload、gzip、遅延、typed error |
+| `mise run test:mock-api-client` | strict mock serverと`swagger_parser`生成Dart clientによる5,000件の実通信・decode計測 |
 | `mise run build:web` | native-only importの漏出防止とWeb stub/no-opのbuild成立 |
 | `mise run api:validate` | OpenAPI文書の構造妥当性 |
 | `mise run architecture:semgrep` | Riverpodのmodel層混入、productionでの独自`ProviderContainer`、ViewからのRepository provider直接参照をrule test付きで拒否 |
@@ -45,7 +49,7 @@ Semantics identifierから操作する。locale依存textや固定sleepを操作
 | 子Page pop、flow終了、logout／期限切れでscopeを破棄 | `workflow_scope_lifecycle_test.dart`、session／routing widget test |
 | 不正route graphをMenu表示前に拒否 | `session_configuration_validator_test.dart`、routing widget test |
 | client validation、dirty離脱、二重送信、error focus | inventory ViewModel／widget test |
-| Outbox復元、backoff、失敗保持、再試行、破棄、user分離 | Drift／in-memory／coordinator test、Outbox状態画面test |
+| Outbox復元、backoff、失敗保持、再試行、破棄、user分離（既存回帰。focused実行は関連変更時） | Drift／in-memory／coordinator test、Outbox状態画面test |
 | scan重複除外、permission、pause／resume、late callback抑止 | image recognition contract／controller test |
 | success feedback一回、rate limit、Web no-op | feedback unit／scan widget test |
 | identifier、loading／error、ja／en、large text | accessibility widget test |
@@ -54,6 +58,7 @@ Semantics identifierから操作する。locale依存textや固定sleepを操作
 ## Validation Lab
 
 debug buildのValidation Labでは、fixture設定は次回Login sessionから有効になる。業務操作中のsnapshotは変更しない。
+offlineとOutboxのfixtureは既存挙動の再現用として残すが、現在は新規scenarioや計測を追加しない。
 
 - data profile: small／medium／large
 - send outcome: online success／offline／transient／pessimistic lock／data conflict

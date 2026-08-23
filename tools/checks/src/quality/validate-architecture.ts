@@ -99,17 +99,14 @@ const isWithin = (path: string, parent: string): boolean => {
 
 type ScannerState = Readonly<{ index: number; blockDepth: number; quote?: string }>;
 
-const scanDartDirectives = (
-  content: string,
-  state: ScannerState = { index: 0, blockDepth: 0 },
-): Array<[string, string]> => {
+const scanDartDirectiveUris = (content: string, state: ScannerState = { index: 0, blockDepth: 0 }): string[] => {
   const { index, blockDepth, quote } = state;
   if (index >= content.length) return [];
   if (quote !== undefined) {
     const nextIndex = content.startsWith(quote, index)
       ? index + quote.length
       : index + (content[index] === "\\" ? 2 : 1);
-    return scanDartDirectives(content, {
+    return scanDartDirectiveUris(content, {
       index: nextIndex,
       blockDepth,
       ...(content.startsWith(quote, index) ? {} : { quote }),
@@ -118,33 +115,43 @@ const scanDartDirectives = (
   if (blockDepth > 0) {
     const opens = content.startsWith("/*", index);
     const closes = content.startsWith("*/", index);
-    return scanDartDirectives(content, {
+    return scanDartDirectiveUris(content, {
       index: index + (opens || closes ? 2 : 1),
       blockDepth: blockDepth + (opens ? 1 : closes ? -1 : 0),
     });
   }
   if (content.startsWith("//", index)) {
     const newline = content.indexOf("\n", index + 2);
-    return scanDartDirectives(content, { index: newline === -1 ? content.length : newline + 1, blockDepth });
+    return scanDartDirectiveUris(content, { index: newline === -1 ? content.length : newline + 1, blockDepth });
   }
   if (content.startsWith("/*", index)) {
-    return scanDartDirectives(content, { index: index + 2, blockDepth: 1 });
+    return scanDartDirectiveUris(content, { index: index + 2, blockDepth: 1 });
   }
   const character = content[index];
   if (character === "'" || character === '"') {
     const quoteDelimiter = content.startsWith(character.repeat(3), index) ? character.repeat(3) : character;
-    return scanDartDirectives(content, { index: index + quoteDelimiter.length, blockDepth, quote: quoteDelimiter });
+    return scanDartDirectiveUris(content, {
+      index: index + quoteDelimiter.length,
+      blockDepth,
+      quote: quoteDelimiter,
+    });
   }
-  const directive = /(?:import|export)\s+(['"])(package:([^/'"]+)\/([^'"\r\n]+))\1/y;
+  const directive = /(?:import|export)\s+(['"])([^'"\r\n]+)\1/y;
   directive.lastIndex = index;
   const match = directive.exec(content);
-  if (match?.[3] !== undefined && match[4] !== undefined) {
-    return [[match[3], match[4]], ...scanDartDirectives(content, { index: directive.lastIndex, blockDepth })];
+  if (match?.[2] !== undefined) {
+    return [match[2], ...scanDartDirectiveUris(content, { index: directive.lastIndex, blockDepth })];
   }
-  return scanDartDirectives(content, { index: index + 1, blockDepth });
+  return scanDartDirectiveUris(content, { index: index + 1, blockDepth });
 };
 
-export const dartPackageDirectives = (content: string): Array<[string, string]> => scanDartDirectives(content);
+export const dartDirectiveUris = (content: string): string[] => scanDartDirectiveUris(content);
+
+export const dartPackageDirectives = (content: string): Array<[string, string]> =>
+  dartDirectiveUris(content).flatMap((uri) => {
+    const match = /^package:([^/]+)\/(.+)$/.exec(uri);
+    return match?.[1] !== undefined && match[2] !== undefined ? [[match[1], match[2]]] : [];
+  });
 
 export const validateStructure = (appLib = join(REPOSITORY_ROOT, "lib")): string[] => {
   const actualDirectories = new Set(
@@ -179,21 +186,25 @@ export const validateImportBoundaries = (appLib = join(REPOSITORY_ROOT, "lib")):
       .map(
         ([packageName, imported]) => `${relativePath}: application must not import package:${packageName}/${imported}`,
       );
-    const boundaryErrors = [...content.matchAll(/import\s+['"]package:fl_app\/([^'"]+)['"]/g)].flatMap((match) => {
-      const imported = match[1];
+    const boundaryErrors = dartDirectiveUris(content).flatMap((uri) => {
+      const relativeImport = !uri.includes(":") ? resolve(dirname(path), uri) : undefined;
+      const imported = uri.startsWith("package:fl_app/")
+        ? uri.substring("package:fl_app/".length)
+        : relativeImport !== undefined && isWithin(relativeImport, appLib)
+          ? posixRelative(appLib, relativeImport)
+          : undefined;
       if (imported === undefined) return [];
       const importedParts = imported.split("/");
       return [
         ...(parts[0] === "data" && ["app", "application", "bootstrap", "routing", "ui"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: data must not import ${imported}`]
           : []),
-        ...(parts[0] === "domain" && ["app", "application", "bootstrap", "data", "routing", "ui"].includes(importedParts[0] ?? "")
+        ...(parts[0] === "domain" &&
+        ["app", "application", "bootstrap", "data", "routing", "ui"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: domain must not import ${imported}`]
           : []),
         ...(parts[0] === "application" &&
-        ["app", "bootstrap", "config", "data", "l10n", "measurement", "routing", "ui"].includes(
-          importedParts[0] ?? "",
-        )
+        ["app", "bootstrap", "config", "data", "l10n", "measurement", "routing", "ui"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: application must depend on domain, not ${imported}`]
           : []),
         ...(parts[0] === "ui" && importedParts[0] === "data"
@@ -359,7 +370,9 @@ export const validateDesignSystemCatalog = (root = REPOSITORY_ROOT): string[] =>
     );
   }
   if (missingDependencies.length > 0)
-    errors.push(`${DESIGN_SYSTEM}/pubspec.yaml: design-system dependencies are missing ${missingDependencies.join(", ")}`);
+    errors.push(
+      `${DESIGN_SYSTEM}/pubspec.yaml: design-system dependencies are missing ${missingDependencies.join(", ")}`,
+    );
   const unexpectedDevDependencies = sortedDifference(
     new Set(Object.keys(asRecord(pubspec.dev_dependencies))),
     CATALOG_ALLOWED_DEV_DEPENDENCIES,

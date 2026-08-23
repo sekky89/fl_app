@@ -10,16 +10,22 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、OpenAPI生成client／`api_runtime`／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、専用HTTP harness、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、`swagger_parser`生成client／`api_runtime`／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、専用HTTP harness、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
 | 一部実装 | Auth0 adapter（実tenant／SessionController接続前）、Crashlytics transport（正規化境界とNo-op compositionまで。実Firebase adapterは未接続）、Patrol smoke、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
 | 未実装 | Firebase／Store実設定、CI／Fastlane、OTA実装、本番画像認識SDK |
-| 解消済み | Patrol 4.9.0へ更新し、4.7.1のmacOS SPM `PatrolImpl` module解決不具合を上流修正へ置換 |
+| 解消済み | Patrol 4.9.0へ更新し、4.7.1のmacOS SPM `PatrolImpl` module解決不具合を上流修正へ置換。比較で劣勢だったOpenAPI Generator版clientを削除し、`swagger_parser`生成clientに一本化 |
+
+## 2026-08-24 追加検証のスコープ
+
+- offline／outboxは既存実装と回帰testを維持するが、今回のアーキテクチャ変更コストの追加検証からは除外し、新しいパターンやハーネスの追加を凍結する。
+- 既存のoutbox回帰testは`mise run test`の一部として残す。outbox、Drift永続化、offline分類の実装または契約を変更した場合にのみ、関連するfocused verificationを変更中の必須ゲートとする。
+- 恒久方針は`docs/concept.md`を正とし、この凍結は実装の削除や契約の変更を意味しない。
 
 ## 2026-07-20 棚卸結果
 
 ### この区切りで自動検証可能になったもの
 
-- [x] `mise run verify:poc`でanalyze、全package test、Web build、OpenAPI／Codex設定検証を連続実行できる。
+- [x] `mise run verify:poc`でanalyze、全package test、Web build、OpenAPI、architecture／tooling検証を連続実行できる。
 - [x] Login session／Business flow／Page scopeの子pop、flow終了、logout、認証期限切れとdispose回数をwidget testで確認できる。
 - [x] route graphの未知screen、重複、循環、親欠落、到達不能、日英locale欠落と設定エラー画面のretry／logoutを確認できる。
 - [x] formのclient validation、最初のerrorへのscroll／focus、dirty離脱、強制session teardown、二重submit抑止を確認できる。
@@ -185,7 +191,9 @@
 - [x] 棚卸Outbox payload schema 2はoperation typeも`inventory.submission.v2`へ分離する。PoC配布前のschema 1ローカルデータは移行対象外とし、開発端末DBを初期化する。
 - [ ] `BackgroundTransformer`等の代替thresholdを下げる場合、実機計測でisolate起動／転送コストとの差を評価する。
 
-### P2: 認証、ローカルDB、offline outbox
+### P2: 認証、ローカルDB、offline outbox（既存回帰のみ維持）
+
+offline／outboxの追加PoCは凍結中。以下は実装済み契約の記録であり、関連実装を変更したときだけfocused verificationの対象にする。
 
 - [x] Auth0を`data/auth`境界へ閉じ込め、Native／Webで共通のauthentication interfaceを揃える。
 - [x] Auth0 Credentials Managerでsession復元／logoutを行い、tokenを独自保存しないadapterを実装する。
@@ -248,7 +256,7 @@
 ### 自動化して継続実行する検証
 
 - [x] 全packageのformat、analyze、unit／widget／contract test。
-- [x] OpenAPI入力と生成Dart client、Go strict server、l10n生成物の同期をmanifest／生成差分checkで検証する。
+- [x] OpenAPI入力と`swagger_parser`生成Dart client、Go strict server、l10n生成物の同期を生成差分checkで検証する。
 - [x] 日本語／英語ARBのkey、placeholder、metadata、未翻訳、生成差分。
 - [x] Web buildにより`dart:io`やnative-only pluginの共通層への混入を検出する。
 - [x] flavor定義、fnox profile、application ID、bundle ID、表示名、icon、callback scheme材料の静的対応整合性。Auth0 tenant上の完全なcallback URLは外部環境で確認する。
@@ -256,7 +264,7 @@
 - [x] scopeの生成／dispose回数をobserverで検証し、子画面pop、業務root離脱、logout、認証期限切れを網羅する。
 - [x] Formのvalidation、dirty、二重送信、error focus、離脱確認、強制session破棄。
 - [x] Semantics identifierの存在、screen内重複、動的value、loading／error状態。
-- [x] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。
+- [x] outboxのtransaction、再起動復元、自動送信、backoff、retry上限、恒久失敗、競合、成功削除、logout破棄、容量上限。既存testは回帰として維持し、focused verificationは関連変更時に限る。
 - [x] API client／認証／画像認識／Hapticの共通contract testをnative fakeとWeb stubへ適用する。
 - [x] Flutter標準`integration_test`でapp bootstrapと主要smoke flowを実行できる状態を維持する。
 - [ ] Patrolでpermission、Auth0 WebView、background復帰、認証期限切れ、camera／audio割り込みを検証する。

@@ -9,6 +9,7 @@ const _centralPaths = <String>{
   'lib/bootstrap/bootstrap.dart',
   'lib/routing/app_router.dart',
   'mise.toml',
+  'packages/design_system/lib/src/foundations/app_tokens.dart',
   'pubspec.lock',
   'pubspec.yaml',
 };
@@ -50,7 +51,7 @@ final class ChangeImpactAnalyzer {
     final impactedFiles = {...changed, ...downstream};
     final impactedModules = impactedFiles.map(moduleForPath).toSet().toList()..sort();
     final impactedPackages = impactedFiles.map(packageForPath).toSet().toList()..sort();
-    final impactedTests = downstream.where(_isTestFile).toList()..sort();
+    final impactedTests = {...changed.where(_isTestFile), ...downstream.where(_isTestFile)}.toList()..sort();
     final centralTouches = changed.where(isCentralPath).toList()..sort();
 
     return ChangeImpactReport(
@@ -221,6 +222,7 @@ final class ChangeImpactReport {
 
 bool isGeneratedPath(String path) =>
     _generatedSuffixes.any(path.endsWith) ||
+    path.contains('/lib/src/generated/') ||
     path.startsWith('lib/l10n/app_localizations') ||
     path.endsWith('/GeneratedPluginRegistrant.swift') ||
     path.endsWith('/generated_plugin_registrant.cc') ||
@@ -229,14 +231,22 @@ bool isGeneratedPath(String path) =>
 bool isCentralPath(String path) =>
     _centralPaths.contains(path) ||
     path.endsWith('/pubspec.yaml') ||
+    path.startsWith('openapi/') ||
     path.startsWith('lib/l10n/') ||
     path.startsWith('config/');
 
 String packageForPath(String path) {
   final segments = path.split('/');
+  if (segments.length >= 3 && segments[0] == 'test' && segments[1] == 'tools') {
+    return 'tools/${segments[2]}';
+  }
   if (segments.length >= 2 && (segments.first == 'packages' || segments.first == 'apps')) {
     return '${segments[0]}/${segments[1]}';
   }
+  if (segments.length >= 2 && segments.first == 'tools') {
+    return '${segments[0]}/${segments[1]}';
+  }
+  if (segments.first == 'docs') return 'docs';
   return 'fl_app';
 }
 
@@ -277,17 +287,31 @@ List<String> _recommendedTasks({
     tasks.add('mise run test');
   } else {
     for (final package in impactedPackages) {
-      tasks.add(switch (package) {
+      final task = switch (package) {
         'apps/app_widgetbook' => 'mise run test:app-widgetbook',
+        'docs' => null,
         'packages/api_client_swagger_poc' => 'mise run test:api-client:swagger-poc',
         'packages/api_runtime' => 'mise run test:api-runtime',
         'packages/design_system' => 'mise run test:design-system',
         'packages/image_recognition' => 'mise run test:image-recognition',
+        'tools/checks' => 'mise run tools:checks',
+        'tools/dart' => 'mise exec -- flutter test test/tools/dart',
         _ => 'mise run test:business-app',
-      });
+      };
+      if (task != null) tasks.add(task);
     }
   }
   if (changed.any((path) => path.endsWith('.arb'))) tasks.add('mise run l10n:validate');
+  if (changed.any((path) => path.startsWith('openapi/'))) {
+    tasks.addAll(const {
+      'mise run api:validate',
+      'mise run api:client:swagger-poc:generate:check',
+      'mise run test:api-client:swagger-poc',
+      'mise run api:mock:generate:check',
+      'mise run test:mock-api',
+      'mise run test:mock-api-client',
+    });
+  }
   if (changed.any(isGeneratedPath)) {
     tasks.add('mise run generate:dart:check');
   }
