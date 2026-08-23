@@ -1,0 +1,26 @@
+name: api_client_swagger_poc
+description: Disposable swagger_parser, Freezed, Retrofit, and Dio generation PoC.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  dio: ^5.10.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  retrofit: ^4.9.2
+
+dev_dependencies:
+  api_runtime:
+    path: ../api_runtime
+  build_runner: ^2.15.1
+  freezed: ^3.2.5
+  json_serializable: ^6.11.2
+  lints: ^6.1.0
+  retrofit_generator: ^10.2.9
+  swagger_parser: 1.44.1
+  test: ^1.26.0

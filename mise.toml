@@ -135,6 +135,11 @@ description = "Run generated API client contract tests"
 dir = "{{config_root}}/packages/api_client"
 run = "dart test"
 
+[tasks."test:api-client:swagger-poc"]
+description = "Run the disposable swagger_parser API client contract tests"
+dir = "{{config_root}}/packages/api_client_swagger_poc"
+run = "dart test"
+
 [tasks."test:api-runtime"]
 description = "Run handwritten API transport runtime tests"
 dir = "{{config_root}}/packages/api_runtime"
@@ -210,6 +215,15 @@ run = "bun run src/openapi/validate-openapi.ts {{config_root}}"
 [tasks."api:client:generate"]
 description = "Regenerate packages/api_client and its synchronization manifest"
 run = "dart run tools/openapi/generate.dart"
+
+[tasks."api:client:swagger-poc:generate"]
+description = "Regenerate the disposable swagger_parser, Freezed, Retrofit, and Dio PoC client"
+dir = "{{config_root}}/packages/api_client_swagger_poc"
+run = [
+  "dart run swagger_parser",
+  "dart run build_runner build",
+  "dart format lib test",
+]
 
 [tasks."api:client:generate:check"]
 description = "Verify packages/api_client matches its recorded OpenAPI generation"
