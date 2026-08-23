@@ -20,6 +20,31 @@
 - **推論**: 事実から導いた設計・運用上の解釈。将来の変更時間を直接予測する値ではない
 - **制約**: isolated workspaceやmacOS host上のPoCであり、チームのreview待ち、CI queue、実機QA、外部service統合の時間を含まない
 
+## 現在のリポジトリ規模
+
+`main`のrevision `7fab292f`を対象に、`lib`、`test`、`integration_test`、`apps`、`packages`、`tools/dart`以下のDart sourceを物理行数で測定した。空行とcommentを含むため、設計複雑度や実装時間そのものを表す値ではない。生成物はgenerated marker、`.g.dart`／`.freezed.dart`、API client生成directoryで分類した。
+
+| 区分 | Dart files | 物理行数 | 全Dart行に対する比率 |
+| --- | ---: | ---: | ---: |
+| handwritten production | 197 | 20,631 | 30.6% |
+| test／test support | 112 | 11,928 | 17.7% |
+| repository tooling | 9 | 1,626 | 2.4% |
+| generated | 157 | 33,312 | 49.4% |
+| **合計** | **475** | **67,497** | **100%** |
+
+生成物を除く人手保守対象は318 files／34,185行である。testは388個の静的な`test`／`testWidgets`宣言を107 filesに持ち、test行数はhandwritten productionの57.8%に相当する。parameterized testやgroup内展開があるため、実行時case数とは一致しない。
+
+| 所有領域 | handwritten | generated | test |
+| --- | ---: | ---: | ---: |
+| root business app | 150 files／16,001行 | 61 files／23,076行 | 96 files／10,225行 |
+| `apps/widgetbook` | 4／112 | 1／57 | 3／621 |
+| `packages/design_system` | 29／3,819 | 1／317 | 8／395 |
+| `packages/api_client` | 1／1 | 94／9,862 | 1／217 |
+| `packages/api_runtime` | 6／415 | 0／0 | 3／304 |
+| `packages/image_recognition` | 7／283 | 0／0 | 1／166 |
+
+規模判断では67,497行をそのまま保守量とみなさない。特にAPI clientは94 files／9,862行が生成物であり、変更コストは生成行数よりOpenAPI、adapter、fixture、contract testの手書き差分で評価する。現在のpackage数はrootを含め6で、追加package分割やMelos導入を規模だけから正当化する状態ではない。
+
 ## 評価方法
 
 変更パターンを一種類の行数で評価せず、次の観点を組み合わせた。
