@@ -31,6 +31,31 @@ void main() {
     expect(renderer.render(cyclic), '[<List<Object?> cycle>]');
     expect(renderer.render(_ImageRequest(Uint8List(12))), '{image: <omitted>, bytes: 12}');
   });
+
+  test('preserves deeply nested acyclic relation graphs by default', () {
+    Object? relation = 'leaf';
+    for (var depth = 0; depth < 12; depth++) {
+      relation = <Object?, Object?>{'relation': relation};
+    }
+
+    final rendered = const DevelopmentTraceValueRenderer().render(relation);
+
+    expect(rendered, contains('leaf'));
+    expect(rendered, isNot(contains('depth-limit')));
+  });
+
+  test('supports an explicit depth limit when a caller needs one', () {
+    const relation = <Object?, Object?>{
+      'relation': <Object?, Object?>{
+        'relation': <Object?, Object?>{'relation': 'leaf'},
+      },
+    };
+
+    final rendered = const DevelopmentTraceValueRenderer(maxDepth: 2).render(relation);
+
+    expect(rendered, contains('depth-limit'));
+    expect(rendered, isNot(contains('leaf')));
+  });
 }
 
 final class _ImageRequest {

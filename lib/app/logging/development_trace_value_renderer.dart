@@ -7,15 +7,20 @@ final class DevelopmentTraceValueRenderer {
   const DevelopmentTraceValueRenderer({
     this.maxStringLength = 2048,
     this.maxCollectionItems = 50,
-    this.maxDepth = 6,
+    this.maxDepth,
     this.redactor,
   }) : assert(maxStringLength > 0),
        assert(maxCollectionItems > 0),
-       assert(maxDepth > 0);
+       assert(maxDepth == null || maxDepth > 0);
 
   final int maxStringLength;
   final int maxCollectionItems;
-  final int maxDepth;
+
+  /// Optional recursion limit for callers that prefer bounded graph depth.
+  ///
+  /// The default is unlimited so valid, deeply nested relation graphs are not
+  /// truncated. Cyclic collections are still detected independently.
+  final int? maxDepth;
   final DevelopmentTraceValueRedactor? redactor;
 
   String render(Object? value) => _render(_redact(value), depth: 0, ancestors: Set<Object>.identity());
@@ -32,7 +37,10 @@ final class DevelopmentTraceValueRenderer {
     if (value is Duration) return '${value.inMicroseconds}us';
     if (value is TypedData) return '${value.runtimeType}(bytes: ${value.lengthInBytes})';
     if (value is ByteBuffer) return 'ByteBuffer(bytes: ${value.lengthInBytes})';
-    if (depth >= maxDepth) return '<${value.runtimeType} depth-limit>';
+    final depthLimit = maxDepth;
+    if (depthLimit != null && depth >= depthLimit) {
+      return '<${value.runtimeType} depth-limit>';
+    }
     if (value is Map<Object?, Object?>) {
       return _withAncestor(value, ancestors, () => _renderMap(value, depth: depth, ancestors: ancestors));
     }

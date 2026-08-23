@@ -24,8 +24,10 @@ annotationだけでinterceptする機能は提供しない。
 - composition providerは`kDebugMode`のときだけproxyを構築し、profile／releaseでは元のRepository／UseCaseを
   直接返す。bootstrapもdebug以外ではTalker sinkを提供しない。
 - sinkの例外はtrace runtime内で破棄し、観測対象の処理結果と例外を保存する。
-- binary／typed dataは内容を展開せず型名とbyte数だけを記録する。文字列、collection、map、再帰深度は
-  固定上限で打ち切り、業務型固有の省略はrendererへ注入するredactorで安全なsummaryへ変換する。
+- binary／typed dataは内容を展開せず型名とbyte数だけを記録する。文字列、collection、mapは固定上限で
+  打ち切る。循環参照は常に検出して停止するが、Hasura relation等の正規な深いgraphを欠落させないため
+  再帰深度は既定で制限せず、必要な呼び出し元だけ明示的に上限を構成する。業務型固有の省略はrendererへ
+  注入するredactorで安全なsummaryへ変換する。
 - Repository interfaceはdomainが所有し、data実装は生成API DTO／Storage rowをdomain契約modelへ変換する。
   trace proxyも同じinterfaceを実装するだけで、data実装または生成DTOをdomainへ公開しない。
 
