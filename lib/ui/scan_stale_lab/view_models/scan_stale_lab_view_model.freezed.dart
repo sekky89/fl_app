@@ -337,7 +337,7 @@ $Res call({
 });
 
 
-
+$SerialReferenceCopyWith<$Res> get reference;
 
 }
 /// @nodoc
@@ -357,7 +357,16 @@ as SerialReference,
   ));
 }
 
-
+/// Create a copy of ScanStaleLabState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SerialReferenceCopyWith<$Res> get reference {
+  
+  return $SerialReferenceCopyWith<$Res>(_self.reference, (value) {
+    return _then(_self.copyWith(reference: value));
+  });
+}
 }
 
 /// @nodoc
@@ -404,7 +413,7 @@ $Res call({
 });
 
 
-
+$SerialReferenceCopyWith<$Res> get reference;
 
 }
 /// @nodoc
@@ -425,7 +434,16 @@ as DateTime,
   ));
 }
 
-
+/// Create a copy of ScanStaleLabState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SerialReferenceCopyWith<$Res> get reference {
+  
+  return $SerialReferenceCopyWith<$Res>(_self.reference, (value) {
+    return _then(_self.copyWith(reference: value));
+  });
+}
 }
 
 /// @nodoc

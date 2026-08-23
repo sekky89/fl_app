@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('loads through a plain Dart repository dependency', () async {
     final snapshot = SerialReferenceSnapshot(
-      references: const [],
+      references: const {},
       freshness: ReferenceSnapshotFreshness.stale,
       capturedAt: DateTime.utc(2026, 1, 1),
       version: 'test-v1',

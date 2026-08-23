@@ -9,7 +9,7 @@ void main() {
 
   test('returns a stale match when stale repository data contains the serial', () {
     final snapshot = SerialReferenceSnapshot(
-      references: const [reference],
+      references: const {knownSerial: reference},
       freshness: ReferenceSnapshotFreshness.stale,
       capturedAt: capturedAt,
       version: 'v1',
@@ -24,7 +24,7 @@ void main() {
 
   test('requires refresh instead of rejecting against incomplete stale data', () {
     final snapshot = SerialReferenceSnapshot(
-      references: const [reference],
+      references: const {knownSerial: reference},
       freshness: ReferenceSnapshotFreshness.stale,
       capturedAt: capturedAt,
       version: 'v1',
@@ -38,7 +38,7 @@ void main() {
 
   test('accepts known and rejects unknown serials against fresh data', () {
     final snapshot = SerialReferenceSnapshot(
-      references: const [reference],
+      references: const {knownSerial: reference},
       freshness: ReferenceSnapshotFreshness.fresh,
       capturedAt: capturedAt,
       version: 'v2',
@@ -46,5 +46,23 @@ void main() {
 
     expect(ScannedSerialPolicy.evaluate(serial: knownSerial, snapshot: snapshot), isA<SerialScanAccepted>());
     expect(ScannedSerialPolicy.evaluate(serial: unknownSerial, snapshot: snapshot), isA<SerialScanRejected>());
+  });
+
+  test('repository snapshot owns an immutable reference map', () {
+    final source = <SerialNumber, SerialReference>{knownSerial: reference};
+    final snapshot = SerialReferenceSnapshot(
+      references: source,
+      freshness: ReferenceSnapshotFreshness.fresh,
+      capturedAt: capturedAt,
+      version: 'v1',
+    );
+
+    source[unknownSerial] = const SerialReference(serial: unknownSerial, displayName: 'Other');
+
+    expect(snapshot.references, {knownSerial: reference});
+    expect(
+      () => snapshot.references[unknownSerial] = const SerialReference(serial: unknownSerial, displayName: 'Other'),
+      throwsUnsupportedError,
+    );
   });
 }

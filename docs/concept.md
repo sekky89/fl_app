@@ -460,7 +460,8 @@ Native Launch Screen（flutter_native_splash）
 - generator packageを依存へ置くだけでは導入済みとみなさない。生成annotation、`part`、生成物、生成コマンド、生成差分検査を一組として維持し、構造検査で手書きProvider／ViewModel provider／ViewModel Stateと固定ルートの生成漏れを拒否する。
 - recordはprivate／localな一時結果と分解代入に限定する。公開API、ViewModel State、domain value、永続化／serialization、field追加が見込まれる契約には命名済みimmutable型を使用する。
 - 異なるvariantが異なるdataまたはbehaviorを持つ有限状態にはsealed型とexhaustive switch、dataを伴わない単純な閉じた選択肢にはenumを使用する。
-- FreezedはDTO、Application／Query Model、ViewModel Stateに適用する。強い不変条件を持つDomain Entityでは、公開`copyWith`等から不正状態を作れないかを確認し、機械的に採用しない。OpenAPI生成model等、別generatorがsource of truthを所有する型をFreezedへ置換しない。
+- FreezedはDTO、Application／Query Model、ViewModel State、およびRepository契約のpure data carrierに適用する。Repositoryのrequest／result／snapshot／itemのようにimmutableな値を受け渡すだけの型はFreezedを標準とし、生成API DTO／Storage rowとは別型のままdata adapterで明示変換する。強い不変条件や状態遷移を所有するDomain Entity／Value Object、mutable lifecycleを持つresource、exception／error境界には機械的に採用しない。公開`copyWith`から不正状態を作れないかを確認し、OpenAPI生成model等、別generatorがsource of truthを所有する型をFreezedへ置換しない。
+- Freezedのcollection viewだけをdefensive copyとみなさない。Repository snapshot等が呼び出し元のmutable collectionから独立する必要がある場合は、public factoryまたは境界処理で`List.unmodifiable`／`Map.unmodifiable`へコピーしてから生成constructorへ渡し、その不変性をtestする。
 - constは不変Widget、token、fixtureの再生成抑制、code generationはState、provider、route、serializationの構造契約とboilerplate削減を担う。行数削減をruntime性能改善とみなさず、性能判断は計測する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
 - Flutter appは`swagger_parser`がFreezed／Retrofit向けに生成する`api_client_swagger_poc`を利用する。OpenAPI Generator版`api_client`は比較、生成互換性検証、rollback候補としてworkspaceに保持し、app runtimeからは依存しない。

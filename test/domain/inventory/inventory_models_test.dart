@@ -42,4 +42,20 @@ void main() {
     expect(request.lines, hasLength(1));
     expect(() => request.lines.add(source.last), throwsUnsupportedError);
   });
+
+  test('repository data carriers use value equality and copyWith', () {
+    expect(
+      product,
+      const InventoryProduct(
+        id: 'product',
+        version: 'v1',
+        code: 'code',
+        name: 'Product',
+        expectedQuantity: 2,
+        unit: 'piece',
+      ),
+    );
+    expect(product.copyWith(expectedQuantity: 3).expectedQuantity, 3);
+    expect(product.copyWith(expectedQuantity: 3).expectedVersion, 'v1');
+  });
 }

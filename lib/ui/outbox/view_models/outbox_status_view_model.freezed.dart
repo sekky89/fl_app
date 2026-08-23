@@ -50,7 +50,7 @@ $Res call({
 });
 
 
-
+$OutboxQueueStatusCopyWith<$Res>? get status;
 
 }
 /// @nodoc
@@ -73,7 +73,19 @@ as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast
 as OutboxStatusLoadFailure?,
   ));
 }
+/// Create a copy of OutboxStatusViewState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OutboxQueueStatusCopyWith<$Res>? get status {
+    if (_self.status == null) {
+    return null;
+  }
 
+  return $OutboxQueueStatusCopyWith<$Res>(_self.status!, (value) {
+    return _then(_self.copyWith(status: value));
+  });
+}
 }
 
 
@@ -260,7 +272,7 @@ $Res call({
 });
 
 
-
+@override $OutboxQueueStatusCopyWith<$Res>? get status;
 
 }
 /// @nodoc
@@ -284,7 +296,19 @@ as OutboxStatusLoadFailure?,
   ));
 }
 
+/// Create a copy of OutboxStatusViewState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OutboxQueueStatusCopyWith<$Res>? get status {
+    if (_self.status == null) {
+    return null;
+  }
 
+  return $OutboxQueueStatusCopyWith<$Res>(_self.status!, (value) {
+    return _then(_self.copyWith(status: value));
+  });
+}
 }
 
 // dart format on

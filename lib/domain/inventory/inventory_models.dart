@@ -1,75 +1,78 @@
-import 'dart:collection';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-final class InventoryShelf {
-  const InventoryShelf({required this.id, required this.version, required this.name, required this.locationCount});
+part 'inventory_models.freezed.dart';
 
-  final String id;
-  final String version;
+@freezed
+abstract class InventoryShelf with _$InventoryShelf {
+  const InventoryShelf._();
+
+  const factory InventoryShelf({
+    required String id,
+    required String version,
+    required String name,
+    required int locationCount,
+  }) = _InventoryShelf;
+
   String get expectedVersion => version;
-  final String name;
-  final int locationCount;
 }
 
-final class InventoryProduct {
-  const InventoryProduct({
-    required this.id,
-    required this.version,
-    required this.code,
-    required this.name,
-    required this.expectedQuantity,
-    required this.unit,
-  });
+@freezed
+abstract class InventoryProduct with _$InventoryProduct {
+  const InventoryProduct._();
 
-  final String id;
-  final String version;
+  const factory InventoryProduct({
+    required String id,
+    required String version,
+    required String code,
+    required String name,
+    required int expectedQuantity,
+    required String unit,
+  }) = _InventoryProduct;
+
   String get expectedVersion => version;
-  final String code;
-  final String name;
-  final int expectedQuantity;
-  final String unit;
 }
 
-final class InventoryScanResult {
-  const InventoryScanResult({required this.eventId, required this.productCode});
-
-  final String eventId;
-  final String productCode;
+@freezed
+abstract class InventoryScanResult with _$InventoryScanResult {
+  const factory InventoryScanResult({required String eventId, required String productCode}) = _InventoryScanResult;
 }
 
-final class InventoryCountLine {
-  const InventoryCountLine({required this.product, this.countedQuantity});
+@freezed
+abstract class InventoryCountLine with _$InventoryCountLine {
+  const InventoryCountLine._();
 
-  final InventoryProduct product;
-  final int? countedQuantity;
+  const factory InventoryCountLine({required InventoryProduct product, int? countedQuantity}) = _InventoryCountLine;
 
   InventoryCountLine withCountedQuantity(int? countedQuantity) =>
       InventoryCountLine(product: product, countedQuantity: countedQuantity);
 }
 
-final class InventorySubmissionLine {
-  const InventorySubmissionLine({required this.productId, required this.expectedVersion, required this.quantity});
-
-  final String productId;
-  final String expectedVersion;
-  final int quantity;
+@freezed
+abstract class InventorySubmissionLine with _$InventorySubmissionLine {
+  const factory InventorySubmissionLine({
+    required String productId,
+    required String expectedVersion,
+    required int quantity,
+  }) = _InventorySubmissionLine;
 }
 
-final class InventorySubmissionRequest {
-  InventorySubmissionRequest({
-    required this.operationId,
-    required this.shelfId,
-    required List<InventorySubmissionLine> lines,
-  }) : lines = UnmodifiableListView(List.of(lines));
+@freezed
+abstract class InventorySubmissionRequest with _$InventorySubmissionRequest {
+  InventorySubmissionRequest._({required List<InventorySubmissionLine> lines}) : lines = List.unmodifiable(lines);
 
-  final String operationId;
-  final String shelfId;
+  factory InventorySubmissionRequest({
+    required String operationId,
+    required String shelfId,
+    required List<InventorySubmissionLine> lines,
+  }) = _InventorySubmissionRequest;
+
+  @override
   final List<InventorySubmissionLine> lines;
 }
 
-final class InventorySubmissionReceipt {
-  const InventorySubmissionReceipt({required this.submissionId});
-
-  final String submissionId;
+@freezed
+abstract class InventorySubmissionReceipt with _$InventorySubmissionReceipt {
+  const factory InventorySubmissionReceipt({required String submissionId}) = _InventorySubmissionReceipt;
 }
 
 enum InventoryValidationIssue { shelfNotSelected, noProducts, quantityRequired, quantityNegative }

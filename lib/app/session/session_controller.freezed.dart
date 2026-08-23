@@ -50,7 +50,7 @@ $Res call({
 });
 
 
-
+$SessionConfigurationCopyWith<$Res>? get configuration;
 
 }
 /// @nodoc
@@ -72,7 +72,19 @@ as SessionConfiguration,issues: null == issues ? _self.issues : issues // ignore
 as List<ConfigurationIssue>,
   ));
 }
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<$Res>? get configuration {
+    if (_self.configuration == null) {
+    return null;
+  }
 
+  return $SessionConfigurationCopyWith<$Res>(_self.configuration!, (value) {
+    return _then(_self.copyWith(configuration: value));
+  });
+}
 }
 
 
@@ -276,7 +288,7 @@ $Res call({
 });
 
 
-
+@override $SessionConfigurationCopyWith<$Res>? get configuration;
 
 }
 /// @nodoc
@@ -299,7 +311,19 @@ as List<ConfigurationIssue>,
   ));
 }
 
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<$Res>? get configuration {
+    if (_self.configuration == null) {
+    return null;
+  }
 
+  return $SessionConfigurationCopyWith<$Res>(_self.configuration!, (value) {
+    return _then(_self.copyWith(configuration: value));
+  });
+}
 }
 
 /// @nodoc
@@ -354,7 +378,7 @@ $Res call({
 });
 
 
-
+@override $SessionConfigurationCopyWith<$Res>? get configuration;
 
 }
 /// @nodoc
@@ -377,7 +401,19 @@ as List<ConfigurationIssue>,
   ));
 }
 
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<$Res>? get configuration {
+    if (_self.configuration == null) {
+    return null;
+  }
 
+  return $SessionConfigurationCopyWith<$Res>(_self.configuration!, (value) {
+    return _then(_self.copyWith(configuration: value));
+  });
+}
 }
 
 /// @nodoc
@@ -432,7 +468,7 @@ $Res call({
 });
 
 
-
+@override $SessionConfigurationCopyWith<$Res>? get configuration;
 
 }
 /// @nodoc
@@ -455,7 +491,19 @@ as List<ConfigurationIssue>,
   ));
 }
 
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<$Res>? get configuration {
+    if (_self.configuration == null) {
+    return null;
+  }
 
+  return $SessionConfigurationCopyWith<$Res>(_self.configuration!, (value) {
+    return _then(_self.copyWith(configuration: value));
+  });
+}
 }
 
 /// @nodoc
@@ -510,7 +558,7 @@ $Res call({
 });
 
 
-
+@override $SessionConfigurationCopyWith<$Res> get configuration;
 
 }
 /// @nodoc
@@ -533,7 +581,16 @@ as List<ConfigurationIssue>,
   ));
 }
 
-
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<$Res> get configuration {
+  
+  return $SessionConfigurationCopyWith<$Res>(_self.configuration, (value) {
+    return _then(_self.copyWith(configuration: value));
+  });
+}
 }
 
 /// @nodoc
@@ -588,7 +645,7 @@ $Res call({
 });
 
 
-
+@override $SessionConfigurationCopyWith<$Res>? get configuration;
 
 }
 /// @nodoc
@@ -611,7 +668,19 @@ as SessionConfiguration?,
   ));
 }
 
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SessionConfigurationCopyWith<$Res>? get configuration {
+    if (_self.configuration == null) {
+    return null;
+  }
 
+  return $SessionConfigurationCopyWith<$Res>(_self.configuration!, (value) {
+    return _then(_self.copyWith(configuration: value));
+  });
+}
 }
 
 // dart format on

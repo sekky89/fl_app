@@ -1,6 +1,8 @@
 import 'package:fl_app/domain/observability/development_trace.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'outbox_status_repository.freezed.dart';
 part 'outbox_status_repository.g.dart';
 
 enum OutboxFailureKind {
@@ -16,40 +18,28 @@ enum OutboxFailureKind {
   unknown,
 }
 
-final class OutboxQueueStatus {
-  const OutboxQueueStatus({
-    required this.pendingCount,
-    required this.failedCount,
-    required this.isSynchronizing,
-    this.lastCompletedAt,
-  });
-
-  final int pendingCount;
-  final int failedCount;
-  final bool isSynchronizing;
-  final DateTime? lastCompletedAt;
+@freezed
+abstract class OutboxQueueStatus with _$OutboxQueueStatus {
+  const factory OutboxQueueStatus({
+    required int pendingCount,
+    required int failedCount,
+    required bool isSynchronizing,
+    DateTime? lastCompletedAt,
+  }) = _OutboxQueueStatus;
 }
 
-final class FailedOutboxOperation {
-  const FailedOutboxOperation({
-    required this.operationId,
-    required this.type,
-    required this.attempts,
-    required this.createdAt,
-    required this.classification,
-    required this.failureKind,
-    required this.canRetry,
-    this.failureCode,
-  });
-
-  final String operationId;
-  final String type;
-  final int attempts;
-  final DateTime createdAt;
-  final OutboxFailureClassification classification;
-  final OutboxFailureKind failureKind;
-  final bool canRetry;
-  final String? failureCode;
+@freezed
+abstract class FailedOutboxOperation with _$FailedOutboxOperation {
+  const factory FailedOutboxOperation({
+    required String operationId,
+    required String type,
+    required int attempts,
+    required DateTime createdAt,
+    required OutboxFailureClassification classification,
+    required OutboxFailureKind failureKind,
+    required bool canRetry,
+    String? failureCode,
+  }) = _FailedOutboxOperation;
 }
 
 /// Observable, user-scoped queue state consumed by synchronization UI.

@@ -1,7 +1,7 @@
-import 'dart:collection';
-
 import 'package:fl_app/domain/observability/development_trace.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'serial_scan.freezed.dart';
 part 'serial_scan.g.dart';
 
 extension type const SerialNumber(String value) {
@@ -16,26 +16,26 @@ extension type const SerialNumber(String value) {
 
 enum ReferenceSnapshotFreshness { fresh, stale }
 
-final class SerialReference {
-  const SerialReference({required this.serial, required this.displayName});
-
-  final SerialNumber serial;
-  final String displayName;
+@freezed
+abstract class SerialReference with _$SerialReference {
+  const factory SerialReference({required SerialNumber serial, required String displayName}) = _SerialReference;
 }
 
 /// An immutable repository snapshot used for one business decision.
-final class SerialReferenceSnapshot {
-  SerialReferenceSnapshot({
-    required Iterable<SerialReference> references,
-    required this.freshness,
-    required this.capturedAt,
-    required this.version,
-  }) : references = UnmodifiableMapView({for (final reference in references) reference.serial: reference});
+@freezed
+abstract class SerialReferenceSnapshot with _$SerialReferenceSnapshot {
+  SerialReferenceSnapshot._({required Map<SerialNumber, SerialReference> references})
+    : references = Map.unmodifiable(references);
 
+  factory SerialReferenceSnapshot({
+    required Map<SerialNumber, SerialReference> references,
+    required ReferenceSnapshotFreshness freshness,
+    required DateTime capturedAt,
+    required String version,
+  }) = _SerialReferenceSnapshot;
+
+  @override
   final Map<SerialNumber, SerialReference> references;
-  final ReferenceSnapshotFreshness freshness;
-  final DateTime capturedAt;
-  final String version;
 
   SerialReference? find(SerialNumber serial) => references[serial];
 }

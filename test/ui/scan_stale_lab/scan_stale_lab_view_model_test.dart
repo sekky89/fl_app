@@ -9,24 +9,20 @@ void main() {
     final capturedAt = DateTime.utc(2026, 1, 1);
     final repository = _StubRepository(
       SerialReferenceSnapshot(
-        references: const [
-          SerialReference(serial: SerialNumber('SERIAL-001'), displayName: 'Fixture item'),
-        ],
+        references: const {
+          SerialNumber('SERIAL-001'): SerialReference(serial: SerialNumber('SERIAL-001'), displayName: 'Fixture item'),
+        },
         freshness: ReferenceSnapshotFreshness.stale,
         capturedAt: capturedAt,
         version: 'v1',
       ),
     );
-    final container = ProviderContainer(
-      overrides: [serialReferenceRepositoryProvider.overrideWithValue(repository)],
-    );
+    final container = ProviderContainer(overrides: [serialReferenceRepositoryProvider.overrideWithValue(repository)]);
     addTearDown(container.dispose);
     final subscription = container.listen(scanStaleLabViewModelProvider, (_, _) {});
     addTearDown(subscription.close);
 
-    await container
-        .read(scanStaleLabViewModelProvider.notifier)
-        .onSerialScanned(const SerialNumber('SERIAL-001'));
+    await container.read(scanStaleLabViewModelProvider.notifier).onSerialScanned(const SerialNumber('SERIAL-001'));
 
     final state = container.read(scanStaleLabViewModelProvider);
     expect(state, isA<ScanStaleLabStaleMatch>());
@@ -34,9 +30,7 @@ void main() {
     expect(repository.readCount, 1);
 
     container.read(scanStaleLabViewModelProvider.notifier).reset();
-    await container
-        .read(scanStaleLabViewModelProvider.notifier)
-        .onSerialScanned(const SerialNumber('SERIAL-999'));
+    await container.read(scanStaleLabViewModelProvider.notifier).onSerialScanned(const SerialNumber('SERIAL-999'));
 
     expect(container.read(scanStaleLabViewModelProvider), isA<ScanStaleLabRefreshRequired>());
     expect(repository.readCount, 1);

@@ -319,7 +319,7 @@ $Res call({
 });
 
 
-
+$InventoryShelfCopyWith<$Res>? get selectedShelf;$InventorySubmissionReceiptCopyWith<$Res>? get receipt;
 
 }
 /// @nodoc
@@ -351,7 +351,31 @@ as String?,submissionNavigationIntent: freezed == submissionNavigationIntent ? _
 as NavigationIntent?,
   ));
 }
+/// Create a copy of InventoryState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InventoryShelfCopyWith<$Res>? get selectedShelf {
+    if (_self.selectedShelf == null) {
+    return null;
+  }
 
+  return $InventoryShelfCopyWith<$Res>(_self.selectedShelf!, (value) {
+    return _then(_self.copyWith(selectedShelf: value));
+  });
+}/// Create a copy of InventoryState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InventorySubmissionReceiptCopyWith<$Res>? get receipt {
+    if (_self.receipt == null) {
+    return null;
+  }
+
+  return $InventorySubmissionReceiptCopyWith<$Res>(_self.receipt!, (value) {
+    return _then(_self.copyWith(receipt: value));
+  });
+}
 }
 
 
@@ -583,7 +607,7 @@ $Res call({
 });
 
 
-
+@override $InventoryShelfCopyWith<$Res>? get selectedShelf;@override $InventorySubmissionReceiptCopyWith<$Res>? get receipt;
 
 }
 /// @nodoc
@@ -616,7 +640,31 @@ as NavigationIntent?,
   ));
 }
 
+/// Create a copy of InventoryState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InventoryShelfCopyWith<$Res>? get selectedShelf {
+    if (_self.selectedShelf == null) {
+    return null;
+  }
 
+  return $InventoryShelfCopyWith<$Res>(_self.selectedShelf!, (value) {
+    return _then(_self.copyWith(selectedShelf: value));
+  });
+}/// Create a copy of InventoryState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InventorySubmissionReceiptCopyWith<$Res>? get receipt {
+    if (_self.receipt == null) {
+    return null;
+  }
+
+  return $InventorySubmissionReceiptCopyWith<$Res>(_self.receipt!, (value) {
+    return _then(_self.copyWith(receipt: value));
+  });
+}
 }
 
 // dart format on

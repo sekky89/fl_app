@@ -242,7 +242,7 @@ $Res call({
 });
 
 
-
+$InventoryScanResultCopyWith<$Res> get scanResult;
 
 }
 /// @nodoc
@@ -261,7 +261,16 @@ null == scanResult ? _self.scanResult : scanResult // ignore: cast_nullable_to_n
 as InventoryScanResult,
   ));
 }
-
+/// Create a copy of InventoryRecognitionAcceptedState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InventoryScanResultCopyWith<$Res> get scanResult {
+  
+  return $InventoryScanResultCopyWith<$Res>(_self.scanResult, (value) {
+    return _then(_self.copyWith(scanResult: value));
+  });
+}
 }
 
 
@@ -438,7 +447,7 @@ $Res call({
 });
 
 
-
+@override $InventoryScanResultCopyWith<$Res> get scanResult;
 
 }
 /// @nodoc
@@ -458,7 +467,16 @@ as InventoryScanResult,
   ));
 }
 
-
+/// Create a copy of InventoryRecognitionAcceptedState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InventoryScanResultCopyWith<$Res> get scanResult {
+  
+  return $InventoryScanResultCopyWith<$Res>(_self.scanResult, (value) {
+    return _then(_self.copyWith(scanResult: value));
+  });
+}
 }
 
 /// @nodoc
