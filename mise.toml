@@ -7,6 +7,9 @@ jujutsu = "0.43.0"
 lefthook = "2.1.9"
 ruby = "4"
 bun = "1.3.14"
+python = "3.14.7"
+uv = "0.12.5"
+"pipx:semgrep" = "1.173.0"
 
 [settings.ruby]
 compile = false
@@ -193,6 +196,7 @@ run = [
   "mise run generate:dart:check",
   "mise run l10n:validate",
   "mise run flavor:validate",
+  "mise run architecture:semgrep",
   "mise run architecture:validate",
   "mise run codex:validate",
   "mise run tools:checks",
@@ -202,6 +206,16 @@ run = [
 description = "Validate agreed application directories, workspace membership, UI primitives, and import boundaries"
 dir = "{{config_root}}/tools/checks"
 run = ["bun test test/quality/validate-architecture.test.ts", "bun run src/quality/validate-architecture.ts"]
+
+[tasks."architecture:semgrep"]
+description = "Validate Dart architecture guardrails with Semgrep"
+dir = "{{config_root}}"
+run = ["semgrep test tools/semgrep/rules", "semgrep scan --config tools/semgrep/rules --error --metrics=off lib"]
+
+[tasks."architecture:semgrep:test"]
+description = "Run Semgrep rule tests"
+dir = "{{config_root}}"
+run = "semgrep test tools/semgrep/rules"
 
 [tasks."codex:validate"]
 description = "Validate repository Codex skills and configuration"

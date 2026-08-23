@@ -1,36 +1,13 @@
 import 'package:fl_app/domain/scan_sample/serial_scan.dart';
 
-/// Data-source boundary that owns cached state independently of a Repository.
-abstract interface class SerialReferenceCache {
-  Future<SerialReferenceSnapshot?> read();
-
-  Future<void> write(SerialReferenceSnapshot snapshot);
-}
-
-/// Login-session or app-scoped memory cache for the license-free sample.
-/// A stale-heavy production app can replace this with a Drift-backed store.
-final class InMemorySerialReferenceCache implements SerialReferenceCache {
-  InMemorySerialReferenceCache([SerialReferenceSnapshot? initialSnapshot]) : _snapshot = initialSnapshot;
-
-  SerialReferenceSnapshot? _snapshot;
+/// Stateless fixture boundary. Runtime stale state is owned by the ViewModel.
+final class FixtureSerialReferenceRepository implements SerialReferenceRepository {
+  const FixtureSerialReferenceRepository();
 
   @override
-  Future<SerialReferenceSnapshot?> read() async => _snapshot;
-
-  @override
-  Future<void> write(SerialReferenceSnapshot snapshot) async {
-    _snapshot = snapshot;
-  }
-}
-
-/// Stateless façade: cache ownership and mutation remain in the data source.
-final class CachedSerialReferenceRepository implements SerialReferenceRepository {
-  const CachedSerialReferenceRepository(this._cache);
-
-  final SerialReferenceCache _cache;
-
-  @override
-  Future<SerialReferenceSnapshot?> readSnapshot() => _cache.read();
+  Future<SerialReferenceSnapshot> readSnapshot() async => fixtureSerialReferenceSnapshot(
+    capturedAt: DateTime.utc(2026, 1, 1),
+  );
 }
 
 SerialReferenceSnapshot fixtureSerialReferenceSnapshot({

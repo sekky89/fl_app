@@ -1,0 +1,20 @@
+rules:
+  - id: no-direct-repository-provider-read-from-view
+    languages: [dart]
+    severity: ERROR
+    message: Views must invoke a ViewModel action or observe ViewModel state instead of reading a Repository provider directly.
+    paths:
+      include:
+        - "**/ui/**"
+      exclude:
+        - "**/view_models/**"
+        - "**/*.g.dart"
+        - "**/*.freezed.dart"
+    patterns:
+      - pattern-either:
+          - pattern: $REF.read($PROVIDER)
+          - pattern: $REF.watch($PROVIDER)
+          - pattern: $REF.listen($PROVIDER, ...)
+      - metavariable-regex:
+          metavariable: $PROVIDER
+          regex: ".*RepositoryProvider(?:\\..*)?"

@@ -14,21 +14,20 @@ sealed class ScanStaleLabState with _$ScanStaleLabState {
 
   const factory ScanStaleLabState.accepted(SerialReference reference) = ScanStaleLabAccepted;
 
-  const factory ScanStaleLabState.staleMatch({
-    required SerialReference reference,
-    required DateTime cachedAt,
-  }) = ScanStaleLabStaleMatch;
+  const factory ScanStaleLabState.staleMatch({required SerialReference reference, required DateTime cachedAt}) =
+      ScanStaleLabStaleMatch;
 
-  const factory ScanStaleLabState.refreshRequired({
-    required SerialNumber serial,
-    DateTime? cachedAt,
-  }) = ScanStaleLabRefreshRequired;
+  const factory ScanStaleLabState.refreshRequired({required SerialNumber serial, DateTime? cachedAt}) =
+      ScanStaleLabRefreshRequired;
 
   const factory ScanStaleLabState.rejected(SerialNumber serial) = ScanStaleLabRejected;
 }
 
 @riverpod
 final class ScanStaleLabViewModel extends _$ScanStaleLabViewModel {
+  SerialReferenceSnapshot? _snapshot;
+  bool _snapshotLoaded = false;
+
   @override
   ScanStaleLabState build() => const ScanStaleLabState.ready();
 
@@ -36,19 +35,33 @@ final class ScanStaleLabViewModel extends _$ScanStaleLabViewModel {
     if (state is ScanStaleLabEvaluating) return;
 
     state = ScanStaleLabState.evaluating(serial);
-    final snapshot = await ref.read(serialReferenceRepositoryProvider).readSnapshot();
+    final snapshot = await _loadSnapshotOnce();
     if (!ref.mounted) return;
     final outcome = ScannedSerialPolicy.evaluate(serial: serial, snapshot: snapshot);
 
     state = switch (outcome) {
       SerialScanAccepted(:final reference) => ScanStaleLabState.accepted(reference),
-      SerialScanMatchedStaleData(:final reference, :final capturedAt) =>
-        ScanStaleLabState.staleMatch(reference: reference, cachedAt: capturedAt),
-      SerialScanRefreshRequired(:final serial, :final cachedAt) =>
-        ScanStaleLabState.refreshRequired(serial: serial, cachedAt: cachedAt),
+      SerialScanMatchedStaleData(:final reference, :final capturedAt) => ScanStaleLabState.staleMatch(
+        reference: reference,
+        cachedAt: capturedAt,
+      ),
+      SerialScanRefreshRequired(:final serial, :final cachedAt) => ScanStaleLabState.refreshRequired(
+        serial: serial,
+        cachedAt: cachedAt,
+      ),
       SerialScanRejected(:final serial) => ScanStaleLabState.rejected(serial),
     };
   }
 
   void reset() => state = const ScanStaleLabState.ready();
+
+  Future<SerialReferenceSnapshot?> _loadSnapshotOnce() async {
+    if (_snapshotLoaded) return _snapshot;
+
+    final snapshot = await ref.read(loadSerialReferenceSnapshotUseCaseProvider).execute();
+    if (!ref.mounted) return snapshot;
+    _snapshot = snapshot;
+    _snapshotLoaded = true;
+    return snapshot;
+  }
 }

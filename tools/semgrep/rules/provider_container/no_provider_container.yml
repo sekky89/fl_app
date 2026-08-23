@@ -1,0 +1,13 @@
+rules:
+  - id: no-provider-container-in-production
+    languages: [dart]
+    severity: ERROR
+    message: Do not create a second Riverpod state graph in production code. ProviderScope owns the application container.
+    paths:
+      include:
+        - "**/lib/**"
+      exclude:
+        - "**/bootstrap/**"
+        - "**/*.g.dart"
+        - "**/*.freezed.dart"
+    pattern: ProviderContainer(...)

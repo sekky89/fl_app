@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('maps the stateless policy result to one finite UI phase', () async {
+  test('loads stale data once into the ViewModel and reuses it for scan actions', () async {
     final capturedAt = DateTime.utc(2026, 1, 1);
     final repository = _StubRepository(
       SerialReferenceSnapshot(
@@ -31,6 +31,14 @@ void main() {
     final state = container.read(scanStaleLabViewModelProvider);
     expect(state, isA<ScanStaleLabStaleMatch>());
     expect((state as ScanStaleLabStaleMatch).cachedAt, capturedAt);
+    expect(repository.readCount, 1);
+
+    container.read(scanStaleLabViewModelProvider.notifier).reset();
+    await container
+        .read(scanStaleLabViewModelProvider.notifier)
+        .onSerialScanned(const SerialNumber('SERIAL-999'));
+
+    expect(container.read(scanStaleLabViewModelProvider), isA<ScanStaleLabRefreshRequired>());
     expect(repository.readCount, 1);
   });
 }

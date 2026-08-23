@@ -21,6 +21,7 @@ mise run verify:poc
 | `mise run test:mock-api-client` | strict mock serverと生成Dart clientによる5,000件の実通信・decode計測 |
 | `mise run build:web` | native-only importの漏出防止とWeb stub/no-opのbuild成立 |
 | `mise run api:validate` | OpenAPI文書の構造妥当性 |
+| `mise run architecture:semgrep` | Riverpodのmodel層混入、productionでの独自`ProviderContainer`、ViewからのRepository provider直接参照をrule test付きで拒否 |
 | `mise run codex:validate` | repository固有agent、rule、skillの整合性 |
 
 `verify:poc`はdevice、署名、Store credentialを要求しないためmacOS／Linux／Windowsの共通gateとして扱う。

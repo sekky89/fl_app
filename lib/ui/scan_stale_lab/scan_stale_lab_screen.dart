@@ -77,7 +77,7 @@ final class FixtureSerialScanner extends StatelessWidget {
 
 String _feedbackFor(ScanStaleLabState state) => switch (state) {
   ScanStaleLabReady() => 'Ready',
-  ScanStaleLabEvaluating() => 'Evaluating scan with repository data…',
+  ScanStaleLabEvaluating() => 'Evaluating scan with ViewModel-owned stale data…',
   ScanStaleLabAccepted(:final reference) => 'Accepted: ${reference.displayName}',
   ScanStaleLabStaleMatch(:final reference, :final cachedAt) =>
     'Matched stale data: ${reference.displayName} (cached at $cachedAt)',

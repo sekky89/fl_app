@@ -37,7 +37,7 @@ final class ScanStaleLabViewModelProvider extends $NotifierProvider<ScanStaleLab
   }
 }
 
-String _$scanStaleLabViewModelHash() => r'65bd0f656d46f246c6d87255332bf98bca14aa70';
+String _$scanStaleLabViewModelHash() => r'c0d12cb9e73823d564ed5605dbea9bdbb64c82eb';
 
 abstract class _$ScanStaleLabViewModel extends $Notifier<ScanStaleLabState> {
   ScanStaleLabState build();

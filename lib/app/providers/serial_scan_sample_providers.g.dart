@@ -9,43 +9,6 @@ part of 'serial_scan_sample_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(serialReferenceCache)
-final serialReferenceCacheProvider = SerialReferenceCacheProvider._();
-
-final class SerialReferenceCacheProvider
-    extends $FunctionalProvider<SerialReferenceCache, SerialReferenceCache, SerialReferenceCache>
-    with $Provider<SerialReferenceCache> {
-  SerialReferenceCacheProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'serialReferenceCacheProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$serialReferenceCacheHash();
-
-  @$internal
-  @override
-  $ProviderElement<SerialReferenceCache> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
-
-  @override
-  SerialReferenceCache create(Ref ref) {
-    return serialReferenceCache(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(SerialReferenceCache value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SerialReferenceCache>(value));
-  }
-}
-
-String _$serialReferenceCacheHash() => r'744bd526ea30c461d863bc4e806dcbdedc764d6f';
-
 @ProviderFor(serialReferenceRepository)
 final serialReferenceRepositoryProvider = SerialReferenceRepositoryProvider._();
 
@@ -81,4 +44,50 @@ final class SerialReferenceRepositoryProvider
   }
 }
 
-String _$serialReferenceRepositoryHash() => r'2fc2bcc58ad5e245b751db3ebb752ce339af3c97';
+String _$serialReferenceRepositoryHash() => r'33205812089f33427d699a9cba9af7bddac641da';
+
+@ProviderFor(loadSerialReferenceSnapshotUseCase)
+final loadSerialReferenceSnapshotUseCaseProvider = LoadSerialReferenceSnapshotUseCaseProvider._();
+
+final class LoadSerialReferenceSnapshotUseCaseProvider
+    extends
+        $FunctionalProvider<
+          LoadSerialReferenceSnapshotUseCase,
+          LoadSerialReferenceSnapshotUseCase,
+          LoadSerialReferenceSnapshotUseCase
+        >
+    with $Provider<LoadSerialReferenceSnapshotUseCase> {
+  LoadSerialReferenceSnapshotUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'loadSerialReferenceSnapshotUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$loadSerialReferenceSnapshotUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<LoadSerialReferenceSnapshotUseCase> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  LoadSerialReferenceSnapshotUseCase create(Ref ref) {
+    return loadSerialReferenceSnapshotUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LoadSerialReferenceSnapshotUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LoadSerialReferenceSnapshotUseCase>(value),
+    );
+  }
+}
+
+String _$loadSerialReferenceSnapshotUseCaseHash() => r'4aefdb2e2e44822a2d659aa2ff92eed1ce713bb2';

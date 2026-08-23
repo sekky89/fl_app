@@ -1,0 +1,133 @@
+# State ownershipと依存グラフ
+
+本書は、`docs/concept.md`で定義するMVVM、stateless UseCase／Repository、RiverpodによるDIと限定的な
+state lifecycle管理の関係を図示する。方針のsource of truthは`docs/concept.md`とし、本書は依存方向と
+state所有を確認するための補助資料とする。
+
+## 全体依存グラフ
+
+```mermaid
+flowchart TB
+    Scanner["Scanner Widget<br/>Scandit / Mock"]
+    View["View<br/>ConsumerWidget"]
+    VM["ViewModel / Flow Store<br/><b>mutable stateの限定所有者</b><br/>stale data・入力・処理状態"]
+    UseCase["UseCase<br/>plain Dart / stateless<br/>業務判定・処理調整"]
+    Policy["Domain Policy<br/>pure function / stateless"]
+    RepositoryInterface["Repository interface<br/>statelessなdata access境界"]
+    RepositoryImplementation["Repository implementation<br/>stateless / 差し替え可能"]
+    Service["Service / API Adapter<br/>stateless"]
+    Storage["Storage / DB<br/><b>永続stateの正本</b>"]
+    Remote["Remote API"]
+    NativeSdk["Native SDK"]
+    Projection["表示Projection<br/>filter・sort・集計<br/>正本から導出"]
+    Riverpod["Riverpod Composition Root<br/>DI + lifecycle管理"]
+
+    Scanner -->|"正規化したscan値"| View
+    View -->|"ViewModel action"| VM
+    VM -->|"入力値 + owned stale snapshot"| UseCase
+    UseCase --> Policy
+    UseCase --> RepositoryInterface
+    RepositoryImplementation -.->|"implements"| RepositoryInterface
+    RepositoryImplementation --> Service
+    RepositoryImplementation --> Storage
+    Service --> Remote
+    Service --> NativeSdk
+
+    RepositoryInterface -->|"取得結果 / 更新結果"| UseCase
+    UseCase -->|"typed result"| VM
+    Storage -->|"query / stream"| RepositoryImplementation
+
+    VM --> Projection
+    Projection -->|"immutable UI state"| View
+
+    Riverpod -.->|"生成・注入"| VM
+    Riverpod -.->|"生成・注入"| UseCase
+    Riverpod -.->|"interfaceへ実装を結線"| RepositoryImplementation
+    Riverpod -.->|"生成・注入"| Service
+    Riverpod -.->|"生成・注入"| Storage
+```
+
+実行時の呼び出し方向は`View → ViewModel／Store → UseCase → Repository interface`とする。
+Repository implementationはinterfaceを実装し、Service／Storageを隠蔽する。Riverpodの点線は
+business data flowではなく、composition rootによる生成、注入、lifecycle管理を表す。
+
+## Stateの所有場所
+
+```mermaid
+flowchart LR
+    Page["1画面で完結"] --> PageVm["Page ViewModel"]
+    Flow["複数画面の業務"] --> FlowStore["flowInstanceId単位<br/>Flow ViewModel / Store"]
+    Session["ログイン中に共有"] --> SessionStore["sessionId単位<br/>Session Store"]
+    Durable["再起動後も必要"] --> Storage["Storage / DB"]
+
+    PageVm --> Memory["メモリ上のstale data"]
+    FlowStore --> Memory
+    SessionStore --> Memory
+```
+
+- メモリ上のstale dataは、要件を満たす最小scopeのViewModel／Storeが唯一のsource of truthとして持つ。
+- 永続状態はStorage／DBがsource of truthとなる。
+- 表示用のfilter、sort、集計は正本から導出し、別のmutable copyとして保持しない。
+- 未保存入力、楽観更新差分、処理開始時snapshotは、正本と意味または寿命が異なる場合だけ別stateとする。
+
+## Riverpod providerの分類
+
+```mermaid
+flowchart TB
+    Provider["Riverpod provider"] --> Dependency["Dependency provider"]
+    Provider --> StateOwner["State owner provider"]
+
+    Dependency --> Stateless["Repository / UseCase / Service等の<br/>stateless objectを生成・差し替え"]
+    StateOwner --> Limited["ViewModel / 明示的Storeだけ<br/>scopeと破棄条件が必須"]
+```
+
+Dependency providerはDIであり、業務stateのsource of truthではない。mutable stateを所有できるproviderは、
+Page、Business flow、Login session等の寿命を明示したViewModel／Storeに限定する。業務dataを返す
+`FutureProvider`／`StreamProvider`をRepositoryやViewModelの代替として増やさない。
+
+## Scan actionのデータフロー
+
+```mermaid
+sequenceDiagram
+    participant Scanner as Scanner Widget
+    participant View as View
+    participant VM as ViewModel / Flow Store
+    participant Load as Load UseCase
+    participant Process as Process UseCase / Policy
+    participant Repository as Repository interface
+    participant Data as Service / Storage
+
+    VM->>Load: stale snapshotを初回取得
+    Load->>Repository: load()
+    Repository->>Data: read / request
+    Data-->>Repository: snapshot
+    Repository-->>Load: snapshot
+    Load-->>VM: snapshot
+    Note over VM: scope内の唯一のstale storeとして保持
+
+    Scanner->>View: normalized serial
+    View->>VM: onSerialScanned(serial)
+    VM->>Process: serial + owned stale snapshot
+    Process-->>VM: typed decision / result
+    VM-->>View: immutable UI state
+```
+
+UseCaseとRepositoryはsnapshotや処理結果を保持しない。複数のscan actionは同じViewModel／Flow Storeが
+所有するsnapshotを引数として使用する。再取得はViewModel／Storeが定義する明示的なrefresh actionで行う。
+
+## 禁止する依存と所有
+
+```mermaid
+flowchart LR
+    View["View"] -. "禁止" .-> Repository["Repository"]
+    ViewModel["ViewModel"] -. "business accessを直接行わない" .-> Repository
+    UseCase["UseCase"] -. "禁止: Ref / provider" .-> Riverpod["Riverpod"]
+    Repository -. "禁止: cache / runtime state" .-> RuntimeState["Runtime State"]
+    Repository -. "禁止: Ref / provider" .-> Riverpod
+```
+
+- ViewはViewModel actionとViewModel／Store stateだけを利用する。
+- ViewModelからbusiness dataへアクセスする場合はstateless UseCaseを介する。
+- UseCase／Repository本体はplain Dartとし、`Ref`やproviderを受け取らない。
+- Repository interfaceは上位側、差し替え可能なimplementationはdata側、結線はcomposition側に置く。
+- `ProviderContainer`をproduction feature内で生成して別のstate graphを作らない。

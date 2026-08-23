@@ -180,7 +180,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
 - `domain`: 業務領域単位のディレクトリに、複数ViewModel／Repositoryから利用する業務モデル、抽象Repository、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
-- `data`: data sourceまたは業務領域単位のディレクトリに、Repository実装、Service、API DTOを配置する。Repositoryはsource of truth、Serviceは外部システムとの接続を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
+- `data`: data sourceまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Serviceは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
@@ -191,17 +191,25 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 
 ## アーキテクチャ
 
+依存方向、state所有、Riverpod providerの分類、scan actionの具体的な流れは
+[`state_ownership_dependency_graph.md`](state_ownership_dependency_graph.md)にも図示する。
+
 - MVVM を採用する。
   - View: UI の描画とユーザーイベントの通知
   - ViewModel: UI State、画面ロジック、非同期処理の状態管理
-  - Repository: アプリケーションデータの source of truth
-  - Service: API、ローカル DB、ネイティブ SDK など外部システムとの接続
+  - Repository: ViewModel／UseCase と data access の stateless な境界
+  - Service: API、ネイティブ SDK など外部システムとの接続
+  - Storage: DB等の永続状態とtransactionの所有
   - UseCase: 複数 Repository をまたぐ複雑な業務処理に限り導入
 - 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
-- Repositoryは上位層へabstract interfaceを公開し、実装class、DB、API client、SDK固有型を隠蔽する。Repositoryを対象データのsource of truthおよび状態変更の唯一の入口とし、View／ViewModel／UseCaseからServiceを直接更新しない。
+- Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／UseCaseからService／Storageを直接更新しない。
+- メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のPage／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
+- 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
+- UseCaseはplain Dartのstatelessなclassまたはfunctionとし、`Ref`、provider、処理結果cacheを持たせない。Repository等への依存が必要な場合はconstructor injectionし、Riverpodによる生成が必要ならcomposition側にproviderを置く。共有される複雑な業務orchestrationがない処理のためにUseCase providerを増やさない。
 - Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
 - データ更新は `View → ViewModel → Repository → Service`、状態通知は `Service → Repository → ViewModel → View` の単方向データフローを基本とする。UseCaseを使用する場合はViewModelとRepositoryの間に置く。層を飛び越えた更新、ViewからRepository／Serviceへの直接書き込み、ServiceからViewModel／UIへの直接通知を行わない。
 - Riverpod と `riverpod_generator` を利用する。production codeのprovider宣言はすべて`@riverpod`／`@Riverpod`から生成し、`Provider(...)`、`NotifierProvider(...)`等を手書きしない。
+- Riverpodの利用を、stateless objectを組み立てるDependency providerと、mutable stateを所有するViewModel／明示的なStore providerに区別する。Dependency providerはDIであって業務stateのsource of truthとみなさない。業務dataを返す`FutureProvider`／`StreamProvider`をRepositoryやViewModelの代替として増やさない。
 - ViewModel はgeneratorが生成する`_$ViewModel`を継承した`Notifier`／`AsyncNotifier`を基本とし、画面の状態を`freezed`で生成した不変なStateとして公開する。ViewModel／Controllerのproviderや公開Stateを手書きする例外は設けない。
 - Flutter公式Architecture GuideのCommand patternは別のCommand classを必須とせず、ViewModelの型付きmethod、実行中／成功／失敗を表すimmutable state、必要に応じた`UiEffect`の組み合わせで実現する。Viewはmethodを呼ぶだけとし、非同期処理や重複実行制御をViewへ持たせない。
 - 永続化すべき状態や業務状態を Widget 内へ保持しない。
@@ -317,6 +325,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - nested `ProviderScope`は、現在のcontext ID、flavor／stub／事前初期化済み実装の注入など、明確なsubtree差が必要な場合に限定する。mutableなViewModel／業務state一式をoverrideして寿命管理する用途には使用しない。
 - familyのkeyは型付きのimmutable valueとし、安定した`==`／`hashCode`を持たせる。業務model全体や可変collectionをkeyへ使用しない。
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
+- mutable stateを所有できるproviderは、責務と寿命を明示したViewModelまたはPage／Business flow／Login session Storeに限定する。単なる依存注入providerとstate owner providerを命名・配置・reviewで混同しない。
 - `app/providers`には、環境設定、事前初期化済みSDK、package実装の結線など、composition rootとして必要なproviderだけを置く。
 - ViewModel providerは対応するfeatureの `ui/<feature>/view_models`、Repository providerはdata境界、外部SDK providerは所有packageへ配置する。
 
@@ -327,17 +336,17 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
 - Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
-- Login session scopeはログイン成功後の`sessionId`をkeyとするprovider／Repository stateとしてcurrent user、権限、メニュー、ユーザー依存cache等を保持する。logout／認証期限切れ時は対応familyと依存cacheを明示的にinvalidateし、別ユーザーへ引き継がない。
+- Login session scopeはログイン成功後の`sessionId`をkeyとするViewModel／Store providerとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。logout／認証期限切れ時は対応familyを明示的にinvalidateし、別ユーザーへ引き継がない。
 - Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose familyを作る。stateのない論理寿命を表すためだけのmarker providerは作らない。flow stateをhostから直接watchできない構成では、通常のflow exit navigationが確定した後に該当keyを明示的にinvalidateし、logout／認証期限切れではsession終了処理から破棄する。
 - Page scopeは各route pageの`pageInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。pageをpopして最後のlistenerが外れた時にdisposeする。
 - Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。stateがある場合はroute hostのwatchとkey付きprovider、またはflow exit navigationの確定後に実行する明示的なinvalidateによって関係を示す。
 - 子画面をpushしている間は親のPage scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のPage scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのPage scopeとTree scopeを破棄する。
 - `@riverpod`／code generationのauto-disposeをBusiness flow／Pageの短命な状態の既定とする。Business flow host等、必要な期間だけwatchを維持する所有者を明示し、偶発的なWidgetのwatch状態だけに業務stateの寿命を依存させない。
 - 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。
-- `@Riverpod(keepAlive: true)` はApp scopeまたはRepositoryのcache等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Page stateを安易にkeepAliveにしない。
-- APIレスポンスの一時cacheは無条件にkeepAliveにせず、Repository側のcache方針、`ref.keepAlive()`、明示的な有効期限のいずれかで寿命を定義する。
+- `@Riverpod(keepAlive: true)` はApp scope等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Page stateを安易にkeepAliveにしない。
+- APIレスポンスをメモリ上でstale dataとして保持する場合は、所有するViewModel／Storeのscope、再取得契機、有効期限、破棄条件を明示する。Repository内部にはcacheしない。
 - Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
-- logout／認証期限切れ時はLogin session、Business flow、Pageのroute hostをtreeから外して対応するauto-dispose familyを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route hostに直接所有されないsession cacheやRepository状態だけをcomposition rootから明示的にinvalidateし、rootに残る認証Repository内のtokenも明示的に消去する。
+- logout／認証期限切れ時はLogin session、Business flow、Pageのroute hostをtreeから外して対応するauto-dispose familyを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route hostに直接所有されないsession Storeだけをcomposition rootから明示的にinvalidateし、tokenは認証Storage／SDKから明示的に消去する。
 - Business flowの終了時は該当`flowInstanceId`のhostと配下のPage hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態でfamilyを先にinvalidateすると同一keyのstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
 
 ### Scopeとoverride
@@ -518,7 +527,7 @@ Native Launch Screen（flutter_native_splash）
 - 送信成功が確定した操作は outbox から自動削除する。送信に失敗した操作は自動削除せず、operation ID、処理種別、失敗種別、発生日時、再試行可否を状態確認 interface から識別できるようにする。
 - 最大試行回数を超えた操作は自動削除せず failed として保持し、状態確認 interface から手動再送または確認後の破棄を行えるようにする。
 - 通信断、timeout、サーバーの一時障害などの再試行可能なエラーと、validation、権限不足、対象データ消失など再送だけでは解決しない恒久エラーを分類する。恒久エラーは自動再送せず、利用者が判断可能なエラー種別と対処方法を上位層へ公開する。
-- API から取得した読み取りデータは、初期実装では Repository のメモリキャッシュだけに保持し、SQLite へ永続化しない。アプリ終了後のオフライン表示が必要になった場合に、TTL、容量、更新検知、整合性、削除条件を含めて永続キャッシュを再検討する。
+- APIから取得した読み取りデータは、初期実装では必要な最小scopeのViewModel／Storeだけに保持し、Repositoryへcacheせず、SQLiteへ永続化しない。アプリ終了後のオフライン表示が必要になった場合に、TTL、容量、更新検知、整合性、削除条件を含むStorageを再検討する。
 - 初期実装では完全な offline-first framework を導入せず、Drift 上に必要最小限の outbox と同期処理を実装する。読み取りモデル全体のローカル化、双方向同期、複雑な競合解決が必要になった場合は専用基盤を再評価する。
 - Native と Web で同じ Repository interface を維持するが、永続outboxとDrift migrationの品質保証はiOS／Androidを主対象とする。WebではUI・状態遷移の確認に必要なstub／in-memory実装を使用し、SQLite WASM／worker等のWeb専用永続化基盤は初期実装に含めない。
 - キューの追加と関連するローカル状態の更新は可能な範囲で同一 transaction とし、アプリ終了やクラッシュによる中途半端な状態を避ける。
@@ -604,6 +613,7 @@ Native Launch Screen（flutter_native_splash）
 - DependabotまたはRenovateを用いて、Pub package、GitHub Actions、Bundler、Gradle、SwiftPMの更新を継続的に検出する。利用するbotと更新頻度はCI導入時に一つへ統一する。
 - dependencyのmajor updateは自動mergeせず、migration note、最低OS、SPM、Privacy Manifest、権限、ライセンス、native binary／asset、release sizeへの影響を確認する。
 - Flutter、Riverpod、go_router、Drift、認証、画像認識、audio、OTA等の基盤dependencyを更新した場合は、関連するarchitecture contract test、Web build、対象native buildを実行する。
+- Semgrepは`mise`でversionを固定し、Dart AST／patternで判定できる単純なarchitecture違反をrule test付きで検査する。所有scope、同じ意味のstateの二重保持、UseCase導入要否等の意味判断はSemgrepへ委ねず、architecture testとreviewで補完する。
 - Riverpod本体、`flutter_riverpod`、`riverpod_annotation`、`riverpod_generator`、`riverpod_lint`等、互換versionを揃える必要があるpackage群は個別更新せず、一組としてdependency解決とcode generationを検証する。
 - dynamic routing、Provider lifecycle、debugでのsecret logging、outbox、SwiftPM only、OTA後付け等、一般的なdefaultから外れる重要判断は小さなArchitecture Decision Record（ADR）へ残す。
 - ADRには背景、採用案、却下案、影響、検証方法、再評価条件を記載する。`docs/concept.md`は現在の全体方針、ADRは判断理由と変更履歴を担い、内容が変わった場合は双方を同じ変更で更新する。
@@ -703,6 +713,7 @@ Native Launch Screen（flutter_native_splash）
 - Dart の公式 Analyzer Plugin をプロジェクト内で管理し、UI 層からの未許可な生の操作 Widget の使用、automation ID の欠落、識別子への文字列補間などを検出対象とする。例外を認める場合は ignore と理由をコード上へ明記する。
 - `riverpod_lint`を新しい公式Analyzer Plugin形式で導入し、family parameter、scoped providerのdependencies、providerの誤用を`flutter analyze`とIDEで検出する。Riverpod本体、annotation、generator、lintの互換versionを一組として更新する。
 - Analyzer だけでは判断できない識別子の重複、実際の Semantics tree への反映、重要な状態の存在は widget test で検証し、`flutter analyze` とテストを pre-push／CI の品質ゲートに含める。
+- `mise run architecture:semgrep`でrule testとproduction Dart scanを一組で実行し、機械判定できる層越境とstate graphの複製入口をpre-push／CI相当の品質ゲートに含める。
 - Review Skill には、新規画面の画面識別子、主要操作、重要な表示値、非同期状態、エラー状態の網羅と、lint 抑制理由の妥当性を確認するチェックリストを持たせる。Review Skill は機械検査を補完するものとし、唯一の品質ゲートにはしない。
 - Web build と主要画面の smoke test
 - オフライン、復帰、認証期限切れ、強制更新、OTA patch 適用のシナリオテスト
