@@ -101,9 +101,12 @@ void main() {
 OutboxRepositoryHandle _handle({
   required OutboxIntegrityVerifier verifyIntegrity,
   required OutboxCorruptStorageReset resetCorruptStorage,
-}) => OutboxRepositoryHandle(
-  repository: InMemoryOutboxRepository(),
-  dispose: () async {},
-  verifyIntegrity: verifyIntegrity,
-  resetCorruptStorage: resetCorruptStorage,
-);
+}) {
+  final storage = InMemoryOutboxStorage();
+  return OutboxRepositoryHandle(
+    repository: InMemoryOutboxRepository(storage),
+    dispose: storage.dispose,
+    verifyIntegrity: verifyIntegrity,
+    resetCorruptStorage: resetCorruptStorage,
+  );
+}

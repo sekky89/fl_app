@@ -9,10 +9,14 @@ import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  late InMemoryOutboxStorage storage;
   late InMemoryOutboxRepository outbox;
 
-  setUp(() => outbox = InMemoryOutboxRepository());
-  tearDown(() => outbox.dispose());
+  setUp(() {
+    storage = InMemoryOutboxStorage();
+    outbox = InMemoryOutboxRepository(storage);
+  });
+  tearDown(() => storage.dispose());
 
   test('returns server confirmation without writing to the outbox', () async {
     final gateway = _gateway(outbox, _Remote.success('receipt-1'));

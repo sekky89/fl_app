@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:fl_app/app/providers/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/data/session/session_repository.dart';
+import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

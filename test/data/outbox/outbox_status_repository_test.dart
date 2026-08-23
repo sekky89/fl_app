@@ -18,8 +18,9 @@ void main() {
       setUp(() {
         final fixedClock = Clock.fixed(DateTime.utc(2026, 7, 20, 12, 30));
         if (implementation == 'memory') {
-          final repository = InMemoryOutboxRepository(clock: fixedClock);
-          repositories = (queue: repository, status: repository, close: repository.dispose);
+          final storage = InMemoryOutboxStorage(clock: fixedClock);
+          final repository = InMemoryOutboxRepository(storage);
+          repositories = (queue: repository, status: repository, close: storage.dispose);
         } else {
           final database = OutboxDatabase(NativeDatabase.memory());
           final repository = DriftOutboxRepository(database, clock: fixedClock);

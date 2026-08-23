@@ -13,6 +13,7 @@ import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart'
 import 'package:fl_app/domain/outbox/outbox_retry_policy.dart';
 import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
+import 'package:fl_app/application/outbox/use_cases/outbox_status_use_cases.dart';
 import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +36,9 @@ OutboxStatusRepository outboxStatusRepository(Ref ref) {
   if (repository is OutboxStatusRepository) return repository as OutboxStatusRepository;
   throw StateError('The selected outbox repository does not expose status');
 }
+
+@riverpod
+OutboxStatusUseCases outboxStatusUseCases(Ref ref) => OutboxStatusUseCases(ref.watch(outboxStatusRepositoryProvider));
 
 @Riverpod(keepAlive: true)
 OutboxSender outboxSender(Ref ref) {

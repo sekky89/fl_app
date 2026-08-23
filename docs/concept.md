@@ -120,6 +120,9 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── app/
 │   │   ├── app.dart
 │   │   └── providers/
+│   ├── application/
+│   │   └── <business_domain>/
+│   │       └── use_cases/
 │   ├── config/
 │   ├── measurement/
 │   ├── measurement_main.dart
@@ -146,8 +149,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── domain/
 │   │   └── <business_domain>/
 │   │       ├── models.dart
-│   │       ├── repository.dart
-│   │       └── use_case.dart
+│   │       └── repository.dart
 │   └── data/
 │       └── <data_source_or_domain>/
 │           ├── *_repository.dart
@@ -174,19 +176,20 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 
 - `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
 - `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。業務機能は置かない。
+- `application`: 業務領域単位の`use_cases`に、ViewModelとdomain Repositoryの境界となるstateless UseCaseを配置する。UseCaseは利用者のaction／query単位で責務を表し、Repository methodを機械的に一対一で包むだけの命名不明瞭なclassを量産しない。
 - `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
 - `measurement`: opt-inの実機profile計測、runtime monitor、成果物生成を配置する。通常の`main.dart`と業務compositionからimportせず、`measurement_main.dart`だけが具象probeとmonitorを生成・注入する。
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
-- `domain`: 業務領域単位のディレクトリに、複数ViewModel／Repositoryから利用する業務モデル、抽象Repository、必要なUseCaseを配置する。単純な処理のためにUseCaseを量産しない。
+- `domain`: 業務領域単位のディレクトリに、業務モデル、pureなpolicy、抽象Repositoryを配置する。Flutter、Riverpod、data実装、application orchestrationへ依存させない。
 - `data`: data sourceまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Serviceは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
-- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。
+- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → application → domain`、`data → domain`を基本とし、applicationからdata実装へ依存しない。
 - `utils`、`helpers`、`common`のような所有者不明の大規模ディレクトリを作らず、責務と利用範囲が分かる場所へ配置する。
 
 ## アーキテクチャ
@@ -200,14 +203,15 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
   - Repository: ViewModel／UseCase と data access の stateless な境界
   - Service: API、ネイティブ SDK など外部システムとの接続
   - Storage: DB等の永続状態とtransactionの所有
-  - UseCase: 複数 Repository をまたぐ複雑な業務処理に限り導入
+  - UseCase: ViewModelとRepositoryの間に置くstatelessなapplication action／query境界
 - 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
 - Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／UseCaseからService／Storageを直接更新しない。
 - メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のPage／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
 - UseCaseはplain Dartのstatelessなclassまたはfunctionとし、`Ref`、provider、処理結果cacheを持たせない。Repository等への依存が必要な場合はconstructor injectionし、Riverpodによる生成が必要ならcomposition側にproviderを置く。共有される複雑な業務orchestrationがない処理のためにUseCase providerを増やさない。
+- ViewModel／Controllerからbusiness Repository providerを直接read／watchせず、data accessを伴うaction／queryはUseCaseを介する。Repository実装とUseCaseの結線はcomposition providerだけが担当する。
 - Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
-- データ更新は `View → ViewModel → Repository → Service`、状態通知は `Service → Repository → ViewModel → View` の単方向データフローを基本とする。UseCaseを使用する場合はViewModelとRepositoryの間に置く。層を飛び越えた更新、ViewからRepository／Serviceへの直接書き込み、ServiceからViewModel／UIへの直接通知を行わない。
+- データ更新は `View → ViewModel → UseCase → Repository → Service／Storage`、状態通知は `Service／Storage → Repository → UseCase → ViewModel → View` の単方向データフローを基本とする。層を飛び越えた更新、View／ViewModelからRepository／Service／Storageへの直接アクセス、ServiceからViewModel／UIへの直接通知を行わない。
 - Riverpod と `riverpod_generator` を利用する。production codeのprovider宣言はすべて`@riverpod`／`@Riverpod`から生成し、`Provider(...)`、`NotifierProvider(...)`等を手書きしない。
 - Riverpodの利用を、stateless objectを組み立てるDependency providerと、mutable stateを所有するViewModel／明示的なStore providerに区別する。Dependency providerはDIであって業務stateのsource of truthとみなさない。業務dataを返す`FutureProvider`／`StreamProvider`をRepositoryやViewModelの代替として増やさない。
 - ViewModel はgeneratorが生成する`_$ViewModel`を継承した`Notifier`／`AsyncNotifier`を基本とし、画面の状態を`freezed`で生成した不変なStateとして公開する。ViewModel／Controllerのproviderや公開Stateを手書きする例外は設けない。

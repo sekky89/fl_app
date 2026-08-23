@@ -55,7 +55,7 @@ final class OutboxStatusViewModelProvider extends $NotifierProvider<OutboxStatus
   }
 }
 
-String _$outboxStatusViewModelHash() => r'f3e685912d3b4bf98bdf51123b6783204467b655';
+String _$outboxStatusViewModelHash() => r'31f2daad9b71a4a44f670646ef44851142136f02';
 
 /// Page-scoped projection of one authenticated user's durable queue.
 

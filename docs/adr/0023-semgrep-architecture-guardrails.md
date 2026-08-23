@@ -20,7 +20,7 @@ state設計では、同じ業務上の事実をdata access境界とViewModelの�
   `mise run architecture:semgrep`とする。
 - ruleと公式形式のrule testを`tools/semgrep/rules`で所有する。
 - 初期ruleは、domain／dataからのRiverpod import、production codeでの独自`ProviderContainer`、
-  ViewからのRepository provider直接参照を拒否する。
+  composition外のView／ViewModel／ControllerからのRepository provider直接参照を拒否する。
 - rule testとproduction code scanを一つのtaskで連続実行し、`verify:poc`へ含める。
 - Semgrepの匿名metricsは品質ゲートで無効化し、外部registry ruleへ依存しないlocal configを使用する。
 - 同一意味のstateの二重保持、scopeの妥当性、UseCase導入要否はSemgrepで推測せず、

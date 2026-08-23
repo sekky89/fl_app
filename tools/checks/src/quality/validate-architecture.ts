@@ -9,6 +9,7 @@ export const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), 
 export const DESIGN_SYSTEM = "packages/design_system";
 export const ALLOWED_LIB_DIRECTORIES = new Set([
   "app",
+  "application",
   "bootstrap",
   "config",
   "data",
@@ -184,11 +185,17 @@ export const validateImportBoundaries = (appLib = join(REPOSITORY_ROOT, "lib")):
       if (imported === undefined) return [];
       const importedParts = imported.split("/");
       return [
-        ...(parts[0] === "data" && ["app", "bootstrap", "routing", "ui"].includes(importedParts[0] ?? "")
+        ...(parts[0] === "data" && ["app", "application", "bootstrap", "routing", "ui"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: data must not import ${imported}`]
           : []),
-        ...(parts[0] === "domain" && ["app", "bootstrap", "data", "routing", "ui"].includes(importedParts[0] ?? "")
+        ...(parts[0] === "domain" && ["app", "application", "bootstrap", "data", "routing", "ui"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: domain must not import ${imported}`]
+          : []),
+        ...(parts[0] === "application" &&
+        ["app", "bootstrap", "config", "data", "l10n", "measurement", "routing", "ui"].includes(
+          importedParts[0] ?? "",
+        )
+          ? [`${relativePath}: application must depend on domain, not ${imported}`]
           : []),
         ...(parts[0] === "ui" && importedParts[0] === "data"
           ? [`${relativePath}: UI must depend on an abstract provider, not ${imported}`]

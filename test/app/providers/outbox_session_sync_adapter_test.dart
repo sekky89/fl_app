@@ -10,8 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('startup fails closed before replay when database integrity cannot be verified', () async {
-    final repository = InMemoryOutboxRepository();
-    addTearDown(repository.dispose);
+    final storage = InMemoryOutboxStorage();
+    final repository = InMemoryOutboxRepository(storage);
+    addTearDown(storage.dispose);
     await repository.enqueue(_operation(operationId: 'operation-a', userId: 'user-a', idempotencyKey: 'key-a'));
     final coordinator = OutboxSyncCoordinator(
       userId: 'user-a',
@@ -31,8 +32,9 @@ void main() {
   });
 
   test('session count and confirmed discard affect only the authenticated user', () async {
-    final repository = InMemoryOutboxRepository();
-    addTearDown(repository.dispose);
+    final storage = InMemoryOutboxStorage();
+    final repository = InMemoryOutboxRepository(storage);
+    addTearDown(storage.dispose);
     await repository.enqueue(_operation(operationId: 'operation-a', userId: 'user-a', idempotencyKey: 'key-a'));
     await repository.enqueue(_operation(operationId: 'operation-b', userId: 'user-b', idempotencyKey: 'key-b'));
     final coordinator = OutboxSyncCoordinator(
@@ -52,8 +54,9 @@ void main() {
   });
 
   test('confirmed discard waits for in-flight sync and leaves no retry wakeup or user record', () async {
-    final repository = InMemoryOutboxRepository();
-    addTearDown(repository.dispose);
+    final storage = InMemoryOutboxStorage();
+    final repository = InMemoryOutboxRepository(storage);
+    addTearDown(storage.dispose);
     await repository.enqueue(_operation(operationId: 'operation-a', userId: 'user-a', idempotencyKey: 'key-a'));
     await repository.enqueue(_operation(operationId: 'operation-b', userId: 'user-b', idempotencyKey: 'key-b'));
     final sender = _BlockingSender();

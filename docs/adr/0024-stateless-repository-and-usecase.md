@@ -24,6 +24,10 @@ Repositoryはdata accessを抽象化する境界として必要だが、その�
   処理開始時snapshot等、意味または寿命が異なるstateだけを別に保持できる。
 - UseCaseはplain Dartのstatelessなclassまたはfunctionとする。依存はconstructor injectionし、`Ref`や
   providerをUseCaseへ渡さない。Riverpodが必要な場合はcomposition側で生成するだけに限定する。
+- UseCaseは`lib/application/<business_domain>/use_cases`、業務model／policy／Repository interfaceは
+  `lib/domain/<business_domain>`へ分離する。依存方向はapplicationからdomainへの一方向とする。
+- ViewModel／Controllerからbusiness Repository providerを直接read／watchせず、data accessを伴う
+  application action／queryはUseCaseを介する。Repository実装とUseCaseの結線はcomposition側だけが行う。
 - Riverpod providerは、stateless objectを生成するDependency providerと、mutable stateを所有する
   ViewModel／明示的なStore providerに分類する。RiverpodによるDIは許容するが、state ownerは必要な
   最小scopeへ限定する。
@@ -43,8 +47,8 @@ Repositoryはdata accessを抽象化する境界として必要だが、その�
   一つのFlow ViewModel／Storeを親scopeが所有する。
 - Repository instanceは依存参照やimmutable設定をconstructor injectionできるが、実行中に変化する
   application dataは保持できない。
-- Repository／UseCaseのprovider化は共有、override、依存graphの構成に価値がある場合だけ行い、
-  一つのViewModel内で自明に生成できるobjectまで機械的にprovider化しない。
+- Repository／UseCaseのprovider化はoverrideと依存graphの構成に利用するが、UseCaseは利用者の
+  action／query単位で責務を表し、Repository methodを機械的に包むだけの不明瞭なclassを量産しない。
 - 既存のstatefulなRepository実装は、stateless Repositoryと状態を所有するStorage／Storeへ段階的に
   分離する必要がある。名称だけでRepositoryに見えるin-memory storageも所有責務を明確にする。
 - stateの意味的な重複はSemgrepだけでは安全に判定できないため、architecture reviewと状態遷移testを要する。

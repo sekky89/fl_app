@@ -51,6 +51,9 @@ flowchart TB
 Repository implementationはinterfaceを実装し、Service／Storageを隠蔽する。Riverpodの点線は
 business data flowではなく、composition rootによる生成、注入、lifecycle管理を表す。
 
+物理配置は`ui → application/<domain>/use_cases → domain/<domain>`を上位側の依存方向とし、
+`data/<domain> → domain/<domain>`がRepository interfaceを実装する。applicationはdata実装をimportしない。
+
 ## Stateの所有場所
 
 ```mermaid

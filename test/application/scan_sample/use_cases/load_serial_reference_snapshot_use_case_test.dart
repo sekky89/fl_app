@@ -1,4 +1,4 @@
-import 'package:fl_app/domain/scan_sample/load_serial_reference_snapshot_use_case.dart';
+import 'package:fl_app/application/scan_sample/use_cases/load_serial_reference_snapshot_use_case.dart';
 import 'package:fl_app/domain/scan_sample/serial_scan.dart';
 import 'package:flutter_test/flutter_test.dart';
 

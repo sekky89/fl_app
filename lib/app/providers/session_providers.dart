@@ -1,6 +1,7 @@
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/data/session/session_repository.dart';
 import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
+import 'package:fl_app/application/session/use_cases/load_session_configuration_use_case.dart';
+import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
@@ -12,6 +13,10 @@ part 'session_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 SessionRepository sessionRepository(Ref ref) => const FakeSessionRepository();
+
+@Riverpod(keepAlive: true)
+LoadSessionConfigurationUseCase loadSessionConfigurationUseCase(Ref ref) =>
+    LoadSessionConfigurationUseCase(ref.watch(sessionRepositoryProvider));
 
 @Riverpod(keepAlive: true)
 Uuid uuid(Ref ref) => const Uuid();

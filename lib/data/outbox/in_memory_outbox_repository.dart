@@ -7,12 +7,95 @@ import 'package:fl_app/domain/outbox/outbox_operation.dart';
 import 'package:fl_app/domain/outbox/outbox_repository.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 
-/// Non-persistent outbox used by Web and focused tests.
+/// Stateless Repository boundary backed by an explicitly stateful Storage.
+final class InMemoryOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
+  const InMemoryOutboxRepository(this._storage);
+
+  final InMemoryOutboxStorage _storage;
+
+  @override
+  Future<T> transaction<T>(Future<T> Function() action) => _storage.transaction(action);
+
+  @override
+  Future<void> enqueue(OutboxOperation operation) => _storage.enqueue(operation);
+
+  @override
+  Future<List<OutboxOperation>> loadPending({required String userId, DateTime? dueAt, int? limit}) =>
+      _storage.loadPending(userId: userId, dueAt: dueAt, limit: limit);
+
+  @override
+  Future<OutboxOperation?> claimNextPending({required String userId, required DateTime dueAt}) =>
+      _storage.claimNextPending(userId: userId, dueAt: dueAt);
+
+  @override
+  Future<int> recoverStaleSending({required String userId, required DateTime staleBefore}) =>
+      _storage.recoverStaleSending(userId: userId, staleBefore: staleBefore);
+
+  @override
+  Future<void> markForRetry({
+    required String userId,
+    required String operationId,
+    required DateTime nextAttemptAt,
+    OutboxFailureClassification classification = OutboxFailureClassification.retryable,
+    OutboxFailureCause? cause,
+    String? failureCode,
+  }) => _storage.markForRetry(
+    userId: userId,
+    operationId: operationId,
+    nextAttemptAt: nextAttemptAt,
+    classification: classification,
+    cause: cause,
+    failureCode: failureCode,
+  );
+
+  @override
+  Future<void> markFailed({
+    required String userId,
+    required String operationId,
+    required OutboxFailureClassification classification,
+    OutboxFailureCause? cause,
+    String? failureCode,
+  }) => _storage.markFailed(
+    userId: userId,
+    operationId: operationId,
+    classification: classification,
+    cause: cause,
+    failureCode: failureCode,
+  );
+
+  @override
+  Future<void> deleteSucceeded({required String userId, required String operationId}) =>
+      _storage.deleteSucceeded(userId: userId, operationId: operationId);
+
+  @override
+  Future<int> countForUser(String userId) => _storage.countForUser(userId);
+
+  @override
+  Future<int> deleteForUser(String userId) => _storage.deleteForUser(userId);
+
+  @override
+  Stream<OutboxQueueStatus> watchStatus(String userId) => _storage.watchStatus(userId);
+
+  @override
+  Future<List<FailedOutboxOperation>> loadFailed({required String userId, int? limit}) =>
+      _storage.loadFailed(userId: userId, limit: limit);
+
+  @override
+  Future<void> retryFailed({required String userId, required String operationId}) =>
+      _storage.retryFailed(userId: userId, operationId: operationId);
+
+  @override
+  Future<void> discardFailed({required String userId, required String operationId}) =>
+      _storage.discardFailed(userId: userId, operationId: operationId);
+
+}
+
+/// Non-persistent state owner used by Web and focused tests.
 ///
 /// Web intentionally keeps outbox state only for the current app process. The
-/// mobile implementations use Drift-backed SQLite instead.
-final class InMemoryOutboxRepository implements TransactionalOutboxRepository, OutboxStatusRepository {
-  InMemoryOutboxRepository({this.capacity = const OutboxCapacity(), Clock? clock}) : _clock = clock ?? const Clock();
+/// mobile implementation stores the same state in Drift-backed SQLite.
+final class InMemoryOutboxStorage {
+  InMemoryOutboxStorage({this.capacity = const OutboxCapacity(), Clock? clock}) : _clock = clock ?? const Clock();
 
   final OutboxCapacity capacity;
   final Clock _clock;
@@ -24,7 +107,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
   int _transactionDepth = 0;
   final Set<String> _transactionChanges = {};
 
-  @override
   Future<T> transaction<T>(Future<T> Function() action) async {
     _ensureOpen();
     if (_transactionDepth > 0) {
@@ -64,7 +146,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     }
   }
 
-  @override
   Future<void> enqueue(OutboxOperation operation) async {
     _ensureOpen();
     if (!_isJsonValue(operation.payloadJson)) {
@@ -89,7 +170,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     _notifyChange(operation.userId);
   }
 
-  @override
   Future<List<OutboxOperation>> loadPending({required String userId, DateTime? dueAt, int? limit}) async {
     _ensureOpen();
     final pending =
@@ -106,7 +186,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     return List.unmodifiable(result);
   }
 
-  @override
   Future<OutboxOperation?> claimNextPending({required String userId, required DateTime dueAt}) async {
     _ensureOpen();
     final pending = await loadPending(userId: userId, dueAt: dueAt, limit: 1);
@@ -124,7 +203,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     return claimed;
   }
 
-  @override
   Future<int> recoverStaleSending({required String userId, required DateTime staleBefore}) async {
     _ensureOpen();
     var recovered = 0;
@@ -148,7 +226,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     return recovered;
   }
 
-  @override
   Future<void> markForRetry({
     required String userId,
     required String operationId,
@@ -169,7 +246,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     );
   }
 
-  @override
   Future<void> markFailed({
     required String userId,
     required String operationId,
@@ -189,7 +265,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     );
   }
 
-  @override
   Future<void> deleteSucceeded({required String userId, required String operationId}) async {
     _ensureOpen();
     final operation = _operations[operationId];
@@ -200,13 +275,11 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     _notifyChange(userId);
   }
 
-  @override
   Future<int> countForUser(String userId) async {
     _ensureOpen();
     return _operations.values.where((operation) => operation.userId == userId).length;
   }
 
-  @override
   Future<int> deleteForUser(String userId) async {
     _ensureOpen();
     final operationIds = _operations.values
@@ -222,7 +295,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     return operationIds.length;
   }
 
-  @override
   Stream<OutboxQueueStatus> watchStatus(String userId) async* {
     _ensureOpen();
     yield _statusFor(userId);
@@ -231,7 +303,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     }
   }
 
-  @override
   Future<List<FailedOutboxOperation>> loadFailed({required String userId, int? limit}) async {
     _ensureOpen();
     _validateLimit(limit);
@@ -240,7 +311,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     return List.unmodifiable(result.map(toFailedOutboxOperation));
   }
 
-  @override
   Future<void> retryFailed({required String userId, required String operationId}) async {
     _ensureOpen();
     final operation = _operations[operationId];
@@ -255,7 +325,6 @@ final class InMemoryOutboxRepository implements TransactionalOutboxRepository, O
     _notifyChange(userId);
   }
 
-  @override
   Future<void> discardFailed({required String userId, required String operationId}) async {
     _ensureOpen();
     final operation = _operations[operationId];

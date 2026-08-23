@@ -4,6 +4,7 @@ import 'package:fl_app/data/inventory/api_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:fl_app/application/inventory/use_cases/inventory_read_use_cases.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -27,3 +28,11 @@ InventoryRepository inventoryRepository(Ref ref) {
   }
   return FakeInventoryRepository.fromDataset(FixtureInventoryDataset.forProfile(profile));
 }
+
+@riverpod
+LoadInventoryShelvesUseCase loadInventoryShelvesUseCase(Ref ref) =>
+    LoadInventoryShelvesUseCase(ref.watch(inventoryRepositoryProvider));
+
+@riverpod
+LoadInventoryProductsUseCase loadInventoryProductsUseCase(Ref ref) =>
+    LoadInventoryProductsUseCase(ref.watch(inventoryRepositoryProvider));

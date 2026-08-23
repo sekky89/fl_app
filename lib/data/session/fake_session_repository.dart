@@ -1,6 +1,6 @@
-import 'package:fl_app/data/session/session_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
+import 'package:fl_app/domain/session/session_repository.dart';
 
 final class FakeSessionRepository implements SessionRepository {
   const FakeSessionRepository({

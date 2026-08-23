@@ -1,13 +1,14 @@
 rules:
-  - id: no-direct-repository-provider-read-from-view
+  - id: no-direct-repository-provider-read-outside-composition
     languages: [dart]
     severity: ERROR
-    message: Views must invoke a ViewModel action or observe ViewModel state instead of reading a Repository provider directly.
+    message: Application behavior must use a stateless UseCase instead of reading a Repository provider outside composition.
     paths:
       include:
         - "**/ui/**"
+        - "**/app/**"
       exclude:
-        - "**/view_models/**"
+        - "**/app/providers/**"
         - "**/*.g.dart"
         - "**/*.freezed.dart"
     patterns:

@@ -149,7 +149,7 @@ final class InventoryViewModel extends _$InventoryViewModel {
       queuedOperationId: null,
     );
     try {
-      final shelves = await ref.read(inventoryRepositoryProvider).loadShelves(cancellation: cancellation);
+      final shelves = await ref.read(loadInventoryShelvesUseCaseProvider).execute(cancellation: cancellation);
       if (generation != _generation) return;
       state = state.copyWith(phase: InventoryPhase.choosingShelf, shelves: shelves);
     } on Object {
@@ -178,7 +178,9 @@ final class InventoryViewModel extends _$InventoryViewModel {
       queuedOperationId: null,
     );
     try {
-      final products = await ref.read(inventoryRepositoryProvider).loadProducts(shelfId, cancellation: cancellation);
+      final products = await ref
+          .read(loadInventoryProductsUseCaseProvider)
+          .execute(shelfId, cancellation: cancellation);
       if (generation != _generation) return;
       state = state.copyWith(
         phase: InventoryPhase.counting,

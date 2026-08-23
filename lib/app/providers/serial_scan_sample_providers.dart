@@ -1,5 +1,5 @@
 import 'package:fl_app/data/scan_sample/fixture_serial_reference_repository.dart';
-import 'package:fl_app/domain/scan_sample/load_serial_reference_snapshot_use_case.dart';
+import 'package:fl_app/application/scan_sample/use_cases/load_serial_reference_snapshot_use_case.dart';
 import 'package:fl_app/domain/scan_sample/serial_scan.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

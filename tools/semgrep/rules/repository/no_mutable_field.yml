@@ -1,0 +1,26 @@
+rules:
+  - id: no-mutable-field-in-repository
+    languages: [generic]
+    severity: ERROR
+    message: Repository implementations are stateless boundaries; move mutable runtime data to a ViewModel, Store, or Storage.
+    paths:
+      exclude:
+        - "**/*.g.dart"
+        - "**/*.freezed.dart"
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              class $REPOSITORY ... {
+                ...
+              }
+          - pattern-inside: |
+              final class $REPOSITORY ... {
+                ...
+              }
+      - pattern: $TYPE $FIELD = $VALUE;
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: "_.*"
+      - metavariable-regex:
+          metavariable: $REPOSITORY
+          regex: ".*Repository"

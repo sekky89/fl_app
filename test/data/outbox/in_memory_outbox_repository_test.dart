@@ -5,16 +5,21 @@ import '../../support/outbox_repository_contract.dart';
 
 void main() {
   late InMemoryOutboxRepository repository;
+  late InMemoryOutboxStorage storage;
 
-  setUp(() => repository = InMemoryOutboxRepository());
-  tearDown(() => repository.dispose());
+  setUp(() {
+    storage = InMemoryOutboxStorage();
+    repository = InMemoryOutboxRepository(storage);
+  });
+  tearDown(() => storage.dispose());
 
   outboxRepositoryContract(
     'InMemory',
     repository: () => repository,
     resetWithCapacity: (capacity) async {
-      await repository.dispose();
-      repository = InMemoryOutboxRepository(capacity: capacity);
+      await storage.dispose();
+      storage = InMemoryOutboxStorage(capacity: capacity);
+      repository = InMemoryOutboxRepository(storage);
     },
   );
 
@@ -25,7 +30,7 @@ void main() {
 
     expect((await repository.watchStatus('user-a').first).isSynchronizing, isTrue);
 
-    await repository.dispose();
+    await storage.dispose();
     await expectLater(repository.countForUser('user-a'), throwsStateError);
   });
 }

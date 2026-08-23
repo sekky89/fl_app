@@ -91,6 +91,43 @@ final class OutboxStatusRepositoryProvider
 
 String _$outboxStatusRepositoryHash() => r'9afa26ca116f167ae2aab907a30d440c1fe98939';
 
+@ProviderFor(outboxStatusUseCases)
+final outboxStatusUseCasesProvider = OutboxStatusUseCasesProvider._();
+
+final class OutboxStatusUseCasesProvider
+    extends $FunctionalProvider<OutboxStatusUseCases, OutboxStatusUseCases, OutboxStatusUseCases>
+    with $Provider<OutboxStatusUseCases> {
+  OutboxStatusUseCasesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'outboxStatusUseCasesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$outboxStatusUseCasesHash();
+
+  @$internal
+  @override
+  $ProviderElement<OutboxStatusUseCases> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+
+  @override
+  OutboxStatusUseCases create(Ref ref) {
+    return outboxStatusUseCases(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OutboxStatusUseCases value) {
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<OutboxStatusUseCases>(value));
+  }
+}
+
+String _$outboxStatusUseCasesHash() => r'08e518cd5371f0a7b2613ec53f20612e19844bb2';
+
 @ProviderFor(outboxSender)
 final outboxSenderProvider = OutboxSenderProvider._();
 

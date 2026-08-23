@@ -96,7 +96,7 @@ final class SessionController extends _$SessionController {
     state = const SessionState.loading();
     try {
       ref.read(sessionActivationProvider)();
-      final configuration = (await ref.read(sessionRepositoryProvider).loadConfiguration()).immutableCopy();
+      final configuration = (await ref.read(loadSessionConfigurationUseCaseProvider).execute()).immutableCopy();
       if (generation != _generation) return;
       final issues = SessionConfigurationValidator.validate(
         configuration,

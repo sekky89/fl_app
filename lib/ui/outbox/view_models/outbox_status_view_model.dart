@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fl_app/app/providers/outbox_composition_providers.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
+import 'package:fl_app/application/outbox/use_cases/outbox_status_use_cases.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -31,14 +32,14 @@ final class OutboxStatusViewModel extends _$OutboxStatusViewModel {
   @override
   OutboxStatusViewState build(String userId) {
     if (userId.isEmpty) throw ArgumentError.value(userId, 'userId', 'must not be empty');
-    final repository = ref.watch(outboxStatusRepositoryProvider);
-    _subscription = repository
-        .watchStatus(userId)
+    final useCases = ref.watch(outboxStatusUseCasesProvider);
+    _subscription = useCases
+        .observe(userId)
         .listen(
           (status) {
             if (_disposed) return;
             state = state.copyWith(status: status, isLoading: false, failure: null);
-            unawaited(_loadFailed(repository));
+            unawaited(_loadFailed(useCases));
           },
           onError: (Object _) {
             if (_disposed) return;
@@ -52,32 +53,32 @@ final class OutboxStatusViewModel extends _$OutboxStatusViewModel {
     return const OutboxStatusViewState();
   }
 
-  Future<void> refresh() => _loadFailed(ref.read(outboxStatusRepositoryProvider));
+  Future<void> refresh() => _loadFailed(ref.read(outboxStatusUseCasesProvider));
 
   Future<void> retry(FailedOutboxOperation operation) => _mutate(
     operation: operation,
     failure: OutboxStatusLoadFailure.retry,
-    action: (repository) => repository.retryFailed(userId: userId, operationId: operation.operationId),
+    action: (useCases) => useCases.retry(userId: userId, operationId: operation.operationId),
   );
 
   Future<void> discard(FailedOutboxOperation operation) => _mutate(
     operation: operation,
     failure: OutboxStatusLoadFailure.discard,
-    action: (repository) => repository.discardFailed(userId: userId, operationId: operation.operationId),
+    action: (useCases) => useCases.discard(userId: userId, operationId: operation.operationId),
   );
 
   Future<void> _mutate({
     required FailedOutboxOperation operation,
     required OutboxStatusLoadFailure failure,
-    required Future<void> Function(OutboxStatusRepository repository) action,
+    required Future<void> Function(OutboxStatusUseCases useCases) action,
   }) async {
     if (state.activeOperationId != null) return;
-    final repository = ref.read(outboxStatusRepositoryProvider);
+    final useCases = ref.read(outboxStatusUseCasesProvider);
     state = state.copyWith(activeOperationId: operation.operationId, failure: null);
     try {
-      await action(repository);
+      await action(useCases);
       if (_disposed) return;
-      await _loadFailed(repository);
+      await _loadFailed(useCases);
     } on Object {
       if (_disposed) return;
       state = state.copyWith(failure: failure);
@@ -86,10 +87,10 @@ final class OutboxStatusViewModel extends _$OutboxStatusViewModel {
     }
   }
 
-  Future<void> _loadFailed(OutboxStatusRepository repository) async {
+  Future<void> _loadFailed(OutboxStatusUseCases useCases) async {
     final generation = ++_loadGeneration;
     try {
-      final operations = await repository.loadFailed(userId: userId);
+      final operations = await useCases.loadFailed(userId);
       if (_disposed || generation != _loadGeneration) return;
       state = state.copyWith(failedOperations: operations, isLoading: false, failure: null);
     } on Object {

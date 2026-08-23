@@ -4,13 +4,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('dispose is idempotent when session teardown races', () async {
-    final repository = InMemoryOutboxRepository();
+    final storage = InMemoryOutboxStorage();
+    final repository = InMemoryOutboxRepository(storage);
     var disposalCount = 0;
     final handle = OutboxRepositoryHandle(
       repository: repository,
       dispose: () async {
         disposalCount += 1;
-        await repository.dispose();
+        await storage.dispose();
       },
     );
 

@@ -116,6 +116,7 @@ test("import boundaries reject layer, cross-feature, and application Widgetbook 
   withRoot((root) => {
     const appLib = createAppStructure(root);
     write(appLib, "data/inventory/repository.dart", "import 'package:fl_app/app/providers/repository.dart';\n");
+    write(appLib, "application/inventory/use_case.dart", "import 'package:fl_app/data/inventory/repository.dart';\n");
     write(appLib, "ui/inventory/page.dart", "import 'package:fl_app/ui/workflow/page.dart';\n");
     write(appLib, "ui/menu/page.dart", "import 'package:fl_app/data/session/repository.dart';\n");
     write(
@@ -125,10 +126,11 @@ test("import boundaries reject layer, cross-feature, and application Widgetbook 
     );
 
     const errors = validateImportBoundaries(appLib);
-    expect(errors).toHaveLength(4);
+    expect(errors).toHaveLength(5);
     expect(errors).toEqual(
       expect.arrayContaining([
         expect.stringContaining("data must not import"),
+        expect.stringContaining("application must depend on domain"),
         expect.stringContaining("must not import feature workflow"),
         expect.stringContaining("UI must depend on an abstract provider"),
         "ui/splash/page.dart: application must not import package:widgetbook/widgetbook.dart",

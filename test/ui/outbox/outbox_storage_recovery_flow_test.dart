@@ -28,10 +28,11 @@ void main() {
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
           outboxRepositoryHandleProvider.overrideWith((ref) {
             handleCreations++;
-            final repository = InMemoryOutboxRepository();
+            final storage = InMemoryOutboxStorage();
+            final repository = InMemoryOutboxRepository(storage);
             final handle = OutboxRepositoryHandle(
               repository: repository,
-              dispose: repository.dispose,
+              dispose: storage.dispose,
               verifyIntegrity: handleCreations == 1
                   ? () async => throw const OutboxStorageIntegrityException(OutboxStorageIntegrityFailure.corrupt)
                   : () async {},
