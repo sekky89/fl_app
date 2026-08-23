@@ -12,7 +12,8 @@ part of 'app_locale_provider.dart';
 @ProviderFor(AppLocaleController)
 final appLocaleControllerProvider = AppLocaleControllerProvider._();
 
-final class AppLocaleControllerProvider extends $NotifierProvider<AppLocaleController, ResolvedAppLocale> {
+final class AppLocaleControllerProvider
+    extends $NotifierProvider<AppLocaleController, ResolvedAppLocale> {
   AppLocaleControllerProvider._()
     : super(
         from: null,
@@ -33,11 +34,15 @@ final class AppLocaleControllerProvider extends $NotifierProvider<AppLocaleContr
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ResolvedAppLocale value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ResolvedAppLocale>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ResolvedAppLocale>(value),
+    );
   }
 }
 
-String _$appLocaleControllerHash() => r'971b63acf1ab0866b5c694e103d3b2749aa2fdc8';
+String _$appLocaleControllerHash() =>
+    r'971b63acf1ab0866b5c694e103d3b2749aa2fdc8';
 
 abstract class _$AppLocaleController extends $Notifier<ResolvedAppLocale> {
   ResolvedAppLocale build();

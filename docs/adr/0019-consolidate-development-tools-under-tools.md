@@ -36,13 +36,13 @@ project boundaryを持っていなかった。
 - Python／uvはrepository checkとOpenAPI validation／generator wrapperから不要になる。
 - Bun依存とlockfileをrepositoryで管理し、Node 26 LTS互換の標準APIを優先する。
 - `tools/checks`の変更はtsgo、Bun test、Biomeの全gateを通す必要がある。
-- OpenAPI Generator本体のJava artifactは従来どおりversionを固定して取得する。
+- OpenAPI構造検証とrepository checkのBun依存をlockfileで固定する。OpenAPI Generator固有依存はADR 0028で削除した。
 
 ## 検証
 
 - `mise run tools:checks`で型検査、test、lint、format checkが成功する。
 - `mise run l10n:validate`、`mise run architecture:validate`、`mise run api:validate`、
-  `mise run api:client:generate:check`が成功する。
+  `mise run api:client:swagger-poc:generate:check`が成功する。
 - `rg`でfirst-party Python fileとrootの`tool`／`tooling`参照が残っていないことを確認する。
 
 ## 再評価条件

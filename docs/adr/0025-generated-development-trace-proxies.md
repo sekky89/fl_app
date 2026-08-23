@@ -1,8 +1,9 @@
 # ADR 0025: 生成proxyでRepositoryとUseCaseの開発traceを行う
 
-- Status: Superseded by ADR 0026
+- Status: Superseded
 - Date: 2026-08-23
 - Supersedes: なし
+- Superseded by: ADR 0027
 
 ## 文脈
 

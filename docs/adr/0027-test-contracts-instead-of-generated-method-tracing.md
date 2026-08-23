@@ -1,4 +1,4 @@
-# ADR 0026: Repository／UseCase契約をテストで保証し、生成method traceを廃止する
+# ADR 0027: Repository／UseCase契約をテストで保証し、生成method traceを廃止する
 
 - Status: Accepted
 - Date: 2026-08-23
@@ -17,6 +17,11 @@ Dioには既にdebug diagnosticsがあり、アプリには型付き業務event�
 - 実行時観測はDio diagnostics、Riverpod observer、Navigator observer、performance logger、型付きの明示的な境界eventへ限定する。
 - 明示eventではpayload全体を記録せず、固定event ID、結果分類、所要時間、非機密なoperation／flow ID、必要最小限の件数を記録する。
 - 一時的な詳細診断が必要な場合は対象adapter境界へ明示的に追加し、問題解決後に撤去する。全methodへ自動展開する仕組みは再導入しない。
+
+## 却下案
+
+- 生成proxyを維持して出力値だけ減らす案は、契約保証と実行時診断の責務混同、generatorとDI分岐の変更費を残すため採用しない。
+- 各UseCase／Repositoryへloggerを手書きする案は、同じ重複観測を業務コードへ移すだけなので採用しない。
 
 ## 帰結
 

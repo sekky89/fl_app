@@ -17,7 +17,6 @@ abstract class ActionAccepted with _$ActionAccepted {
     required ActionAcceptedState state,
     required DateTime acceptedAt,
   }) = _ActionAccepted;
-
-  factory ActionAccepted.fromJson(Map<String, Object?> json) =>
-      _$ActionAcceptedFromJson(json);
+  
+  factory ActionAccepted.fromJson(Map<String, Object?> json) => _$ActionAcceptedFromJson(json);
 }

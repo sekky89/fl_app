@@ -16,12 +16,12 @@ abstract class SessionClient {
 
   static const Map<String, dynamic> getSessionConfigurationOpenapiExtras =
       <String, dynamic>{
-        'openapi': <String, dynamic>{
-          'tags': <String>["Session"],
-          'operationId': "getSessionConfiguration",
-          'externalDocsUrl': null,
-        },
-      };
+    'openapi': <String, dynamic>{
+      'tags': <String>["Session"],
+      'operationId': "getSessionConfiguration",
+      'externalDocsUrl': null,
+    },
+  };
 
   /// Load the immutable configuration snapshot for a login session.
   ///
@@ -36,8 +36,7 @@ abstract class SessionClient {
   Future<HttpResponse<SessionConfiguration>> getSessionConfiguration({
     @Header('Accept-Language') required AcceptLanguage acceptLanguage,
     @Header('X-Request-Id') String? xRequestId,
-    @Extras()
-    Map<String, dynamic>? extras =
+    @Extras() Map<String, dynamic>? extras =
         SessionClient.getSessionConfigurationOpenapiExtras,
     @DioOptions() RequestOptions? options,
   });

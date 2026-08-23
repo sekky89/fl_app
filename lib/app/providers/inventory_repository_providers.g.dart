@@ -22,7 +22,12 @@ final inventoryRepositoryProvider = InventoryRepositoryProvider._();
 /// selection and concrete construction stay at the application boundary.
 
 final class InventoryRepositoryProvider
-    extends $FunctionalProvider<InventoryRepository, InventoryRepository, InventoryRepository>
+    extends
+        $FunctionalProvider<
+          InventoryRepository,
+          InventoryRepository,
+          InventoryRepository
+        >
     with $Provider<InventoryRepository> {
   /// Composition root for the inventory repository implementation.
   ///
@@ -44,7 +49,9 @@ final class InventoryRepositoryProvider
 
   @$internal
   @override
-  $ProviderElement<InventoryRepository> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<InventoryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   InventoryRepository create(Ref ref) {
@@ -53,17 +60,27 @@ final class InventoryRepositoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryRepository value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventoryRepository>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<InventoryRepository>(value),
+    );
   }
 }
 
-String _$inventoryRepositoryHash() => r'8285e5c8f2c2c7d2b2f5f9ba94f9fb0a66d6d633';
+String _$inventoryRepositoryHash() =>
+    r'8285e5c8f2c2c7d2b2f5f9ba94f9fb0a66d6d633';
 
 @ProviderFor(loadInventoryShelvesUseCase)
-final loadInventoryShelvesUseCaseProvider = LoadInventoryShelvesUseCaseProvider._();
+final loadInventoryShelvesUseCaseProvider =
+    LoadInventoryShelvesUseCaseProvider._();
 
 final class LoadInventoryShelvesUseCaseProvider
-    extends $FunctionalProvider<LoadInventoryShelvesUseCase, LoadInventoryShelvesUseCase, LoadInventoryShelvesUseCase>
+    extends
+        $FunctionalProvider<
+          LoadInventoryShelvesUseCase,
+          LoadInventoryShelvesUseCase,
+          LoadInventoryShelvesUseCase
+        >
     with $Provider<LoadInventoryShelvesUseCase> {
   LoadInventoryShelvesUseCaseProvider._()
     : super(
@@ -81,7 +98,9 @@ final class LoadInventoryShelvesUseCaseProvider
 
   @$internal
   @override
-  $ProviderElement<LoadInventoryShelvesUseCase> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<LoadInventoryShelvesUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   LoadInventoryShelvesUseCase create(Ref ref) {
@@ -90,18 +109,27 @@ final class LoadInventoryShelvesUseCaseProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(LoadInventoryShelvesUseCase value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<LoadInventoryShelvesUseCase>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LoadInventoryShelvesUseCase>(value),
+    );
   }
 }
 
-String _$loadInventoryShelvesUseCaseHash() => r'b0dd5fc89fafca84ef7e9b8fa13436b584796fd3';
+String _$loadInventoryShelvesUseCaseHash() =>
+    r'b0dd5fc89fafca84ef7e9b8fa13436b584796fd3';
 
 @ProviderFor(loadInventoryProductsUseCase)
-final loadInventoryProductsUseCaseProvider = LoadInventoryProductsUseCaseProvider._();
+final loadInventoryProductsUseCaseProvider =
+    LoadInventoryProductsUseCaseProvider._();
 
 final class LoadInventoryProductsUseCaseProvider
     extends
-        $FunctionalProvider<LoadInventoryProductsUseCase, LoadInventoryProductsUseCase, LoadInventoryProductsUseCase>
+        $FunctionalProvider<
+          LoadInventoryProductsUseCase,
+          LoadInventoryProductsUseCase,
+          LoadInventoryProductsUseCase
+        >
     with $Provider<LoadInventoryProductsUseCase> {
   LoadInventoryProductsUseCaseProvider._()
     : super(
@@ -119,7 +147,9 @@ final class LoadInventoryProductsUseCaseProvider
 
   @$internal
   @override
-  $ProviderElement<LoadInventoryProductsUseCase> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<LoadInventoryProductsUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   LoadInventoryProductsUseCase create(Ref ref) {
@@ -128,8 +158,12 @@ final class LoadInventoryProductsUseCaseProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(LoadInventoryProductsUseCase value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<LoadInventoryProductsUseCase>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LoadInventoryProductsUseCase>(value),
+    );
   }
 }
 
-String _$loadInventoryProductsUseCaseHash() => r'3663d3896dfd5ddde8bf8dee57c96e3a2d1f2af4';
+String _$loadInventoryProductsUseCaseHash() =>
+    r'3663d3896dfd5ddde8bf8dee57c96e3a2d1f2af4';

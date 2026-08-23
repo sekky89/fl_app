@@ -21,7 +21,11 @@ import 'clients/operations_client.dart';
 /// code or arbitrary Widget definitions.
 ///
 class ApiClient {
-  ApiClient(Dio dio, {String? baseUrl}) : _dio = dio, _baseUrl = baseUrl;
+  ApiClient(
+    Dio dio, {
+    String? baseUrl,
+  })  : _dio = dio,
+        _baseUrl = baseUrl;
 
   final Dio _dio;
   final String? _baseUrl;
@@ -32,12 +36,9 @@ class ApiClient {
   WorkflowsClient? _workflows;
   OperationsClient? _operations;
 
-  SessionClient get session =>
-      _session ??= SessionClient(_dio, baseUrl: _baseUrl);
+  SessionClient get session => _session ??= SessionClient(_dio, baseUrl: _baseUrl);
 
-  WorkflowsClient get workflows =>
-      _workflows ??= WorkflowsClient(_dio, baseUrl: _baseUrl);
+  WorkflowsClient get workflows => _workflows ??= WorkflowsClient(_dio, baseUrl: _baseUrl);
 
-  OperationsClient get operations =>
-      _operations ??= OperationsClient(_dio, baseUrl: _baseUrl);
+  OperationsClient get operations => _operations ??= OperationsClient(_dio, baseUrl: _baseUrl);
 }

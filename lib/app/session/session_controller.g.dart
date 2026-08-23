@@ -13,7 +13,12 @@ part of 'session_controller.dart';
 final loginSessionConfigurationProvider = LoginSessionConfigurationFamily._();
 
 final class LoginSessionConfigurationProvider
-    extends $FunctionalProvider<SessionConfiguration, SessionConfiguration, SessionConfiguration>
+    extends
+        $FunctionalProvider<
+          SessionConfiguration,
+          SessionConfiguration,
+          SessionConfiguration
+        >
     with $Provider<SessionConfiguration> {
   LoginSessionConfigurationProvider._({
     required LoginSessionConfigurationFamily super.from,
@@ -38,7 +43,9 @@ final class LoginSessionConfigurationProvider
 
   @$internal
   @override
-  $ProviderElement<SessionConfiguration> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionConfiguration> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SessionConfiguration create(Ref ref) {
@@ -48,12 +55,16 @@ final class LoginSessionConfigurationProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionConfiguration value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionConfiguration>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionConfiguration>(value),
+    );
   }
 
   @override
   bool operator ==(Object other) {
-    return other is LoginSessionConfigurationProvider && other.argument == argument;
+    return other is LoginSessionConfigurationProvider &&
+        other.argument == argument;
   }
 
   @override
@@ -62,7 +73,8 @@ final class LoginSessionConfigurationProvider
   }
 }
 
-String _$loginSessionConfigurationHash() => r'77dcdaed3b0fd97ce7ffbdc02abe4c5c58d28c12';
+String _$loginSessionConfigurationHash() =>
+    r'77dcdaed3b0fd97ce7ffbdc02abe4c5c58d28c12';
 
 final class LoginSessionConfigurationFamily extends $Family
     with $FunctionalFamilyOverride<SessionConfiguration, LoginSessionId> {
@@ -85,7 +97,8 @@ final class LoginSessionConfigurationFamily extends $Family
 @ProviderFor(SessionController)
 final sessionControllerProvider = SessionControllerProvider._();
 
-final class SessionControllerProvider extends $NotifierProvider<SessionController, SessionState> {
+final class SessionControllerProvider
+    extends $NotifierProvider<SessionController, SessionState> {
   SessionControllerProvider._()
     : super(
         from: null,
@@ -106,7 +119,10 @@ final class SessionControllerProvider extends $NotifierProvider<SessionControlle
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionState>(value),
+    );
   }
 }
 
@@ -119,7 +135,13 @@ abstract class _$SessionController extends $Notifier<SessionState> {
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<SessionState, SessionState>;
     final element =
-        ref.element as $ClassProviderElement<AnyNotifier<SessionState, SessionState>, SessionState, Object?, Object?>;
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<SessionState, SessionState>,
+              SessionState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

@@ -31,15 +31,14 @@ Dart client generator、swagger_parser PoC、Go mock generatorは同じ契約を
 
 - 全consumerが同じnullable semanticsを生成する。
 - generator更新時は3.1機能の対応範囲と生成差分を確認する。
-- OpenAPI Generatorの3.1対応はbetaであるため、version更新時にDart contract testを
-  必須とする。
+- 選択したswagger_parserの3.1対応範囲はversion更新時にDart contract testで確認する。
 - OpenAPI 3.1／JSON Schema 2020-12の全keywordが各generatorで利用可能とはみなさない。
   新しいkeywordは代表fixtureで全consumerを検証してから契約へ導入する。
 
 ## 検証
 
 - `mise run api:validate`で3.1契約を検証する。
-- Dart client、swagger_parser PoC、Go mockを再生成し、生成差分checkを通す。
+- swagger_parser clientとGo mockを再生成し、生成差分checkを通す。
 - Dart client contract testとGo mock testでnullable、request／response、strict serverの
   observable contractを確認する。
 

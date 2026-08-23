@@ -20,19 +20,22 @@ final appFilterViewModelProvider = AppFilterViewModelFamily._();
 ///
 /// This provider intentionally has no persistence dependency. A new root
 /// ProviderScope therefore starts from [AppFilterState]'s defaults.
-final class AppFilterViewModelProvider extends $NotifierProvider<AppFilterViewModel, AppFilterState> {
+final class AppFilterViewModelProvider
+    extends $NotifierProvider<AppFilterViewModel, AppFilterState> {
   /// Keeps an explicitly app-owned filter in memory until the process ends.
   ///
   /// This provider intentionally has no persistence dependency. A new root
   /// ProviderScope therefore starts from [AppFilterState]'s defaults.
-  AppFilterViewModelProvider._({required AppFilterViewModelFamily super.from, required AppFilterId super.argument})
-    : super(
-        retry: null,
-        name: r'appFilterViewModelProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  AppFilterViewModelProvider._({
+    required AppFilterViewModelFamily super.from,
+    required AppFilterId super.argument,
+  }) : super(
+         retry: null,
+         name: r'appFilterViewModelProvider',
+         isAutoDispose: false,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$appFilterViewModelHash();
@@ -50,7 +53,10 @@ final class AppFilterViewModelProvider extends $NotifierProvider<AppFilterViewMo
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AppFilterState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AppFilterState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppFilterState>(value),
+    );
   }
 
   @override
@@ -64,7 +70,8 @@ final class AppFilterViewModelProvider extends $NotifierProvider<AppFilterViewMo
   }
 }
 
-String _$appFilterViewModelHash() => r'0c360ec11bd395f86b89b90a4a5b6d923376074f';
+String _$appFilterViewModelHash() =>
+    r'0c360ec11bd395f86b89b90a4a5b6d923376074f';
 
 /// Keeps an explicitly app-owned filter in memory until the process ends.
 ///
@@ -72,7 +79,14 @@ String _$appFilterViewModelHash() => r'0c360ec11bd395f86b89b90a4a5b6d923376074f'
 /// ProviderScope therefore starts from [AppFilterState]'s defaults.
 
 final class AppFilterViewModelFamily extends $Family
-    with $ClassFamilyOverride<AppFilterViewModel, AppFilterState, AppFilterState, AppFilterState, AppFilterId> {
+    with
+        $ClassFamilyOverride<
+          AppFilterViewModel,
+          AppFilterState,
+          AppFilterState,
+          AppFilterState,
+          AppFilterId
+        > {
   AppFilterViewModelFamily._()
     : super(
         retry: null,
@@ -87,7 +101,8 @@ final class AppFilterViewModelFamily extends $Family
   /// This provider intentionally has no persistence dependency. A new root
   /// ProviderScope therefore starts from [AppFilterState]'s defaults.
 
-  AppFilterViewModelProvider call(AppFilterId filterId) => AppFilterViewModelProvider._(argument: filterId, from: this);
+  AppFilterViewModelProvider call(AppFilterId filterId) =>
+      AppFilterViewModelProvider._(argument: filterId, from: this);
 
   @override
   String toString() => r'appFilterViewModelProvider';
@@ -109,7 +124,12 @@ abstract class _$AppFilterViewModel extends $Notifier<AppFilterState> {
     final ref = this.ref as $Ref<AppFilterState, AppFilterState>;
     final element =
         ref.element
-            as $ClassProviderElement<AnyNotifier<AppFilterState, AppFilterState>, AppFilterState, Object?, Object?>;
+            as $ClassProviderElement<
+              AnyNotifier<AppFilterState, AppFilterState>,
+              AppFilterState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, () => build(_$args));
   }
 }

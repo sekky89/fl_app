@@ -14,7 +14,8 @@ part of 'app_overlay_controller.dart';
 final appOverlayControllerProvider = AppOverlayControllerProvider._();
 
 /// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
-final class AppOverlayControllerProvider extends $NotifierProvider<AppOverlayController, AppOverlayState> {
+final class AppOverlayControllerProvider
+    extends $NotifierProvider<AppOverlayController, AppOverlayState> {
   /// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
   AppOverlayControllerProvider._()
     : super(
@@ -36,11 +37,15 @@ final class AppOverlayControllerProvider extends $NotifierProvider<AppOverlayCon
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AppOverlayState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<AppOverlayState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppOverlayState>(value),
+    );
   }
 }
 
-String _$appOverlayControllerHash() => r'c37f9d855717acb3b18f4d0a2aeb90c894dfbe79';
+String _$appOverlayControllerHash() =>
+    r'c37f9d855717acb3b18f4d0a2aeb90c894dfbe79';
 
 /// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
 
@@ -52,7 +57,12 @@ abstract class _$AppOverlayController extends $Notifier<AppOverlayState> {
     final ref = this.ref as $Ref<AppOverlayState, AppOverlayState>;
     final element =
         ref.element
-            as $ClassProviderElement<AnyNotifier<AppOverlayState, AppOverlayState>, AppOverlayState, Object?, Object?>;
+            as $ClassProviderElement<
+              AnyNotifier<AppOverlayState, AppOverlayState>,
+              AppOverlayState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

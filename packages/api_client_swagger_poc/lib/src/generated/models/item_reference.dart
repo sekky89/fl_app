@@ -14,7 +14,6 @@ abstract class ItemReference with _$ItemReference {
     required String version,
     required String title,
   }) = _ItemReference;
-
-  factory ItemReference.fromJson(Map<String, Object?> json) =>
-      _$ItemReferenceFromJson(json);
+  
+  factory ItemReference.fromJson(Map<String, Object?> json) => _$ItemReferenceFromJson(json);
 }

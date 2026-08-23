@@ -13,7 +13,12 @@ part of 'api_performance_probe_providers.dart';
 final measuredApiClientFactoryProvider = MeasuredApiClientFactoryProvider._();
 
 final class MeasuredApiClientFactoryProvider
-    extends $FunctionalProvider<MeasuredApiClientFactory, MeasuredApiClientFactory, MeasuredApiClientFactory>
+    extends
+        $FunctionalProvider<
+          MeasuredApiClientFactory,
+          MeasuredApiClientFactory,
+          MeasuredApiClientFactory
+        >
     with $Provider<MeasuredApiClientFactory> {
   MeasuredApiClientFactoryProvider._()
     : super(
@@ -31,7 +36,9 @@ final class MeasuredApiClientFactoryProvider
 
   @$internal
   @override
-  $ProviderElement<MeasuredApiClientFactory> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<MeasuredApiClientFactory> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   MeasuredApiClientFactory create(Ref ref) {
@@ -40,17 +47,26 @@ final class MeasuredApiClientFactoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(MeasuredApiClientFactory value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<MeasuredApiClientFactory>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MeasuredApiClientFactory>(value),
+    );
   }
 }
 
-String _$measuredApiClientFactoryHash() => r'7063c3c75a4fb757bdd46a512ac2c721ada3d8fa';
+String _$measuredApiClientFactoryHash() =>
+    r'7063c3c75a4fb757bdd46a512ac2c721ada3d8fa';
 
 @ProviderFor(apiPerformanceProbeRunner)
 final apiPerformanceProbeRunnerProvider = ApiPerformanceProbeRunnerProvider._();
 
 final class ApiPerformanceProbeRunnerProvider
-    extends $FunctionalProvider<ApiPerformanceProbeRunner, ApiPerformanceProbeRunner, ApiPerformanceProbeRunner>
+    extends
+        $FunctionalProvider<
+          ApiPerformanceProbeRunner,
+          ApiPerformanceProbeRunner,
+          ApiPerformanceProbeRunner
+        >
     with $Provider<ApiPerformanceProbeRunner> {
   ApiPerformanceProbeRunnerProvider._()
     : super(
@@ -68,7 +84,9 @@ final class ApiPerformanceProbeRunnerProvider
 
   @$internal
   @override
-  $ProviderElement<ApiPerformanceProbeRunner> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<ApiPerformanceProbeRunner> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   ApiPerformanceProbeRunner create(Ref ref) {
@@ -77,8 +95,12 @@ final class ApiPerformanceProbeRunnerProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ApiPerformanceProbeRunner value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ApiPerformanceProbeRunner>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ApiPerformanceProbeRunner>(value),
+    );
   }
 }
 
-String _$apiPerformanceProbeRunnerHash() => r'f0b49259e0e89092d176c8fa02d89fb89694dc02';
+String _$apiPerformanceProbeRunnerHash() =>
+    r'f0b49259e0e89092d176c8fa02d89fb89694dc02';

@@ -279,7 +279,6 @@ List<String> _recommendedTasks({
     for (final package in impactedPackages) {
       tasks.add(switch (package) {
         'apps/app_widgetbook' => 'mise run test:app-widgetbook',
-        'packages/api_client' => 'mise run test:api-client',
         'packages/api_client_swagger_poc' => 'mise run test:api-client:swagger-poc',
         'packages/api_runtime' => 'mise run test:api-runtime',
         'packages/design_system' => 'mise run test:design-system',

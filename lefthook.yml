@@ -6,9 +6,13 @@ pre-push:
       priority: 1
       glob: "**/*.dart"
       exclude:
+        - "**/generated/**"
         - "**/*.g.dart"
         - "**/*.freezed.dart"
         - "**/*.drift.dart"
+        - "**/*.mocks.dart"
+        - "**/*.gen.dart"
+        - "**/*.gr.dart"
       run: mise exec -- dart format --line-length 120 --output=none --set-exit-if-changed {push_files}
     analyze:
       priority: 2

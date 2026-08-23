@@ -28,18 +28,6 @@ Future<void> main(List<String> arguments) async {
     if (exitCode != 0) exit(exitCode);
   }
 
-  final generatedPaths = _generatedFiles(packages).map((file) => file.absolute.path).toList(growable: false)..sort();
-  if (generatedPaths.isNotEmpty) {
-    final formatProcess = await Process.start(Platform.resolvedExecutable, [
-      'format',
-      '--line-length',
-      '120',
-      ...generatedPaths,
-    ], mode: ProcessStartMode.inheritStdio);
-    final formatExitCode = await formatProcess.exitCode;
-    if (formatExitCode != 0) exit(formatExitCode);
-  }
-
   if (!checkOnly) {
     stdout.writeln('Dart generated sources updated.');
     return;

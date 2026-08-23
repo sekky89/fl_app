@@ -17,7 +17,8 @@ final feedbackProbeStartDelayProvider = FeedbackProbeStartDelayProvider._();
 /// Small delay keeps the running state observable and gives page disposal a
 /// deterministic cancellation point before any native feedback is invoked.
 
-final class FeedbackProbeStartDelayProvider extends $FunctionalProvider<Duration, Duration, Duration>
+final class FeedbackProbeStartDelayProvider
+    extends $FunctionalProvider<Duration, Duration, Duration>
     with $Provider<Duration> {
   /// Small delay keeps the running state observable and gives page disposal a
   /// deterministic cancellation point before any native feedback is invoked.
@@ -37,7 +38,8 @@ final class FeedbackProbeStartDelayProvider extends $FunctionalProvider<Duration
 
   @$internal
   @override
-  $ProviderElement<Duration> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Duration> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   Duration create(Ref ref) {
@@ -46,11 +48,15 @@ final class FeedbackProbeStartDelayProvider extends $FunctionalProvider<Duration
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Duration value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Duration>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Duration>(value),
+    );
   }
 }
 
-String _$feedbackProbeStartDelayHash() => r'ab0df407f3594f31ca28a7e71073cf1160134727';
+String _$feedbackProbeStartDelayHash() =>
+    r'ab0df407f3594f31ca28a7e71073cf1160134727';
 
 /// Page-scoped probe. Disposing the Validation Lab invalidates pending work,
 /// and a second invocation while running is ignored.
@@ -60,7 +66,8 @@ final feedbackProbeControllerProvider = FeedbackProbeControllerProvider._();
 
 /// Page-scoped probe. Disposing the Validation Lab invalidates pending work,
 /// and a second invocation while running is ignored.
-final class FeedbackProbeControllerProvider extends $NotifierProvider<FeedbackProbeController, FeedbackProbeState> {
+final class FeedbackProbeControllerProvider
+    extends $NotifierProvider<FeedbackProbeController, FeedbackProbeState> {
   /// Page-scoped probe. Disposing the Validation Lab invalidates pending work,
   /// and a second invocation while running is ignored.
   FeedbackProbeControllerProvider._()
@@ -83,11 +90,15 @@ final class FeedbackProbeControllerProvider extends $NotifierProvider<FeedbackPr
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(FeedbackProbeState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<FeedbackProbeState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FeedbackProbeState>(value),
+    );
   }
 }
 
-String _$feedbackProbeControllerHash() => r'4fe4a548cce3ea2ac985671ceeae17c66a4918fc';
+String _$feedbackProbeControllerHash() =>
+    r'4fe4a548cce3ea2ac985671ceeae17c66a4918fc';
 
 /// Page-scoped probe. Disposing the Validation Lab invalidates pending work,
 /// and a second invocation while running is ignored.

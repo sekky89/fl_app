@@ -18,7 +18,6 @@ abstract class Step2ItemPage with _$Step2ItemPage {
     required bool hasMore,
     String? nextCursor,
   }) = _Step2ItemPage;
-
-  factory Step2ItemPage.fromJson(Map<String, Object?> json) =>
-      _$Step2ItemPageFromJson(json);
+  
+  factory Step2ItemPage.fromJson(Map<String, Object?> json) => _$Step2ItemPageFromJson(json);
 }

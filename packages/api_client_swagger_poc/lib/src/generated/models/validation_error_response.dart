@@ -19,7 +19,6 @@ abstract class ValidationErrorResponse with _$ValidationErrorResponse {
     required bool retryable,
     required List<FieldError> fieldErrors,
   }) = _ValidationErrorResponse;
-
-  factory ValidationErrorResponse.fromJson(Map<String, Object?> json) =>
-      _$ValidationErrorResponseFromJson(json);
+  
+  factory ValidationErrorResponse.fromJson(Map<String, Object?> json) => _$ValidationErrorResponseFromJson(json);
 }

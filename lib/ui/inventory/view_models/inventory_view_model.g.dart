@@ -16,7 +16,12 @@ final submitInventoryUseCaseProvider = SubmitInventoryUseCaseProvider._();
 /// Composition must supply the application action used by this ViewModel.
 
 final class SubmitInventoryUseCaseProvider
-    extends $FunctionalProvider<SubmitInventoryUseCase, SubmitInventoryUseCase, SubmitInventoryUseCase>
+    extends
+        $FunctionalProvider<
+          SubmitInventoryUseCase,
+          SubmitInventoryUseCase,
+          SubmitInventoryUseCase
+        >
     with $Provider<SubmitInventoryUseCase> {
   /// Composition must supply the application action used by this ViewModel.
   SubmitInventoryUseCaseProvider._()
@@ -35,7 +40,9 @@ final class SubmitInventoryUseCaseProvider
 
   @$internal
   @override
-  $ProviderElement<SubmitInventoryUseCase> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SubmitInventoryUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SubmitInventoryUseCase create(Ref ref) {
@@ -44,21 +51,31 @@ final class SubmitInventoryUseCaseProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SubmitInventoryUseCase value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SubmitInventoryUseCase>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SubmitInventoryUseCase>(value),
+    );
   }
 }
 
-String _$submitInventoryUseCaseHash() => r'ad93d0b0918d4bfe5855c67579b2dc9300a3e915';
+String _$submitInventoryUseCaseHash() =>
+    r'ad93d0b0918d4bfe5855c67579b2dc9300a3e915';
 
 /// Composition must supply the login-session metadata for a submission.
 
 @ProviderFor(inventorySubmissionContext)
-final inventorySubmissionContextProvider = InventorySubmissionContextProvider._();
+final inventorySubmissionContextProvider =
+    InventorySubmissionContextProvider._();
 
 /// Composition must supply the login-session metadata for a submission.
 
 final class InventorySubmissionContextProvider
-    extends $FunctionalProvider<InventorySubmissionContext, InventorySubmissionContext, InventorySubmissionContext>
+    extends
+        $FunctionalProvider<
+          InventorySubmissionContext,
+          InventorySubmissionContext,
+          InventorySubmissionContext
+        >
     with $Provider<InventorySubmissionContext> {
   /// Composition must supply the login-session metadata for a submission.
   InventorySubmissionContextProvider._()
@@ -77,7 +94,9 @@ final class InventorySubmissionContextProvider
 
   @$internal
   @override
-  $ProviderElement<InventorySubmissionContext> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<InventorySubmissionContext> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   InventorySubmissionContext create(Ref ref) {
@@ -86,17 +105,27 @@ final class InventorySubmissionContextProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventorySubmissionContext value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventorySubmissionContext>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<InventorySubmissionContext>(value),
+    );
   }
 }
 
-String _$inventorySubmissionContextHash() => r'99d0daf5f8c025639fef945c7a29fd2ca760ecf5';
+String _$inventorySubmissionContextHash() =>
+    r'99d0daf5f8c025639fef945c7a29fd2ca760ecf5';
 
 @ProviderFor(inventoryOperationIdFactory)
-final inventoryOperationIdFactoryProvider = InventoryOperationIdFactoryProvider._();
+final inventoryOperationIdFactoryProvider =
+    InventoryOperationIdFactoryProvider._();
 
 final class InventoryOperationIdFactoryProvider
-    extends $FunctionalProvider<InventoryOperationIdFactory, InventoryOperationIdFactory, InventoryOperationIdFactory>
+    extends
+        $FunctionalProvider<
+          InventoryOperationIdFactory,
+          InventoryOperationIdFactory,
+          InventoryOperationIdFactory
+        >
     with $Provider<InventoryOperationIdFactory> {
   InventoryOperationIdFactoryProvider._()
     : super(
@@ -114,7 +143,9 @@ final class InventoryOperationIdFactoryProvider
 
   @$internal
   @override
-  $ProviderElement<InventoryOperationIdFactory> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<InventoryOperationIdFactory> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   InventoryOperationIdFactory create(Ref ref) {
@@ -123,24 +154,31 @@ final class InventoryOperationIdFactoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryOperationIdFactory value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventoryOperationIdFactory>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<InventoryOperationIdFactory>(value),
+    );
   }
 }
 
-String _$inventoryOperationIdFactoryHash() => r'bd35b32dc9cbcfa6a19ba39531518fc8ae77fcd3';
+String _$inventoryOperationIdFactoryHash() =>
+    r'bd35b32dc9cbcfa6a19ba39531518fc8ae77fcd3';
 
 @ProviderFor(InventoryViewModel)
 final inventoryViewModelProvider = InventoryViewModelFamily._();
 
-final class InventoryViewModelProvider extends $NotifierProvider<InventoryViewModel, InventoryState> {
-  InventoryViewModelProvider._({required InventoryViewModelFamily super.from, required FlowInstanceId super.argument})
-    : super(
-        retry: null,
-        name: r'inventoryViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+final class InventoryViewModelProvider
+    extends $NotifierProvider<InventoryViewModel, InventoryState> {
+  InventoryViewModelProvider._({
+    required InventoryViewModelFamily super.from,
+    required FlowInstanceId super.argument,
+  }) : super(
+         retry: null,
+         name: r'inventoryViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$inventoryViewModelHash();
@@ -158,7 +196,10 @@ final class InventoryViewModelProvider extends $NotifierProvider<InventoryViewMo
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<InventoryState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<InventoryState>(value),
+    );
   }
 
   @override
@@ -172,10 +213,18 @@ final class InventoryViewModelProvider extends $NotifierProvider<InventoryViewMo
   }
 }
 
-String _$inventoryViewModelHash() => r'a88b097c74e3a0bf23c87b0f6d6ca32422da658f';
+String _$inventoryViewModelHash() =>
+    r'a88b097c74e3a0bf23c87b0f6d6ca32422da658f';
 
 final class InventoryViewModelFamily extends $Family
-    with $ClassFamilyOverride<InventoryViewModel, InventoryState, InventoryState, InventoryState, FlowInstanceId> {
+    with
+        $ClassFamilyOverride<
+          InventoryViewModel,
+          InventoryState,
+          InventoryState,
+          InventoryState,
+          FlowInstanceId
+        > {
   InventoryViewModelFamily._()
     : super(
         retry: null,
@@ -185,7 +234,8 @@ final class InventoryViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  InventoryViewModelProvider call(FlowInstanceId flowId) => InventoryViewModelProvider._(argument: flowId, from: this);
+  InventoryViewModelProvider call(FlowInstanceId flowId) =>
+      InventoryViewModelProvider._(argument: flowId, from: this);
 
   @override
   String toString() => r'inventoryViewModelProvider';
@@ -202,7 +252,12 @@ abstract class _$InventoryViewModel extends $Notifier<InventoryState> {
     final ref = this.ref as $Ref<InventoryState, InventoryState>;
     final element =
         ref.element
-            as $ClassProviderElement<AnyNotifier<InventoryState, InventoryState>, InventoryState, Object?, Object?>;
+            as $ClassProviderElement<
+              AnyNotifier<InventoryState, InventoryState>,
+              InventoryState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, () => build(_$args));
   }
 }

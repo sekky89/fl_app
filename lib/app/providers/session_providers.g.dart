@@ -13,7 +13,12 @@ part of 'session_providers.dart';
 final sessionRepositoryProvider = SessionRepositoryProvider._();
 
 final class SessionRepositoryProvider
-    extends $FunctionalProvider<SessionRepository, SessionRepository, SessionRepository>
+    extends
+        $FunctionalProvider<
+          SessionRepository,
+          SessionRepository,
+          SessionRepository
+        >
     with $Provider<SessionRepository> {
   SessionRepositoryProvider._()
     : super(
@@ -31,7 +36,9 @@ final class SessionRepositoryProvider
 
   @$internal
   @override
-  $ProviderElement<SessionRepository> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SessionRepository create(Ref ref) {
@@ -40,14 +47,18 @@ final class SessionRepositoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionRepository value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionRepository>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionRepository>(value),
+    );
   }
 }
 
 String _$sessionRepositoryHash() => r'1d8bebc79d9ab387408c7f4839580a3d6a3f8ef9';
 
 @ProviderFor(loadSessionConfigurationUseCase)
-final loadSessionConfigurationUseCaseProvider = LoadSessionConfigurationUseCaseProvider._();
+final loadSessionConfigurationUseCaseProvider =
+    LoadSessionConfigurationUseCaseProvider._();
 
 final class LoadSessionConfigurationUseCaseProvider
     extends
@@ -73,8 +84,9 @@ final class LoadSessionConfigurationUseCaseProvider
 
   @$internal
   @override
-  $ProviderElement<LoadSessionConfigurationUseCase> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<LoadSessionConfigurationUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   LoadSessionConfigurationUseCase create(Ref ref) {
@@ -85,17 +97,21 @@ final class LoadSessionConfigurationUseCaseProvider
   Override overrideWithValue(LoadSessionConfigurationUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<LoadSessionConfigurationUseCase>(value),
+      providerOverride: $SyncValueProvider<LoadSessionConfigurationUseCase>(
+        value,
+      ),
     );
   }
 }
 
-String _$loadSessionConfigurationUseCaseHash() => r'ec615a9d440b02029f6e40dfca3279045c3d311b';
+String _$loadSessionConfigurationUseCaseHash() =>
+    r'ec615a9d440b02029f6e40dfca3279045c3d311b';
 
 @ProviderFor(uuid)
 final uuidProvider = UuidProvider._();
 
-final class UuidProvider extends $FunctionalProvider<Uuid, Uuid, Uuid> with $Provider<Uuid> {
+final class UuidProvider extends $FunctionalProvider<Uuid, Uuid, Uuid>
+    with $Provider<Uuid> {
   UuidProvider._()
     : super(
         from: null,
@@ -112,7 +128,8 @@ final class UuidProvider extends $FunctionalProvider<Uuid, Uuid, Uuid> with $Pro
 
   @$internal
   @override
-  $ProviderElement<Uuid> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Uuid> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   Uuid create(Ref ref) {
@@ -121,7 +138,10 @@ final class UuidProvider extends $FunctionalProvider<Uuid, Uuid, Uuid> with $Pro
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Uuid value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Uuid>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Uuid>(value),
+    );
   }
 }
 
@@ -130,7 +150,9 @@ String _$uuidHash() => r'63633bd7add95a8e80ee3cd2fbccd7919f6eebc9';
 @ProviderFor(splashDelay)
 final splashDelayProvider = SplashDelayProvider._();
 
-final class SplashDelayProvider extends $FunctionalProvider<Duration, Duration, Duration> with $Provider<Duration> {
+final class SplashDelayProvider
+    extends $FunctionalProvider<Duration, Duration, Duration>
+    with $Provider<Duration> {
   SplashDelayProvider._()
     : super(
         from: null,
@@ -147,7 +169,8 @@ final class SplashDelayProvider extends $FunctionalProvider<Duration, Duration, 
 
   @$internal
   @override
-  $ProviderElement<Duration> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<Duration> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   Duration create(Ref ref) {
@@ -156,7 +179,10 @@ final class SplashDelayProvider extends $FunctionalProvider<Duration, Duration, 
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Duration value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<Duration>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Duration>(value),
+    );
   }
 }
 
@@ -170,7 +196,12 @@ final sessionActivationProvider = SessionActivationProvider._();
 /// App-level orchestration executed immediately before a login session loads.
 
 final class SessionActivationProvider
-    extends $FunctionalProvider<SessionActivation, SessionActivation, SessionActivation>
+    extends
+        $FunctionalProvider<
+          SessionActivation,
+          SessionActivation,
+          SessionActivation
+        >
     with $Provider<SessionActivation> {
   /// App-level orchestration executed immediately before a login session loads.
   SessionActivationProvider._()
@@ -189,7 +220,9 @@ final class SessionActivationProvider
 
   @$internal
   @override
-  $ProviderElement<SessionActivation> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionActivation> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SessionActivation create(Ref ref) {
@@ -198,7 +231,10 @@ final class SessionActivationProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionActivation value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionActivation>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionActivation>(value),
+    );
   }
 }
 
@@ -212,7 +248,12 @@ final sessionTerminationProvider = SessionTerminationProvider._();
 /// App composition cleanup that must run before login-session state is cleared.
 
 final class SessionTerminationProvider
-    extends $FunctionalProvider<SessionTermination, SessionTermination, SessionTermination>
+    extends
+        $FunctionalProvider<
+          SessionTermination,
+          SessionTermination,
+          SessionTermination
+        >
     with $Provider<SessionTermination> {
   /// App composition cleanup that must run before login-session state is cleared.
   SessionTerminationProvider._()
@@ -231,7 +272,9 @@ final class SessionTerminationProvider
 
   @$internal
   @override
-  $ProviderElement<SessionTermination> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionTermination> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SessionTermination create(Ref ref) {
@@ -240,8 +283,12 @@ final class SessionTerminationProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionTermination value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionTermination>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionTermination>(value),
+    );
   }
 }
 
-String _$sessionTerminationHash() => r'cc837453aa9c1e27ffa294ff9151ecef2fd96b98';
+String _$sessionTerminationHash() =>
+    r'cc837453aa9c1e27ffa294ff9151ecef2fd96b98';

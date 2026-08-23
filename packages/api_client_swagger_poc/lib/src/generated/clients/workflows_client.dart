@@ -19,28 +19,28 @@ abstract class WorkflowsClient {
 
   static const Map<String, dynamic> listStep1ItemsOpenapiExtras =
       <String, dynamic>{
-        'openapi': <String, dynamic>{
-          'tags': <String>["Workflows"],
-          'operationId': "listStep1Items",
-          'externalDocsUrl': null,
-        },
-      };
+    'openapi': <String, dynamic>{
+      'tags': <String>["Workflows"],
+      'operationId': "listStep1Items",
+      'externalDocsUrl': null,
+    },
+  };
   static const Map<String, dynamic> listStep2ItemsOpenapiExtras =
       <String, dynamic>{
-        'openapi': <String, dynamic>{
-          'tags': <String>["Workflows"],
-          'operationId': "listStep2Items",
-          'externalDocsUrl': null,
-        },
-      };
+    'openapi': <String, dynamic>{
+      'tags': <String>["Workflows"],
+      'operationId': "listStep2Items",
+      'externalDocsUrl': null,
+    },
+  };
   static const Map<String, dynamic> executeWorkflowActionOpenapiExtras =
       <String, dynamic>{
-        'openapi': <String, dynamic>{
-          'tags': <String>["Workflows"],
-          'operationId': "executeWorkflowAction",
-          'externalDocsUrl': null,
-        },
-      };
+    'openapi': <String, dynamic>{
+      'tags': <String>["Workflows"],
+      'operationId': "executeWorkflowAction",
+      'externalDocsUrl': null,
+    },
+  };
 
   /// List selectable Step 1 items for a workflow.
   ///
@@ -60,8 +60,8 @@ abstract class WorkflowsClient {
     @Query('cursor') String? cursor,
     @Query('query') String? query,
     @Query('filterId') String? filterId,
-    @Extras()
-    Map<String, dynamic>? extras = WorkflowsClient.listStep1ItemsOpenapiExtras,
+    @Extras() Map<String, dynamic>? extras =
+        WorkflowsClient.listStep1ItemsOpenapiExtras,
     @DioOptions() RequestOptions? options,
   });
 
@@ -86,8 +86,8 @@ abstract class WorkflowsClient {
     @Query('cursor') String? cursor,
     @Query('query') String? query,
     @Query('filterId') String? filterId,
-    @Extras()
-    Map<String, dynamic>? extras = WorkflowsClient.listStep2ItemsOpenapiExtras,
+    @Extras() Map<String, dynamic>? extras =
+        WorkflowsClient.listStep2ItemsOpenapiExtras,
     @DioOptions() RequestOptions? options,
   });
 
@@ -109,8 +109,7 @@ abstract class WorkflowsClient {
     @Header('Idempotency-Key') required String idempotencyKey,
     @Body() required ActionExecutionRequest body,
     @Header('X-Request-Id') String? xRequestId,
-    @Extras()
-    Map<String, dynamic>? extras =
+    @Extras() Map<String, dynamic>? extras =
         WorkflowsClient.executeWorkflowActionOpenapiExtras,
     @DioOptions() RequestOptions? options,
   });

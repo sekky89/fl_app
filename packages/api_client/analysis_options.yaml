@@ -1,9 +1,0 @@
-analyzer:
-  errors:
-    # Emitted by OpenAPI Generator 7.24.0 templates. Generated sources are
-    # never edited manually; package tests still compile and exercise them.
-    unused_element_parameter: ignore
-    unused_import: ignore
-
-formatter:
-  page_width: 120

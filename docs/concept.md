@@ -463,7 +463,7 @@ Native Launch Screen（flutter_native_splash）
 - Freezedのcollection viewだけをdefensive copyとみなさない。Repository snapshot等が呼び出し元のmutable collectionから独立する必要がある場合は、public factoryまたは境界処理で`List.unmodifiable`／`Map.unmodifiable`へコピーしてから生成constructorへ渡し、その不変性をtestする。
 - constは不変Widget、token、fixtureの再生成抑制、code generationはState、provider、route、serializationの構造契約とboilerplate削減を担う。行数削減をruntime性能改善とみなさず、性能判断は計測する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
-- Flutter appは`swagger_parser`がFreezed／Retrofit向けに生成する`api_client_swagger_poc`を利用する。OpenAPI Generator版`api_client`は比較、生成互換性検証、rollback候補としてworkspaceに保持し、app runtimeからは依存しない。
+- Flutter appは`swagger_parser`がFreezed／Retrofit向けに生成する`api_client_swagger_poc`を利用する。比較で劣勢かつruntime未使用だったOpenAPI Generator版は、二重生成・依存・品質gateの保守費を避けるため削除し、rollback候補として保持しない。
 - API契約のsource of truthはOpenAPI 3.1.0とし、nullableは`type: [T, "null"]`または`anyOf`で表現する。契約を消費するclient／mock generatorは3.1対応版へ固定し、同じ契約からの生成差分をCIで検証する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。

@@ -19,9 +19,9 @@ abstract class ActionDefinition with _$ActionDefinition {
     required LocalizedText label,
     required ActionDefinitionTarget target,
     required List<ActionFieldDefinition> inputFields,
-    @Default(false) bool requiresConfirmation,
+    @Default(false)
+    bool requiresConfirmation,
   }) = _ActionDefinition;
-
-  factory ActionDefinition.fromJson(Map<String, Object?> json) =>
-      _$ActionDefinitionFromJson(json);
+  
+  factory ActionDefinition.fromJson(Map<String, Object?> json) => _$ActionDefinitionFromJson(json);
 }

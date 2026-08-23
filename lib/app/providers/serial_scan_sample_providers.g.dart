@@ -13,7 +13,12 @@ part of 'serial_scan_sample_providers.dart';
 final serialReferenceRepositoryProvider = SerialReferenceRepositoryProvider._();
 
 final class SerialReferenceRepositoryProvider
-    extends $FunctionalProvider<SerialReferenceRepository, SerialReferenceRepository, SerialReferenceRepository>
+    extends
+        $FunctionalProvider<
+          SerialReferenceRepository,
+          SerialReferenceRepository,
+          SerialReferenceRepository
+        >
     with $Provider<SerialReferenceRepository> {
   SerialReferenceRepositoryProvider._()
     : super(
@@ -31,7 +36,9 @@ final class SerialReferenceRepositoryProvider
 
   @$internal
   @override
-  $ProviderElement<SerialReferenceRepository> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SerialReferenceRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SerialReferenceRepository create(Ref ref) {
@@ -40,14 +47,19 @@ final class SerialReferenceRepositoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SerialReferenceRepository value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SerialReferenceRepository>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SerialReferenceRepository>(value),
+    );
   }
 }
 
-String _$serialReferenceRepositoryHash() => r'007f8c40cc70900b4e7df81f4630cf516ce64d89';
+String _$serialReferenceRepositoryHash() =>
+    r'007f8c40cc70900b4e7df81f4630cf516ce64d89';
 
 @ProviderFor(loadSerialReferenceSnapshotUseCase)
-final loadSerialReferenceSnapshotUseCaseProvider = LoadSerialReferenceSnapshotUseCaseProvider._();
+final loadSerialReferenceSnapshotUseCaseProvider =
+    LoadSerialReferenceSnapshotUseCaseProvider._();
 
 final class LoadSerialReferenceSnapshotUseCaseProvider
     extends
@@ -69,12 +81,14 @@ final class LoadSerialReferenceSnapshotUseCaseProvider
       );
 
   @override
-  String debugGetCreateSourceHash() => _$loadSerialReferenceSnapshotUseCaseHash();
+  String debugGetCreateSourceHash() =>
+      _$loadSerialReferenceSnapshotUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<LoadSerialReferenceSnapshotUseCase> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<LoadSerialReferenceSnapshotUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   LoadSerialReferenceSnapshotUseCase create(Ref ref) {
@@ -85,9 +99,12 @@ final class LoadSerialReferenceSnapshotUseCaseProvider
   Override overrideWithValue(LoadSerialReferenceSnapshotUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<LoadSerialReferenceSnapshotUseCase>(value),
+      providerOverride: $SyncValueProvider<LoadSerialReferenceSnapshotUseCase>(
+        value,
+      ),
     );
   }
 }
 
-String _$loadSerialReferenceSnapshotUseCaseHash() => r'35ec202b184bf3b752bb08b6a29956820522bd1d';
+String _$loadSerialReferenceSnapshotUseCaseHash() =>
+    r'35ec202b184bf3b752bb08b6a29956820522bd1d';

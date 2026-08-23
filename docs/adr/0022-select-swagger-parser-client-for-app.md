@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-08-23
 - Supersedes: ADR 0010
+- Amended by: ADR 0029
 
 ## 文脈
 

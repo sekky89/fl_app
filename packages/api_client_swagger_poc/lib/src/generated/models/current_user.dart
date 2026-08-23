@@ -13,7 +13,6 @@ abstract class CurrentUser with _$CurrentUser {
     required String userId,
     required String displayName,
   }) = _CurrentUser;
-
-  factory CurrentUser.fromJson(Map<String, Object?> json) =>
-      _$CurrentUserFromJson(json);
+  
+  factory CurrentUser.fromJson(Map<String, Object?> json) => _$CurrentUserFromJson(json);
 }

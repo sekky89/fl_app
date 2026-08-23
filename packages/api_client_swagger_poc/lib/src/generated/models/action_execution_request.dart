@@ -16,7 +16,6 @@ abstract class ActionExecutionRequest with _$ActionExecutionRequest {
     required String step1ItemId,
     required List<ActionTarget> targets,
   }) = _ActionExecutionRequest;
-
-  factory ActionExecutionRequest.fromJson(Map<String, Object?> json) =>
-      _$ActionExecutionRequestFromJson(json);
+  
+  factory ActionExecutionRequest.fromJson(Map<String, Object?> json) => _$ActionExecutionRequestFromJson(json);
 }

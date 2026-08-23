@@ -13,7 +13,6 @@
   "dependencies": {
     "@apidevtools/swagger-parser": "12.1.0",
     "@messageformat/parser": "5.1.1",
-    "@openapitools/openapi-generator-cli": "2.40.1",
     "execa": "10.0.1",
     "fast-glob": "3.3.3",
     "fast-xml-parser": "5.11.0",

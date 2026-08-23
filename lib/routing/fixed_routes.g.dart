@@ -14,8 +14,12 @@ List<RouteBase> get $appRoutes => [
   $menuRoute,
 ];
 
-RouteBase get $splashRoute =>
-    GoRouteData.$route(path: '/splash', name: 'splash', hasOverriddenOnExit: false, factory: $SplashRoute._fromState);
+RouteBase get $splashRoute => GoRouteData.$route(
+  path: '/splash',
+  name: 'splash',
+  hasOverriddenOnExit: false,
+  factory: $SplashRoute._fromState,
+);
 
 mixin $SplashRoute on GoRouteData {
   static SplashRoute _fromState(GoRouterState state) => const SplashRoute();
@@ -30,14 +34,19 @@ mixin $SplashRoute on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $loginRoute =>
-    GoRouteData.$route(path: '/login', name: 'login', hasOverriddenOnExit: false, factory: $LoginRoute._fromState);
+RouteBase get $loginRoute => GoRouteData.$route(
+  path: '/login',
+  name: 'login',
+  hasOverriddenOnExit: false,
+  factory: $LoginRoute._fromState,
+);
 
 mixin $LoginRoute on GoRouteData {
   static LoginRoute _fromState(GoRouterState state) => const LoginRoute();
@@ -52,7 +61,8 @@ mixin $LoginRoute on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);
@@ -66,7 +76,8 @@ RouteBase get $sessionLoadingRoute => GoRouteData.$route(
 );
 
 mixin $SessionLoadingRoute on GoRouteData {
-  static SessionLoadingRoute _fromState(GoRouterState state) => const SessionLoadingRoute();
+  static SessionLoadingRoute _fromState(GoRouterState state) =>
+      const SessionLoadingRoute();
 
   @override
   String get location => GoRouteData.$location('/session-loading');
@@ -78,7 +89,8 @@ mixin $SessionLoadingRoute on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);
@@ -92,7 +104,8 @@ RouteBase get $configurationErrorRoute => GoRouteData.$route(
 );
 
 mixin $ConfigurationErrorRoute on GoRouteData {
-  static ConfigurationErrorRoute _fromState(GoRouterState state) => const ConfigurationErrorRoute();
+  static ConfigurationErrorRoute _fromState(GoRouterState state) =>
+      const ConfigurationErrorRoute();
 
   @override
   String get location => GoRouteData.$location('/configuration-error');
@@ -104,14 +117,19 @@ mixin $ConfigurationErrorRoute on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $menuRoute =>
-    GoRouteData.$route(path: '/menu', name: 'menu', hasOverriddenOnExit: false, factory: $MenuRoute._fromState);
+RouteBase get $menuRoute => GoRouteData.$route(
+  path: '/menu',
+  name: 'menu',
+  hasOverriddenOnExit: false,
+  factory: $MenuRoute._fromState,
+);
 
 mixin $MenuRoute on GoRouteData {
   static MenuRoute _fromState(GoRouterState state) => const MenuRoute();
@@ -126,7 +144,8 @@ mixin $MenuRoute on GoRouteData {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 
   @override
-  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
 
   @override
   void replace(BuildContext context) => context.replace(location);

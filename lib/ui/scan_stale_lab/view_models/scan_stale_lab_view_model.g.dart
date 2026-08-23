@@ -12,7 +12,8 @@ part of 'scan_stale_lab_view_model.dart';
 @ProviderFor(ScanStaleLabViewModel)
 final scanStaleLabViewModelProvider = ScanStaleLabViewModelProvider._();
 
-final class ScanStaleLabViewModelProvider extends $NotifierProvider<ScanStaleLabViewModel, ScanStaleLabState> {
+final class ScanStaleLabViewModelProvider
+    extends $NotifierProvider<ScanStaleLabViewModel, ScanStaleLabState> {
   ScanStaleLabViewModelProvider._()
     : super(
         from: null,
@@ -33,11 +34,15 @@ final class ScanStaleLabViewModelProvider extends $NotifierProvider<ScanStaleLab
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ScanStaleLabState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ScanStaleLabState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ScanStaleLabState>(value),
+    );
   }
 }
 
-String _$scanStaleLabViewModelHash() => r'c0d12cb9e73823d564ed5605dbea9bdbb64c82eb';
+String _$scanStaleLabViewModelHash() =>
+    r'c0d12cb9e73823d564ed5605dbea9bdbb64c82eb';
 
 abstract class _$ScanStaleLabViewModel extends $Notifier<ScanStaleLabState> {
   ScanStaleLabState build();

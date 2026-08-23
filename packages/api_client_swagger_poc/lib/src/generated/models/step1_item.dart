@@ -20,7 +20,6 @@ abstract class Step1Item with _$Step1Item {
     required List<DisplayValue> displayValues,
     String? subtitle,
   }) = _Step1Item;
-
-  factory Step1Item.fromJson(Map<String, Object?> json) =>
-      _$Step1ItemFromJson(json);
+  
+  factory Step1Item.fromJson(Map<String, Object?> json) => _$Step1ItemFromJson(json);
 }

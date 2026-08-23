@@ -9,9 +9,10 @@ part 'error_parameter.g.dart';
 
 @Freezed()
 abstract class ErrorParameter with _$ErrorParameter {
-  const factory ErrorParameter({required String name, required String value}) =
-      _ErrorParameter;
-
-  factory ErrorParameter.fromJson(Map<String, Object?> json) =>
-      _$ErrorParameterFromJson(json);
+  const factory ErrorParameter({
+    required String name,
+    required String value,
+  }) = _ErrorParameter;
+  
+  factory ErrorParameter.fromJson(Map<String, Object?> json) => _$ErrorParameterFromJson(json);
 }

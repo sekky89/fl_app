@@ -17,7 +17,6 @@ abstract class DisplayValue with _$DisplayValue {
     required LocalizedText label,
     required String value,
   }) = _DisplayValue;
-
-  factory DisplayValue.fromJson(Map<String, Object?> json) =>
-      _$DisplayValueFromJson(json);
+  
+  factory DisplayValue.fromJson(Map<String, Object?> json) => _$DisplayValueFromJson(json);
 }

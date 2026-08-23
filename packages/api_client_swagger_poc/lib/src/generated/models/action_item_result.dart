@@ -17,7 +17,6 @@ abstract class ActionItemResult with _$ActionItemResult {
     String? newVersion,
     String? errorCode,
   }) = _ActionItemResult;
-
-  factory ActionItemResult.fromJson(Map<String, Object?> json) =>
-      _$ActionItemResultFromJson(json);
+  
+  factory ActionItemResult.fromJson(Map<String, Object?> json) => _$ActionItemResultFromJson(json);
 }

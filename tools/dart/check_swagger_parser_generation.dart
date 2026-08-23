@@ -18,7 +18,6 @@ Future<void> main(List<String> arguments) async {
   final before = _sources(generated);
   await _run(Platform.resolvedExecutable, const ['run', 'swagger_parser'], package.path);
   await _run(Platform.resolvedExecutable, const ['run', 'build_runner', 'build'], package.path);
-  await _run(Platform.resolvedExecutable, const ['format', 'lib', 'test'], package.path);
 
   if (!checkOnly) {
     stdout.writeln('swagger_parser generated sources updated.');
