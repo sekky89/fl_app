@@ -25,10 +25,7 @@ enum AppLogEvent {
   outboxSendSucceeded('outbox.send.succeeded'),
   outboxSendRetryScheduled('outbox.send.retry_scheduled'),
   outboxSendPermanentlyFailed('outbox.send.permanently_failed'),
-  outboxSenderFailed('outbox.sender.failed'),
-  developmentTraceStarted('development.trace.started'),
-  developmentTraceReturned('development.trace.returned'),
-  developmentTraceFailed('development.trace.failed');
+  outboxSenderFailed('outbox.sender.failed');
 
   const AppLogEvent(this.id);
   final String id;

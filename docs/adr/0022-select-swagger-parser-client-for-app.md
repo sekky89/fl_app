@@ -31,7 +31,7 @@ Dioを公開しないため、app側の`ApiClientConnection`がDioと生成clien
 
 ## 却下案
 
-- OpenAPI Generator版を置換・削除する案は、比較結果と即時rollback経路を失う。
+- 比較期間中にOpenAPI Generator版を即時削除する案は、比較結果とrollback検証材料を失うため当初は採用しなかった。比較完了後の削除判断はADR 0029で更新した。
 - appから二つのclientを同時利用する案は、modelとerror処理を二重化する。
 - 生成packageへDio getter等の手書きコードを追加する案は、再生成境界を壊す。
 

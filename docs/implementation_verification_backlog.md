@@ -10,7 +10,7 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、`swagger_parser`生成client／`api_runtime`／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、専用HTTP harness、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、`swagger_parser`生成client／`api_runtime`／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、business appのopt-in HTTP measurement entrypoint、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
 | 一部実装 | Auth0 adapter（実tenant／SessionController接続前）、Crashlytics transport（正規化境界とNo-op compositionまで。実Firebase adapterは未接続）、Patrol smoke、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
 | 未実装 | Firebase／Store実設定、CI／Fastlane、OTA実装、本番画像認識SDK |
 | 解消済み | Patrol 4.9.0へ更新し、4.7.1のmacOS SPM `PatrolImpl` module解決不具合を上流修正へ置換。比較で劣勢だったOpenAPI Generator版clientを削除し、`swagger_parser`生成clientに一本化 |
@@ -124,7 +124,7 @@
 ### P1: Design system catalogとコード最適化
 
 - [x] Design System WidgetのUse Caseを所有sourceへ同居させ、production APIと分離した生成catalog treeを維持する。
-- [x] Design System Use CaseのWidget同居は維持し、唯一のWidgetbook `main()`だけを`apps/widgetbook`へ移して、実アプリScreenを`ProviderScope` fixture付きで`[App Screens]`配下に合成する。
+- [x] Design System Use CaseをWidget、Foundation、function-based surface、Material specimenの各所有sourceへ同居させ、唯一のWidgetbook `main()`だけを`apps/widgetbook`に置いて、実アプリScreenを`ProviderScope` fixture付きで`[App Screens]`配下に合成する。
 - [x] foundationと公開visual primitiveを手書きcatalogへ登録し、light／dark、phone／tablet viewport、text scale、alignment、通常／loading／disabled／error／長文の代表状態を確認可能にする。
 - [x] catalogのtestとWeb buildをworkspace品質gateへ接続し、business app、Riverpod、外部service、flavor／secretへ依存させない。
 - [x] Widgetbookとwidget／Semantics test、golden、実機accessibility検証の責任分界を文書化する。

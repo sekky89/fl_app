@@ -26,24 +26,24 @@
 
 | 区分 | Dart files | 物理行数 | 全Dart行に対する比率 |
 | --- | ---: | ---: | ---: |
-| handwritten production | 197 | 20,631 | 30.6% |
+| handwritten production | 196 | 20,608 | 30.5% |
 | test／test support | 112 | 11,928 | 17.7% |
 | repository tooling | 9 | 1,626 | 2.4% |
 | generated | 157 | 33,312 | 49.4% |
-| **合計** | **475** | **67,497** | **100%** |
+| **合計** | **474** | **67,474** | **100%** |
 
-生成物を除く人手保守対象は318 files／34,185行である。testは388個の静的な`test`／`testWidgets`宣言を107 filesに持ち、test行数はhandwritten productionの57.8%に相当する。parameterized testやgroup内展開があるため、実行時case数とは一致しない。
+生成物を除く人手保守対象は317 files／34,162行である。testは388個の静的な`test`／`testWidgets`宣言を107 filesに持ち、test行数はhandwritten productionの57.9%に相当する。parameterized testやgroup内展開があるため、実行時case数とは一致しない。
 
 | 所有領域 | handwritten | generated | test |
 | --- | ---: | ---: | ---: |
-| root business app | 150 files／16,001行 | 61 files／23,076行 | 96 files／10,225行 |
+| root business app | 150 files／15,998行 | 61 files／23,076行 | 96 files／10,225行 |
 | `apps/widgetbook` | 4／112 | 1／57 | 3／621 |
-| `packages/design_system` | 29／3,819 | 1／317 | 8／395 |
+| `packages/design_system` | 28／3,799 | 1／317 | 8／395 |
 | `packages/api_client` | 1／1 | 94／9,862 | 1／217 |
 | `packages/api_runtime` | 6／415 | 0／0 | 3／304 |
 | `packages/image_recognition` | 7／283 | 0／0 | 1／166 |
 
-規模判断では67,497行をそのまま保守量とみなさない。特にAPI clientは94 files／9,862行が生成物であり、変更コストは生成行数よりOpenAPI、adapter、fixture、contract testの手書き差分で評価する。現在のpackage数はrootを含め6で、追加package分割やMelos導入を規模だけから正当化する状態ではない。
+規模判断では67,474行をそのまま保守量とみなさない。特にAPI clientは94 files／9,862行が生成物であり、変更コストは生成行数よりOpenAPI、adapter、fixture、contract testの手書き差分で評価する。現在のpackage数はrootを含め6で、追加package分割やMelos導入を規模だけから正当化する状態ではない。
 
 ## 評価方法
 
