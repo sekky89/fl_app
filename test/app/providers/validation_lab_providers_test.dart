@@ -1,9 +1,9 @@
-import 'package:fl_app/app/providers/inventory_repository_providers.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/app/providers/inventory_api_providers.dart';
-import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
-import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
+import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
+import 'package:fl_app/ui/devtools/validation/view_models/validation_probe_config_provider.dart';
+import 'package:fl_app/ui/devtools/validation/view_models/validation_lab_view_model.dart';
 import 'package:fl_app/data/inventory/api_inventory_repository.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
@@ -82,7 +82,13 @@ void main() {
 
   test('login activates the pending profile for the session repository boundary', () async {
     final container = ProviderContainer.test(
-      overrides: [sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero))],
+      overrides: [
+        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        sessionActivationProvider.overrideWith(
+          (ref) =>
+              () => ref.read(validationProbeConfigControllerProvider.notifier).activatePending(),
+        ),
+      ],
     );
     container.read(validationLabControllerProvider.notifier).selectDataProfile(InventoryDataProfile.medium);
 

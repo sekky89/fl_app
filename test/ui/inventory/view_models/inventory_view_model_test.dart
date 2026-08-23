@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
-import 'package:fl_app/app/providers/app_clock_provider.dart';
-import 'package:fl_app/app/providers/inventory_repository_providers.dart';
-import 'package:fl_app/application/inventory/use_cases/submit_inventory_use_case.dart';
+import 'package:fl_app/app/composition/core/app_clock_provider.dart';
+import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
+import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';

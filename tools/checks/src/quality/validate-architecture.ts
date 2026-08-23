@@ -9,7 +9,6 @@ export const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), 
 export const DESIGN_SYSTEM = "packages/design_system";
 export const ALLOWED_LIB_DIRECTORIES = new Set([
   "app",
-  "application",
   "bootstrap",
   "config",
   "data",
@@ -18,10 +17,11 @@ export const ALLOWED_LIB_DIRECTORIES = new Set([
   "measurement",
   "routing",
   "ui",
+  "usecase",
 ]);
 export const REQUIRED_FILES = new Set([
   "app/app.dart",
-  "bootstrap/app_config.dart",
+  "bootstrap/platform_app_config_loader.dart",
   "bootstrap/bootstrap.dart",
   "measurement_main.dart",
   "ui/core/automation/semantic_ids.dart",
@@ -37,6 +37,7 @@ export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
 
 const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotation", "widgetbook_generator"]);
 const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
+const APP_STATE_OWNER_DIRECTORIES = new Set(["filter", "outbox", "session", "startup"]);
 const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter"]);
 const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter"]);
 const CATALOG_ALLOWED_COMPONENT_PACKAGE_IMPORTS = new Set([
@@ -214,16 +215,19 @@ export const validateImportBoundaries = (appLib = join(REPOSITORY_ROOT, "lib")):
       if (imported === undefined) return [];
       const importedParts = imported.split("/");
       return [
-        ...(parts[0] === "data" && ["app", "application", "bootstrap", "routing", "ui"].includes(importedParts[0] ?? "")
+        ...(parts[0] === "data" && ["app", "bootstrap", "routing", "ui", "usecase"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: data must not import ${imported}`]
           : []),
         ...(parts[0] === "domain" &&
-        ["app", "application", "bootstrap", "data", "routing", "ui"].includes(importedParts[0] ?? "")
+        ["app", "bootstrap", "data", "routing", "ui", "usecase"].includes(importedParts[0] ?? "")
           ? [`${relativePath}: domain must not import ${imported}`]
           : []),
-        ...(parts[0] === "application" &&
+        ...(parts[0] === "usecase" &&
         ["app", "bootstrap", "config", "data", "l10n", "measurement", "routing", "ui"].includes(importedParts[0] ?? "")
-          ? [`${relativePath}: application must depend on domain, not ${imported}`]
+          ? [`${relativePath}: usecase must depend on domain, not ${imported}`]
+          : []),
+        ...(parts[0] === "app" && APP_STATE_OWNER_DIRECTORIES.has(parts[1] ?? "") && importedParts[0] === "routing"
+          ? [`${relativePath}: app state owners must not depend on routing (${imported})`]
           : []),
         ...(parts[0] === "ui" && importedParts[0] === "data"
           ? [`${relativePath}: UI must depend on an abstract provider, not ${imported}`]

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_app/app/providers/app_config_provider.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/composition/core/app_config_provider.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';

@@ -1,4 +1,5 @@
-import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/config/app_config.dart';
 import 'package:fl_app/domain/auth/authentication.dart';

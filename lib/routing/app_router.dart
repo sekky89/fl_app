@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
-import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
+import 'package:fl_app/ui/devtools/large_list/large_list_lab_screen.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
-import 'package:fl_app/ui/validation_lab/validation_lab_screen.dart';
+import 'package:fl_app/ui/devtools/validation/validation_lab_screen.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:flutter/material.dart';

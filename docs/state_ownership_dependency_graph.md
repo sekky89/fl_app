@@ -20,7 +20,7 @@ flowchart TB
     Remote["Remote API"]
     NativeSdk["Native SDK"]
     Projection["表示Projection<br/>filter・sort・集計<br/>正本から導出"]
-    Riverpod["Riverpod Composition Root<br/>DI + lifecycle管理"]
+    Riverpod["app/composition/&lt;responsibility&gt;<br/>Dependency DI + lifecycle hook"]
 
     Scanner -->|"正規化したscan値"| View
     View -->|"ViewModel action"| VM
@@ -49,10 +49,11 @@ flowchart TB
 
 実行時の呼び出し方向は`View → ViewModel／Store → UseCase → Repository interface`とする。
 Repository implementationはinterfaceを実装し、Service／Storageを隠蔽する。Riverpodの点線は
-business data flowではなく、composition rootによる生成、注入、lifecycle管理を表す。
+business data flowではなく、責務別composition rootによる生成、注入、lifecycle hookを表す。mutable stateの
+providerはcompositionへ集約せず、所有する`ui/<feature>/view_models`またはApp state領域へ近接させる。
 
-物理配置は`ui → application/<domain>/use_cases → domain/<domain>`を上位側の依存方向とし、
-`data/<domain> → domain/<domain>`がRepository interfaceを実装する。applicationはdata実装をimportしない。
+物理配置は`ui → usecase/<domain>/use_cases → domain/<domain>`を上位側の依存方向とし、
+`data/<domain> → domain/<domain>`がRepository interfaceを実装する。usecaseはdata実装をimportしない。
 
 ## Stateの所有場所
 
@@ -132,5 +133,5 @@ flowchart LR
 - ViewはViewModel actionとViewModel／Store stateだけを利用する。
 - ViewModelからbusiness dataへアクセスする場合はstateless UseCaseを介する。
 - UseCase／Repository本体はplain Dartとし、`Ref`やproviderを受け取らない。
-- Repository interfaceは上位側、差し替え可能なimplementationはdata側、結線はcomposition側に置く。
+- Repository／Service interfaceは上位側のdomain、差し替え可能なimplementationや外部SDK adapterはdata側、結線は`app/composition/<responsibility>`に置く。
 - `ProviderContainer`をproduction feature内で生成して別のstate graphを作らない。

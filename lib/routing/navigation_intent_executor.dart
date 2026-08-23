@@ -1,4 +1,4 @@
-import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/routing/fixed_routes.dart';

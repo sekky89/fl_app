@@ -1,4 +1,4 @@
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

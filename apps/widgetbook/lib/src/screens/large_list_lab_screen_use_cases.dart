@@ -1,5 +1,5 @@
-import 'package:fl_app/ui/large_list_lab/large_list_lab_screen.dart';
-import 'package:fl_app/ui/large_list_lab/view_models/large_list_lab_view_model.dart';
+import 'package:fl_app/ui/devtools/large_list/large_list_lab_screen.dart';
+import 'package:fl_app/ui/devtools/large_list/view_models/large_list_lab_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

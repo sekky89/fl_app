@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/app/providers/app_locale_provider.dart';
+import 'package:fl_app/app/locale/app_locale_provider.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_host.dart';

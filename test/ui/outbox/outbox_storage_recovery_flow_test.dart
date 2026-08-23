@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
-import 'package:fl_app/application/outbox/outbox_session_sync_service.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
+import 'package:fl_app/domain/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/session/session_repository.dart';

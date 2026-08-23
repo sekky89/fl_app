@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:fl_app/application/outbox/outbox_session_sync_service.dart';
+import 'package:fl_app/domain/outbox/outbox_session_sync_service.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

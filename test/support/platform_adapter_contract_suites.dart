@@ -1,4 +1,4 @@
-import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/domain/feedback/user_feedback.dart';
 import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:flutter_test/flutter_test.dart';

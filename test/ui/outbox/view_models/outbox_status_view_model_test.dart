@@ -1,4 +1,4 @@
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_status_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

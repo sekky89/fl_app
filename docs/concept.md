@@ -116,11 +116,13 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 ├── lib/
 │   ├── bootstrap/
 │   │   ├── bootstrap.dart
-│   │   └── app_config.dart
+│   │   └── platform_app_config_loader.dart
 │   ├── app/
 │   │   ├── app.dart
-│   │   └── providers/
-│   ├── application/
+│   │   ├── composition/
+│   │   │   └── <responsibility>/
+│   │   └── locale/
+│   ├── usecase/
 │   │   └── <business_domain>/
 │   │       └── use_cases/
 │   ├── config/
@@ -147,11 +149,11 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   │       ├── view_models/
 │   │       └── widgets/
 │   ├── domain/
-│   │   └── <business_domain>/
+│   │   └── <business_or_contract_domain>/
 │   │       ├── models.dart
 │   │       └── repository.dart
 │   └── data/
-│       └── <data_source_or_domain>/
+│       └── <data_source_adapter_or_domain>/
 │           ├── *_repository.dart
 │           ├── *_service.dart
 │           └── *_dto.dart
@@ -175,21 +177,21 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 ```
 
 - `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
-- `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。業務機能は置かない。
-- `application`: 業務領域単位の`use_cases`に、ViewModelとdomain Repositoryの境界となるstateless UseCaseを配置する。UseCaseは利用者のaction／query単位で責務を表し、Repository methodを機械的に一対一で包むだけの命名不明瞭なclassを量産しない。
+- `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。`app/composition/<responsibility>`にはRepository実装、UseCase、SDK等のstatelessな結線providerだけを責務単位で置き、featureのmutable stateや外部SDKの具象adapterは置かない。業務機能は置かない。
+- `usecase`: 業務領域単位の`use_cases`に、ViewModelとdomain Repositoryの境界となるstateless UseCaseを配置する。抽象的な`application`層ではなく、実際に所有する責務をトップレベル名で表す。UseCaseは利用者のaction／query単位で責務を表し、Repository methodを機械的に一対一で包むだけの命名不明瞭なclassを量産しない。
 - `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
 - `measurement`: opt-inの実機profile計測、runtime monitor、成果物生成を配置する。通常の`main.dart`と業務compositionからimportせず、`measurement_main.dart`だけが具象probeとmonitorを生成・注入する。
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
-- `domain`: 業務領域単位のディレクトリに、業務モデル、pureなpolicy、抽象Repositoryを配置する。Flutter、Riverpod、data実装、application orchestrationへ依存させない。
-- `data`: data sourceまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Serviceは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
+- `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、data実装、UseCase orchestrationへ依存させない。
+- `data`: data source、外部SDK adapterまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Service／adapterは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
-- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → application → domain`、`data → domain`を基本とし、applicationからdata実装へ依存しない。
+- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → usecase → domain`、`data → domain`を基本とし、usecaseからdata実装へ依存しない。
 - `utils`、`helpers`、`common`のような所有者不明の大規模ディレクトリを作らず、責務と利用範囲が分かる場所へ配置する。
 
 ## アーキテクチャ
@@ -331,8 +333,8 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - familyのkeyは型付きのimmutable valueとし、安定した`==`／`hashCode`を持たせる。業務model全体や可変collectionをkeyへ使用しない。
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
 - mutable stateを所有できるproviderは、責務と寿命を明示したViewModelまたはPage／Business flow／Login session Storeに限定する。単なる依存注入providerとstate owner providerを命名・配置・reviewで混同しない。
-- `app/providers`には、環境設定、事前初期化済みSDK、package実装の結線など、composition rootとして必要なproviderだけを置く。
-- ViewModel providerは対応するfeatureの `ui/<feature>/view_models`、Repository providerはdata境界、外部SDK providerは所有packageへ配置する。
+- `app/composition/<responsibility>`には、環境設定、事前初期化済みSDK、Repository実装とUseCaseの結線など、composition rootとして必要なDependency providerだけを責務単位で置く。mutable state owner、Widget、外部SDKの具象adapterを置かず、巨大な単一providerディレクトリへ戻さない。
+- ViewModel providerは対応するfeatureの`ui/<feature>/view_models`へ配置する。Repository実装、UseCase、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。
 
 ### 寿命
 

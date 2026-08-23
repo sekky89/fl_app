@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/domain/outbox/outbox_status_repository.dart';
-import 'package:fl_app/application/outbox/use_cases/outbox_status_use_cases.dart';
+import 'package:fl_app/usecase/outbox/use_cases/outbox_status_use_cases.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

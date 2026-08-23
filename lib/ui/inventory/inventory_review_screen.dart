@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
-import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/ui/core/view_models/workflow_page_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

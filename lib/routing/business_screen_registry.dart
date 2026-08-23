@@ -1,8 +1,8 @@
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
-import 'package:fl_app/routing/scopes/workflow_page_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/ui/core/view_models/workflow_page_view_model.dart';
 import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_step1_screen.dart';
 import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
@@ -44,8 +44,6 @@ final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map.unmodifiab
     );
   },
 });
-
-Set<String> get registeredBusinessScreenIds => businessScreenRegistry.keys.toSet();
 
 GoRoute buildRegisteredBusinessRoute(RouteDefinition definition) {
   final builder = businessScreenRegistry[definition.screenId];

@@ -1,5 +1,5 @@
-import 'package:fl_app/app/providers/app_locale_provider.dart';
-import 'package:fl_app/app/providers/inventory_api_providers.dart';
+import 'package:fl_app/app/locale/app_locale_provider.dart';
+import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

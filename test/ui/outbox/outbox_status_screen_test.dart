@@ -1,7 +1,7 @@
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/outbox/outbox_status_screen.dart';

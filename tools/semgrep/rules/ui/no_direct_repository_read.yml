@@ -8,7 +8,7 @@ rules:
         - "**/ui/**"
         - "**/app/**"
       exclude:
-        - "**/app/providers/**"
+        - "**/app/composition/**"
         - "**/*.g.dart"
         - "**/*.freezed.dart"
     patterns:

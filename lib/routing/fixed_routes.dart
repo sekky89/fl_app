@@ -1,6 +1,6 @@
-import 'package:fl_app/app/login_session_host.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/app/startup_session_host.dart';
+import 'package:fl_app/routing/hosts/login_session_host.dart';
+import 'package:fl_app/routing/hosts/startup_session_host.dart';
 import 'package:fl_app/ui/login/login_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

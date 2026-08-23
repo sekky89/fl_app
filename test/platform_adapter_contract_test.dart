@@ -1,4 +1,4 @@
-import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/domain/feedback/user_feedback.dart';
 import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:image_recognition/image_recognition.dart';

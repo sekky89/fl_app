@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/ui/validation_lab/view_models/validation_lab_view_model.dart';
-import 'package:fl_app/app/feedback/flutter_user_feedback.dart';
-import 'package:fl_app/app/logging/app_logging.dart';
-import 'package:fl_app/ui/validation_lab/view_models/feedback_probe_controller.dart';
+import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
+import 'package:fl_app/ui/devtools/validation/view_models/validation_lab_view_model.dart';
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/data/feedback/flutter_user_feedback.dart';
+import 'package:fl_app/data/logging/app_logging.dart';
+import 'package:fl_app/ui/devtools/validation/view_models/feedback_probe_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

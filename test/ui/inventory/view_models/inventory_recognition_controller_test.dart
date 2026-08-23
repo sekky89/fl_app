@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_app/app/providers/inventory_repository_providers.dart';
-import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';

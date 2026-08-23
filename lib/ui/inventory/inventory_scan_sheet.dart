@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/app/providers/app_clock_provider.dart';
-import 'package:fl_app/app/providers/inventory_recognition_providers.dart';
-import 'package:fl_app/app/providers/user_feedback_providers.dart';
-import 'package:fl_app/app/feedback/user_feedback.dart';
+import 'package:fl_app/app/composition/core/app_clock_provider.dart';
+import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
+import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
+import 'package:fl_app/domain/feedback/user_feedback.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/l10n/app_localizations.dart';

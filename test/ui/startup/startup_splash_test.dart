@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/config/app_config.dart';
 import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';

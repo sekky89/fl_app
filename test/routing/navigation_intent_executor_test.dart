@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';

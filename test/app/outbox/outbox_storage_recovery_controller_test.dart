@@ -1,5 +1,5 @@
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
-import 'package:fl_app/app/providers/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_repository_handle.dart';
 import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';

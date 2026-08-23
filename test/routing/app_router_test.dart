@@ -1,4 +1,5 @@
 import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
@@ -8,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 void main() {
   test('business screen registry is the complete supported screen source', () {
-    expect(registeredBusinessScreenIds, {'workflow_step1', 'workflow_step2', 'inventory_review'});
+    expect(businessScreenRegistry.keys.toSet(), BusinessScreenIds.values);
   });
 
   test('debug targets own unique route names and locations', () {

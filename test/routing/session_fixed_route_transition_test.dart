@@ -1,5 +1,5 @@
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/providers/session_providers.dart';
+import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/login/login_screen.dart';

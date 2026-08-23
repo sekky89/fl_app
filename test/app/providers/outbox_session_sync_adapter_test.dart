@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:fl_app/app/providers/outbox_session_sync_adapter.dart';
+import 'package:fl_app/data/outbox/coordinator_outbox_session_sync_service.dart';
 import 'package:fl_app/data/outbox/in_memory_outbox_repository.dart';
 import 'package:fl_app/data/outbox/outbox_sync_coordinator.dart';
 import 'package:fl_app/domain/outbox/outbox_operation.dart';
