@@ -89,7 +89,7 @@ final class OutboxStatusRepositoryProvider
   }
 }
 
-String _$outboxStatusRepositoryHash() => r'9afa26ca116f167ae2aab907a30d440c1fe98939';
+String _$outboxStatusRepositoryHash() => r'b889f3f82fcd108682244de5e38a46c1f4deb247';
 
 @ProviderFor(outboxStatusUseCases)
 final outboxStatusUseCasesProvider = OutboxStatusUseCasesProvider._();
@@ -126,7 +126,7 @@ final class OutboxStatusUseCasesProvider
   }
 }
 
-String _$outboxStatusUseCasesHash() => r'08e518cd5371f0a7b2613ec53f20612e19844bb2';
+String _$outboxStatusUseCasesHash() => r'26c8f0ce8736f4cb5bc48f4f6054310198d64f58';
 
 @ProviderFor(outboxSender)
 final outboxSenderProvider = OutboxSenderProvider._();

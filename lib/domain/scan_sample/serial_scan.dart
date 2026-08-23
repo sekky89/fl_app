@@ -1,5 +1,9 @@
 import 'dart:collection';
 
+import 'package:fl_app/domain/observability/development_trace.dart';
+
+part 'serial_scan.g.dart';
+
 extension type const SerialNumber(String value) {
   factory SerialNumber.parse(String value) {
     final normalized = value.trim();
@@ -36,6 +40,7 @@ final class SerialReferenceSnapshot {
   SerialReference? find(SerialNumber serial) => references[serial];
 }
 
+@DevelopmentTrace()
 abstract interface class SerialReferenceRepository {
   Future<SerialReferenceSnapshot?> readSnapshot();
 }
@@ -75,10 +80,7 @@ final class SerialScanRejected extends SerialScanOutcome {
 
 /// Pure business policy. It owns no state and performs no I/O.
 abstract final class ScannedSerialPolicy {
-  static SerialScanOutcome evaluate({
-    required SerialNumber serial,
-    required SerialReferenceSnapshot? snapshot,
-  }) {
+  static SerialScanOutcome evaluate({required SerialNumber serial, required SerialReferenceSnapshot? snapshot}) {
     if (snapshot == null) {
       return SerialScanRefreshRequired(serial: serial);
     }

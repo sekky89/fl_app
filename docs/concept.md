@@ -104,6 +104,7 @@
   - `api_runtime`: timeout、cancel、Dio transport error正規化等の手書き通信基盤
   - `auth`: Auth0 の抽象化と認証状態管理
   - `design_system`: Theme と共通 Widget
+  - `development_trace_generator`: Repository／UseCaseのdebug実行trace proxy生成
   - `image_recognition`: 画像認識インターフェースとスタブ
 - 過度な細分化は避け、独立した責務、テスト境界または再利用性がある単位だけを package 化する。
 
@@ -163,6 +164,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── api_client/
 │   ├── api_runtime/
 │   ├── design_system/
+│   ├── development_trace_generator/
 │   └── image_recognition/
 ├── tools/
 │   ├── checks/
@@ -206,6 +208,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
   - UseCase: ViewModelとRepositoryの間に置くstatelessなapplication action／query境界
 - 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
 - Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／UseCaseからService／Storageを直接更新しない。
+- data層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、UseCase、ViewModelへ公開せず、domainからdata実装または生成packageへ依存させない。
 - メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のPage／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
 - UseCaseはplain Dartのstatelessなclassまたはfunctionとし、`Ref`、provider、処理結果cacheを持たせない。Repository等への依存が必要な場合はconstructor injectionし、Riverpodによる生成が必要ならcomposition側にproviderを置く。共有される複雑な業務orchestrationがない処理のためにUseCase providerを増やさない。
@@ -488,6 +491,7 @@ Native Launch Screen（flutter_native_splash）
 - アプリ固有のlogger／telemetry interfaceを定義し、debug consoleとCrashlyticsの実装を差し替え可能にする。ViewModel、Repository、routing、outboxから特定ベンダーのSDKを直接呼び出さない。
 - 開発中の診断ログ基盤にはTalkerを採用し、`kDebugMode`のときだけ初期化する。追加の診断flagは設けず、profile／releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
 - Talker導入後に一度だけrelease buildのsize analysisと成果物を確認し、Talkerの到達可能codeやnative pluginが含まれないことを検証する。仕組みを確認した後はpackage構成や初期化条件を変更しない限り、毎回のCI gateにはしない。
+- Repository／UseCaseの開発時の入出力traceは、publicなabstract interfaceのclassまたはmethodへ`@DevelopmentTrace()`を付け、build_runnerで生成したdecorator proxyをcomposition rootで挿入する。annotationと生成runtimeはTalkerへ依存せず、Talker adapterはapp logging層だけに置く。class annotationは全public method、method annotationは選択したmethodだけを対象とし、開始、正常終了、失敗、引数、戻り値、経過時間を記録する。`kDebugMode`以外では元のRepository／UseCaseを直接返し、proxyとTalker adapterをprofile／releaseから到達不能にしてtree shaking対象とする。trace失敗が業務処理の結果や例外を変更してはならない。
 - RiverpodはTalkerの`ProviderObserver`連携によりproviderの生成、更新、破棄、失敗とstate／errorの実値をdebugで自動記録する。既定では全providerを対象とし、実測でログ量または性能上の問題が確認された高頻度providerだけを例外的にfilterする。
 - Routerは`NavigatorObserver`でpush／popを自動記録する。ログ対象は固定のroute ID／screen IDに限定し、route arguments、location、path parameter、query parameterを記録しない。
 - debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。

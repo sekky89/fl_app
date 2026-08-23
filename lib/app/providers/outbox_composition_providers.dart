@@ -1,5 +1,6 @@
 import 'package:fl_app/app/providers/outbox_session_sync_adapter.dart';
 import 'package:fl_app/app/logging/app_logging.dart';
+import 'package:fl_app/app/logging/development_trace_logging.dart';
 import 'package:fl_app/app/providers/inventory_api_providers.dart';
 import 'package:fl_app/app/providers/validation_probe_config_provider.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
@@ -17,6 +18,7 @@ import 'package:fl_app/application/outbox/use_cases/outbox_status_use_cases.dart
 import 'package:fl_app/domain/outbox/outbox_sync_trigger.dart';
 import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'outbox_composition_providers.g.dart';
@@ -33,12 +35,23 @@ OutboxRepositoryHandle outboxRepositoryHandle(Ref ref) {
 @Riverpod(keepAlive: true)
 OutboxStatusRepository outboxStatusRepository(Ref ref) {
   final repository = ref.watch(outboxRepositoryHandleProvider).repository;
-  if (repository is OutboxStatusRepository) return repository as OutboxStatusRepository;
+  if (repository is OutboxStatusRepository) {
+    if (!kDebugMode) return repository as OutboxStatusRepository;
+    final runtime = ref.watch(developmentTraceRuntimeProvider);
+    return runtime == null
+        ? repository as OutboxStatusRepository
+        : OutboxStatusRepositoryDevelopmentTraceProxy(repository as OutboxStatusRepository, runtime);
+  }
   throw StateError('The selected outbox repository does not expose status');
 }
 
 @riverpod
-OutboxStatusUseCases outboxStatusUseCases(Ref ref) => OutboxStatusUseCases(ref.watch(outboxStatusRepositoryProvider));
+OutboxStatusUseCases outboxStatusUseCases(Ref ref) {
+  final useCases = OutboxStatusUseCases(ref.watch(outboxStatusRepositoryProvider));
+  if (!kDebugMode) return useCases;
+  final runtime = ref.watch(developmentTraceRuntimeProvider);
+  return runtime == null ? useCases : OutboxStatusUseCasesDevelopmentTraceProxy(useCases, runtime);
+}
 
 @Riverpod(keepAlive: true)
 OutboxSender outboxSender(Ref ref) {

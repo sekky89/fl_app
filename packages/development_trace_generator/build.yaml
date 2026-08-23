@@ -1,0 +1,8 @@
+builders:
+  development_trace:
+    import: "package:development_trace_generator/builder.dart"
+    builder_factories: ["developmentTraceBuilder"]
+    build_extensions: {".dart": [".development_trace.g.part"]}
+    auto_apply: dependents
+    build_to: cache
+    applies_builders: ["source_gen:combining_builder"]

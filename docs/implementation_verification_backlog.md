@@ -267,7 +267,7 @@
 - [ ] dev／stg／prodを同一端末へ同時installし、API／Auth0／icon／表示名が混ざらないことを確認する。
 - [x] iOS pluginがSPMだけで解決され、iOS `Podfile`なしでdev FlavorのSimulator debug build／launchが成功することを確認する。release実機は外部環境待ちとする。
 - [ ] splash生成後に各flavorのnative launch画面とFlutter Splashの切替を確認する。
-- [ ] Talker導入条件を変更した時はrelease size analysisと成果物を調べ、到達可能codeやnative componentが混入しないことを確認する。
+- [x] Talker導入条件を変更した時はrelease size analysisと成果物を調べ、到達可能codeやnative componentが混入しないことを確認する。2026-08-23にAndroid dev release AABを`--analyze-size --target-platform android-arm64`で生成し、size reportへTalker／DevelopmentTraceの到達可能symbolがないことと、追加native componentがないことを確認した。
 - [ ] Crashlyticsのtest crashとnon-fatalが各flavorでsymbolicateされ、release telemetryに機密値がないことを確認する。
 - [ ] outbox DBがiCloud Backup／Android Auto Backupへ含まれないことをrelease buildで確認する。
 - [ ] OTA導入後はStore binaryとpatch互換性、rollback、native／asset変更のpatch拒否を確認する。
