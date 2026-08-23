@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'outbox_session_sync_view_model.dart';
@@ -9,6 +9,7 @@ part of 'outbox_session_sync_view_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -63,7 +64,7 @@ class _$OutboxSessionSyncIdleCopyWithImpl<$Res>
 /// Create a copy of OutboxSessionSyncIdle
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? pendingCount = null,Object? lastSummary = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OutboxSessionSyncIdle(
 pendingCount: null == pendingCount ? _self.pendingCount : pendingCount // ignore: cast_nullable_to_non_nullable
 as int,lastSummary: freezed == lastSummary ? _self.lastSummary : lastSummary // ignore: cast_nullable_to_non_nullable
 as OutboxSessionSyncSummary?,
@@ -208,7 +209,7 @@ return $default(_that.pendingCount,_that.lastSummary);case _:
 
 class _OutboxSessionSyncIdle extends OutboxSessionSyncIdle {
   const _OutboxSessionSyncIdle({this.pendingCount = 0, this.lastSummary}): super._();
-
+  
 
 @override@JsonKey() final  int pendingCount;
 @override final  OutboxSessionSyncSummary? lastSummary;
@@ -323,7 +324,7 @@ class _$OutboxSessionSyncingCopyWithImpl<$Res>
 /// Create a copy of OutboxSessionSyncing
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? pendingCount = null,Object? lastSummary = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OutboxSessionSyncing(
 pendingCount: null == pendingCount ? _self.pendingCount : pendingCount // ignore: cast_nullable_to_non_nullable
 as int,lastSummary: freezed == lastSummary ? _self.lastSummary : lastSummary // ignore: cast_nullable_to_non_nullable
 as OutboxSessionSyncSummary?,
@@ -468,7 +469,7 @@ return $default(_that.pendingCount,_that.lastSummary);case _:
 
 class _OutboxSessionSyncing extends OutboxSessionSyncing {
   const _OutboxSessionSyncing({required this.pendingCount, this.lastSummary}): super._();
-
+  
 
 @override final  int pendingCount;
 @override final  OutboxSessionSyncSummary? lastSummary;
@@ -583,7 +584,7 @@ class _$OutboxSessionSyncCompletedCopyWithImpl<$Res>
 /// Create a copy of OutboxSessionSyncCompleted
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? pendingCount = null,Object? summary = null,}) {
-  return _then(_self.copyWith(
+  return _then(OutboxSessionSyncCompleted(
 pendingCount: null == pendingCount ? _self.pendingCount : pendingCount // ignore: cast_nullable_to_non_nullable
 as int,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as OutboxSessionSyncSummary,
@@ -728,7 +729,7 @@ return $default(_that.pendingCount,_that.summary);case _:
 
 class _OutboxSessionSyncCompleted extends OutboxSessionSyncCompleted {
   const _OutboxSessionSyncCompleted({required this.pendingCount, required this.summary}): super._();
-
+  
 
 @override final  int pendingCount;
 @override final  OutboxSessionSyncSummary summary;
@@ -843,7 +844,7 @@ class _$OutboxSessionSyncFailedCopyWithImpl<$Res>
 /// Create a copy of OutboxSessionSyncFailed
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? pendingCount = null,Object? lastSummary = freezed,Object? stage = null,}) {
-  return _then(_self.copyWith(
+  return _then(OutboxSessionSyncFailed(
 pendingCount: null == pendingCount ? _self.pendingCount : pendingCount // ignore: cast_nullable_to_non_nullable
 as int,lastSummary: freezed == lastSummary ? _self.lastSummary : lastSummary // ignore: cast_nullable_to_non_nullable
 as OutboxSessionSyncSummary?,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
@@ -989,7 +990,7 @@ return $default(_that.pendingCount,_that.lastSummary,_that.stage);case _:
 
 class _OutboxSessionSyncFailed extends OutboxSessionSyncFailed {
   const _OutboxSessionSyncFailed({required this.pendingCount, required this.lastSummary, required this.stage}): super._();
-
+  
 
 @override final  int pendingCount;
 @override final  OutboxSessionSyncSummary? lastSummary;

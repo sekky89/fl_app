@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'inventory_view_model.dart';
@@ -9,6 +9,7 @@ part of 'inventory_view_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -63,7 +64,7 @@ class _$InventoryQuantityFieldStateCopyWithImpl<$Res>
 /// Create a copy of InventoryQuantityFieldState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? rawValue = null,Object? value = freezed,Object? errorCode = freezed,Object? isDirty = null,}) {
-  return _then(_self.copyWith(
+  return _then(InventoryQuantityFieldState(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as String,rawValue: null == rawValue ? _self.rawValue : rawValue // ignore: cast_nullable_to_non_nullable
 as String,value: freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
@@ -332,7 +333,7 @@ class _$InventoryStateCopyWithImpl<$Res>
 /// Create a copy of InventoryState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? flowId = null,Object? phase = null,Object? shelves = null,Object? selectedShelf = freezed,Object? lines = null,Object? appliedScanEventIds = null,Object? validationIssues = null,Object? submissionFieldErrors = null,Object? baselineQuantities = null,Object? quantityInputValues = null,Object? submissionFailureKind = freezed,Object? receipt = freezed,Object? queuedOperationId = freezed,Object? submissionNavigationIntent = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(InventoryState(
 flowId: null == flowId ? _self.flowId : flowId // ignore: cast_nullable_to_non_nullable
 as FlowInstanceId,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as InventoryPhase,shelves: null == shelves ? _self.shelves : shelves // ignore: cast_nullable_to_non_nullable
@@ -488,7 +489,7 @@ return $default(_that.flowId,_that.phase,_that.shelves,_that.selectedShelf,_that
 
 
 class _InventoryState extends InventoryState {
-  const _InventoryState({required this.flowId, this.phase = InventoryPhase.initial, final  List<InventoryShelf> shelves = const [], this.selectedShelf, final  List<InventoryCountLine> lines = const [], final  Set<String> appliedScanEventIds = const {}, final  List<InventoryValidationIssue> validationIssues = const [], final  List<InventorySubmissionFieldError> submissionFieldErrors = const [], final  Map<String, int?> baselineQuantities = const {}, final  Map<String, String> quantityInputValues = const {}, this.submissionFailureKind, this.receipt, this.queuedOperationId, this.submissionNavigationIntent}): _shelves = shelves,_lines = lines,_appliedScanEventIds = appliedScanEventIds,_validationIssues = validationIssues,_submissionFieldErrors = submissionFieldErrors,_baselineQuantities = baselineQuantities,_quantityInputValues = quantityInputValues,super._();
+  const _InventoryState({required this.flowId, this.phase = InventoryPhase.initial,  List<InventoryShelf> shelves = const [], this.selectedShelf,  List<InventoryCountLine> lines = const [],  Set<String> appliedScanEventIds = const {},  List<InventoryValidationIssue> validationIssues = const [],  List<InventorySubmissionFieldError> submissionFieldErrors = const [],  Map<String, int?> baselineQuantities = const {},  Map<String, String> quantityInputValues = const {}, this.submissionFailureKind, this.receipt, this.queuedOperationId, this.submissionNavigationIntent}): _shelves = shelves,_lines = lines,_appliedScanEventIds = appliedScanEventIds,_validationIssues = validationIssues,_submissionFieldErrors = submissionFieldErrors,_baselineQuantities = baselineQuantities,_quantityInputValues = quantityInputValues,super._();
   
 
 @override final  FlowInstanceId flowId;

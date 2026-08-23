@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'validation_probe_config_provider.dart';
@@ -9,6 +9,7 @@ part of 'validation_probe_config_provider.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -63,7 +64,7 @@ class _$ValidationProbeConfigCopyWithImpl<$Res>
 /// Create a copy of ValidationProbeConfig
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? activeDataProfile = null,Object? pendingDataProfile = null,Object? activeSendOutcome = null,Object? pendingSendOutcome = null,Object? activeDataSource = null,Object? pendingDataSource = null,Object? activeApiBaseUrl = null,Object? pendingApiBaseUrl = null,}) {
-  return _then(_self.copyWith(
+  return _then(ValidationProbeConfig(
 activeDataProfile: null == activeDataProfile ? _self.activeDataProfile : activeDataProfile // ignore: cast_nullable_to_non_nullable
 as InventoryDataProfile,pendingDataProfile: null == pendingDataProfile ? _self.pendingDataProfile : pendingDataProfile // ignore: cast_nullable_to_non_nullable
 as InventoryDataProfile,activeSendOutcome: null == activeSendOutcome ? _self.activeSendOutcome : activeSendOutcome // ignore: cast_nullable_to_non_nullable
@@ -214,7 +215,7 @@ return $default(_that.activeDataProfile,_that.pendingDataProfile,_that.activeSen
 
 class _ValidationProbeConfig extends ValidationProbeConfig {
   const _ValidationProbeConfig({this.activeDataProfile = InventoryDataProfile.small, this.pendingDataProfile = InventoryDataProfile.small, this.activeSendOutcome = SendOutcomeFixture.onlineSuccess, this.pendingSendOutcome = SendOutcomeFixture.onlineSuccess, this.activeDataSource = InventoryDataSource.fixture, this.pendingDataSource = InventoryDataSource.fixture, this.activeApiBaseUrl = 'http://127.0.0.1:8080', this.pendingApiBaseUrl = 'http://127.0.0.1:8080'}): super._();
-
+  
 
 @override@JsonKey() final  InventoryDataProfile activeDataProfile;
 @override@JsonKey() final  InventoryDataProfile pendingDataProfile;

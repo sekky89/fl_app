@@ -4,6 +4,12 @@ analyzer:
   exclude:
     - build/**
     - "**/build/**"
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
   language:
     strict-casts: true
     strict-inference: true
@@ -30,8 +36,8 @@ linter:
 
 plugins:
   # Analyzer plugins resolve outside pubspec.lock. Keep this aligned with the
-  # analyzer 12 / Riverpod 3.3 dependency generation used by this workspace.
-  riverpod_lint: 3.1.4
+  # analyzer 13 / Riverpod 3.4 dependency generation used by this workspace.
+  riverpod_lint: 3.1.8
 
 formatter:
   page_width: 120

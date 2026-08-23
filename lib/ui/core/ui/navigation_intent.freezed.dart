@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'navigation_intent.dart';
@@ -9,6 +9,7 @@ part of 'navigation_intent.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -63,7 +64,7 @@ class _$RouteParameterCopyWithImpl<$Res>
 /// Create a copy of RouteParameter
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? value = null,}) {
-  return _then(_self.copyWith(
+  return _then(RouteParameter(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as String,
@@ -208,7 +209,7 @@ return $default(_that.name,_that.value);case _:
 
 class _RouteParameter implements RouteParameter {
   const _RouteParameter({required this.name, required this.value}): assert(name != ''),assert(value != '');
-
+  
 
 @override final  String name;
 @override final  String value;
@@ -323,7 +324,7 @@ class _$OpenRouteNavigationIntentCopyWithImpl<$Res>
 /// Create a copy of OpenRouteNavigationIntent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? routeId = null,Object? pathParameters = null,Object? queryParameters = null,}) {
-  return _then(_self.copyWith(
+  return _then(OpenRouteNavigationIntent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,routeId: null == routeId ? _self.routeId : routeId // ignore: cast_nullable_to_non_nullable
 as String,pathParameters: null == pathParameters ? _self.pathParameters : pathParameters // ignore: cast_nullable_to_non_nullable
@@ -469,8 +470,8 @@ return $default(_that.id,_that.routeId,_that.pathParameters,_that.queryParameter
 
 
 class _OpenRouteNavigationIntent extends OpenRouteNavigationIntent {
-   _OpenRouteNavigationIntent({required this.id, required this.routeId, final  List<RouteParameter> pathParameters = const [], final  List<RouteParameter> queryParameters = const []}): assert(routeId != ''),assert(_hasUniqueNames(pathParameters)),assert(_hasUniqueNames(queryParameters)),_pathParameters = pathParameters,_queryParameters = queryParameters,super._();
-
+   _OpenRouteNavigationIntent({required this.id, required this.routeId,  List<RouteParameter> pathParameters = const [],  List<RouteParameter> queryParameters = const []}): assert(routeId != ''),assert(_hasUniqueNames(pathParameters)),assert(_hasUniqueNames(queryParameters)),_pathParameters = pathParameters,_queryParameters = queryParameters,super._();
+  
 
 @override final  UiEffectId id;
 @override final  String routeId;
@@ -601,7 +602,7 @@ class _$BackNavigationIntentCopyWithImpl<$Res>
 /// Create a copy of BackNavigationIntent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,}) {
-  return _then(_self.copyWith(
+  return _then(BackNavigationIntent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,
   ));
@@ -745,7 +746,7 @@ return $default(_that.id);case _:
 
 class _BackNavigationIntent extends BackNavigationIntent {
   const _BackNavigationIntent({required this.id}): super._();
-
+  
 
 @override final  UiEffectId id;
 
@@ -858,7 +859,7 @@ class _$ResetToSessionRootNavigationIntentCopyWithImpl<$Res>
 /// Create a copy of ResetToSessionRootNavigationIntent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,}) {
-  return _then(_self.copyWith(
+  return _then(ResetToSessionRootNavigationIntent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,
   ));
@@ -1002,7 +1003,7 @@ return $default(_that.id);case _:
 
 class _ResetToSessionRootNavigationIntent extends ResetToSessionRootNavigationIntent {
   const _ResetToSessionRootNavigationIntent({required this.id}): super._();
-
+  
 
 @override final  UiEffectId id;
 
@@ -1115,7 +1116,7 @@ class _$OpenDebugRouteNavigationIntentCopyWithImpl<$Res>
 /// Create a copy of OpenDebugRouteNavigationIntent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? target = null,}) {
-  return _then(_self.copyWith(
+  return _then(OpenDebugRouteNavigationIntent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
 as DebugNavigationTarget,
@@ -1260,7 +1261,7 @@ return $default(_that.id,_that.target);case _:
 
 class _OpenDebugRouteNavigationIntent extends OpenDebugRouteNavigationIntent {
   const _OpenDebugRouteNavigationIntent({required this.id, required this.target}): super._();
-
+  
 
 @override final  UiEffectId id;
 @override final  DebugNavigationTarget target;

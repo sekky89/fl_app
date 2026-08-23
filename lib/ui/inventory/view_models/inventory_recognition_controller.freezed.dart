@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'inventory_recognition_controller.dart';
@@ -9,6 +9,7 @@ part of 'inventory_recognition_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -255,8 +256,8 @@ class _$InventoryRecognitionAcceptedStateCopyWithImpl<$Res>
 /// Create a copy of InventoryRecognitionAcceptedState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? scanResult = null,}) {
-  return _then(_self.copyWith(
-scanResult: null == scanResult ? _self.scanResult : scanResult // ignore: cast_nullable_to_non_nullable
+  return _then(InventoryRecognitionAcceptedState(
+null == scanResult ? _self.scanResult : scanResult // ignore: cast_nullable_to_non_nullable
 as InventoryScanResult,
   ));
 }
@@ -512,7 +513,7 @@ class _$InventoryRecognitionRejectedStateCopyWithImpl<$Res>
 /// Create a copy of InventoryRecognitionRejectedState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? adapterReason = freezed,Object? inventoryResult = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(InventoryRecognitionRejectedState(
 adapterReason: freezed == adapterReason ? _self.adapterReason : adapterReason // ignore: cast_nullable_to_non_nullable
 as InventoryRecognitionRejection?,inventoryResult: freezed == inventoryResult ? _self.inventoryResult : inventoryResult // ignore: cast_nullable_to_non_nullable
 as InventoryActionResult?,
@@ -772,8 +773,8 @@ class _$InventoryRecognitionFailureStateCopyWithImpl<$Res>
 /// Create a copy of InventoryRecognitionFailureState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? failure = null,}) {
-  return _then(_self.copyWith(
-failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+  return _then(InventoryRecognitionFailureState(
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as RecognitionFailure,
   ));
 }

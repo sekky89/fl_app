@@ -32,7 +32,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_riverpod: ^3.3.2
+  flutter_riverpod: ^3.4.2
   flutter_soloud: ^4.0.12
   freezed_annotation: ^3.1.0
   go_router: ^17.2.3
@@ -41,7 +41,7 @@ dependencies:
   intl: ^0.20.2
   marionette_flutter: ^0.6.0
   path_provider: ^2.1.6
-  riverpod_annotation: ^4.0.3
+  riverpod_annotation: ^4.0.6
   riverpod_devtools: ^1.1.2
   talker: ^5.1.19
   talker_dio_logger: ^5.1.19
@@ -49,19 +49,19 @@ dependencies:
   uuid: ^4.6.0
 
 dev_dependencies:
-  # 2.34.1+ requires analyzer 13, while riverpod_generator 4.0.4 requires analyzer 12.
-  drift_dev: ^2.34.0
+  # Flutter 3.47's test stack and Riverpod tooling resolve on analyzer 13.
+  drift_dev: ^2.34.5
   flutter_test:
     sdk: flutter
   integration_test:
     sdk: flutter
   flutter_native_splash: ^2.4.8
   flutter_lints: ^6.0.0
-  build_runner: ^2.15.0
+  build_runner: ^2.16.0
   go_router_builder: ^4.3.0
   patrol: ^4.7.1
-  riverpod_generator: ^4.0.4
-  freezed: ^3.2.5
+  riverpod_generator: ^4.0.8
+  freezed: ^4.0.0
 
 flutter:
   generate: true
