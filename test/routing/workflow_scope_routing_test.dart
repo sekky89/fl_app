@@ -40,9 +40,9 @@ void main() {
     await tester.pump();
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsOneWidget);
 
-    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton)));
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogConfirm.value));
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
 
@@ -93,7 +93,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.bySemanticsIdentifier('screen.login'), findsOneWidget);
-      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsNothing);
       expect(lifecycle.disposals.whereType<PageScopeDisposed>(), isNotEmpty);
       expect(lifecycle.disposals.whereType<FlowScopeDisposed>(), hasLength(1));
     });
