@@ -90,8 +90,8 @@ void main() {
       report.recommendedTasks,
       containsAll(const [
         'mise run api:validate',
-        'mise run api:client:swagger-poc:generate:check',
-        'mise run test:api-client:swagger-poc',
+        'mise run api:client:generate:check',
+        'mise run test:api-client',
         'mise run api:mock:generate:check',
         'mise run test:mock-api',
         'mise run test:mock-api-client',
@@ -101,11 +101,11 @@ void main() {
 
   test('classifies generated directories and design tokens', () {
     final report = ChangeImpactAnalyzer(fixture).analyze([
-      'packages/api_client_swagger_poc/lib/src/generated/models/item.dart',
+      'packages/api_client/lib/src/generated/models/item.dart',
       'packages/design_system/lib/src/foundations/app_tokens.dart',
     ]);
 
-    expect(report.changedGeneratedFiles, ['packages/api_client_swagger_poc/lib/src/generated/models/item.dart']);
+    expect(report.changedGeneratedFiles, ['packages/api_client/lib/src/generated/models/item.dart']);
     expect(report.centralFileTouches, ['packages/design_system/lib/src/foundations/app_tokens.dart']);
   });
 

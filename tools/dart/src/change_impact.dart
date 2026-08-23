@@ -288,9 +288,9 @@ List<String> _recommendedTasks({
   } else {
     for (final package in impactedPackages) {
       final task = switch (package) {
-        'apps/app_widgetbook' => 'mise run test:app-widgetbook',
+        'apps/widgetbook' => 'mise run test:widgetbook',
         'docs' => null,
-        'packages/api_client_swagger_poc' => 'mise run test:api-client:swagger-poc',
+        'packages/api_client' => 'mise run test:api-client',
         'packages/api_runtime' => 'mise run test:api-runtime',
         'packages/design_system' => 'mise run test:design-system',
         'packages/image_recognition' => 'mise run test:image-recognition',
@@ -305,8 +305,8 @@ List<String> _recommendedTasks({
   if (changed.any((path) => path.startsWith('openapi/'))) {
     tasks.addAll(const {
       'mise run api:validate',
-      'mise run api:client:swagger-poc:generate:check',
-      'mise run test:api-client:swagger-poc',
+      'mise run api:client:generate:check',
+      'mise run test:api-client',
       'mise run api:mock:generate:check',
       'mise run test:mock-api',
       'mise run test:mock-api-client',

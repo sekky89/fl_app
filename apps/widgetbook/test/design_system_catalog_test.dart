@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:app_widgetbook/src/app.dart';
+import 'package:widgetbook_catalog/src/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,5 +1,5 @@
-name: api_client_swagger_poc
-description: Disposable swagger_parser, Freezed, Retrofit, and Dio generation PoC.
+name: api_client
+description: Generated swagger_parser, Freezed, Retrofit, and Dio API client.
 version: 0.1.0
 publish_to: none
 

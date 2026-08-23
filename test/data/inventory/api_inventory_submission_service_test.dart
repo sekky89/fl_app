@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
+import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/api_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';

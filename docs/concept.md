@@ -297,14 +297,14 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 
 ### Design system catalog／Widgetbook
 
-- Widgetbook runtime、annotation、generator、Use Case、生成navigation treeは開発専用の`apps/app_widgetbook`だけが所有する。`packages/design_system`の通常依存、source、test、公開production APIからWidgetbookを参照せず、transitive native pluginをproduction applicationのplugin graphへ登録させない。
-- 実行可能なWidgetbookの`main()`は`apps/app_widgetbook`だけに置く。この単一catalogはDesign System primitive／componentとアプリScreenのUse Caseを一つのnavigation treeとして生成する。aggregate navigationではアプリScreenを`[App Screens]`、Design Systemを`[Design System]` category配下へ明示的に分ける。
-- Design SystemのUse Caseは`apps/app_widgetbook/lib/src/design_system`でproduction APIに対して定義する。Knobとconstructor引数の対応を明示し、複数引数のconstructor不変条件は一つのUse Case内で関連引数をまとめて構築する。catalog専用specimenをproduction APIから必要とする場合は、Widgetbook型へ依存しない限定entrypointからのみ公開する。
-- アプリScreenおよびアプリ所有のfull-screen patternのUse Caseとfixtureも`apps/app_widgetbook`で所有する。Use Caseはroot applicationにある実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。
-- root applicationと`design_system`はWidgetbook packageを知らず、`app_widgetbook`からroot applicationとDesign Systemへの一方向依存だけを許可する。business app、Riverpod、Repository、外部SDK、flavor、secretをDesign System catalog specimenへ持ち込まない。
+- Widgetbook runtime、annotation、generator、Use Case、生成navigation treeは開発専用の`apps/widgetbook`だけが所有する。`packages/design_system`の通常依存、source、test、公開production APIからWidgetbookを参照せず、transitive native pluginをproduction applicationのplugin graphへ登録させない。
+- 実行可能なWidgetbookの`main()`は`apps/widgetbook`だけに置く。この単一catalogはDesign System primitive／componentとアプリScreenのUse Caseを一つのnavigation treeとして生成する。aggregate navigationではアプリScreenを`[App Screens]`、Design Systemを`[Design System]` category配下へ明示的に分ける。
+- Design SystemのUse Caseは`apps/widgetbook/lib/src/design_system`でproduction APIに対して定義する。Knobとconstructor引数の対応を明示し、複数引数のconstructor不変条件は一つのUse Case内で関連引数をまとめて構築する。catalog専用specimenをproduction APIから必要とする場合は、Widgetbook型へ依存しない限定entrypointからのみ公開する。
+- アプリScreenおよびアプリ所有のfull-screen patternのUse Caseとfixtureも`apps/widgetbook`で所有する。Use Caseはroot applicationにある実Screenだけを定義し、Repository、環境差、初期ViewModel state等のmockは唯一のWidgetbook `main()`にあるroot `ProviderScope`から注入する。
+- root applicationと`design_system`はWidgetbook packageを知らず、`widgetbook_catalog`からroot applicationとDesign Systemへの一方向依存だけを許可する。business app、Riverpod、Repository、外部SDK、flavor、secretをDesign System catalog specimenへ持ち込まない。
 - 状態として意味のあるvisual primitiveには通常、loading、disabled、error等の固定use caseを用意する。長文、light／dark、大きなtext scale、phone／tablet幅は代表fixtureとaddonを組み合わせ、catalog全体を横断して観察可能にする。全primitiveと全条件の直積は要求しない。
 - Widgetbookは探索とdesign reviewの補助であり、widget／Semantics test、golden test、VoiceOver／TalkBack、実機layout検証を代替しない。Widgetbook Cloudや外部visual regression serviceは初期範囲に含めない。
-- 開発者向け起動、test、Web buildは`mise` taskを入口とする。`mise run widgetbook`は`apps/app_widgetbook`にある唯一の実行可能catalogを起動する。独自Use Case generatorは持たず、`widgetbook_generator`のnavigation tree生成と生成差分検査だけを一組で維持する。
+- 開発者向け起動、test、Web buildは`mise` taskを入口とする。`mise run widgetbook`は`apps/widgetbook`にある唯一の実行可能catalogを起動する。独自Use Case generatorは持たず、`widgetbook_generator`のnavigation tree生成と生成差分検査だけを一組で維持する。
 
 ### Dialog／BottomSheet／Loadingの階層
 
@@ -463,7 +463,7 @@ Native Launch Screen（flutter_native_splash）
 - Freezedのcollection viewだけをdefensive copyとみなさない。Repository snapshot等が呼び出し元のmutable collectionから独立する必要がある場合は、public factoryまたは境界処理で`List.unmodifiable`／`Map.unmodifiable`へコピーしてから生成constructorへ渡し、その不変性をtestする。
 - constは不変Widget、token、fixtureの再生成抑制、code generationはState、provider、route、serializationの構造契約とboilerplate削減を担う。行数削減をruntime性能改善とみなさず、性能判断は計測する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
-- Flutter appは`swagger_parser`がFreezed／Retrofit向けに生成する`api_client_swagger_poc`を利用する。比較で劣勢かつruntime未使用だったOpenAPI Generator版は、二重生成・依存・品質gateの保守費を避けるため削除し、rollback候補として保持しない。
+- Flutter appは`swagger_parser`がFreezed／Retrofit向けに生成する`api_client`を利用する。比較で劣勢かつruntime未使用だったOpenAPI Generator版は、二重生成・依存・品質gateの保守費を避けるため削除し、rollback候補として保持しない。
 - API契約のsource of truthはOpenAPI 3.1.0とし、nullableは`type: [T, "null"]`または`anyOf`で表現する。契約を消費するclient／mock generatorは3.1対応版へ固定し、同じ契約からの生成差分をCIで検証する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。

@@ -7,15 +7,15 @@ environment:
   sdk: ^3.12.0
 
 workspace:
-  - apps/app_widgetbook
-  - packages/api_client_swagger_poc
+  - apps/widgetbook
+  - packages/api_client
   - packages/api_runtime
   - packages/design_system
   - packages/image_recognition
 
 dependencies:
-  api_client_swagger_poc:
-    path: packages/api_client_swagger_poc
+  api_client:
+    path: packages/api_client
   api_runtime:
     path: packages/api_runtime
   audio_session: ^0.2.4

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import 'package:app_widgetbook/src/app.directories.g.dart';
+import 'package:widgetbook_catalog/src/app.directories.g.dart';
 
 @widgetbook.App()
 class App extends StatelessWidget {

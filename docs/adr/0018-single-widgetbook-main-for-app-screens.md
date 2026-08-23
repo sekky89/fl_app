@@ -16,13 +16,13 @@ packageへ開発toolが混在する。
 
 ## 決定
 
-- Design System primitive／componentの`@UseCase`、Widgetbook runtime／annotation／generator、生成navigation treeは`apps/app_widgetbook`に置く。
+- Design System primitive／componentの`@UseCase`、Widgetbook runtime／annotation／generator、生成navigation treeは`apps/widgetbook`に置く。
 - `packages/design_system`はWidgetbookに依存せず、production APIとWidgetbook型を含まない限定的なcatalog specimen entrypointだけを提供する。
 - アプリ状態と操作を組み合わせるfull-screen patternはroot applicationのScreenとViewModelが所有し、
   Design System catalogにspecimenとして残さない。
-- 実行可能なWidgetbook `main()`、Web shell、全Use Caseを`apps/app_widgetbook`に集約し、Widgetbookの実行・生成プロジェクトを一つに保つ。
-- `app_widgetbook`はroot applicationとDesign Systemへ一方向に依存し、一つのUse Case treeを生成する。
-- アプリScreenとアプリ所有のfull-screen patternのUse Caseとfixtureは`app_widgetbook`が所有する。Use Caseは実Screenだけを定義し、
+- 実行可能なWidgetbook `main()`、Web shell、全Use Caseを`apps/widgetbook`に集約し、Widgetbookの実行・生成プロジェクトを一つに保つ。
+- `widgetbook_catalog`はroot applicationとDesign Systemへ一方向に依存し、一つのUse Case treeを生成する。
+- アプリScreenとアプリ所有のfull-screen patternのUse Caseとfixtureは`widgetbook_catalog`が所有する。Use Caseは実Screenだけを定義し、
   唯一の`main()`に置くroot `ProviderScope`から、決定的なViewModel stateまたはRepository mockを注入する。
 - アプリScreenは`[App Screens]` category配下に置く。
 - aggregate navigationではDesign System treeを`[Design System]` category配下に置き、

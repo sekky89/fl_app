@@ -10,13 +10,13 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:app_widgetbook/src/design_system/design_system_use_cases.dart'
-    as _app_widgetbook_src_design_system_design_system_use_cases;
-import 'package:app_widgetbook/src/screens/large_list_lab_screen_use_cases.dart'
-    as _app_widgetbook_src_screens_large_list_lab_screen_use_cases;
-import 'package:app_widgetbook/src/screens/tabbed_list_search_screen_use_cases.dart'
-    as _app_widgetbook_src_screens_tabbed_list_search_screen_use_cases;
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
+import 'package:widgetbook_catalog/src/design_system/design_system_use_cases.dart'
+    as _widgetbook_catalog_src_design_system_design_system_use_cases;
+import 'package:widgetbook_catalog/src/screens/large_list_lab_screen_use_cases.dart'
+    as _widgetbook_catalog_src_screens_large_list_lab_screen_use_cases;
+import 'package:widgetbook_catalog/src/screens/tabbed_list_search_screen_use_cases.dart'
+    as _widgetbook_catalog_src_screens_tabbed_list_search_screen_use_cases;
 
 final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookCategory(
@@ -31,7 +31,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Loaded 3,000 records',
                 builder:
-                    _app_widgetbook_src_screens_large_list_lab_screen_use_cases
+                    _widgetbook_catalog_src_screens_large_list_lab_screen_use_cases
                         .largeListLabScreenLoadedUseCase,
               ),
             ],
@@ -47,7 +47,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Default',
                 builder:
-                    _app_widgetbook_src_screens_tabbed_list_search_screen_use_cases
+                    _widgetbook_catalog_src_screens_tabbed_list_search_screen_use_cases
                         .tabbedListSearchScreenDefaultUseCase,
               ),
             ],
@@ -64,8 +64,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Default',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .appBarTitleDefault,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .appBarTitleDefault,
           ),
         ],
       ),
@@ -74,8 +75,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Actions',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .blockingOverlayUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .blockingOverlayUseCase,
           ),
         ],
       ),
@@ -84,8 +86,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Safe-area sheet',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .bottomSheetUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .bottomSheetUseCase,
           ),
         ],
       ),
@@ -94,8 +97,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Single selection',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .choiceChipUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .choiceChipUseCase,
           ),
         ],
       ),
@@ -104,8 +108,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Destructive confirmation',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .confirmDialogUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .confirmDialogUseCase,
           ),
         ],
       ),
@@ -114,8 +119,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Playground',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .iconButtonUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .iconButtonUseCase,
           ),
         ],
       ),
@@ -124,8 +130,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Default',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .listTileUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .listTileUseCase,
           ),
         ],
       ),
@@ -134,8 +141,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Progress',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .loadingIndicatorUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .loadingIndicatorUseCase,
           ),
         ],
       ),
@@ -144,8 +152,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Progress',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .progressIndicatorUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .progressIndicatorUseCase,
           ),
         ],
       ),
@@ -154,8 +163,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Live region message',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .snackbarUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .snackbarUseCase,
           ),
         ],
       ),
@@ -164,8 +174,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Empty or error',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .stateCardUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .stateCardUseCase,
           ),
         ],
       ),
@@ -179,8 +190,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Semantic palette',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .colorPaletteUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .colorPaletteUseCase,
           ),
         ],
       ),
@@ -189,8 +201,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Token scale',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .tokenScaleUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .tokenScaleUseCase,
           ),
         ],
       ),
@@ -199,8 +212,9 @@ final directories = <_widgetbook.WidgetbookNode>[
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Material type scale',
-            builder: _app_widgetbook_src_design_system_design_system_use_cases
-                .typographyUseCase,
+            builder:
+                _widgetbook_catalog_src_design_system_design_system_use_cases
+                    .typographyUseCase,
           ),
         ],
       ),
@@ -218,7 +232,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialActionsUseCase,
               ),
             ],
@@ -229,7 +243,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialComponentsUseCase,
               ),
             ],
@@ -240,7 +254,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialContentDataUseCase,
               ),
             ],
@@ -251,7 +265,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialFeedbackUseCase,
               ),
             ],
@@ -262,7 +276,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialNavigationUseCase,
               ),
             ],
@@ -273,7 +287,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialSelectionInputUseCase,
               ),
             ],
@@ -284,7 +298,7 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Overview',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialUtilityUseCase,
               ),
             ],
@@ -300,19 +314,19 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Details',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialDetailsPattern,
               ),
               _widgetbook.WidgetbookUseCase(
                 name: 'Form',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialFormPattern,
               ),
               _widgetbook.WidgetbookUseCase(
                 name: 'List and search',
                 builder:
-                    _app_widgetbook_src_design_system_design_system_use_cases
+                    _widgetbook_catalog_src_design_system_design_system_use_cases
                         .materialListAndSearchPattern,
               ),
             ],

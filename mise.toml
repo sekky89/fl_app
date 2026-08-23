@@ -48,13 +48,13 @@ run = "dart run tools/dart/flutter_task.dart build web"
 
 [tasks.widgetbook]
 description = "Run the single app Screen and Design System Widgetbook"
-dir = "{{config_root}}/apps/app_widgetbook"
+dir = "{{config_root}}/apps/widgetbook"
 raw_args = true
 run = "flutter run -d web-server --web-port 8081 -t lib/main.dart"
 
 [tasks."build:widgetbook:web"]
 description = "Build the single app Screen and Design System Widgetbook for Web"
-dir = "{{config_root}}/apps/app_widgetbook"
+dir = "{{config_root}}/apps/widgetbook"
 run = "flutter build web -t lib/main.dart"
 
 [tasks.clean]
@@ -83,17 +83,17 @@ run = "flutter gen-l10n"
 
 [tasks."generate:dart"]
 description = "Generate application and Widgetbook annotation-driven Dart sources"
-run = "dart run tools/dart/check_dart_generation.dart . packages/design_system apps/app_widgetbook"
+run = "dart run tools/dart/check_dart_generation.dart . packages/design_system apps/widgetbook"
 
 [tasks."generate:widgetbook:watch"]
 description = "Watch and regenerate app Screen Widgetbook navigation sources"
-dir = "{{config_root}}/apps/app_widgetbook"
+dir = "{{config_root}}/apps/widgetbook"
 raw_args = true
 run = "dart run build_runner watch"
 
 [tasks."generate:dart:check"]
 description = "Regenerate Dart code and fail when committed generated outputs were stale"
-run = "dart run tools/dart/check_dart_generation.dart --check . packages/design_system apps/app_widgetbook"
+run = "dart run tools/dart/check_dart_generation.dart --check . packages/design_system apps/widgetbook"
 
 [tasks."l10n:validate"]
 description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"
@@ -107,21 +107,21 @@ run = "dart run tools/dart/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:app-widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client:swagger-poc", "mise run test:api-runtime", "mise run test:mock-api", "mise run test:mock-api-client"]
+run = ["mise run test:business-app", "mise run test:widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:api-client", "mise run test:api-runtime", "mise run test:mock-api", "mise run test:mock-api-client"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
 dir = "{{config_root}}"
 run = "flutter test"
 
-[tasks."test:app-widgetbook"]
+[tasks."test:widgetbook"]
 description = "Run the single Widgetbook project tests"
-dir = "{{config_root}}/apps/app_widgetbook"
+dir = "{{config_root}}/apps/widgetbook"
 run = "flutter test"
 
 [tasks."test:golden-stability"]
 description = "Compare the representative Widgetbook Golden matrix twice on the current host"
-dir = "{{config_root}}/apps/app_widgetbook"
+dir = "{{config_root}}/apps/widgetbook"
 run = [
   "flutter test test/golden_stability_test.dart",
   "flutter test test/golden_stability_test.dart",
@@ -129,7 +129,7 @@ run = [
 
 [tasks."update:widgetbook-goldens"]
 description = "Regenerate the representative Widgetbook Golden baselines intentionally"
-dir = "{{config_root}}/apps/app_widgetbook"
+dir = "{{config_root}}/apps/widgetbook"
 run = "flutter test --update-goldens test/golden_stability_test.dart"
 
 [tasks."build:http-measurement:android"]
@@ -152,9 +152,9 @@ description = "Run image recognition contract tests"
 dir = "{{config_root}}/packages/image_recognition"
 run = "dart test"
 
-[tasks."test:api-client:swagger-poc"]
-description = "Run the disposable swagger_parser API client contract tests"
-dir = "{{config_root}}/packages/api_client_swagger_poc"
+[tasks."test:api-client"]
+description = "Run the generated API client contract tests"
+dir = "{{config_root}}/packages/api_client"
 run = "dart test"
 
 [tasks."test:api-runtime"]
@@ -204,7 +204,7 @@ run = [
   "mise run build:web",
   "mise run build:widgetbook:web",
   "mise run api:validate",
-  "mise run api:client:swagger-poc:generate:check",
+  "mise run api:client:generate:check",
   "mise run api:mock:generate:check",
   "mise run generate:dart:check",
   "mise run l10n:validate",
@@ -234,13 +234,13 @@ description = "Validate the OpenAPI contract"
 dir = "{{config_root}}/tools/checks"
 run = "bun run src/openapi/validate-openapi.ts {{config_root}}"
 
-[tasks."api:client:swagger-poc:generate"]
-description = "Regenerate the disposable swagger_parser, Freezed, Retrofit, and Dio PoC client"
-run = "dart run tools/dart/check_swagger_parser_generation.dart packages/api_client_swagger_poc"
+[tasks."api:client:generate"]
+description = "Regenerate the swagger_parser, Freezed, Retrofit, and Dio API client"
+run = "dart run tools/dart/check_swagger_parser_generation.dart packages/api_client"
 
-[tasks."api:client:swagger-poc:generate:check"]
-description = "Regenerate the swagger_parser PoC and fail when committed generated outputs were stale"
-run = "dart run tools/dart/check_swagger_parser_generation.dart --check packages/api_client_swagger_poc"
+[tasks."api:client:generate:check"]
+description = "Regenerate the API client and fail when committed generated outputs were stale"
+run = "dart run tools/dart/check_swagger_parser_generation.dart --check packages/api_client"
 
 [tasks."api:mock:generate"]
 description = "Regenerate the measurement mock API from OpenAPI"

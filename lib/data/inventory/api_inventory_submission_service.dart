@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
+import 'package:api_client/api_client.dart';
 import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';

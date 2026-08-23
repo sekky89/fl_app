@@ -12,8 +12,8 @@ OpenAPI Generator版を残すために、workspace package、Java generator wrap
 
 ## 決定
 
-- `packages/api_client`とOpenAPI Generator固有の生成・manifest検査・test・Bun依存を削除する。
-- Flutter appと品質gateは`packages/api_client_swagger_poc`だけを生成clientとして扱う。
+- OpenAPI Generator版client packageと固有の生成・manifest検査・test・Bun依存を削除する。
+- Flutter appと品質gateは`packages/api_client`だけを生成clientとして扱う。
 - rollbackは旧generatorの常時保守ではなく、revision historyとOpenAPI source of truthから行う。
 - OpenAPI構造検証、swagger_parser生成差分、adapter contract、strict mock APIは継続する。
 

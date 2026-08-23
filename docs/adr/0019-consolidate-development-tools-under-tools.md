@@ -42,7 +42,7 @@ project boundaryを持っていなかった。
 
 - `mise run tools:checks`で型検査、test、lint、format checkが成功する。
 - `mise run l10n:validate`、`mise run architecture:validate`、`mise run api:validate`、
-  `mise run api:client:swagger-poc:generate:check`が成功する。
+  `mise run api:client:generate:check`が成功する。
 - `rg`でfirst-party Python fileとrootの`tool`／`tooling`参照が残っていないことを確認する。
 
 ## 再評価条件

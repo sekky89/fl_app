@@ -1,4 +1,4 @@
-import 'package:app_widgetbook/src/app.dart';
+import 'package:widgetbook_catalog/src/app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

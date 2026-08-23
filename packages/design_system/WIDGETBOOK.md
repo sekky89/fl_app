@@ -1,7 +1,7 @@
 # Design System Catalog
 
 Design System component Use Cases and the only executable Widgetbook live in
-`apps/app_widgetbook`. This production package has no Widgetbook runtime,
+`apps/widgetbook`. This production package has no Widgetbook runtime,
 annotation, generator, generated navigation tree, or executable entrypoint.
 
 ```bash

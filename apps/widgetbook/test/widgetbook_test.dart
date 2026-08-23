@@ -1,5 +1,5 @@
-import 'package:app_widgetbook/src/app.dart';
-import 'package:app_widgetbook/src/screens/large_list_lab_screen_use_cases.dart';
+import 'package:widgetbook_catalog/src/app.dart';
+import 'package:widgetbook_catalog/src/screens/large_list_lab_screen_use_cases.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';

@@ -1,5 +1,5 @@
 import 'package:api_runtime/api_runtime.dart';
-import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
+import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/data/api/measured_api_client.dart';

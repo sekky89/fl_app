@@ -3,7 +3,7 @@
 ## Objective
 
 Determine whether a deliberately small visual-regression matrix can reuse the
-development-only `app_widgetbook` catalog without adding a production runtime
+development-only `widgetbook` catalog without adding a production runtime
 dependency. This PoC measures exact repeatability on one host; it does not claim
 cross-host portability.
 

@@ -1,6 +1,0 @@
-# Files owned by the repository rather than OpenAPI Generator.
-.openapi-generator-ignore
-analysis_options.yaml
-pubspec.yaml
-README.md
-test/**

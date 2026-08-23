@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-08-23
+- Updated: 2026-08-24
 - Supersedes: ADR 0010
 - Amended by: ADR 0029
 
@@ -17,13 +18,12 @@ Retrofit、共有Dio、request単位cancel、raw response、Go strict mockとの
 
 ## 決定
 
-Flutter appは`packages/api_client_swagger_poc`を依存先とし、swagger_parserが生成する
-`ApiClient`、tag別client、Freezed modelを使用する。package名のPoC suffixは今回変更せず、
-依存切替とpackage renameを同じchangeへ混在させない。
+Flutter appは`packages/api_client`を依存先とし、swagger_parserが生成する
+`ApiClient`、tag別client、Freezed modelを使用する。比較期間の終了後はpackage名から
+PoC suffixを除き、選定済みの唯一の生成clientであることを名前にも反映する。
 
-OpenAPI Generator版`packages/api_client`は削除せず、同じOpenAPI 3.1契約から生成・testを
-継続する。比較、generator互換性検証、rollback候補として保持するが、Flutter app runtimeは
-依存しない。
+OpenAPI Generator版は当初、同じOpenAPI 3.1契約から生成・testする比較対象として保持したが、
+比較期間の終了に伴いADR 0029で削除した。
 
 手書きの`api_runtime`は引き続きtimeout、cancel、Dio error正規化を所有する。生成clientが
 Dioを公開しないため、app側の`ApiClientConnection`がDioと生成clientを束ねてclose lifecycleを
@@ -42,17 +42,15 @@ Dioを公開しないため、app側の`ApiClientConnection`がDioと生成clien
 - arbitrary headerとCancelTokenは生成methodの`RequestOptions`へ渡す。
 - 異なる200／202 response schemaは生成器で表現できないため、更新adapterは202をDio error境界で
   raw bodyとして受け、既存のpolling contractへ接続する。
-- 二つの生成packageと生成checkを維持するコストを受け入れる。
+- 生成packageと生成checkはswagger_parserの1系統だけを維持する。
 
 ## 検証
 
-- appのanalyzeで旧`api_client`へのruntime依存がないことを確認する。
+- appのanalyzeで`api_client`以外の生成clientへのruntime依存がないことを確認する。
 - read、200 update、202 polling、error、cancel、timeoutのadapter testを通す。
 - Go strict mockとの実通信testで大規模readとidempotent async replayを確認する。
-- 両Dart clientの生成差分checkとarchitecture validationを通す。
+- Dart clientの生成差分checkとarchitecture validationを通す。
 
 ## 再評価条件
 
 - swagger_parserが必要なOpenAPI 3.1 keywordまたは複数success responseを正式対応した場合。
-- comparison／rollback期間が終了し、OpenAPI Generator版を保持する価値がなくなった場合。
-- package名のPoC suffixが公開API、CI、配布運用の混乱を生む場合。

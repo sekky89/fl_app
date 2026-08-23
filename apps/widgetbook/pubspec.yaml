@@ -1,4 +1,4 @@
-name: app_widgetbook
+name: widgetbook_catalog
 description: The single development-only Widgetbook for application Screens and Design System components.
 publish_to: none
 resolution: workspace

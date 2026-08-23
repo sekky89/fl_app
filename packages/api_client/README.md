@@ -2,16 +2,16 @@
 
 This package generates the Flutter application's selected API client from
 `openapi/openapi.yaml` using pinned `swagger_parser`, Freezed 4, Retrofit, and
-Dio versions. The package name retains its PoC suffix for now. The inferior,
-runtime-unused OpenAPI Generator comparison client was removed after the
-comparison period; this package is the only maintained Flutter API generator.
+Dio versions. The inferior, runtime-unused OpenAPI Generator comparison client
+was removed after the comparison period; this package is the only maintained
+Flutter API generator.
 
 Generate and test it from the repository root:
 
 ```console
-mise run api:client:swagger-poc:generate
-mise run api:client:swagger-poc:generate:check
-mise run test:api-client:swagger-poc
+mise run api:client:generate
+mise run api:client:generate:check
+mise run test:api-client
 ```
 
 The focused tests record whether the generated boundary supports an injected

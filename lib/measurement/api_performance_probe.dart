@@ -1,4 +1,4 @@
-import 'package:api_client_swagger_poc/api_client_swagger_poc.dart';
+import 'package:api_client/api_client.dart';
 import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
 
