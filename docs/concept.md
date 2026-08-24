@@ -130,6 +130,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── routing/
 │   ├── ui/
 │   │   ├── core/
+│   │   │   ├── page/
 │   │   │   ├── ui/
 │   │   │   └── themes/
 │   │   ├── splash/
@@ -137,15 +138,18 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   │   │   └── widgets/
 │   │   ├── login/
 │   │   │   ├── login_screen.dart
-│   │   │   ├── view_models/
 │   │   │   └── widgets/
 │   │   ├── menu/
 │   │   │   ├── menu_screen.dart
-│   │   │   ├── view_models/
 │   │   │   └── widgets/
 │   │   └── sample_feature/
-│   │       ├── sample_screen.dart
-│   │       ├── view_models/
+│   │       ├── flow/
+│   │       │   └── sample_flow_view_model.dart
+│   │       ├── pages/
+│   │       │   └── sample/
+│   │       │       ├── sample_page.dart
+│   │       │       ├── sample_page_controller.dart
+│   │       │       └── widgets/
 │   │       └── widgets/
 │   ├── domain/
 │   │   └── <business_or_contract_domain>/
@@ -190,6 +194,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
 - feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → usecase → domain`、`data → domain`を基本とし、usecaseからdata実装へ依存しない。
+- `lib`内のtop-level layer間importは、architecture validatorが所有する許可依存グラフを正本として検査する。禁止edgeの個別列挙ではなく、同一layerまたは明示的に許可したtargetだけを受け入れ、新しいlayerまたはedgeは責務と失敗形態を確認してgraphとrule testを同時に更新する。
 - `utils`、`helpers`、`common`のような所有者不明の大規模ディレクトリを作らず、責務と利用範囲が分かる場所へ配置する。
 
 ## アーキテクチャ
@@ -332,7 +337,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
 - mutable stateを所有できるproviderは、責務と寿命を明示したViewModelまたはPage／Business flow／Login session Storeに限定する。単なる依存注入providerとstate owner providerを命名・配置・reviewで混同しない。
 - `app/composition/<responsibility>`には、環境設定、事前初期化済みSDK、Repository実装とUseCaseの結線など、composition rootとして必要なDependency providerだけを責務単位で置く。mutable state owner、Widget、外部SDKの具象adapterを置かず、巨大な単一providerディレクトリへ戻さない。
-- ViewModel providerは対応するfeatureの`ui/<feature>/view_models`へ配置する。Repository実装、UseCase、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。
+- Page state ownerは`ui/<feature>/pages/<page>`、複数PageをまたぐBusiness flow state ownerは`ui/<feature>/flow`へ配置する。Login session／App state ownerは`app/<responsibility>`へ置き、App全体のUI表現だけを`ui/core`へ置ける。Repository実装、UseCase、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。所有寿命を隠す汎用`view_models`ディレクトリへstate ownerを置かない。
 
 ### 寿命
 
@@ -721,7 +726,7 @@ Native Launch Screen（flutter_native_splash）
 - Dart の公式 Analyzer Plugin をプロジェクト内で管理し、UI 層からの未許可な生の操作 Widget の使用、automation ID の欠落、識別子への文字列補間などを検出対象とする。例外を認める場合は ignore と理由をコード上へ明記する。
 - `riverpod_lint`を新しい公式Analyzer Plugin形式で導入し、family parameter、scoped providerのdependencies、providerの誤用を`flutter analyze`とIDEで検出する。Riverpod本体、annotation、generator、lintの互換versionを一組として更新する。
 - Analyzer だけでは判断できない識別子の重複、実際の Semantics tree への反映、重要な状態の存在は widget test で検証し、`flutter analyze` とテストを pre-push／CI の品質ゲートに含める。
-- `mise run architecture:semgrep`でrule testとproduction Dart scanを一組で実行し、機械判定できる層越境とstate graphの複製入口をpre-push／CI相当の品質ゲートに含める。
+- `mise run architecture:validate`を依存グラフ、repository構造、生成規約、Semgrep rule test／production Dart scanの統合入口とし、機械判定できる層越境とstate graphの複製入口をpre-push／CI相当の品質ゲートに含める。`architecture:semgrep`は調査用の部分実行入口として維持する。
 - Review Skill には、新規画面の画面識別子、主要操作、重要な表示値、非同期状態、エラー状態の網羅と、lint 抑制理由の妥当性を確認するチェックリストを持たせる。Review Skill は機械検査を補完するものとし、唯一の品質ゲートにはしない。
 - Web build と主要画面の smoke test
 - オフライン、復帰、認証期限切れ、強制更新、OTA patch 適用のシナリオテスト

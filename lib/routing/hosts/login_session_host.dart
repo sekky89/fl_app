@@ -5,9 +5,10 @@ import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
+import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/ui/menu/menu_screen.dart';
-import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
-import 'package:fl_app/ui/outbox/outbox_storage_recovery_screen.dart';
+import 'package:fl_app/app/session/outbox/login_session_outbox_sync_controller.dart';
+import 'package:fl_app/ui/outbox/pages/storage_recovery/outbox_storage_recovery_page.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/session/login_session_navigation_view_model.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
@@ -43,13 +44,13 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     final configuration = ref.watch(loginSessionConfigurationProvider(widget.sessionId));
     final recoveryState = ref.watch(outboxStorageRecoveryControllerProvider);
     if (recoveryState.phase != OutboxStorageRecoveryPhase.healthy) {
-      return OutboxStorageRecoveryScreen(
+      return OutboxStorageRecoveryPage(
         state: recoveryState,
         onRetry: () => _checkStorageAndStartSync(configuration.currentUser.userId),
         onResetConfirmed: () => _resetStorageAndStartSync(configuration.currentUser.userId),
       );
     }
-    ref.watch(outboxSessionSyncViewModelProvider(configuration.currentUser.userId));
+    ref.watch(loginSessionOutboxSyncControllerProvider(_outboxSyncId(configuration.currentUser.userId)));
     final navigationProvider = loginSessionNavigationViewModelProvider(widget.sessionId);
     final navigationIntent = ref.watch(navigationProvider);
     return NavigationIntentExecutor(
@@ -82,7 +83,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
   }
 
   Future<void> _startSyncAndRecheckStorage(String userId, {bool restartAfterRecovery = false}) async {
-    final provider = outboxSessionSyncViewModelProvider(userId);
+    final provider = loginSessionOutboxSyncControllerProvider(_outboxSyncId(userId));
     final notifier = ref.read(provider.notifier);
     if (restartAfterRecovery) {
       await notifier.restartAfterStorageRecovery();
@@ -97,7 +98,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
   }
 
   Future<void> _requestLogout(BuildContext context, String userId) async {
-    final provider = outboxSessionSyncViewModelProvider(userId);
+    final provider = loginSessionOutboxSyncControllerProvider(_outboxSyncId(userId));
     final notifier = ref.read(provider.notifier);
     await notifier.refreshCount();
     if (!context.mounted) return;
@@ -140,4 +141,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
       );
     }
   }
+
+  LoginSessionOutboxSyncId _outboxSyncId(String userId) =>
+      LoginSessionOutboxSyncId(sessionId: widget.sessionId, userId: userId);
 }

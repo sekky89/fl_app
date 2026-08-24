@@ -1,6 +1,6 @@
 import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/app/locale/app_locale_provider.dart';
-import 'package:fl_app/ui/devtools/validation/view_models/validation_probe_config_provider.dart';
+import 'package:fl_app/app/devtools/validation/validation_probe_config_controller.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';

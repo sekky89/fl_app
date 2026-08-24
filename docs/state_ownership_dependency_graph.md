@@ -50,7 +50,8 @@ flowchart TB
 実行時の呼び出し方向は`View → ViewModel／Store → UseCase → Repository interface`とする。
 Repository implementationはinterfaceを実装し、Service／Storageを隠蔽する。Riverpodの点線は
 business data flowではなく、責務別composition rootによる生成、注入、lifecycle hookを表す。mutable stateの
-providerはcompositionへ集約せず、所有する`ui/<feature>/view_models`またはApp state領域へ近接させる。
+providerはcompositionへ集約せず、Pageなら`ui/<feature>/pages/<page>`、Business flowなら
+`ui/<feature>/flow`、Login session／Appなら`app/<responsibility>`へ近接させる。
 
 物理配置は`ui → usecase/<domain>/use_cases → domain/<domain>`を上位側の依存方向とし、
 `data/<domain> → domain/<domain>`がRepository interfaceを実装する。usecaseはdata実装をimportしない。
@@ -73,6 +74,25 @@ flowchart LR
 - 永続状態はStorage／DBがsource of truthとなる。
 - 表示用のfilter、sort、集計は正本から導出し、別のmutable copyとして保持しない。
 - 未保存入力、楽観更新差分、処理開始時snapshotは、正本と意味または寿命が異なる場合だけ別stateとする。
+
+### 実装ポイントの判定
+
+| 寿命／責務 | state ownerの実装場所 | provider契約 | 終了条件 |
+| --- | --- | --- | --- |
+| Pageだけ | `ui/<feature>/pages/<page>` | `@riverpod`を既定とし、同一画面を複数instance積む場合やroute hostが所有する場合は`PageInstanceId`を受け取る | page pop後に最後のlistenerが外れる |
+| 複数PageにまたがるBusiness flow | `ui/<feature>/flow`のFlow ViewModel／Store | `FlowInstanceId`を必須keyにした`@riverpod` family | flow route hostがtreeから外れる |
+| Login session中に共有 | `app/<responsibility>`のSession Store | `LoginSessionId`等のtyped session keyを持ち、別userへ引き継がない | logout／認証期限切れ |
+| process中ずっと共有 | `app/<responsibility>`、またはApp全体のUI責務なら`ui/core` | `keepAlive: true`の理由と初期化／reset条件を明記する | root `ProviderScope`の破棄、または明示reset |
+| 再起動後も必要 | `data/<responsibility>`のStorage | providerではなくStorage／DBを正本とする | retention／削除契約による |
+
+配置だけで寿命を推測させず、短命stateはtyped instance IDとprovider family、App stateは`keepAlive`の理由、
+永続stateはStorage契約によって判別可能にする。引数のないauto-dispose providerは、その画面がroute tree上で
+同時に一つしか存在せず、ViewのlistenerがPage寿命を一意に表す場合に限る。
+
+「共通」は利用箇所の数ではなく、所有者と変更理由で判定する。UIだけの共通処理は`ui/core`、複数state ownerから
+使うpureな業務規則は`domain`、data accessまたは複数Repositoryを調整する共有action／queryは`usecase`、外部接続は
+`data`、それらの実装選択と結線だけを`app/composition/<responsibility>`へ置く。同じfeature内の複数Pageで使うだけの
+ロジックは、独立した業務責務にならない限りfeature内に留める。
 
 ## Riverpod providerの分類
 

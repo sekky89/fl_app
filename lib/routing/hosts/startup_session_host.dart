@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_controller.dart';
-import 'package:fl_app/ui/outbox/outbox_storage_recovery_screen.dart';
+import 'package:fl_app/ui/outbox/pages/storage_recovery/outbox_storage_recovery_page.dart';
 import 'package:fl_app/ui/splash/splash_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,7 +28,7 @@ class _StartupSessionHostState extends ConsumerState<StartupSessionHost> {
     final startupState = ref.watch(startupControllerProvider);
     final recoveryState = ref.watch(outboxStorageRecoveryControllerProvider);
     if (_isOutboxFailure(startupState.failure) && recoveryState.phase != OutboxStorageRecoveryPhase.healthy) {
-      return OutboxStorageRecoveryScreen(
+      return OutboxStorageRecoveryPage(
         state: recoveryState,
         onRetry: ref.read(sessionControllerProvider.notifier).retryBootstrap,
         onResetConfirmed: () async {

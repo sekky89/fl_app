@@ -1,6 +1,6 @@
 import 'package:fl_app/domain/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/outbox/view_models/outbox_session_sync_view_model.dart';
+import 'package:fl_app/app/session/outbox/login_session_outbox_sync_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -2,10 +2,10 @@ import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
-import 'package:fl_app/ui/core/view_models/workflow_page_view_model.dart';
-import 'package:fl_app/ui/inventory/inventory_review_screen.dart';
-import 'package:fl_app/ui/inventory/inventory_step1_screen.dart';
-import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
+import 'package:fl_app/ui/core/page/workflow_page_controller.dart';
+import 'package:fl_app/ui/inventory/pages/review/inventory_review_page.dart';
+import 'package:fl_app/ui/inventory/pages/shelf_selection/inventory_shelf_selection_page.dart';
+import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +19,10 @@ final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map.unmodifiab
     final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
     return _PageScopeHost(
       pageInstanceId: PageInstanceId(flowInstanceId: flowInstanceId, value: 'shelf-list'),
-      child: InventoryStep1Screen(workflowId: state.pathParameters['workflowId']!, flowInstanceId: flowInstanceId),
+      child: InventoryShelfSelectionPage(
+        workflowId: state.pathParameters['workflowId']!,
+        flowInstanceId: flowInstanceId,
+      ),
     );
   },
   BusinessScreenIds.workflowStep2: (BuildContext context, GoRouterState state) {
@@ -29,7 +32,7 @@ final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map.unmodifiab
         flowInstanceId: flowInstanceId,
         value: 'count-${state.pathParameters['step1ItemId']!}',
       ),
-      child: InventoryStep2Screen(
+      child: InventoryCountingPage(
         workflowId: state.pathParameters['workflowId']!,
         flowInstanceId: flowInstanceId,
         step1ItemId: state.pathParameters['step1ItemId']!,
@@ -40,7 +43,7 @@ final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map.unmodifiab
     final flowInstanceId = FlowInstanceId(state.pathParameters['flowInstanceId']!);
     return _PageScopeHost(
       pageInstanceId: PageInstanceId(flowInstanceId: flowInstanceId, value: 'review'),
-      child: InventoryReviewScreen(flowInstanceId: flowInstanceId),
+      child: InventoryReviewPage(flowInstanceId: flowInstanceId),
     );
   },
 });
@@ -61,7 +64,7 @@ class _PageScopeHost extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(workflowPageViewModelProvider(pageInstanceId));
+    ref.watch(workflowPageControllerProvider(pageInstanceId));
     return child;
   }
 }

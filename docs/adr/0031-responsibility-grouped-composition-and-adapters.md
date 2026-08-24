@@ -16,6 +16,7 @@ Widget lifecycle bridge、外部SDK adapterまで受け入れ始めていた。�
 
 - Dependency providerは`lib/app/composition/<responsibility>`へ責務単位で配置する。
 - featureのmutable state providerは対応する`ui/<feature>/view_models`、App固有stateは所有責務の`app`配下へ置く。
+  feature内の寿命別配置は後続のADR 0034で`pages/<page>`と`flow`へ細分化する。
 - SDK中立のFeedback／Observability契約とpure policyは`domain`、Flutter plugin／Talker等の具象adapterは`data`へ置く。
 - `app/composition`は契約と具象実装の選択・結線だけを担当し、具象adapter本体を所有しない。
 - 検証・性能確認用のUIは`ui/devtools/<responsibility>`へ責務単位で配置し、通常の業務featureと区別する。

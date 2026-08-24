@@ -16,13 +16,15 @@ state設計では、同じ業務上の事実をdata access境界とViewModelの�
 
 ## 決定
 
-- Semgrepを`mise`のpipx backendでversion固定し、developer-facing entrypointを
-  `mise run architecture:semgrep`とする。
+- Semgrepを`mise`のpipx backendでversion固定し、部分実行entrypointを
+  `mise run architecture:semgrep`、pre-push／完了判定用の統合entrypointを`mise run architecture:validate`とする。
 - ruleと公式形式のrule testを`tools/semgrep/rules`で所有する。
 - 初期ruleは、domain／dataからのRiverpod import、production codeでの独自`ProviderContainer`、
   composition外のView／ViewModel／ControllerからのRepository provider直接参照を拒否する。
-- rule testとproduction code scanを一つのtaskで連続実行し、`verify:poc`へ含める。
+- rule testとproduction code scanを一つの部分taskで連続実行し、依存グラフ等と同じ
+  `architecture:validate`から必ず実行する。`verify:poc`とpre-pushは統合taskだけを呼ぶ。
 - Semgrepの匿名metricsは品質ゲートで無効化し、外部registry ruleへ依存しないlocal configを使用する。
+- commit前の新規production sourceも検査するため、scan対象の`lib`ではGit追跡状態による除外を無効化する。
 - 同一意味のstateの二重保持、scopeの妥当性、UseCase導入要否はSemgrepで推測せず、
   `docs/concept.md`、architecture test、semantic reviewで判断する。
 
@@ -47,7 +49,7 @@ state設計では、同じ業務上の事実をdata access境界とViewModelの�
 
 - 各ruleに`ruleid`と`ok`のfixtureを置き、`semgrep test tools/semgrep/rules`が成功する。
 - `mise run architecture:semgrep`がproductionの`lib`をscanし、違反時にnon-zeroで終了する。
-- `mise run verify:poc`から同taskが実行される。
+- `mise run architecture:validate`から同taskが実行され、`verify:poc`とpre-pushのどちらでも省略されない。
 
 ## 再評価条件
 

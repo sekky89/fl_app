@@ -1,5 +1,5 @@
 import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
-import 'package:fl_app/ui/devtools/validation/view_models/validation_probe_config_provider.dart';
+import 'package:fl_app/app/devtools/validation/validation_probe_config_controller.dart';
 import 'package:fl_app/data/inventory/api_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';

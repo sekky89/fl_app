@@ -1,4 +1,4 @@
-import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

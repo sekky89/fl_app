@@ -3,12 +3,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
+  APPLICATION_LAYER_DEPENDENCIES,
   dartPackageDirectives,
   REQUIRED_DIRECTORIES,
   REQUIRED_FILES,
   REQUIRED_FIXED_ROUTE_TYPES,
   validateAdrs,
   validateSemanticIds,
+  validateStateOwnerPlacement,
   validateCodeGeneration,
   validateDesignSystemCatalog,
   validateImportBoundaries,
@@ -128,11 +130,11 @@ test("import boundaries reject layer, cross-feature, and production Widgetbook i
     expect(errors).toHaveLength(7);
     expect(errors).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("data must not import"),
-        expect.stringContaining("usecase must depend on domain"),
+        expect.stringContaining("dependency graph forbids data -> app"),
+        expect.stringContaining("dependency graph forbids usecase -> data"),
         expect.stringContaining("app state owners must not depend on routing"),
         expect.stringContaining("must not import feature workflow"),
-        expect.stringContaining("UI must depend on an abstract provider"),
+        expect.stringContaining("dependency graph forbids ui -> data"),
         "ui/splash/page.dart: application must not import package:widgetbook/widgetbook.dart",
         "ui/splash/page.dart: application must not import package:design_system/widgetbook_catalog.dart",
       ]),
@@ -154,9 +156,51 @@ test("import boundaries resolve relative directives and ignore relative-looking 
     write(appLib, "ui/inventory/page.dart", "import '../../data/inventory/repository.dart';\n");
 
     expect(validateImportBoundaries(appLib)).toEqual([
-      "domain/value.dart: domain must not import data/inventory/repository.dart",
-      "ui/inventory/page.dart: UI must depend on an abstract provider, not data/inventory/repository.dart",
+      "domain/value.dart: dependency graph forbids domain -> data (data/inventory/repository.dart)",
+      "ui/inventory/page.dart: dependency graph forbids ui -> data (data/inventory/repository.dart)",
     ]);
+  }));
+
+test("application imports follow the declared layer dependency graph", () =>
+  withRoot((root) => {
+    const sourcePaths = new Map([
+      ["app", "app/composition/graph_probe.dart"],
+      ["bootstrap", "bootstrap/graph_probe.dart"],
+      ["config", "config/graph_probe.dart"],
+      ["data", "data/graph_probe.dart"],
+      ["domain", "domain/graph_probe.dart"],
+      ["l10n", "l10n/graph_probe.dart"],
+      ["main.dart", "main.dart"],
+      ["measurement", "measurement/graph_probe.dart"],
+      ["measurement_main.dart", "measurement_main.dart"],
+      ["routing", "routing/graph_probe.dart"],
+      ["ui", "ui/core/graph_probe.dart"],
+      ["usecase", "usecase/graph_probe.dart"],
+      ["utility.dart", "utility.dart"],
+    ]);
+    const targetPaths = new Map(
+      [...sourcePaths].map(([layer, path]) => [layer, path.endsWith(".dart") ? path : `${path}/target.dart`]),
+    );
+    const appLib = createAppStructure(root);
+    const expectedForbidden: string[] = [];
+
+    for (const [sourceLayer, sourcePath] of sourcePaths) {
+      const imports: string[] = [];
+      for (const [targetLayer, targetPath] of targetPaths) {
+        if (sourceLayer === targetLayer) continue;
+        imports.push(`import 'package:fl_app/${targetPath}';`);
+        if (!APPLICATION_LAYER_DEPENDENCIES.get(sourceLayer)?.has(targetLayer)) {
+          expectedForbidden.push(
+            `${sourcePath}: dependency graph forbids ${sourceLayer} -> ${targetLayer} (${targetPath})`,
+          );
+        }
+      }
+      write(appLib, sourcePath, imports.join("\n"));
+    }
+
+    const actual = validateImportBoundaries(appLib);
+    expect(actual).toHaveLength(expectedForbidden.length);
+    expect(new Set(actual)).toEqual(new Set(expectedForbidden));
   }));
 
 test("measurement graph remains opt-in and requires its composition dependencies", () =>
@@ -337,6 +381,30 @@ test("automation identifiers must come from the typed catalog", () =>
     write(appLib, "ui/inventory/page.dart", "Semantics(identifier: InventorySemanticIds.action.value);\n");
     write(appLib, "ui/core/automation/semantic_ids.dart", "const action = SemanticId('inventory.action');\n");
     expect(validateSemanticIds(appLib)).toEqual([]);
+  }));
+
+test("UI state owners expose Page or Business flow lifetime in their path", () =>
+  withRoot((root) => {
+    const annotation = "@riverpod\n";
+    const owner = "final class InventoryViewModel extends _$InventoryViewModel {";
+    const close = "}\n";
+    const pageSource = `${annotation}${owner}\n  Object build() => Object();\n${close}`;
+    const flowSource = `${annotation}${owner}\n  Object build(FlowInstanceId flowInstanceId) => Object();\n${close}`;
+    const invalidFlowSource = `${annotation}${owner}\n  Object build(String flowId) => Object();\n${close}`;
+    const appLib = createAppStructure(root);
+
+    write(appLib, "ui/inventory/pages/counting/inventory_page_controller.dart", pageSource);
+    write(appLib, "ui/inventory/flow/inventory_flow_view_model.dart", flowSource);
+    expect(validateStateOwnerPlacement(appLib)).toEqual([]);
+
+    write(appLib, "ui/inventory/view_models/legacy_view_model.dart", pageSource);
+    write(appLib, "ui/inventory/flow/invalid_flow_view_model.dart", invalidFlowSource);
+    expect(validateStateOwnerPlacement(appLib)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("must use FlowInstanceId"),
+        expect.stringContaining("must be placed under pages/<page>, flow, or ui/core"),
+      ]),
+    );
   }));
 
 test("code generation validator rejects handwritten providers, states, and missing generated outputs", () =>

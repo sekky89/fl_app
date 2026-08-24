@@ -1,7 +1,7 @@
 import 'package:fl_app/data/outbox/coordinator_outbox_session_sync_service.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
-import 'package:fl_app/ui/devtools/validation/view_models/validation_probe_config_provider.dart';
+import 'package:fl_app/app/devtools/validation/validation_probe_config_controller.dart';
 import 'package:fl_app/domain/validation/validation_scenario.dart';
 import 'package:fl_app/data/outbox/connectivity_outbox_sync_trigger.dart';
 import 'package:fl_app/data/outbox/app_lifecycle_outbox_sync_trigger.dart';

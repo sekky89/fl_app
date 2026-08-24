@@ -7,9 +7,9 @@ import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
-import 'package:fl_app/ui/devtools/large_list/large_list_lab_screen.dart';
-import 'package:fl_app/ui/outbox/outbox_status_screen.dart';
-import 'package:fl_app/ui/devtools/validation/validation_lab_screen.dart';
+import 'package:fl_app/ui/devtools/large_list/pages/large_list_lab/large_list_lab_page.dart';
+import 'package:fl_app/ui/outbox/pages/status/outbox_status_page.dart';
+import 'package:fl_app/ui/devtools/validation/pages/validation_lab/validation_lab_page.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:flutter/material.dart';
@@ -105,9 +105,9 @@ GoRoute _buildDebugRoute(DebugNavigationTarget target, SessionState session) => 
   name: target.name,
   path: target.location,
   builder: (context, state) => switch (target) {
-    DebugNavigationTarget.validationLab => const ValidationLabScreen(),
-    DebugNavigationTarget.outboxLab => OutboxStatusScreen(userId: session.configuration!.currentUser.userId),
-    DebugNavigationTarget.largeListLab => const LargeListLabScreen(),
+    DebugNavigationTarget.validationLab => const ValidationLabPage(),
+    DebugNavigationTarget.outboxLab => OutboxStatusPage(userId: session.configuration!.currentUser.userId),
+    DebugNavigationTarget.largeListLab => const LargeListLabPage(),
   },
 );
 

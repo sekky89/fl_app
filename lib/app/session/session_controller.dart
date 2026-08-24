@@ -1,4 +1,5 @@
 import 'package:fl_app/app/composition/session/session_providers.dart';
+import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
@@ -11,16 +12,6 @@ part 'session_controller.freezed.dart';
 part 'session_controller.g.dart';
 
 enum SessionStatus { splash, unauthenticated, loading, ready, configurationError }
-
-final class LoginSessionId {
-  const LoginSessionId(this.value) : assert(value != '');
-  final String value;
-
-  @override
-  bool operator ==(Object other) => other is LoginSessionId && other.value == value;
-  @override
-  int get hashCode => value.hashCode;
-}
 
 @freezed
 sealed class SessionState with _$SessionState {

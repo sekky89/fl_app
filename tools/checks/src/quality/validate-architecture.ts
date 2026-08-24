@@ -37,7 +37,21 @@ export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
 
 const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotation", "widgetbook_generator"]);
 const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
-const APP_STATE_OWNER_DIRECTORIES = new Set(["filter", "outbox", "session", "startup"]);
+const APP_STATE_OWNER_DIRECTORIES = new Set(["devtools", "filter", "locale", "outbox", "session", "startup"]);
+export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string>>([
+  ["app", new Set(["config", "data", "domain", "l10n", "routing", "ui", "usecase"])],
+  ["bootstrap", new Set(["app", "config", "data", "domain", "ui"])],
+  ["config", new Set()],
+  ["data", new Set(["domain"])],
+  ["domain", new Set()],
+  ["l10n", new Set()],
+  ["main.dart", new Set(["bootstrap"])],
+  ["measurement", new Set(["data", "domain"])],
+  ["measurement_main.dart", new Set(["measurement"])],
+  ["routing", new Set(["app", "domain", "l10n", "ui"])],
+  ["ui", new Set(["app", "domain", "l10n", "routing", "usecase"])],
+  ["usecase", new Set(["domain"])],
+]);
 const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter"]);
 const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter"]);
 const CATALOG_ALLOWED_COMPONENT_PACKAGE_IMPORTS = new Set([
@@ -214,23 +228,15 @@ export const validateImportBoundaries = (appLib = join(REPOSITORY_ROOT, "lib")):
           : undefined;
       if (imported === undefined) return [];
       const importedParts = imported.split("/");
+      const sourceLayer = parts[0] ?? "";
+      const targetLayer = importedParts[0] ?? "";
+      const allowedDependencies = APPLICATION_LAYER_DEPENDENCIES.get(sourceLayer);
       return [
-        ...(parts[0] === "data" && ["app", "bootstrap", "routing", "ui", "usecase"].includes(importedParts[0] ?? "")
-          ? [`${relativePath}: data must not import ${imported}`]
-          : []),
-        ...(parts[0] === "domain" &&
-        ["app", "bootstrap", "data", "routing", "ui", "usecase"].includes(importedParts[0] ?? "")
-          ? [`${relativePath}: domain must not import ${imported}`]
-          : []),
-        ...(parts[0] === "usecase" &&
-        ["app", "bootstrap", "config", "data", "l10n", "measurement", "routing", "ui"].includes(importedParts[0] ?? "")
-          ? [`${relativePath}: usecase must depend on domain, not ${imported}`]
+        ...(sourceLayer !== targetLayer && !allowedDependencies?.has(targetLayer)
+          ? [`${relativePath}: dependency graph forbids ${sourceLayer} -> ${targetLayer} (${imported})`]
           : []),
         ...(parts[0] === "app" && APP_STATE_OWNER_DIRECTORIES.has(parts[1] ?? "") && importedParts[0] === "routing"
           ? [`${relativePath}: app state owners must not depend on routing (${imported})`]
-          : []),
-        ...(parts[0] === "ui" && importedParts[0] === "data"
-          ? [`${relativePath}: UI must depend on an abstract provider, not ${imported}`]
           : []),
         ...(parts.length > 1 &&
         parts[0] === "ui" &&
@@ -497,6 +503,30 @@ export const validateSemanticIds = (appLib = join(REPOSITORY_ROOT, "lib")): stri
     ];
   });
 
+export const validateStateOwnerPlacement = (appLib = join(REPOSITORY_ROOT, "lib")): string[] =>
+  dartFiles(join(appLib, "ui")).flatMap((path) => {
+    if (path.endsWith(".g.dart") || path.endsWith(".freezed.dart")) return [];
+    const relativePath = posixRelative(appLib, path);
+    const parts = relativePath.split("/");
+    const content = readFileSync(path, "utf8");
+    const ownerClasses = directMatches(content, PROVIDER_OWNER_CLASS);
+    if (ownerClasses.length === 0) return [];
+
+    const isCoreOwner = parts[1] === "core";
+    const isPageOwner = parts.includes("pages");
+    const isFlowOwner = parts.includes("flow");
+    return [
+      ...(parts.includes("view_models") || (!isCoreOwner && !isPageOwner && !isFlowOwner)
+        ? [
+            `${relativePath}: UI state owner ${ownerClasses.join(", ")} must be placed under pages/<page>, flow, or ui/core`,
+          ]
+        : []),
+      ...(isFlowOwner && !/\bbuild\s*\(\s*FlowInstanceId\b/.test(content)
+        ? [`${relativePath}: Business flow state owner must use FlowInstanceId as its provider family key`]
+        : []),
+    ];
+  });
+
 export const validateCodeGeneration = (appLib = join(REPOSITORY_ROOT, "lib")): string[] => {
   const sourceFiles = dartFiles(appLib).filter((path) => !path.endsWith(".g.dart") && !path.endsWith(".freezed.dart"));
   const typedFixedRoutes = new Set(
@@ -614,6 +644,7 @@ export const validateArchitecture = (root = REPOSITORY_ROOT): string[] => {
     ...validateDesignSystemCatalog(root),
     ...validateUiPrimitives(appLib),
     ...validateSemanticIds(appLib),
+    ...validateStateOwnerPlacement(appLib),
     ...validateCodeGeneration(appLib),
     ...validateAdrs(root),
   ];

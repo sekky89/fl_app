@@ -11,8 +11,8 @@ import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:fl_app/ui/inventory/view_models/inventory_view_model.dart';
-import 'package:fl_app/ui/inventory/inventory_step2_screen.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_page.dart';
 import 'package:fl_app/ui/core/forms/typed_form_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,8 +40,8 @@ void main() {
     await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
-    final screen = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen));
-    final provider = inventoryViewModelProvider(screen.flowInstanceId);
+    final screen = tester.widget<InventoryCountingPage>(find.byType(InventoryCountingPage));
+    final provider = inventoryFlowViewModelProvider(screen.flowInstanceId);
     final firstField = find.byType(TextFormField).first;
     expect(find.byType(Form), findsOneWidget);
     expect(
@@ -178,9 +178,9 @@ void main() {
     await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
-    final flowId = tester.widget<InventoryStep2Screen>(find.byType(InventoryStep2Screen)).flowInstanceId;
-    final inventory = container.read(inventoryViewModelProvider(flowId).notifier);
-    for (final line in container.read(inventoryViewModelProvider(flowId)).lines) {
+    final flowId = tester.widget<InventoryCountingPage>(find.byType(InventoryCountingPage)).flowInstanceId;
+    final inventory = container.read(inventoryFlowViewModelProvider(flowId).notifier);
+    for (final line in container.read(inventoryFlowViewModelProvider(flowId)).lines) {
       inventory.setCountedQuantity(line.product.id, 1);
     }
     await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
@@ -190,10 +190,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      container.read(inventoryViewModelProvider(flowId)).submissionFieldErrors.single.targetItemId,
+      container.read(inventoryFlowViewModelProvider(flowId)).submissionFieldErrors.single.targetItemId,
       targetProduct.id,
     );
-    expect(container.read(inventoryViewModelProvider(flowId)).submissionNavigationIntent, isNull);
+    expect(container.read(inventoryFlowViewModelProvider(flowId)).submissionNavigationIntent, isNull);
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
     expect(find.text(targetProduct.name), findsOneWidget);
     final targetCard = find.ancestor(of: find.text(targetProduct.name), matching: find.byType(Card));
