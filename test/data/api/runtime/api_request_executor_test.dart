@@ -1,15 +1,13 @@
 import 'dart:async';
 
-import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
-import 'package:test/test.dart';
+import 'package:fl_app/data/api/api_runtime.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ApiRequestExecutor', () {
     test('returns successful result', () async {
-      final executor = ApiRequestExecutor();
-
-      expect(await executor.execute((_) async => 42), 42);
+      expect(await ApiRequestExecutor().execute((_) async => 42), 42);
     });
 
     test('rejects cancellation before starting and removes listener', () async {
@@ -29,9 +27,7 @@ void main() {
 
     test('cancels an in-flight request and removes listener', () async {
       final cancellation = _TestCancellation();
-      final executor = ApiRequestExecutor();
-
-      final result = executor.execute((token) async {
+      final result = ApiRequestExecutor().execute((token) async {
         await token.whenCancel;
         throw DioException(requestOptions: RequestOptions(), type: DioExceptionType.cancel);
       }, cancellation: cancellation.bridge);
@@ -100,15 +96,14 @@ void main() {
 
     test('does not misclassify non-Dio application failures', () async {
       final failure = StateError('serialization failed');
-
       await expectLater(ApiRequestExecutor().execute<int>((_) => Future.error(failure)), throwsA(same(failure)));
     });
   });
 
-  group('ApiRequestCancellationController', () {
+  group('ApiRequestCancellationScope', () {
     test('propagates parent cancellation and removes its listener on dispose', () {
       final parent = _TestCancellation();
-      final controller = ApiRequestCancellationController(parent: parent.bridge);
+      final controller = ApiRequestCancellationScope(parent: parent.bridge);
 
       parent.cancel();
 
@@ -118,7 +113,7 @@ void main() {
     });
 
     test('marks deadline cancellation as timed out', () async {
-      final controller = ApiRequestCancellationController(timeout: const Duration(milliseconds: 1));
+      final controller = ApiRequestCancellationScope(timeout: const Duration(milliseconds: 1));
       final cancelled = Completer<void>();
       controller.cancellation.addListener(cancelled.complete);
 

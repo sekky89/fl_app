@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:api_client/api_client.dart';
-import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
+import 'package:fl_app/data/api/api_runtime.dart';
 import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
@@ -75,7 +75,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     final parent = cancellation == null
         ? null
         : ApiRequestCancellation(isCancelled: () => cancellation.isCancelled, addListener: cancellation.addListener);
-    final operationCancellation = ApiRequestCancellationController(parent: parent, timeout: _operationTimeout);
+    final operationCancellation = ApiRequestCancellationScope(parent: parent, timeout: _operationTimeout);
     try {
       return await _submit(command, operationCancellation);
     } finally {
@@ -85,7 +85,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 
   Future<InventorySubmissionReceipt> _submit(
     InventorySubmissionCommand command,
-    ApiRequestCancellationController operationCancellation,
+    ApiRequestCancellationScope operationCancellation,
   ) async {
     try {
       final response = await _requestWithTimeout(
@@ -140,7 +140,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   Future<InventorySubmissionReceipt> _waitForCompletion(
     ActionAccepted accepted,
     InventorySubmissionCommand command,
-    ApiRequestCancellationController operationCancellation,
+    ApiRequestCancellationScope operationCancellation,
   ) async {
     for (var attempt = 0; attempt < _maxPollAttempts; attempt++) {
       if (attempt > 0 && _pollInterval > Duration.zero) {
@@ -234,7 +234,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 
   ApiTransportException _asDeadlineTimeout(
     ApiTransportException error,
-    ApiRequestCancellationController operationCancellation,
+    ApiRequestCancellationScope operationCancellation,
   ) => operationCancellation.timedOut ? const ApiTransportException(ApiTransportFailureKind.timeout) : error;
 
   ActionExecutionRequest _request(InventorySubmissionCommand command) => ActionExecutionRequest(

@@ -22,8 +22,8 @@ final class ApiRequestCancellation {
 
 /// Caller-owned cancellation lifecycle that can also enforce a whole-operation
 /// deadline across multiple transport requests and waits.
-final class ApiRequestCancellationController {
-  ApiRequestCancellationController({ApiRequestCancellation? parent, Duration? timeout}) {
+final class ApiRequestCancellationScope {
+  ApiRequestCancellationScope({ApiRequestCancellation? parent, Duration? timeout}) {
     if (timeout != null && timeout <= Duration.zero) {
       throw ArgumentError.value(timeout, 'timeout', 'must be positive');
     }
@@ -56,7 +56,6 @@ final class ApiRequestCancellationController {
   );
 
   bool get isCancelled => _cancelled;
-
   bool get timedOut => _timedOut;
 
   void cancel() {

@@ -91,7 +91,6 @@ void main() {
       containsAll(const [
         'mise run api:validate',
         'mise run api:client:generate:check',
-        'mise run test:api-client',
         'mise run api:mock:generate:check',
         'mise run test:mock-api',
         'mise run test:mock-api-client',

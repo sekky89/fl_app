@@ -6,17 +6,18 @@ Dio versions. The inferior, runtime-unused OpenAPI Generator comparison client
 was removed after the comparison period; this package is the only maintained
 Flutter API generator.
 
-Generate and test it from the repository root:
+Generate and verify it from the repository root:
 
 ```console
 mise run api:client:generate
 mise run api:client:generate:check
-mise run test:api-client
+mise run analyze
 ```
 
-The focused tests record whether the generated boundary supports an injected
-`Dio`, raw `HttpResponse`, per-request options and headers, cancellation, and
-the OpenAPI operation that declares distinct `200` and `202` response models.
+Generated sources are not unit-tested directly. Reproducible generation,
+committed-output comparison, and workspace analysis verify this package. API
+semantics are tested by the application's data adapters and strict mock API
+integration; timeout and cancellation belong to `lib/data/api/runtime`.
 
 ## Result
 
@@ -30,6 +31,7 @@ the OpenAPI operation that declares distinct `200` and `202` response models.
 | `200 ActionExecutionResult` | Decodes successfully |
 | `202 ActionAccepted` | Not representable by the generated method; it still attempts to decode `ActionExecutionResult` and fails |
 
-The cancellation test integrates the generated method with the existing
-`ApiRequestExecutor` and verifies timeout cancellation reaches the Dio adapter.
-The `200`/`202` test deliberately pins the remaining multiple-success-model gap.
+These results are retained as the generator-selection PoC record rather than as
+tests that duplicate generated implementation behavior. In particular, the
+multiple-success-model limitation must be handled or re-evaluated at the API
+adapter boundary if the application consumes the `202` response.

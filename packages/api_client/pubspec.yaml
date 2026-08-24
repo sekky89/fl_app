@@ -15,8 +15,6 @@ dependencies:
   retrofit: ^4.9.2
 
 dev_dependencies:
-  api_runtime:
-    path: ../api_runtime
   # Keep aligned with the workspace root; 2.16.0 can stall after generation.
   build_runner: 2.15.2
   freezed: ^4.0.0
@@ -24,4 +22,3 @@ dev_dependencies:
   lints: ^6.1.0
   retrofit_generator: ^10.2.9
   swagger_parser: 1.44.1
-  test: ^1.26.0

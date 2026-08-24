@@ -1,6 +1,6 @@
 import 'package:api_client/api_client.dart';
-import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
+import 'package:fl_app/data/api/api_runtime.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 

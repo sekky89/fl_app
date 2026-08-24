@@ -10,7 +10,7 @@
 
 | 状態 | 項目 |
 | --- | --- |
-| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、`swagger_parser`生成client／`api_runtime`／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、business appのopt-in HTTP measurement entrypoint、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
+| 実装済み | Pub workspace、native dev／stg／prod flavor、fnox runtime注入とflavor契約検証、`design_system`／`image_recognition` package、生成Riverpod scope、動的routingとvalidator、Filter scope、同一screen重複push抑止、日英l10n、標準Form＋型付きForm State、棚卸vertical slice、大量fixture、`swagger_parser`生成client／`lib/data/api/runtime`通信基盤／strict mock server／棚卸adapter、Drift／in-memory outbox、SQLite transaction／破損検出・隔離基盤／専用復旧UI、状態確認画面、画像認識fixture、SoLoud／AudioSession／Haptic、型付きTalkerイベント、型付きSemantics／automation ID、Splash初期化管理、Command相当、release telemetry正規化、共通adapter contract、business appのopt-in HTTP measurement entrypoint、ADR基盤、Marionette、Flutter integration入口、`mise run verify:poc` |
 | 一部実装 | Auth0 adapter（実tenant／SessionController接続前）、Crashlytics transport（正規化境界とNo-op compositionまで。実Firebase adapterは未接続）、Patrol smoke、mobile runtime performance計測（Android emulator profileは取得済み、実機baselineは未取得） |
 | 未実装 | Firebase／Store実設定、CI／Fastlane、OTA実装、本番画像認識SDK |
 | 解消済み | Patrol 4.9.0へ更新し、4.7.1のmacOS SPM `PatrolImpl` module解決不具合を上流修正へ置換。比較で劣勢だったOpenAPI Generator版clientを削除し、`swagger_parser`生成clientに一本化 |
@@ -171,8 +171,8 @@
 
 ### P2: API、decode、retry
 
-- [x] OpenAPI生成packageとDio clientを作り、手書き`api_runtime`へtimeout、cancel、transport error正規化を集約し、data adapterで業務errorへ変換する。
-- [ ] Deferred: Auth0実接続時に認証更新を`api_runtime`の拡張点へ接続し、同時401の単一更新と失敗時のsession teardownを検証する。
+- [x] OpenAPI生成packageとDio clientを作り、手書き`lib/data/api/runtime`へtimeout、cancel、transport error正規化を集約し、data adapterで業務errorへ変換する。
+- [ ] Deferred: Auth0実接続時に認証更新を`lib/data/api/runtime`の拡張点へ接続し、同時401の単一更新と失敗時のsession teardownを検証する。
 - [x] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
 - [x] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
 - [x] OpenAPIから`oapi-codegen` strict serverを生成し、2件／5,000件／100,000件payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。

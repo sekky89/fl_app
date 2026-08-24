@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-
-import 'package:api_runtime/src/api_request_cancellation.dart';
-import 'package:api_runtime/src/api_transport_exception.dart';
+import 'package:fl_app/data/api/runtime/api_request_cancellation.dart';
+import 'package:fl_app/data/api/runtime/api_transport_exception.dart';
 
 typedef ApiRequest<T> = Future<T> Function(CancelToken cancelToken);
 

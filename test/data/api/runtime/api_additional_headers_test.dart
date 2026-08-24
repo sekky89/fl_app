@@ -1,5 +1,5 @@
-import 'package:api_runtime/api_runtime.dart';
-import 'package:test/test.dart';
+import 'package:fl_app/data/api/api_runtime.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('copies allowed headers into an immutable map', () {

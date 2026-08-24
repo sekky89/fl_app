@@ -1,14 +1,9 @@
 import 'package:api_client/api_client.dart';
-import 'package:api_runtime/api_runtime.dart';
 import 'package:dio/dio.dart';
+import 'package:fl_app/data/api/api_runtime.dart';
+import 'package:fl_app/domain/validation/api_performance_probe.dart';
 
-export 'package:api_runtime/api_runtime.dart'
-    show
-        ApiPerformanceProbeRequest,
-        ApiPerformanceProbeResult,
-        ApiPerformanceProbeRunner,
-        ApiProbePayload,
-        ClosableApiPerformanceProbeRunner;
+export 'package:fl_app/domain/validation/api_performance_probe.dart';
 
 /// Generated-client probe injected only by the measurement entrypoint.
 final class ApiPerformanceProbe implements ClosableApiPerformanceProbeRunner {

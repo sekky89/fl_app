@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:api_runtime/api_runtime.dart';
+import 'package:fl_app/domain/validation/api_performance_probe.dart';
 
 const _measurementServiceIdentity = 'fieldflow-measurement-mock';
 const _measurementHealthPath = '/_measurement/health';
