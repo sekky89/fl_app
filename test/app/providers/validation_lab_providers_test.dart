@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -75,6 +78,13 @@ void main() {
     // Remote transports are created only inside an authenticated session.
     await container.read(sessionControllerProvider.notifier).login();
     expect(container.read(inventoryRepositoryProvider), isA<ApiInventoryRepository>());
+    final client = container.read(inventoryApiClientProvider)!;
+    final adapter = _AuthorizationRecordingAdapter();
+    client.dio.httpClientAdapter = adapter;
+
+    await client.dio.get<Object>('/authorized');
+
+    expect(adapter.authorization, 'Bearer mock-api-access-token');
 
     container.read(sessionControllerProvider.notifier).logout();
     expect(container.read(inventoryApiClientProvider), isNull);
@@ -108,4 +118,27 @@ void main() {
 
     expect(container.read(inventoryApiReadHeadersProvider)['X-Mock-Count'], '10000');
   });
+}
+
+final class _AuthorizationRecordingAdapter implements HttpClientAdapter {
+  Object? authorization;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    authorization = options.headers['Authorization'];
+    return ResponseBody.fromString(
+      '{}',
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }

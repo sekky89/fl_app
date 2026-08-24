@@ -172,7 +172,8 @@
 ### P2: API、decode、retry
 
 - [x] OpenAPI生成packageとDio clientを作り、手書き`lib/data/api/runtime`へtimeout、cancel、transport error正規化を集約し、data adapterで業務errorへ変換する。
-- [ ] Deferred: Auth0実接続時に認証更新を`lib/data/api/runtime`の拡張点へ接続し、同時401の単一更新と失敗時のsession teardownを検証する。
+- [x] Dio interceptorが既存`AccessTokenProvider`からrequestごとにtokenを取得し、transport所有のBearer headerとして注入する。mock API構成では非機密の固定tokenを使用する。
+- [ ] Deferred: 実tenant接続時に`Auth0AuthenticationService`をbootstrapへ構成し、同時401の単一更新と失敗時のsession teardownを検証する。
 - [x] `FusedTransformer`を導入し、background isolate切替thresholdを設定可能にする。初期値は50 KiBとする。
 - [x] gzip展開後body byte数、JSON decode、OpenAPI model変換の計測を実際のDio clientへ接続する。
 - [x] OpenAPIから`oapi-codegen` strict serverを生成し、2件／5,000件／100,000件payload、gzip、遅延、非同期operation、主要HTTP errorを再現する計測用mock APIを実装する。

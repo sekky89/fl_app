@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/data/api/api_runtime.dart';
 import 'package:fl_app/data/api/api_client_factory.dart';
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talker/talker.dart';
@@ -39,7 +40,71 @@ void main() {
       expect(logger.event, AppLogEvent.responseDecodeFailed);
       expect(logger.context?.attributes, {'method': 'GET'});
     });
+
+    test('resolves and owns the Bearer token for every request', () async {
+      final tokens = _MutableAccessTokenProvider('first-token');
+      final adapter = _RecordingAdapter();
+      final client = ApiClientFactory(accessTokenProvider: tokens).create('https://example.invalid');
+      addTearDown(() => client.dio.close(force: true));
+      client.dio.httpClientAdapter = adapter;
+
+      await client.dio.get<Object>('/first', options: Options(headers: {'Authorization': 'caller-token'}));
+      tokens.token = 'second-token';
+      await client.dio.get<Object>('/second');
+
+      expect(tokens.calls, 2);
+      expect(adapter.authorizationHeaders, ['Bearer first-token', 'Bearer second-token']);
+    });
+
+    test('does not send a caller-owned Authorization header without a token', () async {
+      final adapter = _RecordingAdapter();
+      final client = ApiClientFactory(
+        accessTokenProvider: _MutableAccessTokenProvider(null),
+      ).create('https://example.invalid');
+      addTearDown(() => client.dio.close(force: true));
+      client.dio.httpClientAdapter = adapter;
+
+      await client.dio.get<Object>('/public', options: Options(headers: {'Authorization': 'caller-token'}));
+
+      expect(adapter.authorizationHeaders, [isNull]);
+    });
   });
+}
+
+final class _MutableAccessTokenProvider implements AccessTokenProvider {
+  _MutableAccessTokenProvider(this.token);
+
+  String? token;
+  int calls = 0;
+
+  @override
+  Future<String?> accessToken({bool forceRefresh = false}) async {
+    calls++;
+    return token;
+  }
+}
+
+final class _RecordingAdapter implements HttpClientAdapter {
+  final List<Object?> authorizationHeaders = [];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    authorizationHeaders.add(options.headers[BearerAuthorizationInterceptor.headerName]);
+    return ResponseBody.fromString(
+      '{}',
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 final class _MalformedJsonAdapter implements HttpClientAdapter {
