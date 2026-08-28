@@ -37,3 +37,12 @@ SubmitInventoryUseCase inventorySubmissionUseCase(Ref ref) {
   );
   return SubmitInventoryUseCase(gateway);
 }
+
+/// Application action consumed by the Inventory flow state owner.
+@riverpod
+SubmitInventoryUseCase submitInventoryUseCase(Ref ref) => ref.watch(inventorySubmissionUseCaseProvider);
+
+/// Login-session metadata consumed when the Inventory flow submits.
+@riverpod
+InventorySubmissionContext inventorySubmissionContext(Ref ref) =>
+    ref.watch(configuredInventorySubmissionContextProvider);

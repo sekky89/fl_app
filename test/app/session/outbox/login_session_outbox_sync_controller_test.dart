@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/app/session/login_session_id.dart';
+import 'package:fl_app/app/session/outbox/login_session_outbox_sync_id.dart';
 import 'package:fl_app/domain/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/app/session/outbox/login_session_outbox_sync_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +11,23 @@ import 'package:flutter_test/flutter_test.dart';
 const _syncId = LoginSessionOutboxSyncId(sessionId: LoginSessionId('session-1'), userId: 'user-1');
 
 void main() {
+  test('resource registry isolates separate login sessions for the same user', () async {
+    const secondId = LoginSessionOutboxSyncId(sessionId: LoginSessionId('session-2'), userId: 'user-1');
+    final first = FakeOutboxSessionSyncService();
+    final second = FakeOutboxSessionSyncService();
+    final registry = OutboxSessionSyncResourceRegistry();
+
+    expect(registry.obtain(_syncId, () => first), same(first));
+    expect(registry.obtain(secondId, () => second), same(second));
+
+    await registry.dispose(_syncId);
+
+    expect(first.disposeCalls, 1);
+    expect(second.disposeCalls, 0);
+    await registry.disposeAll();
+    expect(second.disposeCalls, 1);
+  });
+
   test('start exposes syncing then summary with the current pending count', () async {
     final startResult = Completer<OutboxSessionSyncSummary>();
     final service = FakeOutboxSessionSyncService(startResult: startResult.future, pendingCountValue: 4);
@@ -132,8 +151,14 @@ void main() {
   });
 }
 
-ProviderContainer createContainer(FakeOutboxSessionSyncService service) =>
-    ProviderContainer(overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service)]);
+ProviderContainer createContainer(FakeOutboxSessionSyncService service) => ProviderContainer(
+  overrides: [
+    outboxSessionSyncServiceProvider.overrideWith((ref, id) {
+      ref.onDispose(() => unawaited(service.dispose()));
+      return service;
+    }),
+  ],
+);
 
 final class FakeOutboxSessionSyncService implements OutboxSessionSyncService {
   FakeOutboxSessionSyncService({

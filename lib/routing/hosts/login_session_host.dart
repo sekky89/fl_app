@@ -8,6 +8,7 @@ import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/ui/menu/menu_screen.dart';
 import 'package:fl_app/app/session/outbox/login_session_outbox_sync_controller.dart';
+import 'package:fl_app/app/session/outbox/login_session_outbox_sync_id.dart';
 import 'package:fl_app/ui/outbox/pages/storage_recovery/outbox_storage_recovery_page.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/session/login_session_navigation_view_model.dart';
@@ -112,7 +113,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
       return;
     }
     if (state.pendingCount == 0) {
-      ref.read(sessionControllerProvider.notifier).logout();
+      await ref.read(sessionControllerProvider.notifier).logout();
       return;
     }
 
@@ -132,7 +133,7 @@ class _LoginSessionHostState extends ConsumerState<LoginSessionHost> {
     final discarded = await notifier.discardPending();
     if (!context.mounted) return;
     if (discarded) {
-      ref.read(sessionControllerProvider.notifier).logout();
+      await ref.read(sessionControllerProvider.notifier).logout();
     } else {
       ds.showSnackbar(
         context: context,

@@ -1,6 +1,6 @@
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/domain/outbox/outbox_session_sync_service.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/app/session/outbox/login_session_outbox_sync_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,7 +11,7 @@ void main() {
     tester.platformDispatcher.localeTestValue = const Locale('en', 'US');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     final service = _PendingOutboxService();
-    await pumpBusinessApp(tester, overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service)]);
+    await pumpBusinessApp(tester, overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, id) => service)]);
     await loginBusinessApp(tester);
 
     await tester.tap(find.byTooltip('Sign out'));
@@ -38,7 +38,7 @@ void main() {
     tester.platformDispatcher.localeTestValue = const Locale('en', 'US');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     final service = _PendingOutboxService(discardError: StateError('database unavailable'));
-    await pumpBusinessApp(tester, overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, userId) => service)]);
+    await pumpBusinessApp(tester, overrides: [outboxSessionSyncServiceProvider.overrideWith((ref, id) => service)]);
     await loginBusinessApp(tester);
 
     await tester.tap(find.byTooltip('Sign out'));

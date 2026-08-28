@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:fl_app/app/session/outbox/login_session_outbox_sync_id.dart';
 import 'package:fl_app/data/outbox/coordinator_outbox_session_sync_service.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
@@ -45,6 +48,30 @@ OutboxStatusUseCases outboxStatusUseCases(Ref ref) {
 }
 
 @Riverpod(keepAlive: true)
+OutboxSessionSyncResourceRegistry outboxSessionSyncResourceRegistry(Ref ref) {
+  final registry = OutboxSessionSyncResourceRegistry();
+  ref.onDispose(() => unawaited(registry.disposeAll()));
+  return registry;
+}
+
+/// Owns the external synchronization resource for one authenticated session.
+@riverpod
+OutboxSessionSyncService outboxSessionSyncService(Ref ref, LoginSessionOutboxSyncId id) {
+  final registry = ref.watch(outboxSessionSyncResourceRegistryProvider);
+  final service = registry.obtain(id, () => createOutboxSessionSyncService(ref, id.userId));
+  ref.onDispose(() => unawaited(registry.dispose(id)));
+  return service;
+}
+
+typedef OutboxSessionSyncDisposer = Future<void> Function(LoginSessionOutboxSyncId id);
+
+@Riverpod(keepAlive: true)
+OutboxSessionSyncDisposer outboxSessionSyncDisposer(Ref ref) {
+  final registry = ref.watch(outboxSessionSyncResourceRegistryProvider);
+  return registry.dispose;
+}
+
+@Riverpod(keepAlive: true)
 OutboxSender outboxSender(Ref ref) {
   final outcome = ref.watch(validationProbeConfigControllerProvider.select((state) => state.activeSendOutcome));
   const codec = InventorySubmissionCommandCodec();
@@ -87,6 +114,26 @@ OutboxSessionSyncService createOutboxSessionSyncService(Ref ref, String userId) 
     performanceLogger: ref.watch(appPerformanceLoggerProvider),
   );
   return CoordinatorOutboxSessionSyncService(coordinator, repository, verifyIntegrity: handle.verifyIntegrity);
+}
+
+/// Tracks external synchronization resources without merging distinct login
+/// sessions that happen to authenticate as the same user.
+final class OutboxSessionSyncResourceRegistry {
+  final _services = <LoginSessionOutboxSyncId, OutboxSessionSyncService>{};
+
+  OutboxSessionSyncService obtain(LoginSessionOutboxSyncId id, OutboxSessionSyncService Function() create) =>
+      _services.putIfAbsent(id, create);
+
+  Future<void> dispose(LoginSessionOutboxSyncId id) async {
+    final service = _services.remove(id);
+    if (service != null) await service.dispose();
+  }
+
+  Future<void> disposeAll() async {
+    final services = _services.values.toList(growable: false);
+    _services.clear();
+    await Future.wait([for (final service in services) service.dispose()]);
+  }
 }
 
 final class _OperationRoutingOutboxSender implements OutboxSender {

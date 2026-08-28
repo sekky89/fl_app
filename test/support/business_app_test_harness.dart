@@ -5,7 +5,6 @@ import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';

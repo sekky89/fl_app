@@ -85,16 +85,19 @@ void main() {
       final controller = container.read(sessionControllerProvider.notifier);
       switch (teardown) {
         case _ForcedSessionTeardown.logout:
-          controller.logout();
+          await controller.logout();
         case _ForcedSessionTeardown.authenticationExpiry:
-          controller.authenticationExpired();
+          await controller.authenticationExpired();
       }
       await tester.pumpAndSettle();
 
       expect(find.bySemanticsIdentifier('screen.login'), findsOneWidget);
       expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsNothing);
       expect(lifecycle.disposals.whereType<PageScopeDisposed>(), isNotEmpty);
-      expect(lifecycle.disposals.whereType<FlowScopeDisposed>(), hasLength(1));
+      final flowDisposals = lifecycle.disposals.whereType<FlowScopeDisposed>().toList();
+      expect(flowDisposals, hasLength(1));
+      final flowInstanceId = flowDisposals.single.flowInstanceId;
+      expect(container.exists(inventoryFlowViewModelProvider(flowInstanceId)), isFalse);
     });
   }
 }

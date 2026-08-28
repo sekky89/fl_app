@@ -1,0 +1,14 @@
+[mcp_servers.marionette]
+command = "mise"
+args = ["exec", "--", "dart", "pub", "global", "run", "marionette_mcp"]
+enabled = true
+
+[mcp_servers.patrol]
+command = "mise"
+args = ["exec", "--", "dart", "pub", "global", "run", "patrol_mcp"]
+enabled = true
+
+[mcp_servers.patrol.env]
+PROJECT_ROOT = "."
+PATROL_FLAGS = ""
+SHOW_TERMINAL = "false"

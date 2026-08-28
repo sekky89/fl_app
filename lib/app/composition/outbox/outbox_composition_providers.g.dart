@@ -161,6 +161,204 @@ final class OutboxStatusUseCasesProvider
 String _$outboxStatusUseCasesHash() =>
     r'b8523f731111852bf9345c34c74ca7414abe7ab7';
 
+@ProviderFor(outboxSessionSyncResourceRegistry)
+final outboxSessionSyncResourceRegistryProvider =
+    OutboxSessionSyncResourceRegistryProvider._();
+
+final class OutboxSessionSyncResourceRegistryProvider
+    extends
+        $FunctionalProvider<
+          OutboxSessionSyncResourceRegistry,
+          OutboxSessionSyncResourceRegistry,
+          OutboxSessionSyncResourceRegistry
+        >
+    with $Provider<OutboxSessionSyncResourceRegistry> {
+  OutboxSessionSyncResourceRegistryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'outboxSessionSyncResourceRegistryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() =>
+      _$outboxSessionSyncResourceRegistryHash();
+
+  @$internal
+  @override
+  $ProviderElement<OutboxSessionSyncResourceRegistry> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  OutboxSessionSyncResourceRegistry create(Ref ref) {
+    return outboxSessionSyncResourceRegistry(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OutboxSessionSyncResourceRegistry value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OutboxSessionSyncResourceRegistry>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$outboxSessionSyncResourceRegistryHash() =>
+    r'9394d4d831b364ad8c25b5dcec546007d0a95d91';
+
+/// Owns the external synchronization resource for one authenticated session.
+
+@ProviderFor(outboxSessionSyncService)
+final outboxSessionSyncServiceProvider = OutboxSessionSyncServiceFamily._();
+
+/// Owns the external synchronization resource for one authenticated session.
+
+final class OutboxSessionSyncServiceProvider
+    extends
+        $FunctionalProvider<
+          OutboxSessionSyncService,
+          OutboxSessionSyncService,
+          OutboxSessionSyncService
+        >
+    with $Provider<OutboxSessionSyncService> {
+  /// Owns the external synchronization resource for one authenticated session.
+  OutboxSessionSyncServiceProvider._({
+    required OutboxSessionSyncServiceFamily super.from,
+    required LoginSessionOutboxSyncId super.argument,
+  }) : super(
+         retry: null,
+         name: r'outboxSessionSyncServiceProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$outboxSessionSyncServiceHash();
+
+  @override
+  String toString() {
+    return r'outboxSessionSyncServiceProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<OutboxSessionSyncService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  OutboxSessionSyncService create(Ref ref) {
+    final argument = this.argument as LoginSessionOutboxSyncId;
+    return outboxSessionSyncService(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OutboxSessionSyncService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OutboxSessionSyncService>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is OutboxSessionSyncServiceProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$outboxSessionSyncServiceHash() =>
+    r'7f3b7be127f22e165b82591d4ba46a5e814829e3';
+
+/// Owns the external synchronization resource for one authenticated session.
+
+final class OutboxSessionSyncServiceFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          OutboxSessionSyncService,
+          LoginSessionOutboxSyncId
+        > {
+  OutboxSessionSyncServiceFamily._()
+    : super(
+        retry: null,
+        name: r'outboxSessionSyncServiceProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Owns the external synchronization resource for one authenticated session.
+
+  OutboxSessionSyncServiceProvider call(LoginSessionOutboxSyncId id) =>
+      OutboxSessionSyncServiceProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'outboxSessionSyncServiceProvider';
+}
+
+@ProviderFor(outboxSessionSyncDisposer)
+final outboxSessionSyncDisposerProvider = OutboxSessionSyncDisposerProvider._();
+
+final class OutboxSessionSyncDisposerProvider
+    extends
+        $FunctionalProvider<
+          OutboxSessionSyncDisposer,
+          OutboxSessionSyncDisposer,
+          OutboxSessionSyncDisposer
+        >
+    with $Provider<OutboxSessionSyncDisposer> {
+  OutboxSessionSyncDisposerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'outboxSessionSyncDisposerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$outboxSessionSyncDisposerHash();
+
+  @$internal
+  @override
+  $ProviderElement<OutboxSessionSyncDisposer> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  OutboxSessionSyncDisposer create(Ref ref) {
+    return outboxSessionSyncDisposer(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OutboxSessionSyncDisposer value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OutboxSessionSyncDisposer>(value),
+    );
+  }
+}
+
+String _$outboxSessionSyncDisposerHash() =>
+    r'33449a770b95572ec37afcdd9694c0d3cbc77110';
+
 @ProviderFor(outboxSender)
 final outboxSenderProvider = OutboxSenderProvider._();
 

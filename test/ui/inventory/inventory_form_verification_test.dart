@@ -4,6 +4,7 @@ import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/data/inventory/fake_inventory_repository.dart';

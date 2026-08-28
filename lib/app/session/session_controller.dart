@@ -67,6 +67,7 @@ SessionConfiguration loginSessionConfiguration(Ref ref, LoginSessionId id) {
 final class SessionController extends _$SessionController {
   int _generation = 0;
   Future<void>? _bootstrapRun;
+  Future<void>? _terminationRun;
 
   @override
   SessionState build() => const SessionState.splash();
@@ -120,16 +121,16 @@ final class SessionController extends _$SessionController {
     }
   }
 
-  void logout() => _endSession();
+  Future<void> logout() => _terminationRun ??= _endSession().whenComplete(() => _terminationRun = null);
 
   /// Forced session teardown bypasses page-level dirty guards.
-  void authenticationExpired() => _endSession();
+  Future<void> authenticationExpired() => _terminationRun ??= _endSession().whenComplete(() => _terminationRun = null);
 
-  void _endSession() {
+  Future<void> _endSession() async {
     _generation++;
     final ending = state;
     if (ending.status == SessionStatus.ready) {
-      ref.read(sessionTerminationProvider)(ending.configuration!.currentUser.userId);
+      await ref.read(sessionTerminationProvider)(ending.sessionId!, ending.configuration!.currentUser.userId);
     }
     state = const SessionState.unauthenticated();
   }

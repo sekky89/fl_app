@@ -1,7 +1,5 @@
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/outbox/outbox_storage_recovery_controller.dart';
-import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
-import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
@@ -13,8 +11,6 @@ import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/data/logging/app_logging.dart';
 import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
-import 'package:fl_app/app/session/outbox/login_session_outbox_sync_controller.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
 import 'package:fl_app/app/devtools/validation/validation_probe_config_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -60,11 +56,6 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
           },
         ),
         startupRequiredSdkInitializerProvider.overrideWith((ref) => ref.read(audioFeedbackServiceProvider).initialize),
-        outboxSessionSyncServiceProvider.overrideWith(createOutboxSessionSyncService),
-        submitInventoryUseCaseProvider.overrideWith((ref) => ref.watch(inventorySubmissionUseCaseProvider)),
-        inventorySubmissionContextProvider.overrideWith(
-          (ref) => ref.watch(configuredInventorySubmissionContextProvider),
-        ),
         audioFeedbackServiceProvider.overrideWith((ref) {
           ref.onDispose(feedback.audio.dispose);
           return feedback.audio;

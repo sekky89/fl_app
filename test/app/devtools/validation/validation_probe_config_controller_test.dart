@@ -85,7 +85,7 @@ void main() {
 
     expect(adapter.authorization, 'Bearer mock-api-access-token');
 
-    container.read(sessionControllerProvider.notifier).logout();
+    await container.read(sessionControllerProvider.notifier).logout();
     expect(container.read(inventoryApiClientProvider), isNull);
   });
 

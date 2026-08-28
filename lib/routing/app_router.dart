@@ -141,7 +141,7 @@ class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.child;
+    return buildRegisteredBusinessFlowHost(flowInstanceId: widget.flowInstanceId, child: widget.child);
   }
 }
 

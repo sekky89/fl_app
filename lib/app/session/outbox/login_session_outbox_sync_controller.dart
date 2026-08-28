@@ -1,51 +1,11 @@
-import 'dart:async';
-
-import 'package:fl_app/app/session/login_session_id.dart';
+import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
+import 'package:fl_app/app/session/outbox/login_session_outbox_sync_id.dart';
 import 'package:fl_app/domain/outbox/outbox_session_sync_service.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'login_session_outbox_sync_controller.freezed.dart';
 part 'login_session_outbox_sync_controller.g.dart';
-
-/// Identifies one user's outbox owner within one authenticated login session.
-final class LoginSessionOutboxSyncId {
-  const LoginSessionOutboxSyncId({required this.sessionId, required this.userId}) : assert(userId != '');
-
-  final LoginSessionId sessionId;
-  final String userId;
-
-  @override
-  bool operator ==(Object other) =>
-      other is LoginSessionOutboxSyncId && other.sessionId == sessionId && other.userId == userId;
-
-  @override
-  int get hashCode => Object.hash(sessionId, userId);
-}
-
-/// Must be overridden by the application composition root for a logged-in
-/// user. It intentionally has no default persistent database binding.
-@riverpod
-OutboxSessionSyncService outboxSessionSyncService(Ref ref, String userId) => const _NoOpOutboxSessionSyncService();
-
-final class _NoOpOutboxSessionSyncService implements OutboxSessionSyncService {
-  const _NoOpOutboxSessionSyncService();
-
-  @override
-  Future<OutboxSessionSyncSummary> start() async => const OutboxSessionSyncSummary();
-
-  @override
-  Future<OutboxSessionSyncSummary> processDue() async => const OutboxSessionSyncSummary();
-
-  @override
-  Future<int> pendingCount() async => 0;
-
-  @override
-  Future<int> discardPending() async => 0;
-
-  @override
-  Future<void> dispose() async {}
-}
 
 enum OutboxSessionSyncFailureStage { start, process, count, discard }
 
@@ -104,10 +64,9 @@ final class LoginSessionOutboxSyncController extends _$LoginSessionOutboxSyncCon
 
   @override
   OutboxSessionSyncState build(LoginSessionOutboxSyncId id) {
-    _service = ref.watch(outboxSessionSyncServiceProvider(id.userId));
+    _service = ref.watch(outboxSessionSyncServiceProvider(id));
     ref.onDispose(() {
       _disposed = true;
-      unawaited(_service.dispose());
     });
     return const OutboxSessionSyncIdle();
   }
