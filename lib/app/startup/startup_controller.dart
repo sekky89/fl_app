@@ -13,12 +13,7 @@ enum StartupPhase { idle, running, succeeded, failed }
 
 enum StartupStep { environmentConfiguration, authenticationRestore, requiredSdk }
 
-enum StartupFailureKind {
-  invalidConfiguration,
-  authenticationUnavailable,
-  requiredSdkUnavailable,
-  unknown,
-}
+enum StartupFailureKind { invalidConfiguration, authenticationUnavailable, requiredSdkUnavailable, unknown }
 
 @freezed
 abstract class StartupFailure with _$StartupFailure {
@@ -61,14 +56,16 @@ final class StartupController extends _$StartupController {
         state = const StartupState();
         return true;
       } on Object catch (error, stackTrace) {
-        ref.read(appLoggerProvider).error(
-          AppLogEvent.startupStepFailed,
-          error,
-          stackTrace,
-          context: AppLogContext(
-            attributes: const {'step': 'authenticationRestore', 'failureKind': 'authenticationUnavailable'},
-          ),
-        );
+        ref
+            .read(appLoggerProvider)
+            .error(
+              AppLogEvent.startupStepFailed,
+              error,
+              stackTrace,
+              context: AppLogContext(
+                attributes: const {'step': 'authenticationRestore', 'failureKind': 'authenticationUnavailable'},
+              ),
+            );
       }
     }
     return false;
@@ -82,25 +79,37 @@ final class StartupController extends _$StartupController {
 
     Future<T> execute<T>(StartupStep step, Future<T> Function() operation) async {
       state = state.copyWith(activeStep: step, completedSteps: List.unmodifiable(completed));
-      ref.read(appLoggerProvider).info(
-        AppLogEvent.startupStepStarted,
-        context: AppLogContext(attributes: {'step': step.name}),
-      );
+      ref
+          .read(appLoggerProvider)
+          .info(AppLogEvent.startupStepStarted, context: AppLogContext(attributes: {'step': step.name}));
       final result = await operation();
       completed.add(step);
-      ref.read(appLoggerProvider).info(
-        AppLogEvent.startupStepCompleted,
-        context: AppLogContext(attributes: {'step': step.name}),
-      );
+      ref
+          .read(appLoggerProvider)
+          .info(AppLogEvent.startupStepCompleted, context: AppLogContext(attributes: {'step': step.name}));
       return result;
     }
 
     try {
       configuration = await execute(StartupStep.environmentConfiguration, ref.read(startupConfigurationLoaderProvider));
-      authentication = await execute(
-        StartupStep.authenticationRestore,
-        ref.read(startupAuthenticationServiceProvider).restore,
-      );
+      // Publish the validated configuration before resolving the Auth0
+      // composition, whose client is configured from these values.
+      state = state.copyWith(configuration: configuration);
+      authentication = await execute(StartupStep.authenticationRestore, () async {
+        final service = ref.read(startupAuthenticationServiceProvider);
+        final restored = await service.restore();
+        if (restored is AuthenticationSignedIn) return restored;
+        try {
+          return await service.signIn();
+        } on AuthenticationException catch (error) {
+          // Cancelling Universal Login is an expected user choice. Keep the
+          // fixed Login route available as an explicit retry affordance.
+          if (error.kind == AuthenticationFailureKind.cancelled) {
+            return const AuthenticationSignedOut();
+          }
+          rethrow;
+        }
+      });
       await execute(StartupStep.requiredSdk, ref.read(startupRequiredSdkInitializerProvider));
       state = StartupState(
         phase: StartupPhase.succeeded,
@@ -111,12 +120,14 @@ final class StartupController extends _$StartupController {
     } on Object catch (error, stackTrace) {
       final step = state.activeStep ?? StartupStep.environmentConfiguration;
       final failure = _classifyFailure(step, error);
-      ref.read(appLoggerProvider).error(
-        AppLogEvent.startupStepFailed,
-        error,
-        stackTrace,
-        context: AppLogContext(attributes: {'step': step.name, 'failureKind': failure.kind.name}),
-      );
+      ref
+          .read(appLoggerProvider)
+          .error(
+            AppLogEvent.startupStepFailed,
+            error,
+            stackTrace,
+            context: AppLogContext(attributes: {'step': step.name, 'failureKind': failure.kind.name}),
+          );
       state = StartupState(
         phase: StartupPhase.failed,
         completedSteps: List.unmodifiable(completed),

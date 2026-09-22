@@ -393,7 +393,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 Native Launch Screen（flutter_native_splash）
 └── App scope
     ├── Splash／Bootstrap
-    ├── Login
+    ├── Universal Login retry
     ├── Session loading
     └── Login session scope
         └── Menu
@@ -409,8 +409,9 @@ Native Launch Screen（flutter_native_splash）
 - Auth0 Credentials Managerに有効な認証セッションが残っている場合も、Session loadingでユーザー情報、メニュー定義、route graphを再取得し、以前の業務画面ではなく最初のMenuを表示する。
 - Native Launch ScreenとFlutter Splashの背景色、ロゴ位置を合わせ、切り替え時の白画面や視覚的なjumpを抑える。
 - `dev`、`stg`、`prod`ごとに `flutter_native_splash-<flavor>.yaml` を用意し、`dart run flutter_native_splash:create --all-flavors`で生成する。ロゴ、背景色、Android 12以降の設定を各flavorで明示する。
-- Splash完了後、認証セッションがなければLogin、復元できればSession loadingへ遷移する。
-- Login成功後はSession loadingでユーザー情報、権限、メニュー定義などを取得し、Login session scopeを構築してからMenuを表示する。
+- SplashでAuth0 Credentials Managerの有効な認証セッションを復元できればSession loadingへ進む。復元できなければAuth0 Universal Loginを直ちに開き、成功後にSession loadingへ進む。
+- Universal Loginを利用者がキャンセルした場合または認証に失敗した場合は、固定のLogin画面を再試行導線として表示する。アプリ内にID／password入力フォームは持たない。
+- Universal Login成功後はSession loadingでユーザー情報、権限、メニュー定義などを取得し、Login session scopeを構築してからMenuを表示する。
 - Splash、Login、Session loadingから次画面への遷移はreplace／redirectとして扱い、システムbackで過去の起動画面へ戻らないようにする。
 - 認証期限切れまたはlogout時はBusiness flowとLogin session scopeを破棄し、Loginへredirectする。
 - 認証期限切れ時は動的route graphを固定ルートだけの状態へ戻し、業務Navigator stack、未処理のNavigation Intent、Page scope、Business flow scope、Login session scopeを破棄してLoginへ遷移する。App scopeは維持する。

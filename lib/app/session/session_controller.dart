@@ -1,6 +1,7 @@
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/app/startup/startup_controller.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
@@ -103,6 +104,20 @@ final class SessionController extends _$SessionController {
     }
   }
 
+  /// Opens Auth0 Universal Login, then builds the login-session snapshot.
+  Future<void> authenticate() async {
+    if (state.status == SessionStatus.loading) return;
+    state = const SessionState.loading();
+    try {
+      await ref.read(startupAuthenticationServiceProvider).signIn();
+    } on AuthenticationException {
+      state = const SessionState.unauthenticated();
+      return;
+    }
+    state = const SessionState.unauthenticated();
+    await login();
+  }
+
   Future<void> _runBootstrap() async {
     if (state.status != SessionStatus.splash) return;
     final startup = ref.read(startupControllerProvider.notifier);
@@ -121,14 +136,16 @@ final class SessionController extends _$SessionController {
     }
   }
 
-  Future<void> logout() => _terminationRun ??= _endSession().whenComplete(() => _terminationRun = null);
+  Future<void> logout() => _terminationRun ??= _endSession(signOut: true).whenComplete(() => _terminationRun = null);
 
   /// Forced session teardown bypasses page-level dirty guards.
-  Future<void> authenticationExpired() => _terminationRun ??= _endSession().whenComplete(() => _terminationRun = null);
+  Future<void> authenticationExpired() =>
+      _terminationRun ??= _endSession(signOut: false).whenComplete(() => _terminationRun = null);
 
-  Future<void> _endSession() async {
+  Future<void> _endSession({required bool signOut}) async {
     _generation++;
     final ending = state;
+    if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
     if (ending.status == SessionStatus.ready) {
       await ref.read(sessionTerminationProvider)(ending.sessionId!, ending.configuration!.currentUser.userId);
     }

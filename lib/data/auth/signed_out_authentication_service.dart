@@ -16,7 +16,7 @@ final class SignedOutAuthenticationService implements AuthenticationService {
 
   @override
   Future<AuthenticationSignedIn> signIn() async =>
-      throw const AuthenticationException(AuthenticationFailureKind.unavailable, code: 'stub');
+      throw const AuthenticationException(AuthenticationFailureKind.cancelled, code: 'stub');
 
   @override
   Future<void> signOut() async {}

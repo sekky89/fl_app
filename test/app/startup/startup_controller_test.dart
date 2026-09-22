@@ -16,6 +16,7 @@ void main() {
     final calls = <String>[];
     final authentication = _FakeAuthenticationService(
       restoreResult: const AuthenticationSignedOut(),
+      signInResult: const AuthenticationSignedIn(AuthenticatedUser(userId: 'signed-in', displayName: 'User')),
       onRestore: () => calls.add('auth'),
     );
     final container = ProviderContainer(
@@ -38,7 +39,8 @@ void main() {
     expect(state.completedSteps, StartupStep.values);
     expect(state.configuration, same(_configuration));
     expect(container.read(appConfigProvider), same(_configuration));
-    expect(state.authentication, isA<AuthenticationSignedOut>());
+    expect(state.authentication, isA<AuthenticationSignedIn>());
+    expect(authentication.signInCalls, 1);
   });
 
   test('authentication failure can sign out and retry from a clean startup state', () async {
@@ -84,6 +86,46 @@ void main() {
     expect(container.read(startupControllerProvider).phase, StartupPhase.succeeded);
     expect(container.read(sessionControllerProvider).status, SessionStatus.ready);
   });
+
+  test('missing authentication opens Universal Login and proceeds to ready', () async {
+    final authentication = _FakeAuthenticationService(
+      restoreResult: const AuthenticationSignedOut(),
+      signInResult: const AuthenticationSignedIn(AuthenticatedUser(userId: 'new-user', displayName: 'User')),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(sessionControllerProvider.notifier).bootstrap();
+
+    expect(authentication.signInCalls, 1);
+    expect(container.read(sessionControllerProvider).status, SessionStatus.ready);
+  });
+
+  test('Universal Login cancellation leaves the Login retry route available', () async {
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupAuthenticationServiceProvider.overrideWithValue(
+          _FakeAuthenticationService(
+            restoreResult: const AuthenticationSignedOut(),
+            signInError: const AuthenticationException(AuthenticationFailureKind.cancelled),
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(sessionControllerProvider.notifier).bootstrap();
+
+    expect(container.read(startupControllerProvider).phase, StartupPhase.succeeded);
+    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+  });
 }
 
 final _configuration = AppConfig(
@@ -94,12 +136,21 @@ final _configuration = AppConfig(
 );
 
 final class _FakeAuthenticationService implements AuthenticationService {
-  _FakeAuthenticationService({required this.restoreResult, this.restoreError, this.onRestore});
+  _FakeAuthenticationService({
+    required this.restoreResult,
+    this.restoreError,
+    this.signInResult,
+    this.signInError,
+    this.onRestore,
+  });
 
   final AuthenticationState restoreResult;
   Object? restoreError;
+  final AuthenticationSignedIn? signInResult;
+  final Object? signInError;
   final void Function()? onRestore;
   int signOutCalls = 0;
+  int signInCalls = 0;
 
   @override
   AuthenticationState get currentState => restoreResult;
@@ -117,7 +168,13 @@ final class _FakeAuthenticationService implements AuthenticationService {
   }
 
   @override
-  Future<AuthenticationSignedIn> signIn() => throw UnimplementedError();
+  Future<AuthenticationSignedIn> signIn() async {
+    signInCalls++;
+    if (signInError case final error?) throw error;
+    final result = signInResult;
+    if (result == null) throw const AuthenticationException(AuthenticationFailureKind.cancelled);
+    return result;
+  }
 
   @override
   Future<void> signOut() async => signOutCalls++;
