@@ -14,7 +14,6 @@ export const ALLOWED_LIB_DIRECTORIES = new Set([
   "data",
   "domain",
   "l10n",
-  "measurement",
   "routing",
   "ui",
   "usecase",
@@ -23,7 +22,6 @@ export const REQUIRED_FILES = new Set([
   "app/app.dart",
   "bootstrap/platform_app_config_loader.dart",
   "bootstrap/bootstrap.dart",
-  "measurement_main.dart",
   "ui/core/automation/semantic_ids.dart",
 ]);
 export const REQUIRED_DIRECTORIES = new Set(["ui/core/ui", "ui/login", "ui/menu", "ui/splash"]);
@@ -37,7 +35,7 @@ export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
 
 const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotation", "widgetbook_generator"]);
 const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
-const APP_STATE_OWNER_DIRECTORIES = new Set(["devtools", "filter", "locale", "outbox", "session", "startup"]);
+const APP_STATE_OWNER_DIRECTORIES = new Set(["filter", "locale", "session", "startup"]);
 export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string>>([
   ["app", new Set(["config", "data", "domain", "l10n", "routing", "ui", "usecase"])],
   ["bootstrap", new Set(["app", "config", "data", "domain", "ui"])],
@@ -46,8 +44,6 @@ export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string
   ["domain", new Set()],
   ["l10n", new Set()],
   ["main.dart", new Set(["bootstrap"])],
-  ["measurement", new Set(["data", "domain"])],
-  ["measurement_main.dart", new Set(["measurement"])],
   ["routing", new Set(["app", "domain", "l10n", "ui"])],
   ["ui", new Set(["app", "domain", "l10n", "routing", "usecase"])],
   ["usecase", new Set(["domain"])],
@@ -251,28 +247,6 @@ export const validateImportBoundaries = (appLib = join(REPOSITORY_ROOT, "lib")):
     });
     return [...forbiddenPackageErrors, ...boundaryErrors];
   });
-
-export const validateMeasurementBoundary = (appLib = join(REPOSITORY_ROOT, "lib")): string[] => {
-  const entrypoint = join(appLib, "measurement_main.dart");
-  const source = existsSync(entrypoint) ? readFileSync(entrypoint, "utf8") : undefined;
-  const entrypointErrors =
-    source === undefined
-      ? []
-      : ["ENABLE_HTTP_MEASUREMENT", "ApiPerformanceProbe(", "FlutterHttpRuntimePerformanceMonitor()"]
-          .filter((required) => !source.includes(required))
-          .map((required) => `measurement_main.dart: measurement composition root is missing ${required}`);
-  const boundaryErrors = dartFiles(appLib).flatMap((path) => {
-    const relativePath = posixRelative(appLib, path);
-    return relativePath !== "measurement_main.dart" &&
-      !relativePath.startsWith("measurement/") &&
-      /(?:import|export)\s+['"]package:fl_app\/(?:measurement\/|measurement_main\.dart)/.test(
-        readFileSync(path, "utf8"),
-      )
-      ? [`${relativePath}: normal application code must not root the opt-in measurement graph`]
-      : [];
-  });
-  return [...entrypointErrors, ...boundaryErrors];
-};
 
 const runStrings = (task: UnknownRecord): string[] => {
   const run = task.run;
@@ -639,7 +613,6 @@ export const validateArchitecture = (root = REPOSITORY_ROOT): string[] => {
   return [
     ...validateStructure(appLib),
     ...validateImportBoundaries(appLib),
-    ...validateMeasurementBoundary(appLib),
     ...validateWorkspace(root),
     ...validateDesignSystemCatalog(root),
     ...validateUiPrimitives(appLib),

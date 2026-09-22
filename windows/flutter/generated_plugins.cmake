@@ -4,7 +4,6 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   auth0_flutter
-  connectivity_plus
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

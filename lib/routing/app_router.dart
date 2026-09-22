@@ -7,13 +7,8 @@ import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
-import 'package:fl_app/ui/devtools/large_list/pages/large_list_lab/large_list_lab_page.dart';
-import 'package:fl_app/ui/outbox/pages/status/outbox_status_page.dart';
-import 'package:fl_app/ui/devtools/validation/pages/validation_lab/validation_lab_page.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
-import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -56,8 +51,6 @@ RoutingConfig _routingConfigFor(SessionState session) {
   return RoutingConfig(
     routes: <RouteBase>[
       ...$appRoutes,
-      if (kDebugMode && session.status == SessionStatus.ready)
-        for (final target in DebugNavigationTarget.values) _buildDebugRoute(target, session),
       if (session.status == SessionStatus.ready)
         ShellRoute(
           builder: (context, state, child) {
@@ -100,16 +93,6 @@ String _fixedLocationFor(SessionState session) => switch (session.status) {
   SessionStatus.ready => const MenuRoute().location,
   SessionStatus.configurationError => const ConfigurationErrorRoute().location,
 };
-
-GoRoute _buildDebugRoute(DebugNavigationTarget target, SessionState session) => GoRoute(
-  name: target.name,
-  path: target.location,
-  builder: (context, state) => switch (target) {
-    DebugNavigationTarget.validationLab => const ValidationLabPage(),
-    DebugNavigationTarget.outboxLab => OutboxStatusPage(userId: session.configuration!.currentUser.userId),
-    DebugNavigationTarget.largeListLab => const LargeListLabPage(),
-  },
-);
 
 class _BusinessFlowHost extends ConsumerStatefulWidget {
   const _BusinessFlowHost({required this.flowInstanceId, required this.child, super.key});

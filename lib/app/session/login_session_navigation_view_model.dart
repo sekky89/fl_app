@@ -32,7 +32,4 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
     if (state?.id == id) state = null;
   }
 
-  void openDebugRoute(DebugNavigationTarget target) {
-    state = OpenDebugRouteNavigationIntent(id: _effectIds!.next(), target: target);
-  }
 }

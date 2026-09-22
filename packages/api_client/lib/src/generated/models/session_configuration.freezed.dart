@@ -29,16 +29,21 @@ $SessionConfigurationCopyWith<SessionConfiguration> get copyWith => _$SessionCon
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.generatedAt, generatedAt) || other.generatedAt == generatedAt)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other.workflows, workflows)&&const DeepCollectionEquality().equals(other.routes, routes));
+  final _this = this as SessionConfiguration;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfiguration&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.configurationVersion, _this.configurationVersion) || other.configurationVersion == _this.configurationVersion)&&(identical(other.generatedAt, _this.generatedAt) || other.generatedAt == _this.generatedAt)&&(identical(other.currentUser, _this.currentUser) || other.currentUser == _this.currentUser)&&const DeepCollectionEquality().equals(other.workflows, _this.workflows)&&const DeepCollectionEquality().equals(other.routes, _this.routes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,schemaVersion,configurationVersion,generatedAt,currentUser,const DeepCollectionEquality().hash(workflows),const DeepCollectionEquality().hash(routes));
+int get hashCode {
+  final _this = this as SessionConfiguration;
+  return Object.hash(runtimeType,_this.schemaVersion,_this.configurationVersion,_this.generatedAt,_this.currentUser,const DeepCollectionEquality().hash(_this.workflows),const DeepCollectionEquality().hash(_this.routes));
+}
 
 @override
 String toString() {
-  return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, generatedAt: $generatedAt, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
+  final _this = this as SessionConfiguration;
+  return 'SessionConfiguration(schemaVersion: ${_this.schemaVersion}, configurationVersion: ${_this.configurationVersion}, generatedAt: ${_this.generatedAt}, currentUser: ${_this.currentUser}, workflows: ${_this.workflows}, routes: ${_this.routes})';
 }
 
 
@@ -259,16 +264,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.generatedAt, generatedAt) || other.generatedAt == generatedAt)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other._workflows, _workflows)&&const DeepCollectionEquality().equals(other._routes, _routes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.generatedAt, generatedAt) || other.generatedAt == generatedAt)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other.workflows, _workflows)&&const DeepCollectionEquality().equals(other.routes, _routes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,schemaVersion,configurationVersion,generatedAt,currentUser,const DeepCollectionEquality().hash(_workflows),const DeepCollectionEquality().hash(_routes));
+int get hashCode {
+    return Object.hash(runtimeType,schemaVersion,configurationVersion,generatedAt,currentUser,const DeepCollectionEquality().hash(_workflows),const DeepCollectionEquality().hash(_routes));
+}
 
 @override
 String toString() {
-  return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, generatedAt: $generatedAt, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
+    return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, generatedAt: $generatedAt, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
 }
 
 

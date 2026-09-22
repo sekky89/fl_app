@@ -29,16 +29,21 @@ $ValidationErrorResponseCopyWith<ValidationErrorResponse> get copyWith => _$Vali
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&const DeepCollectionEquality().equals(other.fieldErrors, fieldErrors));
+  final _this = this as ValidationErrorResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationErrorResponse&&(identical(other.errorId, _this.errorId) || other.errorId == _this.errorId)&&(identical(other.code, _this.code) || other.code == _this.code)&&const DeepCollectionEquality().equals(other.parameters, _this.parameters)&&(identical(other.retryable, _this.retryable) || other.retryable == _this.retryable)&&const DeepCollectionEquality().equals(other.fieldErrors, _this.fieldErrors));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(parameters),retryable,const DeepCollectionEquality().hash(fieldErrors));
+int get hashCode {
+  final _this = this as ValidationErrorResponse;
+  return Object.hash(runtimeType,_this.errorId,_this.code,const DeepCollectionEquality().hash(_this.parameters),_this.retryable,const DeepCollectionEquality().hash(_this.fieldErrors));
+}
 
 @override
 String toString() {
-  return 'ValidationErrorResponse(errorId: $errorId, code: $code, parameters: $parameters, retryable: $retryable, fieldErrors: $fieldErrors)';
+  final _this = this as ValidationErrorResponse;
+  return 'ValidationErrorResponse(errorId: ${_this.errorId}, code: ${_this.code}, parameters: ${_this.parameters}, retryable: ${_this.retryable}, fieldErrors: ${_this.fieldErrors})';
 }
 
 
@@ -248,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidationErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other._parameters, _parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&const DeepCollectionEquality().equals(other._fieldErrors, _fieldErrors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidationErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, _parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&const DeepCollectionEquality().equals(other.fieldErrors, _fieldErrors));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(_parameters),retryable,const DeepCollectionEquality().hash(_fieldErrors));
+int get hashCode {
+    return Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(_parameters),retryable,const DeepCollectionEquality().hash(_fieldErrors));
+}
 
 @override
 String toString() {
-  return 'ValidationErrorResponse(errorId: $errorId, code: $code, parameters: $parameters, retryable: $retryable, fieldErrors: $fieldErrors)';
+    return 'ValidationErrorResponse(errorId: $errorId, code: $code, parameters: $parameters, retryable: $retryable, fieldErrors: $fieldErrors)';
 }
 
 

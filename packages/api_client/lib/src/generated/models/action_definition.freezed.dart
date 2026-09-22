@@ -29,16 +29,21 @@ $ActionDefinitionCopyWith<ActionDefinition> get copyWith => _$ActionDefinitionCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionDefinition&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.label, label) || other.label == label)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other.inputFields, inputFields)&&(identical(other.requiresConfirmation, requiresConfirmation) || other.requiresConfirmation == requiresConfirmation));
+  final _this = this as ActionDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionDefinition&&(identical(other.actionId, _this.actionId) || other.actionId == _this.actionId)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.target, _this.target) || other.target == _this.target)&&const DeepCollectionEquality().equals(other.inputFields, _this.inputFields)&&(identical(other.requiresConfirmation, _this.requiresConfirmation) || other.requiresConfirmation == _this.requiresConfirmation));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,actionId,label,target,const DeepCollectionEquality().hash(inputFields),requiresConfirmation);
+int get hashCode {
+  final _this = this as ActionDefinition;
+  return Object.hash(runtimeType,_this.actionId,_this.label,_this.target,const DeepCollectionEquality().hash(_this.inputFields),_this.requiresConfirmation);
+}
 
 @override
 String toString() {
-  return 'ActionDefinition(actionId: $actionId, label: $label, target: $target, inputFields: $inputFields, requiresConfirmation: $requiresConfirmation)';
+  final _this = this as ActionDefinition;
+  return 'ActionDefinition(actionId: ${_this.actionId}, label: ${_this.label}, target: ${_this.target}, inputFields: ${_this.inputFields}, requiresConfirmation: ${_this.requiresConfirmation})';
 }
 
 
@@ -251,16 +256,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionDefinition&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.label, label) || other.label == label)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other._inputFields, _inputFields)&&(identical(other.requiresConfirmation, requiresConfirmation) || other.requiresConfirmation == requiresConfirmation));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionDefinition&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.label, label) || other.label == label)&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other.inputFields, _inputFields)&&(identical(other.requiresConfirmation, requiresConfirmation) || other.requiresConfirmation == requiresConfirmation));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,actionId,label,target,const DeepCollectionEquality().hash(_inputFields),requiresConfirmation);
+int get hashCode {
+    return Object.hash(runtimeType,actionId,label,target,const DeepCollectionEquality().hash(_inputFields),requiresConfirmation);
+}
 
 @override
 String toString() {
-  return 'ActionDefinition(actionId: $actionId, label: $label, target: $target, inputFields: $inputFields, requiresConfirmation: $requiresConfirmation)';
+    return 'ActionDefinition(actionId: $actionId, label: $label, target: $target, inputFields: $inputFields, requiresConfirmation: $requiresConfirmation)';
 }
 
 

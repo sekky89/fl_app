@@ -26,16 +26,21 @@ $WorkflowPageControllerStateCopyWith<WorkflowPageControllerState> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowPageControllerState&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
+  final _this = this as WorkflowPageControllerState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowPageControllerState&&(identical(other.navigationIntent, _this.navigationIntent) || other.navigationIntent == _this.navigationIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,navigationIntent);
+int get hashCode {
+  final _this = this as WorkflowPageControllerState;
+  return Object.hash(runtimeType,_this.navigationIntent);
+}
 
 @override
 String toString() {
-  return 'WorkflowPageControllerState(navigationIntent: $navigationIntent)';
+  final _this = this as WorkflowPageControllerState;
+  return 'WorkflowPageControllerState(navigationIntent: ${_this.navigationIntent})';
 }
 
 
@@ -222,16 +227,18 @@ _$WorkflowPageControllerStateCopyWith<_WorkflowPageControllerState> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowPageControllerState&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowPageControllerState&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,navigationIntent);
+int get hashCode {
+    return Object.hash(runtimeType,navigationIntent);
+}
 
 @override
 String toString() {
-  return 'WorkflowPageControllerState(navigationIntent: $navigationIntent)';
+    return 'WorkflowPageControllerState(navigationIntent: $navigationIntent)';
 }
 
 

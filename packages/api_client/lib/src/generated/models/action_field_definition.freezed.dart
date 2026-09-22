@@ -30,16 +30,21 @@ $ActionFieldDefinitionCopyWith<ActionFieldDefinition> get copyWith => _$ActionFi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionFieldDefinition&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.label, label) || other.label == label)&&(identical(other.valueType, valueType) || other.valueType == valueType)&&(identical(other.requiredValue, requiredValue) || other.requiredValue == requiredValue)&&(identical(other.maxLength, maxLength) || other.maxLength == maxLength)&&(identical(other.minimum, minimum) || other.minimum == minimum)&&(identical(other.maximum, maximum) || other.maximum == maximum));
+  final _this = this as ActionFieldDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionFieldDefinition&&(identical(other.fieldId, _this.fieldId) || other.fieldId == _this.fieldId)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.valueType, _this.valueType) || other.valueType == _this.valueType)&&(identical(other.requiredValue, _this.requiredValue) || other.requiredValue == _this.requiredValue)&&(identical(other.maxLength, _this.maxLength) || other.maxLength == _this.maxLength)&&(identical(other.minimum, _this.minimum) || other.minimum == _this.minimum)&&(identical(other.maximum, _this.maximum) || other.maximum == _this.maximum));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,label,valueType,requiredValue,maxLength,minimum,maximum);
+int get hashCode {
+  final _this = this as ActionFieldDefinition;
+  return Object.hash(runtimeType,_this.fieldId,_this.label,_this.valueType,_this.requiredValue,_this.maxLength,_this.minimum,_this.maximum);
+}
 
 @override
 String toString() {
-  return 'ActionFieldDefinition(fieldId: $fieldId, label: $label, valueType: $valueType, requiredValue: $requiredValue, maxLength: $maxLength, minimum: $minimum, maximum: $maximum)';
+  final _this = this as ActionFieldDefinition;
+  return 'ActionFieldDefinition(fieldId: ${_this.fieldId}, label: ${_this.label}, valueType: ${_this.valueType}, requiredValue: ${_this.requiredValue}, maxLength: ${_this.maxLength}, minimum: ${_this.minimum}, maximum: ${_this.maximum})';
 }
 
 
@@ -251,16 +256,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionFieldDefinition&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.label, label) || other.label == label)&&(identical(other.valueType, valueType) || other.valueType == valueType)&&(identical(other.requiredValue, requiredValue) || other.requiredValue == requiredValue)&&(identical(other.maxLength, maxLength) || other.maxLength == maxLength)&&(identical(other.minimum, minimum) || other.minimum == minimum)&&(identical(other.maximum, maximum) || other.maximum == maximum));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionFieldDefinition&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.label, label) || other.label == label)&&(identical(other.valueType, valueType) || other.valueType == valueType)&&(identical(other.requiredValue, requiredValue) || other.requiredValue == requiredValue)&&(identical(other.maxLength, maxLength) || other.maxLength == maxLength)&&(identical(other.minimum, minimum) || other.minimum == minimum)&&(identical(other.maximum, maximum) || other.maximum == maximum));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,label,valueType,requiredValue,maxLength,minimum,maximum);
+int get hashCode {
+    return Object.hash(runtimeType,fieldId,label,valueType,requiredValue,maxLength,minimum,maximum);
+}
 
 @override
 String toString() {
-  return 'ActionFieldDefinition(fieldId: $fieldId, label: $label, valueType: $valueType, requiredValue: $requiredValue, maxLength: $maxLength, minimum: $minimum, maximum: $maximum)';
+    return 'ActionFieldDefinition(fieldId: $fieldId, label: $label, valueType: $valueType, requiredValue: $requiredValue, maxLength: $maxLength, minimum: $minimum, maximum: $maximum)';
 }
 
 

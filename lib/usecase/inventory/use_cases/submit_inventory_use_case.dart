@@ -7,7 +7,6 @@ final class InventorySubmissionContext {
     required this.actionId,
     required this.configurationVersion,
     required this.actionContractVersion,
-    required this.retryPolicyId,
   });
 
   final String userId;
@@ -15,13 +14,11 @@ final class InventorySubmissionContext {
   final String actionId;
   final String configurationVersion;
   final String actionContractVersion;
-  final String retryPolicyId;
 }
 
 /// Application action boundary for submitting one inventory command.
 ///
-/// The gateway decides whether the command is confirmed online or durably
-/// queued. Presentation state only depends on this action contract.
+/// The gateway performs an immediate online submission.
 abstract interface class SubmitInventoryUseCase {
   const factory SubmitInventoryUseCase(InventorySubmissionGateway gateway) = _SubmitInventoryUseCase;
 

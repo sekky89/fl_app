@@ -1,7 +1,6 @@
 import 'dart:collection';
 
 import 'package:fl_app/domain/inventory/inventory_models.dart';
-import 'package:fl_app/domain/validation/validation_scenario.dart';
 
 /// Deterministic inventory data for UI, scrolling, and performance checks.
 ///
@@ -31,12 +30,6 @@ final class FixtureInventoryDataset {
   /// also exercise a meaningful data volume without allocating 200,000 rows.
   factory FixtureInventoryDataset.large({int seed = 1}) =>
       _generate(seed: seed, shelfCount: 100, productsPerShelf: 40, targetShelfProductCount: 2000);
-
-  factory FixtureInventoryDataset.forProfile(InventoryDataProfile profile, {int seed = 1}) => switch (profile) {
-    InventoryDataProfile.small => FixtureInventoryDataset.small(seed: seed),
-    InventoryDataProfile.medium => FixtureInventoryDataset.medium(seed: seed),
-    InventoryDataProfile.large => FixtureInventoryDataset.large(seed: seed),
-  };
 
   final List<InventoryShelf> shelves;
   final Map<String, List<InventoryProduct>> productsByShelf;

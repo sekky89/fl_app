@@ -29,16 +29,21 @@ $LocalizedTextCopyWith<LocalizedText> get copyWith => _$LocalizedTextCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedText&&(identical(other.ja, ja) || other.ja == ja)&&(identical(other.en, en) || other.en == en));
+  final _this = this as LocalizedText;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedText&&(identical(other.ja, _this.ja) || other.ja == _this.ja)&&(identical(other.en, _this.en) || other.en == _this.en));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ja,en);
+int get hashCode {
+  final _this = this as LocalizedText;
+  return Object.hash(runtimeType,_this.ja,_this.en);
+}
 
 @override
 String toString() {
-  return 'LocalizedText(ja: $ja, en: $en)';
+  final _this = this as LocalizedText;
+  return 'LocalizedText(ja: ${_this.ja}, en: ${_this.en})';
 }
 
 
@@ -230,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedText&&(identical(other.ja, ja) || other.ja == ja)&&(identical(other.en, en) || other.en == en));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedText&&(identical(other.ja, ja) || other.ja == ja)&&(identical(other.en, en) || other.en == en));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ja,en);
+int get hashCode {
+    return Object.hash(runtimeType,ja,en);
+}
 
 @override
 String toString() {
-  return 'LocalizedText(ja: $ja, en: $en)';
+    return 'LocalizedText(ja: $ja, en: $en)';
 }
 
 

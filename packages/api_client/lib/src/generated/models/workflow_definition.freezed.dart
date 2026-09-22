@@ -30,16 +30,21 @@ $WorkflowDefinitionCopyWith<WorkflowDefinition> get copyWith => _$WorkflowDefini
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2)&&const DeepCollectionEquality().equals(other.actions, actions));
+  final _this = this as WorkflowDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowDefinition&&(identical(other.workflowId, _this.workflowId) || other.workflowId == _this.workflowId)&&(identical(other.menuOrder, _this.menuOrder) || other.menuOrder == _this.menuOrder)&&(identical(other.menuLabel, _this.menuLabel) || other.menuLabel == _this.menuLabel)&&(identical(other.iconKey, _this.iconKey) || other.iconKey == _this.iconKey)&&(identical(other.rootRouteId, _this.rootRouteId) || other.rootRouteId == _this.rootRouteId)&&(identical(other.step1, _this.step1) || other.step1 == _this.step1)&&(identical(other.step2, _this.step2) || other.step2 == _this.step2)&&const DeepCollectionEquality().equals(other.actions, _this.actions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2,const DeepCollectionEquality().hash(actions));
+int get hashCode {
+  final _this = this as WorkflowDefinition;
+  return Object.hash(runtimeType,_this.workflowId,_this.menuOrder,_this.menuLabel,_this.iconKey,_this.rootRouteId,_this.step1,_this.step2,const DeepCollectionEquality().hash(_this.actions));
+}
 
 @override
 String toString() {
-  return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2, actions: $actions)';
+  final _this = this as WorkflowDefinition;
+  return 'WorkflowDefinition(workflowId: ${_this.workflowId}, menuOrder: ${_this.menuOrder}, menuLabel: ${_this.menuLabel}, iconKey: ${_this.iconKey}, rootRouteId: ${_this.rootRouteId}, step1: ${_this.step1}, step2: ${_this.step2}, actions: ${_this.actions})';
 }
 
 
@@ -277,16 +282,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2)&&const DeepCollectionEquality().equals(other._actions, _actions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2)&&const DeepCollectionEquality().equals(other.actions, _actions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2,const DeepCollectionEquality().hash(_actions));
+int get hashCode {
+    return Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2,const DeepCollectionEquality().hash(_actions));
+}
 
 @override
 String toString() {
-  return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2, actions: $actions)';
+    return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2, actions: $actions)';
 }
 
 

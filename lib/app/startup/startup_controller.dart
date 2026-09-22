@@ -3,7 +3,6 @@ import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/config/app_config.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
-import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -12,12 +11,10 @@ part 'startup_controller.g.dart';
 
 enum StartupPhase { idle, running, succeeded, failed }
 
-enum StartupStep { environmentConfiguration, outboxDatabase, authenticationRestore, requiredSdk }
+enum StartupStep { environmentConfiguration, authenticationRestore, requiredSdk }
 
 enum StartupFailureKind {
   invalidConfiguration,
-  outboxCorrupt,
-  outboxUnavailable,
   authenticationUnavailable,
   requiredSdkUnavailable,
   unknown,
@@ -100,7 +97,6 @@ final class StartupController extends _$StartupController {
 
     try {
       configuration = await execute(StartupStep.environmentConfiguration, ref.read(startupConfigurationLoaderProvider));
-      await execute(StartupStep.outboxDatabase, ref.read(startupOutboxInitializerProvider));
       authentication = await execute(
         StartupStep.authenticationRestore,
         ref.read(startupAuthenticationServiceProvider).restore,
@@ -132,15 +128,6 @@ final class StartupController extends _$StartupController {
   }
 
   StartupFailure _classifyFailure(StartupStep step, Object error) {
-    if (error is OutboxStorageIntegrityException) {
-      return StartupFailure(
-        step: step,
-        kind: error.failure == OutboxStorageIntegrityFailure.corrupt
-            ? StartupFailureKind.outboxCorrupt
-            : StartupFailureKind.outboxUnavailable,
-        retryable: error.failure == OutboxStorageIntegrityFailure.unavailable,
-      );
-    }
     if (error is AuthenticationException) {
       final invalidConfiguration = error.kind == AuthenticationFailureKind.invalidConfiguration;
       return StartupFailure(
@@ -161,11 +148,6 @@ final class StartupController extends _$StartupController {
       StartupStep.environmentConfiguration => const StartupFailure(
         step: StartupStep.environmentConfiguration,
         kind: StartupFailureKind.unknown,
-        retryable: true,
-      ),
-      StartupStep.outboxDatabase => const StartupFailure(
-        step: StartupStep.outboxDatabase,
-        kind: StartupFailureKind.outboxUnavailable,
         retryable: true,
       ),
       StartupStep.authenticationRestore => const StartupFailure(

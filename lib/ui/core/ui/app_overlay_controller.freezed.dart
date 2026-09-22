@@ -26,16 +26,21 @@ $AppOverlayStateCopyWith<AppOverlayState> get copyWith => _$AppOverlayStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppOverlayState&&(identical(other.active, active) || other.active == active)&&const DeepCollectionEquality().equals(other.queued, queued)&&(identical(other.isForeground, isForeground) || other.isForeground == isForeground));
+  final _this = this as AppOverlayState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppOverlayState&&(identical(other.active, _this.active) || other.active == _this.active)&&const DeepCollectionEquality().equals(other.queued, _this.queued)&&(identical(other.isForeground, _this.isForeground) || other.isForeground == _this.isForeground));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,active,const DeepCollectionEquality().hash(queued),isForeground);
+int get hashCode {
+  final _this = this as AppOverlayState;
+  return Object.hash(runtimeType,_this.active,const DeepCollectionEquality().hash(_this.queued),_this.isForeground);
+}
 
 @override
 String toString() {
-  return 'AppOverlayState(active: $active, queued: $queued, isForeground: $isForeground)';
+  final _this = this as AppOverlayState;
+  return 'AppOverlayState(active: ${_this.active}, queued: ${_this.queued}, isForeground: ${_this.isForeground})';
 }
 
 
@@ -232,16 +237,18 @@ _$AppOverlayStateCopyWith<_AppOverlayState> get copyWith => __$AppOverlayStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppOverlayState&&(identical(other.active, active) || other.active == active)&&const DeepCollectionEquality().equals(other._queued, _queued)&&(identical(other.isForeground, isForeground) || other.isForeground == isForeground));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppOverlayState&&(identical(other.active, active) || other.active == active)&&const DeepCollectionEquality().equals(other.queued, _queued)&&(identical(other.isForeground, isForeground) || other.isForeground == isForeground));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,active,const DeepCollectionEquality().hash(_queued),isForeground);
+int get hashCode {
+    return Object.hash(runtimeType,active,const DeepCollectionEquality().hash(_queued),isForeground);
+}
 
 @override
 String toString() {
-  return 'AppOverlayState(active: $active, queued: $queued, isForeground: $isForeground)';
+    return 'AppOverlayState(active: $active, queued: $queued, isForeground: $isForeground)';
 }
 
 

@@ -12,8 +12,6 @@ void main() {
   test('feature catalogs remain application-owned stable contracts', () {
     expect(ScreenSemanticIds.menu.value, 'screen.menu');
     expect(InventorySemanticIds.listItem.value, 'inventory.list.item');
-    expect(OutboxLabSemanticIds.status.value, 'outbox-lab.status');
-    expect(ValidationLabSemanticIds.apiStatus.value, 'validation-lab.api.status');
     expect(ScreenSemanticIds.tabbedListSearch.value, 'screen.tabbed-list-search');
   });
 }

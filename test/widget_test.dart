@@ -1,3 +1,5 @@
+import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
+import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +8,10 @@ import 'support/business_app_test_harness.dart';
 
 void main() {
   testWidgets('fake login loads the dynamic workflow menu', (tester) async {
-    await pumpBusinessApp(tester);
+    await pumpBusinessApp(
+      tester,
+      overrides: [inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero))],
+    );
     expect(find.byKey(const ValueKey<String>('login.submit')), findsOneWidget);
 
     await loginBusinessApp(tester);

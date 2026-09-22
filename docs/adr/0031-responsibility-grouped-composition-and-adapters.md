@@ -5,7 +5,7 @@
 
 ## 文脈
 
-`lib/app/providers`が環境設定、認証、inventory、outbox、検証用機能の結線に加え、mutable state owner、
+`lib/app/providers`が環境設定、認証、inventory、検証用機能の結線に加え、mutable state owner、
 Widget lifecycle bridge、外部SDK adapterまで受け入れ始めていた。単一ディレクトリではproviderがDIかstate ownerかを
 配置から判別できず、session終了処理が具体的なfeature ViewModelを列挙する逆依存も生じていた。
 
@@ -19,7 +19,6 @@ Widget lifecycle bridge、外部SDK adapterまで受け入れ始めていた。�
   feature内の寿命別配置は後続のADR 0034で`pages/<page>`と`flow`へ細分化する。
 - SDK中立のFeedback／Observability契約とpure policyは`domain`、Flutter plugin／Talker等の具象adapterは`data`へ置く。
 - `app/composition`は契約と具象実装の選択・結線だけを担当し、具象adapter本体を所有しない。
-- 検証・性能確認用のUIは`ui/devtools/<responsibility>`へ責務単位で配置し、通常の業務featureと区別する。
 - bootstrapのplatform configuration loaderは`bootstrap/platform_app_config_loader.dart`に配置する。
 - logoutではroute treeからhostを外してauto-dispose familyを終了させる。compositionから具体的なfeature ViewModelを
   列挙してinvalidateせず、route外に所有されるsession cleanupだけを明示実行する。
@@ -37,7 +36,7 @@ Widget lifecycle bridge、外部SDK adapterまで受け入れ始めていた。�
 
 - provider import pathは変わるが、生成provider名と公開するruntime契約は維持する。
 - `data` adapterは`domain`契約だけを実装し、`app`または`usecase`をimportしない。
-- localeのWidgetsBinding bridgeとValidation Lab設定は、それぞれのstate所有場所から参照される。
+- localeのWidgetsBinding bridgeはstate所有場所から参照される。
 - 責務を追加するときは既存のcomposition領域へ入れる理由を確認し、所有者不明の共通provider群を作らない。
 
 ## 検証

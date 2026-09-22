@@ -66,7 +66,6 @@ abstract class InventorySubmissionRequest with _$InventorySubmissionRequest {
     required List<InventorySubmissionLine> lines,
   }) = _InventorySubmissionRequest;
 
-  @override
   final List<InventorySubmissionLine> lines;
 }
 

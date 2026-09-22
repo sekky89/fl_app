@@ -29,16 +29,21 @@ $ActionExecutionRequestCopyWith<ActionExecutionRequest> get copyWith => _$Action
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionExecutionRequest&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.step1ItemId, step1ItemId) || other.step1ItemId == step1ItemId)&&const DeepCollectionEquality().equals(other.targets, targets));
+  final _this = this as ActionExecutionRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionExecutionRequest&&(identical(other.clientOperationId, _this.clientOperationId) || other.clientOperationId == _this.clientOperationId)&&(identical(other.step1ItemId, _this.step1ItemId) || other.step1ItemId == _this.step1ItemId)&&const DeepCollectionEquality().equals(other.targets, _this.targets));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,clientOperationId,step1ItemId,const DeepCollectionEquality().hash(targets));
+int get hashCode {
+  final _this = this as ActionExecutionRequest;
+  return Object.hash(runtimeType,_this.clientOperationId,_this.step1ItemId,const DeepCollectionEquality().hash(_this.targets));
+}
 
 @override
 String toString() {
-  return 'ActionExecutionRequest(clientOperationId: $clientOperationId, step1ItemId: $step1ItemId, targets: $targets)';
+  final _this = this as ActionExecutionRequest;
+  return 'ActionExecutionRequest(clientOperationId: ${_this.clientOperationId}, step1ItemId: ${_this.step1ItemId}, targets: ${_this.targets})';
 }
 
 
@@ -238,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionExecutionRequest&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.step1ItemId, step1ItemId) || other.step1ItemId == step1ItemId)&&const DeepCollectionEquality().equals(other._targets, _targets));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionExecutionRequest&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.step1ItemId, step1ItemId) || other.step1ItemId == step1ItemId)&&const DeepCollectionEquality().equals(other.targets, _targets));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,clientOperationId,step1ItemId,const DeepCollectionEquality().hash(_targets));
+int get hashCode {
+    return Object.hash(runtimeType,clientOperationId,step1ItemId,const DeepCollectionEquality().hash(_targets));
+}
 
 @override
 String toString() {
-  return 'ActionExecutionRequest(clientOperationId: $clientOperationId, step1ItemId: $step1ItemId, targets: $targets)';
+    return 'ActionExecutionRequest(clientOperationId: $clientOperationId, step1ItemId: $step1ItemId, targets: $targets)';
 }
 
 

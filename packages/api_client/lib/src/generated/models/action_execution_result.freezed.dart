@@ -29,16 +29,21 @@ $ActionExecutionResultCopyWith<ActionExecutionResult> get copyWith => _$ActionEx
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionExecutionResult&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.state, state) || other.state == state)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&const DeepCollectionEquality().equals(other.itemResults, itemResults));
+  final _this = this as ActionExecutionResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionExecutionResult&&(identical(other.operationId, _this.operationId) || other.operationId == _this.operationId)&&(identical(other.clientOperationId, _this.clientOperationId) || other.clientOperationId == _this.clientOperationId)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt)&&const DeepCollectionEquality().equals(other.itemResults, _this.itemResults));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,operationId,clientOperationId,state,completedAt,const DeepCollectionEquality().hash(itemResults));
+int get hashCode {
+  final _this = this as ActionExecutionResult;
+  return Object.hash(runtimeType,_this.operationId,_this.clientOperationId,_this.state,_this.completedAt,const DeepCollectionEquality().hash(_this.itemResults));
+}
 
 @override
 String toString() {
-  return 'ActionExecutionResult(operationId: $operationId, clientOperationId: $clientOperationId, state: $state, completedAt: $completedAt, itemResults: $itemResults)';
+  final _this = this as ActionExecutionResult;
+  return 'ActionExecutionResult(operationId: ${_this.operationId}, clientOperationId: ${_this.clientOperationId}, state: ${_this.state}, completedAt: ${_this.completedAt}, itemResults: ${_this.itemResults})';
 }
 
 
@@ -242,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionExecutionResult&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.state, state) || other.state == state)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&const DeepCollectionEquality().equals(other._itemResults, _itemResults));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionExecutionResult&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.state, state) || other.state == state)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&const DeepCollectionEquality().equals(other.itemResults, _itemResults));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,operationId,clientOperationId,state,completedAt,const DeepCollectionEquality().hash(_itemResults));
+int get hashCode {
+    return Object.hash(runtimeType,operationId,clientOperationId,state,completedAt,const DeepCollectionEquality().hash(_itemResults));
+}
 
 @override
 String toString() {
-  return 'ActionExecutionResult(operationId: $operationId, clientOperationId: $clientOperationId, state: $state, completedAt: $completedAt, itemResults: $itemResults)';
+    return 'ActionExecutionResult(operationId: $operationId, clientOperationId: $clientOperationId, state: $state, completedAt: $completedAt, itemResults: $itemResults)';
 }
 
 

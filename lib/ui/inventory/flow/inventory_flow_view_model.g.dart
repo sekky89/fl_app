@@ -109,7 +109,7 @@ final class InventoryFlowViewModelProvider
 }
 
 String _$inventoryFlowViewModelHash() =>
-    r'a1928c1088c0551f478b6767ad7d6ab2bf0b33f0';
+    r'c8030b99883cc7cd612c01473e87652b54093e5c';
 
 final class InventoryFlowViewModelFamily extends $Family
     with

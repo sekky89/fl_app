@@ -10,6 +10,7 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:design_system/src/catalog/material_components/material_actions_catalog_page.dart'
     as _design_system_src_catalog_material_components_material_actions_catalog_page;
 import 'package:design_system/src/catalog/material_components/material_components_overview_page.dart'

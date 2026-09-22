@@ -7,7 +7,6 @@ import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 typedef MenuOpenRoute =
@@ -18,14 +17,12 @@ class MenuScreen extends ConsumerWidget {
     required this.configuration,
     required this.createFlowInstanceId,
     required this.onOpenRoute,
-    required this.onOpenDebugRoute,
     required this.onLogoutRequested,
     super.key,
   });
   final SessionConfiguration configuration;
   final String Function() createFlowInstanceId;
   final MenuOpenRoute onOpenRoute;
-  final ValueChanged<DebugNavigationTarget> onOpenDebugRoute;
   final Future<void> Function(BuildContext context) onLogoutRequested;
 
   @override
@@ -36,27 +33,6 @@ class MenuScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.menuTitle),
         actions: [
-          if (kDebugMode)
-            ds.IconButton(
-              semanticId: MenuSemanticIds.validationLab,
-              tooltip: l10n.validationLabTitle,
-              onPressed: () => onOpenDebugRoute(DebugNavigationTarget.validationLab),
-              icon: const Icon(Icons.science_outlined),
-            ),
-          if (kDebugMode)
-            ds.IconButton(
-              semanticId: MenuSemanticIds.outboxLab,
-              tooltip: l10n.outboxLabTitle,
-              onPressed: () => onOpenDebugRoute(DebugNavigationTarget.outboxLab),
-              icon: const Icon(Icons.outbox_outlined),
-            ),
-          if (kDebugMode)
-            ds.IconButton(
-              semanticId: MenuSemanticIds.largeListLab,
-              tooltip: l10n.largeListLabTitle,
-              onPressed: () => onOpenDebugRoute(DebugNavigationTarget.largeListLab),
-              icon: const Icon(Icons.view_list_outlined),
-            ),
           ds.IconButton(
             semanticId: MenuSemanticIds.logout,
             tooltip: l10n.logout,

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
@@ -19,15 +18,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../support/fake_outbox_repository_handle.dart';
-
 void main() {
   testWidgets('non-numeric quantity remains visible, marks the form dirty, and is focused on review', (tester) async {
     final container = ProviderContainer(
       overrides: [
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
         splashDelayProvider.overrideWithValue(Duration.zero),
-        outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
       ],
     );
@@ -88,7 +84,6 @@ void main() {
         overrides: [
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
           splashDelayProvider.overrideWithValue(Duration.zero),
-          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
           submitInventoryUseCaseProvider.overrideWithValue(SubmitInventoryUseCase(gateway)),
           inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
@@ -155,7 +150,6 @@ void main() {
       overrides: [
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
         splashDelayProvider.overrideWithValue(Duration.zero),
-        outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
         inventoryRepositoryProvider.overrideWithValue(
           FakeInventoryRepository(
             delay: Duration.zero,
@@ -209,7 +203,6 @@ const _submissionContext = InventorySubmissionContext(
   actionId: 'submit',
   configurationVersion: 'test-v1',
   actionContractVersion: 'inventory-submission-v2',
-  retryPolicyId: 'lock-retry',
 );
 
 final class _ControlledGateway implements InventorySubmissionGateway {

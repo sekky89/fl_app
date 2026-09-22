@@ -38,7 +38,7 @@ HTTP statusとresponse bodyを業務errorへ変換する処理、retry policyの
 
 - `api_runtime`のunit testで成功、事前／実行中cancel、timeout、Dio分類、
   status／body保持、listener解除を確認する。
-- adapter contract testでdomain errorとoutbox outcomeへの変換を確認する。
+- adapter contract testでtransport errorからdomain errorへの変換を確認する。
 - OpenAPI生成差分check後も`api_runtime`が変更されないことを確認する。
 
 ## 再評価条件

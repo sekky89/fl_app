@@ -62,7 +62,6 @@ abstract class InventoryFlowState with _$InventoryFlowState implements TypedForm
     @Default({}) Map<String, String> quantityInputValues,
     InventorySubmissionFailureKind? submissionFailureKind,
     InventorySubmissionReceipt? receipt,
-    String? queuedOperationId,
     NavigationIntent? submissionNavigationIntent,
   }) = _InventoryFlowState;
 
@@ -146,7 +145,6 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
       baselineQuantities: const {},
       quantityInputValues: const {},
       receipt: null,
-      queuedOperationId: null,
     );
     try {
       final shelves = await ref.read(loadInventoryShelvesUseCaseProvider).execute(cancellation: cancellation);
@@ -175,7 +173,6 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
       baselineQuantities: const {},
       quantityInputValues: const {},
       receipt: null,
-      queuedOperationId: null,
     );
     try {
       final products = await ref
@@ -313,15 +310,6 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
             phase: InventoryPhase.completed,
             submissionFailureKind: null,
             receipt: receipt,
-            queuedOperationId: null,
-            baselineQuantities: {for (final line in state.lines) line.product.id: line.countedQuantity},
-          );
-        case InventorySubmissionQueued(:final operationId):
-          state = state.copyWith(
-            phase: InventoryPhase.completed,
-            submissionFailureKind: null,
-            queuedOperationId: operationId,
-            receipt: null,
             baselineQuantities: {for (final line in state.lines) line.product.id: line.countedQuantity},
           );
       }
@@ -385,7 +373,6 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
       configurationVersion: context.configurationVersion,
       actionContractVersion: context.actionContractVersion,
       idempotencyKey: operationId,
-      retryPolicyId: context.retryPolicyId,
       createdAt: ref.read(appClockProvider).now().toUtc(),
     );
   }
@@ -414,7 +401,5 @@ bool _isDefinitiveSubmissionFailure(InventorySubmissionFailureKind kind) => swit
   InventorySubmissionFailureKind.connection ||
   InventorySubmissionFailureKind.rateLimited ||
   InventorySubmissionFailureKind.serviceUnavailable ||
-  InventorySubmissionFailureKind.outboxCapacityExceeded ||
-  InventorySubmissionFailureKind.localPersistence ||
   InventorySubmissionFailureKind.unknown => false,
 };

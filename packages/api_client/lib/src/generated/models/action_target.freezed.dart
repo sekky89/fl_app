@@ -29,16 +29,21 @@ $ActionTargetCopyWith<ActionTarget> get copyWith => _$ActionTargetCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionTarget&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&const DeepCollectionEquality().equals(other.inputs, inputs));
+  final _this = this as ActionTarget;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionTarget&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.expectedVersion, _this.expectedVersion) || other.expectedVersion == _this.expectedVersion)&&const DeepCollectionEquality().equals(other.inputs, _this.inputs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,expectedVersion,const DeepCollectionEquality().hash(inputs));
+int get hashCode {
+  final _this = this as ActionTarget;
+  return Object.hash(runtimeType,_this.itemId,_this.expectedVersion,const DeepCollectionEquality().hash(_this.inputs));
+}
 
 @override
 String toString() {
-  return 'ActionTarget(itemId: $itemId, expectedVersion: $expectedVersion, inputs: $inputs)';
+  final _this = this as ActionTarget;
+  return 'ActionTarget(itemId: ${_this.itemId}, expectedVersion: ${_this.expectedVersion}, inputs: ${_this.inputs})';
 }
 
 
@@ -238,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionTarget&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&const DeepCollectionEquality().equals(other._inputs, _inputs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionTarget&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&const DeepCollectionEquality().equals(other.inputs, _inputs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,expectedVersion,const DeepCollectionEquality().hash(_inputs));
+int get hashCode {
+    return Object.hash(runtimeType,itemId,expectedVersion,const DeepCollectionEquality().hash(_inputs));
+}
 
 @override
 String toString() {
-  return 'ActionTarget(itemId: $itemId, expectedVersion: $expectedVersion, inputs: $inputs)';
+    return 'ActionTarget(itemId: $itemId, expectedVersion: $expectedVersion, inputs: $inputs)';
 }
 
 

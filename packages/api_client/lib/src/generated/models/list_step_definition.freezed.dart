@@ -29,16 +29,21 @@ $ListStepDefinitionCopyWith<ListStepDefinition> get copyWith => _$ListStepDefini
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other.filterIds, filterIds));
+  final _this = this as ListStepDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListStepDefinition&&(identical(other.stepId, _this.stepId) || other.stepId == _this.stepId)&&(identical(other.screenId, _this.screenId) || other.screenId == _this.screenId)&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&(identical(other.title, _this.title) || other.title == _this.title)&&const DeepCollectionEquality().equals(other.filterIds, _this.filterIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,stepId,screenId,routeId,title,const DeepCollectionEquality().hash(filterIds));
+int get hashCode {
+  final _this = this as ListStepDefinition;
+  return Object.hash(runtimeType,_this.stepId,_this.screenId,_this.routeId,_this.title,const DeepCollectionEquality().hash(_this.filterIds));
+}
 
 @override
 String toString() {
-  return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title, filterIds: $filterIds)';
+  final _this = this as ListStepDefinition;
+  return 'ListStepDefinition(stepId: ${_this.stepId}, screenId: ${_this.screenId}, routeId: ${_this.routeId}, title: ${_this.title}, filterIds: ${_this.filterIds})';
 }
 
 
@@ -253,16 +258,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other._filterIds, _filterIds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other.filterIds, _filterIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,stepId,screenId,routeId,title,const DeepCollectionEquality().hash(_filterIds));
+int get hashCode {
+    return Object.hash(runtimeType,stepId,screenId,routeId,title,const DeepCollectionEquality().hash(_filterIds));
+}
 
 @override
 String toString() {
-  return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title, filterIds: $filterIds)';
+    return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title, filterIds: $filterIds)';
 }
 
 

@@ -26,16 +26,21 @@ $InventoryShelfCopyWith<InventoryShelf> get copyWith => _$InventoryShelfCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryShelf&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.name, name) || other.name == name)&&(identical(other.locationCount, locationCount) || other.locationCount == locationCount));
+  final _this = this as InventoryShelf;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryShelf&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.locationCount, _this.locationCount) || other.locationCount == _this.locationCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,version,name,locationCount);
+int get hashCode {
+  final _this = this as InventoryShelf;
+  return Object.hash(runtimeType,_this.id,_this.version,_this.name,_this.locationCount);
+}
 
 @override
 String toString() {
-  return 'InventoryShelf(id: $id, version: $version, name: $name, locationCount: $locationCount)';
+  final _this = this as InventoryShelf;
+  return 'InventoryShelf(id: ${_this.id}, version: ${_this.version}, name: ${_this.name}, locationCount: ${_this.locationCount})';
 }
 
 
@@ -228,16 +233,18 @@ _$InventoryShelfCopyWith<_InventoryShelf> get copyWith => __$InventoryShelfCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryShelf&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.name, name) || other.name == name)&&(identical(other.locationCount, locationCount) || other.locationCount == locationCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryShelf&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.name, name) || other.name == name)&&(identical(other.locationCount, locationCount) || other.locationCount == locationCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,version,name,locationCount);
+int get hashCode {
+    return Object.hash(runtimeType,id,version,name,locationCount);
+}
 
 @override
 String toString() {
-  return 'InventoryShelf(id: $id, version: $version, name: $name, locationCount: $locationCount)';
+    return 'InventoryShelf(id: $id, version: $version, name: $name, locationCount: $locationCount)';
 }
 
 
@@ -292,16 +299,21 @@ $InventoryProductCopyWith<InventoryProduct> get copyWith => _$InventoryProductCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.expectedQuantity, expectedQuantity) || other.expectedQuantity == expectedQuantity)&&(identical(other.unit, unit) || other.unit == unit));
+  final _this = this as InventoryProduct;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryProduct&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.expectedQuantity, _this.expectedQuantity) || other.expectedQuantity == _this.expectedQuantity)&&(identical(other.unit, _this.unit) || other.unit == _this.unit));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,version,code,name,expectedQuantity,unit);
+int get hashCode {
+  final _this = this as InventoryProduct;
+  return Object.hash(runtimeType,_this.id,_this.version,_this.code,_this.name,_this.expectedQuantity,_this.unit);
+}
 
 @override
 String toString() {
-  return 'InventoryProduct(id: $id, version: $version, code: $code, name: $name, expectedQuantity: $expectedQuantity, unit: $unit)';
+  final _this = this as InventoryProduct;
+  return 'InventoryProduct(id: ${_this.id}, version: ${_this.version}, code: ${_this.code}, name: ${_this.name}, expectedQuantity: ${_this.expectedQuantity}, unit: ${_this.unit})';
 }
 
 
@@ -498,16 +510,18 @@ _$InventoryProductCopyWith<_InventoryProduct> get copyWith => __$InventoryProduc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.expectedQuantity, expectedQuantity) || other.expectedQuantity == expectedQuantity)&&(identical(other.unit, unit) || other.unit == unit));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.expectedQuantity, expectedQuantity) || other.expectedQuantity == expectedQuantity)&&(identical(other.unit, unit) || other.unit == unit));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,version,code,name,expectedQuantity,unit);
+int get hashCode {
+    return Object.hash(runtimeType,id,version,code,name,expectedQuantity,unit);
+}
 
 @override
 String toString() {
-  return 'InventoryProduct(id: $id, version: $version, code: $code, name: $name, expectedQuantity: $expectedQuantity, unit: $unit)';
+    return 'InventoryProduct(id: $id, version: $version, code: $code, name: $name, expectedQuantity: $expectedQuantity, unit: $unit)';
 }
 
 
@@ -564,16 +578,21 @@ $InventoryScanResultCopyWith<InventoryScanResult> get copyWith => _$InventorySca
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryScanResult&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.productCode, productCode) || other.productCode == productCode));
+  final _this = this as InventoryScanResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryScanResult&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&(identical(other.productCode, _this.productCode) || other.productCode == _this.productCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,eventId,productCode);
+int get hashCode {
+  final _this = this as InventoryScanResult;
+  return Object.hash(runtimeType,_this.eventId,_this.productCode);
+}
 
 @override
 String toString() {
-  return 'InventoryScanResult(eventId: $eventId, productCode: $productCode)';
+  final _this = this as InventoryScanResult;
+  return 'InventoryScanResult(eventId: ${_this.eventId}, productCode: ${_this.productCode})';
 }
 
 
@@ -762,16 +781,18 @@ _$InventoryScanResultCopyWith<_InventoryScanResult> get copyWith => __$Inventory
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryScanResult&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.productCode, productCode) || other.productCode == productCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryScanResult&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.productCode, productCode) || other.productCode == productCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,eventId,productCode);
+int get hashCode {
+    return Object.hash(runtimeType,eventId,productCode);
+}
 
 @override
 String toString() {
-  return 'InventoryScanResult(eventId: $eventId, productCode: $productCode)';
+    return 'InventoryScanResult(eventId: $eventId, productCode: $productCode)';
 }
 
 
@@ -824,16 +845,21 @@ $InventoryCountLineCopyWith<InventoryCountLine> get copyWith => _$InventoryCount
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryCountLine&&(identical(other.product, product) || other.product == product)&&(identical(other.countedQuantity, countedQuantity) || other.countedQuantity == countedQuantity));
+  final _this = this as InventoryCountLine;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryCountLine&&(identical(other.product, _this.product) || other.product == _this.product)&&(identical(other.countedQuantity, _this.countedQuantity) || other.countedQuantity == _this.countedQuantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,product,countedQuantity);
+int get hashCode {
+  final _this = this as InventoryCountLine;
+  return Object.hash(runtimeType,_this.product,_this.countedQuantity);
+}
 
 @override
 String toString() {
-  return 'InventoryCountLine(product: $product, countedQuantity: $countedQuantity)';
+  final _this = this as InventoryCountLine;
+  return 'InventoryCountLine(product: ${_this.product}, countedQuantity: ${_this.countedQuantity})';
 }
 
 
@@ -1031,16 +1057,18 @@ _$InventoryCountLineCopyWith<_InventoryCountLine> get copyWith => __$InventoryCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryCountLine&&(identical(other.product, product) || other.product == product)&&(identical(other.countedQuantity, countedQuantity) || other.countedQuantity == countedQuantity));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryCountLine&&(identical(other.product, product) || other.product == product)&&(identical(other.countedQuantity, countedQuantity) || other.countedQuantity == countedQuantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,product,countedQuantity);
+int get hashCode {
+    return Object.hash(runtimeType,product,countedQuantity);
+}
 
 @override
 String toString() {
-  return 'InventoryCountLine(product: $product, countedQuantity: $countedQuantity)';
+    return 'InventoryCountLine(product: $product, countedQuantity: $countedQuantity)';
 }
 
 
@@ -1102,16 +1130,21 @@ $InventorySubmissionLineCopyWith<InventorySubmissionLine> get copyWith => _$Inve
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionLine&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+  final _this = this as InventorySubmissionLine;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionLine&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.expectedVersion, _this.expectedVersion) || other.expectedVersion == _this.expectedVersion)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,productId,expectedVersion,quantity);
+int get hashCode {
+  final _this = this as InventorySubmissionLine;
+  return Object.hash(runtimeType,_this.productId,_this.expectedVersion,_this.quantity);
+}
 
 @override
 String toString() {
-  return 'InventorySubmissionLine(productId: $productId, expectedVersion: $expectedVersion, quantity: $quantity)';
+  final _this = this as InventorySubmissionLine;
+  return 'InventorySubmissionLine(productId: ${_this.productId}, expectedVersion: ${_this.expectedVersion}, quantity: ${_this.quantity})';
 }
 
 
@@ -1302,16 +1335,18 @@ _$InventorySubmissionLineCopyWith<_InventorySubmissionLine> get copyWith => __$I
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionLine&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionLine&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&(identical(other.quantity, quantity) || other.quantity == quantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,productId,expectedVersion,quantity);
+int get hashCode {
+    return Object.hash(runtimeType,productId,expectedVersion,quantity);
+}
 
 @override
 String toString() {
-  return 'InventorySubmissionLine(productId: $productId, expectedVersion: $expectedVersion, quantity: $quantity)';
+    return 'InventorySubmissionLine(productId: $productId, expectedVersion: $expectedVersion, quantity: $quantity)';
 }
 
 
@@ -1354,7 +1389,7 @@ as int,
 /// @nodoc
 mixin _$InventorySubmissionRequest {
 
- List<InventorySubmissionLine> get lines; String get operationId; String get shelfId;
+ String get operationId; String get shelfId;
 /// Create a copy of InventorySubmissionRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1365,16 +1400,21 @@ $InventorySubmissionRequestCopyWith<InventorySubmissionRequest> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionRequest&&const DeepCollectionEquality().equals(other.lines, lines)&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.shelfId, shelfId) || other.shelfId == shelfId));
+  final _this = this as InventorySubmissionRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionRequest&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.operationId, _this.operationId) || other.operationId == _this.operationId)&&(identical(other.shelfId, _this.shelfId) || other.shelfId == _this.shelfId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(lines),operationId,shelfId);
+int get hashCode {
+  final _this = this as InventorySubmissionRequest;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.lines),_this.operationId,_this.shelfId);
+}
 
 @override
 String toString() {
-  return 'InventorySubmissionRequest(lines: $lines, operationId: $operationId, shelfId: $shelfId)';
+  final _this = this as InventorySubmissionRequest;
+  return 'InventorySubmissionRequest(lines: ${_this.lines}, operationId: ${_this.operationId}, shelfId: ${_this.shelfId})';
 }
 
 
@@ -1564,16 +1604,18 @@ _$InventorySubmissionRequestCopyWith<_InventorySubmissionRequest> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionRequest&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.shelfId, shelfId) || other.shelfId == shelfId)&&const DeepCollectionEquality().equals(other.lines, lines));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionRequest&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.shelfId, shelfId) || other.shelfId == shelfId)&&const DeepCollectionEquality().equals(other.lines, lines));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,operationId,shelfId,const DeepCollectionEquality().hash(lines));
+int get hashCode {
+    return Object.hash(runtimeType,operationId,shelfId,const DeepCollectionEquality().hash(lines));
+}
 
 @override
 String toString() {
-  return 'InventorySubmissionRequest(operationId: $operationId, shelfId: $shelfId, lines: $lines)';
+    return 'InventorySubmissionRequest(operationId: $operationId, shelfId: $shelfId, lines: $lines)';
 }
 
 
@@ -1627,16 +1669,21 @@ $InventorySubmissionReceiptCopyWith<InventorySubmissionReceipt> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionReceipt&&(identical(other.submissionId, submissionId) || other.submissionId == submissionId));
+  final _this = this as InventorySubmissionReceipt;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionReceipt&&(identical(other.submissionId, _this.submissionId) || other.submissionId == _this.submissionId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,submissionId);
+int get hashCode {
+  final _this = this as InventorySubmissionReceipt;
+  return Object.hash(runtimeType,_this.submissionId);
+}
 
 @override
 String toString() {
-  return 'InventorySubmissionReceipt(submissionId: $submissionId)';
+  final _this = this as InventorySubmissionReceipt;
+  return 'InventorySubmissionReceipt(submissionId: ${_this.submissionId})';
 }
 
 
@@ -1823,16 +1870,18 @@ _$InventorySubmissionReceiptCopyWith<_InventorySubmissionReceipt> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionReceipt&&(identical(other.submissionId, submissionId) || other.submissionId == submissionId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionReceipt&&(identical(other.submissionId, submissionId) || other.submissionId == submissionId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,submissionId);
+int get hashCode {
+    return Object.hash(runtimeType,submissionId);
+}
 
 @override
 String toString() {
-  return 'InventorySubmissionReceipt(submissionId: $submissionId)';
+    return 'InventorySubmissionReceipt(submissionId: $submissionId)';
 }
 
 

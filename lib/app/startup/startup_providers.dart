@@ -6,7 +6,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'startup_providers.g.dart';
 
 typedef StartupConfigurationLoader = Future<AppConfig> Function();
-typedef StartupOutboxInitializer = Future<void> Function();
 typedef StartupRequiredSdkInitializer = Future<void> Function();
 
 /// Safe local default for widget tests and development hosts. Application
@@ -18,11 +17,6 @@ StartupConfigurationLoader startupConfigurationLoader(Ref ref) => () async => Ap
   auth0Domain: 'development.invalid',
   auth0ClientId: 'development',
 );
-
-/// Persistent mobile storage verification is supplied by bootstrap. Web and
-/// isolated widget tests intentionally use this no-op implementation.
-@Riverpod(keepAlive: true)
-StartupOutboxInitializer startupOutboxInitializer(Ref ref) => () async {};
 
 /// Auth0 composition can replace this boundary without changing startup state.
 @Riverpod(keepAlive: true)

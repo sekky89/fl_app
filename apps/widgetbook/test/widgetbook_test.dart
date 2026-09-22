@@ -1,5 +1,4 @@
 import 'package:widgetbook_catalog/src/app.dart';
-import 'package:widgetbook_catalog/src/screens/large_list_lab_page_use_cases.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
@@ -8,18 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 void main() {
-  test('app Screen use case has an app-owned Widgetbook path', () {
-    expect(
-      _useCaseAt(appScreenCatalogDirectories, const [
-        'App Screens',
-        'Large List Lab',
-        'LargeListLabPage',
-        'Loaded 3,000 records',
-      ]),
-      isA<WidgetbookUseCase>(),
-    );
-  });
-
   test('tabbed list and search has an app-owned Widgetbook path', () {
     expect(
       _useCaseAt(appScreenCatalogDirectories, const [
@@ -37,21 +24,6 @@ void main() {
       _useCaseAt(aggregateCatalogDirectories, const ['Design System', 'Components', 'IconButton', 'Playground']),
       isA<WidgetbookUseCase>(),
     );
-  });
-
-  testWidgets('app Screen use case renders the real Screen with a ProviderScope fixture', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Builder(builder: largeListLabScreenLoadedUseCase),
-      ),
-    );
-    await tester.pump();
-
-    expect(find.bySemanticsIdentifier(ScreenSemanticIds.largeListLab.value), findsOneWidget);
-    expect(find.text('3000 items'), findsNWidgets(2));
   });
 
   testWidgets('the single aggregate Widgetbook boots', (tester) async {

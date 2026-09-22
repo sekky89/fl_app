@@ -29,16 +29,21 @@ $ItemReferenceCopyWith<ItemReference> get copyWith => _$ItemReferenceCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemReference&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.version, version) || other.version == version)&&(identical(other.title, title) || other.title == title));
+  final _this = this as ItemReference;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemReference&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.title, _this.title) || other.title == _this.title));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,version,title);
+int get hashCode {
+  final _this = this as ItemReference;
+  return Object.hash(runtimeType,_this.itemId,_this.version,_this.title);
+}
 
 @override
 String toString() {
-  return 'ItemReference(itemId: $itemId, version: $version, title: $title)';
+  final _this = this as ItemReference;
+  return 'ItemReference(itemId: ${_this.itemId}, version: ${_this.version}, title: ${_this.title})';
 }
 
 
@@ -232,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemReference&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.version, version) || other.version == version)&&(identical(other.title, title) || other.title == title));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemReference&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.version, version) || other.version == version)&&(identical(other.title, title) || other.title == title));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,version,title);
+int get hashCode {
+    return Object.hash(runtimeType,itemId,version,title);
+}
 
 @override
 String toString() {
-  return 'ItemReference(itemId: $itemId, version: $version, title: $title)';
+    return 'ItemReference(itemId: $itemId, version: $version, title: $title)';
 }
 
 

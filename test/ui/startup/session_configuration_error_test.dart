@@ -1,6 +1,5 @@
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
@@ -8,8 +7,6 @@ import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../support/fake_outbox_repository_handle.dart';
 
 void main() {
   testWidgets('invalid route configuration blocks menu and offers retry', (tester) async {
@@ -19,7 +16,6 @@ void main() {
         overrides: [
           sessionRepositoryProvider.overrideWithValue(repository),
           splashDelayProvider.overrideWithValue(Duration.zero),
-          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
         ],
         child: const App(),
       ),
@@ -44,7 +40,6 @@ void main() {
         overrides: [
           sessionRepositoryProvider.overrideWithValue(_SequenceSessionRepository([_invalidConfiguration()])),
           splashDelayProvider.overrideWithValue(Duration.zero),
-          outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
         ],
         child: const App(),
       ),

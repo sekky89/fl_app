@@ -9,7 +9,6 @@ enum ReleaseTelemetryReason {
   responseDecodeFailure,
   navigationFailure,
   authenticationFailure,
-  outboxFailure,
   unexpectedFailure,
 }
 
@@ -111,13 +110,9 @@ class ReleaseTelemetryNormalizer {
     AppLogEvent.dartAsyncUnhandled => ReleaseTelemetryReason.dartAsyncUnhandled,
     AppLogEvent.startupStepFailed => ReleaseTelemetryReason.startupFailure,
     AppLogEvent.responseDecodeFailed => ReleaseTelemetryReason.responseDecodeFailure,
-    AppLogEvent.navigationBackRejected ||
-    AppLogEvent.navigationDebugRouteRejected ||
-    AppLogEvent.navigationIntentRejected => ReleaseTelemetryReason.navigationFailure,
+    AppLogEvent.navigationBackRejected || AppLogEvent.navigationIntentRejected =>
+      ReleaseTelemetryReason.navigationFailure,
     AppLogEvent.authenticationAdapterFailed => ReleaseTelemetryReason.authenticationFailure,
-    AppLogEvent.outboxEnqueueFailed ||
-    AppLogEvent.outboxSendPermanentlyFailed ||
-    AppLogEvent.outboxSenderFailed => ReleaseTelemetryReason.outboxFailure,
     _ => ReleaseTelemetryReason.unexpectedFailure,
   };
 

@@ -57,7 +57,7 @@ final class ConfiguredInventorySubmissionContextProvider
 }
 
 String _$configuredInventorySubmissionContextHash() =>
-    r'b6994435cb18771e469eb504803178f1cbcebc47';
+    r'557ba9e46ca4b993f7364a5ae51ceff4fe9dd18a';
 
 @ProviderFor(inventorySubmissionUseCase)
 final inventorySubmissionUseCaseProvider =
@@ -106,14 +106,10 @@ final class InventorySubmissionUseCaseProvider
 }
 
 String _$inventorySubmissionUseCaseHash() =>
-    r'f8d1e01e9f63de0fd83a2c7884f841f0adf38759';
-
-/// Application action consumed by the Inventory flow state owner.
+    r'e7c765ada3b2484e955e452cb40cb4c2ccf43c79';
 
 @ProviderFor(submitInventoryUseCase)
 final submitInventoryUseCaseProvider = SubmitInventoryUseCaseProvider._();
-
-/// Application action consumed by the Inventory flow state owner.
 
 final class SubmitInventoryUseCaseProvider
     extends
@@ -123,7 +119,6 @@ final class SubmitInventoryUseCaseProvider
           SubmitInventoryUseCase
         >
     with $Provider<SubmitInventoryUseCase> {
-  /// Application action consumed by the Inventory flow state owner.
   SubmitInventoryUseCaseProvider._()
     : super(
         from: null,
@@ -161,13 +156,9 @@ final class SubmitInventoryUseCaseProvider
 String _$submitInventoryUseCaseHash() =>
     r'08b164b5185723bcaf63455898aaeb4ff4d67b1f';
 
-/// Login-session metadata consumed when the Inventory flow submits.
-
 @ProviderFor(inventorySubmissionContext)
 final inventorySubmissionContextProvider =
     InventorySubmissionContextProvider._();
-
-/// Login-session metadata consumed when the Inventory flow submits.
 
 final class InventorySubmissionContextProvider
     extends
@@ -177,7 +168,6 @@ final class InventorySubmissionContextProvider
           InventorySubmissionContext
         >
     with $Provider<InventorySubmissionContext> {
-  /// Login-session metadata consumed when the Inventory flow submits.
   InventorySubmissionContextProvider._()
     : super(
         from: null,

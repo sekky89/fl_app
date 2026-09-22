@@ -29,16 +29,21 @@ $ActionItemResultCopyWith<ActionItemResult> get copyWith => _$ActionItemResultCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionItemResult&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.state, state) || other.state == state)&&(identical(other.newVersion, newVersion) || other.newVersion == newVersion)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode));
+  final _this = this as ActionItemResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionItemResult&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.newVersion, _this.newVersion) || other.newVersion == _this.newVersion)&&(identical(other.errorCode, _this.errorCode) || other.errorCode == _this.errorCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,state,newVersion,errorCode);
+int get hashCode {
+  final _this = this as ActionItemResult;
+  return Object.hash(runtimeType,_this.itemId,_this.state,_this.newVersion,_this.errorCode);
+}
 
 @override
 String toString() {
-  return 'ActionItemResult(itemId: $itemId, state: $state, newVersion: $newVersion, errorCode: $errorCode)';
+  final _this = this as ActionItemResult;
+  return 'ActionItemResult(itemId: ${_this.itemId}, state: ${_this.state}, newVersion: ${_this.newVersion}, errorCode: ${_this.errorCode})';
 }
 
 
@@ -234,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionItemResult&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.state, state) || other.state == state)&&(identical(other.newVersion, newVersion) || other.newVersion == newVersion)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionItemResult&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.state, state) || other.state == state)&&(identical(other.newVersion, newVersion) || other.newVersion == newVersion)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,state,newVersion,errorCode);
+int get hashCode {
+    return Object.hash(runtimeType,itemId,state,newVersion,errorCode);
+}
 
 @override
 String toString() {
-  return 'ActionItemResult(itemId: $itemId, state: $state, newVersion: $newVersion, errorCode: $errorCode)';
+    return 'ActionItemResult(itemId: $itemId, state: $state, newVersion: $newVersion, errorCode: $errorCode)';
 }
 
 

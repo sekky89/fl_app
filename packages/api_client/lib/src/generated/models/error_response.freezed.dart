@@ -29,16 +29,21 @@ $ErrorResponseCopyWith<ErrorResponse> get copyWith => _$ErrorResponseCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable));
+  final _this = this as ErrorResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ErrorResponse&&(identical(other.errorId, _this.errorId) || other.errorId == _this.errorId)&&(identical(other.code, _this.code) || other.code == _this.code)&&const DeepCollectionEquality().equals(other.parameters, _this.parameters)&&(identical(other.retryable, _this.retryable) || other.retryable == _this.retryable));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(parameters),retryable);
+int get hashCode {
+  final _this = this as ErrorResponse;
+  return Object.hash(runtimeType,_this.errorId,_this.code,const DeepCollectionEquality().hash(_this.parameters),_this.retryable);
+}
 
 @override
 String toString() {
-  return 'ErrorResponse(errorId: $errorId, code: $code, parameters: $parameters, retryable: $retryable)';
+  final _this = this as ErrorResponse;
+  return 'ErrorResponse(errorId: ${_this.errorId}, code: ${_this.code}, parameters: ${_this.parameters}, retryable: ${_this.retryable})';
 }
 
 
@@ -240,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other._parameters, _parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, _parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(_parameters),retryable);
+int get hashCode {
+    return Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(_parameters),retryable);
+}
 
 @override
 String toString() {
-  return 'ErrorResponse(errorId: $errorId, code: $code, parameters: $parameters, retryable: $retryable)';
+    return 'ErrorResponse(errorId: $errorId, code: $code, parameters: $parameters, retryable: $retryable)';
 }
 
 

@@ -26,16 +26,21 @@ $RouteParameterCopyWith<RouteParameter> get copyWith => _$RouteParameterCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteParameter&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
+  final _this = this as RouteParameter;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteParameter&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,value);
+int get hashCode {
+  final _this = this as RouteParameter;
+  return Object.hash(runtimeType,_this.name,_this.value);
+}
 
 @override
 String toString() {
-  return 'RouteParameter(name: $name, value: $value)';
+  final _this = this as RouteParameter;
+  return 'RouteParameter(name: ${_this.name}, value: ${_this.value})';
 }
 
 
@@ -224,16 +229,18 @@ _$RouteParameterCopyWith<_RouteParameter> get copyWith => __$RouteParameterCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteParameter&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteParameter&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,value);
+int get hashCode {
+    return Object.hash(runtimeType,name,value);
+}
 
 @override
 String toString() {
-  return 'RouteParameter(name: $name, value: $value)';
+    return 'RouteParameter(name: $name, value: $value)';
 }
 
 
@@ -286,16 +293,21 @@ $OpenRouteNavigationIntentCopyWith<OpenRouteNavigationIntent> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenRouteNavigationIntent&&(identical(other.id, id) || other.id == id)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&const DeepCollectionEquality().equals(other.pathParameters, pathParameters)&&const DeepCollectionEquality().equals(other.queryParameters, queryParameters));
+  final _this = this as OpenRouteNavigationIntent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenRouteNavigationIntent&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&const DeepCollectionEquality().equals(other.pathParameters, _this.pathParameters)&&const DeepCollectionEquality().equals(other.queryParameters, _this.queryParameters));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,routeId,const DeepCollectionEquality().hash(pathParameters),const DeepCollectionEquality().hash(queryParameters));
+int get hashCode {
+  final _this = this as OpenRouteNavigationIntent;
+  return Object.hash(runtimeType,_this.id,_this.routeId,const DeepCollectionEquality().hash(_this.pathParameters),const DeepCollectionEquality().hash(_this.queryParameters));
+}
 
 @override
 String toString() {
-  return 'OpenRouteNavigationIntent(id: $id, routeId: $routeId, pathParameters: $pathParameters, queryParameters: $queryParameters)';
+  final _this = this as OpenRouteNavigationIntent;
+  return 'OpenRouteNavigationIntent(id: ${_this.id}, routeId: ${_this.routeId}, pathParameters: ${_this.pathParameters}, queryParameters: ${_this.queryParameters})';
 }
 
 
@@ -500,16 +512,18 @@ _$OpenRouteNavigationIntentCopyWith<_OpenRouteNavigationIntent> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OpenRouteNavigationIntent&&(identical(other.id, id) || other.id == id)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&const DeepCollectionEquality().equals(other._pathParameters, _pathParameters)&&const DeepCollectionEquality().equals(other._queryParameters, _queryParameters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OpenRouteNavigationIntent&&(identical(other.id, id) || other.id == id)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&const DeepCollectionEquality().equals(other.pathParameters, _pathParameters)&&const DeepCollectionEquality().equals(other.queryParameters, _queryParameters));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,routeId,const DeepCollectionEquality().hash(_pathParameters),const DeepCollectionEquality().hash(_queryParameters));
+int get hashCode {
+    return Object.hash(runtimeType,id,routeId,const DeepCollectionEquality().hash(_pathParameters),const DeepCollectionEquality().hash(_queryParameters));
+}
 
 @override
 String toString() {
-  return 'OpenRouteNavigationIntent(id: $id, routeId: $routeId, pathParameters: $pathParameters, queryParameters: $queryParameters)';
+    return 'OpenRouteNavigationIntent(id: $id, routeId: $routeId, pathParameters: $pathParameters, queryParameters: $queryParameters)';
 }
 
 
@@ -564,16 +578,21 @@ $BackNavigationIntentCopyWith<BackNavigationIntent> get copyWith => _$BackNaviga
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackNavigationIntent&&(identical(other.id, id) || other.id == id));
+  final _this = this as BackNavigationIntent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackNavigationIntent&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+  final _this = this as BackNavigationIntent;
+  return Object.hash(runtimeType,_this.id);
+}
 
 @override
 String toString() {
-  return 'BackNavigationIntent(id: $id)';
+  final _this = this as BackNavigationIntent;
+  return 'BackNavigationIntent(id: ${_this.id})';
 }
 
 
@@ -760,16 +779,18 @@ _$BackNavigationIntentCopyWith<_BackNavigationIntent> get copyWith => __$BackNav
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackNavigationIntent&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackNavigationIntent&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+    return Object.hash(runtimeType,id);
+}
 
 @override
 String toString() {
-  return 'BackNavigationIntent(id: $id)';
+    return 'BackNavigationIntent(id: $id)';
 }
 
 
@@ -821,16 +842,21 @@ $ResetToSessionRootNavigationIntentCopyWith<ResetToSessionRootNavigationIntent> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResetToSessionRootNavigationIntent&&(identical(other.id, id) || other.id == id));
+  final _this = this as ResetToSessionRootNavigationIntent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResetToSessionRootNavigationIntent&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+  final _this = this as ResetToSessionRootNavigationIntent;
+  return Object.hash(runtimeType,_this.id);
+}
 
 @override
 String toString() {
-  return 'ResetToSessionRootNavigationIntent(id: $id)';
+  final _this = this as ResetToSessionRootNavigationIntent;
+  return 'ResetToSessionRootNavigationIntent(id: ${_this.id})';
 }
 
 
@@ -1017,16 +1043,18 @@ _$ResetToSessionRootNavigationIntentCopyWith<_ResetToSessionRootNavigationIntent
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResetToSessionRootNavigationIntent&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResetToSessionRootNavigationIntent&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+    return Object.hash(runtimeType,id);
+}
 
 @override
 String toString() {
-  return 'ResetToSessionRootNavigationIntent(id: $id)';
+    return 'ResetToSessionRootNavigationIntent(id: $id)';
 }
 
 
@@ -1058,266 +1086,6 @@ class __$ResetToSessionRootNavigationIntentCopyWithImpl<$Res>
   return _then(_ResetToSessionRootNavigationIntent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,
-  ));
-}
-
-
-}
-
-/// @nodoc
-mixin _$OpenDebugRouteNavigationIntent {
-
- UiEffectId get id; DebugNavigationTarget get target;
-/// Create a copy of OpenDebugRouteNavigationIntent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$OpenDebugRouteNavigationIntentCopyWith<OpenDebugRouteNavigationIntent> get copyWith => _$OpenDebugRouteNavigationIntentCopyWithImpl<OpenDebugRouteNavigationIntent>(this as OpenDebugRouteNavigationIntent, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDebugRouteNavigationIntent&&(identical(other.id, id) || other.id == id)&&(identical(other.target, target) || other.target == target));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,id,target);
-
-@override
-String toString() {
-  return 'OpenDebugRouteNavigationIntent(id: $id, target: $target)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $OpenDebugRouteNavigationIntentCopyWith<$Res>  {
-  factory $OpenDebugRouteNavigationIntentCopyWith(OpenDebugRouteNavigationIntent value, $Res Function(OpenDebugRouteNavigationIntent) _then) = _$OpenDebugRouteNavigationIntentCopyWithImpl;
-@useResult
-$Res call({
- UiEffectId id, DebugNavigationTarget target
-});
-
-
-
-
-}
-/// @nodoc
-class _$OpenDebugRouteNavigationIntentCopyWithImpl<$Res>
-    implements $OpenDebugRouteNavigationIntentCopyWith<$Res> {
-  _$OpenDebugRouteNavigationIntentCopyWithImpl(this._self, this._then);
-
-  final OpenDebugRouteNavigationIntent _self;
-  final $Res Function(OpenDebugRouteNavigationIntent) _then;
-
-/// Create a copy of OpenDebugRouteNavigationIntent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? target = null,}) {
-  return _then(OpenDebugRouteNavigationIntent(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as UiEffectId,target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
-as DebugNavigationTarget,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [OpenDebugRouteNavigationIntent].
-extension OpenDebugRouteNavigationIntentPatterns on OpenDebugRouteNavigationIntent {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OpenDebugRouteNavigationIntent value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _OpenDebugRouteNavigationIntent() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OpenDebugRouteNavigationIntent value)  $default,){
-final _that = this;
-switch (_that) {
-case _OpenDebugRouteNavigationIntent():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OpenDebugRouteNavigationIntent value)?  $default,){
-final _that = this;
-switch (_that) {
-case _OpenDebugRouteNavigationIntent() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UiEffectId id,  DebugNavigationTarget target)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _OpenDebugRouteNavigationIntent() when $default != null:
-return $default(_that.id,_that.target);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UiEffectId id,  DebugNavigationTarget target)  $default,) {final _that = this;
-switch (_that) {
-case _OpenDebugRouteNavigationIntent():
-return $default(_that.id,_that.target);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UiEffectId id,  DebugNavigationTarget target)?  $default,) {final _that = this;
-switch (_that) {
-case _OpenDebugRouteNavigationIntent() when $default != null:
-return $default(_that.id,_that.target);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-
-
-class _OpenDebugRouteNavigationIntent extends OpenDebugRouteNavigationIntent {
-  const _OpenDebugRouteNavigationIntent({required this.id, required this.target}): super._();
-  
-
-@override final  UiEffectId id;
-@override final  DebugNavigationTarget target;
-
-/// Create a copy of OpenDebugRouteNavigationIntent
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$OpenDebugRouteNavigationIntentCopyWith<_OpenDebugRouteNavigationIntent> get copyWith => __$OpenDebugRouteNavigationIntentCopyWithImpl<_OpenDebugRouteNavigationIntent>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OpenDebugRouteNavigationIntent&&(identical(other.id, id) || other.id == id)&&(identical(other.target, target) || other.target == target));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,id,target);
-
-@override
-String toString() {
-  return 'OpenDebugRouteNavigationIntent(id: $id, target: $target)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$OpenDebugRouteNavigationIntentCopyWith<$Res> implements $OpenDebugRouteNavigationIntentCopyWith<$Res> {
-  factory _$OpenDebugRouteNavigationIntentCopyWith(_OpenDebugRouteNavigationIntent value, $Res Function(_OpenDebugRouteNavigationIntent) _then) = __$OpenDebugRouteNavigationIntentCopyWithImpl;
-@override @useResult
-$Res call({
- UiEffectId id, DebugNavigationTarget target
-});
-
-
-
-
-}
-/// @nodoc
-class __$OpenDebugRouteNavigationIntentCopyWithImpl<$Res>
-    implements _$OpenDebugRouteNavigationIntentCopyWith<$Res> {
-  __$OpenDebugRouteNavigationIntentCopyWithImpl(this._self, this._then);
-
-  final _OpenDebugRouteNavigationIntent _self;
-  final $Res Function(_OpenDebugRouteNavigationIntent) _then;
-
-/// Create a copy of OpenDebugRouteNavigationIntent
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? target = null,}) {
-  return _then(_OpenDebugRouteNavigationIntent(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as UiEffectId,target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
-as DebugNavigationTarget,
   ));
 }
 

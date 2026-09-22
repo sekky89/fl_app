@@ -1,6 +1,4 @@
-import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
 import 'package:fl_app/app/session/login_session_id.dart';
-import 'package:fl_app/app/session/outbox/login_session_outbox_sync_id.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/usecase/session/use_cases/load_session_configuration_use_case.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
@@ -37,7 +35,5 @@ typedef SessionTermination = Future<void> Function(LoginSessionId sessionId, Str
 /// App composition cleanup that must run before login-session state is cleared.
 @Riverpod(keepAlive: true)
 SessionTermination sessionTermination(Ref ref) => (sessionId, userId) async {
-  final syncId = LoginSessionOutboxSyncId(sessionId: sessionId, userId: userId);
-  await ref.read(outboxSessionSyncDisposerProvider)(syncId);
   ref.read(appOverlayControllerProvider.notifier).discardForLogout(userId);
 };

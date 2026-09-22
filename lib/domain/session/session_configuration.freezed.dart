@@ -26,16 +26,21 @@ $LocalizedTextCopyWith<LocalizedText> get copyWith => _$LocalizedTextCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedText&&(identical(other.ja, ja) || other.ja == ja)&&(identical(other.en, en) || other.en == en));
+  final _this = this as LocalizedText;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedText&&(identical(other.ja, _this.ja) || other.ja == _this.ja)&&(identical(other.en, _this.en) || other.en == _this.en));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ja,en);
+int get hashCode {
+  final _this = this as LocalizedText;
+  return Object.hash(runtimeType,_this.ja,_this.en);
+}
 
 @override
 String toString() {
-  return 'LocalizedText(ja: $ja, en: $en)';
+  final _this = this as LocalizedText;
+  return 'LocalizedText(ja: ${_this.ja}, en: ${_this.en})';
 }
 
 
@@ -224,16 +229,18 @@ _$LocalizedTextCopyWith<_LocalizedText> get copyWith => __$LocalizedTextCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedText&&(identical(other.ja, ja) || other.ja == ja)&&(identical(other.en, en) || other.en == en));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedText&&(identical(other.ja, ja) || other.ja == ja)&&(identical(other.en, en) || other.en == en));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ja,en);
+int get hashCode {
+    return Object.hash(runtimeType,ja,en);
+}
 
 @override
 String toString() {
-  return 'LocalizedText(ja: $ja, en: $en)';
+    return 'LocalizedText(ja: $ja, en: $en)';
 }
 
 
@@ -286,16 +293,21 @@ $CurrentUserCopyWith<CurrentUser> get copyWith => _$CurrentUserCopyWithImpl<Curr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CurrentUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+  final _this = this as CurrentUser;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CurrentUser&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,displayName);
+int get hashCode {
+  final _this = this as CurrentUser;
+  return Object.hash(runtimeType,_this.userId,_this.displayName);
+}
 
 @override
 String toString() {
-  return 'CurrentUser(userId: $userId, displayName: $displayName)';
+  final _this = this as CurrentUser;
+  return 'CurrentUser(userId: ${_this.userId}, displayName: ${_this.displayName})';
 }
 
 
@@ -484,16 +496,18 @@ _$CurrentUserCopyWith<_CurrentUser> get copyWith => __$CurrentUserCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CurrentUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CurrentUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,displayName);
+int get hashCode {
+    return Object.hash(runtimeType,userId,displayName);
+}
 
 @override
 String toString() {
-  return 'CurrentUser(userId: $userId, displayName: $displayName)';
+    return 'CurrentUser(userId: $userId, displayName: $displayName)';
 }
 
 
@@ -546,16 +560,21 @@ $ListStepDefinitionCopyWith<ListStepDefinition> get copyWith => _$ListStepDefini
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title));
+  final _this = this as ListStepDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListStepDefinition&&(identical(other.stepId, _this.stepId) || other.stepId == _this.stepId)&&(identical(other.screenId, _this.screenId) || other.screenId == _this.screenId)&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&(identical(other.title, _this.title) || other.title == _this.title));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,stepId,screenId,routeId,title);
+int get hashCode {
+  final _this = this as ListStepDefinition;
+  return Object.hash(runtimeType,_this.stepId,_this.screenId,_this.routeId,_this.title);
+}
 
 @override
 String toString() {
-  return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title)';
+  final _this = this as ListStepDefinition;
+  return 'ListStepDefinition(stepId: ${_this.stepId}, screenId: ${_this.screenId}, routeId: ${_this.routeId}, title: ${_this.title})';
 }
 
 
@@ -757,16 +776,18 @@ _$ListStepDefinitionCopyWith<_ListStepDefinition> get copyWith => __$ListStepDef
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,stepId,screenId,routeId,title);
+int get hashCode {
+    return Object.hash(runtimeType,stepId,screenId,routeId,title);
+}
 
 @override
 String toString() {
-  return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title)';
+    return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title)';
 }
 
 
@@ -830,16 +851,21 @@ $WorkflowActionDefinitionCopyWith<WorkflowActionDefinition> get copyWith => _$Wo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowActionDefinition&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.label, label) || other.label == label)&&(identical(other.target, target) || other.target == target));
+  final _this = this as WorkflowActionDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowActionDefinition&&(identical(other.actionId, _this.actionId) || other.actionId == _this.actionId)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.target, _this.target) || other.target == _this.target));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,actionId,label,target);
+int get hashCode {
+  final _this = this as WorkflowActionDefinition;
+  return Object.hash(runtimeType,_this.actionId,_this.label,_this.target);
+}
 
 @override
 String toString() {
-  return 'WorkflowActionDefinition(actionId: $actionId, label: $label, target: $target)';
+  final _this = this as WorkflowActionDefinition;
+  return 'WorkflowActionDefinition(actionId: ${_this.actionId}, label: ${_this.label}, target: ${_this.target})';
 }
 
 
@@ -1039,16 +1065,18 @@ _$WorkflowActionDefinitionCopyWith<_WorkflowActionDefinition> get copyWith => __
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowActionDefinition&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.label, label) || other.label == label)&&(identical(other.target, target) || other.target == target));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowActionDefinition&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.label, label) || other.label == label)&&(identical(other.target, target) || other.target == target));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,actionId,label,target);
+int get hashCode {
+    return Object.hash(runtimeType,actionId,label,target);
+}
 
 @override
 String toString() {
-  return 'WorkflowActionDefinition(actionId: $actionId, label: $label, target: $target)';
+    return 'WorkflowActionDefinition(actionId: $actionId, label: $label, target: $target)';
 }
 
 
@@ -1111,16 +1139,21 @@ $WorkflowDefinitionCopyWith<WorkflowDefinition> get copyWith => _$WorkflowDefini
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2)&&const DeepCollectionEquality().equals(other.actions, actions));
+  final _this = this as WorkflowDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowDefinition&&(identical(other.workflowId, _this.workflowId) || other.workflowId == _this.workflowId)&&(identical(other.menuOrder, _this.menuOrder) || other.menuOrder == _this.menuOrder)&&(identical(other.menuLabel, _this.menuLabel) || other.menuLabel == _this.menuLabel)&&(identical(other.iconKey, _this.iconKey) || other.iconKey == _this.iconKey)&&(identical(other.rootRouteId, _this.rootRouteId) || other.rootRouteId == _this.rootRouteId)&&(identical(other.step1, _this.step1) || other.step1 == _this.step1)&&(identical(other.step2, _this.step2) || other.step2 == _this.step2)&&const DeepCollectionEquality().equals(other.actions, _this.actions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2,const DeepCollectionEquality().hash(actions));
+int get hashCode {
+  final _this = this as WorkflowDefinition;
+  return Object.hash(runtimeType,_this.workflowId,_this.menuOrder,_this.menuLabel,_this.iconKey,_this.rootRouteId,_this.step1,_this.step2,const DeepCollectionEquality().hash(_this.actions));
+}
 
 @override
 String toString() {
-  return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2, actions: $actions)';
+  final _this = this as WorkflowDefinition;
+  return 'WorkflowDefinition(workflowId: ${_this.workflowId}, menuOrder: ${_this.menuOrder}, menuLabel: ${_this.menuLabel}, iconKey: ${_this.iconKey}, rootRouteId: ${_this.rootRouteId}, step1: ${_this.step1}, step2: ${_this.step2}, actions: ${_this.actions})';
 }
 
 
@@ -1354,16 +1387,18 @@ _$WorkflowDefinitionCopyWith<_WorkflowDefinition> get copyWith => __$WorkflowDef
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2)&&const DeepCollectionEquality().equals(other._actions, _actions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2)&&const DeepCollectionEquality().equals(other.actions, _actions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2,const DeepCollectionEquality().hash(_actions));
+int get hashCode {
+    return Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2,const DeepCollectionEquality().hash(_actions));
+}
 
 @override
 String toString() {
-  return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2, actions: $actions)';
+    return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2, actions: $actions)';
 }
 
 
@@ -1449,16 +1484,21 @@ $RouteDefinitionCopyWith<RouteDefinition> get copyWith => _$RouteDefinitionCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteDefinition&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.path, path) || other.path == path)&&(identical(other.presentation, presentation) || other.presentation == presentation)&&(identical(other.scope, scope) || other.scope == scope)&&(identical(other.parentRouteId, parentRouteId) || other.parentRouteId == parentRouteId));
+  final _this = this as RouteDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteDefinition&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&(identical(other.screenId, _this.screenId) || other.screenId == _this.screenId)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.presentation, _this.presentation) || other.presentation == _this.presentation)&&(identical(other.scope, _this.scope) || other.scope == _this.scope)&&(identical(other.parentRouteId, _this.parentRouteId) || other.parentRouteId == _this.parentRouteId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,routeId,screenId,path,presentation,scope,parentRouteId);
+int get hashCode {
+  final _this = this as RouteDefinition;
+  return Object.hash(runtimeType,_this.routeId,_this.screenId,_this.path,_this.presentation,_this.scope,_this.parentRouteId);
+}
 
 @override
 String toString() {
-  return 'RouteDefinition(routeId: $routeId, screenId: $screenId, path: $path, presentation: $presentation, scope: $scope, parentRouteId: $parentRouteId)';
+  final _this = this as RouteDefinition;
+  return 'RouteDefinition(routeId: ${_this.routeId}, screenId: ${_this.screenId}, path: ${_this.path}, presentation: ${_this.presentation}, scope: ${_this.scope}, parentRouteId: ${_this.parentRouteId})';
 }
 
 
@@ -1655,16 +1695,18 @@ _$RouteDefinitionCopyWith<_RouteDefinition> get copyWith => __$RouteDefinitionCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteDefinition&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.path, path) || other.path == path)&&(identical(other.presentation, presentation) || other.presentation == presentation)&&(identical(other.scope, scope) || other.scope == scope)&&(identical(other.parentRouteId, parentRouteId) || other.parentRouteId == parentRouteId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteDefinition&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.path, path) || other.path == path)&&(identical(other.presentation, presentation) || other.presentation == presentation)&&(identical(other.scope, scope) || other.scope == scope)&&(identical(other.parentRouteId, parentRouteId) || other.parentRouteId == parentRouteId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,routeId,screenId,path,presentation,scope,parentRouteId);
+int get hashCode {
+    return Object.hash(runtimeType,routeId,screenId,path,presentation,scope,parentRouteId);
+}
 
 @override
 String toString() {
-  return 'RouteDefinition(routeId: $routeId, screenId: $screenId, path: $path, presentation: $presentation, scope: $scope, parentRouteId: $parentRouteId)';
+    return 'RouteDefinition(routeId: $routeId, screenId: $screenId, path: $path, presentation: $presentation, scope: $scope, parentRouteId: $parentRouteId)';
 }
 
 
@@ -1721,16 +1763,21 @@ $SessionConfigurationCopyWith<SessionConfiguration> get copyWith => _$SessionCon
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other.workflows, workflows)&&const DeepCollectionEquality().equals(other.routes, routes));
+  final _this = this as SessionConfiguration;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfiguration&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.configurationVersion, _this.configurationVersion) || other.configurationVersion == _this.configurationVersion)&&(identical(other.currentUser, _this.currentUser) || other.currentUser == _this.currentUser)&&const DeepCollectionEquality().equals(other.workflows, _this.workflows)&&const DeepCollectionEquality().equals(other.routes, _this.routes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,schemaVersion,configurationVersion,currentUser,const DeepCollectionEquality().hash(workflows),const DeepCollectionEquality().hash(routes));
+int get hashCode {
+  final _this = this as SessionConfiguration;
+  return Object.hash(runtimeType,_this.schemaVersion,_this.configurationVersion,_this.currentUser,const DeepCollectionEquality().hash(_this.workflows),const DeepCollectionEquality().hash(_this.routes));
+}
 
 @override
 String toString() {
-  return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
+  final _this = this as SessionConfiguration;
+  return 'SessionConfiguration(schemaVersion: ${_this.schemaVersion}, configurationVersion: ${_this.configurationVersion}, currentUser: ${_this.currentUser}, workflows: ${_this.workflows}, routes: ${_this.routes})';
 }
 
 
@@ -1946,16 +1993,18 @@ _$SessionConfigurationCopyWith<_SessionConfiguration> get copyWith => __$Session
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other._workflows, _workflows)&&const DeepCollectionEquality().equals(other._routes, _routes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionConfiguration&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.configurationVersion, configurationVersion) || other.configurationVersion == configurationVersion)&&(identical(other.currentUser, currentUser) || other.currentUser == currentUser)&&const DeepCollectionEquality().equals(other.workflows, _workflows)&&const DeepCollectionEquality().equals(other.routes, _routes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,schemaVersion,configurationVersion,currentUser,const DeepCollectionEquality().hash(_workflows),const DeepCollectionEquality().hash(_routes));
+int get hashCode {
+    return Object.hash(runtimeType,schemaVersion,configurationVersion,currentUser,const DeepCollectionEquality().hash(_workflows),const DeepCollectionEquality().hash(_routes));
+}
 
 @override
 String toString() {
-  return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
+    return 'SessionConfiguration(schemaVersion: $schemaVersion, configurationVersion: $configurationVersion, currentUser: $currentUser, workflows: $workflows, routes: $routes)';
 }
 
 
@@ -2020,16 +2069,21 @@ $Step1ItemCopyWith<Step1Item> get copyWith => _$Step1ItemCopyWithImpl<Step1Item>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step1Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.status, status) || other.status == status));
+  final _this = this as Step1Item;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step1Item&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,itemId,title,subtitle,status);
+int get hashCode {
+  final _this = this as Step1Item;
+  return Object.hash(runtimeType,_this.itemId,_this.title,_this.subtitle,_this.status);
+}
 
 @override
 String toString() {
-  return 'Step1Item(itemId: $itemId, title: $title, subtitle: $subtitle, status: $status)';
+  final _this = this as Step1Item;
+  return 'Step1Item(itemId: ${_this.itemId}, title: ${_this.title}, subtitle: ${_this.subtitle}, status: ${_this.status})';
 }
 
 
@@ -2222,16 +2276,18 @@ _$Step1ItemCopyWith<_Step1Item> get copyWith => __$Step1ItemCopyWithImpl<_Step1I
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step1Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step1Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,itemId,title,subtitle,status);
+int get hashCode {
+    return Object.hash(runtimeType,itemId,title,subtitle,status);
+}
 
 @override
 String toString() {
-  return 'Step1Item(itemId: $itemId, title: $title, subtitle: $subtitle, status: $status)';
+    return 'Step1Item(itemId: $itemId, title: $title, subtitle: $subtitle, status: $status)';
 }
 
 
@@ -2286,16 +2342,21 @@ $Step2ItemCopyWith<Step2Item> get copyWith => _$Step2ItemCopyWithImpl<Step2Item>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step2Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.status, status) || other.status == status));
+  final _this = this as Step2Item;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step2Item&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,itemId,title,subtitle,quantity,unit,status);
+int get hashCode {
+  final _this = this as Step2Item;
+  return Object.hash(runtimeType,_this.itemId,_this.title,_this.subtitle,_this.quantity,_this.unit,_this.status);
+}
 
 @override
 String toString() {
-  return 'Step2Item(itemId: $itemId, title: $title, subtitle: $subtitle, quantity: $quantity, unit: $unit, status: $status)';
+  final _this = this as Step2Item;
+  return 'Step2Item(itemId: ${_this.itemId}, title: ${_this.title}, subtitle: ${_this.subtitle}, quantity: ${_this.quantity}, unit: ${_this.unit}, status: ${_this.status})';
 }
 
 
@@ -2492,16 +2553,18 @@ _$Step2ItemCopyWith<_Step2Item> get copyWith => __$Step2ItemCopyWithImpl<_Step2I
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step2Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step2Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,itemId,title,subtitle,quantity,unit,status);
+int get hashCode {
+    return Object.hash(runtimeType,itemId,title,subtitle,quantity,unit,status);
+}
 
 @override
 String toString() {
-  return 'Step2Item(itemId: $itemId, title: $title, subtitle: $subtitle, quantity: $quantity, unit: $unit, status: $status)';
+    return 'Step2Item(itemId: $itemId, title: $title, subtitle: $subtitle, quantity: $quantity, unit: $unit, status: $status)';
 }
 
 

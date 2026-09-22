@@ -65,62 +65,6 @@ final class StartupConfigurationLoaderProvider
 String _$startupConfigurationLoaderHash() =>
     r'8ceba9d470cd2b9eb060fb7bc491a09907388870';
 
-/// Persistent mobile storage verification is supplied by bootstrap. Web and
-/// isolated widget tests intentionally use this no-op implementation.
-
-@ProviderFor(startupOutboxInitializer)
-final startupOutboxInitializerProvider = StartupOutboxInitializerProvider._();
-
-/// Persistent mobile storage verification is supplied by bootstrap. Web and
-/// isolated widget tests intentionally use this no-op implementation.
-
-final class StartupOutboxInitializerProvider
-    extends
-        $FunctionalProvider<
-          StartupOutboxInitializer,
-          StartupOutboxInitializer,
-          StartupOutboxInitializer
-        >
-    with $Provider<StartupOutboxInitializer> {
-  /// Persistent mobile storage verification is supplied by bootstrap. Web and
-  /// isolated widget tests intentionally use this no-op implementation.
-  StartupOutboxInitializerProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'startupOutboxInitializerProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$startupOutboxInitializerHash();
-
-  @$internal
-  @override
-  $ProviderElement<StartupOutboxInitializer> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  StartupOutboxInitializer create(Ref ref) {
-    return startupOutboxInitializer(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(StartupOutboxInitializer value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StartupOutboxInitializer>(value),
-    );
-  }
-}
-
-String _$startupOutboxInitializerHash() =>
-    r'9f7136516e09f2877017baa9626b1abbfff853a0';
-
 /// Auth0 composition can replace this boundary without changing startup state.
 
 @ProviderFor(startupAuthenticationService)

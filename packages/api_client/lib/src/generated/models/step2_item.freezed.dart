@@ -29,16 +29,21 @@ $Step2ItemCopyWith<Step2Item> get copyWith => _$Step2ItemCopyWithImpl<Step2Item>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step2Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.version, version) || other.version == version)&&(identical(other.title, title) || other.title == title)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.displayValues, displayValues)&&const DeepCollectionEquality().equals(other.availableActionIds, availableActionIds)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
+  final _this = this as Step2Item;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step2Item&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.displayValues, _this.displayValues)&&const DeepCollectionEquality().equals(other.availableActionIds, _this.availableActionIds)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,version,title,status,const DeepCollectionEquality().hash(displayValues),const DeepCollectionEquality().hash(availableActionIds),subtitle);
+int get hashCode {
+  final _this = this as Step2Item;
+  return Object.hash(runtimeType,_this.itemId,_this.version,_this.title,_this.status,const DeepCollectionEquality().hash(_this.displayValues),const DeepCollectionEquality().hash(_this.availableActionIds),_this.subtitle);
+}
 
 @override
 String toString() {
-  return 'Step2Item(itemId: $itemId, version: $version, title: $title, status: $status, displayValues: $displayValues, availableActionIds: $availableActionIds, subtitle: $subtitle)';
+  final _this = this as Step2Item;
+  return 'Step2Item(itemId: ${_this.itemId}, version: ${_this.version}, title: ${_this.title}, status: ${_this.status}, displayValues: ${_this.displayValues}, availableActionIds: ${_this.availableActionIds}, subtitle: ${_this.subtitle})';
 }
 
 
@@ -252,16 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step2Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.version, version) || other.version == version)&&(identical(other.title, title) || other.title == title)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._displayValues, _displayValues)&&const DeepCollectionEquality().equals(other._availableActionIds, _availableActionIds)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step2Item&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.version, version) || other.version == version)&&(identical(other.title, title) || other.title == title)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.displayValues, _displayValues)&&const DeepCollectionEquality().equals(other.availableActionIds, _availableActionIds)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,itemId,version,title,status,const DeepCollectionEquality().hash(_displayValues),const DeepCollectionEquality().hash(_availableActionIds),subtitle);
+int get hashCode {
+    return Object.hash(runtimeType,itemId,version,title,status,const DeepCollectionEquality().hash(_displayValues),const DeepCollectionEquality().hash(_availableActionIds),subtitle);
+}
 
 @override
 String toString() {
-  return 'Step2Item(itemId: $itemId, version: $version, title: $title, status: $status, displayValues: $displayValues, availableActionIds: $availableActionIds, subtitle: $subtitle)';
+    return 'Step2Item(itemId: $itemId, version: $version, title: $title, status: $status, displayValues: $displayValues, availableActionIds: $availableActionIds, subtitle: $subtitle)';
 }
 
 

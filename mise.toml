@@ -107,7 +107,7 @@ run = "dart run tools/dart/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:mock-api", "mise run test:mock-api-client"]
+run = ["mise run test:business-app", "mise run test:widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:mock-api"]
 
 [tasks."test:business-app"]
 description = "Run business application tests"
@@ -132,16 +132,6 @@ description = "Regenerate the representative Widgetbook Golden baselines intenti
 dir = "{{config_root}}/apps/widgetbook"
 run = "flutter test --update-goldens test/golden_stability_test.dart"
 
-[tasks."build:http-measurement:android"]
-description = "Build the opt-in HTTP measurement entrypoint for Android debug"
-dir = "{{config_root}}"
-run = "fnox exec --profile dev,measurement --if-missing error -- flutter build apk --debug --flavor dev --target lib/measurement_main.dart --dart-define=ENABLE_HTTP_MEASUREMENT=true"
-
-[tasks."build:http-measurement:ios"]
-description = "Build the opt-in HTTP measurement entrypoint for an iOS Simulator"
-dir = "{{config_root}}"
-run = "fnox exec --profile dev,measurement --if-missing error -- flutter build ios --simulator --debug --flavor dev --target lib/measurement_main.dart --dart-define=ENABLE_HTTP_MEASUREMENT=true"
-
 [tasks."test:design-system"]
 description = "Run design system tests"
 dir = "{{config_root}}/packages/design_system"
@@ -157,34 +147,6 @@ description = "Run the Flutter integration smoke flow on a supported mobile devi
 dir = "{{config_root}}"
 raw_args = true
 run = "flutter test integration_test/app_smoke_test.dart"
-
-[tasks."profile:http"]
-description = "Profile the opt-in HTTP measurement entrypoint with a non-production fixture"
-dir = "{{config_root}}"
-raw_args = true
-env = { HTTP_PROFILE_BUILD_MODE = "profile", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true"
-
-[tasks."measure:http:debug"]
-description = "Measure HTTP processing in debug mode when profile is unavailable; never use as a release-performance baseline"
-dir = "{{config_root}}"
-raw_args = true
-env = { HTTP_PROFILE_BUILD_MODE = "debug", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true"
-
-[tasks."profile:http:heavy"]
-description = "Profile the explicit 100,000-record HTTP scenario; not part of the routine matrix"
-dir = "{{config_root}}"
-raw_args = true
-env = { HTTP_PROFILE_BUILD_MODE = "profile", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --profile --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
-
-[tasks."measure:http:heavy:debug"]
-description = "Diagnose the explicit 100,000-record HTTP scenario in debug mode; never use as a release baseline"
-dir = "{{config_root}}"
-raw_args = true
-env = { HTTP_PROFILE_BUILD_MODE = "debug", HTTP_PROFILE_FLAVOR = "dev-measurement-fixture" }
-run = "dart run tools/dart/profile_http_task.dart -- --driver=test_driver/http_performance_profile.dart --target=integration_test/http_performance_profile_test.dart --debug --flavor=dev --dart-define=ENABLE_HTTP_MEASUREMENT=true --dart-define=HTTP_PROFILE_PAYLOADS=heavy --dart-define=HTTP_PROFILE_GZIP=false --dart-define=HTTP_PROFILE_DELAYS_MS=0 --dart-define=HTTP_PROFILE_THRESHOLDS=-1,51200 --dart-define=HTTP_PROFILE_ITERATIONS=1 --dart-define=HTTP_PROFILE_WARMUP_ITERATIONS=0"
 
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"
@@ -259,11 +221,6 @@ run = "go run ."
 description = "Run mock API tests and verify generated server code compiles"
 dir = "{{config_root}}/tools/mock_api"
 run = "go test ./..."
-
-[tasks."test:mock-api-client"]
-description = "Run the generated Dart client against the strict Go mock API"
-dir = "{{config_root}}"
-run = "dart run tools/dart/run_mock_api_client_integration.dart"
 
 [tasks."tools:checks"]
 description = "Type-check, test, lint, and format-check the Bun TypeScript tooling project"

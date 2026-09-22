@@ -21,7 +21,7 @@ mixin _$InventoryRecognitionCheckingPermission {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionCheckingPermission);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionCheckingPermission);
 }
 
 
@@ -30,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'InventoryRecognitionCheckingPermission()';
+    return 'InventoryRecognitionCheckingPermission()';
 }
 
 
@@ -186,7 +186,7 @@ class _InventoryRecognitionCheckingPermission extends InventoryRecognitionChecki
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionCheckingPermission);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionCheckingPermission);
 }
 
 
@@ -195,7 +195,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'InventoryRecognitionCheckingPermission()';
+    return 'InventoryRecognitionCheckingPermission()';
 }
 
 
@@ -218,16 +218,21 @@ $InventoryRecognitionPermissionDeniedStateCopyWith<InventoryRecognitionPermissio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionPermissionDeniedState&&(identical(other.permissionState, permissionState) || other.permissionState == permissionState)&&(identical(other.settingsIntent, settingsIntent) || other.settingsIntent == settingsIntent));
+  final _this = this as InventoryRecognitionPermissionDeniedState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionPermissionDeniedState&&(identical(other.permissionState, _this.permissionState) || other.permissionState == _this.permissionState)&&(identical(other.settingsIntent, _this.settingsIntent) || other.settingsIntent == _this.settingsIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,permissionState,settingsIntent);
+int get hashCode {
+  final _this = this as InventoryRecognitionPermissionDeniedState;
+  return Object.hash(runtimeType,_this.permissionState,_this.settingsIntent);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionPermissionDeniedState(permissionState: $permissionState, settingsIntent: $settingsIntent)';
+  final _this = this as InventoryRecognitionPermissionDeniedState;
+  return 'InventoryRecognitionPermissionDeniedState(permissionState: ${_this.permissionState}, settingsIntent: ${_this.settingsIntent})';
 }
 
 
@@ -416,16 +421,18 @@ _$InventoryRecognitionPermissionDeniedStateCopyWith<_InventoryRecognitionPermiss
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionPermissionDeniedState&&(identical(other.permissionState, permissionState) || other.permissionState == permissionState)&&(identical(other.settingsIntent, settingsIntent) || other.settingsIntent == settingsIntent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionPermissionDeniedState&&(identical(other.permissionState, permissionState) || other.permissionState == permissionState)&&(identical(other.settingsIntent, settingsIntent) || other.settingsIntent == settingsIntent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,permissionState,settingsIntent);
+int get hashCode {
+    return Object.hash(runtimeType,permissionState,settingsIntent);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionPermissionDeniedState(permissionState: $permissionState, settingsIntent: $settingsIntent)';
+    return 'InventoryRecognitionPermissionDeniedState(permissionState: $permissionState, settingsIntent: $settingsIntent)';
 }
 
 
@@ -473,7 +480,7 @@ mixin _$InventoryRecognitionRunning {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionRunning);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionRunning);
 }
 
 
@@ -482,7 +489,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'InventoryRecognitionRunning()';
+    return 'InventoryRecognitionRunning()';
 }
 
 
@@ -638,7 +645,7 @@ class _InventoryRecognitionRunning extends InventoryRecognitionRunning {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionRunning);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionRunning);
 }
 
 
@@ -647,7 +654,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'InventoryRecognitionRunning()';
+    return 'InventoryRecognitionRunning()';
 }
 
 
@@ -670,16 +677,21 @@ $InventoryRecognitionAcceptedStateCopyWith<InventoryRecognitionAcceptedState> ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionAcceptedState&&(identical(other.scanResult, scanResult) || other.scanResult == scanResult));
+  final _this = this as InventoryRecognitionAcceptedState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionAcceptedState&&(identical(other.scanResult, _this.scanResult) || other.scanResult == _this.scanResult));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,scanResult);
+int get hashCode {
+  final _this = this as InventoryRecognitionAcceptedState;
+  return Object.hash(runtimeType,_this.scanResult);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionAcceptedState(scanResult: $scanResult)';
+  final _this = this as InventoryRecognitionAcceptedState;
+  return 'InventoryRecognitionAcceptedState(scanResult: ${_this.scanResult})';
 }
 
 
@@ -875,16 +887,18 @@ _$InventoryRecognitionAcceptedStateCopyWith<_InventoryRecognitionAcceptedState> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionAcceptedState&&(identical(other.scanResult, scanResult) || other.scanResult == scanResult));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionAcceptedState&&(identical(other.scanResult, scanResult) || other.scanResult == scanResult));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,scanResult);
+int get hashCode {
+    return Object.hash(runtimeType,scanResult);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionAcceptedState(scanResult: $scanResult)';
+    return 'InventoryRecognitionAcceptedState(scanResult: $scanResult)';
 }
 
 
@@ -945,16 +959,21 @@ $InventoryRecognitionRejectedStateCopyWith<InventoryRecognitionRejectedState> ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionRejectedState&&(identical(other.adapterReason, adapterReason) || other.adapterReason == adapterReason)&&(identical(other.inventoryResult, inventoryResult) || other.inventoryResult == inventoryResult));
+  final _this = this as InventoryRecognitionRejectedState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionRejectedState&&(identical(other.adapterReason, _this.adapterReason) || other.adapterReason == _this.adapterReason)&&(identical(other.inventoryResult, _this.inventoryResult) || other.inventoryResult == _this.inventoryResult));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,adapterReason,inventoryResult);
+int get hashCode {
+  final _this = this as InventoryRecognitionRejectedState;
+  return Object.hash(runtimeType,_this.adapterReason,_this.inventoryResult);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionRejectedState(adapterReason: $adapterReason, inventoryResult: $inventoryResult)';
+  final _this = this as InventoryRecognitionRejectedState;
+  return 'InventoryRecognitionRejectedState(adapterReason: ${_this.adapterReason}, inventoryResult: ${_this.inventoryResult})';
 }
 
 
@@ -1143,16 +1162,18 @@ _$InventoryRecognitionRejectedStateCopyWith<_InventoryRecognitionRejectedState> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionRejectedState&&(identical(other.adapterReason, adapterReason) || other.adapterReason == adapterReason)&&(identical(other.inventoryResult, inventoryResult) || other.inventoryResult == inventoryResult));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionRejectedState&&(identical(other.adapterReason, adapterReason) || other.adapterReason == adapterReason)&&(identical(other.inventoryResult, inventoryResult) || other.inventoryResult == inventoryResult));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,adapterReason,inventoryResult);
+int get hashCode {
+    return Object.hash(runtimeType,adapterReason,inventoryResult);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionRejectedState(adapterReason: $adapterReason, inventoryResult: $inventoryResult)';
+    return 'InventoryRecognitionRejectedState(adapterReason: $adapterReason, inventoryResult: $inventoryResult)';
 }
 
 
@@ -1205,16 +1226,21 @@ $InventoryRecognitionFailureStateCopyWith<InventoryRecognitionFailureState> get 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionFailureState&&(identical(other.failure, failure) || other.failure == failure));
+  final _this = this as InventoryRecognitionFailureState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryRecognitionFailureState&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,failure);
+int get hashCode {
+  final _this = this as InventoryRecognitionFailureState;
+  return Object.hash(runtimeType,_this.failure);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionFailureState(failure: $failure)';
+  final _this = this as InventoryRecognitionFailureState;
+  return 'InventoryRecognitionFailureState(failure: ${_this.failure})';
 }
 
 
@@ -1401,16 +1427,18 @@ _$InventoryRecognitionFailureStateCopyWith<_InventoryRecognitionFailureState> ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionFailureState&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryRecognitionFailureState&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,failure);
+int get hashCode {
+    return Object.hash(runtimeType,failure);
+}
 
 @override
 String toString() {
-  return 'InventoryRecognitionFailureState(failure: $failure)';
+    return 'InventoryRecognitionFailureState(failure: $failure)';
 }
 
 

@@ -26,16 +26,21 @@ $AuthenticatedUserCopyWith<AuthenticatedUser> get copyWith => _$AuthenticatedUse
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticatedUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+  final _this = this as AuthenticatedUser;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticatedUser&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,displayName);
+int get hashCode {
+  final _this = this as AuthenticatedUser;
+  return Object.hash(runtimeType,_this.userId,_this.displayName);
+}
 
 @override
 String toString() {
-  return 'AuthenticatedUser(userId: $userId, displayName: $displayName)';
+  final _this = this as AuthenticatedUser;
+  return 'AuthenticatedUser(userId: ${_this.userId}, displayName: ${_this.displayName})';
 }
 
 
@@ -224,16 +229,18 @@ _$AuthenticatedUserCopyWith<_AuthenticatedUser> get copyWith => __$Authenticated
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticatedUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticatedUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,displayName);
+int get hashCode {
+    return Object.hash(runtimeType,userId,displayName);
+}
 
 @override
 String toString() {
-  return 'AuthenticatedUser(userId: $userId, displayName: $displayName)';
+    return 'AuthenticatedUser(userId: $userId, displayName: $displayName)';
 }
 
 
@@ -281,7 +288,7 @@ mixin _$AuthenticationSignedOut {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationSignedOut);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationSignedOut);
 }
 
 
@@ -290,7 +297,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthenticationSignedOut()';
+    return 'AuthenticationSignedOut()';
 }
 
 
@@ -446,7 +453,7 @@ class _AuthenticationSignedOut extends AuthenticationSignedOut {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationSignedOut);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationSignedOut);
 }
 
 
@@ -455,7 +462,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthenticationSignedOut()';
+    return 'AuthenticationSignedOut()';
 }
 
 
@@ -478,16 +485,21 @@ $AuthenticationSignedInCopyWith<AuthenticationSignedIn> get copyWith => _$Authen
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationSignedIn&&(identical(other.user, user) || other.user == user));
+  final _this = this as AuthenticationSignedIn;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationSignedIn&&(identical(other.user, _this.user) || other.user == _this.user));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode {
+  final _this = this as AuthenticationSignedIn;
+  return Object.hash(runtimeType,_this.user);
+}
 
 @override
 String toString() {
-  return 'AuthenticationSignedIn(user: $user)';
+  final _this = this as AuthenticationSignedIn;
+  return 'AuthenticationSignedIn(user: ${_this.user})';
 }
 
 
@@ -683,16 +695,18 @@ _$AuthenticationSignedInCopyWith<_AuthenticationSignedIn> get copyWith => __$Aut
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationSignedIn&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationSignedIn&&(identical(other.user, user) || other.user == user));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode {
+    return Object.hash(runtimeType,user);
+}
 
 @override
 String toString() {
-  return 'AuthenticationSignedIn(user: $user)';
+    return 'AuthenticationSignedIn(user: $user)';
 }
 
 
@@ -748,7 +762,7 @@ mixin _$AuthenticationExpired {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationExpired);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthenticationExpired);
 }
 
 
@@ -757,7 +771,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthenticationExpired()';
+    return 'AuthenticationExpired()';
 }
 
 
@@ -913,7 +927,7 @@ class _AuthenticationExpired extends AuthenticationExpired {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationExpired);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthenticationExpired);
 }
 
 
@@ -922,7 +936,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthenticationExpired()';
+    return 'AuthenticationExpired()';
 }
 
 

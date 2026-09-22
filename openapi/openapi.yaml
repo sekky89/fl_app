@@ -152,8 +152,7 @@ paths:
       operationId: executeWorkflowAction
       summary: Execute a registered action for Step 2 items
       description: |
-        The same request contract is used for immediate online execution and outbox
-        replay. The Idempotency-Key must remain unchanged across retries.
+        The request is executed online. The Idempotency-Key must remain unchanged across retries.
       parameters:
         - $ref: '#/components/parameters/WorkflowId'
         - $ref: '#/components/parameters/ActionId'
@@ -295,7 +294,7 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      description: Stable UUID retained by the outbox and reused for every retry
+      description: Stable UUID reused for every retry of the same operation
       schema:
         type: string
         format: uuid

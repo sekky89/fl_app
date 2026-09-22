@@ -3,12 +3,11 @@ import 'dart:async';
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/api/api_runtime.dart';
-import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
+import 'package:fl_app/data/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:fl_app/domain/outbox/outbox_sender.dart';
 
-/// Generated-client adapter shared by foreground submission and outbox replay.
+/// Generated-client adapter for foreground inventory submission.
 final class ApiInventorySubmissionService implements InventoryRemoteSubmissionService {
   factory ApiInventorySubmissionService({
     required WorkflowsClient api,
@@ -70,7 +69,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   @override
   Future<InventorySubmissionReceipt> submit(
     InventorySubmissionCommand command, {
-    OutboxSendCancellation? cancellation,
+    InventorySubmissionCancellation? cancellation,
   }) async {
     final parent = cancellation == null
         ? null
@@ -122,7 +121,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
           }
         }
         throw const InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.permanentFailure,
+          disposition: InventorySubmissionDisposition.permanentFailure,
           failureKind: InventorySubmissionFailureKind.incompatibleContract,
           code: 'response.accepted_invalid',
         );
@@ -130,7 +129,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       throw _normalizeTransport(_asDeadlineTimeout(error, operationCancellation));
     } on Object {
       throw const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.incompatibleContract,
         code: 'request.serialization_failed',
       );
@@ -158,7 +157,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       final operation = response.data;
       if (operation.operationId != accepted.operationId || operation.clientOperationId != command.request.operationId) {
         throw const InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.permanentFailure,
+          disposition: InventorySubmissionDisposition.permanentFailure,
           failureKind: InventorySubmissionFailureKind.incompatibleContract,
           code: 'response.operation_invalid',
         );
@@ -167,7 +166,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         final receipt = _receiptFromResult(operation.result, command);
         if (receipt.submissionId != accepted.operationId) {
           throw const InventoryRemoteSubmissionException(
-            outcome: OutboxSendOutcome.permanentFailure,
+            disposition: InventorySubmissionDisposition.permanentFailure,
             failureKind: InventorySubmissionFailureKind.incompatibleContract,
             code: 'response.operation_invalid',
           );
@@ -177,7 +176,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       if (operation.state == OperationStatusState.failed) {
         final error = operation.error;
         throw InventoryRemoteSubmissionException(
-          outcome: error?.retryable == true ? OutboxSendOutcome.transientFailure : OutboxSendOutcome.permanentFailure,
+          disposition: error?.retryable == true ? InventorySubmissionDisposition.transientFailure : InventorySubmissionDisposition.permanentFailure,
           failureKind: error?.retryable == true
               ? InventorySubmissionFailureKind.serviceUnavailable
               : InventorySubmissionFailureKind.invalidRequest,
@@ -186,7 +185,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       }
     }
     throw const InventoryRemoteSubmissionException(
-      outcome: OutboxSendOutcome.transientFailure,
+      disposition: InventorySubmissionDisposition.transientFailure,
       failureKind: InventorySubmissionFailureKind.timeout,
       code: 'operation.poll_timeout',
     );
@@ -195,7 +194,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
   InventorySubmissionReceipt _receiptFromResult(ActionExecutionResult? result, InventorySubmissionCommand command) {
     if (result == null || result.clientOperationId != command.request.operationId) {
       throw const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.incompatibleContract,
         code: 'response.invalid',
       );
@@ -208,7 +207,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         actualIds.length != result.itemResults.length ||
         !actualIds.containsAll(expectedIds)) {
       throw const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.incompatibleContract,
         code: 'response.items_invalid',
       );
@@ -217,7 +216,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     final failedItem = result.itemResults.where((item) => item.state == ActionItemResultState.failed).firstOrNull;
     if (result.state != ActionExecutionResultState.completed || failedItem != null) {
       throw InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.invalidRequest,
         code:
             failedItem?.errorCode ??
@@ -256,28 +255,28 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
 
     return switch (error.kind) {
       ApiTransportFailureKind.cancelled => const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.cancelled,
         code: 'request.cancelled',
       ),
       ApiTransportFailureKind.timeout => const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.transientFailure,
+        disposition: InventorySubmissionDisposition.transientFailure,
         failureKind: InventorySubmissionFailureKind.timeout,
         code: 'network.timeout',
       ),
       ApiTransportFailureKind.connection => const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.transientFailure,
+        disposition: InventorySubmissionDisposition.transientFailure,
         failureKind: InventorySubmissionFailureKind.connection,
         code: 'network.connection',
       ),
       ApiTransportFailureKind.badCertificate => const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.connection,
         code: 'network.bad_certificate',
       ),
       ApiTransportFailureKind.httpResponse ||
       ApiTransportFailureKind.unknown => const InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.incompatibleContract,
         code: 'response.unreadable',
       ),
@@ -288,7 +287,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     if (status == 422) {
       final validation = _deserializeValidation(body);
       return InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.invalidRequest,
         code: validation?.code ?? 'validation.failed',
         fieldErrors: _fieldErrors(validation),
@@ -299,47 +298,47 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
     final code = error?.code ?? 'http.$status';
     return switch (status) {
       400 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.invalidRequest,
         code: code,
       ),
       401 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.unauthorized,
         code: code,
       ),
       403 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.forbidden,
         code: code,
       ),
       404 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.permanentFailure,
+        disposition: InventorySubmissionDisposition.permanentFailure,
         failureKind: InventorySubmissionFailureKind.invalidRequest,
         code: code,
       ),
       409 => InventoryRemoteSubmissionException(
-        outcome: code == 'pessimistic_lock.conflict' ? OutboxSendOutcome.lockConflict : OutboxSendOutcome.dataConflict,
+        disposition: code == 'pessimistic_lock.conflict' ? InventorySubmissionDisposition.lockConflict : InventorySubmissionDisposition.dataConflict,
         failureKind: InventorySubmissionFailureKind.conflict,
         code: code,
       ),
       408 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.transientFailure,
+        disposition: InventorySubmissionDisposition.transientFailure,
         failureKind: InventorySubmissionFailureKind.timeout,
         code: code,
       ),
       429 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.transientFailure,
+        disposition: InventorySubmissionDisposition.transientFailure,
         failureKind: InventorySubmissionFailureKind.rateLimited,
         code: code,
       ),
       500 || 502 || 503 || 504 => InventoryRemoteSubmissionException(
-        outcome: OutboxSendOutcome.transientFailure,
+        disposition: InventorySubmissionDisposition.transientFailure,
         failureKind: InventorySubmissionFailureKind.serviceUnavailable,
         code: code,
       ),
       _ => InventoryRemoteSubmissionException(
-        outcome: status >= 500 ? OutboxSendOutcome.transientFailure : OutboxSendOutcome.permanentFailure,
+        disposition: status >= 500 ? InventorySubmissionDisposition.transientFailure : InventorySubmissionDisposition.permanentFailure,
         failureKind: status >= 500
             ? InventorySubmissionFailureKind.serviceUnavailable
             : InventorySubmissionFailureKind.incompatibleContract,

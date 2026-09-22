@@ -41,11 +41,7 @@ void main() {
 
     recorder.recordFatal(AppLogEvent.flutterFrameworkUnhandled, error, stack);
     recorder.recordFatal(AppLogEvent.flutterFrameworkUnhandled, error, stack);
-    recorder.recordNonFatal(
-      AppLogEvent.responseDecodeFailed,
-      StateError('another sensitive payload'),
-      stack,
-    );
+    recorder.recordNonFatal(AppLogEvent.responseDecodeFailed, StateError('another sensitive payload'), stack);
     await Future<void>.delayed(Duration.zero);
 
     expect(sink.records, hasLength(2));
@@ -61,26 +57,16 @@ void main() {
     );
 
     expect(
-      () => recorder.recordNonFatal(
-        AppLogEvent.outboxSenderFailed,
-        StateError('payload'),
-        StackTrace.current,
-      ),
+      () => recorder.recordNonFatal(AppLogEvent.performanceTraceRecorded, StateError('payload'), StackTrace.current),
       returnsNormally,
     );
   });
 
   test('sink delivery failure cannot fail the owning operation', () async {
-    final recorder = await ReleaseTelemetryRecorder.initialize(
-      initializeSink: () async => _ThrowingSink(),
-    );
+    final recorder = await ReleaseTelemetryRecorder.initialize(initializeSink: () async => _ThrowingSink());
 
     expect(
-      () => recorder.recordNonFatal(
-        AppLogEvent.authenticationAdapterFailed,
-        StateError('token'),
-        StackTrace.current,
-      ),
+      () => recorder.recordNonFatal(AppLogEvent.authenticationAdapterFailed, StateError('token'), StackTrace.current),
       returnsNormally,
     );
     await Future<void>.delayed(Duration.zero);

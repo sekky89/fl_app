@@ -21,9 +21,3 @@ AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
-
-# Non-production overlay used only by repeatable device performance fixtures.
-[profiles.measurement.secrets]
-AUTH0_DOMAIN = { description = "Fixture Auth0 domain", provider = "local", default = "measurement.invalid" }
-AUTH0_CLIENT_ID = { description = "Fixture Auth0 client ID", provider = "local", default = "measurement-client" }
-API_BASE_URL = { description = "Fixture API base URL", provider = "local", default = "http://127.0.0.1:18082" }

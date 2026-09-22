@@ -29,16 +29,21 @@ $DisplayValueCopyWith<DisplayValue> get copyWith => _$DisplayValueCopyWithImpl<D
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DisplayValue&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.label, label) || other.label == label)&&(identical(other.value, value) || other.value == value));
+  final _this = this as DisplayValue;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DisplayValue&&(identical(other.fieldId, _this.fieldId) || other.fieldId == _this.fieldId)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,label,value);
+int get hashCode {
+  final _this = this as DisplayValue;
+  return Object.hash(runtimeType,_this.fieldId,_this.label,_this.value);
+}
 
 @override
 String toString() {
-  return 'DisplayValue(fieldId: $fieldId, label: $label, value: $value)';
+  final _this = this as DisplayValue;
+  return 'DisplayValue(fieldId: ${_this.fieldId}, label: ${_this.label}, value: ${_this.value})';
 }
 
 
@@ -241,16 +246,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DisplayValue&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.label, label) || other.label == label)&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DisplayValue&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.label, label) || other.label == label)&&(identical(other.value, value) || other.value == value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,label,value);
+int get hashCode {
+    return Object.hash(runtimeType,fieldId,label,value);
+}
 
 @override
 String toString() {
-  return 'DisplayValue(fieldId: $fieldId, label: $label, value: $value)';
+    return 'DisplayValue(fieldId: $fieldId, label: $label, value: $value)';
 }
 
 

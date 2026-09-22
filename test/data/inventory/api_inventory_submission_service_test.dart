@@ -3,11 +3,9 @@ import 'dart:convert';
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_app/data/inventory/api_inventory_submission_service.dart';
-import 'package:fl_app/data/inventory/inventory_submission_command_codec.dart';
-import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
+import 'package:fl_app/data/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:fl_app/domain/outbox/outbox_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -37,28 +35,6 @@ void main() {
     expect(body, isNot(contains('inputs')));
   });
 
-  test('outbox replay uses the identical transport contract and idempotency key', () async {
-    late RequestOptions captured;
-    final service = _service((options, handler) {
-      captured = options;
-      _respond(handler, _response(options, 200, _successBody));
-    });
-    final sender = InventorySubmissionOutboxSender(remote: service, codec: const InventorySubmissionCommandCodec());
-
-    final result = await sender.send(const InventorySubmissionCommandCodec().encode(_command()));
-    final target = (_wireBody(captured)['targets']! as List<Object?>).single;
-
-    expect(result.outcome, OutboxSendOutcome.success);
-    expect(captured.headers['Idempotency-Key'], _idempotencyKey);
-    expect(target, {
-      'itemId': 'product-1',
-      'expectedVersion': 'v7',
-      'inputs': [
-        {'fieldId': 'quantity', 'value': 3},
-      ],
-    });
-  });
-
   test('maps version and pessimistic lock conflicts separately', () async {
     final version = _service(_httpError(409, _errorBody('version.conflict', retryable: false)));
     final locked = _service(_httpError(409, _errorBody('pessimistic_lock.conflict', retryable: true)));
@@ -67,7 +43,7 @@ void main() {
       version.submit(_command()),
       throwsA(
         isA<InventoryRemoteSubmissionException>()
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.dataConflict)
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.dataConflict)
             .having((error) => error.failureKind, 'kind', InventorySubmissionFailureKind.conflict),
       ),
     );
@@ -75,7 +51,7 @@ void main() {
       locked.submit(_command()),
       throwsA(
         isA<InventoryRemoteSubmissionException>()
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.lockConflict)
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.lockConflict)
             .having((error) => error.code, 'code', 'pessimistic_lock.conflict'),
       ),
     );
@@ -112,11 +88,11 @@ void main() {
   });
 
   test('classifies authentication and retryable HTTP failures', () async {
-    final cases = <(int, InventorySubmissionFailureKind, OutboxSendOutcome)>[
-      (401, InventorySubmissionFailureKind.unauthorized, OutboxSendOutcome.permanentFailure),
-      (403, InventorySubmissionFailureKind.forbidden, OutboxSendOutcome.permanentFailure),
-      (429, InventorySubmissionFailureKind.rateLimited, OutboxSendOutcome.transientFailure),
-      (503, InventorySubmissionFailureKind.serviceUnavailable, OutboxSendOutcome.transientFailure),
+    final cases = <(int, InventorySubmissionFailureKind, InventorySubmissionDisposition)>[
+      (401, InventorySubmissionFailureKind.unauthorized, InventorySubmissionDisposition.permanentFailure),
+      (403, InventorySubmissionFailureKind.forbidden, InventorySubmissionDisposition.permanentFailure),
+      (429, InventorySubmissionFailureKind.rateLimited, InventorySubmissionDisposition.transientFailure),
+      (503, InventorySubmissionFailureKind.serviceUnavailable, InventorySubmissionDisposition.transientFailure),
     ];
 
     for (final (status, kind, outcome) in cases) {
@@ -126,17 +102,29 @@ void main() {
         throwsA(
           isA<InventoryRemoteSubmissionException>()
               .having((error) => error.failureKind, 'kind', kind)
-              .having((error) => error.outcome, 'outcome', outcome),
+              .having((error) => error.disposition, 'outcome', outcome),
         ),
       );
     }
   });
 
   test('classifies timeout, connection, and cancellation independently', () async {
-    final cases = <(DioExceptionType, InventorySubmissionFailureKind, OutboxSendOutcome)>[
-      (DioExceptionType.receiveTimeout, InventorySubmissionFailureKind.timeout, OutboxSendOutcome.transientFailure),
-      (DioExceptionType.connectionError, InventorySubmissionFailureKind.connection, OutboxSendOutcome.transientFailure),
-      (DioExceptionType.cancel, InventorySubmissionFailureKind.cancelled, OutboxSendOutcome.permanentFailure),
+    final cases = <(DioExceptionType, InventorySubmissionFailureKind, InventorySubmissionDisposition)>[
+      (
+        DioExceptionType.receiveTimeout,
+        InventorySubmissionFailureKind.timeout,
+        InventorySubmissionDisposition.transientFailure,
+      ),
+      (
+        DioExceptionType.connectionError,
+        InventorySubmissionFailureKind.connection,
+        InventorySubmissionDisposition.transientFailure,
+      ),
+      (
+        DioExceptionType.cancel,
+        InventorySubmissionFailureKind.cancelled,
+        InventorySubmissionDisposition.permanentFailure,
+      ),
     ];
 
     for (final (type, kind, outcome) in cases) {
@@ -148,7 +136,7 @@ void main() {
         throwsA(
           isA<InventoryRemoteSubmissionException>()
               .having((error) => error.failureKind, 'kind', kind)
-              .having((error) => error.outcome, 'outcome', outcome),
+              .having((error) => error.disposition, 'outcome', outcome),
         ),
       );
     }
@@ -162,7 +150,7 @@ void main() {
       throwsA(
         isA<InventoryRemoteSubmissionException>()
             .having((error) => error.failureKind, 'kind', InventorySubmissionFailureKind.timeout)
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.transientFailure),
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.transientFailure),
       ),
     );
   });
@@ -240,7 +228,7 @@ void main() {
       service.submit(_command()),
       throwsA(
         isA<InventoryRemoteSubmissionException>()
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.transientFailure)
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.transientFailure)
             .having((error) => error.code, 'code', 'operation.poll_timeout'),
       ),
     );
@@ -313,7 +301,7 @@ void main() {
       service.submit(_command()),
       throwsA(
         isA<InventoryRemoteSubmissionException>()
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.permanentFailure)
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.permanentFailure)
             .having((error) => error.code, 'code', 'inventory.rejected'),
       ),
     );
@@ -337,7 +325,7 @@ void main() {
       service.submit(_command()),
       throwsA(
         isA<InventoryRemoteSubmissionException>()
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.permanentFailure)
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.permanentFailure)
             .having((error) => error.code, 'code', 'inventory.rejected'),
       ),
     );
@@ -360,7 +348,7 @@ void main() {
       service.submit(_command()),
       throwsA(
         isA<InventoryRemoteSubmissionException>()
-            .having((error) => error.outcome, 'outcome', OutboxSendOutcome.permanentFailure)
+            .having((error) => error.disposition, 'outcome', InventorySubmissionDisposition.permanentFailure)
             .having((error) => error.code, 'code', 'inventory.rejected'),
       ),
     );
@@ -460,7 +448,6 @@ InventorySubmissionCommand _command() => InventorySubmissionCommand(
   configurationVersion: 'config-1',
   actionContractVersion: 'inventory-v1',
   idempotencyKey: _idempotencyKey,
-  retryPolicyId: 'standard',
   createdAt: DateTime.utc(2026, 7, 20),
 );
 

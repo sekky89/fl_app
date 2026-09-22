@@ -26,16 +26,21 @@ $TabbedListSearchPageStateCopyWith<TabbedListSearchPageState> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TabbedListSearchPageState&&(identical(other.selectedTab, selectedTab) || other.selectedTab == selectedTab)&&(identical(other.selectedFilter, selectedFilter) || other.selectedFilter == selectedFilter)&&(identical(other.query, query) || other.query == query)&&(identical(other.appliedFilter, appliedFilter) || other.appliedFilter == appliedFilter)&&(identical(other.appliedQuery, appliedQuery) || other.appliedQuery == appliedQuery));
+  final _this = this as TabbedListSearchPageState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TabbedListSearchPageState&&(identical(other.selectedTab, _this.selectedTab) || other.selectedTab == _this.selectedTab)&&(identical(other.selectedFilter, _this.selectedFilter) || other.selectedFilter == _this.selectedFilter)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.appliedFilter, _this.appliedFilter) || other.appliedFilter == _this.appliedFilter)&&(identical(other.appliedQuery, _this.appliedQuery) || other.appliedQuery == _this.appliedQuery));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,selectedTab,selectedFilter,query,appliedFilter,appliedQuery);
+int get hashCode {
+  final _this = this as TabbedListSearchPageState;
+  return Object.hash(runtimeType,_this.selectedTab,_this.selectedFilter,_this.query,_this.appliedFilter,_this.appliedQuery);
+}
 
 @override
 String toString() {
-  return 'TabbedListSearchPageState(selectedTab: $selectedTab, selectedFilter: $selectedFilter, query: $query, appliedFilter: $appliedFilter, appliedQuery: $appliedQuery)';
+  final _this = this as TabbedListSearchPageState;
+  return 'TabbedListSearchPageState(selectedTab: ${_this.selectedTab}, selectedFilter: ${_this.selectedFilter}, query: ${_this.query}, appliedFilter: ${_this.appliedFilter}, appliedQuery: ${_this.appliedQuery})';
 }
 
 
@@ -230,16 +235,18 @@ _$TabbedListSearchPageStateCopyWith<_TabbedListSearchPageState> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TabbedListSearchPageState&&(identical(other.selectedTab, selectedTab) || other.selectedTab == selectedTab)&&(identical(other.selectedFilter, selectedFilter) || other.selectedFilter == selectedFilter)&&(identical(other.query, query) || other.query == query)&&(identical(other.appliedFilter, appliedFilter) || other.appliedFilter == appliedFilter)&&(identical(other.appliedQuery, appliedQuery) || other.appliedQuery == appliedQuery));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TabbedListSearchPageState&&(identical(other.selectedTab, selectedTab) || other.selectedTab == selectedTab)&&(identical(other.selectedFilter, selectedFilter) || other.selectedFilter == selectedFilter)&&(identical(other.query, query) || other.query == query)&&(identical(other.appliedFilter, appliedFilter) || other.appliedFilter == appliedFilter)&&(identical(other.appliedQuery, appliedQuery) || other.appliedQuery == appliedQuery));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,selectedTab,selectedFilter,query,appliedFilter,appliedQuery);
+int get hashCode {
+    return Object.hash(runtimeType,selectedTab,selectedFilter,query,appliedFilter,appliedQuery);
+}
 
 @override
 String toString() {
-  return 'TabbedListSearchPageState(selectedTab: $selectedTab, selectedFilter: $selectedFilter, query: $query, appliedFilter: $appliedFilter, appliedQuery: $appliedQuery)';
+    return 'TabbedListSearchPageState(selectedTab: $selectedTab, selectedFilter: $selectedFilter, query: $query, appliedFilter: $appliedFilter, appliedQuery: $appliedQuery)';
 }
 
 

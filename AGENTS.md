@@ -35,8 +35,8 @@
 - Place a Widget at the narrowest ownership boundary. Promote it only when responsibility and reasons to change are shared, not merely because two screens look similar.
 - Keep navigation typed. ViewModels emit Navigation Intents; Views execute them. Business data travels through the declared scope, not route `extra`, arbitrary maps, or Navigator results.
 - Treat the loaded menu and route graph as one immutable Login-session snapshot. Validate it before showing Menu and do not introduce operation-time route mutation without changing the concept.
-- Choose retry policy per operation. Confirm idempotency before retrying updates, and keep online and outbox retry classification consistent.
-- Persist only the minimum update request needed by the outbox. Do not persist form state, scan results, raw images, or read caches without an explicit requirement change.
+- Choose retry policy per operation. Confirm idempotency before retrying updates, and keep the same operation ID and idempotency key for an explicit retry of the same logical update.
+- Do not persist update requests, form state, scan results, raw images, or read caches without an explicit requirement change.
 - Separate feature feedback from global blocking feedback. Repositories and services return typed errors and never display UI directly.
 - Keep Web as a mobile-development aid. Prefer interface-compatible stubs or no-op implementations over Web-only production infrastructure.
 - For native plugins and SDK changes, review lifecycle, minimum OS, SPM support, Privacy Manifest, permissions, binary or asset impact, release size, and required real-device tests.

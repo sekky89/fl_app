@@ -26,16 +26,21 @@ $SessionStateCopyWith<SessionState> get copyWith => _$SessionStateCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionState&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other.issues, issues));
+  final _this = this as SessionState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.configuration, _this.configuration) || other.configuration == _this.configuration)&&const DeepCollectionEquality().equals(other.issues, _this.issues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(issues));
+int get hashCode {
+  final _this = this as SessionState;
+  return Object.hash(runtimeType,_this.status,_this.sessionId,_this.configuration,const DeepCollectionEquality().hash(_this.issues));
+}
 
 @override
 String toString() {
-  return 'SessionState(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
+  final _this = this as SessionState;
+  return 'SessionState(status: ${_this.status}, sessionId: ${_this.sessionId}, configuration: ${_this.configuration}, issues: ${_this.issues})';
 }
 
 
@@ -264,16 +269,18 @@ $SessionSplashCopyWith<SessionSplash> get copyWith => _$SessionSplashCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionSplash&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other._issues, _issues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionSplash&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other.issues, _issues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(_issues));
+int get hashCode {
+    return Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(_issues));
+}
 
 @override
 String toString() {
-  return 'SessionState.splash(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
+    return 'SessionState.splash(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
 }
 
 
@@ -354,16 +361,18 @@ $SessionUnauthenticatedCopyWith<SessionUnauthenticated> get copyWith => _$Sessio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionUnauthenticated&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other._issues, _issues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionUnauthenticated&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other.issues, _issues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(_issues));
+int get hashCode {
+    return Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(_issues));
+}
 
 @override
 String toString() {
-  return 'SessionState.unauthenticated(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
+    return 'SessionState.unauthenticated(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
 }
 
 
@@ -444,16 +453,18 @@ $SessionLoadingCopyWith<SessionLoading> get copyWith => _$SessionLoadingCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionLoading&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other._issues, _issues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionLoading&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&const DeepCollectionEquality().equals(other.issues, _issues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(_issues));
+int get hashCode {
+    return Object.hash(runtimeType,status,sessionId,configuration,const DeepCollectionEquality().hash(_issues));
+}
 
 @override
 String toString() {
-  return 'SessionState.loading(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
+    return 'SessionState.loading(status: $status, sessionId: $sessionId, configuration: $configuration, issues: $issues)';
 }
 
 
@@ -534,16 +545,18 @@ $SessionReadyCopyWith<SessionReady> get copyWith => _$SessionReadyCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionReady&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._issues, _issues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionReady&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.issues, _issues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sessionId,configuration,status,const DeepCollectionEquality().hash(_issues));
+int get hashCode {
+    return Object.hash(runtimeType,sessionId,configuration,status,const DeepCollectionEquality().hash(_issues));
+}
 
 @override
 String toString() {
-  return 'SessionState.ready(sessionId: $sessionId, configuration: $configuration, status: $status, issues: $issues)';
+    return 'SessionState.ready(sessionId: $sessionId, configuration: $configuration, status: $status, issues: $issues)';
 }
 
 
@@ -621,16 +634,18 @@ $SessionConfigurationErrorCopyWith<SessionConfigurationError> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfigurationError&&const DeepCollectionEquality().equals(other._issues, _issues)&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionConfigurationError&&const DeepCollectionEquality().equals(other.issues, _issues)&&(identical(other.status, status) || other.status == status)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.configuration, configuration) || other.configuration == configuration));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_issues),status,sessionId,configuration);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_issues),status,sessionId,configuration);
+}
 
 @override
 String toString() {
-  return 'SessionState.configurationError(issues: $issues, status: $status, sessionId: $sessionId, configuration: $configuration)';
+    return 'SessionState.configurationError(issues: $issues, status: $status, sessionId: $sessionId, configuration: $configuration)';
 }
 
 

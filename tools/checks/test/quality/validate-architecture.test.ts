@@ -14,7 +14,6 @@ import {
   validateCodeGeneration,
   validateDesignSystemCatalog,
   validateImportBoundaries,
-  validateMeasurementBoundary,
   validateStructure,
   validateUiPrimitives,
   validateWorkspace,
@@ -171,8 +170,6 @@ test("application imports follow the declared layer dependency graph", () =>
       ["domain", "domain/graph_probe.dart"],
       ["l10n", "l10n/graph_probe.dart"],
       ["main.dart", "main.dart"],
-      ["measurement", "measurement/graph_probe.dart"],
-      ["measurement_main.dart", "measurement_main.dart"],
       ["routing", "routing/graph_probe.dart"],
       ["ui", "ui/core/graph_probe.dart"],
       ["usecase", "usecase/graph_probe.dart"],
@@ -201,24 +198,6 @@ test("application imports follow the declared layer dependency graph", () =>
     const actual = validateImportBoundaries(appLib);
     expect(actual).toHaveLength(expectedForbidden.length);
     expect(new Set(actual)).toEqual(new Set(expectedForbidden));
-  }));
-
-test("measurement graph remains opt-in and requires its composition dependencies", () =>
-  withRoot((root) => {
-    const appLib = createAppStructure(root);
-    write(appLib, "app/app.dart", "import 'package:fl_app/measurement/http_performance_profile.dart';\n");
-    write(appLib, "measurement_main.dart", "void main() {}\n");
-
-    const errors = validateMeasurementBoundary(appLib);
-    expect(errors).toHaveLength(4);
-    expect(errors).toEqual(
-      expect.arrayContaining([
-        expect.stringContaining("ENABLE_HTTP_MEASUREMENT"),
-        expect.stringContaining("ApiPerformanceProbe("),
-        expect.stringContaining("FlutterHttpRuntimePerformanceMonitor()"),
-        expect.stringContaining("must not root the opt-in measurement graph"),
-      ]),
-    );
   }));
 
 test("workspace validator accepts declared packages without owned tests or generation", () =>

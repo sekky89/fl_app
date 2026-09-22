@@ -11,7 +11,7 @@ void main() {
     final logger = TalkerAppLogger(talker);
 
     logger.info(
-      AppLogEvent.outboxSendStarted,
+      AppLogEvent.performanceTraceRecorded,
       context: AppLogContext(
         operationId: const LogOperationId('operation-1'),
         flowId: const LogFlowId('flow-1'),
@@ -19,7 +19,7 @@ void main() {
       ),
     );
 
-    expect(talker.history.single.message, 'outbox.send.started operationId=operation-1 flowId=flow-1 attempt=2');
+    expect(talker.history.single.message, 'performance.trace.recorded operationId=operation-1 flowId=flow-1 attempt=2');
   });
 
   test('release AppLogger classifies caught errors as non-fatal', () async {

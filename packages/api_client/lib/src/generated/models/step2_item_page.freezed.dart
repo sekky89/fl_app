@@ -29,16 +29,21 @@ $Step2ItemPageCopyWith<Step2ItemPage> get copyWith => _$Step2ItemPageCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step2ItemPage&&(identical(other.step1Item, step1Item) || other.step1Item == step1Item)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor));
+  final _this = this as Step2ItemPage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Step2ItemPage&&(identical(other.step1Item, _this.step1Item) || other.step1Item == _this.step1Item)&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore)&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,step1Item,const DeepCollectionEquality().hash(items),hasMore,nextCursor);
+int get hashCode {
+  final _this = this as Step2ItemPage;
+  return Object.hash(runtimeType,_this.step1Item,const DeepCollectionEquality().hash(_this.items),_this.hasMore,_this.nextCursor);
+}
 
 @override
 String toString() {
-  return 'Step2ItemPage(step1Item: $step1Item, items: $items, hasMore: $hasMore, nextCursor: $nextCursor)';
+  final _this = this as Step2ItemPage;
+  return 'Step2ItemPage(step1Item: ${_this.step1Item}, items: ${_this.items}, hasMore: ${_this.hasMore}, nextCursor: ${_this.nextCursor})';
 }
 
 
@@ -249,16 +254,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step2ItemPage&&(identical(other.step1Item, step1Item) || other.step1Item == step1Item)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Step2ItemPage&&(identical(other.step1Item, step1Item) || other.step1Item == step1Item)&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,step1Item,const DeepCollectionEquality().hash(_items),hasMore,nextCursor);
+int get hashCode {
+    return Object.hash(runtimeType,step1Item,const DeepCollectionEquality().hash(_items),hasMore,nextCursor);
+}
 
 @override
 String toString() {
-  return 'Step2ItemPage(step1Item: $step1Item, items: $items, hasMore: $hasMore, nextCursor: $nextCursor)';
+    return 'Step2ItemPage(step1Item: $step1Item, items: $items, hasMore: $hasMore, nextCursor: $nextCursor)';
 }
 
 

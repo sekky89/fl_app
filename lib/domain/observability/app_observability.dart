@@ -5,27 +5,17 @@ enum AppLogEvent {
   startupStepCompleted('startup.step.completed'),
   startupStepFailed('startup.step.failed'),
   responseDecodeFailed('http.response.decode_failed'),
+  performanceTraceRecorded('performance.trace.recorded'),
   navigationPushed('navigation.route.pushed'),
   navigationPopped('navigation.route.popped'),
   navigationBackRejected('navigation.back.rejected'),
-  navigationDebugRouteRejected('navigation.debug_route.rejected'),
   navigationIntentRejected('navigation.intent.rejected'),
   navigationDuplicateScreenIgnored('navigation.push.ignored'),
-  apiPerformanceProbeStarted('api.performance_probe.started'),
-  apiPerformanceProbeCompleted('api.performance_probe.completed'),
-  apiPerformanceProbeFailed('api.performance_probe.failed'),
   authenticationRestoreStarted('auth.session.restore_started'),
   authenticationSignedIn('auth.session.signed_in'),
   authenticationSignedOut('auth.session.signed_out'),
   authenticationExpired('auth.session.expired'),
-  authenticationAdapterFailed('auth.native_adapter.failed'),
-  outboxEnqueueSucceeded('outbox.enqueue.succeeded'),
-  outboxEnqueueFailed('outbox.enqueue.failed'),
-  outboxSendStarted('outbox.send.started'),
-  outboxSendSucceeded('outbox.send.succeeded'),
-  outboxSendRetryScheduled('outbox.send.retry_scheduled'),
-  outboxSendPermanentlyFailed('outbox.send.permanently_failed'),
-  outboxSenderFailed('outbox.sender.failed');
+  authenticationAdapterFailed('auth.native_adapter.failed');
 
   const AppLogEvent(this.id);
   final String id;
@@ -70,8 +60,7 @@ enum AppPerformanceBoundary {
   scannerStart('scanner.start'),
   scannerStop('scanner.stop'),
   scannerFeedback('scanner.feedback'),
-  hapticPerform('haptic.perform'),
-  outboxSend('outbox.send');
+  hapticPerform('haptic.perform');
 
   const AppPerformanceBoundary(this.id);
   final String id;

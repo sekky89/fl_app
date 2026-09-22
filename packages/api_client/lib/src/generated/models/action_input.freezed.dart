@@ -30,16 +30,21 @@ $ActionInputCopyWith<ActionInput> get copyWith => _$ActionInputCopyWithImpl<Acti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionInput&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&const DeepCollectionEquality().equals(other.value, value));
+  final _this = this as ActionInput;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActionInput&&(identical(other.fieldId, _this.fieldId) || other.fieldId == _this.fieldId)&&const DeepCollectionEquality().equals(other.value, _this.value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,const DeepCollectionEquality().hash(value));
+int get hashCode {
+  final _this = this as ActionInput;
+  return Object.hash(runtimeType,_this.fieldId,const DeepCollectionEquality().hash(_this.value));
+}
 
 @override
 String toString() {
-  return 'ActionInput(fieldId: $fieldId, value: $value)';
+  final _this = this as ActionInput;
+  return 'ActionInput(fieldId: ${_this.fieldId}, value: ${_this.value})';
 }
 
 
@@ -232,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionInput&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&const DeepCollectionEquality().equals(other.value, value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActionInput&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&const DeepCollectionEquality().equals(other.value, value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,const DeepCollectionEquality().hash(value));
+int get hashCode {
+    return Object.hash(runtimeType,fieldId,const DeepCollectionEquality().hash(value));
+}
 
 @override
 String toString() {
-  return 'ActionInput(fieldId: $fieldId, value: $value)';
+    return 'ActionInput(fieldId: $fieldId, value: $value)';
 }
 
 

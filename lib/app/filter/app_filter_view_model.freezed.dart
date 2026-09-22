@@ -26,16 +26,21 @@ $AppFilterStateCopyWith<AppFilterState> get copyWith => _$AppFilterStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppFilterState&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other.selectedValues, selectedValues));
+  final _this = this as AppFilterState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppFilterState&&(identical(other.query, _this.query) || other.query == _this.query)&&const DeepCollectionEquality().equals(other.selectedValues, _this.selectedValues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(selectedValues));
+int get hashCode {
+  final _this = this as AppFilterState;
+  return Object.hash(runtimeType,_this.query,const DeepCollectionEquality().hash(_this.selectedValues));
+}
 
 @override
 String toString() {
-  return 'AppFilterState(query: $query, selectedValues: $selectedValues)';
+  final _this = this as AppFilterState;
+  return 'AppFilterState(query: ${_this.query}, selectedValues: ${_this.selectedValues})';
 }
 
 
@@ -230,16 +235,18 @@ _$AppFilterStateCopyWith<_AppFilterState> get copyWith => __$AppFilterStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppFilterState&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._selectedValues, _selectedValues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppFilterState&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other.selectedValues, _selectedValues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_selectedValues));
+int get hashCode {
+    return Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_selectedValues));
+}
 
 @override
 String toString() {
-  return 'AppFilterState(query: $query, selectedValues: $selectedValues)';
+    return 'AppFilterState(query: $query, selectedValues: $selectedValues)';
 }
 
 

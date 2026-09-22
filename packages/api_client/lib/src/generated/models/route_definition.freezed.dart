@@ -29,16 +29,21 @@ $RouteDefinitionCopyWith<RouteDefinition> get copyWith => _$RouteDefinitionCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteDefinition&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.path, path) || other.path == path)&&(identical(other.presentation, presentation) || other.presentation == presentation)&&(identical(other.scope, scope) || other.scope == scope)&&(identical(other.parentRouteId, parentRouteId) || other.parentRouteId == parentRouteId));
+  final _this = this as RouteDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteDefinition&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&(identical(other.screenId, _this.screenId) || other.screenId == _this.screenId)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.presentation, _this.presentation) || other.presentation == _this.presentation)&&(identical(other.scope, _this.scope) || other.scope == _this.scope)&&(identical(other.parentRouteId, _this.parentRouteId) || other.parentRouteId == _this.parentRouteId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,routeId,screenId,path,presentation,scope,parentRouteId);
+int get hashCode {
+  final _this = this as RouteDefinition;
+  return Object.hash(runtimeType,_this.routeId,_this.screenId,_this.path,_this.presentation,_this.scope,_this.parentRouteId);
+}
 
 @override
 String toString() {
-  return 'RouteDefinition(routeId: $routeId, screenId: $screenId, path: $path, presentation: $presentation, scope: $scope, parentRouteId: $parentRouteId)';
+  final _this = this as RouteDefinition;
+  return 'RouteDefinition(routeId: ${_this.routeId}, screenId: ${_this.screenId}, path: ${_this.path}, presentation: ${_this.presentation}, scope: ${_this.scope}, parentRouteId: ${_this.parentRouteId})';
 }
 
 
@@ -238,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteDefinition&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.path, path) || other.path == path)&&(identical(other.presentation, presentation) || other.presentation == presentation)&&(identical(other.scope, scope) || other.scope == scope)&&(identical(other.parentRouteId, parentRouteId) || other.parentRouteId == parentRouteId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteDefinition&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.path, path) || other.path == path)&&(identical(other.presentation, presentation) || other.presentation == presentation)&&(identical(other.scope, scope) || other.scope == scope)&&(identical(other.parentRouteId, parentRouteId) || other.parentRouteId == parentRouteId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,routeId,screenId,path,presentation,scope,parentRouteId);
+int get hashCode {
+    return Object.hash(runtimeType,routeId,screenId,path,presentation,scope,parentRouteId);
+}
 
 @override
 String toString() {
-  return 'RouteDefinition(routeId: $routeId, screenId: $screenId, path: $path, presentation: $presentation, scope: $scope, parentRouteId: $parentRouteId)';
+    return 'RouteDefinition(routeId: $routeId, screenId: $screenId, path: $path, presentation: $presentation, scope: $scope, parentRouteId: $parentRouteId)';
 }
 
 

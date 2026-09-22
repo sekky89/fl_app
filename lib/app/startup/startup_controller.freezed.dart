@@ -26,16 +26,21 @@ $StartupFailureCopyWith<StartupFailure> get copyWith => _$StartupFailureCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartupFailure&&(identical(other.step, step) || other.step == step)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.canSignOut, canSignOut) || other.canSignOut == canSignOut));
+  final _this = this as StartupFailure;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartupFailure&&(identical(other.step, _this.step) || other.step == _this.step)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.retryable, _this.retryable) || other.retryable == _this.retryable)&&(identical(other.canSignOut, _this.canSignOut) || other.canSignOut == _this.canSignOut));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,step,kind,retryable,canSignOut);
+int get hashCode {
+  final _this = this as StartupFailure;
+  return Object.hash(runtimeType,_this.step,_this.kind,_this.retryable,_this.canSignOut);
+}
 
 @override
 String toString() {
-  return 'StartupFailure(step: $step, kind: $kind, retryable: $retryable, canSignOut: $canSignOut)';
+  final _this = this as StartupFailure;
+  return 'StartupFailure(step: ${_this.step}, kind: ${_this.kind}, retryable: ${_this.retryable}, canSignOut: ${_this.canSignOut})';
 }
 
 
@@ -228,16 +233,18 @@ _$StartupFailureCopyWith<_StartupFailure> get copyWith => __$StartupFailureCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartupFailure&&(identical(other.step, step) || other.step == step)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.canSignOut, canSignOut) || other.canSignOut == canSignOut));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartupFailure&&(identical(other.step, step) || other.step == step)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.canSignOut, canSignOut) || other.canSignOut == canSignOut));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,step,kind,retryable,canSignOut);
+int get hashCode {
+    return Object.hash(runtimeType,step,kind,retryable,canSignOut);
+}
 
 @override
 String toString() {
-  return 'StartupFailure(step: $step, kind: $kind, retryable: $retryable, canSignOut: $canSignOut)';
+    return 'StartupFailure(step: $step, kind: $kind, retryable: $retryable, canSignOut: $canSignOut)';
 }
 
 
@@ -292,16 +299,21 @@ $StartupStateCopyWith<StartupState> get copyWith => _$StartupStateCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartupState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&const DeepCollectionEquality().equals(other.completedSteps, completedSteps)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&(identical(other.authentication, authentication) || other.authentication == authentication)&&(identical(other.failure, failure) || other.failure == failure));
+  final _this = this as StartupState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartupState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.activeStep, _this.activeStep) || other.activeStep == _this.activeStep)&&const DeepCollectionEquality().equals(other.completedSteps, _this.completedSteps)&&(identical(other.configuration, _this.configuration) || other.configuration == _this.configuration)&&(identical(other.authentication, _this.authentication) || other.authentication == _this.authentication)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,phase,activeStep,const DeepCollectionEquality().hash(completedSteps),configuration,authentication,failure);
+int get hashCode {
+  final _this = this as StartupState;
+  return Object.hash(runtimeType,_this.phase,_this.activeStep,const DeepCollectionEquality().hash(_this.completedSteps),_this.configuration,_this.authentication,_this.failure);
+}
 
 @override
 String toString() {
-  return 'StartupState(phase: $phase, activeStep: $activeStep, completedSteps: $completedSteps, configuration: $configuration, authentication: $authentication, failure: $failure)';
+  final _this = this as StartupState;
+  return 'StartupState(phase: ${_this.phase}, activeStep: ${_this.activeStep}, completedSteps: ${_this.completedSteps}, configuration: ${_this.configuration}, authentication: ${_this.authentication}, failure: ${_this.failure})';
 }
 
 
@@ -516,16 +528,18 @@ _$StartupStateCopyWith<_StartupState> get copyWith => __$StartupStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartupState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&const DeepCollectionEquality().equals(other._completedSteps, _completedSteps)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&(identical(other.authentication, authentication) || other.authentication == authentication)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartupState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&const DeepCollectionEquality().equals(other.completedSteps, _completedSteps)&&(identical(other.configuration, configuration) || other.configuration == configuration)&&(identical(other.authentication, authentication) || other.authentication == authentication)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,phase,activeStep,const DeepCollectionEquality().hash(_completedSteps),configuration,authentication,failure);
+int get hashCode {
+    return Object.hash(runtimeType,phase,activeStep,const DeepCollectionEquality().hash(_completedSteps),configuration,authentication,failure);
+}
 
 @override
 String toString() {
-  return 'StartupState(phase: $phase, activeStep: $activeStep, completedSteps: $completedSteps, configuration: $configuration, authentication: $authentication, failure: $failure)';
+    return 'StartupState(phase: $phase, activeStep: $activeStep, completedSteps: $completedSteps, configuration: $configuration, authentication: $authentication, failure: $failure)';
 }
 
 

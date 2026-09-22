@@ -4,7 +4,6 @@ import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
@@ -78,12 +77,8 @@ class InventoryReviewPage extends ConsumerWidget {
               : null,
           semanticsValue: switch (state.phase) {
             InventoryPhase.submitting => l10n.inventorySubmitting,
-            InventoryPhase.completed =>
-              state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
-            InventoryPhase.submitFailure =>
-              state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded
-                  ? l10n.inventoryOutboxCapacityExceeded
-                  : l10n.inventorySubmitFailure,
+            InventoryPhase.completed => l10n.inventorySubmitSuccess,
+            InventoryPhase.submitFailure => l10n.inventorySubmitFailure,
             _ => l10n.inventoryReviewDescription,
           },
           state: switch (state.phase) {
@@ -98,7 +93,7 @@ class InventoryReviewPage extends ConsumerWidget {
                   child: ds.StateCard(
                     semanticId: InventorySemanticIds.submitSuccess,
                     variant: ds.StateCardVariant.empty,
-                    title: state.queuedOperationId == null ? l10n.inventorySubmitSuccess : l10n.inventorySubmitQueued,
+                    title: l10n.inventorySubmitSuccess,
                     actionLabel: l10n.inventoryFinish,
                     actionSemanticId: InventorySemanticIds.submitFinish,
                     onAction: () => ref.read(pageProvider.notifier).resetToSessionRoot(),
@@ -126,10 +121,7 @@ class InventoryReviewPage extends ConsumerWidget {
                             ds.StateCard(
                               semanticId: InventorySemanticIds.submitError,
                               variant: ds.StateCardVariant.error,
-                              title:
-                                  state.submissionFailureKind == InventorySubmissionFailureKind.outboxCapacityExceeded
-                                  ? l10n.inventoryOutboxCapacityExceeded
-                                  : l10n.inventorySubmitFailure,
+                              title: l10n.inventorySubmitFailure,
                             ),
                           ],
                         ],

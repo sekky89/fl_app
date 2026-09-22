@@ -1,6 +1,6 @@
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
-/// Stable business command shared by immediate API execution and outbox replay.
+/// Stable business command used for an immediate API submission.
 final class InventorySubmissionCommand {
   InventorySubmissionCommand({
     required this.request,
@@ -10,7 +10,6 @@ final class InventorySubmissionCommand {
     required this.configurationVersion,
     required this.actionContractVersion,
     required this.idempotencyKey,
-    required this.retryPolicyId,
     required this.createdAt,
   }) {
     _requireValue(userId, 'userId');
@@ -19,7 +18,6 @@ final class InventorySubmissionCommand {
     _requireValue(configurationVersion, 'configurationVersion');
     _requireValue(actionContractVersion, 'actionContractVersion');
     _requireValue(idempotencyKey, 'idempotencyKey');
-    _requireValue(retryPolicyId, 'retryPolicyId');
   }
 
   final InventorySubmissionRequest request;
@@ -29,7 +27,6 @@ final class InventorySubmissionCommand {
   final String configurationVersion;
   final String actionContractVersion;
   final String idempotencyKey;
-  final String retryPolicyId;
   final DateTime createdAt;
 
   static void _requireValue(String value, String name) {
@@ -48,13 +45,6 @@ final class InventorySubmissionConfirmed extends InventorySubmissionOutcome {
   final InventorySubmissionReceipt receipt;
 }
 
-/// The exact command was durably accepted by the local outbox.
-final class InventorySubmissionQueued extends InventorySubmissionOutcome {
-  const InventorySubmissionQueued({required this.operationId});
-
-  final String operationId;
-}
-
 enum InventorySubmissionFailureKind {
   invalidRequest,
   unauthorized,
@@ -66,8 +56,6 @@ enum InventorySubmissionFailureKind {
   rateLimited,
   serviceUnavailable,
   incompatibleContract,
-  outboxCapacityExceeded,
-  localPersistence,
   unknown,
 }
 

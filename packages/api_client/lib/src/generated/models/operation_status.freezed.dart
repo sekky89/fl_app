@@ -29,16 +29,21 @@ $OperationStatusCopyWith<OperationStatus> get copyWith => _$OperationStatusCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OperationStatus&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.state, state) || other.state == state)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.result, result) || other.result == result)&&(identical(other.error, error) || other.error == error));
+  final _this = this as OperationStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OperationStatus&&(identical(other.operationId, _this.operationId) || other.operationId == _this.operationId)&&(identical(other.clientOperationId, _this.clientOperationId) || other.clientOperationId == _this.clientOperationId)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.result, _this.result) || other.result == _this.result)&&(identical(other.error, _this.error) || other.error == _this.error));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,operationId,clientOperationId,state,updatedAt,result,error);
+int get hashCode {
+  final _this = this as OperationStatus;
+  return Object.hash(runtimeType,_this.operationId,_this.clientOperationId,_this.state,_this.updatedAt,_this.result,_this.error);
+}
 
 @override
 String toString() {
-  return 'OperationStatus(operationId: $operationId, clientOperationId: $clientOperationId, state: $state, updatedAt: $updatedAt, result: $result, error: $error)';
+  final _this = this as OperationStatus;
+  return 'OperationStatus(operationId: ${_this.operationId}, clientOperationId: ${_this.clientOperationId}, state: ${_this.state}, updatedAt: ${_this.updatedAt}, result: ${_this.result}, error: ${_this.error})';
 }
 
 
@@ -262,16 +267,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OperationStatus&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.state, state) || other.state == state)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.result, result) || other.result == result)&&(identical(other.error, error) || other.error == error));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OperationStatus&&(identical(other.operationId, operationId) || other.operationId == operationId)&&(identical(other.clientOperationId, clientOperationId) || other.clientOperationId == clientOperationId)&&(identical(other.state, state) || other.state == state)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.result, result) || other.result == result)&&(identical(other.error, error) || other.error == error));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,operationId,clientOperationId,state,updatedAt,result,error);
+int get hashCode {
+    return Object.hash(runtimeType,operationId,clientOperationId,state,updatedAt,result,error);
+}
 
 @override
 String toString() {
-  return 'OperationStatus(operationId: $operationId, clientOperationId: $clientOperationId, state: $state, updatedAt: $updatedAt, result: $result, error: $error)';
+    return 'OperationStatus(operationId: $operationId, clientOperationId: $clientOperationId, state: $state, updatedAt: $updatedAt, result: $result, error: $error)';
 }
 
 

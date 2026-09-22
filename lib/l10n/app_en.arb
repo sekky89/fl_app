@@ -7,7 +7,13 @@
   "loadingSession": "Loading your workspace",
   "menuTitle": "Work menu",
   "menuGreeting": "Hello, {name}",
-  "@menuGreeting": {"placeholders": {"name": {"type": "String"}}},
+  "@menuGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "menuDescription": "Choose a workflow to begin.",
   "logout": "Sign out",
   "retry": "Try again",
@@ -15,22 +21,49 @@
   "stepOneCaption": "Step 1 of 2",
   "stepTwoCaption": "Step 2 of 2",
   "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
-  "@itemsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "emptyList": "There are no items to display.",
   "loadError": "The list could not be loaded.",
   "selectedCount": "{count} selected",
-  "@selectedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "previewAction": "Preview action",
   "previewMessage": "Action execution will be connected after its API contract is finalized.",
   "workflowSummary": "Select shelf → Count items → Review and submit",
   "inventorySelectShelfTitle": "Select a shelf",
   "inventorySelectShelfDescription": "Choose the shelf you want to count.",
   "inventoryShelfLocations": "{count, plural, =1{1 location} other{{count} locations}}",
-  "@inventoryShelfLocations": {"placeholders": {"count": {"type": "int"}}},
+  "@inventoryShelfLocations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "inventoryCountingTitle": "Count items",
   "inventoryCountingDescription": "Scan an item or enter the counted quantity.",
   "inventoryExpectedQuantity": "Expected: {quantity} {unit}",
-  "@inventoryExpectedQuantity": {"placeholders": {"quantity": {"type": "int"}, "unit": {"type": "String"}}},
+  "@inventoryExpectedQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "inventoryCountedQuantity": "Counted quantity",
   "inventorySimulateScan": "Simulate scan",
   "inventoryScanTitle": "Scan an item",
@@ -57,25 +90,13 @@
   "inventorySubmit": "Submit count",
   "inventorySubmitting": "Submitting inventory count",
   "inventorySubmitSuccess": "Inventory count submitted.",
-  "inventorySubmitQueued": "You are offline. Submission was queued.",
   "inventorySubmitFailure": "The inventory count could not be submitted.",
-  "inventoryOutboxCapacityExceeded": "The pending operation storage limit has been reached. Check connectivity and try again.",
   "inventoryFinish": "Finish inventory count",
   "inventoryDiscardTitle": "Discard your changes?",
   "inventoryDiscardMessage": "The quantities entered for this shelf will be discarded.",
   "discard": "Discard",
   "cancel": "Cancel",
   "backToEdit": "Back to edit",
-  "validationLabTitle": "Validation Lab",
-  "largeListLabTitle": "Large list lab",
-  "largeListLabDescription": "Load and scroll deterministic datasets of up to 100,000 records without building every row.",
-  "largeListLabLoad": "Load selected size",
-  "largeListLabJumpToEnd": "Jump to last record",
-  "largeListLabIdle": "Select a size and load records",
-  "largeListLabLoading": "Loading records",
-  "largeListLabReady": "Records ready",
-  "largeListLabEndReached": "Last record reached",
-  "largeListLabEndNotReached": "Last record not reached",
   "tabbedListSearchTitle": "Items",
   "tabbedListSearchBack": "Back",
   "tabbedListSearchHint": "Search items",
@@ -90,104 +111,15 @@
   "tabbedListSearchApply": "Apply filters",
   "tabbedListSearchProgress": "Progress",
   "tabbedListSearchItem": "Item {number}",
-  "@tabbedListSearchItem": {"placeholders": {"number": {"type": "int"}}},
+  "@tabbedListSearchItem": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "tabbedListSearchSupportingDescription": "Supporting description",
   "tabbedListSearchAdditionalDetails": "Additional details",
-  "validationLabDescription": "Choose deterministic fixtures for the next login session. The active business flow will not change.",
-  "validationLabDataProfile": "Inventory data volume",
-  "validationLabDataSource": "Inventory data source",
-  "validationLabDataSourceFixture": "In-process fixture",
-  "validationLabDataSourceMockApi": "Strict mock API",
-  "validationLabWorkflowApiBaseUrl": "Workflow mock API base URL",
-  "validationLabProfileSmall": "Small",
-  "validationLabProfileMedium": "Medium",
-  "validationLabProfileLarge": "Large",
-  "validationLabProfileSummary": "{shelves} shelves / {products} products",
-  "@validationLabProfileSummary": {
-    "placeholders": {
-      "shelves": {"type": "int"},
-      "products": {"type": "int"}
-    }
-  },
-  "validationLabSendOutcome": "Update send behavior",
-  "validationLabSendOnlineSuccess": "Online success",
-  "validationLabSendOffline": "Offline (queue for later)",
-  "validationLabSendTransientFailure": "Temporary server failure",
-  "validationLabSendPessimisticLockConflict": "Pessimistic lock conflict (retryable)",
-  "validationLabSendDataConflict": "Permanent data conflict",
-  "validationLabSendServerValidation": "Server quantity validation",
-  "validationLabPendingNotice": "This selection will be applied after logout and the next login.",
-  "validationLabFeedbackTitle": "Scanner feedback probe",
-  "validationLabFeedbackDescription": "Trigger one deterministic scan decision and measure its feedback latency.",
-  "validationLabFeedbackNone": "No feedback",
-  "validationLabFeedbackAudioOnly": "Audio only",
-  "validationLabFeedbackHapticOnly": "Haptic only",
-  "validationLabFeedbackAudioAndHaptic": "Audio and Haptic",
-  "validationLabFeedbackRun": "Run feedback probe",
-  "validationLabFeedbackIdle": "Probe ready",
-  "validationLabFeedbackRunning": "Probe running",
-  "validationLabFeedbackCompleted": "Probe completed",
-  "validationLabFeedbackFailed": "Probe failed",
-  "validationLabApiTitle": "HTTP response performance probe",
-  "validationLabApiDescription": "Call the local strict mock API and separate asynchronous wait, response transform, and generated model conversion time.",
-  "validationLabApiBaseUrl": "Mock API base URL",
-  "validationLabApiPayload": "Response payload",
-  "validationLabApiGzip": "Use gzip response",
-  "validationLabApiDelay": "Server delay",
-  "validationLabApiRun": "Run HTTP probe",
-  "validationLabApiIdle": "HTTP probe ready",
-  "validationLabApiRunning": "HTTP probe running",
-  "validationLabApiCompleted": "HTTP probe completed",
-  "validationLabApiFailed": "HTTP probe failed. Check the mock API URL and server log.",
-  "validationLabApiResult": "{items} items / {bytes} bytes / total {totalMs} ms / async wait {waitMs} ms / decode {decodeMs} ms / model {modelMs} ms",
-  "@validationLabApiResult": {
-    "placeholders": {
-      "items": {"type": "int"},
-      "bytes": {"type": "int"},
-      "totalMs": {"type": "String"},
-      "waitMs": {"type": "String"},
-      "decodeMs": {"type": "String"},
-      "modelMs": {"type": "String"}
-    }
-  },
-  "logoutPendingTitle": "Discard unsent updates?",
-  "logoutPendingMessage": "{count} unsent updates remain. Signing out will discard them.",
-  "@logoutPendingMessage": {"placeholders": {"count": {"type": "int"}}},
-  "logoutDiscardAndContinue": "Discard and sign out",
-  "logoutQueueError": "The unsent updates could not be checked or discarded.",
-  "outboxLabTitle": "Outbox status",
-  "outboxLabDescription": "Inspect and control updates stored for the current login session.",
-  "outboxPendingCount": "Pending: {count}",
-  "@outboxPendingCount": {"placeholders": {"count": {"type": "int"}}},
-  "outboxFailedCount": "Failed: {count}",
-  "@outboxFailedCount": {"placeholders": {"count": {"type": "int"}}},
-  "outboxSynchronizing": "Synchronization in progress",
-  "outboxIdle": "Synchronization idle",
-  "outboxFailedOperations": "Failed updates",
-  "outboxNoFailures": "There are no failed updates.",
-  "outboxOperationSummary": "{type} · {attempts} attempts",
-  "@outboxOperationSummary": {"placeholders": {"type": {"type": "String"}, "attempts": {"type": "int"}}},
-  "outboxFailureCode": "Failure code: {code}",
-  "@outboxFailureCode": {"placeholders": {"code": {"type": "String"}}},
-  "outboxRetryOperation": "Retry update",
-  "outboxDiscardOperation": "Discard update",
-  "outboxDiscardTitle": "Discard this failed update?",
-  "outboxDiscardMessage": "The stored update will be deleted after confirmation.",
-  "outboxLoadError": "Outbox status could not be loaded.",
-  "outboxActionError": "The outbox operation could not be completed.",
-  "outboxRecoveryTitle": "Unsent data recovery",
-  "outboxRecoveryChecking": "Checking unsent data",
-  "outboxRecoveryResetting": "Quarantining damaged data and rebuilding storage",
-  "outboxRecoveryCorruptTitle": "Unsent data could not be read",
-  "outboxRecoveryCorruptMessage": "The unsent data on this device may be damaged. If retry does not recover it, you can quarantine the data and start with an empty send queue.",
-  "outboxRecoveryUnavailableTitle": "Unsent data could not be checked",
-  "outboxRecoveryUnavailableMessage": "Device storage is temporarily unavailable. Retry later without discarding the data.",
-  "outboxRecoveryResetFailedTitle": "Unsent data could not be rebuilt",
-  "outboxRecoveryResetFailedMessage": "The damaged data was not deleted automatically. Retry or check the device storage.",
-  "outboxRecoveryReset": "Quarantine unsent data and rebuild",
-  "outboxRecoveryResetDialogTitle": "Discard unsent data?",
-  "outboxRecoveryResetDialogMessage": "Continuing makes the unsent updates on this device unavailable for sending. Damaged files remain quarantined on the device for investigation and are never deleted or sent automatically.",
-  "outboxRecoveryResetConfirm": "Discard and rebuild",
   "acknowledge": "OK",
   "globalAuthenticationExpiredTitle": "Session expired",
   "globalAuthenticationExpiredMessage": "Sign in again to continue.",

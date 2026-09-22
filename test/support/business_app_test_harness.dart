@@ -1,22 +1,23 @@
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/composition/outbox/outbox_composition_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
+import 'package:fl_app/data/inventory/fixture_inventory_submission_service.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'fake_outbox_repository_handle.dart';
-
 Future<void> pumpBusinessApp(WidgetTester tester, {List<Override> overrides = const []}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        inventoryRemoteSubmissionServiceProvider.overrideWithValue(
+          const FixtureInventorySubmissionService(FixtureSubmissionOutcome.success, delay: Duration.zero),
+        ),
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
-        outboxRepositoryHandleProvider.overrideWithValue(createFakeOutboxRepositoryHandle()),
         inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
         submitInventoryUseCaseProvider.overrideWith((ref) => ref.watch(inventorySubmissionUseCaseProvider)),
         ...overrides,
@@ -34,7 +35,6 @@ const _submissionContext = InventorySubmissionContext(
   actionId: 'submit',
   configurationVersion: 'test-v1',
   actionContractVersion: 'inventory-submission-v2',
-  retryPolicyId: 'lock-retry',
 );
 
 Future<void> loginBusinessApp(WidgetTester tester) async {

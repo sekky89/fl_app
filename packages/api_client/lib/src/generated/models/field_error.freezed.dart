@@ -30,16 +30,21 @@ $FieldErrorCopyWith<FieldError> get copyWith => _$FieldErrorCopyWithImpl<FieldEr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldError&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, parameters)&&(identical(other.targetItemId, targetItemId) || other.targetItemId == targetItemId));
+  final _this = this as FieldError;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldError&&(identical(other.fieldId, _this.fieldId) || other.fieldId == _this.fieldId)&&(identical(other.code, _this.code) || other.code == _this.code)&&const DeepCollectionEquality().equals(other.parameters, _this.parameters)&&(identical(other.targetItemId, _this.targetItemId) || other.targetItemId == _this.targetItemId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,code,const DeepCollectionEquality().hash(parameters),targetItemId);
+int get hashCode {
+  final _this = this as FieldError;
+  return Object.hash(runtimeType,_this.fieldId,_this.code,const DeepCollectionEquality().hash(_this.parameters),_this.targetItemId);
+}
 
 @override
 String toString() {
-  return 'FieldError(fieldId: $fieldId, code: $code, parameters: $parameters, targetItemId: $targetItemId)';
+  final _this = this as FieldError;
+  return 'FieldError(fieldId: ${_this.fieldId}, code: ${_this.code}, parameters: ${_this.parameters}, targetItemId: ${_this.targetItemId})';
 }
 
 
@@ -242,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldError&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other._parameters, _parameters)&&(identical(other.targetItemId, targetItemId) || other.targetItemId == targetItemId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FieldError&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, _parameters)&&(identical(other.targetItemId, targetItemId) || other.targetItemId == targetItemId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldId,code,const DeepCollectionEquality().hash(_parameters),targetItemId);
+int get hashCode {
+    return Object.hash(runtimeType,fieldId,code,const DeepCollectionEquality().hash(_parameters),targetItemId);
+}
 
 @override
 String toString() {
-  return 'FieldError(fieldId: $fieldId, code: $code, parameters: $parameters, targetItemId: $targetItemId)';
+    return 'FieldError(fieldId: $fieldId, code: $code, parameters: $parameters, targetItemId: $targetItemId)';
 }
 
 

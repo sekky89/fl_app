@@ -29,16 +29,21 @@ $CurrentUserCopyWith<CurrentUser> get copyWith => _$CurrentUserCopyWithImpl<Curr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CurrentUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+  final _this = this as CurrentUser;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CurrentUser&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,displayName);
+int get hashCode {
+  final _this = this as CurrentUser;
+  return Object.hash(runtimeType,_this.userId,_this.displayName);
+}
 
 @override
 String toString() {
-  return 'CurrentUser(userId: $userId, displayName: $displayName)';
+  final _this = this as CurrentUser;
+  return 'CurrentUser(userId: ${_this.userId}, displayName: ${_this.displayName})';
 }
 
 
@@ -230,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CurrentUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CurrentUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,displayName);
+int get hashCode {
+    return Object.hash(runtimeType,userId,displayName);
+}
 
 @override
 String toString() {
-  return 'CurrentUser(userId: $userId, displayName: $displayName)';
+    return 'CurrentUser(userId: $userId, displayName: $displayName)';
 }
 
 

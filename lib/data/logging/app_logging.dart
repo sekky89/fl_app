@@ -151,7 +151,7 @@ class TalkerPerformanceLogger implements AppPerformanceLogger {
   void _record(AppPerformanceBoundary boundary, Duration elapsed, AppLogContext context) {
     final suffix = TalkerAppLogger(
       _talker,
-    )._message(AppLogEvent.apiPerformanceProbeCompleted, context).split(' ').skip(1).join(' ');
+    )._message(AppLogEvent.performanceTraceRecorded, context).split(' ').skip(1).join(' ');
     final message =
         'performance.${boundary.id} elapsedMs=${elapsed.inMicroseconds / 1000}${suffix.isEmpty ? '' : ' $suffix'}';
     if (elapsed >= slowThreshold) {

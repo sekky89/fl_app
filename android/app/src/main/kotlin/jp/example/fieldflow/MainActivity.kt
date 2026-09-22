@@ -18,7 +18,6 @@ class MainActivity : FlutterActivity() {
                             "auth0ClientId" to BuildConfig.AUTH0_CLIENT_ID,
                         ),
                     )
-                    "outboxDirectory" -> result.success(noBackupFilesDir.absolutePath)
                     else -> result.notImplemented()
                 }
             }

@@ -10,10 +10,6 @@ abstract final class ScreenSemanticIds {
   static const inventoryEdit = ds.SemanticId('screen.inventory.edit');
   static const inventoryReview = ds.SemanticId('screen.inventory.review');
   static const inventorySubmit = ds.SemanticId('screen.inventory.submit');
-  static const validationLab = ds.SemanticId('screen.validation-lab');
-  static const outboxLab = ds.SemanticId('screen.outbox-lab');
-  static const outboxStorageRecovery = ds.SemanticId('screen.outbox-storage-recovery');
-  static const largeListLab = ds.SemanticId('screen.large-list-lab');
   static const tabbedListSearch = ds.SemanticId('screen.tabbed-list-search');
 }
 
@@ -39,62 +35,7 @@ abstract final class MenuSemanticIds {
   static const option = ds.SemanticId('menu.option');
   static const loading = ds.SemanticId('menu.loading');
   static const error = ds.SemanticId('menu.error');
-  static const validationLab = ds.SemanticId('menu.validation-lab');
-  static const outboxLab = ds.SemanticId('menu.outbox-lab');
-  static const largeListLab = ds.SemanticId('menu.large-list-lab');
   static const logout = ds.SemanticId('menu.logout');
-}
-
-abstract final class OutboxLabSemanticIds {
-  static const status = ds.SemanticId('outbox-lab.status');
-  static const pendingCount = ds.SemanticId('outbox-lab.pending-count');
-  static const failedCount = ds.SemanticId('outbox-lab.failed-count');
-  static const synchronizing = ds.SemanticId('outbox-lab.synchronizing');
-  static const failedList = ds.SemanticId('outbox-lab.failed-list');
-  static const failedItem = ds.SemanticId('outbox-lab.failed-item');
-  static const retry = ds.SemanticId('outbox-lab.retry');
-  static const discard = ds.SemanticId('outbox-lab.discard');
-  static const loading = ds.SemanticId('outbox-lab.loading');
-  static const error = ds.SemanticId('outbox-lab.error');
-}
-
-abstract final class OutboxStorageRecoverySemanticIds {
-  static const status = ds.SemanticId('outbox-storage-recovery.status');
-  static const error = ds.SemanticId('outbox-storage-recovery.error');
-  static const loading = ds.SemanticId('outbox-storage-recovery.loading');
-  static const retry = ds.SemanticId('outbox-storage-recovery.retry');
-  static const reset = ds.SemanticId('outbox-storage-recovery.reset');
-  static const resetDialog = ds.SemanticId('outbox-storage-recovery.reset-dialog');
-  static const resetConfirm = ds.SemanticId('outbox-storage-recovery.reset-confirm');
-  static const resetCancel = ds.SemanticId('outbox-storage-recovery.reset-cancel');
-}
-
-abstract final class ValidationLabSemanticIds {
-  static const dataSource = ds.SemanticId('validation-lab.data-source');
-  static const workflowApiBaseUrl = ds.SemanticId('validation-lab.workflow-api-base-url');
-  static const dataProfile = ds.SemanticId('validation-lab.data-profile');
-  static const dataSummary = ds.SemanticId('validation-lab.data-summary');
-  static const sendOutcome = ds.SemanticId('validation-lab.send-outcome');
-  static const pending = ds.SemanticId('validation-lab.pending');
-  static const feedbackFixture = ds.SemanticId('validation-lab.feedback.fixture');
-  static const feedbackRun = ds.SemanticId('validation-lab.feedback.run');
-  static const feedbackStatus = ds.SemanticId('validation-lab.feedback.status');
-  static const apiBaseUrl = ds.SemanticId('validation-lab.api.base-url');
-  static const apiPayload = ds.SemanticId('validation-lab.api.payload');
-  static const apiGzip = ds.SemanticId('validation-lab.api.gzip');
-  static const apiDelay = ds.SemanticId('validation-lab.api.delay');
-  static const apiRun = ds.SemanticId('validation-lab.api.run');
-  static const apiStatus = ds.SemanticId('validation-lab.api.status');
-}
-
-abstract final class LargeListLabSemanticIds {
-  static const status = ds.SemanticId('large-list-lab.status');
-  static const recordCount = ds.SemanticId('large-list-lab.record-count');
-  static const endReached = ds.SemanticId('large-list-lab.end-reached');
-  static const load = ds.SemanticId('large-list-lab.load');
-  static const loading = ds.SemanticId('large-list-lab.loading');
-  static const jumpToEnd = ds.SemanticId('large-list-lab.jump-to-end');
-  static const row = ds.SemanticId('large-list-lab.row');
 }
 
 abstract final class TabbedListSearchSemanticIds {
@@ -159,10 +100,6 @@ abstract final class SemanticIds {
     ScreenSemanticIds.inventoryEdit,
     ScreenSemanticIds.inventoryReview,
     ScreenSemanticIds.inventorySubmit,
-    ScreenSemanticIds.validationLab,
-    ScreenSemanticIds.outboxLab,
-    ScreenSemanticIds.outboxStorageRecovery,
-    ScreenSemanticIds.largeListLab,
     ScreenSemanticIds.tabbedListSearch,
     LoginSemanticIds.form,
     LoginSemanticIds.submit,
@@ -179,50 +116,7 @@ abstract final class SemanticIds {
     MenuSemanticIds.option,
     MenuSemanticIds.loading,
     MenuSemanticIds.error,
-    MenuSemanticIds.validationLab,
-    MenuSemanticIds.outboxLab,
-    MenuSemanticIds.largeListLab,
     MenuSemanticIds.logout,
-    OutboxLabSemanticIds.status,
-    OutboxLabSemanticIds.pendingCount,
-    OutboxLabSemanticIds.failedCount,
-    OutboxLabSemanticIds.synchronizing,
-    OutboxLabSemanticIds.failedList,
-    OutboxLabSemanticIds.failedItem,
-    OutboxLabSemanticIds.retry,
-    OutboxLabSemanticIds.discard,
-    OutboxLabSemanticIds.loading,
-    OutboxLabSemanticIds.error,
-    OutboxStorageRecoverySemanticIds.status,
-    OutboxStorageRecoverySemanticIds.error,
-    OutboxStorageRecoverySemanticIds.loading,
-    OutboxStorageRecoverySemanticIds.retry,
-    OutboxStorageRecoverySemanticIds.reset,
-    OutboxStorageRecoverySemanticIds.resetDialog,
-    OutboxStorageRecoverySemanticIds.resetConfirm,
-    OutboxStorageRecoverySemanticIds.resetCancel,
-    ValidationLabSemanticIds.dataSource,
-    ValidationLabSemanticIds.workflowApiBaseUrl,
-    ValidationLabSemanticIds.dataProfile,
-    ValidationLabSemanticIds.dataSummary,
-    ValidationLabSemanticIds.sendOutcome,
-    ValidationLabSemanticIds.pending,
-    ValidationLabSemanticIds.feedbackFixture,
-    ValidationLabSemanticIds.feedbackRun,
-    ValidationLabSemanticIds.feedbackStatus,
-    ValidationLabSemanticIds.apiBaseUrl,
-    ValidationLabSemanticIds.apiPayload,
-    ValidationLabSemanticIds.apiGzip,
-    ValidationLabSemanticIds.apiDelay,
-    ValidationLabSemanticIds.apiRun,
-    ValidationLabSemanticIds.apiStatus,
-    LargeListLabSemanticIds.status,
-    LargeListLabSemanticIds.recordCount,
-    LargeListLabSemanticIds.endReached,
-    LargeListLabSemanticIds.load,
-    LargeListLabSemanticIds.loading,
-    LargeListLabSemanticIds.jumpToEnd,
-    LargeListLabSemanticIds.row,
     TabbedListSearchSemanticIds.back,
     TabbedListSearchSemanticIds.search,
     TabbedListSearchSemanticIds.moreFilters,

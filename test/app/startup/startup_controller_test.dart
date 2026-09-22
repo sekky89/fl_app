@@ -8,7 +8,6 @@ import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/config/app_config.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
-import 'package:fl_app/domain/outbox/outbox_storage_integrity.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,7 +24,6 @@ void main() {
           calls.add('config');
           return _configuration;
         }),
-        startupOutboxInitializerProvider.overrideWithValue(() async => calls.add('outbox')),
         startupAuthenticationServiceProvider.overrideWithValue(authentication),
         startupRequiredSdkInitializerProvider.overrideWithValue(() async => calls.add('sdk')),
       ],
@@ -35,49 +33,12 @@ void main() {
     await container.read(startupControllerProvider.notifier).start();
 
     final state = container.read(startupControllerProvider);
-    expect(calls, ['config', 'outbox', 'auth', 'sdk']);
+    expect(calls, ['config', 'auth', 'sdk']);
     expect(state.phase, StartupPhase.succeeded);
     expect(state.completedSteps, StartupStep.values);
     expect(state.configuration, same(_configuration));
     expect(container.read(appConfigProvider), same(_configuration));
     expect(state.authentication, isA<AuthenticationSignedOut>());
-  });
-
-  test('classifies corrupt outbox as fail-closed and stops later steps', () async {
-    var authenticationCalled = false;
-    var sdkCalled = false;
-    final container = ProviderContainer(
-      overrides: [
-        startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
-        startupOutboxInitializerProvider.overrideWithValue(
-          () async => throw const OutboxStorageIntegrityException(OutboxStorageIntegrityFailure.corrupt),
-        ),
-        startupAuthenticationServiceProvider.overrideWithValue(
-          _FakeAuthenticationService(
-            restoreResult: const AuthenticationSignedOut(),
-            onRestore: () => authenticationCalled = true,
-          ),
-        ),
-        startupRequiredSdkInitializerProvider.overrideWithValue(() async => sdkCalled = true),
-      ],
-    );
-    addTearDown(container.dispose);
-
-    await container.read(startupControllerProvider.notifier).start();
-
-    final state = container.read(startupControllerProvider);
-    expect(state.phase, StartupPhase.failed);
-    expect(
-      state.failure,
-      const StartupFailure(
-        step: StartupStep.outboxDatabase,
-        kind: StartupFailureKind.outboxCorrupt,
-        retryable: false,
-      ),
-    );
-    expect(state.completedSteps, [StartupStep.environmentConfiguration]);
-    expect(authenticationCalled, isFalse);
-    expect(sdkCalled, isFalse);
   });
 
   test('authentication failure can sign out and retry from a clean startup state', () async {
@@ -133,11 +94,7 @@ final _configuration = AppConfig(
 );
 
 final class _FakeAuthenticationService implements AuthenticationService {
-  _FakeAuthenticationService({
-    required this.restoreResult,
-    this.restoreError,
-    this.onRestore,
-  });
+  _FakeAuthenticationService({required this.restoreResult, this.restoreError, this.onRestore});
 
   final AuthenticationState restoreResult;
   Object? restoreError;

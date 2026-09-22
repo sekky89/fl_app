@@ -8,18 +8,9 @@ part of 'inventory_repository_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composition root for the inventory repository implementation.
-///
-/// The inventory ViewModel consumes only [InventoryRepository]. Fixture/API
-/// selection and concrete construction stay at the application boundary.
 
 @ProviderFor(inventoryRepository)
 final inventoryRepositoryProvider = InventoryRepositoryProvider._();
-
-/// Composition root for the inventory repository implementation.
-///
-/// The inventory ViewModel consumes only [InventoryRepository]. Fixture/API
-/// selection and concrete construction stay at the application boundary.
 
 final class InventoryRepositoryProvider
     extends
@@ -29,10 +20,6 @@ final class InventoryRepositoryProvider
           InventoryRepository
         >
     with $Provider<InventoryRepository> {
-  /// Composition root for the inventory repository implementation.
-  ///
-  /// The inventory ViewModel consumes only [InventoryRepository]. Fixture/API
-  /// selection and concrete construction stay at the application boundary.
   InventoryRepositoryProvider._()
     : super(
         from: null,
@@ -68,7 +55,7 @@ final class InventoryRepositoryProvider
 }
 
 String _$inventoryRepositoryHash() =>
-    r'8285e5c8f2c2c7d2b2f5f9ba94f9fb0a66d6d633';
+    r'85b3ffdd57dbf6ea5e28cb6d362acbefe5f6e0db';
 
 @ProviderFor(loadInventoryShelvesUseCase)
 final loadInventoryShelvesUseCaseProvider =
@@ -117,7 +104,7 @@ final class LoadInventoryShelvesUseCaseProvider
 }
 
 String _$loadInventoryShelvesUseCaseHash() =>
-    r'b0dd5fc89fafca84ef7e9b8fa13436b584796fd3';
+    r'c791b10b9e2a67f7ac844928b46210f8fc46f4a3';
 
 @ProviderFor(loadInventoryProductsUseCase)
 final loadInventoryProductsUseCaseProvider =
@@ -166,4 +153,4 @@ final class LoadInventoryProductsUseCaseProvider
 }
 
 String _$loadInventoryProductsUseCaseHash() =>
-    r'3663d3896dfd5ddde8bf8dee57c96e3a2d1f2af4';
+    r'7944535a7474cc75b49c448ccb4c63e51972088a';

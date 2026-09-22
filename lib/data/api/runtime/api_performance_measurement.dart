@@ -1,45 +1,6 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
-import 'package:fl_app/domain/validation/api_performance_probe.dart';
-
-Map<String, String> apiPerformanceProbeHeaders(ApiPerformanceProbeRequest request) => {
-  'X-Mock-Size': request.payload.name,
-  'X-Mock-Gzip': request.gzip ? 'true' : 'false',
-  'X-Mock-Delay-Ms': request.delay.inMilliseconds.toString(),
-};
-
-ApiPerformanceProbeResult apiPerformanceProbeResult({
-  required int itemCount,
-  required Duration total,
-  required RequestOptions requestOptions,
-}) {
-  final extra = requestOptions.extra;
-  final httpTotalUs = extra[ResponseBodyByteCountingTransformer.httpTotalMicrosecondsExtraKey] as int? ?? 0;
-  final generatedConversionUs = (total.inMicroseconds - httpTotalUs).clamp(0, total.inMicroseconds);
-  return ApiPerformanceProbeResult(
-    itemCount: itemCount,
-    responseBodyBytes: extra[ResponseBodyByteCountingTransformer.responseBodyBytesExtraKey] as int? ?? 0,
-    responseTransformInputBytes:
-        extra[ResponseBodyByteCountingTransformer.responseTransformInputBytesExtraKey] as int? ?? 0,
-    backgroundIsolateExpected:
-        extra[ResponseBodyByteCountingTransformer.backgroundIsolateExpectedExtraKey] as bool? ?? false,
-    total: total,
-    httpTotal: _microseconds(httpTotalUs),
-    asynchronousWaitApproximation: _microseconds(
-      extra[ResponseBodyByteCountingTransformer.asynchronousWaitMicrosecondsExtraKey] as int? ?? 0,
-    ),
-    requestEncode: _microseconds(
-      extra[ResponseBodyByteCountingTransformer.requestEncodeMicrosecondsExtraKey] as int? ?? 0,
-    ),
-    responseTransform: _microseconds(
-      extra[ResponseBodyByteCountingTransformer.responseTransformMicrosecondsExtraKey] as int? ?? 0,
-    ),
-    generatedModelConversionApproximation: _microseconds(generatedConversionUs),
-  );
-}
-
-Duration _microseconds(num value) => Duration(microseconds: value.round());
 
 typedef HttpMeasurementLogger = void Function(String event, Map<String, Object?> attributes);
 

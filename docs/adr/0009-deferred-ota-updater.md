@@ -24,7 +24,7 @@ releaseし、それ以降のDart変更だけをpatch対象とする。更新確�
 
 - updater未搭載versionはOTAを受信できず、導入・方式変更にはStore release計画が必要になる。
 - patch署名、track、段階配信、rollback、監査、再起動UXを導入時に定義する。
-- outbox schema等はStore／patch／rollbackが並存する期間の互換性を保つ必要がある。
+- 永続データを将来追加する場合は、Store／patch／rollbackが並存する期間のschema互換性を保つ必要がある。
 
 ## 検証
 
@@ -35,4 +35,3 @@ releaseし、それ以降のDart変更だけをpatch対象とする。更新確�
 
 - Store配布基盤が安定し、patch頻度・復旧時間の目標と運用責任者が確定した場合。
 - Shorebirdの要件、価格、self-host要件、platform policyが採用条件を満たさなくなった場合。
-

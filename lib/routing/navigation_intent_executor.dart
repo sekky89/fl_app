@@ -6,7 +6,6 @@ import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 /// The only widget allowed to translate a typed feature intent into router IO.
@@ -78,15 +77,6 @@ class NavigationIntentExecutor extends StatelessWidget {
           onBackResult?.call(true);
         case ResetToSessionRootNavigationIntent():
           const MenuRoute().go(context);
-        case OpenDebugRouteNavigationIntent():
-          if (!kDebugMode) {
-            logger.warning(
-              AppLogEvent.navigationDebugRouteRejected,
-              context: AppLogContext(attributes: {'reason': 'release_build'}),
-            );
-            return;
-          }
-          await context.push(intent.target.location);
       }
     } catch (error, stackTrace) {
       if (intent is BackNavigationIntent) onBackResult?.call(false);

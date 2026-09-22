@@ -226,35 +226,7 @@ void main() {
     expect(container.read(provider).submissionNavigationIntent, isNull);
   });
 
-  test('treats a durably queued submission as completed and exposes its operation id', () async {
-    final gateway = _ControlledInventorySubmissionGateway();
-    final container = _container(FakeInventoryRepository(delay: Duration.zero), gateway: gateway);
-    addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-queued'));
-    final subscription = container.listen(provider, (_, _) {});
-    addTearDown(subscription.close);
-    final viewModel = container.read(provider.notifier);
-    await viewModel.loadShelves();
-    await viewModel.selectShelf('shelf-a-01');
-    for (final line in container.read(provider).lines) {
-      viewModel.setCountedQuantity(line.product.id, 1);
-    }
-    viewModel.beginReview();
-
-    final submission = viewModel.submit();
-    gateway.submitCompleter.complete(const InventorySubmissionQueued(operationId: 'operation-flow-queued'));
-
-    await submission;
-    expect(container.read(provider).phase, InventoryPhase.completed);
-    expect(container.read(provider).queuedOperationId, 'operation-flow-queued');
-    expect(container.read(provider).receipt, isNull);
-  });
-
-  for (final failureKind in [
-    InventorySubmissionFailureKind.timeout,
-    InventorySubmissionFailureKind.localPersistence,
-    InventorySubmissionFailureKind.outboxCapacityExceeded,
-  ]) {
+  for (final failureKind in [InventorySubmissionFailureKind.timeout, InventorySubmissionFailureKind.unknown]) {
     test('reuses the exact submission command after ${failureKind.name}', () async {
       final gateway = _FailOnceInventorySubmissionGateway(failureKind);
       var generatedOperationIds = 0;
@@ -289,7 +261,7 @@ void main() {
   }
 
   test('creates a new submission command after editing a failed submission', () async {
-    final gateway = _FailOnceInventorySubmissionGateway(InventorySubmissionFailureKind.localPersistence);
+    final gateway = _FailOnceInventorySubmissionGateway(InventorySubmissionFailureKind.unknown);
     var generatedOperationIds = 0;
     final container = _container(
       FakeInventoryRepository(delay: Duration.zero),
@@ -367,7 +339,6 @@ ProviderContainer _container(
         actionId: 'review-selected',
         configurationVersion: 'fixture-1',
         actionContractVersion: 'inventory-submission-v2',
-        retryPolicyId: 'lock-retry',
       ),
     ),
     if (gateway != null) submitInventoryUseCaseProvider.overrideWithValue(SubmitInventoryUseCase(gateway)),

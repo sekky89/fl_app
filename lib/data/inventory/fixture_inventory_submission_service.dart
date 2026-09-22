@@ -1,45 +1,44 @@
-import 'package:fl_app/data/inventory/offline_inventory_submission_gateway.dart';
+import 'package:fl_app/data/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:fl_app/domain/outbox/outbox_sender.dart';
-import 'package:fl_app/domain/validation/validation_scenario.dart';
+enum FixtureSubmissionOutcome { success, offline, transientFailure, pessimisticLockConflict, dataConflict, serverValidation }
 
 final class FixtureInventorySubmissionService implements InventoryRemoteSubmissionService {
   const FixtureInventorySubmissionService(this.outcome, {this.delay = const Duration(milliseconds: 250)});
 
-  final SendOutcomeFixture outcome;
+  final FixtureSubmissionOutcome outcome;
   final Duration delay;
 
   @override
   Future<InventorySubmissionReceipt> submit(
     InventorySubmissionCommand command, {
-    OutboxSendCancellation? cancellation,
+    InventorySubmissionCancellation? cancellation,
   }) async {
     await Future<void>.delayed(delay);
     switch (outcome) {
-      case SendOutcomeFixture.onlineSuccess:
+      case FixtureSubmissionOutcome.success:
         return InventorySubmissionReceipt(submissionId: 'fixture-${command.request.operationId}');
-      case SendOutcomeFixture.offline:
+      case FixtureSubmissionOutcome.offline:
         throw const InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.transientFailure,
+          disposition: InventorySubmissionDisposition.transientFailure,
           code: 'fixture.offline',
         );
-      case SendOutcomeFixture.transientFailure:
+      case FixtureSubmissionOutcome.transientFailure:
         throw const InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.transientFailure,
+          disposition: InventorySubmissionDisposition.transientFailure,
           code: 'fixture.transient',
         );
-      case SendOutcomeFixture.pessimisticLockConflict:
-        throw const InventoryRemoteSubmissionException(outcome: OutboxSendOutcome.lockConflict, code: 'fixture.lock');
-      case SendOutcomeFixture.dataConflict:
+      case FixtureSubmissionOutcome.pessimisticLockConflict:
+        throw const InventoryRemoteSubmissionException(disposition: InventorySubmissionDisposition.lockConflict, code: 'fixture.lock');
+      case FixtureSubmissionOutcome.dataConflict:
         throw const InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.dataConflict,
+          disposition: InventorySubmissionDisposition.dataConflict,
           failureKind: InventorySubmissionFailureKind.conflict,
           code: 'fixture.conflict',
         );
-      case SendOutcomeFixture.serverValidation:
+      case FixtureSubmissionOutcome.serverValidation:
         throw InventoryRemoteSubmissionException(
-          outcome: OutboxSendOutcome.permanentFailure,
+          disposition: InventorySubmissionDisposition.permanentFailure,
           failureKind: InventorySubmissionFailureKind.invalidRequest,
           code: 'validation.failed',
           fieldErrors: [
