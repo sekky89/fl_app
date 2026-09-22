@@ -30,9 +30,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.4.2
-  flutter_soloud: ^4.0.12
+  flutter_soloud: ^5.1.2
   freezed_annotation: ^3.1.0
-  go_router: ^17.2.3
+  go_router: ^18.0.1
   image_recognition:
     path: packages/image_recognition
   intl: ^0.20.2
@@ -55,7 +55,7 @@ dev_dependencies:
   flutter_native_splash: ^2.4.8
   flutter_lints: ^6.0.0
   # 2.16.0 can stall after generation on this workspace; keep members aligned.
-  build_runner: 2.15.2
+  build_runner: ^2.16.1
   go_router_builder: ^4.3.0
   patrol: ^4.9.0
   riverpod_generator: ^4.0.8
