@@ -2,7 +2,7 @@ import 'dart:collection';
 
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 
-/// Deterministic inventory data for UI, scrolling, and performance checks.
+/// Deterministic inventory data for UI and scrolling checks.
 ///
 /// The presets deliberately generate their records instead of storing thousands
 /// of fixture literals. Supplying the same [seed] always produces the same IDs

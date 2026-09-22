@@ -38,7 +38,7 @@ func main() {
 		}
 	}()
 
-	slog.Info("measurement mock API listening", "address", address)
+	slog.Info("mock API listening", "address", address)
 	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		slog.Error("mock API stopped unexpectedly", "error", err)
 		os.Exit(1)

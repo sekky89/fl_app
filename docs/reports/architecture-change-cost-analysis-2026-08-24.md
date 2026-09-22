@@ -150,7 +150,7 @@ state field実験で、生成器は575 outputsを処理し、後段formatterと�
 | generated sourceに関わる変更 | `mise run generate:dart:check` | 生成物がgenerator sourceと一致し、no-changeで収束すること |
 | OpenAPI変更 | `mise run api:validate`、swagger client／mock生成差分check、client／mock／adapter contract test | schema構造、生成同期、wire contractとadapter semantics |
 | 視覚契約を変えるdesign token／Widget | 選択的Golden + widget test | 代表layout／stateのpixel差とobservable behavior |
-| native lifecycle／release性能 | 既存のplatform別integration／measurement entry | host testでは証明できない実機契約 |
+| native lifecycle／release性能 | platform別integration test | host testでは証明できない実機契約 |
 
 `mise run change:impact`は上表の入口を選ぶ補助情報を出す。中央file、OpenAPI、generated pathには保守的なtask mappingを持たせるが、推定結果だけで成功判定をしない。また、常に全testを回す規則にも、import graphが返した全testを自動実行する仕組みにもしない。変更中は最低費用のfocused checkを使い、handoff前に変更のriskに対応する既存quality gateを実行する。
 

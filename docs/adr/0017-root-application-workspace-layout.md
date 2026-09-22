@@ -41,7 +41,7 @@ app本体を`apps/business_app`へ配置していた。この一段の分離に�
 - `mise run pub:get`でroot appとworkspace packageの依存を解決する。
 - `mise run generate:dart:check`、`mise run analyze`、`mise run architecture:validate`、
   `mise run test`を実行する。
-- rootからWeb buildおよびopt-in measurement entrypoint buildを実行できることを確認する。
+- rootからWeb buildを実行できることを確認する。
 
 ## 再評価条件
 

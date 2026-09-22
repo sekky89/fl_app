@@ -1,5 +1,7 @@
 # ADR 0027: Repository／UseCase契約をテストで保証し、生成method traceを廃止する
 
+> performance loggerに関する決定はADR 0037で置換した。
+
 - Status: Accepted
 - Date: 2026-08-23
 - Supersedes: ADR 0025
@@ -8,14 +10,14 @@
 
 ADR 0025では、Repository／UseCaseの全入出力をdebug実行時に観測するため、独自のsource_gen package、annotation、decorator proxy、runtime、renderer、DI分岐を導入した。しかし、Repository／UseCaseが契約どおり動作することはunit test／contract testの責務であり、ログはその保証にならない。UseCaseとRepositoryで同じ値を重複記録し、生成物とcompositionの変更範囲を増やす一方、機密値や大きな業務modelを出力する危険もあった。
 
-Dioには既にdebug diagnosticsがあり、アプリには型付き業務eventとperformance loggerがある。実行時の調査に必要なのは、テストで再現できる全methodの値ではなく、外部I/O、遅延、timeout、retry、cancel、非同期状態遷移、相関ID等の境界情報である。
+Dioには既にdebug diagnosticsがあり、アプリには型付き業務eventがある。実行時の調査に必要なのは、テストで再現できる全methodの値ではなく、外部I/O、timeout、retry、cancel、非同期状態遷移、相関ID等の境界情報である。
 
 ## 決定
 
 - `@DevelopmentTrace`、生成proxy、専用generator package、runtime、renderer、DI配線を撤去する。
 - Repository／UseCaseの正常系、失敗分類、引数転送、戻り値、状態遷移はunit test／contract testで検証する。
-- 実行時観測はDio diagnostics、Riverpod observer、Navigator observer、performance logger、型付きの明示的な境界eventへ限定する。
-- 明示eventではpayload全体を記録せず、固定event ID、結果分類、所要時間、非機密なoperation／flow ID、必要最小限の件数を記録する。
+- 実行時観測はDio diagnostics、Riverpod observer、Navigator observer、型付きの明示的な境界eventへ限定する。
+- 明示eventではpayload全体を記録せず、固定event ID、結果分類、非機密なoperation／flow ID、必要最小限の件数を記録する。
 - 一時的な詳細診断が必要な場合は対象adapter境界へ明示的に追加し、問題解決後に撤去する。全methodへ自動展開する仕組みは再導入しない。
 
 ## 却下案

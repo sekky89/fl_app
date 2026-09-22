@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
@@ -90,89 +88,11 @@ class TalkerAppLogger implements AppLogger {
   }
 }
 
-class NoopAppPerformanceLogger implements AppPerformanceLogger {
-  const NoopAppPerformanceLogger();
-
-  @override
-  Future<T> trace<T>(
-    AppPerformanceBoundary boundary,
-    Future<T> Function() action, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) => action();
-
-  @override
-  T traceSync<T>(
-    AppPerformanceBoundary boundary,
-    T Function() action, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) => action();
-}
-
-class TalkerPerformanceLogger implements AppPerformanceLogger {
-  const TalkerPerformanceLogger(this._talker, {this.slowThreshold = const Duration(milliseconds: 100)});
-
-  final Talker _talker;
-  final Duration slowThreshold;
-
-  @override
-  Future<T> trace<T>(
-    AppPerformanceBoundary boundary,
-    Future<T> Function() action, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) async {
-    final stopwatch = Stopwatch()..start();
-    final timelineTask = TimelineTask()..start(boundary.id, arguments: _timelineArguments(context));
-    try {
-      return await action();
-    } finally {
-      stopwatch.stop();
-      timelineTask.finish(arguments: {'elapsedMs': stopwatch.elapsedMilliseconds});
-      _record(boundary, stopwatch.elapsed, context);
-    }
-  }
-
-  @override
-  T traceSync<T>(
-    AppPerformanceBoundary boundary,
-    T Function() action, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) {
-    final stopwatch = Stopwatch()..start();
-    Timeline.startSync(boundary.id, arguments: _timelineArguments(context));
-    try {
-      return action();
-    } finally {
-      stopwatch.stop();
-      Timeline.finishSync();
-      _record(boundary, stopwatch.elapsed, context);
-    }
-  }
-
-  void _record(AppPerformanceBoundary boundary, Duration elapsed, AppLogContext context) {
-    final suffix = TalkerAppLogger(
-      _talker,
-    )._message(AppLogEvent.performanceTraceRecorded, context).split(' ').skip(1).join(' ');
-    final message =
-        'performance.${boundary.id} elapsedMs=${elapsed.inMicroseconds / 1000}${suffix.isEmpty ? '' : ' $suffix'}';
-    if (elapsed >= slowThreshold) {
-      _talker.warning(message);
-    } else {
-      _talker.debug(message);
-    }
-  }
-
-  Map<String, Object> _timelineArguments(AppLogContext context) => {
-    if (context.operationId case final value?) 'operationId': value.value,
-    if (context.flowId case final value?) 'flowId': value.value,
-  };
-}
-
 class AppLogging {
   AppLogging._(this.talker)
     : logger = TalkerAppLogger(talker),
       routeObserver = SafeTalkerRouteObserver(talker),
-      dioDiagnostics = DevelopmentDioDiagnostics(talker),
-      performanceLogger = TalkerPerformanceLogger(talker);
+      dioDiagnostics = DevelopmentDioDiagnostics(talker);
 
   factory AppLogging.create() {
     return AppLogging._(Talker(settings: TalkerSettings(maxHistoryItems: 500)));
@@ -182,7 +102,6 @@ class AppLogging {
   final AppLogger logger;
   final NavigatorObserver routeObserver;
   final DevelopmentDioDiagnostics dioDiagnostics;
-  final AppPerformanceLogger performanceLogger;
 
   void installFlutterErrorHandlers({ReleaseTelemetryRecorder? releaseTelemetry}) {
     final previousFlutterErrorHandler = FlutterError.onError;

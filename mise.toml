@@ -201,7 +201,7 @@ description = "Regenerate the API client and fail when committed generated outpu
 run = "dart run tools/dart/check_swagger_parser_generation.dart --check packages/api_client"
 
 [tasks."api:mock:generate"]
-description = "Regenerate the measurement mock API from OpenAPI"
+description = "Regenerate the mock API from OpenAPI"
 dir = "{{config_root}}/tools/mock_api"
 run = "go generate ./..."
 
@@ -211,7 +211,7 @@ dir = "{{config_root}}/tools/mock_api"
 run = "go run ./cmd/checkgenerated"
 
 [tasks."api:mock:run"]
-description = "Run the measurement mock API (MOCK_API_ADDR defaults to :18082)"
+description = "Run the mock API (MOCK_API_ADDR defaults to :18082)"
 dir = "{{config_root}}/tools/mock_api"
 raw = true
 raw_args = true

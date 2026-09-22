@@ -56,7 +56,7 @@ void main() {
           'hasMore': false,
         }),
       ]);
-      final repository = _repository(adapter, additionalHeaders: const {'X-Mock-Size': 'large'});
+      final repository = _repository(adapter, additionalHeaders: const {'X-Test-Context': 'fixture'});
 
       final shelves = await repository.loadShelves();
       final products = await repository.loadProducts('shelf-1');
@@ -74,7 +74,7 @@ void main() {
       expect(products.single.unit, 'piece');
       expect(adapter.requests[1].queryParameters['cursor'], 'page-2');
       expect(adapter.requests[2].queryParameters['step1ItemId'], 'shelf-1');
-      expect(adapter.requests.every((request) => request.headers['X-Mock-Size'] == 'large'), isTrue);
+      expect(adapter.requests.every((request) => request.headers['X-Test-Context'] == 'fixture'), isTrue);
     });
 
     test('normalizes HTTP errors without exposing DioException', () async {

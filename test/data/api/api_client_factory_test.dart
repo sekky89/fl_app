@@ -21,12 +21,13 @@ void main() {
       expect(client.dio.options.receiveTimeout, isNull);
     });
 
-    test('installs measured diagnostics only when explicitly composed', () {
+    test('installs logging diagnostics without replacing the transformer', () {
       final diagnostics = DevelopmentDioDiagnostics(Talker(settings: TalkerSettings(enabled: false)));
       final client = ApiClientFactory(diagnostics: diagnostics).create('https://example.invalid');
       addTearDown(() => client.dio.close(force: true));
 
-      expect(client.dio.transformer, isA<ResponseBodyByteCountingTransformer>());
+      expect(client.dio.transformer, isA<FusedTransformer>());
+      expect(client.dio.interceptors, hasLength(1));
     });
 
     test('reports a fused JSON decode failure to the application logger', () async {

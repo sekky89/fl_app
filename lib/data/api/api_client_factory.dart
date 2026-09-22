@@ -27,7 +27,7 @@ final class ApiClientFactory {
     if (appLogger != null) {
       dio.transformer = _ResponseDecodeLoggingTransformer(dio.transformer, appLogger);
     }
-    diagnostics?.attachTo(dio, responseTransformer: dio.transformer);
+    diagnostics?.attachTo(dio);
     return ApiClientConnection(
       client: ApiClient(dio, baseUrl: baseUrl),
       dio: dio,

@@ -57,7 +57,7 @@ void main() {
     );
 
     expect(
-      () => recorder.recordNonFatal(AppLogEvent.performanceTraceRecorded, StateError('payload'), StackTrace.current),
+      () => recorder.recordNonFatal(AppLogEvent.authenticationAdapterFailed, StateError('payload'), StackTrace.current),
       returnsNormally,
     );
   });

@@ -18,8 +18,5 @@ List<NavigatorObserver> navigatorObservers(Ref ref) => const [];
 @Riverpod(keepAlive: true)
 DevelopmentDioDiagnostics? developmentDioDiagnostics(Ref ref) => null;
 
-@Riverpod(keepAlive: true)
-AppPerformanceLogger appPerformanceLogger(Ref ref) => const NoopAppPerformanceLogger();
-
 ProviderObserver createDevelopmentProviderObserver(Talker talker) =>
     TalkerRiverpodObserver(talker: talker, settings: const TalkerRiverpodLoggerSettings(printProviderDisposed: true));

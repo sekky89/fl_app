@@ -5,7 +5,6 @@ enum AppLogEvent {
   startupStepCompleted('startup.step.completed'),
   startupStepFailed('startup.step.failed'),
   responseDecodeFailed('http.response.decode_failed'),
-  performanceTraceRecorded('performance.trace.recorded'),
   navigationPushed('navigation.route.pushed'),
   navigationPopped('navigation.route.popped'),
   navigationBackRejected('navigation.back.rejected'),
@@ -50,32 +49,6 @@ abstract interface class AppLogger {
     AppLogEvent event,
     Object error,
     StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  });
-}
-
-enum AppPerformanceBoundary {
-  responseDecode('response.decode'),
-  audioStart('audio.start'),
-  scannerStart('scanner.start'),
-  scannerStop('scanner.stop'),
-  scannerFeedback('scanner.feedback'),
-  hapticPerform('haptic.perform');
-
-  const AppPerformanceBoundary(this.id);
-  final String id;
-}
-
-abstract interface class AppPerformanceLogger {
-  Future<T> trace<T>(
-    AppPerformanceBoundary boundary,
-    Future<T> Function() action, {
-    AppLogContext context = const AppLogContext.empty(),
-  });
-
-  T traceSync<T>(
-    AppPerformanceBoundary boundary,
-    T Function() action, {
     AppLogContext context = const AppLogContext.empty(),
   });
 }

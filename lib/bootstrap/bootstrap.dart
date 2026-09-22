@@ -58,7 +58,6 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
         if (logging == null) appLoggerProvider.overrideWithValue(ReleaseTelemetryAppLogger(releaseTelemetry)),
         if (logging != null) navigatorObserversProvider.overrideWithValue([logging.routeObserver]),
         if (logging != null) developmentDioDiagnosticsProvider.overrideWithValue(logging.dioDiagnostics),
-        if (logging != null) appPerformanceLoggerProvider.overrideWithValue(logging.performanceLogger),
       ],
       child: const App(),
     ),

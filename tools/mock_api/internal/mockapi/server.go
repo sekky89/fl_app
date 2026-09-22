@@ -1,7 +1,6 @@
 package mockapi
 
 import (
-	"compress/gzip"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -16,12 +15,7 @@ import (
 	"github.com/google/uuid"
 )
 
-const (
-	defaultLargeCount    = 5000
-	defaultHeavyCount    = 100000
-	maxFixtureCount      = defaultHeavyCount
-	measurementServiceID = "fieldflow-measurement-mock"
-)
+const defaultFixtureCount = 2
 
 var fixtureTime = time.Date(2026, 7, 20, 0, 0, 0, 0, time.UTC)
 
@@ -32,8 +26,6 @@ type controls struct {
 	errorKind string
 	async     bool
 	state     string
-	delay     time.Duration
-	gzip      bool
 }
 
 type operationRecord struct {
@@ -59,18 +51,6 @@ func NewHandler() http.Handler {
 	}
 	strict := api.NewStrictHandler(server, nil)
 	router := chi.NewRouter()
-	router.Get("/_measurement/health", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"service":       measurementServiceID,
-			"schemaVersion": 1,
-			"payloads": map[string]int{
-				"small": 2,
-				"large": defaultLargeCount,
-				"heavy": defaultHeavyCount,
-			},
-		})
-	})
 	api.HandlerFromMux(strict, router)
 	return corsMiddleware(controlMiddleware(router))
 }
@@ -328,7 +308,7 @@ func errorResponse(code string, retryable bool) api.ErrorResponse {
 func controlsFrom(ctx context.Context) controls {
 	value, _ := ctx.Value(controlsKey{}).(controls)
 	if value.count == 0 {
-		value.count = 2
+		value.count = defaultFixtureCount
 	}
 	return value
 }
@@ -336,34 +316,9 @@ func controlsFrom(ctx context.Context) controls {
 func controlMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		c := parseControls(r)
-		w.Header().Set("X-Mock-Item-Count", strconv.Itoa(c.count))
-		w.Header().Set("X-Mock-Delay-Ms", strconv.FormatInt(c.delay.Milliseconds(), 10))
-		if c.delay > 0 {
-			timer := time.NewTimer(c.delay)
-			defer timer.Stop()
-			select {
-			case <-r.Context().Done():
-				return
-			case <-timer.C:
-			}
-		}
-		if c.gzip && r.Method != http.MethodOptions {
-			w.Header().Set("Content-Encoding", "gzip")
-			w.Header().Add("Vary", "Accept-Encoding")
-			writer := gzip.NewWriter(w)
-			defer writer.Close()
-			w = &gzipResponseWriter{ResponseWriter: w, writer: writer}
-		}
 		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), controlsKey{}, c)))
 	})
 }
-
-type gzipResponseWriter struct {
-	http.ResponseWriter
-	writer *gzip.Writer
-}
-
-func (w *gzipResponseWriter) Write(data []byte) (int, error) { return w.writer.Write(data) }
 
 func parseControls(r *http.Request) controls {
 	value := func(queryName, headerName string) string {
@@ -372,20 +327,7 @@ func parseControls(r *http.Request) controls {
 		}
 		return strings.TrimSpace(r.URL.Query().Get(queryName))
 	}
-	c := controls{count: 2, errorKind: value("error", "X-Mock-Error"), state: value("state", "X-Mock-State")}
-	switch value("size", "X-Mock-Size") {
-	case "large":
-		c.count = defaultLargeCount
-	case "heavy":
-		c.count = defaultHeavyCount
-	}
-	if count, err := strconv.Atoi(value("count", "X-Mock-Count")); err == nil && count > 0 {
-		c.count = min(count, maxFixtureCount)
-	}
-	if delay, err := strconv.Atoi(value("delayMs", "X-Mock-Delay-Ms")); err == nil && delay > 0 {
-		c.delay = time.Duration(min(delay, 30000)) * time.Millisecond
-	}
-	c.gzip = enabled(value("gzip", "X-Mock-Gzip"))
+	c := controls{count: defaultFixtureCount, errorKind: value("error", "X-Mock-Error"), state: value("state", "X-Mock-State")}
 	c.async = enabled(value("async", "X-Mock-Async"))
 	return c
 }
@@ -403,7 +345,7 @@ func corsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Accept-Language, Authorization, Content-Type, Idempotency-Key, X-Request-Id, X-Mock-Async, X-Mock-Count, X-Mock-Delay-Ms, X-Mock-Error, X-Mock-Gzip, X-Mock-Size, X-Mock-State")
+		w.Header().Set("Access-Control-Allow-Headers", "Accept-Language, Authorization, Content-Type, Idempotency-Key, X-Request-Id, X-Mock-Async, X-Mock-Error, X-Mock-State")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return

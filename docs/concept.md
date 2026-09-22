@@ -475,9 +475,7 @@ Native Launch Screen（flutter_native_splash）
 - HTTP 通信は非同期 I/O として実行し、通信処理自体を一律に background isolate へ移さない。
 - Dio の `FusedTransformer` を利用し、大規模 JSON の UTF-8／JSON デコードを background isolate へ移す。
 - isolate へ切り替えるレスポンスサイズの閾値は設定可能にし、初期値は Dio 標準の 50 KiB とする。
-- debugではDio transformerへ渡るgzip等の展開後body byte数を計測し、isolate切替の判断に使用する。`Content-Length`は圧縮、chunked transfer、Webのheader公開条件で一致しない可能性があるため参考値として併記する。
-- 閾値を下げる場合は、実機で isolate 起動・データ転送コストを含めて計測する。
-- JSON から OpenAPI 生成モデルへの変換は別の CPU 処理として計測し、必要な場合のみ isolate 化する。
+- isolate閾値を変更する場合は、機能要件と実機検証計画を別途定義し、恒常的なアプリ内計測器は追加しない。
 - タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を`lib/data/api/runtime`へ集約する。HTTP status／response bodyを業務errorへ変換する責務はdata adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。独立した再利用先が生じるまでは、アプリ専用通信基盤をpackageへ分割しない。
 - 更新系 API は一律に自動リトライせず、UseCase／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
 - retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
@@ -493,15 +491,13 @@ Native Launch Screen（flutter_native_splash）
 - アプリ固有のlogger／telemetry interfaceを定義し、debug consoleとCrashlyticsの実装を差し替え可能にする。ViewModel、Repository、routingから特定ベンダーのSDKを直接呼び出さない。
 - 開発中の診断ログ基盤にはTalkerを採用し、`kDebugMode`のときだけ初期化する。追加の診断flagは設けず、profile／releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
 - Talker導入後に一度だけrelease buildのsize analysisと成果物を確認し、Talkerの到達可能codeやnative pluginが含まれないことを検証する。仕組みを確認した後はpackage構成や初期化条件を変更しない限り、毎回のCI gateにはしない。
-- Repository／UseCaseが契約どおり動作することはunit test／contract testで担保し、debug logをその代替にしない。全methodの引数と戻り値を一律にtraceするproxyや独自AOP generatorは設けない。実行時にしか得られない外部I/Oの成否、所要時間、timeout、retry、cancel、非同期状態遷移は、Dio diagnostics、performance logger、型付き境界eventで要約して記録する。詳細payloadの診断が必要な場合も対象境界へ一時的かつ明示的に追加し、機密情報と巨大値を既定で出力しない。
+- Repository／UseCaseが契約どおり動作することはunit test／contract testで担保し、debug logをその代替にしない。全methodの引数と戻り値を一律にtraceするproxyや独自AOP generatorは設けない。実行時にしか得られない外部I/Oの成否、timeout、retry、cancel、非同期状態遷移は、Dio diagnosticsと型付き境界eventで要約して記録する。詳細payloadの診断が必要な場合も対象境界へ一時的かつ明示的に追加し、機密情報と巨大値を既定で出力しない。
 - RiverpodはTalkerの`ProviderObserver`連携によりproviderの生成、更新、破棄、失敗とstate／errorの実値をdebugで自動記録する。既定では全providerを対象とし、実測でログ量または性能上の問題が確認された高頻度providerだけを例外的にfilterする。
 - Routerは`NavigatorObserver`でpush／popを自動記録する。ログ対象は固定のroute ID／screen IDに限定し、route arguments、location、path parameter、query parameterを記録しない。
 - debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。
-- Dioのデコード前streamを数え、transportによるgzip等の展開後かつUTF-8／JSONデコード前のresponse body byte数を出力する。取得可能な場合は`Content-Length`と`Content-Encoding`も併記し、通信量とデコード対象サイズを区別する。
 - 更新の送信開始／成功／失敗、認証遷移、動的route設定のvalidation等、業務上意味のある境界イベントだけはアプリ側で明示的に記録する。個々のViewに`print`やlogger呼び出しを散在させない。
 - `print`／`debugPrint`の直接利用とlogging層以外からのTalker直接参照を禁止し、既存lintで検出できない規則はcustom lintまたはreview skillで補完する。
 - 明示ログのevent名は`領域.対象.結果`を基本とする固定の技術識別子とし、operation ID／flow IDを相関付ける。文字列を各Viewへ散在させず、logging層の型または共通catalogで管理する。
-- debugでは共通performance loggerにより同期／非同期処理を計測し、Talkerへ経過時間を記録すると同時にDart Timelineへtraceを出す。API、response decode、OpenAPI model変換、音声開始、scanner開始／終了を主な計測境界とし、初期slow thresholdは100 ms、音声開始は観測事象に合わせ250 msも明示的な評価点とする。
 - アプリが生成するbackground isolateは共通runner経由で起動し、operation名を付けて例外を親isolateのloggerへ転送してからrethrowする。SDKやpackageが内部生成するisolateはFuture／callbackへ返るerrorを各adapter境界で記録し、長寿命isolateを直接生成する場合はerror portも接続する。
 - debugでは利用SDKが提供するnative loggingを有効にし、iOSはXcode Console／Console.app、AndroidはLogcatで確認可能にする。SDKがlog callbackを提供する場合はTalkerへ中継し、アプリ独自のSwift／Kotlin処理は共通MethodChannel／EventChannel adapterからlevel、category、messageを送る。OSや第三者SDKのnative log全体を無理に横取りせず、callbackを提供しないものはplatform consoleを一次情報とする。
 - crash reportには、flavor、アプリversion／build number、Flutter version、OTA release／patch、route ID、screen ID、route config version、flow instance ID、operation ID、error分類等の非機密contextをcustom key／breadcrumbとして付与する。
