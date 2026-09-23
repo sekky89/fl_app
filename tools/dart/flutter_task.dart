@@ -79,6 +79,9 @@ Future<void> main(List<String> arguments) async {
     nativeFlavor: flavor.name,
     webPort: resolvedEnvironment['WEB_PORT'],
     deviceId: deviceId,
+    dartDefines: platform == 'web'
+        ? const []
+        : resolvedEnvironment.entries.map((entry) => '${entry.key}=${entry.value}').toList(),
     forwarded: forwarded,
   );
   if (isWebDebug) {
@@ -95,6 +98,7 @@ List<String> buildFlutterArguments({
   required String nativeFlavor,
   required String? webPort,
   String? deviceId,
+  List<String> dartDefines = const [],
   required List<String> forwarded,
 }) => switch ((operation, platform)) {
   ('debug', 'web') => ['run', '-d', 'web-server', '--web-port', webPort!, ...forwarded],
@@ -102,11 +106,26 @@ List<String> buildFlutterArguments({
     'run',
     '--flavor',
     nativeFlavor,
+    for (final define in dartDefines) '--dart-define=$define',
     if (deviceId != null) ...['-d', deviceId],
     ...forwarded,
   ],
-  ('build', 'ios') => ['build', 'ios', '--flavor', nativeFlavor, ...forwarded],
-  ('build', 'android') => ['build', 'appbundle', '--flavor', nativeFlavor, ...forwarded],
+  ('build', 'ios') => [
+    'build',
+    'ios',
+    '--flavor',
+    nativeFlavor,
+    for (final define in dartDefines) '--dart-define=$define',
+    ...forwarded,
+  ],
+  ('build', 'android') => [
+    'build',
+    'appbundle',
+    '--flavor',
+    nativeFlavor,
+    for (final define in dartDefines) '--dart-define=$define',
+    ...forwarded,
+  ],
   ('build', 'web') => ['build', 'web', ...forwarded],
   _ => throw StateError('unreachable'),
 };
@@ -208,6 +227,16 @@ String? managedFlutterArgumentError({
 }) {
   if (forwarded.any((argument) => argument == '--flavor' || argument.startsWith('--flavor='))) {
     return 'Do not pass --flavor directly; select the canonical flavor with FNOX_PROFILE';
+  }
+  if (platform != 'web' &&
+      forwarded.any(
+        (argument) =>
+            argument == '--dart-define' ||
+            argument.startsWith('--dart-define=') ||
+            argument == '--dart-define-from-file' ||
+            argument.startsWith('--dart-define-from-file='),
+      )) {
+    return 'Native app configuration is selected by FNOX_PROFILE; do not override --dart-define';
   }
   if (operation == 'debug' && platform == 'web') {
     final overridesManagedWebServer = forwarded.any(

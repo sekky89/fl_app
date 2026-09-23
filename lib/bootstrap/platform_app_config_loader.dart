@@ -6,11 +6,9 @@ abstract interface class AppConfigLoader {
   Future<AppConfig> load();
 }
 
-/// Loads flavor-dependent values injected into each native build.
+/// Loads the Flutter flavor and build-time configuration selected by mise.
 final class PlatformAppConfigLoader implements AppConfigLoader {
   const PlatformAppConfigLoader();
-
-  static const _channel = MethodChannel('fl_app/configuration');
 
   @override
   Future<AppConfig> load() async {
@@ -22,8 +20,11 @@ final class PlatformAppConfigLoader implements AppConfigLoader {
         auth0ClientId: 'web-development',
       );
     }
-    final values = await _channel.invokeMapMethod<Object?, Object?>('load');
-    if (values == null) throw const FormatException('Native app configuration was not provided');
-    return AppConfig.fromPlatformMap(values);
+    return AppConfig.fromBuildValues(
+      flavor: appFlavor,
+      apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
+      auth0Domain: const String.fromEnvironment('AUTH0_DOMAIN'),
+      auth0ClientId: const String.fromEnvironment('AUTH0_CLIENT_ID'),
+    );
   }
 }

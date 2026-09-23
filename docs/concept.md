@@ -38,6 +38,7 @@
 - Flutter の flavor を利用し、最低限 `dev`、`stg`、`prod` を提供する。
 - 環境は将来の追加・削除を前提とし、環境名をアプリコードや CI/CD の条件分岐へ散在させない。環境定義と Store 配布先の対応を一元管理する。
 - iOS は Scheme／Build Configuration、Android は product flavor を環境定義と対応させる。
+- HTTPS の認証callbackを使う iOS ビルドでは、選択した `fnox` profile の `AUTH0_DOMAIN` を Runner の Associated Domains entitlement に反映する。Apple Team と Auth0 側のアプリ設定も一致させる。
 - 各環境で、bundle identifier／application ID、表示名、アイコン、API endpoint、認証設定、認証callback URL、ログ・監視設定を分離できる構成とする。
 - 同一端末へ複数環境をインストールできるよう、少なくとも非本番環境と本番環境の application ID を分ける。
 - ビルド時に対象 flavor を必須指定し、指定漏れによって誤った環境へ接続しないようにする。
@@ -49,6 +50,7 @@
 - 環境依存値とシークレットは `mise` と `fnox` を組み合わせて管理し、`dev`、`stg`、`prod` に対応する profile／設定を明示する。
 - シークレットの実体、平文の `.env`、署名鍵、Store API key、サービスアカウント鍵をリポジトリへコミットしない。
 - ローカル開発と GitHub Actions の双方で、同じ名前と解決規則を用いて必要な値を実行時またはビルド時に注入する。
+- ネイティブアプリの flavor 名は Flutter の `appFlavor` で取得する。アプリが必要とする環境依存値は、`mise` task が選択した `fnox` profile の環境変数からビルド入口で読み取り、Flutter のコンパイル定義へ渡す。設定取得だけの MethodChannel や中間 `.env` ファイルを設けない。
 - 値の必須チェックをビルド開始前に行い、不足、空文字、対象環境との不一致がある場合はfail-fastする。
 - debug実行ではAPI通信やSDK挙動の確認を優先し、Talkerのconsole／in-memory historyへ認証header、token、request／response payload等のシークレットが出ることを許容する。debug logは機密な開発データとして扱い、共有、export、問い合わせ添付、外部サービスへの送信を行わない。
 - CIのdebug testはstub／fixtureと非機密のtest dataを使用し、実際のtokenや機密payloadをTalkerへ流すcredential付きシナリオを通常のCIで実行しない。CI出力、test成果物、profile／release log、Crashlytics等の外部telemetry、ビルド成果物へシークレットを出力しない。必要な一時ファイルはジョブ終了時に破棄する。

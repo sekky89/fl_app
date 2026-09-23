@@ -64,10 +64,24 @@ void main() {
       platform: 'android',
       nativeFlavor: definition.name,
       webPort: null,
+      dartDefines: const [
+        'API_BASE_URL=https://api.example.invalid',
+        'AUTH0_DOMAIN=auth.example.invalid',
+        'AUTH0_CLIENT_ID=client',
+      ],
       forwarded: const ['--release'],
     );
 
-    expect(arguments, ['build', 'appbundle', '--flavor', 'dev', '--release']);
+    expect(arguments, [
+      'build',
+      'appbundle',
+      '--flavor',
+      'dev',
+      '--dart-define=API_BASE_URL=https://api.example.invalid',
+      '--dart-define=AUTH0_DOMAIN=auth.example.invalid',
+      '--dart-define=AUTH0_CLIENT_ID=client',
+      '--release',
+    ]);
     expect(arguments, isNot(contains(definition.fnoxProfile)));
   });
 
@@ -92,9 +106,37 @@ void main() {
         nativeFlavor: 'dev',
         webPort: null,
         deviceId: 'simulator-id',
+        dartDefines: const ['API_BASE_URL=https://api.example.invalid'],
         forwarded: const ['--verbose'],
       ),
-      ['run', '--flavor', 'dev', '-d', 'simulator-id', '--verbose'],
+      [
+        'run',
+        '--flavor',
+        'dev',
+        '--dart-define=API_BASE_URL=https://api.example.invalid',
+        '-d',
+        'simulator-id',
+        '--verbose',
+      ],
+    );
+  });
+
+  test('rejects native build value overrides', () {
+    expect(
+      flutter_task.managedFlutterArgumentError(
+        operation: 'debug',
+        platform: 'ios',
+        forwarded: const ['--dart-define=API_BASE_URL=https://other.example.invalid'],
+      ),
+      contains('FNOX_PROFILE'),
+    );
+    expect(
+      flutter_task.managedFlutterArgumentError(
+        operation: 'build',
+        platform: 'android',
+        forwarded: const ['--dart-define-from-file=local.env'],
+      ),
+      contains('FNOX_PROFILE'),
     );
   });
 }

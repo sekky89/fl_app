@@ -81,7 +81,7 @@ final class FlavorContract {
     final fnox = _read(repositoryRoot, 'fnox.toml', errors);
     final android = _read(repositoryRoot, 'android/app/build.gradle.kts', errors);
     final xcode = _read(repositoryRoot, 'ios/Runner.xcodeproj/project.pbxproj', errors);
-    final infoPlist = _read(repositoryRoot, 'ios/Runner/Info.plist', errors);
+    final iosEntitlements = _read(repositoryRoot, 'ios/Runner/Runner.entitlements', errors);
     final iosDebugConfig = _read(repositoryRoot, 'ios/Flutter/Debug.xcconfig', errors);
     final iosReleaseConfig = _read(repositoryRoot, 'ios/Flutter/Release.xcconfig', errors);
     final schemesDirectory = Directory.fromUri(
@@ -89,6 +89,7 @@ final class FlavorContract {
     );
     final androidResources = Directory.fromUri(repositoryRoot.uri.resolve('android/app/src/main/res/drawable/'));
     final iosAssets = Directory.fromUri(repositoryRoot.uri.resolve('ios/Runner/Assets.xcassets/'));
+    _expect(iosEntitlements, 'webcredentials:\$(AUTH0_DOMAIN)', 'iOS Auth0 associated domain', errors);
 
     for (final flavor in flavors.values) {
       _expect(fnox, '[profiles.${flavor.fnoxProfile}.secrets]', 'fnox profile ${flavor.fnoxProfile}', errors);
@@ -114,10 +115,7 @@ final class FlavorContract {
       );
     }
     _expect(iosDebugConfig, 'ONLY_ACTIVE_ARCH=YES', 'iOS Debug active architecture', errors);
-    for (final name in nativeBuildEnvironment) {
-      _expect(android, 'requiredEnvironment("$name")', 'Android native environment $name', errors);
-      _expect(infoPlist, '<string>\$($name)</string>', 'iOS native environment $name', errors);
-    }
+    _expect(android, 'requiredEnvironment("AUTH0_DOMAIN")', 'Android Auth0 callback domain', errors);
     final auth0Schemes = flavors.values.map((flavor) => flavor.auth0Scheme).toSet();
     if (auth0Schemes.length != 1) {
       errors.add(
@@ -169,12 +167,6 @@ void _validateAndroid(FlavorDefinition flavor, String source, Directory resource
     'Android icon ${flavor.name}',
     errors,
   );
-  _expect(
-    block,
-    'buildConfigField("String", "APP_FLAVOR", "\\"${flavor.name}\\"")',
-    'Android flavor constant ${flavor.name}',
-    errors,
-  );
   final icon = File.fromUri(resources.uri.resolve('${flavor.androidIcon}.xml'));
   if (!icon.existsSync()) errors.add('${icon.path}: configured Android icon does not exist');
 }
@@ -196,8 +188,9 @@ void _validateIos(
       errors,
     );
     final expected =
-        'APP_DISPLAY_NAME = ${_pbxValue(flavor.displayName)}; APP_FLAVOR = ${flavor.name}; '
-        'ASSETCATALOG_COMPILER_APPICON_NAME = "${flavor.iosIcon}"; INFOPLIST_FILE = Runner/Info.plist; '
+        'APP_DISPLAY_NAME = ${_pbxValue(flavor.displayName)}; '
+        'ASSETCATALOG_COMPILER_APPICON_NAME = "${flavor.iosIcon}"; '
+        'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements; INFOPLIST_FILE = Runner/Info.plist; '
         'PRODUCT_BUNDLE_IDENTIFIER = ${flavor.iosBundleIdentifier};';
     _expect(source, expected, 'iOS $mode-${flavor.name} settings', errors);
     _expect(source, 'name = "$mode-${flavor.name}";', 'iOS build configuration $mode-${flavor.name}', errors);

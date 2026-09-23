@@ -13,7 +13,6 @@ import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
 import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_page.dart';
-import 'package:fl_app/ui/core/forms/typed_form_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,9 +56,7 @@ void main() {
     );
     expect(container.read(provider).quantityFields.first.rawValue, 'not-a-number');
     expect(container.read(provider).quantityFields.first.errorCode, InventoryQuantityErrorCode.invalidFormat);
-    expect(container.read(provider).quantityFields.first, isA<TypedFormFieldState<int?, InventoryQuantityErrorCode>>());
     expect(container.read(provider).isDirty, isTrue);
-    expect(container.read(provider), isA<TypedFormState>());
 
     final inputDecorator = find.descendant(of: firstField, matching: find.byType(InputDecorator));
     expect(tester.widget<InputDecorator>(inputDecorator).decoration.errorText, isNotEmpty);

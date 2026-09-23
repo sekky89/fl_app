@@ -9,8 +9,6 @@ fun requiredEnvironment(name: String): String = System.getenv(name)
     ?: throw GradleException("Environment variable $name must be set and non-empty.")
 
 val auth0Domain = requiredEnvironment("AUTH0_DOMAIN")
-val auth0ClientId = requiredEnvironment("AUTH0_CLIENT_ID")
-val apiBaseUrl = requiredEnvironment("API_BASE_URL")
 
 android {
     namespace = "jp.example.fieldflow"
@@ -39,26 +37,18 @@ android {
             applicationIdSuffix = ".dev"
             resValue("string", "app_name", "FieldFlow Dev")
             manifestPlaceholders["appIcon"] = "@drawable/ic_launcher_dev"
-            buildConfigField("String", "APP_FLAVOR", "\"dev\"")
         }
         create("stg") {
             dimension = "environment"
             applicationIdSuffix = ".stg"
             resValue("string", "app_name", "FieldFlow Staging")
             manifestPlaceholders["appIcon"] = "@drawable/ic_launcher_stg"
-            buildConfigField("String", "APP_FLAVOR", "\"stg\"")
         }
         create("prod") {
             dimension = "environment"
             resValue("string", "app_name", "FieldFlow")
             manifestPlaceholders["appIcon"] = "@drawable/ic_launcher_prod"
-            buildConfigField("String", "APP_FLAVOR", "\"prod\"")
         }
-    }
-
-    buildFeatures {
-        buildConfig = true
-        resValues = true
     }
 
     buildTypes {
@@ -75,9 +65,6 @@ android {
             "auth0Domain" to auth0Domain,
             "auth0Scheme" to "https"
         )
-        buildConfigField("String", "AUTH0_DOMAIN", "\"$auth0Domain\"")
-        buildConfigField("String", "AUTH0_CLIENT_ID", "\"$auth0ClientId\"")
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 }
 

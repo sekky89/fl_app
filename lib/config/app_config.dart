@@ -19,25 +19,29 @@ final class AppConfig {
     required this.auth0ClientId,
   });
 
-  factory AppConfig.fromPlatformMap(Map<Object?, Object?> values) {
-    String requiredString(String key) {
-      final value = values[key];
-      if (value is! String || value.trim().isEmpty) {
-        throw FormatException('Missing required app configuration: $key');
+  factory AppConfig.fromBuildValues({
+    required String? flavor,
+    required String apiBaseUrl,
+    required String auth0Domain,
+    required String auth0ClientId,
+  }) {
+    String requiredString(String? value, String name) {
+      if (value == null || value.trim().isEmpty) {
+        throw FormatException('Missing required app configuration: $name');
       }
       return value.trim();
     }
 
-    final apiBaseUrl = Uri.parse(requiredString('apiBaseUrl'));
-    if (!apiBaseUrl.hasScheme || !apiBaseUrl.hasAuthority) {
+    final parsedApiBaseUrl = Uri.parse(requiredString(apiBaseUrl, 'apiBaseUrl'));
+    if (!parsedApiBaseUrl.hasScheme || !parsedApiBaseUrl.hasAuthority) {
       throw const FormatException('apiBaseUrl must be an absolute URL');
     }
 
     return AppConfig(
-      flavor: AppFlavor.parse(requiredString('flavor')),
-      apiBaseUrl: apiBaseUrl,
-      auth0Domain: requiredString('auth0Domain'),
-      auth0ClientId: requiredString('auth0ClientId'),
+      flavor: AppFlavor.parse(requiredString(flavor, 'flavor')),
+      apiBaseUrl: parsedApiBaseUrl,
+      auth0Domain: requiredString(auth0Domain, 'auth0Domain'),
+      auth0ClientId: requiredString(auth0ClientId, 'auth0ClientId'),
     );
   }
 
