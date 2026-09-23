@@ -126,7 +126,7 @@ final class SessionControllerProvider
   }
 }
 
-String _$sessionControllerHash() => r'c2c0b2d850ec69569222d5bc7fa2bb0fc29b82af';
+String _$sessionControllerHash() => r'a9609b3c50bf4c0e0a7686614106203ea6fd79ce';
 
 abstract class _$SessionController extends $Notifier<SessionState> {
   SessionState build();

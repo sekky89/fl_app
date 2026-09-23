@@ -41,7 +41,7 @@ final class StartupControllerProvider
   }
 }
 
-String _$startupControllerHash() => r'e745f9aa08330322ce291d1cca10865f7feb2457';
+String _$startupControllerHash() => r'8a2f3b6c7e035f8398931c5136f25bf29dcab513';
 
 abstract class _$StartupController extends $Notifier<StartupState> {
   StartupState build();

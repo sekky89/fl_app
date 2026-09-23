@@ -1,20 +1,21 @@
-final class Auth0Configuration {
-  const Auth0Configuration({
-    required this.domain,
-    required this.clientId,
-    this.audience,
-    this.webRedirectUrl,
-    this.webReturnToUrl,
-    this.useHttpsCallback = true,
-    this.scopes = const {'openid', 'profile', 'email', 'offline_access'},
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String domain;
-  final String clientId;
-  final String? audience;
-  final String? webRedirectUrl;
-  final String? webReturnToUrl;
-  final bool useHttpsCallback;
+part 'auth0_configuration.freezed.dart';
+
+@freezed
+abstract class Auth0Configuration with _$Auth0Configuration {
+  Auth0Configuration._({required Set<String> scopes}) : scopes = Set.unmodifiable(scopes);
+
+  factory Auth0Configuration({
+    required String domain,
+    required String clientId,
+    String? audience,
+    String? webRedirectUrl,
+    String? webReturnToUrl,
+    @Default(true) bool useHttpsCallback,
+    @Default({'openid', 'profile', 'email', 'offline_access'}) Set<String> scopes,
+  }) = _Auth0Configuration;
+
   final Set<String> scopes;
 
   bool get isValid => domain.trim().isNotEmpty && clientId.trim().isNotEmpty;

@@ -1,5 +1,8 @@
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:image_recognition/image_recognition.dart';
+
+part 'inventory_recognition.freezed.dart';
 
 enum InventoryRecognitionRejection {
   emptyEventId,
@@ -13,16 +16,20 @@ sealed class InventoryRecognitionAdapterResult {
   const InventoryRecognitionAdapterResult();
 }
 
-final class InventoryRecognitionAccepted extends InventoryRecognitionAdapterResult {
-  const InventoryRecognitionAccepted(this.scanResult);
+@freezed
+abstract class InventoryRecognitionAccepted extends InventoryRecognitionAdapterResult
+    with _$InventoryRecognitionAccepted {
+  const InventoryRecognitionAccepted._() : super();
 
-  final InventoryScanResult scanResult;
+  const factory InventoryRecognitionAccepted(InventoryScanResult scanResult) = _InventoryRecognitionAccepted;
 }
 
-final class InventoryRecognitionRejected extends InventoryRecognitionAdapterResult {
-  const InventoryRecognitionRejected(this.reason);
+@freezed
+abstract class InventoryRecognitionRejected extends InventoryRecognitionAdapterResult
+    with _$InventoryRecognitionRejected {
+  const InventoryRecognitionRejected._() : super();
 
-  final InventoryRecognitionRejection reason;
+  const factory InventoryRecognitionRejected(InventoryRecognitionRejection reason) = _InventoryRecognitionRejected;
 }
 
 abstract interface class InventoryRecognitionAdapter {

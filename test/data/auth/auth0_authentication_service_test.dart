@@ -107,7 +107,7 @@ void main() {
 
   test('invalid configuration yields a normalized configuration failure', () async {
     final invalidService = Auth0AuthenticationService(
-      client: createAuth0Client(const Auth0Configuration(domain: '', clientId: '')),
+      client: createAuth0Client(Auth0Configuration(domain: '', clientId: '')),
       clock: Clock.fixed(now),
     );
     addTearDown(invalidService.dispose);

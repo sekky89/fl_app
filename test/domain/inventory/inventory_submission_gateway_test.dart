@@ -15,6 +15,38 @@ void main() {
     expect(command.idempotencyKey, 'submission-1');
   });
 
+  test('command compares by value and keeps required metadata valid on copy', () {
+    expect(_command(), _command());
+    expect(
+      () => _command().copyWith(userId: ''),
+      throwsA(isA<ArgumentError>().having((error) => error.name, 'name', 'userId')),
+    );
+  });
+
+  test('field errors snapshot parameters and compare by value', () {
+    final parameters = {'minimum': '1'};
+    final error = InventorySubmissionFieldError(
+      fieldId: 'quantity',
+      code: 'quantity.out_of_range',
+      parameters: parameters,
+    );
+    parameters['minimum'] = '2';
+
+    expect(error.parameters, {'minimum': '1'});
+    expect(() => error.parameters['minimum'] = '3', throwsUnsupportedError);
+    expect(
+      error,
+      InventorySubmissionFieldError(fieldId: 'quantity', code: 'quantity.out_of_range', parameters: {'minimum': '1'}),
+    );
+  });
+
+  test('confirmed outcomes compare by receipt value', () {
+    expect(
+      const InventorySubmissionConfirmed(InventorySubmissionReceipt(submissionId: 'submission-1')),
+      const InventorySubmissionConfirmed(InventorySubmissionReceipt(submissionId: 'submission-1')),
+    );
+  });
+
   test('online gateway returns a confirmed receipt', () async {
     const receipt = InventorySubmissionReceipt(submissionId: 'operation-1');
     const gateway = OnlineInventorySubmissionGateway(_Remote(receipt: receipt));

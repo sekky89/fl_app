@@ -1,16 +1,18 @@
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'inventory_submission_gateway.freezed.dart';
 
 /// Stable business command used for an immediate API submission.
-final class InventorySubmissionCommand {
-  InventorySubmissionCommand({
-    required this.request,
-    required this.userId,
-    required this.workflowId,
-    required this.actionId,
-    required this.configurationVersion,
-    required this.actionContractVersion,
-    required this.idempotencyKey,
-    required this.createdAt,
+@freezed
+abstract class InventorySubmissionCommand with _$InventorySubmissionCommand {
+  InventorySubmissionCommand._({
+    required String userId,
+    required String workflowId,
+    required String actionId,
+    required String configurationVersion,
+    required String actionContractVersion,
+    required String idempotencyKey,
   }) {
     _requireValue(userId, 'userId');
     _requireValue(workflowId, 'workflowId');
@@ -20,14 +22,16 @@ final class InventorySubmissionCommand {
     _requireValue(idempotencyKey, 'idempotencyKey');
   }
 
-  final InventorySubmissionRequest request;
-  final String userId;
-  final String workflowId;
-  final String actionId;
-  final String configurationVersion;
-  final String actionContractVersion;
-  final String idempotencyKey;
-  final DateTime createdAt;
+  factory InventorySubmissionCommand({
+    required InventorySubmissionRequest request,
+    required String userId,
+    required String workflowId,
+    required String actionId,
+    required String configurationVersion,
+    required String actionContractVersion,
+    required String idempotencyKey,
+    required DateTime createdAt,
+  }) = _InventorySubmissionCommand;
 
   static void _requireValue(String value, String name) {
     if (value.isEmpty) throw ArgumentError.value(value, name, 'must not be empty');
@@ -39,10 +43,11 @@ sealed class InventorySubmissionOutcome {
 }
 
 /// Server confirmation was obtained during the foreground request.
-final class InventorySubmissionConfirmed extends InventorySubmissionOutcome {
-  const InventorySubmissionConfirmed(this.receipt);
+@freezed
+abstract class InventorySubmissionConfirmed extends InventorySubmissionOutcome with _$InventorySubmissionConfirmed {
+  const InventorySubmissionConfirmed._() : super();
 
-  final InventorySubmissionReceipt receipt;
+  const factory InventorySubmissionConfirmed(InventorySubmissionReceipt receipt) = _InventorySubmissionConfirmed;
 }
 
 enum InventorySubmissionFailureKind {
@@ -60,19 +65,20 @@ enum InventorySubmissionFailureKind {
 }
 
 /// Server-side field validation normalized independently of generated API types.
-final class InventorySubmissionFieldError {
-  InventorySubmissionFieldError({
-    this.targetItemId,
-    required this.fieldId,
-    required this.code,
-    Map<String, String> parameters = const {},
-  }) : parameters = Map.unmodifiable(parameters);
+@freezed
+abstract class InventorySubmissionFieldError with _$InventorySubmissionFieldError {
+  InventorySubmissionFieldError._({required Map<String, String> parameters})
+    : parameters = Map.unmodifiable(parameters);
+
+  factory InventorySubmissionFieldError({
+    String? targetItemId,
+    required String fieldId,
+    required String code,
+    @Default({}) Map<String, String> parameters,
+  }) = _InventorySubmissionFieldError;
 
   /// Target line when the server can attribute the validation failure precisely.
   /// Null represents a request-wide field failure.
-  final String? targetItemId;
-  final String fieldId;
-  final String code;
   final Map<String, String> parameters;
 }
 
