@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +43,21 @@ class LoginScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: ds.AppSpacing.small),
                       Text(l10n.loginDescription, textAlign: TextAlign.center),
+                      if (ref.watch(sessionControllerProvider) case SessionUnauthenticated(
+                        authenticationFailure: final failure?,
+                      )) ...[
+                        const SizedBox(height: ds.AppSpacing.medium),
+                        ds.StateCard(
+                          semanticId: LoginSemanticIds.error,
+                          variant: ds.StateCardVariant.error,
+                          title: failure == AuthenticationFailureKind.invalidConfiguration
+                              ? l10n.globalFatalInitializationTitle
+                              : l10n.globalServiceUnavailableTitle,
+                          message: failure == AuthenticationFailureKind.invalidConfiguration
+                              ? l10n.globalFatalInitializationMessage
+                              : l10n.globalServiceUnavailableMessage,
+                        ),
+                      ],
                       const SizedBox(height: ds.AppSpacing.large),
                       Semantics(
                         key: ValueKey<String>(LoginSemanticIds.submit.value),
@@ -95,6 +111,7 @@ class ConfigurationErrorScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final session = ref.watch(sessionControllerProvider);
     return Scaffold(
       body: Center(
         child: Padding(
@@ -109,9 +126,11 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                   semanticId: LoginSemanticIds.error,
                   actionSemanticId: FeedbackSemanticIds.errorRetry,
                   variant: ds.StateCardVariant.error,
-                  title: l10n.configurationError,
+                  title: session is SessionLoadError && session.kind == SessionLoadFailureKind.unavailable
+                      ? l10n.globalServiceUnavailableTitle
+                      : l10n.configurationError,
                   actionLabel: l10n.retry,
-                  onAction: ref.read(sessionControllerProvider.notifier).login,
+                  onAction: ref.read(sessionControllerProvider.notifier).retrySessionLoad,
                 ),
                 const SizedBox(height: ds.AppSpacing.medium),
                 Semantics(

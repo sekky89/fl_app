@@ -404,6 +404,8 @@ Native Launch Screen（flutter_native_splash）
                 └── Child page scope
 ```
 
+起動からログアウトまでの状態はApp scopeの単一のsession ownerが保持する。Splashでの環境設定、認証復元／Universal Login、必須SDK初期化、Login-session設定の取得・検証を順に実行し、画面はその排他的な状態を表示する。Router用の状態はここから導出し、別の長寿命controllerや重複したstatusを保持しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗はSplashへ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。Login sessionのIDと検証済み設定は認証成功後に一度だけ生成し、logout・認証期限切れ時には進行中の取得結果が旧sessionを復活させない。
+
 - `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
 - `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
 - Native Launch Screenの直後にFlutterのSplash／Bootstrap画面を表示し、環境設定、認証セッション復元、最低限必要なSDKの初期化を非同期で行う。

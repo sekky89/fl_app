@@ -48,4 +48,4 @@ final class AppConfigProvider
   }
 }
 
-String _$appConfigHash() => r'87d4be7aa726dbf1d23daf7a240841e98c9a53e3';
+String _$appConfigHash() => r'1a3bdee528f2275b0bb5381b621aa5e67cca3f41';

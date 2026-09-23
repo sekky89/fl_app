@@ -74,7 +74,7 @@ final class LoginSessionConfigurationProvider
 }
 
 String _$loginSessionConfigurationHash() =>
-    r'77dcdaed3b0fd97ce7ffbdc02abe4c5c58d28c12';
+    r'7bb9e39a2c0dda8cac89f3d862727586bd8bbaef';
 
 final class LoginSessionConfigurationFamily extends $Family
     with $FunctionalFamilyOverride<SessionConfiguration, LoginSessionId> {
@@ -126,7 +126,7 @@ final class SessionControllerProvider
   }
 }
 
-String _$sessionControllerHash() => r'a9609b3c50bf4c0e0a7686614106203ea6fd79ce';
+String _$sessionControllerHash() => r'3633eb4ab54108e9b45e8c7c3749640e677228c0';
 
 abstract class _$SessionController extends $Notifier<SessionState> {
   SessionState build();

@@ -2,41 +2,45 @@ import 'dart:async';
 
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
-import 'package:fl_app/domain/session/session_repository.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('logout invalidates an in-flight login completion', () async {
+  test('logout invalidates an in-flight session load', () async {
     final repository = _CompletingSessionRepository();
-    final container = ProviderContainer(overrides: [sessionRepositoryProvider.overrideWithValue(repository)]);
+    final container = _container(repository);
     addTearDown(container.dispose);
 
     final controller = container.read(sessionControllerProvider.notifier);
-    final login = controller.login();
-    expect(container.read(sessionControllerProvider).status, SessionStatus.loading);
+    final loading = controller.bootstrap();
+    await repository.started.future;
+    expect(container.read(sessionControllerProvider), isA<SessionLoading>());
 
     await controller.logout();
     repository.configuration.complete(fixtureSessionConfiguration);
-    await login;
+    await loading;
 
-    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
   });
 
-  test('authentication expiry invalidates an in-flight login completion', () async {
+  test('authentication expiry invalidates an in-flight session load', () async {
     final repository = _CompletingSessionRepository();
-    final container = ProviderContainer(overrides: [sessionRepositoryProvider.overrideWithValue(repository)]);
+    final container = _container(repository);
     addTearDown(container.dispose);
 
     final controller = container.read(sessionControllerProvider.notifier);
-    final login = controller.login();
+    final loading = controller.bootstrap();
+    await repository.started.future;
     await controller.authenticationExpired();
     repository.configuration.complete(fixtureSessionConfiguration);
-    await login;
+    await loading;
 
-    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
   });
 
   test('login captures an immutable configuration snapshot', () async {
@@ -60,16 +64,10 @@ void main() {
       workflows: workflows,
       routes: routes,
     );
-    final container = ProviderContainer(
-      overrides: [
-        sessionRepositoryProvider.overrideWithValue(
-          FakeSessionRepository(delay: Duration.zero, configuration: configuration),
-        ),
-      ],
-    );
+    final container = _container(FakeSessionRepository(delay: Duration.zero, configuration: configuration));
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).login();
+    await container.read(sessionControllerProvider.notifier).bootstrap();
     final snapshot = container.read(sessionControllerProvider).configuration!;
     workflows.clear();
     routes.clear();
@@ -84,16 +82,14 @@ void main() {
 
   test('login session is keyed and invokes app cleanup before logout', () async {
     final terminatedUsers = <String>[];
-    final container = ProviderContainer(
-      overrides: [
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
-        sessionTerminationProvider.overrideWithValue((sessionId, userId) async => terminatedUsers.add(userId)),
-      ],
+    final container = _container(
+      const FakeSessionRepository(delay: Duration.zero),
+      termination: (userId) async => terminatedUsers.add(userId),
     );
     addTearDown(container.dispose);
 
     final controller = container.read(sessionControllerProvider.notifier);
-    await controller.login();
+    await controller.bootstrap();
     final ready = container.read(sessionControllerProvider);
     final sessionId = ready.sessionId!;
     expect(sessionId.value, isNotEmpty);
@@ -103,16 +99,69 @@ void main() {
     await container.pump();
 
     expect(terminatedUsers, ['fixture-user']);
-    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
     expect(() => container.read(loginSessionConfigurationProvider(sessionId)), throwsA(anything));
+  });
+
+  test('repository failure is not reported as invalid route configuration', () async {
+    final container = _container(_FailingSessionRepository());
+    addTearDown(container.dispose);
+
+    await container.read(sessionControllerProvider.notifier).bootstrap();
+
+    expect(
+      container.read(sessionControllerProvider),
+      isA<SessionLoadError>().having((state) => state.kind, 'kind', SessionLoadFailureKind.unavailable),
+    );
   });
 }
 
+ProviderContainer _container(SessionRepository repository, {SessionTermination? termination}) => ProviderContainer(
+  overrides: [
+    splashDelayProvider.overrideWithValue(Duration.zero),
+    startupAuthenticationServiceProvider.overrideWithValue(const _RestoredAuthenticationService()),
+    sessionRepositoryProvider.overrideWithValue(repository),
+    if (termination != null) sessionTerminationProvider.overrideWithValue(termination),
+  ],
+);
+
+final class _RestoredAuthenticationService implements AuthenticationService {
+  const _RestoredAuthenticationService();
+
+  @override
+  Future<AuthenticationState> restore() async =>
+      const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
+
+  @override
+  Future<AuthenticationSignedIn> signIn() async => throw StateError('signIn should not be called');
+
+  @override
+  Future<void> signOut() async {}
+
+  @override
+  Future<String?> accessToken() async => null;
+}
+
 final class _CompletingSessionRepository implements SessionRepository {
+  final started = Completer<void>();
   final configuration = Completer<SessionConfiguration>();
 
   @override
-  Future<SessionConfiguration> loadConfiguration() => configuration.future;
+  Future<SessionConfiguration> loadConfiguration() {
+    started.complete();
+    return configuration.future;
+  }
+
+  @override
+  Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];
+
+  @override
+  Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
+}
+
+final class _FailingSessionRepository implements SessionRepository {
+  @override
+  Future<SessionConfiguration> loadConfiguration() async => throw StateError('offline');
 
   @override
   Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];

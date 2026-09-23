@@ -54,7 +54,7 @@ final class SessionRepositoryProvider
   }
 }
 
-String _$sessionRepositoryHash() => r'1d8bebc79d9ab387408c7f4839580a3d6a3f8ef9';
+String _$sessionRepositoryHash() => r'7c4935cfb58601834b468659443b6e2def764303';
 
 @ProviderFor(loadSessionConfigurationUseCase)
 final loadSessionConfigurationUseCaseProvider =
@@ -105,7 +105,7 @@ final class LoadSessionConfigurationUseCaseProvider
 }
 
 String _$loadSessionConfigurationUseCaseHash() =>
-    r'ec615a9d440b02029f6e40dfca3279045c3d311b';
+    r'ed8b50902feabcd6bdbd12c1cc2962672a011282';
 
 @ProviderFor(uuid)
 final uuidProvider = UuidProvider._();
@@ -188,64 +188,12 @@ final class SplashDelayProvider
 
 String _$splashDelayHash() => r'89c0396e776204fe76b14d015e131640bc565a2b';
 
-/// App-level orchestration executed immediately before a login session loads.
-
-@ProviderFor(sessionActivation)
-final sessionActivationProvider = SessionActivationProvider._();
-
-/// App-level orchestration executed immediately before a login session loads.
-
-final class SessionActivationProvider
-    extends
-        $FunctionalProvider<
-          SessionActivation,
-          SessionActivation,
-          SessionActivation
-        >
-    with $Provider<SessionActivation> {
-  /// App-level orchestration executed immediately before a login session loads.
-  SessionActivationProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'sessionActivationProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$sessionActivationHash();
-
-  @$internal
-  @override
-  $ProviderElement<SessionActivation> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  SessionActivation create(Ref ref) {
-    return sessionActivation(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(SessionActivation value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<SessionActivation>(value),
-    );
-  }
-}
-
-String _$sessionActivationHash() => r'39427213e74ab5b3400c2b7cf82e535d4962aeeb';
-
-/// App composition cleanup that must run before login-session state is cleared.
+/// Clears app-owned UI feedback before ending the login session.
 
 @ProviderFor(sessionTermination)
 final sessionTerminationProvider = SessionTerminationProvider._();
 
-/// App composition cleanup that must run before login-session state is cleared.
+/// Clears app-owned UI feedback before ending the login session.
 
 final class SessionTerminationProvider
     extends
@@ -255,7 +203,7 @@ final class SessionTerminationProvider
           SessionTermination
         >
     with $Provider<SessionTermination> {
-  /// App composition cleanup that must run before login-session state is cleared.
+  /// Clears app-owned UI feedback before ending the login session.
   SessionTerminationProvider._()
     : super(
         from: null,
@@ -291,4 +239,4 @@ final class SessionTerminationProvider
 }
 
 String _$sessionTerminationHash() =>
-    r'a74855e0d10430507db7f95a6168524f1fb877ea';
+    r'38f4dcd6962a8ee20e20869b0f6d72627da322e4';

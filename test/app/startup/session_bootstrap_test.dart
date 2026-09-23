@@ -1,7 +1,8 @@
+import 'dart:async';
+
 import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/config/app_config.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -10,7 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('runs typed startup steps in order and publishes resolved dependencies', () async {
+  test('runs bootstrap dependencies in order and publishes app configuration', () async {
     final calls = <String>[];
     final authentication = _FakeAuthenticationService(
       restoreResult: const AuthenticationSignedOut(),
@@ -19,61 +20,13 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async {
           calls.add('config');
           return _configuration;
         }),
         startupAuthenticationServiceProvider.overrideWithValue(authentication),
         startupRequiredSdkInitializerProvider.overrideWithValue(() async => calls.add('sdk')),
-      ],
-    );
-    addTearDown(container.dispose);
-
-    await container.read(startupControllerProvider.notifier).start();
-
-    final state = container.read(startupControllerProvider);
-    expect(calls, ['config', 'auth', 'sdk']);
-    expect(state.phase, StartupPhase.succeeded);
-    expect(state.completedSteps, StartupStep.values);
-    expect(state.configuration, same(_configuration));
-    expect(container.read(appConfigProvider), same(_configuration));
-    expect(state.authentication, isA<AuthenticationSignedIn>());
-    expect(authentication.signInCalls, 1);
-  });
-
-  test('authentication failure can sign out and retry from a clean startup state', () async {
-    final authentication = _FakeAuthenticationService(
-      restoreError: const AuthenticationException(AuthenticationFailureKind.network),
-      restoreResult: const AuthenticationSignedOut(),
-    );
-    final container = ProviderContainer(
-      overrides: [
-        startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
-      ],
-    );
-    addTearDown(container.dispose);
-
-    final controller = container.read(startupControllerProvider.notifier);
-    await controller.start();
-    expect(container.read(startupControllerProvider).failure?.canSignOut, isTrue);
-
-    await controller.signOutAfterAuthenticationFailure();
-    await controller.start();
-
-    expect(authentication.signOutCalls, 1);
-    expect(container.read(startupControllerProvider).phase, StartupPhase.succeeded);
-  });
-
-  test('restored authentication proceeds through session loading to ready', () async {
-    final container = ProviderContainer(
-      overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWithValue(
-          _FakeAuthenticationService(
-            restoreResult: const AuthenticationSignedIn(AuthenticatedUser(userId: 'restored', displayName: 'User')),
-          ),
-        ),
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
       ],
     );
@@ -81,11 +34,59 @@ void main() {
 
     await container.read(sessionControllerProvider.notifier).bootstrap();
 
-    expect(container.read(startupControllerProvider).phase, StartupPhase.succeeded);
-    expect(container.read(sessionControllerProvider).status, SessionStatus.ready);
+    expect(calls, ['config', 'auth', 'sdk']);
+    expect(container.read(appConfigProvider), same(_configuration));
+    expect(container.read(sessionControllerProvider), isA<SessionReady>());
+    expect(authentication.signInCalls, 1);
   });
 
-  test('missing authentication opens Universal Login and proceeds to ready', () async {
+  test('authentication failure offers sign-out and retry', () async {
+    final authentication = _FakeAuthenticationService(
+      restoreError: const AuthenticationException(AuthenticationFailureKind.network),
+      restoreResult: const AuthenticationSignedOut(),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
+        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final controller = container.read(sessionControllerProvider.notifier);
+    await controller.bootstrap();
+    expect(
+      container.read(sessionControllerProvider),
+      isA<SessionSplash>().having((state) => state.failure?.canSignOut, 'canSignOut', isTrue),
+    );
+
+    await controller.signOutAfterBootstrapFailure();
+
+    expect(authentication.signOutCalls, 1);
+    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+  });
+
+  test('restored authentication loads the session without opening login', () async {
+    final authentication = _FakeAuthenticationService(
+      restoreResult: const AuthenticationSignedIn(AuthenticatedUser(userId: 'restored', displayName: 'User')),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(sessionControllerProvider.notifier).bootstrap();
+
+    expect(container.read(sessionControllerProvider), isA<SessionReady>());
+    expect(authentication.signInCalls, 0);
+  });
+
+  test('missing authentication opens Universal Login before loading session', () async {
     final authentication = _FakeAuthenticationService(
       restoreResult: const AuthenticationSignedOut(),
       signInResult: const AuthenticationSignedIn(AuthenticatedUser(userId: 'new-user', displayName: 'User')),
@@ -102,7 +103,7 @@ void main() {
     await container.read(sessionControllerProvider.notifier).bootstrap();
 
     expect(authentication.signInCalls, 1);
-    expect(container.read(sessionControllerProvider).status, SessionStatus.ready);
+    expect(container.read(sessionControllerProvider), isA<SessionReady>());
   });
 
   test('Universal Login cancellation leaves the Login retry route available', () async {
@@ -121,8 +122,70 @@ void main() {
 
     await container.read(sessionControllerProvider.notifier).bootstrap();
 
-    expect(container.read(startupControllerProvider).phase, StartupPhase.succeeded);
-    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+  });
+
+  test('manual login distinguishes cancellation from service failure', () async {
+    final authentication = _FakeAuthenticationService(
+      restoreResult: const AuthenticationSignedOut(),
+      signInError: const AuthenticationException(AuthenticationFailureKind.cancelled),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+      ],
+    );
+    addTearDown(container.dispose);
+    final controller = container.read(sessionControllerProvider.notifier);
+    await controller.bootstrap();
+
+    authentication.signInError = const AuthenticationException(AuthenticationFailureKind.network);
+    await controller.authenticate();
+    expect(
+      container.read(sessionControllerProvider),
+      isA<SessionUnauthenticated>().having(
+        (state) => state.authenticationFailure,
+        'authenticationFailure',
+        AuthenticationFailureKind.network,
+      ),
+    );
+
+    authentication.signInError = const AuthenticationException(AuthenticationFailureKind.cancelled);
+    await controller.authenticate();
+    expect(
+      container.read(sessionControllerProvider),
+      isA<SessionUnauthenticated>().having((state) => state.authenticationFailure, 'authenticationFailure', isNull),
+    );
+  });
+  test('logout during authentication restore cannot revive the session', () async {
+    final pendingRestore = Completer<AuthenticationState>();
+    final restoreStarted = Completer<void>();
+    final authentication = _FakeAuthenticationService(
+      restoreResult: const AuthenticationSignedOut(),
+      restoreFuture: pendingRestore.future,
+      onRestore: restoreStarted.complete,
+    );
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
+        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final controller = container.read(sessionControllerProvider.notifier);
+    final bootstrap = controller.bootstrap();
+    await restoreStarted.future;
+    await controller.logout();
+    pendingRestore.complete(
+      const AuthenticationSignedIn(AuthenticatedUser(userId: 'old-user', displayName: 'Old User')),
+    );
+    await bootstrap;
+
+    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(authentication.signInCalls, 0);
   });
 }
 
@@ -137,6 +200,7 @@ final class _FakeAuthenticationService implements AuthenticationService {
   _FakeAuthenticationService({
     required this.restoreResult,
     this.restoreError,
+    this.restoreFuture,
     this.signInResult,
     this.signInError,
     this.onRestore,
@@ -144,8 +208,9 @@ final class _FakeAuthenticationService implements AuthenticationService {
 
   final AuthenticationState restoreResult;
   Object? restoreError;
+  final Future<AuthenticationState>? restoreFuture;
   final AuthenticationSignedIn? signInResult;
-  final Object? signInError;
+  Object? signInError;
   final void Function()? onRestore;
   int signOutCalls = 0;
   int signInCalls = 0;
@@ -153,6 +218,7 @@ final class _FakeAuthenticationService implements AuthenticationService {
   @override
   Future<AuthenticationState> restore() async {
     onRestore?.call();
+    if (restoreFuture case final future?) return future;
     final error = restoreError;
     restoreError = null;
     if (error != null) throw error;

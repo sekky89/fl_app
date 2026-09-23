@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/app/startup/startup_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +12,8 @@ class SplashScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(startupControllerProvider);
+    final session = ref.watch(sessionControllerProvider);
+    final state = session is SessionSplash ? session : const SessionSplash();
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: Semantics(
@@ -99,7 +99,7 @@ final class _StartupFailureContent extends ConsumerWidget {
   }
 }
 
-String _startupStatusLabel(AppLocalizations l10n, StartupState state) => state.failure == null
+String _startupStatusLabel(AppLocalizations l10n, SessionSplash state) => state.failure == null
     ? l10n.loadingSession
     : state.failure!.retryable
     ? l10n.globalServiceUnavailableTitle
