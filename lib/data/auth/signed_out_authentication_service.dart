@@ -6,12 +6,6 @@ final class SignedOutAuthenticationService implements AuthenticationService {
   const SignedOutAuthenticationService();
 
   @override
-  AuthenticationState get currentState => const AuthenticationSignedOut();
-
-  @override
-  Stream<AuthenticationState> get stateChanges => const Stream.empty();
-
-  @override
   Future<AuthenticationState> restore() async => const AuthenticationSignedOut();
 
   @override
@@ -20,4 +14,7 @@ final class SignedOutAuthenticationService implements AuthenticationService {
 
   @override
   Future<void> signOut() async {}
+
+  @override
+  Future<String?> accessToken() async => null;
 }

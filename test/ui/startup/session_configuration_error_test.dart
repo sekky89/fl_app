@@ -1,5 +1,6 @@
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
@@ -8,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/business_app_test_harness.dart';
+
 void main() {
   testWidgets('invalid route configuration blocks menu and offers retry', (tester) async {
     final repository = _SequenceSessionRepository([_invalidConfiguration(), fixtureSessionConfiguration]);
@@ -15,6 +18,7 @@ void main() {
       ProviderScope(
         overrides: [
           sessionRepositoryProvider.overrideWithValue(repository),
+          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
           splashDelayProvider.overrideWithValue(Duration.zero),
         ],
         child: const App(),
@@ -39,6 +43,7 @@ void main() {
       ProviderScope(
         overrides: [
           sessionRepositoryProvider.overrideWithValue(_SequenceSessionRepository([_invalidConfiguration()])),
+          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
           splashDelayProvider.overrideWithValue(Duration.zero),
         ],
         child: const App(),

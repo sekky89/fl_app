@@ -1,11 +1,9 @@
 import 'package:fl_app/domain/feedback/user_feedback.dart';
-import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_recognition/image_recognition.dart';
 
 typedef InventoryRepositoryContractFactory = InventoryRepository Function();
-typedef Auth0ClientContractFactory = Auth0Client Function();
 typedef ImageRecognitionSessionContractFactory = ImageRecognitionSession Function();
 typedef HapticFeedbackContractFactory = HapticFeedbackService Function();
 
@@ -38,53 +36,6 @@ void inventoryRepositoryContract(String adapterName, InventoryRepositoryContract
           ),
         ),
       );
-    });
-  });
-}
-
-void auth0ClientContract(
-  String adapterName,
-  Auth0ClientContractFactory create, {
-  required bool available,
-}) {
-  group('$adapterName Auth0Client contract', () {
-    test('implements restore, sign-in, credential refresh, and sign-out with typed outcomes', () async {
-      final client = create();
-      if (!available) {
-        for (final operation in <Future<void> Function()>[
-          () async {
-            await client.restore();
-          },
-          () async {
-            await client.signIn();
-          },
-          () async {
-            await client.credentials(forceRefresh: true);
-          },
-          client.signOut,
-        ]) {
-          await expectLater(
-            operation(),
-            throwsA(
-              isA<Auth0ClientException>().having(
-                (error) => error.kind,
-                'kind',
-                Auth0ClientFailureKind.unavailable,
-              ),
-            ),
-          );
-        }
-        return;
-      }
-
-      final restored = await client.restore();
-      final signedIn = await client.signIn();
-      final refreshed = await client.credentials(forceRefresh: true);
-      await client.signOut();
-
-      expect(restored?.userId, isNotEmpty);
-      expect(signedIn.accessToken, isNotEmpty);
-      expect(refreshed?.expiresAt.isUtc, isTrue);
     });
   });
 }

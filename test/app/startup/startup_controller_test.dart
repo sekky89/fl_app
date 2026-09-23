@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -153,12 +151,6 @@ final class _FakeAuthenticationService implements AuthenticationService {
   int signInCalls = 0;
 
   @override
-  AuthenticationState get currentState => restoreResult;
-
-  @override
-  Stream<AuthenticationState> get stateChanges => const Stream.empty();
-
-  @override
   Future<AuthenticationState> restore() async {
     onRestore?.call();
     final error = restoreError;
@@ -178,4 +170,7 @@ final class _FakeAuthenticationService implements AuthenticationService {
 
   @override
   Future<void> signOut() async => signOutCalls++;
+
+  @override
+  Future<String?> accessToken() async => null;
 }

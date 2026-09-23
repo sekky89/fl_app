@@ -1,117 +1,112 @@
-import 'dart:async';
-
+import 'package:auth0_flutter_platform_interface/auth0_flutter_platform_interface.dart' show Credentials;
 import 'package:clock/clock.dart';
-import 'package:fl_app/data/auth/auth0_client.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 
-/// Normalizes Auth0 lifecycle and credentials into the app authentication contract.
-final class Auth0AuthenticationService implements AuthenticationService, AccessTokenProvider {
+/// Adapts platform Auth0 operations to the application's authentication contract.
+final class Auth0AuthenticationService implements AuthenticationService {
   Auth0AuthenticationService({
-    required this.client,
+    required this.restoreCredentials,
+    required this.signInCredentials,
+    required this.signOutSdk,
+    required this.readCredentials,
     this.clock = const Clock(),
     this.expiryLeeway = const Duration(seconds: 30),
     this.logger,
   });
 
-  final Auth0Client client;
+  final Future<Credentials?> Function() restoreCredentials;
+  final Future<Credentials> Function() signInCredentials;
+  final Future<void> Function() signOutSdk;
+  final Future<Credentials?> Function() readCredentials;
   final Clock clock;
   final Duration expiryLeeway;
   final AppLogger? logger;
-  final _stateChanges = StreamController<AuthenticationState>.broadcast();
 
   AuthenticationState _currentState = const AuthenticationSignedOut();
-
-  @override
-  AuthenticationState get currentState => _currentState;
-
-  @override
-  Stream<AuthenticationState> get stateChanges => _stateChanges.stream;
 
   @override
   Future<AuthenticationState> restore() async {
     logger?.info(AppLogEvent.authenticationRestoreStarted);
     try {
-      final credentials = await client.restore();
+      final credentials = await restoreCredentials();
       if (credentials == null) return _transition(const AuthenticationSignedOut());
       if (!_isUsable(credentials)) return _transition(const AuthenticationExpired());
       return _transition(_signedIn(credentials));
-    } on Auth0ClientException catch (error, stackTrace) {
-      if (error.kind == Auth0ClientFailureKind.noCredentials) {
-        return _transition(const AuthenticationSignedOut());
-      }
-      if (error.kind == Auth0ClientFailureKind.expired) {
+    } on AuthenticationException catch (error, stackTrace) {
+      if (error.kind == AuthenticationFailureKind.expired) {
         return _transition(const AuthenticationExpired());
       }
       _logAdapterFailure(error, stackTrace);
-      throw _normalize(error);
+      rethrow;
     }
   }
 
   @override
   Future<AuthenticationSignedIn> signIn() async {
     try {
-      final credentials = await client.signIn();
+      final credentials = await signInCredentials();
       if (!_isUsable(credentials)) {
         _transition(const AuthenticationExpired());
         throw const AuthenticationException(AuthenticationFailureKind.unavailable, code: 'expired_credentials');
       }
-      final state = _signedIn(credentials);
-      _transition(state);
-      return state;
-    } on Auth0ClientException catch (error, stackTrace) {
+      return _transition(_signedIn(credentials));
+    } on AuthenticationException catch (error, stackTrace) {
       _logAdapterFailure(error, stackTrace);
-      throw _normalize(error);
+      rethrow;
     }
   }
 
   @override
   Future<void> signOut() async {
     try {
-      await client.signOut();
-    } on Auth0ClientException catch (error, stackTrace) {
-      // Keep the current state: remote logout and local credential clearing did not complete.
+      await signOutSdk();
+    } on AuthenticationException catch (error, stackTrace) {
+      // A failed SDK logout may leave locally stored credentials intact.
       _logAdapterFailure(error, stackTrace);
-      throw _normalize(error);
+      rethrow;
     }
     _transition(const AuthenticationSignedOut());
   }
 
   @override
-  Future<String?> accessToken({bool forceRefresh = false}) async {
+  Future<String?> accessToken() async {
     if (_currentState is! AuthenticationSignedIn) return null;
-
     try {
-      final credentials = await client.credentials(forceRefresh: forceRefresh);
+      final credentials = await readCredentials();
       if (credentials == null || !_isUsable(credentials)) {
         _transition(const AuthenticationExpired());
         return null;
       }
       _transition(_signedIn(credentials));
       return credentials.accessToken;
-    } on Auth0ClientException catch (error, stackTrace) {
-      if (error.kind == Auth0ClientFailureKind.noCredentials || error.kind == Auth0ClientFailureKind.expired) {
+    } on AuthenticationException catch (error, stackTrace) {
+      if (error.kind == AuthenticationFailureKind.expired) {
         _transition(const AuthenticationExpired());
         return null;
       }
       _logAdapterFailure(error, stackTrace);
-      throw _normalize(error);
+      rethrow;
     }
   }
 
-  Future<void> dispose() => _stateChanges.close();
+  bool _isUsable(Credentials credentials) =>
+      credentials.user.sub.trim().isNotEmpty &&
+      credentials.accessToken.isNotEmpty &&
+      credentials.expiresAt.toUtc().isAfter(clock.now().toUtc().add(expiryLeeway));
 
-  bool _isUsable(Auth0CredentialSnapshot credentials) {
-    if (credentials.userId.trim().isEmpty || credentials.accessToken.isEmpty) return false;
-    return credentials.expiresAt.isAfter(clock.now().toUtc().add(expiryLeeway));
+  AuthenticationSignedIn _signedIn(Credentials credentials) {
+    final user = credentials.user;
+    return AuthenticationSignedIn(
+      AuthenticatedUser(
+        userId: user.sub,
+        displayName: user.name ?? user.preferredUsername ?? user.nickname ?? user.email ?? user.sub,
+      ),
+    );
   }
-
-  AuthenticationSignedIn _signedIn(Auth0CredentialSnapshot credentials) =>
-      AuthenticationSignedIn(AuthenticatedUser(userId: credentials.userId, displayName: credentials.displayName));
 
   T _transition<T extends AuthenticationState>(T next) {
     _currentState = next;
-    _stateChanges.add(next);
     logger?.info(switch (next) {
       AuthenticationSignedIn() => AppLogEvent.authenticationSignedIn,
       AuthenticationSignedOut() => AppLogEvent.authenticationSignedOut,
@@ -120,26 +115,12 @@ final class Auth0AuthenticationService implements AuthenticationService, AccessT
     return next;
   }
 
-  void _logAdapterFailure(Auth0ClientException error, StackTrace stackTrace) {
+  void _logAdapterFailure(AuthenticationException error, StackTrace stackTrace) {
     logger?.error(
       AppLogEvent.authenticationAdapterFailed,
       error,
       stackTrace,
-      context: AppLogContext(
-        attributes: {
-          'failureKind': error.kind.name,
-          ...?error.code == null ? null : {'code': error.code!},
-        },
-      ),
+      context: AppLogContext(attributes: {'failureKind': error.kind.name, if (error.code != null) 'code': error.code!}),
     );
   }
-
-  AuthenticationException _normalize(Auth0ClientException error) => AuthenticationException(switch (error.kind) {
-    Auth0ClientFailureKind.cancelled => AuthenticationFailureKind.cancelled,
-    Auth0ClientFailureKind.network => AuthenticationFailureKind.network,
-    Auth0ClientFailureKind.invalidConfiguration => AuthenticationFailureKind.invalidConfiguration,
-    Auth0ClientFailureKind.unavailable => AuthenticationFailureKind.unavailable,
-    Auth0ClientFailureKind.noCredentials || Auth0ClientFailureKind.expired => AuthenticationFailureKind.unavailable,
-    Auth0ClientFailureKind.unknown => AuthenticationFailureKind.unknown,
-  }, code: error.code);
 }

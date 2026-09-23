@@ -1,19 +1,18 @@
 import 'package:dio/dio.dart';
-import 'package:fl_app/domain/auth/authentication.dart';
 
 /// Resolves the current access token for every request and owns the
 /// transport-level Authorization header.
 final class BearerAuthorizationInterceptor extends Interceptor {
-  BearerAuthorizationInterceptor(this._accessTokenProvider);
+  BearerAuthorizationInterceptor(this._accessToken);
 
   static const headerName = 'Authorization';
 
-  final AccessTokenProvider _accessTokenProvider;
+  final Future<String?> Function() _accessToken;
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     try {
-      final token = (await _accessTokenProvider.accessToken())?.trim();
+      final token = (await _accessToken())?.trim();
       if (token == null || token.isEmpty) {
         options.headers.remove(headerName);
       } else {

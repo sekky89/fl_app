@@ -32,7 +32,7 @@ abstract class AuthenticationExpired extends AuthenticationState with _$Authenti
   const factory AuthenticationExpired() = _AuthenticationExpired;
 }
 
-enum AuthenticationFailureKind { cancelled, network, invalidConfiguration, unavailable, unknown }
+enum AuthenticationFailureKind { cancelled, network, invalidConfiguration, unavailable, expired, unknown }
 
 final class AuthenticationException implements Exception {
   const AuthenticationException(this.kind, {this.code});
@@ -43,18 +43,12 @@ final class AuthenticationException implements Exception {
 
 /// Login-session owner. Implementations hide Auth0 and platform WebView types.
 abstract interface class AuthenticationService {
-  AuthenticationState get currentState;
-
-  Stream<AuthenticationState> get stateChanges;
-
   Future<AuthenticationState> restore();
 
   Future<AuthenticationSignedIn> signIn();
 
   Future<void> signOut();
-}
 
-/// Supplies API credentials without exposing their persistence mechanism.
-abstract interface class AccessTokenProvider {
-  Future<String?> accessToken({bool forceRefresh = false});
+  /// Reads the SDK-managed token without retaining it in app state.
+  Future<String?> accessToken();
 }

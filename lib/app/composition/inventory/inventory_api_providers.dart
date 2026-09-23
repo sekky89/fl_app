@@ -6,7 +6,6 @@ import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/data/api/api_client_factory.dart';
 import 'package:fl_app/data/inventory/api_inventory_submission_service.dart';
 import 'package:fl_app/data/inventory/inventory_remote_submission_service.dart';
-import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -16,15 +15,11 @@ part 'inventory_api_providers.g.dart';
 @Riverpod(keepAlive: true)
 ApiClientConnection inventoryApiClient(Ref ref) {
   final authenticationService = ref.watch(startupAuthenticationServiceProvider);
-  final tokenProvider = switch (authenticationService) {
-    final AccessTokenProvider provider => provider,
-    _ => throw StateError('The configured authentication service does not provide access tokens.'),
-  };
 
   final client = ApiClientFactory(
     diagnostics: ref.watch(developmentDioDiagnosticsProvider),
     logger: ref.watch(appLoggerProvider),
-    accessTokenProvider: tokenProvider,
+    accessToken: authenticationService.accessToken,
   ).create(ref.watch(appConfigProvider).apiBaseUrl.toString());
   ref.onDispose(() => client.close(force: true));
   return client;

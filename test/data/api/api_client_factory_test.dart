@@ -4,10 +4,10 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/data/api/api_runtime.dart';
 import 'package:fl_app/data/api/api_client_factory.dart';
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
-import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talker/talker.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 void main() {
   group('ApiClientFactory', () {
@@ -27,7 +27,7 @@ void main() {
       addTearDown(() => client.dio.close(force: true));
 
       expect(client.dio.transformer, isA<FusedTransformer>());
-      expect(client.dio.interceptors, hasLength(1));
+      expect(client.dio.interceptors.whereType<TalkerDioLogger>(), hasLength(1));
     });
 
     test('reports a fused JSON decode failure to the application logger', () async {
@@ -43,9 +43,9 @@ void main() {
     });
 
     test('resolves and owns the Bearer token for every request', () async {
-      final tokens = _MutableAccessTokenProvider('first-token');
+      final tokens = _MutableTokenSource('first-token');
       final adapter = _RecordingAdapter();
-      final client = ApiClientFactory(accessTokenProvider: tokens).create('https://example.invalid');
+      final client = ApiClientFactory(accessToken: tokens.accessToken).create('https://example.invalid');
       addTearDown(() => client.dio.close(force: true));
       client.dio.httpClientAdapter = adapter;
 
@@ -60,7 +60,7 @@ void main() {
     test('does not send a caller-owned Authorization header without a token', () async {
       final adapter = _RecordingAdapter();
       final client = ApiClientFactory(
-        accessTokenProvider: _MutableAccessTokenProvider(null),
+        accessToken: _MutableTokenSource(null).accessToken,
       ).create('https://example.invalid');
       addTearDown(() => client.dio.close(force: true));
       client.dio.httpClientAdapter = adapter;
@@ -72,14 +72,13 @@ void main() {
   });
 }
 
-final class _MutableAccessTokenProvider implements AccessTokenProvider {
-  _MutableAccessTokenProvider(this.token);
+final class _MutableTokenSource {
+  _MutableTokenSource(this.token);
 
   String? token;
   int calls = 0;
 
-  @override
-  Future<String?> accessToken({bool forceRefresh = false}) async {
+  Future<String?> accessToken() async {
     calls++;
     return token;
   }

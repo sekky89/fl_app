@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
@@ -17,10 +18,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/business_app_test_harness.dart';
+
 void main() {
   testWidgets('non-numeric quantity remains visible, marks the form dirty, and is focused on review', (tester) async {
     final container = ProviderContainer(
       overrides: [
+        startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
         splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
@@ -79,6 +83,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
           splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
@@ -145,6 +150,7 @@ void main() {
     final targetProduct = targetShelfProducts[73];
     final container = ProviderContainer(
       overrides: [
+        startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
         splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(

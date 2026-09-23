@@ -59,7 +59,7 @@ final class InventoryApiClientProvider
 }
 
 String _$inventoryApiClientHash() =>
-    r'14e0d673fe0b16781020f27e98bdeb120dabafc8';
+    r'b5fe7efa4b009ec8e42111bc7ad5d49024cb1845';
 
 @ProviderFor(inventoryApiAcceptLanguage)
 final inventoryApiAcceptLanguageProvider =

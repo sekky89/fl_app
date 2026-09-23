@@ -47,7 +47,7 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
         startupAuthenticationServiceProvider.overrideWith((ref) {
           final configuration = ref.watch(appConfigProvider);
           return ref.watch(
-            authenticationServiceProvider(
+            auth0AuthenticationServiceProvider(
               Auth0Configuration(domain: configuration.auth0Domain, clientId: configuration.auth0ClientId),
             ),
           );

@@ -2,6 +2,8 @@ import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/data/inventory/fixture_inventory_submission_service.dart';
 import 'package:fl_app/data/session/fake_session_repository.dart';
@@ -18,6 +20,7 @@ Future<void> pumpBusinessApp(WidgetTester tester, {List<Override> overrides = co
           const FixtureInventorySubmissionService(FixtureSubmissionOutcome.success, delay: Duration.zero),
         ),
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
         inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
         submitInventoryUseCaseProvider.overrideWith((ref) => ref.watch(inventorySubmissionUseCaseProvider)),
         ...overrides,
@@ -36,6 +39,27 @@ const _submissionContext = InventorySubmissionContext(
   configurationVersion: 'test-v1',
   actionContractVersion: 'inventory-submission-v2',
 );
+
+final class FixtureAuthenticationService implements AuthenticationService {
+  int _signInCalls = 0;
+
+  @override
+  Future<AuthenticationState> restore() async => const AuthenticationSignedOut();
+
+  @override
+  Future<AuthenticationSignedIn> signIn() async {
+    if (_signInCalls++ == 0) {
+      throw const AuthenticationException(AuthenticationFailureKind.cancelled);
+    }
+    return const AuthenticationSignedIn(AuthenticatedUser(userId: 'test-user', displayName: 'Test User'));
+  }
+
+  @override
+  Future<void> signOut() async {}
+
+  @override
+  Future<String?> accessToken() async => null;
+}
 
 Future<void> loginBusinessApp(WidgetTester tester) async {
   final submit = find.bySemanticsIdentifier(LoginSemanticIds.submit.value);

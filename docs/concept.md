@@ -515,8 +515,8 @@ Native Launch Screen（flutter_native_splash）
 ## 認証
 
 - `auth0_flutter` を利用する。
-- Auth0 への依存は `auth` package 内へ閉じ込め、ViewModel は抽象化された Repository を利用する。
-- 認証情報は各プラットフォームの安全なストレージへ保存する。
+- Auth0 への依存は `data/auth` の adapter に閉じ込め、ViewModel は `AuthenticationService` を利用する。認証操作と API 用のトークン取得を重複した契約へ分割しない。
+- 認証情報の保存・必要時の更新は Auth0 SDK に任せる。アプリの state にトークンを保持せず、API リクエストごとに SDK から取得する。
 - Native と Web の認証フローおよびストレージ差異を View へ漏らさない。
 
 ## ローカルデータ管理

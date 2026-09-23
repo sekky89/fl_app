@@ -3,7 +3,6 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/data/api/api_client_connection.dart';
 import 'package:fl_app/data/api/api_runtime.dart';
 import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
-import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 
 /// Creates generated API clients for normal application traffic.
@@ -11,17 +10,17 @@ import 'package:fl_app/domain/observability/app_observability.dart';
 /// Dio owns the default [FusedTransformer] response-transform policy. Local
 /// development diagnostics may wrap that policy when explicitly composed.
 final class ApiClientFactory {
-  const ApiClientFactory({this.diagnostics, this.logger, this.accessTokenProvider});
+  const ApiClientFactory({this.diagnostics, this.logger, this.accessToken});
 
   final DevelopmentDioDiagnostics? diagnostics;
   final AppLogger? logger;
-  final AccessTokenProvider? accessTokenProvider;
+  final Future<String?> Function()? accessToken;
 
   ApiClientConnection create(String baseUrl) {
     final dio = Dio(BaseOptions(baseUrl: baseUrl));
-    final tokenProvider = accessTokenProvider;
-    if (tokenProvider != null) {
-      dio.interceptors.add(BearerAuthorizationInterceptor(tokenProvider));
+    final tokenReader = accessToken;
+    if (tokenReader != null) {
+      dio.interceptors.add(BearerAuthorizationInterceptor(tokenReader));
     }
     final appLogger = logger;
     if (appLogger != null) {
