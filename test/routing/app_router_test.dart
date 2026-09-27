@@ -1,4 +1,4 @@
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/app_router.dart';

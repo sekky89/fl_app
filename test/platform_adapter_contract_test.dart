@@ -1,5 +1,5 @@
 import 'package:fl_app/domain/feedback/user_feedback.dart';
-import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:image_recognition/image_recognition.dart';
 
 import 'support/platform_adapter_contract_suites.dart';

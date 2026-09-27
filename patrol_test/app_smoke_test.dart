@@ -1,6 +1,6 @@
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/ui/menu/menu_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';

@@ -1,4 +1,4 @@
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 

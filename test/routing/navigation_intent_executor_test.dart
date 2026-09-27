@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fl_app/domain/observability/app_observability.dart';
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';

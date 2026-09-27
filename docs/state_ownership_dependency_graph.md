@@ -54,7 +54,7 @@ providerはcompositionへ集約せず、Pageなら`ui/<feature>/pages/<page>`、
 `ui/<feature>/flow`、Login session／Appなら`app/<responsibility>`へ近接させる。
 
 物理配置は`ui → usecase/<domain>/use_cases → domain/<domain>`を上位側の依存方向とし、
-`data/<domain> → domain/<domain>`がRepository interfaceを実装する。usecaseはdata実装をimportしない。
+`infrastructure/<domain> → domain/<domain>`がRepository interfaceを実装する。usecaseはinfrastructure実装をimportしない。
 
 ## Stateの所有場所
 
@@ -83,7 +83,7 @@ flowchart LR
 | 複数PageにまたがるBusiness flow | `ui/<feature>/flow`のFlow ViewModel／Store | `FlowInstanceId`を必須keyにした`@riverpod` family | flow route hostがtreeから外れる |
 | Login session中に共有 | `app/<responsibility>`のSession Store | `LoginSessionId`等のtyped session keyを持ち、別userへ引き継がない | logout／認証期限切れ |
 | process中ずっと共有 | `app/<responsibility>`、またはApp全体のUI責務なら`ui/core` | `keepAlive: true`の理由と初期化／reset条件を明記する | root `ProviderScope`の破棄、または明示reset |
-| 再起動後も必要 | `data/<responsibility>`のStorage | providerではなくStorage／DBを正本とする | retention／削除契約による |
+| 再起動後も必要 | `infrastructure/<responsibility>`のStorage | providerではなくStorage／DBを正本とする | retention／削除契約による |
 
 配置だけで寿命を推測させず、短命stateはtyped instance IDとprovider family、App stateは`keepAlive`の理由、
 永続stateはStorage契約によって判別可能にする。引数のないauto-dispose providerは、その画面がroute tree上で
@@ -91,7 +91,7 @@ flowchart LR
 
 「共通」は利用箇所の数ではなく、所有者と変更理由で判定する。UIだけの共通処理は`ui/core`、複数state ownerから
 使うpureな業務規則は`domain`、data accessまたは複数Repositoryを調整する共有action／queryは`usecase`、外部接続は
-`data`、それらの実装選択と結線だけを`app/composition/<responsibility>`へ置く。同じfeature内の複数Pageで使うだけの
+`infrastructure`、それらの実装選択と結線だけを`app/composition/<responsibility>`へ置く。同じfeature内の複数Pageで使うだけの
 ロジックは、独立した業務責務にならない限りfeature内に留める。
 
 ## Riverpod providerの分類
@@ -153,5 +153,5 @@ flowchart LR
 - ViewはViewModel actionとViewModel／Store stateだけを利用する。
 - ViewModelからbusiness dataへアクセスする場合はstateless UseCaseを介する。
 - UseCase／Repository本体はplain Dartとし、`Ref`やproviderを受け取らない。
-- Repository／Service interfaceは上位側のdomain、差し替え可能なimplementationや外部SDK adapterはdata側、結線は`app/composition/<responsibility>`に置く。
+- Repository／Service interfaceは上位側のdomain、差し替え可能なimplementationや外部SDK adapterはinfrastructure側、結線は`app/composition/<responsibility>`に置く。
 - `ProviderContainer`をproduction feature内で生成して別のstate graphを作らない。

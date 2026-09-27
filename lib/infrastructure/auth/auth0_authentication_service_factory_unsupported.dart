@@ -1,0 +1,17 @@
+import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
+import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
+
+Auth0AuthenticationService createPlatformAuth0AuthenticationService(
+  Auth0Configuration configuration, {
+  AppLogger? logger,
+}) => Auth0AuthenticationService(
+  restoreCredentials: () => _unavailable(),
+  signInCredentials: () => _unavailable(),
+  signOutSdk: () => _unavailable(),
+  readCredentials: () => _unavailable(),
+  logger: logger,
+);
+
+Future<T> _unavailable<T>() async => throw const AuthenticationException(AuthenticationFailureKind.unavailable);

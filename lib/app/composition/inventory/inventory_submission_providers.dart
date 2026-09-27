@@ -1,6 +1,6 @@
 import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/data/inventory/inventory_remote_submission_service.dart';
+import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

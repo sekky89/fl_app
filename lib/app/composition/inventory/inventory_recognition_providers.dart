@@ -1,5 +1,5 @@
-import 'package:fl_app/data/inventory/fixture_inventory_recognition_control.dart';
-import 'package:fl_app/data/inventory/image_recognition_inventory_adapter.dart';
+import 'package:fl_app/infrastructure/inventory/fixture_inventory_recognition_control.dart';
+import 'package:fl_app/infrastructure/inventory/image_recognition_inventory_adapter.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';

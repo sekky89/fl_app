@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talker/talker.dart';
 

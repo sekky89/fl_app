@@ -258,7 +258,7 @@ String moduleForPath(String path) {
   if (segments.length >= 2 && const {'lib', 'test', 'integration_test'}.contains(segments.first)) {
     final sourceStart = segments.first == 'test' && segments.length > 2 ? 1 : 1;
     final layer = segments[sourceStart];
-    if (segments.length > sourceStart + 1 && const {'application', 'data', 'domain', 'ui'}.contains(layer)) {
+    if (segments.length > sourceStart + 1 && const {'application', 'infrastructure', 'domain', 'ui'}.contains(layer)) {
       return '$layer/${segments[sourceStart + 1]}';
     }
     return layer;
@@ -317,7 +317,7 @@ List<String> _recommendedTasks({
     (path) =>
         path.startsWith('lib/app/') ||
         path.startsWith('lib/bootstrap/') ||
-        path.startsWith('lib/data/') ||
+        path.startsWith('lib/infrastructure/') ||
         path.startsWith('lib/domain/') ||
         path.startsWith('lib/routing/') ||
         path.startsWith('lib/ui/'),

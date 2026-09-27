@@ -17,7 +17,7 @@ mise run analyze
 Generated sources are not unit-tested directly. Reproducible generation,
 committed-output comparison, and workspace analysis verify this package. API
 semantics are tested by the application's data adapters and strict mock API
-integration; timeout and cancellation belong to `lib/data/api/runtime`.
+integration; timeout and cancellation belong to `lib/infrastructure/api/runtime`.
 
 ## Result
 

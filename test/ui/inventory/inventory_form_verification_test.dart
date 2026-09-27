@@ -7,9 +7,9 @@ import 'package:fl_app/app/composition/inventory/inventory_repository_providers.
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
-import 'package:fl_app/data/inventory/fake_inventory_repository.dart';
-import 'package:fl_app/data/inventory/fixture_inventory_dataset.dart';
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';

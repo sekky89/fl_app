@@ -85,7 +85,7 @@
 
 - 日時の表示と入力に使用するtimezoneは端末設定から取得し、端末のlocal timezoneを初期の基準とする。固定の`Asia/Tokyo`をアプリへ埋め込まず、端末timezoneが変わった場合はforeground復帰等の適切な境界で再取得して以後の表示へ反映する。
 - 日付だけを表す業務値、時刻を伴うlocal date-time、世界上の一時点を表すinstantを同じ`DateTime`の暗黙運用で混在させず、意味が分かる型またはvalue objectで区別する。
-- API通信で日時をUTC、offset付き日時、timezone ID付き日時のどれとして送受信するかはAPI仕様と併せて別途決定する。変換とserializationはAPI client／data層へ閉じ込め、ViewModelやViewへwire formatを公開しない。
+- API通信で日時をUTC、offset付き日時、timezone ID付き日時のどれとして送受信するかはAPI仕様と併せて別途決定する。変換とserializationはAPI client／infrastructure層へ閉じ込め、ViewModelやViewへwire formatを公開しない。
 - API仕様確定まではtimezone情報を失う変換を避け、fixtureとcontract testに日跨ぎ、月末、年末年始、UTC offsetの正負、夏時間の切替、実行中の端末timezone変更を含める。
 - 現在時刻は`DateTime.now()`を各所から直接呼ばず、差し替え可能なclockをApp scopeから供給し、期限、retry、表示のtestを決定的にする。
 
@@ -155,8 +155,8 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   │   └── <business_or_contract_domain>/
 │   │       ├── models.dart
 │   │       └── repository.dart
-│   └── data/
-│       └── <data_source_adapter_or_domain>/
+│   └── infrastructure/
+│       └── <external_adapter_or_domain>/
 │           ├── *_repository.dart
 │           ├── *_service.dart
 │           └── *_dto.dart
@@ -185,14 +185,14 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
-- `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、data実装、UseCase orchestrationへ依存させない。
-- `data`: data source、外部SDK adapterまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Service／adapterは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
+- `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、infrastructure実装、UseCase orchestrationへ依存させない。
+- `infrastructure`: data source、外部SDK adapterまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Service／adapterは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
-- UIはfeature単位、data／domainは共有される型・責務単位とするハイブリッド構成を採用する。
+- UIはfeature単位、infrastructure／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
-- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → usecase → domain`、`data → domain`を基本とし、usecaseからdata実装へ依存しない。
+- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → usecase → domain`、`infrastructure → domain`を基本とし、usecaseからinfrastructure実装へ依存しない。
 - `lib`内のtop-level layer間importは、architecture validatorが所有する許可依存グラフを正本として検査する。禁止edgeの個別列挙ではなく、同一layerまたは明示的に許可したtargetだけを受け入れ、新しいlayerまたはedgeは責務と失敗形態を確認してgraphとrule testを同時に更新する。
 - `utils`、`helpers`、`common`のような所有者不明の大規模ディレクトリを作らず、責務と利用範囲が分かる場所へ配置する。
 
@@ -210,7 +210,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
   - UseCase: ViewModelとRepositoryの間に置くstatelessなapplication action／query境界
 - 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
 - Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／UseCaseからService／Storageを直接更新しない。
-- data層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、UseCase、ViewModelへ公開せず、domainからdata実装または生成packageへ依存させない。
+- infrastructure層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、UseCase、ViewModelへ公開せず、domainからinfrastructure実装または生成packageへ依存させない。
 - メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のPage／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
 - UseCaseはplain Dartのstatelessなclassまたはfunctionとし、`Ref`、provider、処理結果cacheを持たせない。Repository等への依存が必要な場合はconstructor injectionし、Riverpodによる生成が必要ならcomposition側にproviderを置く。共有される複雑な業務orchestrationがない処理のためにUseCase providerを増やさない。
@@ -222,7 +222,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - ViewModel はgeneratorが生成する`_$ViewModel`を継承した`Notifier`／`AsyncNotifier`を基本とし、画面の状態を`freezed`で生成した不変なStateとして公開する。ViewModel／Controllerのproviderや公開Stateを手書きする例外は設けない。
 - Flutter公式Architecture GuideのCommand patternは別のCommand classを必須とせず、ViewModelの型付きmethod、実行中／成功／失敗を表すimmutable state、必要に応じた`UiEffect`の組み合わせで実現する。Viewはmethodを呼ぶだけとし、非同期処理や重複実行制御をViewへ持たせない。
 - 永続化すべき状態や業務状態を Widget 内へ保持しない。
-- ディレクトリ構成はFlutter公式の例に合わせ、`ui`をfeature単位、`data`／`domain`を責務・型単位で整理するハイブリッド構成とする。
+- ディレクトリ構成はFlutter公式の例を基礎とし、`ui`をfeature単位、`infrastructure`／`domain`を責務・型単位で整理するハイブリッド構成とする。
 
 ## UI と状態管理
 
@@ -480,7 +480,7 @@ Native Launch Screen（flutter_native_splash）
 - Dio の `FusedTransformer` を利用し、大規模 JSON の UTF-8／JSON デコードを background isolate へ移す。
 - isolate へ切り替えるレスポンスサイズの閾値は設定可能にし、初期値は Dio 標準の 50 KiB とする。
 - isolate閾値を変更する場合は、機能要件と実機検証計画を別途定義し、恒常的なアプリ内計測器は追加しない。
-- タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を`lib/data/api/runtime`へ集約する。HTTP status／response bodyを業務errorへ変換する責務はdata adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。独立した再利用先が生じるまでは、アプリ専用通信基盤をpackageへ分割しない。
+- タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を`lib/infrastructure/api/runtime`へ集約する。HTTP status／response bodyを業務errorへ変換する責務はinfrastructure adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。独立した再利用先が生じるまでは、アプリ専用通信基盤をpackageへ分割しない。
 - 更新系 API は一律に自動リトライせず、UseCase／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
 - retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
 - 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。
@@ -517,7 +517,7 @@ Native Launch Screen（flutter_native_splash）
 ## 認証
 
 - `auth0_flutter` を利用する。
-- Auth0 への依存は `data/auth` の adapter に閉じ込め、ViewModel は `AuthenticationService` を利用する。認証操作と API 用のトークン取得を重複した契約へ分割しない。
+- Auth0 への依存は `infrastructure/auth` の adapter に閉じ込め、ViewModel は `AuthenticationService` を利用する。認証操作と API 用のトークン取得を重複した契約へ分割しない。
 - 認証情報の保存・必要時の更新は Auth0 SDK に任せる。アプリの state にトークンを保持せず、API リクエストごとに SDK から取得する。
 - Native と Web の認証フローおよびストレージ差異を View へ漏らさない。
 

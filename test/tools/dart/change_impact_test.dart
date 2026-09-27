@@ -13,13 +13,13 @@ void main() {
     _write(fixture, 'lib/domain/item.dart', 'class Item {}\n');
     _write(
       fixture,
-      'lib/data/item_repository.dart',
+      'lib/infrastructure/item_repository.dart',
       "import '../domain/item.dart';\nclass ItemRepository { Item read() => Item(); }\n",
     );
     _write(
       fixture,
       'lib/ui/item_screen.dart',
-      "import 'package:sample_app/data/item_repository.dart';\npart 'item_screen.g.dart';\nvoid showItem() {}\n",
+      "import 'package:sample_app/infrastructure/item_repository.dart';\npart 'item_screen.g.dart';\nvoid showItem() {}\n",
     );
     _write(
       fixture,
@@ -37,11 +37,11 @@ void main() {
     expect(report.changedHandwrittenFiles, ['lib/domain/item.dart']);
     expect(
       report.downstreamDartFiles,
-      containsAll(['lib/data/item_repository.dart', 'lib/ui/item_screen.dart', 'test/ui/item_screen_test.dart']),
+      containsAll(['lib/infrastructure/item_repository.dart', 'lib/ui/item_screen.dart', 'test/ui/item_screen_test.dart']),
     );
     expect(
       report.impactedModules,
-      containsAll(['domain/item.dart', 'data/item_repository.dart', 'ui/item_screen.dart']),
+      containsAll(['domain/item.dart', 'infrastructure/item_repository.dart', 'ui/item_screen.dart']),
     );
     expect(report.impactedPackages, ['fl_app']);
     expect(report.impactedTestFiles, ['test/ui/item_screen_test.dart']);

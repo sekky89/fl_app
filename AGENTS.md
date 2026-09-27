@@ -54,7 +54,7 @@
 - Reviews must lead with actionable findings ordered by severity and cite file and line evidence. Do not report analyzer-formatting findings as manual review findings.
 - Do not treat PoC status or an explicitly deferred integration as permission to violate a dependency, ownership, directory, or lifecycle contract that applies to code already present. Keep fixtures behind the same boundary intended for production adapters.
 - When the user asks whether the repository or implementation conforms to `docs/concept.md`, audit the requested repository scope rather than only the current diff. State separately what is conformant, structurally non-conformant, intentionally deferred, and unverified.
-- Run `mise run architecture:validate` after moving application code, adding a provider or package, or changing an import across `app`, `bootstrap`, `data`, `domain`, `routing`, or `ui` boundaries.
+- Run `mise run architecture:validate` after moving application code, adding a provider or package, or changing an import across `app`, `bootstrap`, `infrastructure`, `domain`, `routing`, or `ui` boundaries.
 - Declare every production Riverpod provider with `@riverpod`/`@Riverpod`; do not handwrite `Provider`, `NotifierProvider`, or related constructors. Generate ViewModel providers and Freezed ViewModel State, use go_router_builder for fixed routes, and run `mise run generate:dart:check` after changing these sources.
 
 ## Completion

@@ -1,6 +1,6 @@
 import 'package:fl_app/domain/feedback/user_feedback.dart';
-import 'package:fl_app/data/feedback/flutter_user_feedback.dart';
-import 'package:fl_app/data/feedback/user_feedback_factory.dart';
+import 'package:fl_app/infrastructure/feedback/flutter_user_feedback.dart';
+import 'package:fl_app/infrastructure/feedback/user_feedback_factory.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

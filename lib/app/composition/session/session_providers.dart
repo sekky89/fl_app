@@ -1,4 +1,4 @@
-import 'package:fl_app/data/session/fake_session_repository.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/usecase/session/use_cases/load_session_configuration_use_case.dart';

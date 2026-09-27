@@ -1,5 +1,5 @@
-import 'package:fl_app/data/logging/development_dio_diagnostics.dart';
-import 'package:fl_app/data/logging/app_logging.dart';
+import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
+import 'package:fl_app/infrastructure/logging/app_logging.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

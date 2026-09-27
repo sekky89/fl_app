@@ -1,5 +1,5 @@
 import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
-import 'package:fl_app/data/inventory/api_inventory_repository.dart';
+import 'package:fl_app/infrastructure/inventory/api_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/usecase/inventory/use_cases/inventory_read_use_cases.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

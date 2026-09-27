@@ -2,11 +2,11 @@ rules:
   - id: no-riverpod-import-in-model
     languages: [dart]
     severity: ERROR
-    message: Domain and data code must not depend on Riverpod. Inject plain Dart dependencies at the application boundary.
+    message: Domain and infrastructure code must not depend on Riverpod. Inject plain Dart dependencies at the application boundary.
     paths:
       include:
         - "**/domain/**"
-        - "**/data/**"
+        - "**/infrastructure/**"
       exclude:
         - "**/*.g.dart"
         - "**/*.freezed.dart"

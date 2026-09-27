@@ -23,7 +23,7 @@ test可能性を改善する。runtime性能は別途計測し、短いコード
 
 ## ModelとRepository
 
-- transport／DB DTOはdata層へ閉じ、RepositoryはDomain Modelまたは
+- transport／DB DTOはinfrastructure層へ閉じ、RepositoryはDomain Modelまたは
   Application／Query Modelを返す。
 - 複数Entityの表示用集合は、業務不変条件を持たない限りDomain Entityへ押し込まず、
   命名済みのApplication／Query Modelとする。

@@ -11,7 +11,7 @@ export const ALLOWED_LIB_DIRECTORIES = new Set([
   "app",
   "bootstrap",
   "config",
-  "data",
+  "infrastructure",
   "domain",
   "l10n",
   "routing",
@@ -37,10 +37,10 @@ const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotat
 const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
 const APP_STATE_OWNER_DIRECTORIES = new Set(["filter", "locale", "session", "startup"]);
 export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string>>([
-  ["app", new Set(["config", "data", "domain", "l10n", "routing", "ui", "usecase"])],
-  ["bootstrap", new Set(["app", "config", "data", "domain", "ui"])],
+  ["app", new Set(["config", "infrastructure", "domain", "l10n", "routing", "ui", "usecase"])],
+  ["bootstrap", new Set(["app", "config", "infrastructure", "domain", "ui"])],
   ["config", new Set()],
-  ["data", new Set(["domain"])],
+  ["infrastructure", new Set(["domain"])],
   ["domain", new Set()],
   ["l10n", new Set()],
   ["main.dart", new Set(["bootstrap"])],

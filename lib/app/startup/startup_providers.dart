@@ -1,5 +1,5 @@
 import 'package:fl_app/config/app_config.dart';
-import 'package:fl_app/data/auth/signed_out_authentication_service.dart';
+import 'package:fl_app/infrastructure/auth/signed_out_authentication_service.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

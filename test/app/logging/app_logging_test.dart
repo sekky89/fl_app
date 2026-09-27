@@ -1,4 +1,4 @@
-import 'package:fl_app/data/logging/app_logging.dart';
+import 'package:fl_app/infrastructure/logging/app_logging.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
 import 'package:flutter/foundation.dart';
