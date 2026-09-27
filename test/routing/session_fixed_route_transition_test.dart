@@ -14,7 +14,7 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const App()));
     await tester.pumpAndSettle();
 
-    expect(container.read(sessionControllerProvider).status, SessionStatus.unauthenticated);
+    expect(container.read(sessionViewProvider).status, SessionStatus.unauthenticated);
     expect(container.read(routerProvider).routeInformationProvider.value.uri.path, '/login');
     expect(find.byType(LoginScreen), findsOneWidget);
   });

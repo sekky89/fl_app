@@ -7,7 +7,8 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
+import 'package:fl_app/ui/inventory/pages/review/inventory_review_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/page/workflow_page_controller.dart';
 import 'package:flutter/material.dart';
@@ -21,19 +22,19 @@ class InventoryReviewPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final provider = inventoryFlowViewModelProvider(flowInstanceId);
+    final provider = inventoryReviewViewModelProvider(flowInstanceId);
     final state = ref.watch(provider);
     final pageId = PageInstanceId(flowInstanceId: flowInstanceId, value: 'review');
     ref.watch(workflowPageControllerProvider(pageId));
 
     final pageProvider = workflowPageControllerProvider(pageId);
     return NavigationIntentExecutor(
-      configuration: ref.watch(sessionControllerProvider).configuration,
+      configuration: ref.watch(sessionViewProvider).configuration,
       intent: state.submissionNavigationIntent,
       onConsumed: ref.read(provider.notifier).consumeSubmissionNavigation,
       logger: ref.watch(appLoggerProvider),
       child: NavigationIntentExecutor(
-        configuration: ref.watch(sessionControllerProvider).configuration,
+        configuration: ref.watch(sessionViewProvider).configuration,
         intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
         onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
         logger: ref.watch(appLoggerProvider),

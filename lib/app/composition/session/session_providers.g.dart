@@ -56,57 +56,6 @@ final class SessionRepositoryProvider
 
 String _$sessionRepositoryHash() => r'7c4935cfb58601834b468659443b6e2def764303';
 
-@ProviderFor(loadSessionConfigurationUseCase)
-final loadSessionConfigurationUseCaseProvider =
-    LoadSessionConfigurationUseCaseProvider._();
-
-final class LoadSessionConfigurationUseCaseProvider
-    extends
-        $FunctionalProvider<
-          LoadSessionConfigurationUseCase,
-          LoadSessionConfigurationUseCase,
-          LoadSessionConfigurationUseCase
-        >
-    with $Provider<LoadSessionConfigurationUseCase> {
-  LoadSessionConfigurationUseCaseProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'loadSessionConfigurationUseCaseProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$loadSessionConfigurationUseCaseHash();
-
-  @$internal
-  @override
-  $ProviderElement<LoadSessionConfigurationUseCase> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  LoadSessionConfigurationUseCase create(Ref ref) {
-    return loadSessionConfigurationUseCase(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LoadSessionConfigurationUseCase value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<LoadSessionConfigurationUseCase>(
-        value,
-      ),
-    );
-  }
-}
-
-String _$loadSessionConfigurationUseCaseHash() =>
-    r'ed8b50902feabcd6bdbd12c1cc2962672a011282';
-
 @ProviderFor(uuid)
 final uuidProvider = UuidProvider._();
 

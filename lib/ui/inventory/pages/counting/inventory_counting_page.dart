@@ -11,7 +11,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/inventory/pages/counting/widgets/inventory_scan_sheet.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
+import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/page/workflow_page_controller.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +49,7 @@ class _InventoryCountingPageState extends ConsumerState<InventoryCountingPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final inventoryProvider = inventoryFlowViewModelProvider(widget.flowInstanceId);
+    final inventoryProvider = inventoryCountingViewModelProvider(widget.flowInstanceId);
     final summary = ref.watch(
       inventoryProvider.select(
         (state) => (
@@ -71,7 +72,7 @@ class _InventoryCountingPageState extends ConsumerState<InventoryCountingPage> {
 
     final pageProvider = workflowPageControllerProvider(pageId);
     return NavigationIntentExecutor(
-      configuration: ref.watch(sessionControllerProvider).configuration,
+      configuration: ref.watch(sessionViewProvider).configuration,
       intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
       onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
       logger: ref.watch(appLoggerProvider),
@@ -219,7 +220,7 @@ class _InventoryCountingPageState extends ConsumerState<InventoryCountingPage> {
   }
 
   Future<void> _openScanner(BuildContext context, WidgetRef ref) async {
-    final inventoryProvider = inventoryFlowViewModelProvider(widget.flowInstanceId);
+    final inventoryProvider = inventoryCountingViewModelProvider(widget.flowInstanceId);
     final state = ref.read(inventoryProvider);
     final line = state.lines.firstWhere(
       (candidate) => candidate.countedQuantity == null,
@@ -234,13 +235,13 @@ class _InventoryCountingPageState extends ConsumerState<InventoryCountingPage> {
   }
 
   void _review(BuildContext context, WidgetRef ref) {
-    final inventoryProvider = inventoryFlowViewModelProvider(widget.flowInstanceId);
+    final inventoryProvider = inventoryCountingViewModelProvider(widget.flowInstanceId);
     _formKey.currentState?.validate();
     if (ref.read(inventoryProvider.notifier).beginReview() != InventoryActionResult.accepted) {
       _focusFirstInvalidField(ref.read(inventoryProvider));
       return;
     }
-    final configuration = ref.read(sessionControllerProvider).configuration!;
+    final configuration = ref.read(sessionViewProvider).configuration!;
     final routeId = configuration.routes
         .singleWhere((route) => route.screenId == BusinessScreenIds.inventoryReview)
         .routeId;
@@ -256,7 +257,7 @@ class _InventoryCountingPageState extends ConsumerState<InventoryCountingPage> {
         );
   }
 
-  void _focusFirstInvalidField(InventoryFlowState inventory) {
+  void _focusFirstInvalidField(InventoryCountingState inventory) {
     final invalidProductId = inventory.quantityFields
         .where((field) => field.errorCode != null && field.errorCode != InventoryQuantityErrorCode.serverRejected)
         .map((field) => field.productId)

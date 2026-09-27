@@ -11,7 +11,7 @@ import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -68,7 +68,7 @@ final class InventoryRecognitionControllerProvider
 }
 
 String _$inventoryRecognitionControllerHash() =>
-    r'a541ad83a13c7d29b966609c3787ab939bc66715';
+    r'75c96ea41dfc50dccf7fc268b3eeb9f5269e0be8';
 
 /// Owns recognition resources for one inventory business-flow instance.
 

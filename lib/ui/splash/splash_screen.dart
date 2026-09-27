@@ -12,7 +12,7 @@ class SplashScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final session = ref.watch(sessionControllerProvider);
+    final session = ref.watch(sessionViewProvider);
     final state = session is SessionSplash ? session : const SessionSplash();
     final l10n = AppLocalizations.of(context);
     return Scaffold(
@@ -77,7 +77,7 @@ final class _StartupFailureContent extends ConsumerWidget {
           title: retryable ? l10n.globalServiceUnavailableTitle : l10n.globalFatalInitializationTitle,
           message: retryable ? l10n.globalServiceUnavailableMessage : l10n.globalFatalInitializationMessage,
           actionLabel: retryable ? l10n.retry : null,
-          onAction: retryable ? () => unawaited(ref.read(sessionControllerProvider.notifier).retryBootstrap()) : null,
+          onAction: retryable ? () => unawaited(ref.read(bootstrapStoreProvider.notifier).retryBootstrap()) : null,
         ),
         if (failure.canSignOut) ...[
           const SizedBox(height: ds.AppSpacing.medium),
@@ -86,10 +86,10 @@ final class _StartupFailureContent extends ConsumerWidget {
             identifier: SplashSemanticIds.signOut.value,
             label: l10n.logout,
             button: true,
-            onTap: () => unawaited(ref.read(sessionControllerProvider.notifier).signOutAfterBootstrapFailure()),
+            onTap: () => unawaited(ref.read(bootstrapStoreProvider.notifier).signOutAfterBootstrapFailure()),
             excludeSemantics: true,
             child: OutlinedButton(
-              onPressed: () => unawaited(ref.read(sessionControllerProvider.notifier).signOutAfterBootstrapFailure()),
+              onPressed: () => unawaited(ref.read(bootstrapStoreProvider.notifier).signOutAfterBootstrapFailure()),
               child: Text(l10n.logout),
             ),
           ),

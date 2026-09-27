@@ -6,7 +6,7 @@ import 'package:fl_app/ui/core/page/workflow_page_controller.dart';
 import 'package:fl_app/ui/inventory/pages/review/inventory_review_page.dart';
 import 'package:fl_app/ui/inventory/pages/shelf_selection/inventory_shelf_selection_page.dart';
 import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_page.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,7 +70,7 @@ class _InventoryBusinessFlowHost extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(inventoryFlowViewModelProvider(flowInstanceId));
+    ref.watch(inventoryFlowStoreProvider(flowInstanceId));
     return child;
   }
 }

@@ -17,7 +17,7 @@ class _StartupSessionHostState extends ConsumerState<StartupSessionHost> {
   @override
   void initState() {
     super.initState();
-    unawaited(Future<void>.microtask(ref.read(sessionControllerProvider.notifier).bootstrap));
+    unawaited(Future<void>.microtask(ref.read(bootstrapStoreProvider.notifier).bootstrap));
   }
 
   @override

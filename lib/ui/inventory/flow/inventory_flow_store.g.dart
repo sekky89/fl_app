@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'inventory_flow_view_model.dart';
+part of 'inventory_flow_store.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -58,35 +58,35 @@ final class InventoryOperationIdFactoryProvider
 String _$inventoryOperationIdFactoryHash() =>
     r'bd35b32dc9cbcfa6a19ba39531518fc8ae77fcd3';
 
-@ProviderFor(InventoryFlowViewModel)
-final inventoryFlowViewModelProvider = InventoryFlowViewModelFamily._();
+@ProviderFor(InventoryFlowStore)
+final inventoryFlowStoreProvider = InventoryFlowStoreFamily._();
 
-final class InventoryFlowViewModelProvider
-    extends $NotifierProvider<InventoryFlowViewModel, InventoryFlowState> {
-  InventoryFlowViewModelProvider._({
-    required InventoryFlowViewModelFamily super.from,
+final class InventoryFlowStoreProvider
+    extends $NotifierProvider<InventoryFlowStore, InventoryFlowState> {
+  InventoryFlowStoreProvider._({
+    required InventoryFlowStoreFamily super.from,
     required FlowInstanceId super.argument,
   }) : super(
          retry: null,
-         name: r'inventoryFlowViewModelProvider',
+         name: r'inventoryFlowStoreProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$inventoryFlowViewModelHash();
+  String debugGetCreateSourceHash() => _$inventoryFlowStoreHash();
 
   @override
   String toString() {
-    return r'inventoryFlowViewModelProvider'
+    return r'inventoryFlowStoreProvider'
         ''
         '($argument)';
   }
 
   @$internal
   @override
-  InventoryFlowViewModel create() => InventoryFlowViewModel();
+  InventoryFlowStore create() => InventoryFlowStore();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(InventoryFlowState value) {
@@ -98,8 +98,7 @@ final class InventoryFlowViewModelProvider
 
   @override
   bool operator ==(Object other) {
-    return other is InventoryFlowViewModelProvider &&
-        other.argument == argument;
+    return other is InventoryFlowStoreProvider && other.argument == argument;
   }
 
   @override
@@ -108,35 +107,35 @@ final class InventoryFlowViewModelProvider
   }
 }
 
-String _$inventoryFlowViewModelHash() =>
-    r'c8030b99883cc7cd612c01473e87652b54093e5c';
+String _$inventoryFlowStoreHash() =>
+    r'8bf9821113eb66067d3087640864340ecd2a8f00';
 
-final class InventoryFlowViewModelFamily extends $Family
+final class InventoryFlowStoreFamily extends $Family
     with
         $ClassFamilyOverride<
-          InventoryFlowViewModel,
+          InventoryFlowStore,
           InventoryFlowState,
           InventoryFlowState,
           InventoryFlowState,
           FlowInstanceId
         > {
-  InventoryFlowViewModelFamily._()
+  InventoryFlowStoreFamily._()
     : super(
         retry: null,
-        name: r'inventoryFlowViewModelProvider',
+        name: r'inventoryFlowStoreProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  InventoryFlowViewModelProvider call(FlowInstanceId flowId) =>
-      InventoryFlowViewModelProvider._(argument: flowId, from: this);
+  InventoryFlowStoreProvider call(FlowInstanceId flowId) =>
+      InventoryFlowStoreProvider._(argument: flowId, from: this);
 
   @override
-  String toString() => r'inventoryFlowViewModelProvider';
+  String toString() => r'inventoryFlowStoreProvider';
 }
 
-abstract class _$InventoryFlowViewModel extends $Notifier<InventoryFlowState> {
+abstract class _$InventoryFlowStore extends $Notifier<InventoryFlowState> {
   late final _$args = ref.$arg as FlowInstanceId;
   FlowInstanceId get flowId => _$args;
 

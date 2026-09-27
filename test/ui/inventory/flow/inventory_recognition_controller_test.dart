@@ -6,7 +6,8 @@ import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_recognition/image_recognition.dart';
@@ -33,12 +34,12 @@ void main() {
 
     expect(session.emitResult(result, runToken: token), isTrue);
     expect(container.read(provider), isA<InventoryRecognitionAcceptedState>());
-    expect(container.read(inventoryFlowViewModelProvider(flowId)).lines.first.countedQuantity, 1);
+    expect(container.read(inventoryFlowStoreProvider(flowId)).lines.first.countedQuantity, 1);
 
     expect(session.emitResult(result, runToken: token), isTrue);
     final rejected = container.read(provider) as InventoryRecognitionRejectedState;
     expect(rejected.adapterReason, InventoryRecognitionRejection.duplicateEventId);
-    expect(container.read(inventoryFlowViewModelProvider(flowId)).lines.first.countedQuantity, 1);
+    expect(container.read(inventoryFlowStoreProvider(flowId)).lines.first.countedQuantity, 1);
   });
 
   test('reports inventory and recognition failures as finite states', () async {
@@ -167,7 +168,7 @@ void main() {
       ),
       isFalse,
     );
-    expect(container.read(inventoryFlowViewModelProvider(flowId)).lines.first.countedQuantity, isNull);
+    expect(container.read(inventoryFlowStoreProvider(flowId)).lines.first.countedQuantity, isNull);
 
     subscription.close();
     container.dispose();
@@ -185,7 +186,7 @@ ProviderContainer _container(ImageRecognitionSession session) => ProviderContain
 );
 
 Future<void> _prepareCounting(ProviderContainer container, FlowInstanceId flowId) async {
-  final provider = inventoryFlowViewModelProvider(flowId);
+  final provider = inventoryFlowStoreProvider(flowId);
   final subscription = container.listen(provider, (_, _) {});
   addTearDown(subscription.close);
   final viewModel = container.read(provider.notifier);

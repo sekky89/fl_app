@@ -6,7 +6,7 @@ part 'app_config_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 AppConfig appConfig(Ref ref) {
-  final configuration = ref.watch(sessionControllerProvider).appConfig;
+  final configuration = ref.watch(sessionViewProvider).appConfig;
   if (configuration == null) throw StateError('AppConfig is unavailable before startup completes');
   return configuration;
 }

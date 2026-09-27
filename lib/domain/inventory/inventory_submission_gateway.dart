@@ -3,6 +3,18 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'inventory_submission_gateway.freezed.dart';
 
+/// Login-session values required when a flow creates a submission command.
+@freezed
+abstract class InventorySubmissionContext with _$InventorySubmissionContext {
+  const factory InventorySubmissionContext({
+    required String userId,
+    required String workflowId,
+    required String actionId,
+    required String configurationVersion,
+    required String actionContractVersion,
+  }) = _InventorySubmissionContext;
+}
+
 /// Stable business command used for an immediate API submission.
 @freezed
 abstract class InventorySubmissionCommand with _$InventorySubmissionCommand {

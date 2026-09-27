@@ -16,16 +16,16 @@ void main() {
     final container = _container(repository);
     addTearDown(container.dispose);
 
-    final controller = container.read(sessionControllerProvider.notifier);
+    final controller = container.read(bootstrapStoreProvider.notifier);
     final loading = controller.bootstrap();
     await repository.started.future;
-    expect(container.read(sessionControllerProvider), isA<SessionLoading>());
+    expect(container.read(sessionViewProvider), isA<SessionLoading>());
 
     await controller.logout();
     repository.configuration.complete(fixtureSessionConfiguration);
     await loading;
 
-    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
   });
 
   test('authentication expiry invalidates an in-flight session load', () async {
@@ -33,14 +33,14 @@ void main() {
     final container = _container(repository);
     addTearDown(container.dispose);
 
-    final controller = container.read(sessionControllerProvider.notifier);
+    final controller = container.read(bootstrapStoreProvider.notifier);
     final loading = controller.bootstrap();
     await repository.started.future;
     await controller.authenticationExpired();
     repository.configuration.complete(fixtureSessionConfiguration);
     await loading;
 
-    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
   });
 
   test('login captures an immutable configuration snapshot', () async {
@@ -67,8 +67,8 @@ void main() {
     final container = _container(FakeSessionRepository(delay: Duration.zero, configuration: configuration));
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).bootstrap();
-    final snapshot = container.read(sessionControllerProvider).configuration!;
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    final snapshot = container.read(sessionViewProvider).configuration!;
     workflows.clear();
     routes.clear();
     actions.clear();
@@ -88,9 +88,9 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    final controller = container.read(sessionControllerProvider.notifier);
+    final controller = container.read(bootstrapStoreProvider.notifier);
     await controller.bootstrap();
-    final ready = container.read(sessionControllerProvider);
+    final ready = container.read(sessionViewProvider);
     final sessionId = ready.sessionId!;
     expect(sessionId.value, isNotEmpty);
     expect(container.read(loginSessionConfigurationProvider(sessionId)).currentUser.userId, 'fixture-user');
@@ -99,7 +99,7 @@ void main() {
     await container.pump();
 
     expect(terminatedUsers, ['fixture-user']);
-    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
     expect(() => container.read(loginSessionConfigurationProvider(sessionId)), throwsA(anything));
   });
 
@@ -107,10 +107,10 @@ void main() {
     final container = _container(_FailingSessionRepository());
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).bootstrap();
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
     expect(
-      container.read(sessionControllerProvider),
+      container.read(sessionViewProvider),
       isA<SessionLoadError>().having((state) => state.kind, 'kind', SessionLoadFailureKind.unavailable),
     );
   });

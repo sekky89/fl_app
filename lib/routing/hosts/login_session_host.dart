@@ -29,7 +29,7 @@ class LoginSessionHost extends ConsumerWidget {
         configuration: configuration,
         createFlowInstanceId: () => ref.read(uuidProvider).v4(),
         onOpenRoute: ref.read(navigationProvider.notifier).openRoute,
-        onLogoutRequested: (_) => ref.read(sessionControllerProvider.notifier).logout(),
+        onLogoutRequested: (_) => ref.read(bootstrapStoreProvider.notifier).logout(),
       ),
     );
   }

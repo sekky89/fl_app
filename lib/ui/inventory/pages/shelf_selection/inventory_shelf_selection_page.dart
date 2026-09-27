@@ -7,7 +7,8 @@ import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_page_frame.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
+import 'package:fl_app/ui/inventory/pages/shelf_selection/inventory_shelf_selection_view_model.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/page/workflow_page_controller.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class _InventoryShelfSelectionPageState extends ConsumerState<InventoryShelfSele
     unawaited(
       Future<void>.microtask(() {
         if (mounted) {
-          unawaited(ref.read(inventoryFlowViewModelProvider(widget.flowInstanceId).notifier).loadShelves());
+          unawaited(ref.read(inventoryShelfSelectionViewModelProvider(widget.flowInstanceId).notifier).loadShelves());
         }
       }),
     );
@@ -42,7 +43,7 @@ class _InventoryShelfSelectionPageState extends ConsumerState<InventoryShelfSele
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final provider = inventoryFlowViewModelProvider(widget.flowInstanceId);
+    final provider = inventoryShelfSelectionViewModelProvider(widget.flowInstanceId);
     final state = ref.watch(provider);
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'shelf-list');
     ref.watch(workflowPageControllerProvider(pageId));
@@ -102,7 +103,7 @@ class _InventoryShelfSelectionPageState extends ConsumerState<InventoryShelfSele
 
     final pageProvider = workflowPageControllerProvider(pageId);
     return NavigationIntentExecutor(
-      configuration: ref.watch(sessionControllerProvider).configuration,
+      configuration: ref.watch(sessionViewProvider).configuration,
       intent: ref.watch(pageProvider.select((value) => value.navigationIntent)),
       onConsumed: ref.read(pageProvider.notifier).consumeNavigation,
       logger: ref.watch(appLoggerProvider),
@@ -140,10 +141,10 @@ class _InventoryShelfSelectionPageState extends ConsumerState<InventoryShelfSele
   }
 
   Future<void> _selectShelf(String shelfId) async {
-    final provider = inventoryFlowViewModelProvider(widget.flowInstanceId);
+    final provider = inventoryShelfSelectionViewModelProvider(widget.flowInstanceId);
     await ref.read(provider.notifier).selectShelf(shelfId);
     if (!mounted || ref.read(provider).phase != InventoryPhase.counting) return;
-    final configuration = ref.read(sessionControllerProvider).configuration!;
+    final configuration = ref.read(sessionViewProvider).configuration!;
     final workflow = configuration.workflows.singleWhere((value) => value.workflowId == widget.workflowId);
     final pageId = PageInstanceId(flowInstanceId: widget.flowInstanceId, value: 'shelf-list');
     ref

@@ -5,7 +5,7 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,11 +51,12 @@ void main() {
 
     final flowInstanceId = pageDisposalsAfterCountPop.single.pageInstanceId.flowInstanceId;
     final container = ProviderScope.containerOf(tester.element(find.byType(App)));
-    expect(container.exists(inventoryFlowViewModelProvider(flowInstanceId)), isTrue);
+    expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isTrue);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
-    expect(container.exists(inventoryFlowViewModelProvider(flowInstanceId)), isFalse);
+    await container.pump();
+    expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isFalse);
 
     expect(
       lifecycle.disposals.whereType<PageScopeDisposed>().map((event) => event.pageInstanceId.value),
@@ -82,7 +83,7 @@ void main() {
       await tester.pump();
 
       final container = ProviderScope.containerOf(tester.element(find.byType(App)));
-      final controller = container.read(sessionControllerProvider.notifier);
+      final controller = container.read(bootstrapStoreProvider.notifier);
       switch (teardown) {
         case _ForcedSessionTeardown.logout:
           await controller.logout();
@@ -97,7 +98,8 @@ void main() {
       final flowDisposals = lifecycle.disposals.whereType<FlowScopeDisposed>().toList();
       expect(flowDisposals, hasLength(1));
       final flowInstanceId = flowDisposals.single.flowInstanceId;
-      expect(container.exists(inventoryFlowViewModelProvider(flowInstanceId)), isFalse);
+      await container.pump();
+      expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isFalse);
     });
   }
 }

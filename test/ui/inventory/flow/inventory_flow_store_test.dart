@@ -4,14 +4,14 @@ import 'package:clock/clock.dart';
 import 'package:fl_app/app/composition/core/app_clock_provider.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
-import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,7 +20,7 @@ void main() {
     final repository = FakeInventoryRepository(delay: Duration.zero);
     final container = _container(repository);
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-1'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-1'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -44,7 +44,7 @@ void main() {
     final repository = FakeInventoryRepository(delay: Duration.zero);
     final container = _container(repository);
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-2'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-2'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -68,7 +68,7 @@ void main() {
   test('blank or non-numeric input clears a previously valid quantity and cannot be reviewed', () async {
     final container = _container(FakeInventoryRepository(delay: Duration.zero));
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-cleared-quantity'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-cleared-quantity'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -97,7 +97,7 @@ void main() {
   test('typed form state compares normalized values with its baseline', () async {
     final container = _container(FakeInventoryRepository(delay: Duration.zero));
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-form-baseline'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-form-baseline'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -141,7 +141,7 @@ void main() {
       clock: Clock.fixed(now),
     );
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-3'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-3'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -177,7 +177,7 @@ void main() {
     final gateway = _ControlledInventorySubmissionGateway();
     final container = _container(FakeInventoryRepository(delay: Duration.zero), gateway: gateway);
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-disposed-submit'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-disposed-submit'));
     final subscription = container.listen(provider, (_, _) {});
     final viewModel = container.read(provider.notifier);
     await viewModel.loadShelves();
@@ -203,7 +203,7 @@ void main() {
       gateway: const _ServerValidationGateway(),
     );
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-validation'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-validation'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -236,7 +236,7 @@ void main() {
         operationIdFactory: () => 'operation-${++generatedOperationIds}',
       );
       addTearDown(container.dispose);
-      final provider = inventoryFlowViewModelProvider(FlowInstanceId('flow-retry-${failureKind.name}'));
+      final provider = inventoryFlowStoreProvider(FlowInstanceId('flow-retry-${failureKind.name}'));
       final subscription = container.listen(provider, (_, _) {});
       addTearDown(subscription.close);
       final viewModel = container.read(provider.notifier);
@@ -269,7 +269,7 @@ void main() {
       operationIdFactory: () => 'operation-${++generatedOperationIds}',
     );
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-edited-retry'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-edited-retry'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -302,7 +302,7 @@ void main() {
       operationIdFactory: () => 'operation-${++generatedOperationIds}',
     );
     addTearDown(container.dispose);
-    final provider = inventoryFlowViewModelProvider(const FlowInstanceId('flow-definitive-retry'));
+    final provider = inventoryFlowStoreProvider(const FlowInstanceId('flow-definitive-retry'));
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final viewModel = container.read(provider.notifier);
@@ -341,7 +341,7 @@ ProviderContainer _container(
         actionContractVersion: 'inventory-submission-v2',
       ),
     ),
-    if (gateway != null) submitInventoryUseCaseProvider.overrideWithValue(SubmitInventoryUseCase(gateway)),
+    if (gateway != null) inventorySubmissionGatewayProvider.overrideWithValue(gateway),
   ],
 );
 

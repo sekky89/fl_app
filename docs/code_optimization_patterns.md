@@ -40,11 +40,12 @@ test可能性を改善する。runtime性能は別途計測し、短いコード
 ## Stateと時間軸
 
 - 単発処理は型付きresult、継続状態は`Stream<DomainState>`、途中経過は
-  `Stream<UseCaseEvent>`等の時間軸を持つ契約で表す。
+  `Stream<DomainEvent>`等の時間軸を持つ契約で表す。
 - Business LogicやServiceからUIを直接操作しない。ViewModelがdomain state／eventを
   ViewStateへ変換し、一度限りの画面操作は`UiEffect`として公開する。
-- UseCaseは複数Repositoryをまたぐ業務orchestrationに限定し、単一Repositoryへの
-  pass-throughや行数短縮だけを理由に追加しない。
+- 認証前後の共有actionは別々のApp／Login session Store、複数画面をまたぐ業務actionは
+  Flow Storeが所有する。Screen ViewModelは画面に必要な最小限の型付き契約を通じて共有業務stateを利用し、
+  Repositoryへのpass-through classや独立したUseCase層を追加しない。
 
 ## 導入しない一括変換
 

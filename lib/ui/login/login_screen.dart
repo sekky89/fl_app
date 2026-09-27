@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -43,7 +45,7 @@ class LoginScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: ds.AppSpacing.small),
                       Text(l10n.loginDescription, textAlign: TextAlign.center),
-                      if (ref.watch(sessionControllerProvider) case SessionUnauthenticated(
+                      if (ref.watch(sessionViewProvider) case SessionUnauthenticated(
                         authenticationFailure: final failure?,
                       )) ...[
                         const SizedBox(height: ds.AppSpacing.medium),
@@ -64,10 +66,10 @@ class LoginScreen extends ConsumerWidget {
                         identifier: LoginSemanticIds.submit.value,
                         label: l10n.loginAction,
                         button: true,
-                        onTap: ref.read(sessionControllerProvider.notifier).authenticate,
+                        onTap: ref.read(bootstrapStoreProvider.notifier).authenticate,
                         excludeSemantics: true,
                         child: FilledButton.icon(
-                          onPressed: ref.read(sessionControllerProvider.notifier).authenticate,
+                          onPressed: ref.read(bootstrapStoreProvider.notifier).authenticate,
                           icon: const Icon(Icons.login),
                           label: Text(l10n.loginAction),
                         ),
@@ -111,7 +113,7 @@ class ConfigurationErrorScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final session = ref.watch(sessionControllerProvider);
+    final session = ref.watch(sessionViewProvider);
     return Scaffold(
       body: Center(
         child: Padding(
@@ -130,7 +132,11 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                       ? l10n.globalServiceUnavailableTitle
                       : l10n.configurationError,
                   actionLabel: l10n.retry,
-                  onAction: ref.read(sessionControllerProvider.notifier).retrySessionLoad,
+                  onAction: () {
+                    if (ref.read(bootstrapStoreProvider) case BootstrapAuthenticated(:final sessionId)) {
+                      unawaited(ref.read(loginSessionStoreProvider(sessionId).notifier).retrySessionLoad());
+                    }
+                  },
                 ),
                 const SizedBox(height: ds.AppSpacing.medium),
                 Semantics(
@@ -138,10 +144,10 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                   identifier: LoginSemanticIds.configurationLogout.value,
                   label: l10n.logout,
                   button: true,
-                  onTap: ref.read(sessionControllerProvider.notifier).logout,
+                  onTap: ref.read(bootstrapStoreProvider.notifier).logout,
                   excludeSemantics: true,
                   child: OutlinedButton(
-                    onPressed: ref.read(sessionControllerProvider.notifier).logout,
+                    onPressed: ref.read(bootstrapStoreProvider.notifier).logout,
                     child: Text(l10n.logout),
                   ),
                 ),

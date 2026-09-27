@@ -16,7 +16,6 @@ export const ALLOWED_LIB_DIRECTORIES = new Set([
   "l10n",
   "routing",
   "ui",
-  "usecase",
 ]);
 export const REQUIRED_FILES = new Set([
   "app/app.dart",
@@ -37,7 +36,7 @@ const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotat
 const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
 const APP_STATE_OWNER_DIRECTORIES = new Set(["filter", "locale", "session", "startup"]);
 export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string>>([
-  ["app", new Set(["config", "infrastructure", "domain", "l10n", "routing", "ui", "usecase"])],
+  ["app", new Set(["config", "infrastructure", "domain", "l10n", "routing", "ui"])],
   ["bootstrap", new Set(["app", "config", "infrastructure", "domain", "ui"])],
   ["config", new Set()],
   ["infrastructure", new Set(["domain"])],
@@ -45,8 +44,7 @@ export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string
   ["l10n", new Set()],
   ["main.dart", new Set(["bootstrap"])],
   ["routing", new Set(["app", "domain", "l10n", "ui"])],
-  ["ui", new Set(["app", "domain", "l10n", "routing", "usecase"])],
-  ["usecase", new Set(["domain"])],
+  ["ui", new Set(["app", "domain", "l10n", "routing"])],
 ]);
 const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter"]);
 const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter"]);

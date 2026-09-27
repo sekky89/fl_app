@@ -8,7 +8,7 @@
 
 ## 設計・実装原則
 
-- YAGNIを基本とし、現在の要件、既知の変更可能性、またはPoCで明示的に検証する仮説に必要なものだけを実装する。将来必要になるかもしれないという理由だけで、層、interface、UseCase、provider、package、設定項目、汎用frameworkを追加しない。
+- YAGNIを基本とし、現在の要件、既知の変更可能性、またはPoCで明示的に検証する仮説に必要なものだけを実装する。将来必要になるかもしれないという理由だけで、層、interface、provider、package、設定項目、汎用frameworkを追加しない。
 - KISSを優先し、Flutter／Dartの標準機能、採用済みlibraryの標準的な利用方法、単純なcompositionで解決できる場合は、独自framework、過度なwrapper、暗黙的なmagic、複数の実行経路を作らない。
 - 自動生成コードを除く手書きのproduction code量を、可読性、正しさ、test容易性を損なわない範囲で最小化する。重複排除は行数だけで判断せず、同じ責務と変更理由が反復した時点で共通化する。生成コードは量の評価から除外するが、依存、build時間、binary size、公開API、保守性は評価対象とする。
 - SOLIDは保守可能な責任分離と依存方向を作るために適用し、class、interface、層を増やす目的には使用しない。単一責任は変更理由と所有者、Open／Closedは確認された拡張点、Liskov SubstitutionとInterface Segregationは実際の代替実装と利用者、Dependency Inversionは外部I/Oまたはtestで差し替える必要がある境界を基準に判断する。
@@ -123,9 +123,6 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   │   ├── composition/
 │   │   │   └── <responsibility>/
 │   │   └── locale/
-│   ├── usecase/
-│   │   └── <business_domain>/
-│   │       └── use_cases/
 │   ├── config/
 │   ├── routing/
 │   ├── ui/
@@ -144,7 +141,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   │   │   └── widgets/
 │   │   └── sample_feature/
 │   │       ├── flow/
-│   │       │   └── sample_flow_view_model.dart
+│   │       │   └── sample_flow_store.dart
 │   │       ├── pages/
 │   │       │   └── sample/
 │   │       │       ├── sample_page.dart
@@ -179,20 +176,20 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 ```
 
 - `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
-- `app`: アプリ全体のRouter、Theme、root provider overrideなどcomposition rootを配置する。`app/composition/<responsibility>`にはRepository実装、UseCase、SDK等のstatelessな結線providerだけを責務単位で置き、featureのmutable stateや外部SDKの具象adapterは置かない。業務機能は置かない。
-- `usecase`: 業務領域単位の`use_cases`に、ViewModelとdomain Repositoryの境界となるstateless UseCaseを配置する。抽象的な`application`層ではなく、実際に所有する責務をトップレベル名で表す。UseCaseは利用者のaction／query単位で責務を表し、Repository methodを機械的に一対一で包むだけの命名不明瞭なclassを量産しない。
+- `app`: アプリ全体のRouter、Theme、認証前・認証後の共有Store、root provider overrideなどcomposition rootを配置する。`app/composition/<responsibility>`にはRepository実装、SDK等のstatelessな結線providerだけを責務単位で置き、featureのmutable stateや外部SDKの具象adapterは置かない。業務機能は置かない。
+- 独立した`usecase`層は設けない。認証前・認証後の共有actionはそれぞれを所有するApp／Login session Store、複数画面にまたがる業務actionはFlow Storeが実行する。画面固有の表示・入力状態と操作はScreen ViewModel／Storeが所有し、共有業務stateを必要とするときだけ画面向けの型付き契約を介してFlow Storeを利用する。
 - `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
-- `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、infrastructure実装、UseCase orchestrationへ依存させない。
+- `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、infrastructure実装、Storeへ依存させない。
 - `infrastructure`: data source、外部SDK adapterまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Service／adapterは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
 - `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、infrastructure／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
-- feature間連携はRepository／UseCaseまたはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。依存方向は`ui → usecase → domain`、`infrastructure → domain`を基本とし、usecaseからinfrastructure実装へ依存しない。
+- feature間連携は共有するStore、Repository契約またはapp層のオーケストレーションを介し、UI feature同士の相互importと循環依存を禁止する。state owner同士は短い寿命の所有者から長い寿命の所有者への一方向依存とし、App／Login session StoreからFlow／Screen Storeへ依存させない。Repository契約は`domain`、実装は`infrastructure`に置き、Storeからinfrastructure実装へ依存させない。
 - `lib`内のtop-level layer間importは、architecture validatorが所有する許可依存グラフを正本として検査する。禁止edgeの個別列挙ではなく、同一layerまたは明示的に許可したtargetだけを受け入れ、新しいlayerまたはedgeは責務と失敗形態を確認してgraphとrule testを同時に更新する。
 - `utils`、`helpers`、`common`のような所有者不明の大規模ディレクトリを作らず、責務と利用範囲が分かる場所へ配置する。
 
@@ -203,20 +200,21 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 
 - MVVM を採用する。
   - View: UI の描画とユーザーイベントの通知
-  - ViewModel: UI State、画面ロジック、非同期処理の状態管理
-  - Repository: ViewModel／UseCase と data access の stateless な境界
+- ViewModel: 画面固有のUI State、表示・入力操作、非同期処理の状態管理
+- Store: 所有する寿命に応じた共有stateとactionの管理。認証前／認証後は`app`、業務flowは`ui/<feature>/flow`に置く
+- Repository: Store と data access の stateless な境界
   - Service: API、ネイティブ SDK など外部システムとの接続
   - Storage: DB等の永続状態とtransactionの所有
-  - UseCase: ViewModelとRepositoryの間に置くstatelessなapplication action／query境界
+- 独立したUseCase層は置かない。Flow Storeがその業務のactionとRepository呼び出しを所有し、認証・sessionのactionは対応するApp／Login session Storeが所有する
 - 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
-- Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／UseCaseからService／Storageを直接更新しない。
-- infrastructure層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、UseCase、ViewModelへ公開せず、domainからinfrastructure実装または生成packageへ依存させない。
+- Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／StoreからService／Storageを直接更新しない。
+- infrastructure層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、Store、ViewModelへ公開せず、domainからinfrastructure実装または生成packageへ依存させない。
 - メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のPage／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
-- UseCaseはplain Dartのstatelessなclassまたはfunctionとし、`Ref`、provider、処理結果cacheを持たせない。Repository等への依存が必要な場合はconstructor injectionし、Riverpodによる生成が必要ならcomposition側にproviderを置く。共有される複雑な業務orchestrationがない処理のためにUseCase providerを増やさない。
-- ViewModel／Controllerからbusiness Repository providerを直接read／watchせず、data accessを伴うaction／queryはUseCaseを介する。Repository実装とUseCaseの結線はcomposition providerだけが担当する。
+- Screen ViewModel／Storeは画面固有の表示・入力操作を担当し、共有業務stateのactionはFlow Storeへ委譲する。同じView／ViewModelを複数のFlow Storeから再利用できるよう、ViewModelは具体的なFlow Store型ではなく、その画面に必要な最小限の型付きscreen-facing契約へ依存する。全画面共通の万能interfaceは作らない。Screen ViewModelからbusiness Repositoryを直接read／watchしない。Flow StoreはdomainのRepository契約を利用し、読み取りsnapshot、更新中状態、再試行を所有する。
+- App／Login session Storeはそれぞれの寿命で必要な認証・session actionを所有する。Storeから利用するRepository実装の選択と結線だけをcomposition providerが担当する。Storeを置くためだけに不要な中間層や委譲classを作らない。
 - Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
-- データ更新は `View → ViewModel → UseCase → Repository → Service／Storage`、状態通知は `Service／Storage → Repository → UseCase → ViewModel → View` の単方向データフローを基本とする。層を飛び越えた更新、View／ViewModelからRepository／Service／Storageへの直接アクセス、ServiceからViewModel／UIへの直接通知を行わない。
+- データ更新は、共有業務stateがある場合 `View → Screen ViewModel／Store → Flow Store → Repository → Service／Storage` を基本とする。認証・session actionは対応するApp／Login session StoreからRepositoryを利用する。結果は各所有者のstateへ反映し、Viewはそれを観測する。state owner同士は短い寿命から長い寿命への一方向依存とし、App／Login session StoreからFlow／Screen Storeへ依存させない。ViewからRepository／Service／Storageへの直接アクセス、ServiceからStore／ViewModel／UIへの直接通知を行わない。
 - Riverpod と `riverpod_generator` を利用する。production codeのprovider宣言はすべて`@riverpod`／`@Riverpod`から生成し、`Provider(...)`、`NotifierProvider(...)`等を手書きしない。
 - Riverpodの利用を、stateless objectを組み立てるDependency providerと、mutable stateを所有するViewModel／明示的なStore providerに区別する。Dependency providerはDIであって業務stateのsource of truthとみなさない。業務dataを返す`FutureProvider`／`StreamProvider`をRepositoryやViewModelの代替として増やさない。
 - ViewModel はgeneratorが生成する`_$ViewModel`を継承した`Notifier`／`AsyncNotifier`を基本とし、画面の状態を`freezed`で生成した不変なStateとして公開する。ViewModel／Controllerのproviderや公開Stateを手書きする例外は設けない。
@@ -335,8 +333,8 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - familyのkeyは型付きのimmutable valueとし、安定した`==`／`hashCode`を持たせる。業務model全体や可変collectionをkeyへ使用しない。
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
 - mutable stateを所有できるproviderは、責務と寿命を明示したViewModelまたはPage／Business flow／Login session Storeに限定する。単なる依存注入providerとstate owner providerを命名・配置・reviewで混同しない。
-- `app/composition/<responsibility>`には、環境設定、事前初期化済みSDK、Repository実装とUseCaseの結線など、composition rootとして必要なDependency providerだけを責務単位で置く。mutable state owner、Widget、外部SDKの具象adapterを置かず、巨大な単一providerディレクトリへ戻さない。
-- Page state ownerは`ui/<feature>/pages/<page>`、複数PageをまたぐBusiness flow state ownerは`ui/<feature>/flow`へ配置する。Login session／App state ownerは`app/<responsibility>`へ置き、App全体のUI表現だけを`ui/core`へ置ける。Repository実装、UseCase、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。所有寿命を隠す汎用`view_models`ディレクトリへstate ownerを置かない。
+- `app/composition/<responsibility>`には、環境設定、事前初期化済みSDK、Repository実装の結線など、composition rootとして必要なDependency providerだけを責務単位で置く。mutable state owner、Widget、外部SDKの具象adapterを置かず、巨大な単一providerディレクトリへ戻さない。
+- Screen state ownerは`ui/<feature>/pages/<page>`、複数画面をまたぐFlow Storeは`ui/<feature>/flow`へ配置する。認証前／認証後の共有Storeは`app/<responsibility>`へ置き、App全体のUI表現だけを`ui/core`へ置ける。Repository実装、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。所有寿命を隠す汎用`view_models`ディレクトリへstate ownerを置かない。
 
 ### 寿命
 
@@ -345,7 +343,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
 - Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
-- Login session scopeはログイン成功後の`sessionId`をkeyとするViewModel／Store providerとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。logout／認証期限切れ時は対応familyを明示的にinvalidateし、別ユーザーへ引き継がない。
+- Login session scopeはログイン成功後の`sessionId`をkeyとするLogin session Store providerとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。認証前のApp Storeとは別の所有者とし、logout／認証期限切れ時は対応familyを明示的にinvalidateして別ユーザーへ引き継がない。App Storeは維持し、未認証状態へ戻す。
 - Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose familyを作る。stateのない論理寿命を表すためだけのmarker providerは作らない。flow stateをhostから直接watchできない構成では、通常のflow exit navigationが確定した後に該当keyを明示的にinvalidateし、logout／認証期限切れではsession終了処理から破棄する。
 - Page scopeは各route pageの`pageInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。pageをpopして最後のlistenerが外れた時にdisposeする。
 - Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。stateがある場合はroute hostのwatchとkey付きprovider、またはflow exit navigationの確定後に実行する明示的なinvalidateによって関係を示す。
@@ -377,7 +375,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 描画に必要な状態は `ref.watch`、イベントハンドラからの命令は `ref.read(provider.notifier)`、SnackBarや画面遷移など一度限りのUI副作用は `ref.listen` を基本とする。
 - `build`中にAPI呼び出し、provider更新、画面遷移を直接実行しない。
 - 画面全体で大きなStateをwatchせず、`select`、局所的なConsumer、Widget分割によって更新範囲を限定する。
-- ViewModel同士を相互参照させない。共有処理はRepository／UseCaseへ移し、必要な一方向の依存だけをproviderで表現する。
+- Screen ViewModel同士を相互参照させない。共有する業務stateとactionはFlow Storeへ集約し、Screen ViewModelからその画面に必要な型付き契約への一方向依存だけをproviderで表現する。Flow StoreからScreen ViewModelへ依存させない。
 - providerの状態遷移は`ProviderObserver`で観測可能にする。debugのローカルTalkerログでは状態値も記録し、release telemetryには状態値を送らない。
 
 ### テスト
@@ -404,7 +402,7 @@ Native Launch Screen（flutter_native_splash）
                 └── Child page scope
 ```
 
-起動からログアウトまでの状態はApp scopeの単一のsession ownerが保持する。Splashでの環境設定、認証復元／Universal Login、必須SDK初期化、Login-session設定の取得・検証を順に実行し、画面はその排他的な状態を表示する。Router用の状態はここから導出し、別の長寿命controllerや重複したstatusを保持しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗はSplashへ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。Login sessionのIDと検証済み設定は認証成功後に一度だけ生成し、logout・認証期限切れ時には進行中の取得結果が旧sessionを復活させない。
+認証前と認証後は二つのstate ownerに分ける。App StoreはSplashでの環境設定、認証復元／Universal Login、必須SDK初期化と未認証状態を所有し、Login session Storeは認証成功後のsession設定取得、不変snapshot化、route契約の検証、current userとメニューを所有する。Routerは両者の状態から導出し、同じ意味のstatusを別の長寿命controllerへ複製しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗はSplashへ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。logout・認証期限切れ時はLogin session Storeと配下のFlow／Screen Storeを破棄し、App Storeは未認証状態へ戻す。進行中のsession取得結果で旧sessionを復活させない。
 
 - `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
 - `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
@@ -481,7 +479,7 @@ Native Launch Screen（flutter_native_splash）
 - isolate へ切り替えるレスポンスサイズの閾値は設定可能にし、初期値は Dio 標準の 50 KiB とする。
 - isolate閾値を変更する場合は、機能要件と実機検証計画を別途定義し、恒常的なアプリ内計測器は追加しない。
 - タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を`lib/infrastructure/api/runtime`へ集約する。HTTP status／response bodyを業務errorへ変換する責務はinfrastructure adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。独立した再利用先が生じるまでは、アプリ専用通信基盤をpackageへ分割しない。
-- 更新系 API は一律に自動リトライせず、UseCase／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
+- 更新系 API は一律に自動リトライせず、Store／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
 - retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
 - 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。
 - online の即時送信と offline queue からの再送で同じ retry policy とエラー分類を利用し、経路によって再試行判断が変わらないようにする。
@@ -495,7 +493,7 @@ Native Launch Screen（flutter_native_splash）
 - アプリ固有のlogger／telemetry interfaceを定義し、debug consoleとCrashlyticsの実装を差し替え可能にする。ViewModel、Repository、routingから特定ベンダーのSDKを直接呼び出さない。
 - 開発中の診断ログ基盤にはTalkerを採用し、`kDebugMode`のときだけ初期化する。追加の診断flagは設けず、profile／releaseではTalker連携をtree shakingの対象とする。`lib`から参照するpackageはlintと依存解決の整合性のため通常の`dependencies`に置くが、native pluginを持たないpure Dartのcore packageだけを使用し、releaseへ不要なnative codeやassetを混入させない。debugではconsoleと上限付きin-memory historyを有効にする。
 - Talker導入後に一度だけrelease buildのsize analysisと成果物を確認し、Talkerの到達可能codeやnative pluginが含まれないことを検証する。仕組みを確認した後はpackage構成や初期化条件を変更しない限り、毎回のCI gateにはしない。
-- Repository／UseCaseが契約どおり動作することはunit test／contract testで担保し、debug logをその代替にしない。全methodの引数と戻り値を一律にtraceするproxyや独自AOP generatorは設けない。実行時にしか得られない外部I/Oの成否、timeout、retry、cancel、非同期状態遷移は、Dio diagnosticsと型付き境界eventで要約して記録する。詳細payloadの診断が必要な場合も対象境界へ一時的かつ明示的に追加し、機密情報と巨大値を既定で出力しない。
+- Store／Repositoryが契約どおり動作することはunit test／contract testで担保し、debug logをその代替にしない。全methodの引数と戻り値を一律にtraceするproxyや独自AOP generatorは設けない。実行時にしか得られない外部I/Oの成否、timeout、retry、cancel、非同期状態遷移は、Dio diagnosticsと型付き境界eventで要約して記録する。詳細payloadの診断が必要な場合も対象境界へ一時的かつ明示的に追加し、機密情報と巨大値を既定で出力しない。
 - RiverpodはTalkerの`ProviderObserver`連携によりproviderの生成、更新、破棄、失敗とstate／errorの実値をdebugで自動記録する。既定では全providerを対象とし、実測でログ量または性能上の問題が確認された高頻度providerだけを例外的にfilterする。
 - Routerは`NavigatorObserver`でpush／popを自動記録する。ログ対象は固定のroute ID／screen IDに限定し、route arguments、location、path parameter、query parameterを記録しない。
 - debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。
@@ -598,7 +596,7 @@ Native Launch Screen（flutter_native_splash）
 - DependabotまたはRenovateを用いて、Pub package、GitHub Actions、Bundler、Gradle、SwiftPMの更新を継続的に検出する。利用するbotと更新頻度はCI導入時に一つへ統一する。
 - dependencyのmajor updateは自動mergeせず、migration note、最低OS、SPM、Privacy Manifest、権限、ライセンス、native binary／asset、release sizeへの影響を確認する。
 - Flutter、Riverpod、go_router、Drift、認証、画像認識、audio、OTA等の基盤dependencyを更新した場合は、関連するarchitecture contract test、Web build、対象native buildを実行する。
-- Semgrepは`mise`でversionを固定し、Dart AST／patternで判定できる単純なarchitecture違反をrule test付きで検査する。所有scope、同じ意味のstateの二重保持、UseCase導入要否等の意味判断はSemgrepへ委ねず、architecture testとreviewで補完する。
+- Semgrepは`mise`でversionを固定し、Dart AST／patternで判定できる単純なarchitecture違反をrule test付きで検査する。所有scope、同じ意味のstateの二重保持、Storeへのaction配置の妥当性等の意味判断はSemgrepへ委ねず、architecture testとreviewで補完する。
 - Riverpod本体、`flutter_riverpod`、`riverpod_annotation`、`riverpod_generator`、`riverpod_lint`等、互換versionを揃える必要があるpackage群は個別更新せず、一組としてdependency解決とcode generationを検証する。
 - dynamic routing、Provider lifecycle、debugでのsecret logging、SwiftPM only、OTA後付け等、一般的なdefaultから外れる重要判断は小さなArchitecture Decision Record（ADR）へ残す。
 - ADRには背景、採用案、却下案、影響、検証方法、再評価条件を記載する。`docs/concept.md`は現在の全体方針、ADRは判断理由と変更履歴を担い、内容が変わった場合は双方を同じ変更で更新する。
@@ -653,7 +651,7 @@ Native Launch Screen（flutter_native_splash）
 
 - 本 PoC には本番用 SDK を組み込まず、同一インターフェースを実装するスタブを使用する。
 - SDK 固有の型、コールバック、例外を ViewModel や業務ロジックへ公開しない。
-- 認識結果はアプリ共通のモデルへ正規化してから ViewModel／UseCase へ通知する。
+- 認識結果はアプリ共通のモデルへ正規化してから所有するFlow Store／Screen ViewModelへ通知する。
 - カメラの開始、停止、一時停止、再開、認識結果の購読、リソース解放を抽象インターフェースとして定義する。
 - カメラ権限の未決定、許可、拒否、恒久拒否を区別し、設定画面への誘導を含む状態を ViewModel で管理する。
 - 画面遷移、アプリの background／foreground、割り込み時にカメラと解析処理を適切に停止・再開する。
@@ -671,7 +669,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## テストと品質
 
-- ViewModel、UseCase、Repository の unit test
+- Store、ViewModel、Repository の unit test
 - 主要画面と状態遷移の widget test
 - API、認証、画像認識スタブの contract test
 - Flutter SDKの`integration_test`をE2E／integration testの基礎とし、app bootstrapとnative操作を必要としない主要smoke flowはFlutter標準toolingだけでも実行可能にする。

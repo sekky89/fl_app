@@ -6,13 +6,13 @@ import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
-import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,7 +41,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final screen = tester.widget<InventoryCountingPage>(find.byType(InventoryCountingPage));
-    final provider = inventoryFlowViewModelProvider(screen.flowInstanceId);
+    final provider = inventoryFlowStoreProvider(screen.flowInstanceId);
     final firstField = find.byType(TextFormField).first;
     expect(find.byType(Form), findsOneWidget);
     expect(
@@ -87,7 +87,7 @@ void main() {
           sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
           splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-          submitInventoryUseCaseProvider.overrideWithValue(SubmitInventoryUseCase(gateway)),
+          inventorySubmissionGatewayProvider.overrideWithValue(gateway),
           inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
         ],
         child: const App(),
@@ -160,9 +160,7 @@ void main() {
             productsByShelf: {...dataset.productsByShelf, dataset.targetShelfId: targetShelfProducts},
           ),
         ),
-        submitInventoryUseCaseProvider.overrideWithValue(
-          SubmitInventoryUseCase(_ServerValidationGateway(targetProduct.id)),
-        ),
+        inventorySubmissionGatewayProvider.overrideWithValue(_ServerValidationGateway(targetProduct.id)),
         inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
       ],
     );
@@ -177,8 +175,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final flowId = tester.widget<InventoryCountingPage>(find.byType(InventoryCountingPage)).flowInstanceId;
-    final inventory = container.read(inventoryFlowViewModelProvider(flowId).notifier);
-    for (final line in container.read(inventoryFlowViewModelProvider(flowId)).lines) {
+    final inventory = container.read(inventoryFlowStoreProvider(flowId).notifier);
+    for (final line in container.read(inventoryFlowStoreProvider(flowId)).lines) {
       inventory.setCountedQuantity(line.product.id, 1);
     }
     await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
@@ -188,10 +186,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      container.read(inventoryFlowViewModelProvider(flowId)).submissionFieldErrors.single.targetItemId,
+      container.read(inventoryFlowStoreProvider(flowId)).submissionFieldErrors.single.targetItemId,
       targetProduct.id,
     );
-    expect(container.read(inventoryFlowViewModelProvider(flowId)).submissionNavigationIntent, isNull);
+    expect(container.read(inventoryFlowStoreProvider(flowId)).submissionNavigationIntent, isNull);
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
     expect(find.text(targetProduct.name), findsOneWidget);
     final targetCard = find.ancestor(of: find.text(targetProduct.name), matching: find.byType(Card));

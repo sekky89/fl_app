@@ -57,104 +57,56 @@ final class ConfiguredInventorySubmissionContextProvider
 }
 
 String _$configuredInventorySubmissionContextHash() =>
-    r'557ba9e46ca4b993f7364a5ae51ceff4fe9dd18a';
+    r'10a33f1861e3f30d8a5e8c9dbbb756bee2e288f9';
 
-@ProviderFor(inventorySubmissionUseCase)
-final inventorySubmissionUseCaseProvider =
-    InventorySubmissionUseCaseProvider._();
+@ProviderFor(inventorySubmissionGateway)
+final inventorySubmissionGatewayProvider =
+    InventorySubmissionGatewayProvider._();
 
-final class InventorySubmissionUseCaseProvider
+final class InventorySubmissionGatewayProvider
     extends
         $FunctionalProvider<
-          SubmitInventoryUseCase,
-          SubmitInventoryUseCase,
-          SubmitInventoryUseCase
+          InventorySubmissionGateway,
+          InventorySubmissionGateway,
+          InventorySubmissionGateway
         >
-    with $Provider<SubmitInventoryUseCase> {
-  InventorySubmissionUseCaseProvider._()
+    with $Provider<InventorySubmissionGateway> {
+  InventorySubmissionGatewayProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'inventorySubmissionUseCaseProvider',
+        name: r'inventorySubmissionGatewayProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$inventorySubmissionUseCaseHash();
+  String debugGetCreateSourceHash() => _$inventorySubmissionGatewayHash();
 
   @$internal
   @override
-  $ProviderElement<SubmitInventoryUseCase> $createElement(
+  $ProviderElement<InventorySubmissionGateway> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  SubmitInventoryUseCase create(Ref ref) {
-    return inventorySubmissionUseCase(ref);
+  InventorySubmissionGateway create(Ref ref) {
+    return inventorySubmissionGateway(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(SubmitInventoryUseCase value) {
+  Override overrideWithValue(InventorySubmissionGateway value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<SubmitInventoryUseCase>(value),
+      providerOverride: $SyncValueProvider<InventorySubmissionGateway>(value),
     );
   }
 }
 
-String _$inventorySubmissionUseCaseHash() =>
-    r'e7c765ada3b2484e955e452cb40cb4c2ccf43c79';
-
-@ProviderFor(submitInventoryUseCase)
-final submitInventoryUseCaseProvider = SubmitInventoryUseCaseProvider._();
-
-final class SubmitInventoryUseCaseProvider
-    extends
-        $FunctionalProvider<
-          SubmitInventoryUseCase,
-          SubmitInventoryUseCase,
-          SubmitInventoryUseCase
-        >
-    with $Provider<SubmitInventoryUseCase> {
-  SubmitInventoryUseCaseProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'submitInventoryUseCaseProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$submitInventoryUseCaseHash();
-
-  @$internal
-  @override
-  $ProviderElement<SubmitInventoryUseCase> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  SubmitInventoryUseCase create(Ref ref) {
-    return submitInventoryUseCase(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(SubmitInventoryUseCase value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<SubmitInventoryUseCase>(value),
-    );
-  }
-}
-
-String _$submitInventoryUseCaseHash() =>
-    r'08b164b5185723bcaf63455898aaeb4ff4d67b1f';
+String _$inventorySubmissionGatewayHash() =>
+    r'30db76bd76e9bc6e7b7737d9fbf2ae8dde5fbb65';
 
 @ProviderFor(inventorySubmissionContext)
 final inventorySubmissionContextProvider =

@@ -4,7 +4,7 @@ import 'package:fl_app/app/composition/inventory/inventory_submission_providers.
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
-import 'package:fl_app/usecase/inventory/use_cases/submit_inventory_use_case.dart';
+import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/infrastructure/inventory/fixture_inventory_submission_service.dart';
 import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
@@ -22,7 +22,6 @@ Future<void> pumpBusinessApp(WidgetTester tester, {List<Override> overrides = co
         sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
         startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
         inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
-        submitInventoryUseCaseProvider.overrideWith((ref) => ref.watch(inventorySubmissionUseCaseProvider)),
         ...overrides,
       ],
       child: const App(),

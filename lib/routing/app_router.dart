@@ -18,7 +18,7 @@ part 'app_router.g.dart';
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
   final navigatorObservers = ref.watch(navigatorObserversProvider);
-  final routingConfig = ValueNotifier<RoutingConfig>(_routingConfigFor(ref.read(sessionControllerProvider)));
+  final routingConfig = ValueNotifier<RoutingConfig>(_routingConfigFor(ref.read(sessionViewProvider)));
   late final GoRouter router;
   router = GoRouter.routingConfig(
     routingConfig: routingConfig,
@@ -26,7 +26,7 @@ GoRouter router(Ref ref) {
     observers: navigatorObservers,
     errorBuilder: (context, state) => Scaffold(body: Center(child: Text(state.error.toString()))),
   );
-  ref.listen(sessionControllerProvider, (previous, next) {
+  ref.listen(sessionViewProvider, (previous, next) {
     final sessionChanged = previous?.status != next.status || previous?.sessionId != next.sessionId;
     routingConfig.value = _routingConfigFor(next);
     if (sessionChanged) {
@@ -36,7 +36,7 @@ GoRouter router(Ref ref) {
       // the previous graph's redirect cannot send the new destination back to
       // the old session route.
       scheduleMicrotask(() {
-        if (_fixedLocationFor(ref.read(sessionControllerProvider)) == destination) router.go(destination);
+        if (_fixedLocationFor(ref.read(sessionViewProvider)) == destination) router.go(destination);
       });
     }
   });

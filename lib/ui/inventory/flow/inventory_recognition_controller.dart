@@ -4,7 +4,8 @@ import 'package:fl_app/app/composition/inventory/inventory_recognition_providers
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_view_model.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:image_recognition/image_recognition.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -237,7 +238,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     final adapted = _adapter.adapt(result);
     switch (adapted) {
       case InventoryRecognitionAccepted(:final scanResult):
-        final action = ref.read(inventoryFlowViewModelProvider(flowInstanceId).notifier).applyScan(scanResult);
+        final action = ref.read(inventoryFlowStoreProvider(flowInstanceId).notifier).applyScan(scanResult);
         state = action == InventoryActionResult.accepted
             ? InventoryRecognitionAcceptedState(scanResult)
             : InventoryRecognitionRejectedState(inventoryResult: action);

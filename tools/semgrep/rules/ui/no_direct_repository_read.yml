@@ -1,14 +1,13 @@
 rules:
-  - id: no-direct-repository-provider-read-outside-composition
+  - id: no-direct-repository-provider-read-in-screen
     languages: [dart]
     severity: ERROR
-    message: Application behavior must use a stateless UseCase instead of reading a Repository provider outside composition.
+    message: Screen code must use its Flow Store instead of reading a Repository provider directly.
     paths:
       include:
         - "**/ui/**"
-        - "**/app/**"
       exclude:
-        - "**/app/composition/**"
+        - "**/ui/**/flow/**"
         - "**/*.g.dart"
         - "**/*.freezed.dart"
     patterns:

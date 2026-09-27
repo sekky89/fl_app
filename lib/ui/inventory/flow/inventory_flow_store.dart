@@ -7,40 +7,13 @@ import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
+import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
-part 'inventory_flow_view_model.freezed.dart';
-part 'inventory_flow_view_model.g.dart';
-
-enum InventoryPhase {
-  initial,
-  loadingShelves,
-  choosingShelf,
-  loadingProducts,
-  counting,
-  reviewing,
-  submitting,
-  completed,
-  loadFailure,
-  submitFailure,
-}
-
-enum InventoryActionResult { accepted, duplicateScan, invalidState, unknownProduct, validationFailed }
-
-enum InventoryQuantityErrorCode { required, invalidFormat, negative, serverRejected }
-
-@freezed
-abstract class InventoryQuantityFieldState with _$InventoryQuantityFieldState {
-  const factory InventoryQuantityFieldState({
-    required String productId,
-    required String rawValue,
-    required int? value,
-    required InventoryQuantityErrorCode? errorCode,
-    required bool isDirty,
-  }) = _InventoryQuantityFieldState;
-}
+part 'inventory_flow_store.freezed.dart';
+part 'inventory_flow_store.g.dart';
 
 @freezed
 abstract class InventoryFlowState with _$InventoryFlowState {
@@ -108,7 +81,7 @@ InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
     () => const Uuid().v4();
 
 @riverpod
-final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
+final class InventoryFlowStore extends _$InventoryFlowStore {
   int _generation = 0;
   UiEffectIdSequence? _submissionEffectIds;
   InventoryRequestCancellation? _activeReadCancellation;
@@ -141,7 +114,7 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
       receipt: null,
     );
     try {
-      final shelves = await ref.read(loadInventoryShelvesUseCaseProvider).execute(cancellation: cancellation);
+      final shelves = await ref.read(inventoryRepositoryProvider).loadShelves(cancellation: cancellation);
       if (generation != _generation) return;
       state = state.copyWith(phase: InventoryPhase.choosingShelf, shelves: shelves);
     } on Object {
@@ -169,9 +142,7 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
       receipt: null,
     );
     try {
-      final products = await ref
-          .read(loadInventoryProductsUseCaseProvider)
-          .execute(shelfId, cancellation: cancellation);
+      final products = await ref.read(inventoryRepositoryProvider).loadProducts(shelfId, cancellation: cancellation);
       if (generation != _generation) return;
       state = state.copyWith(
         phase: InventoryPhase.counting,
@@ -295,7 +266,7 @@ final class InventoryFlowViewModel extends _$InventoryFlowViewModel {
       submissionNavigationIntent: null,
     );
     try {
-      final outcome = await ref.read(submitInventoryUseCaseProvider).execute(command);
+      final outcome = await ref.read(inventorySubmissionGatewayProvider).submit(command);
       if (!ref.mounted || generation != _generation) return;
       _pendingSubmissionCommand = null;
       switch (outcome) {

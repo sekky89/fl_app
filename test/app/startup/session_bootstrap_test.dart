@@ -32,11 +32,11 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).bootstrap();
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
     expect(calls, ['config', 'auth', 'sdk']);
     expect(container.read(appConfigProvider), same(_configuration));
-    expect(container.read(sessionControllerProvider), isA<SessionReady>());
+    expect(container.read(sessionViewProvider), isA<SessionReady>());
     expect(authentication.signInCalls, 1);
   });
 
@@ -54,17 +54,17 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    final controller = container.read(sessionControllerProvider.notifier);
+    final controller = container.read(bootstrapStoreProvider.notifier);
     await controller.bootstrap();
     expect(
-      container.read(sessionControllerProvider),
+      container.read(sessionViewProvider),
       isA<SessionSplash>().having((state) => state.failure?.canSignOut, 'canSignOut', isTrue),
     );
 
     await controller.signOutAfterBootstrapFailure();
 
     expect(authentication.signOutCalls, 1);
-    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
   });
 
   test('restored authentication loads the session without opening login', () async {
@@ -80,9 +80,9 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).bootstrap();
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
-    expect(container.read(sessionControllerProvider), isA<SessionReady>());
+    expect(container.read(sessionViewProvider), isA<SessionReady>());
     expect(authentication.signInCalls, 0);
   });
 
@@ -100,10 +100,10 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).bootstrap();
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
     expect(authentication.signInCalls, 1);
-    expect(container.read(sessionControllerProvider), isA<SessionReady>());
+    expect(container.read(sessionViewProvider), isA<SessionReady>());
   });
 
   test('Universal Login cancellation leaves the Login retry route available', () async {
@@ -120,9 +120,9 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    await container.read(sessionControllerProvider.notifier).bootstrap();
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
-    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
   });
 
   test('manual login distinguishes cancellation from service failure', () async {
@@ -137,13 +137,13 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    final controller = container.read(sessionControllerProvider.notifier);
+    final controller = container.read(bootstrapStoreProvider.notifier);
     await controller.bootstrap();
 
     authentication.signInError = const AuthenticationException(AuthenticationFailureKind.network);
     await controller.authenticate();
     expect(
-      container.read(sessionControllerProvider),
+      container.read(sessionViewProvider),
       isA<SessionUnauthenticated>().having(
         (state) => state.authenticationFailure,
         'authenticationFailure',
@@ -154,7 +154,7 @@ void main() {
     authentication.signInError = const AuthenticationException(AuthenticationFailureKind.cancelled);
     await controller.authenticate();
     expect(
-      container.read(sessionControllerProvider),
+      container.read(sessionViewProvider),
       isA<SessionUnauthenticated>().having((state) => state.authenticationFailure, 'authenticationFailure', isNull),
     );
   });
@@ -175,7 +175,7 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    final controller = container.read(sessionControllerProvider.notifier);
+    final controller = container.read(bootstrapStoreProvider.notifier);
     final bootstrap = controller.bootstrap();
     await restoreStarted.future;
     await controller.logout();
@@ -184,7 +184,7 @@ void main() {
     );
     await bootstrap;
 
-    expect(container.read(sessionControllerProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
     expect(authentication.signInCalls, 0);
   });
 }

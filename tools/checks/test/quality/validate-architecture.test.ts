@@ -117,11 +117,6 @@ test("import boundaries reject layer, cross-feature, and production Widgetbook i
       "infrastructure/inventory/repository.dart",
       "import 'package:fl_app/app/providers/repository.dart';\n",
     );
-    write(
-      appLib,
-      "usecase/inventory/use_case.dart",
-      "import 'package:fl_app/infrastructure/inventory/repository.dart';\n",
-    );
     write(appLib, "app/session/controller.dart", "import 'package:fl_app/routing/business_screen_registry.dart';\n");
     write(appLib, "ui/inventory/page.dart", "import 'package:fl_app/ui/workflow/page.dart';\n");
     write(appLib, "ui/menu/page.dart", "import 'package:fl_app/infrastructure/session/repository.dart';\n");
@@ -134,11 +129,10 @@ test("import boundaries reject layer, cross-feature, and production Widgetbook i
     );
 
     const errors = validateImportBoundaries(appLib);
-    expect(errors).toHaveLength(7);
+    expect(errors).toHaveLength(6);
     expect(errors).toEqual(
       expect.arrayContaining([
         expect.stringContaining("dependency graph forbids infrastructure -> app"),
-        expect.stringContaining("dependency graph forbids usecase -> infrastructure"),
         expect.stringContaining("app state owners must not depend on routing"),
         expect.stringContaining("must not import feature workflow"),
         expect.stringContaining("dependency graph forbids ui -> infrastructure"),
@@ -180,7 +174,6 @@ test("application imports follow the declared layer dependency graph", () =>
       ["main.dart", "main.dart"],
       ["routing", "routing/graph_probe.dart"],
       ["ui", "ui/core/graph_probe.dart"],
-      ["usecase", "usecase/graph_probe.dart"],
       ["utility.dart", "utility.dart"],
     ]);
     const targetPaths = new Map(
