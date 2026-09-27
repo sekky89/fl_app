@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show SemanticsAction;
 
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
@@ -6,6 +7,98 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    for (final itemCount in [0, 1, 30]) {
+      testWidgets('refreshes $itemCount items on $platform and waits without duplicate calls', (tester) async {
+        final completion = Completer<void>();
+        var calls = 0;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(platform: platform),
+            home: AppScreenFrame(
+              semanticId: ScreenSemanticIds.inventoryList,
+              title: const Text('Fixture'),
+              onRefresh: () {
+                calls++;
+                return completion.future;
+              },
+              child: ListView.builder(
+                itemCount: itemCount,
+                itemBuilder: (_, index) => SizedBox(height: 80, child: Text('Item $index')),
+              ),
+            ),
+          ),
+        );
+
+        await tester.drag(find.byType(ListView), const Offset(0, 400));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(calls, 1);
+        expect(find.byType(RefreshProgressIndicator), findsOneWidget);
+        await tester.drag(find.byType(ListView), const Offset(0, 400));
+        await tester.pump(const Duration(seconds: 1));
+        expect(calls, 1);
+
+        completion.complete();
+        await tester.pumpAndSettle();
+        expect(find.byType(RefreshProgressIndicator), findsNothing);
+        await tester.drag(find.byType(ListView), const Offset(0, 400));
+        await tester.pumpAndSettle();
+        expect(calls, 2);
+      });
+    }
+  }
+
+  testWidgets('does not enable refresh without a callback', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AppScreenFrame(
+          semanticId: ScreenSemanticIds.inventoryList,
+          title: const Text('Fixture'),
+          child: ListView(children: const [Text('Content')]),
+        ),
+      ),
+    );
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(find.byType(RefreshIndicator), findsNothing);
+    expect(find.text('Content'), findsOneWidget);
+  });
+
+  testWidgets('loading blocks refresh and preserves content when released', (tester) async {
+    var isLoading = true;
+    var calls = 0;
+    late StateSetter setState;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StatefulBuilder(
+          builder: (_, update) {
+            setState = update;
+            return AppScreenFrame(
+              semanticId: ScreenSemanticIds.inventoryList,
+              title: const Text('Fixture'),
+              loading: isLoading ? const AppScreenLoading(semanticId: FeedbackSemanticIds.loading) : null,
+              onRefresh: () async {
+                calls++;
+              },
+              child: ListView(children: const [Text('Content')]),
+            );
+          },
+        ),
+      ),
+    );
+    final content = tester.element(find.text('Content'));
+    await tester.drag(find.byType(ListView), const Offset(0, 400), warnIfMissed: false);
+    await tester.pump();
+    expect(calls, 0);
+    setState(() => isLoading = false);
+    await tester.pump();
+    expect(tester.element(find.text('Content')), same(content));
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+  });
+
   testWidgets('keyboard dismiss area does not add a semantic tap action', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

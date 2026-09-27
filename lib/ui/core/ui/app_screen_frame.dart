@@ -15,6 +15,7 @@ class AppScreenFrame extends StatelessWidget {
     required this.title,
     required this.child,
     this.loading,
+    this.onRefresh,
     this.actions = const [],
     this.leading,
     this.floatingActionButton,
@@ -29,6 +30,14 @@ class AppScreenFrame extends StatelessWidget {
 
   /// Keeps the child mounted while blocking screen interactions.
   final AppScreenLoading? loading;
+
+  /// Enables pull-to-refresh for the child's primary vertical scrollable.
+  ///
+  /// The child must contain a vertical ScrollView (also for empty content).
+  /// Default scroll physics allow pulling even when content fits the viewport;
+  /// explicit physics on the child take precedence. The screen owns refresh
+  /// errors and feedback, and the returned future controls the indicator.
+  final RefreshCallback? onRefresh;
   final List<Widget> actions;
   final Widget? leading;
   final Widget? floatingActionButton;
@@ -38,6 +47,7 @@ class AppScreenFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loading = this.loading;
+    final onRefresh = this.onRefresh;
     return Semantics(
       identifier: semanticId.value,
       container: true,
@@ -55,7 +65,19 @@ class AppScreenFrame extends StatelessWidget {
                   behavior: HitTestBehavior.translucent,
                   excludeFromSemantics: true,
                   onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-                  child: child,
+                  child: onRefresh == null
+                      ? child
+                      : RefreshIndicator(
+                          onRefresh: onRefresh,
+                          child: ScrollConfiguration(
+                            behavior: ScrollConfiguration.of(context).copyWith(
+                              physics: AlwaysScrollableScrollPhysics(
+                                parent: ScrollConfiguration.of(context).getScrollPhysics(context),
+                              ),
+                            ),
+                            child: child,
+                          ),
+                        ),
                 ),
               ),
             ),
