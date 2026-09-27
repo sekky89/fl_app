@@ -214,6 +214,22 @@ test("workspace validator accepts declared packages without owned tests or gener
     expect(validateWorkspace(root)).toEqual([]);
   }));
 
+test("workspace validator accepts Very Good CLI test tasks", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    write(root, "test/app_test.dart", "void main() {}\n");
+    write(root, "packages/api_client/test/client_test.dart", "void main() {}\n");
+    write(
+      root,
+      "mise.toml",
+      '[tasks.test]\nrun = ["mise run test:app", "mise run test:api-client"]\n' +
+        '[tasks."test:app"]\ndir = "{{config_root}}"\nrun = "dart pub global run very_good_cli:very_good test"\n' +
+        '[tasks."test:api-client"]\ndir = "{{config_root}}/packages/api_client"\n' +
+        'run = "dart pub global run very_good_cli:very_good dart test"\n',
+    );
+    expect(validateWorkspace(root)).toEqual([]);
+  }));
+
 test("workspace validator reports discovered packages and unowned tests", () =>
   withRoot((root) => {
     createWorkspace(root);

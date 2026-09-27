@@ -25,6 +25,7 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run pub:get`: workspace全体の依存関係を解決
 - `mise run analyze`: workspace全体を解析
 - `mise run test`: workspace全体のテストを実行
+- `mise run test:business-app -- test/<path>_test.dart`: Very Good CLIで指定したテストを実行
 - `mise run architecture:validate`: layer許可依存グラフ、構造、生成規約、Semgrep rule test／production scanを一括検証
 - `mise run architecture:semgrep`: 調査時にSemgrep部分だけを実行
 - `mise run api:mock:run`: HTTP性能・失敗系計測用のOpenAPI mock serverを起動
@@ -35,6 +36,8 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run flavor:validate`: flavor対応表とfnox／Android／iOS設定の整合性を検証
 - `mise run verify:poc`: analyze、全test、Web build、architecture／OpenAPI／Codex設定検証をまとめて実行
 - `mise run test:integration -- -d <device-id>`: 指定deviceで主要なintegration smokeを実行
+
+Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリポジトリ専用の`.pub-cache`へ自動導入して実行します。Goのmock APIテストは従来どおり`go test`を使用します。
 
 flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`のいずれかを必ず選択します。未指定のdebug／buildは
 開始前に失敗します。対応表の正本は

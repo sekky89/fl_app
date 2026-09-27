@@ -321,7 +321,13 @@ export const validateWorkspace = (root = REPOSITORY_ROOT): string[] => {
     const expectedDirectory = member === "." ? "{{config_root}}" : `{{config_root}}/${member}`;
     const owningTasks = Object.entries(tasks)
       .filter(([, value]) => asRecord(value).dir === expectedDirectory)
-      .filter(([, value]) => runStrings(asRecord(value)).some((run) => /^(?:flutter|dart) test(?:\s|$)/.test(run)))
+      .filter(([, value]) =>
+        runStrings(asRecord(value)).some((run) =>
+          /^(?:flutter test|dart test|dart (?:pub global )?run very_good_cli:very_good (?:dart )?test)(?:\s|$)/.test(
+            run,
+          ),
+        ),
+      )
       .map(([name]) => name);
     const owner = member === "." ? "root package" : `workspace member ${member}`;
     const testErrors = !hasTests

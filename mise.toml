@@ -109,44 +109,64 @@ run = "dart run tools/dart/validate_flavor_contract.dart"
 description = "Run tests for every workspace member"
 run = ["mise run test:business-app", "mise run test:widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:mock-api"]
 
+[tasks."install:very-good"]
+description = "Install the pinned Very Good CLI in the project-local Pub cache"
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global activate very_good_cli 1.5.0"
+
 [tasks."test:business-app"]
 description = "Run business application tests"
 dir = "{{config_root}}"
-run = "flutter test"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+raw_args = true
+run = "dart pub global run very_good_cli:very_good test"
 
 [tasks."test:widgetbook"]
 description = "Run the single Widgetbook project tests"
 dir = "{{config_root}}/apps/widgetbook"
-run = "flutter test"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good test"
 
 [tasks."test:golden-stability"]
 description = "Compare the representative Widgetbook Golden matrix twice on the current host"
 dir = "{{config_root}}/apps/widgetbook"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 run = [
-  "flutter test test/golden_stability_test.dart",
-  "flutter test test/golden_stability_test.dart",
+  "dart pub global run very_good_cli:very_good test test/golden_stability_test.dart",
+  "dart pub global run very_good_cli:very_good test test/golden_stability_test.dart",
 ]
 
 [tasks."update:widgetbook-goldens"]
 description = "Regenerate the representative Widgetbook Golden baselines intentionally"
 dir = "{{config_root}}/apps/widgetbook"
-run = "flutter test --update-goldens test/golden_stability_test.dart"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good test --update-goldens test/golden_stability_test.dart"
 
 [tasks."test:design-system"]
 description = "Run design system tests"
 dir = "{{config_root}}/packages/design_system"
-run = "flutter test"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good test"
 
 [tasks."test:image-recognition"]
 description = "Run image recognition contract tests"
 dir = "{{config_root}}/packages/image_recognition"
-run = "dart test"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good dart test"
 
 [tasks."test:integration"]
 description = "Run the Flutter integration smoke flow on a supported mobile device (pass -d <device>)"
 dir = "{{config_root}}"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 raw_args = true
-run = "flutter test integration_test/app_smoke_test.dart"
+run = "dart pub global run very_good_cli:very_good test integration_test/app_smoke_test.dart --"
 
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"

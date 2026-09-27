@@ -46,7 +46,7 @@ void main() {
     expect(report.impactedPackages, ['fl_app']);
     expect(report.impactedTestFiles, ['test/ui/item_screen_test.dart']);
     expect(report.recommendedTasks, contains('mise run architecture:validate'));
-    expect(report.recommendedTasks, contains('mise exec -- flutter test test/ui/item_screen_test.dart'));
+    expect(report.recommendedTasks, contains('mise run test:business-app -- test/ui/item_screen_test.dart'));
   });
 
   test('separates generated changes and flags central files', () {
@@ -115,8 +115,8 @@ void main() {
 
     expect(report.impactedTestFiles, ['test/tools/dart/tool_test.dart']);
     expect(report.impactedPackages, ['docs', 'tools/dart']);
-    expect(report.recommendedTasks, contains('mise exec -- flutter test test/tools/dart/tool_test.dart'));
-    expect(report.recommendedTasks, contains('mise exec -- flutter test test/tools/dart'));
+    expect(report.recommendedTasks, contains('mise run test:business-app -- test/tools/dart/tool_test.dart'));
+    expect(report.recommendedTasks, contains('mise run test:business-app -- test/tools/dart'));
     expect(report.recommendedTasks, isNot(contains('mise run test:business-app')));
   });
 }

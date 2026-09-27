@@ -294,7 +294,7 @@ List<String> _recommendedTasks({
         'packages/design_system' => 'mise run test:design-system',
         'packages/image_recognition' => 'mise run test:image-recognition',
         'tools/checks' => 'mise run tools:checks',
-        'tools/dart' => 'mise exec -- flutter test test/tools/dart',
+        'tools/dart' => 'mise run test:business-app -- test/tools/dart',
         _ => 'mise run test:business-app',
       };
       if (task != null) tasks.add(task);
@@ -325,7 +325,7 @@ List<String> _recommendedTasks({
     tasks.add('mise run architecture:validate');
   }
   if (impactedTests.isNotEmpty && impactedTests.length <= 5) {
-    tasks.add('mise exec -- flutter test ${impactedTests.join(' ')}');
+    tasks.add('mise run test:business-app -- ${impactedTests.join(' ')}');
   }
   final result = tasks.toList()..sort();
   return result;
