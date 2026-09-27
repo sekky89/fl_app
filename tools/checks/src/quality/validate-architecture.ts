@@ -73,7 +73,7 @@ const RAW_UI_PRIMITIVES = new Map<RegExp, string>([
 const DIRECT_PROVIDER_CONSTRUCTOR =
   /(?<![A-Za-z0-9_])(?:Provider|FutureProvider|StreamProvider|NotifierProvider|AsyncNotifierProvider|StateNotifierProvider)(?:\s*<|\s*\(|\.)/;
 const RIVERPOD_ANNOTATION = /@(?:riverpod|Riverpod(?:\([^\n]*\))?)/;
-const PROVIDER_OWNER_CLASS = /\bclass\s+(_?[A-Za-z0-9_]*(?:ViewModel|Controller))\b/g;
+const PROVIDER_OWNER_CLASS = /\bclass\s+(_?[A-Za-z0-9_]*(?:ViewModel|Controller|Store))\b/g;
 const VIEW_MODEL_STATE_CLASS = /\bclass\s+([A-Z][A-Za-z0-9_]*State)\b/g;
 const SEALED_STATE_CLASS = /\bsealed\s+class\s+([A-Z][A-Za-z0-9_]*State)\b/g;
 const FREEZED_STATE_CLASS = /@freezed\s+(?:(?:sealed|abstract|final)\s+)*class\s+([A-Za-z0-9_]+State)\b/gm;
@@ -488,8 +488,14 @@ export const validateStateOwnerPlacement = (appLib = join(REPOSITORY_ROOT, "lib"
             `${relativePath}: UI state owner ${ownerClasses.join(", ")} must be placed under screens/<screen>, flow, or ui/core`,
           ]
         : []),
-      ...(isFlowOwner && !/\bbuild\s*\(\s*FlowInstanceId\b/.test(content)
-        ? [`${relativePath}: Business flow state owner must use FlowInstanceId as its provider family key`]
+      ...(isFlowOwner && !/\bbuild\s*\(\s*\)/.test(content)
+        ? [`${relativePath}: the single active Business flow state owner must use a parameterless build`]
+        : []),
+      ...(isFlowOwner &&
+      /@Riverpod\s*\([^)]*keepAlive\s*:\s*true[^)]*\)\s*(?:(?:final|abstract|base)\s+)*class\s+\w+(?:Store|Controller|ViewModel)\b/.test(
+        content,
+      )
+        ? [`${relativePath}: Business flow state owners must auto-dispose when their route host leaves`]
         : []),
     ];
   });

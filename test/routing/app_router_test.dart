@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 
 void main() {
   test('business screen registry is the complete supported screen source', () {
-    expect(businessScreenRegistry.keys.toSet(), BusinessScreenIds.values);
+    expect(businessScreenRegistry.keys.toSet(), WorkflowScreen.values.map((screen) => screen.screenId).toSet());
   });
 
   test('resolves a validated route definition instead of a hard-coded path', () {
@@ -16,7 +16,7 @@ void main() {
       const RouteDefinition(
         routeId: 'inventory-step1',
         screenId: 'workflow_step1',
-        path: '/custom/:workflowId/:flowInstanceId/start',
+        path: '/custom/:workflowId/start',
         presentation: RoutePresentation.page,
         scope: RouteScope.businessFlow,
       ),
@@ -33,11 +33,8 @@ void main() {
     addTearDown(router.dispose);
 
     expect(
-      resolveRouteLocation(router, configuration, 'inventory-step1', {
-        'workflowId': 'inventory',
-        'flowInstanceId': 'flow-1',
-      }),
-      '/custom/inventory/flow-1/start',
+      resolveRouteLocation(router, configuration, 'inventory-step1', {'workflowId': 'inventory'}),
+      '/custom/inventory/start',
     );
   });
 
@@ -45,14 +42,11 @@ void main() {
     final router = _routerFor(fixtureSessionConfiguration);
     addTearDown(router.dispose);
     expect(
-      resolveRouteLocation(router, fixtureSessionConfiguration, 'inventory-step1', {
-        'workflowId': 'inventory count',
-        'flowInstanceId': 'flow/1',
-      }),
-      '/workflows/inventory%20count/flow%2F1/step-1',
+      resolveRouteLocation(router, fixtureSessionConfiguration, 'inventory-step1', {'workflowId': 'inventory count'}),
+      '/workflows/inventory%20count/step-1',
     );
     expect(
-      () => resolveRouteLocation(router, fixtureSessionConfiguration, 'inventory-step1', {'workflowId': 'inventory'}),
+      () => resolveRouteLocation(router, fixtureSessionConfiguration, 'inventory-step1', const {}),
       throwsA(anyOf(isA<GoException>(), isA<AssertionError>())),
     );
   });
@@ -65,10 +59,10 @@ void main() {
         router,
         fixtureSessionConfiguration,
         'inventory-step1',
-        {'workflowId': 'inventory', 'flowInstanceId': 'flow-1'},
+        {'workflowId': 'inventory'},
         queryParameters: {'filter': 'open items', 'cursor': 'a/b'},
       ),
-      '/workflows/inventory/flow-1/step-1?filter=open+items&cursor=a%2Fb',
+      '/workflows/inventory/step-1?filter=open+items&cursor=a%2Fb',
     );
   });
 

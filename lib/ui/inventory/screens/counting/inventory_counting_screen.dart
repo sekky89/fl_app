@@ -14,21 +14,14 @@ import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/inventory/screens/counting/widgets/inventory_scan_sheet.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
 import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_view_model.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class InventoryCountingScreen extends ConsumerStatefulWidget {
-  const InventoryCountingScreen({
-    required this.workflowId,
-    required this.flowInstanceId,
-    required this.step1ItemId,
-    super.key,
-  });
+  const InventoryCountingScreen({required this.workflowId, required this.step1ItemId, super.key});
 
   final String workflowId;
-  final FlowInstanceId flowInstanceId;
   final String step1ItemId;
 
   @override
@@ -41,8 +34,7 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   final _focusNodes = <String, FocusNode>{};
   final _scrollController = ScrollController();
 
-  ScreenInstanceId get _screenId =>
-      ScreenInstanceId(flowInstanceId: widget.flowInstanceId, value: 'count-${widget.step1ItemId}');
+  WorkflowScreen get _screenId => WorkflowScreen.counting;
 
   @override
   void dispose() {
@@ -54,7 +46,7 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final screenId = _screenId;
-    final inventoryProvider = inventoryCountingViewModelProvider(screenId);
+    final inventoryProvider = inventoryCountingViewModelProvider;
     final summary = ref.watch(
       inventoryProvider.select(
         (state) => (
@@ -130,91 +122,100 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
                     ),
                   )
                 : null,
-            state: AppScreenReady(
-              Form(
-                key: _formKey,
-                child: CustomScrollView(
-                  controller: _scrollController,
-                  slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(
-                        ds.AppSpacing.medium,
-                        ds.AppSpacing.medium,
-                        ds.AppSpacing.medium,
-                        0,
-                      ),
-                      sliver: SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(l10n.inventoryCountingDescription, style: Theme.of(context).textTheme.bodyLarge),
-                            const SizedBox(height: ds.AppSpacing.medium),
-                            Semantics(
-                              key: ValueKey<String>(InventorySemanticIds.scanOpen.value),
-                              identifier: InventorySemanticIds.scanOpen.value,
-                              label: l10n.inventorySimulateScan,
-                              button: true,
-                              enabled: summary.lineCount != 0,
-                              onTap: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
-                              excludeSemantics: true,
-                              child: OutlinedButton(
-                                onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
-                                child: Text(l10n.inventorySimulateScan),
-                              ),
+            loading: summary.phase == InventoryPhase.loadingProducts
+                ? const AppScreenLoading(semanticId: FeedbackSemanticIds.loading)
+                : null,
+            child: Form(
+              key: _formKey,
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      ds.AppSpacing.medium,
+                      ds.AppSpacing.medium,
+                      ds.AppSpacing.medium,
+                      0,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(l10n.inventoryCountingDescription, style: Theme.of(context).textTheme.bodyLarge),
+                          const SizedBox(height: ds.AppSpacing.medium),
+                          Semantics(
+                            key: ValueKey<String>(InventorySemanticIds.scanOpen.value),
+                            identifier: InventorySemanticIds.scanOpen.value,
+                            label: l10n.inventorySimulateScan,
+                            button: true,
+                            enabled: summary.lineCount != 0,
+                            onTap: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
+                            excludeSemantics: true,
+                            child: OutlinedButton(
+                              onPressed: summary.lineCount == 0 ? null : () => _openScanner(context, ref),
+                              child: Text(l10n.inventorySimulateScan),
                             ),
-                            if (summary.quantityError != null || summary.hasServerQuantityError) ...[
-                              const SizedBox(height: ds.AppSpacing.medium),
-                              _ValidationSummary(
-                                errorCode: summary.quantityError,
-                                hasServerQuantityError: summary.hasServerQuantityError,
-                              ),
-                            ],
+                          ),
+                          if (summary.phase == InventoryPhase.loadFailure) ...[
+                            const SizedBox(height: ds.AppSpacing.medium),
+                            ds.StateCard(
+                              semanticId: FeedbackSemanticIds.error,
+                              variant: ds.StateCardVariant.error,
+                              title: l10n.loadError,
+                              actionLabel: l10n.retry,
+                              actionSemanticId: FeedbackSemanticIds.errorRetry,
+                              onAction: () => unawaited(ref.read(inventoryProvider.notifier).retryProducts()),
+                            ),
                           ],
-                        ),
+                          if (summary.quantityError != null || summary.hasServerQuantityError) ...[
+                            const SizedBox(height: ds.AppSpacing.medium),
+                            _ValidationSummary(
+                              errorCode: summary.quantityError,
+                              hasServerQuantityError: summary.hasServerQuantityError,
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                    SliverPadding(
-                      padding: const EdgeInsets.all(ds.AppSpacing.medium),
-                      sliver: SliverList.separated(
-                        itemCount: summary.lineCount,
-                        separatorBuilder: (_, _) => const SizedBox(height: ds.AppSpacing.small),
-                        itemBuilder: (context, index) {
-                          final productId = ref.read(inventoryProvider).counting.lines[index].product.id;
-                          return Consumer(
-                            key: ValueKey(productId),
-                            builder: (context, rowRef, _) {
-                              final row = rowRef.watch(
-                                inventoryProvider.select(
-                                  (state) => (
-                                    line: state.counting.linesByProductId[productId],
-                                    field: state.counting.quantityFieldFor(productId),
-                                    showAllValidationErrors:
-                                        state.counting.validationIssues.isNotEmpty ||
-                                        state.counting.submissionFieldErrors.isNotEmpty,
-                                  ),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
+                    sliver: SliverList.separated(
+                      itemCount: summary.lineCount,
+                      separatorBuilder: (_, _) => const SizedBox(height: ds.AppSpacing.small),
+                      itemBuilder: (context, index) {
+                        final productId = ref.read(inventoryProvider).counting.lines[index].product.id;
+                        return Consumer(
+                          key: ValueKey(productId),
+                          builder: (context, rowRef, _) {
+                            final row = rowRef.watch(
+                              inventoryProvider.select(
+                                (state) => (
+                                  line: state.counting.linesByProductId[productId],
+                                  field: state.counting.quantityFieldFor(productId),
+                                  showAllValidationErrors:
+                                      state.counting.validationIssues.isNotEmpty ||
+                                      state.counting.submissionFieldErrors.isNotEmpty,
                                 ),
-                              );
-                              if (row.line == null || row.field == null) return const SizedBox.shrink();
-                              return _InventoryLineCard(
-                                line: row.line!,
-                                quantityField: row.field!,
-                                showAllValidationErrors: row.showAllValidationErrors,
-                                onFieldMounted: _registerField,
-                                onFieldUnmounted: _unregisterField,
-                                onChanged: (value) =>
-                                    rowRef.read(inventoryProvider.notifier).setQuantityInput(productId, value),
-                              );
-                            },
-                          );
-                        },
-                      ),
+                              ),
+                            );
+                            if (row.line == null || row.field == null) return const SizedBox.shrink();
+                            return _InventoryLineCard(
+                              line: row.line!,
+                              quantityField: row.field!,
+                              showAllValidationErrors: row.showAllValidationErrors,
+                              onFieldMounted: _registerField,
+                              onFieldUnmounted: _unregisterField,
+                              onChanged: (value) =>
+                                  rowRef.read(inventoryProvider.notifier).setQuantityInput(productId, value),
+                            );
+                          },
+                        );
+                      },
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              loading: summary.phase == InventoryPhase.loadingProducts
-                  ? const AppScreenLoading(semanticId: FeedbackSemanticIds.loading)
-                  : null,
             ),
           ),
         ),
@@ -233,7 +234,7 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   }
 
   Future<void> _openScanner(BuildContext context, WidgetRef ref) async {
-    final inventoryProvider = inventoryCountingViewModelProvider(_screenId);
+    final inventoryProvider = inventoryCountingViewModelProvider;
     final state = ref.read(inventoryProvider).counting;
     final line = state.lines.firstWhere(
       (candidate) => candidate.countedQuantity == null,
@@ -243,12 +244,12 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
       context: context,
       semanticId: InventorySemanticIds.scanSheet,
       isScrollControlled: true,
-      builder: (_) => InventoryScanSheet(flowInstanceId: widget.flowInstanceId, productCode: line.product.code),
+      builder: (_) => InventoryScanSheet(productCode: line.product.code),
     );
   }
 
   void _review(BuildContext context, WidgetRef ref) {
-    final inventoryProvider = inventoryCountingViewModelProvider(_screenId);
+    final inventoryProvider = inventoryCountingViewModelProvider;
     _formKey.currentState?.validate();
     if (ref.read(inventoryProvider.notifier).beginReview() != InventoryActionResult.accepted) {
       _focusFirstInvalidField(ref.read(inventoryProvider).counting);
@@ -258,15 +259,12 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
     final routeId = configuration.routes
         .singleWhere((route) => route.screenId == BusinessScreenIds.inventoryReview)
         .routeId;
-    final screenId = ScreenInstanceId(flowInstanceId: widget.flowInstanceId, value: 'count-${widget.step1ItemId}');
+    const screenId = WorkflowScreen.counting;
     ref
         .read(workflowScreenControllerProvider(screenId).notifier)
         .openRoute(
           routeId: routeId,
-          pathParameters: [
-            RouteParameter(name: 'workflowId', value: widget.workflowId),
-            RouteParameter(name: 'flowInstanceId', value: widget.flowInstanceId.value),
-          ],
+          pathParameters: [RouteParameter(name: 'workflowId', value: widget.workflowId)],
         );
   }
 

@@ -48,10 +48,10 @@ final class SessionViewProvider
   }
 }
 
-String _$sessionViewHash() => r'5c33e0410788379aeb63cf8805e02c27bbbf9c80';
+String _$sessionViewHash() => r'c01b6c55935b685d27e7237dd5b8c17b9ac39d11';
 
 @ProviderFor(loginSessionConfiguration)
-final loginSessionConfigurationProvider = LoginSessionConfigurationFamily._();
+final loginSessionConfigurationProvider = LoginSessionConfigurationProvider._();
 
 final class LoginSessionConfigurationProvider
     extends
@@ -61,26 +61,19 @@ final class LoginSessionConfigurationProvider
           SessionConfiguration
         >
     with $Provider<SessionConfiguration> {
-  LoginSessionConfigurationProvider._({
-    required LoginSessionConfigurationFamily super.from,
-    required LoginSessionId super.argument,
-  }) : super(
-         retry: null,
-         name: r'loginSessionConfigurationProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  LoginSessionConfigurationProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'loginSessionConfigurationProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$loginSessionConfigurationHash();
-
-  @override
-  String toString() {
-    return r'loginSessionConfigurationProvider'
-        ''
-        '($argument)';
-  }
 
   @$internal
   @override
@@ -90,8 +83,7 @@ final class LoginSessionConfigurationProvider
 
   @override
   SessionConfiguration create(Ref ref) {
-    final argument = this.argument as LoginSessionId;
-    return loginSessionConfiguration(ref, argument);
+    return loginSessionConfiguration(ref);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -101,49 +93,20 @@ final class LoginSessionConfigurationProvider
       providerOverride: $SyncValueProvider<SessionConfiguration>(value),
     );
   }
-
-  @override
-  bool operator ==(Object other) {
-    return other is LoginSessionConfigurationProvider &&
-        other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
 }
 
 String _$loginSessionConfigurationHash() =>
-    r'14ad235f0ec63668f9369b52d2f8a5cc6856654a';
+    r'9bfd6898cae51a9c22853ade01d65c8f8dffe6f4';
 
-final class LoginSessionConfigurationFamily extends $Family
-    with $FunctionalFamilyOverride<SessionConfiguration, LoginSessionId> {
-  LoginSessionConfigurationFamily._()
-    : super(
-        retry: null,
-        name: r'loginSessionConfigurationProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  LoginSessionConfigurationProvider call(LoginSessionId id) =>
-      LoginSessionConfigurationProvider._(argument: id, from: this);
-
-  @override
-  String toString() => r'loginSessionConfigurationProvider';
-}
-
-/// App-lifetime owner of startup, authentication and session identity.
+/// App-lifetime owner of startup and authentication.
 
 @ProviderFor(BootstrapStore)
 final bootstrapStoreProvider = BootstrapStoreProvider._();
 
-/// App-lifetime owner of startup, authentication and session identity.
+/// App-lifetime owner of startup and authentication.
 final class BootstrapStoreProvider
     extends $NotifierProvider<BootstrapStore, BootstrapState> {
-  /// App-lifetime owner of startup, authentication and session identity.
+  /// App-lifetime owner of startup and authentication.
   BootstrapStoreProvider._()
     : super(
         from: null,
@@ -171,9 +134,9 @@ final class BootstrapStoreProvider
   }
 }
 
-String _$bootstrapStoreHash() => r'2814bf366868e128f1db0c3791e783853ae5376d';
+String _$bootstrapStoreHash() => r'f57e1ddc41f0794f4a973f055cc964a8f2ae4e1f';
 
-/// App-lifetime owner of startup, authentication and session identity.
+/// App-lifetime owner of startup and authentication.
 
 abstract class _$BootstrapStore extends $Notifier<BootstrapState> {
   BootstrapState build();
@@ -196,32 +159,25 @@ abstract class _$BootstrapStore extends $Notifier<BootstrapState> {
 /// Login-session owner of the validated immutable route/menu snapshot.
 
 @ProviderFor(LoginSessionStore)
-final loginSessionStoreProvider = LoginSessionStoreFamily._();
+final loginSessionStoreProvider = LoginSessionStoreProvider._();
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 final class LoginSessionStoreProvider
     extends $NotifierProvider<LoginSessionStore, LoginSessionState> {
   /// Login-session owner of the validated immutable route/menu snapshot.
-  LoginSessionStoreProvider._({
-    required LoginSessionStoreFamily super.from,
-    required LoginSessionId super.argument,
-  }) : super(
-         retry: null,
-         name: r'loginSessionStoreProvider',
-         isAutoDispose: false,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  LoginSessionStoreProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'loginSessionStoreProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$loginSessionStoreHash();
-
-  @override
-  String toString() {
-    return r'loginSessionStoreProvider'
-        ''
-        '($argument)';
-  }
 
   @$internal
   @override
@@ -234,56 +190,14 @@ final class LoginSessionStoreProvider
       providerOverride: $SyncValueProvider<LoginSessionState>(value),
     );
   }
-
-  @override
-  bool operator ==(Object other) {
-    return other is LoginSessionStoreProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
 }
 
-String _$loginSessionStoreHash() => r'c3fb6758c8fc0aa6c55a415469275974c8c75613';
-
-/// Login-session owner of the validated immutable route/menu snapshot.
-
-final class LoginSessionStoreFamily extends $Family
-    with
-        $ClassFamilyOverride<
-          LoginSessionStore,
-          LoginSessionState,
-          LoginSessionState,
-          LoginSessionState,
-          LoginSessionId
-        > {
-  LoginSessionStoreFamily._()
-    : super(
-        retry: null,
-        name: r'loginSessionStoreProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: false,
-      );
-
-  /// Login-session owner of the validated immutable route/menu snapshot.
-
-  LoginSessionStoreProvider call(LoginSessionId id) =>
-      LoginSessionStoreProvider._(argument: id, from: this);
-
-  @override
-  String toString() => r'loginSessionStoreProvider';
-}
+String _$loginSessionStoreHash() => r'693712c890cd25532839323b66af4c51c4703292';
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 
 abstract class _$LoginSessionStore extends $Notifier<LoginSessionState> {
-  late final _$args = ref.$arg as LoginSessionId;
-  LoginSessionId get id => _$args;
-
-  LoginSessionState build(LoginSessionId id);
+  LoginSessionState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -296,6 +210,6 @@ abstract class _$LoginSessionStore extends $Notifier<LoginSessionState> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, build);
   }
 }

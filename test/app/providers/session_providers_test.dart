@@ -80,7 +80,7 @@ void main() {
     expect(() => snapshot.workflows.single.actions.clear(), throwsUnsupportedError);
   });
 
-  test('login session is keyed and invokes app cleanup before logout', () async {
+  test('single login session invokes app cleanup and is disposed on logout', () async {
     final terminatedUsers = <String>[];
     final container = _container(
       const FakeSessionRepository(delay: Duration.zero),
@@ -90,17 +90,62 @@ void main() {
 
     final controller = container.read(bootstrapStoreProvider.notifier);
     await controller.bootstrap();
-    final ready = container.read(sessionViewProvider);
-    final sessionId = ready.sessionId!;
-    expect(sessionId.value, isNotEmpty);
-    expect(container.read(loginSessionConfigurationProvider(sessionId)).currentUser.userId, 'fixture-user');
+    expect(container.read(sessionViewProvider), isA<SessionReady>());
+    expect(container.read(loginSessionConfigurationProvider).currentUser.userId, 'fixture-user');
 
     await controller.logout();
     await container.pump();
 
     expect(terminatedUsers, ['fixture-user']);
     expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
-    expect(() => container.read(loginSessionConfigurationProvider(sessionId)), throwsA(anything));
+    expect(() => container.read(loginSessionConfigurationProvider), throwsA(anything));
+  });
+
+  test('old session load cannot overwrite a subsequent login', () async {
+    final repository = _SequentialSessionRepository();
+    final container = _container(repository);
+    addTearDown(container.dispose);
+    final controller = container.read(bootstrapStoreProvider.notifier);
+    final firstLoad = controller.bootstrap();
+    await repository.firstStarted.future;
+
+    await controller.logout();
+    await controller.authenticate();
+    expect(container.read(sessionViewProvider).configuration?.configurationVersion, 'new-session');
+
+    repository.first.complete(fixtureSessionConfiguration);
+    await firstLoad;
+    expect(container.read(sessionViewProvider).configuration?.configurationVersion, 'new-session');
+  });
+
+  test('login waits for delayed signout and starts a fresh session after cleanup', () async {
+    final authentication = _DelayedSignOutAuthenticationService();
+    final repository = _SequentialSessionRepository();
+    repository.first.complete(fixtureSessionConfiguration);
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        sessionRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+    addTearDown(container.dispose);
+    final controller = container.read(bootstrapStoreProvider.notifier);
+    await controller.bootstrap();
+
+    final logout = controller.logout();
+    await authentication.signOutStarted.future;
+    await controller.authenticate();
+    expect(authentication.signInCalls, 0);
+    expect(repository.calls, 1);
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
+
+    authentication.signOutFinished.complete();
+    await logout;
+    await controller.authenticate();
+    expect(authentication.signInCalls, 1);
+    expect(repository.calls, 2);
+    expect(container.read(sessionViewProvider).configuration?.configurationVersion, 'new-session');
   });
 
   test('repository failure is not reported as invalid route configuration', () async {
@@ -133,7 +178,8 @@ final class _RestoredAuthenticationService implements AuthenticationService {
       const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
 
   @override
-  Future<AuthenticationSignedIn> signIn() async => throw StateError('signIn should not be called');
+  Future<AuthenticationSignedIn> signIn() async =>
+      const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
 
   @override
   Future<void> signOut() async {}
@@ -168,4 +214,50 @@ final class _FailingSessionRepository implements SessionRepository {
 
   @override
   Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
+}
+
+final class _SequentialSessionRepository implements SessionRepository {
+  final firstStarted = Completer<void>();
+  final first = Completer<SessionConfiguration>();
+  var calls = 0;
+
+  @override
+  Future<SessionConfiguration> loadConfiguration() {
+    if (++calls == 1) {
+      firstStarted.complete();
+      return first.future;
+    }
+    return Future.value(fixtureSessionConfiguration.copyWith(configurationVersion: 'new-session'));
+  }
+
+  @override
+  Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];
+
+  @override
+  Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
+}
+
+final class _DelayedSignOutAuthenticationService implements AuthenticationService {
+  final signOutStarted = Completer<void>();
+  final signOutFinished = Completer<void>();
+  int signInCalls = 0;
+
+  @override
+  Future<AuthenticationState> restore() async =>
+      const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
+
+  @override
+  Future<AuthenticationSignedIn> signIn() async {
+    signInCalls++;
+    return const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
+  }
+
+  @override
+  Future<void> signOut() {
+    signOutStarted.complete();
+    return signOutFinished.future;
+  }
+
+  @override
+  Future<String?> accessToken() async => null;
 }

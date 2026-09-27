@@ -1,4 +1,3 @@
-import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -10,8 +9,8 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
   UiEffectIdSequence? _effectIds;
 
   @override
-  NavigationIntent? build(LoginSessionId sessionId) {
-    _effectIds ??= UiEffectIdSequence(sessionId.value);
+  NavigationIntent? build() {
+    _effectIds ??= UiEffectIdSequence('login-session');
     return null;
   }
 
@@ -31,5 +30,4 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
   void consume(UiEffectId id) {
     if (state?.id == id) state = null;
   }
-
 }

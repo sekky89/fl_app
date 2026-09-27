@@ -1,6 +1,7 @@
 # ADR 0034: feature内のstate ownerを寿命別に配置する
 
 - Status: Accepted
+- Partially superseded by: ADR 0047（instance ID必須の決定）
 - Date: 2026-08-25
 
 ## 文脈

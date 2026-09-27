@@ -1,6 +1,7 @@
 # ADR 0005: Providerの寿命を型付きIDとroute hostで所有する
 
-- Status: Accepted
+- Status: Superseded
+- Superseded by: ADR 0047
 - Date: 2026-07-20
 - Supersedes: なし
 

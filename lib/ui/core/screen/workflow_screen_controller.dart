@@ -1,4 +1,5 @@
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
+import 'package:fl_app/domain/session/business_screen_id.dart';
+export 'package:fl_app/domain/session/business_screen_id.dart' show WorkflowScreen;
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -18,8 +19,8 @@ final class WorkflowScreenController extends _$WorkflowScreenController {
   UiEffectIdSequence? _effectIds;
 
   @override
-  WorkflowScreenControllerState build(ScreenInstanceId screenInstanceId) {
-    _effectIds ??= UiEffectIdSequence('${screenInstanceId.flowInstanceId.value}:${screenInstanceId.value}');
+  WorkflowScreenControllerState build(WorkflowScreen screen) {
+    _effectIds ??= UiEffectIdSequence(screen.name);
     return const WorkflowScreenControllerState();
   }
 

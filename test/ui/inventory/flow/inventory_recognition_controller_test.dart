@@ -4,7 +4,6 @@ import 'package:fl_app/app/composition/inventory/inventory_repository_providers.
 import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
@@ -17,9 +16,9 @@ void main() {
     final session = FixtureImageRecognitionSession();
     final container = _container(session);
     addTearDown(container.dispose);
-    const flowId = FlowInstanceId('flow-1');
-    await _prepareCounting(container, flowId);
-    final provider = inventoryRecognitionControllerProvider(flowId);
+
+    await _prepareCounting(container);
+    final provider = inventoryRecognitionControllerProvider;
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final controller = container.read(provider.notifier);
@@ -34,21 +33,21 @@ void main() {
 
     expect(session.emitResult(result, runToken: token), isTrue);
     expect(container.read(provider), isA<InventoryRecognitionAcceptedState>());
-    expect(container.read(inventoryFlowStoreProvider(flowId)).lines.first.countedQuantity, 1);
+    expect(container.read(inventoryFlowStoreProvider).lines.first.countedQuantity, 1);
 
     expect(session.emitResult(result, runToken: token), isTrue);
     final rejected = container.read(provider) as InventoryRecognitionRejectedState;
     expect(rejected.adapterReason, InventoryRecognitionRejection.duplicateEventId);
-    expect(container.read(inventoryFlowStoreProvider(flowId)).lines.first.countedQuantity, 1);
+    expect(container.read(inventoryFlowStoreProvider).lines.first.countedQuantity, 1);
   });
 
   test('reports inventory and recognition failures as finite states', () async {
     final session = FixtureImageRecognitionSession();
     final container = _container(session);
     addTearDown(container.dispose);
-    const flowId = FlowInstanceId('flow-2');
-    await _prepareCounting(container, flowId);
-    final provider = inventoryRecognitionControllerProvider(flowId);
+
+    await _prepareCounting(container);
+    final provider = inventoryRecognitionControllerProvider;
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final controller = container.read(provider.notifier);
@@ -81,7 +80,7 @@ void main() {
     );
     final container = _container(session);
     addTearDown(container.dispose);
-    final provider = inventoryRecognitionControllerProvider(const FlowInstanceId('flow-permission'));
+    final provider = inventoryRecognitionControllerProvider;
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
 
@@ -96,9 +95,9 @@ void main() {
     final session = _TrackingSession();
     final container = _container(session);
     addTearDown(container.dispose);
-    const flowId = FlowInstanceId('flow-lifecycle');
-    await _prepareCounting(container, flowId);
-    final provider = inventoryRecognitionControllerProvider(flowId);
+
+    await _prepareCounting(container);
+    final provider = inventoryRecognitionControllerProvider;
     final subscription = container.listen(provider, (_, _) {});
     addTearDown(subscription.close);
     final controller = container.read(provider.notifier);
@@ -128,7 +127,7 @@ void main() {
   test('does not start or publish after disposal wins a pending permission request', () async {
     final session = _DelayedPermissionSession();
     final container = _container(session);
-    final provider = inventoryRecognitionControllerProvider(const FlowInstanceId('flow-disposed-permission'));
+    final provider = inventoryRecognitionControllerProvider;
     final subscription = container.listen(provider, (_, _) {});
     final controller = container.read(provider.notifier);
 
@@ -147,9 +146,9 @@ void main() {
   test('stops, disposes, and ignores callbacks from a superseded run', () async {
     final session = _TrackingSession();
     final container = _container(session);
-    const flowId = FlowInstanceId('flow-3');
-    await _prepareCounting(container, flowId);
-    final provider = inventoryRecognitionControllerProvider(flowId);
+
+    await _prepareCounting(container);
+    final provider = inventoryRecognitionControllerProvider;
     final subscription = container.listen(provider, (_, _) {});
     final controller = container.read(provider.notifier);
 
@@ -168,7 +167,7 @@ void main() {
       ),
       isFalse,
     );
-    expect(container.read(inventoryFlowStoreProvider(flowId)).lines.first.countedQuantity, isNull);
+    expect(container.read(inventoryFlowStoreProvider).lines.first.countedQuantity, isNull);
 
     subscription.close();
     container.dispose();
@@ -181,12 +180,12 @@ void main() {
 ProviderContainer _container(ImageRecognitionSession session) => ProviderContainer(
   overrides: [
     inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-    inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => session),
+    inventoryRecognitionSessionProvider.overrideWith((ref) => session),
   ],
 );
 
-Future<void> _prepareCounting(ProviderContainer container, FlowInstanceId flowId) async {
-  final provider = inventoryFlowStoreProvider(flowId);
+Future<void> _prepareCounting(ProviderContainer container) async {
+  final provider = inventoryFlowStoreProvider;
   final subscription = container.listen(provider, (_, _) {});
   addTearDown(subscription.close);
   final viewModel = container.read(provider.notifier);

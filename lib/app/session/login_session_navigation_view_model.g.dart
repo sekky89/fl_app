@@ -11,31 +11,24 @@ part of 'login_session_navigation_view_model.dart';
 
 @ProviderFor(LoginSessionNavigationViewModel)
 final loginSessionNavigationViewModelProvider =
-    LoginSessionNavigationViewModelFamily._();
+    LoginSessionNavigationViewModelProvider._();
 
 final class LoginSessionNavigationViewModelProvider
     extends
         $NotifierProvider<LoginSessionNavigationViewModel, NavigationIntent?> {
-  LoginSessionNavigationViewModelProvider._({
-    required LoginSessionNavigationViewModelFamily super.from,
-    required LoginSessionId super.argument,
-  }) : super(
-         retry: null,
-         name: r'loginSessionNavigationViewModelProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  LoginSessionNavigationViewModelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'loginSessionNavigationViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$loginSessionNavigationViewModelHash();
-
-  @override
-  String toString() {
-    return r'loginSessionNavigationViewModelProvider'
-        ''
-        '($argument)';
-  }
 
   @$internal
   @override
@@ -48,56 +41,14 @@ final class LoginSessionNavigationViewModelProvider
       providerOverride: $SyncValueProvider<NavigationIntent?>(value),
     );
   }
-
-  @override
-  bool operator ==(Object other) {
-    return other is LoginSessionNavigationViewModelProvider &&
-        other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
 }
 
 String _$loginSessionNavigationViewModelHash() =>
-    r'2b478dfb218372791f5e4ac41a1f4b23fd0b533e';
-
-final class LoginSessionNavigationViewModelFamily extends $Family
-    with
-        $ClassFamilyOverride<
-          LoginSessionNavigationViewModel,
-          NavigationIntent?,
-          NavigationIntent?,
-          NavigationIntent?,
-          LoginSessionId
-        > {
-  LoginSessionNavigationViewModelFamily._()
-    : super(
-        retry: null,
-        name: r'loginSessionNavigationViewModelProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  LoginSessionNavigationViewModelProvider call(LoginSessionId sessionId) =>
-      LoginSessionNavigationViewModelProvider._(
-        argument: sessionId,
-        from: this,
-      );
-
-  @override
-  String toString() => r'loginSessionNavigationViewModelProvider';
-}
+    r'd7200fbe01bca7e73a4a73fbae05ee73c75397cf';
 
 abstract class _$LoginSessionNavigationViewModel
     extends $Notifier<NavigationIntent?> {
-  late final _$args = ref.$arg as LoginSessionId;
-  LoginSessionId get sessionId => _$args;
-
-  NavigationIntent? build(LoginSessionId sessionId);
+  NavigationIntent? build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -110,6 +61,6 @@ abstract class _$LoginSessionNavigationViewModel
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, build);
   }
 }

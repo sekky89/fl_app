@@ -21,7 +21,6 @@ abstract interface class InventoryShelfSelectionFlowPort {
   Future<void> selectShelf(String shelfId);
 }
 
-
 @freezed
 abstract class InventoryCountingState with _$InventoryCountingState {
   const InventoryCountingState._();
@@ -45,11 +44,11 @@ abstract class InventoryCountingState with _$InventoryCountingState {
 
 abstract interface class InventoryCountingFlowPort {
   InventoryCountingState get state;
+  Future<void> retryProducts();
   InventoryActionResult setQuantityInput(String productId, String value);
   InventoryActionResult beginReview();
   void discardPendingChanges();
 }
-
 
 @freezed
 abstract class InventoryReviewState with _$InventoryReviewState {

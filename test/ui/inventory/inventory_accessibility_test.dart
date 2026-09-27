@@ -202,8 +202,7 @@ Future<void> _pumpApp(
     tester,
     overrides: [
       inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: inventoryDelay)),
-      if (recognitionSession != null)
-        inventoryRecognitionSessionProvider.overrideWith((ref, flowInstanceId) => recognitionSession),
+      if (recognitionSession != null) inventoryRecognitionSessionProvider.overrideWith((ref) => recognitionSession),
       if (audioFeedback != null) audioFeedbackServiceProvider.overrideWithValue(audioFeedback),
       if (hapticFeedback != null) hapticFeedbackServiceProvider.overrideWithValue(hapticFeedback),
       if (clock != null) appClockProvider.overrideWithValue(clock),

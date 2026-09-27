@@ -383,7 +383,7 @@ test("UI state owners expose Screen or Business flow lifetime in their path", ()
     const owner = "final class InventoryViewModel extends _$InventoryViewModel {";
     const close = "}\n";
     const screenSource = `${annotation}${owner}\n  Object build() => Object();\n${close}`;
-    const flowSource = `${annotation}${owner}\n  Object build(FlowInstanceId flowInstanceId) => Object();\n${close}`;
+    const flowSource = `${annotation}final class InventoryFlowStore extends _$InventoryFlowStore {\n  Object build() => Object();\n${close}`;
     const invalidFlowSource = `${annotation}${owner}\n  Object build(String flowId) => Object();\n${close}`;
     const appLib = createAppStructure(root);
 
@@ -395,10 +395,25 @@ test("UI state owners expose Screen or Business flow lifetime in their path", ()
     write(appLib, "ui/inventory/flow/invalid_flow_view_model.dart", invalidFlowSource);
     expect(validateStateOwnerPlacement(appLib)).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("must use FlowInstanceId"),
+        expect.stringContaining("must use a parameterless build"),
         expect.stringContaining("must be placed under screens/<screen>, flow, or ui/core"),
       ]),
     );
+  }));
+
+test("flow owners auto-dispose while unrelated dependency providers may stay alive", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    const source = "final class InventoryFlowStore extends _$InventoryFlowStore { Object build() => Object(); }\n";
+    const path = "ui/inventory/flow/inventory_flow_store.dart";
+    write(appLib, path, `@Riverpod(keepAlive: true)\n${source}`);
+    expect(validateStateOwnerPlacement(appLib)).toEqual([expect.stringContaining("must auto-dispose")]);
+    write(
+      appLib,
+      path,
+      `@Riverpod(keepAlive: true)\nObject operationIdFactory(Ref ref) => Object();\n@riverpod\n${source}`,
+    );
+    expect(validateStateOwnerPlacement(appLib)).toEqual([]);
   }));
 
 test("code generation validator rejects handwritten providers, states, and missing generated outputs", () =>

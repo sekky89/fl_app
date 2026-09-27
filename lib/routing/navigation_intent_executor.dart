@@ -46,7 +46,6 @@ class NavigationIntentExecutor extends StatelessWidget {
           final duplicateScreen = duplicateScreenId(
             configuration: activeConfiguration,
             targetRouteId: intent.routeId,
-            targetPathParameters: {for (final parameter in intent.pathParameters) parameter.name: parameter.value},
             activeRoutes: activeRouteLocations(GoRouter.of(context).routerDelegate.currentConfiguration.matches),
           );
           if (duplicateScreen != null) {
@@ -80,17 +79,11 @@ class NavigationIntentExecutor extends StatelessWidget {
       }
     } catch (error, stackTrace) {
       if (intent is BackNavigationIntent) onBackResult?.call(false);
-      final flowId = intent is OpenRouteNavigationIntent
-          ? intent.pathParameters.where((value) => value.name == 'flowInstanceId').firstOrNull?.value
-          : null;
       logger.error(
         AppLogEvent.navigationIntentRejected,
         error,
         stackTrace,
-        context: AppLogContext(
-          flowId: flowId == null ? null : LogFlowId(flowId),
-          attributes: {'intentType': intent.diagnosticType},
-        ),
+        context: AppLogContext(attributes: {'intentType': intent.diagnosticType}),
       );
     }
   }

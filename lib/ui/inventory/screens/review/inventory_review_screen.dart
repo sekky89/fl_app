@@ -9,22 +9,19 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:fl_app/ui/inventory/screens/review/inventory_review_view_model.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class InventoryReviewScreen extends ConsumerWidget {
-  const InventoryReviewScreen({required this.flowInstanceId, super.key});
-
-  final FlowInstanceId flowInstanceId;
+  const InventoryReviewScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final provider = inventoryReviewViewModelProvider(flowInstanceId);
+    final provider = inventoryReviewViewModelProvider;
     final state = ref.watch(provider);
-    final screenId = ScreenInstanceId(flowInstanceId: flowInstanceId, value: 'review');
+    const screenId = WorkflowScreen.review;
     ref.watch(workflowScreenControllerProvider(screenId));
 
     final screenProvider = workflowScreenControllerProvider(screenId);
@@ -82,74 +79,70 @@ class InventoryReviewScreen extends ConsumerWidget {
             InventoryPhase.submitFailure => l10n.inventorySubmitFailure,
             _ => l10n.inventoryReviewDescription,
           },
-          state: switch (state.phase) {
-            InventoryPhase.completed => AppScreenReady(
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(ds.AppSpacing.large),
-                  child: ds.StateCard(
-                    semanticId: InventorySemanticIds.submitSuccess,
-                    variant: ds.StateCardVariant.empty,
-                    title: l10n.inventorySubmitSuccess,
-                    actionLabel: l10n.inventoryFinish,
-                    actionSemanticId: InventorySemanticIds.submitFinish,
-                    onAction: () => ref.read(screenProvider.notifier).resetToSessionRoot(),
-                  ),
+          loading: state.phase == InventoryPhase.submitting
+              ? AppScreenLoading(
+                  semanticId: InventorySemanticIds.submitLoading,
+                  semanticsLabel: l10n.inventorySubmitting,
+                )
+              : null,
+          child: switch (state.phase) {
+            InventoryPhase.completed => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(ds.AppSpacing.large),
+                child: ds.StateCard(
+                  semanticId: InventorySemanticIds.submitSuccess,
+                  variant: ds.StateCardVariant.empty,
+                  title: l10n.inventorySubmitSuccess,
+                  actionLabel: l10n.inventoryFinish,
+                  actionSemanticId: InventorySemanticIds.submitFinish,
+                  onAction: () => ref.read(screenProvider.notifier).resetToSessionRoot(),
                 ),
               ),
             ),
-            _ => AppScreenReady(
-              CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(
-                      ds.AppSpacing.medium,
-                      ds.AppSpacing.medium,
-                      ds.AppSpacing.medium,
-                      0,
-                    ),
-                    sliver: SliverToBoxAdapter(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(l10n.inventoryReviewDescription, style: Theme.of(context).textTheme.bodyLarge),
-                          if (state.phase == InventoryPhase.submitFailure) ...[
-                            const SizedBox(height: ds.AppSpacing.medium),
-                            ds.StateCard(
-                              semanticId: InventorySemanticIds.submitError,
-                              variant: ds.StateCardVariant.error,
-                              title: l10n.inventorySubmitFailure,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
+            _ => CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(
+                    ds.AppSpacing.medium,
+                    ds.AppSpacing.medium,
+                    ds.AppSpacing.medium,
+                    0,
                   ),
-                  SliverPadding(
-                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
-                    sliver: SliverList.separated(
-                      itemCount: state.lines.length,
-                      separatorBuilder: (_, _) => const Divider(),
-                      itemBuilder: (context, index) {
-                        final line = state.lines[index];
-                        return ListTile(
-                          title: Text(line.product.name),
-                          subtitle: Text(
-                            l10n.inventoryExpectedQuantity(line.product.expectedQuantity, line.product.unit),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(l10n.inventoryReviewDescription, style: Theme.of(context).textTheme.bodyLarge),
+                        if (state.phase == InventoryPhase.submitFailure) ...[
+                          const SizedBox(height: ds.AppSpacing.medium),
+                          ds.StateCard(
+                            semanticId: InventorySemanticIds.submitError,
+                            variant: ds.StateCardVariant.error,
+                            title: l10n.inventorySubmitFailure,
                           ),
-                          trailing: Text('${line.countedQuantity} ${line.product.unit}'),
-                        );
-                      },
+                        ],
+                      ],
                     ),
                   ),
-                ],
-              ),
-              loading: state.phase == InventoryPhase.submitting
-                  ? AppScreenLoading(
-                      semanticId: InventorySemanticIds.submitLoading,
-                      semanticsLabel: l10n.inventorySubmitting,
-                    )
-                  : null,
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.all(ds.AppSpacing.medium),
+                  sliver: SliverList.separated(
+                    itemCount: state.lines.length,
+                    separatorBuilder: (_, _) => const Divider(),
+                    itemBuilder: (context, index) {
+                      final line = state.lines[index];
+                      return ListTile(
+                        title: Text(line.product.name),
+                        subtitle: Text(
+                          l10n.inventoryExpectedQuantity(line.product.expectedQuantity, line.product.unit),
+                        ),
+                        trailing: Text('${line.countedQuantity} ${line.product.unit}'),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           },
         ),

@@ -9,7 +9,6 @@ import 'package:fl_app/domain/feedback/user_feedback.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter/material.dart';
@@ -21,9 +20,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// this screen or the inventory flow. Web intentionally exposes fixture replay
 /// controls instead of pretending to provide a production camera experience.
 class InventoryScanSheet extends ConsumerStatefulWidget {
-  const InventoryScanSheet({required this.flowInstanceId, required this.productCode, this.onAccepted, super.key});
+  const InventoryScanSheet({required this.productCode, this.onAccepted, super.key});
 
-  final FlowInstanceId flowInstanceId;
   final String productCode;
   final VoidCallback? onAccepted;
 
@@ -43,8 +41,8 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> with Wi
   @override
   void initState() {
     super.initState();
-    _controller = ref.read(inventoryRecognitionControllerProvider(widget.flowInstanceId).notifier);
-    _fixtureControl = ref.read(inventoryRecognitionFixtureControlProvider(widget.flowInstanceId));
+    _controller = ref.read(inventoryRecognitionControllerProvider.notifier);
+    _fixtureControl = ref.read(inventoryRecognitionFixtureControlProvider);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_controller.start());
@@ -74,7 +72,7 @@ class _InventoryScanSheetState extends ConsumerState<InventoryScanSheet> with Wi
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final provider = inventoryRecognitionControllerProvider(widget.flowInstanceId);
+    final provider = inventoryRecognitionControllerProvider;
     final recognition = ref.watch(provider);
     ref.listen(provider, (_, next) {
       if (next case InventoryRecognitionAcceptedState(:final scanResult) when scanResult.eventId != _acceptedEventId) {

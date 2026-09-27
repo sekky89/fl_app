@@ -54,9 +54,9 @@ final class _MenuRouteHost extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionViewProvider);
-    if (session.status != SessionStatus.ready || session.sessionId == null) {
+    if (session.status != SessionStatus.ready) {
       return const SessionLoadingScreen();
     }
-    return LoginSessionHost(sessionId: session.sessionId!);
+    return const LoginSessionHost();
   }
 }

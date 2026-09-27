@@ -4,7 +4,6 @@ import 'package:fl_app/app/composition/inventory/inventory_repository_providers.
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
@@ -20,7 +19,6 @@ abstract class InventoryFlowState with _$InventoryFlowState {
   const InventoryFlowState._();
 
   const factory InventoryFlowState({
-    required FlowInstanceId flowId,
     @Default(InventoryPhase.initial) InventoryPhase phase,
     @Default([]) List<InventoryShelf> shelves,
     InventoryShelf? selectedShelf,
@@ -88,13 +86,13 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
   InventorySubmissionCommand? _pendingSubmissionCommand;
 
   @override
-  InventoryFlowState build(FlowInstanceId flowId) {
-    _submissionEffectIds ??= UiEffectIdSequence('${flowId.value}:inventory-submission');
+  InventoryFlowState build() {
+    _submissionEffectIds ??= UiEffectIdSequence('inventory-submission');
     ref.onDispose(() {
       _generation++;
       _activeReadCancellation?.cancel();
     });
-    return InventoryFlowState(flowId: flowId);
+    return const InventoryFlowState();
   }
 
   Future<void> loadShelves() async {
@@ -102,6 +100,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     _pendingSubmissionCommand = null;
     final generation = ++_generation;
     final cancellation = _beginRead();
+    final previousState = state;
     state = state.copyWith(
       phase: InventoryPhase.loadingShelves,
       selectedShelf: null,
@@ -117,19 +116,32 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
       final shelves = await ref.read(inventoryRepositoryProvider).loadShelves(cancellation: cancellation);
       if (generation != _generation) return;
       state = state.copyWith(phase: InventoryPhase.choosingShelf, shelves: shelves);
-    } on Object {
+    } on InventoryRepositoryException {
       if (generation != _generation) return;
       state = state.copyWith(phase: InventoryPhase.loadFailure);
+    } finally {
+      // Unexpected exceptions retain their original stack and reach the app's
+      // async error reporter; they must not leave an interaction-blocking overlay.
+      if (ref.mounted && generation == _generation && state.phase == InventoryPhase.loadingShelves) {
+        state = previousState.phase == InventoryPhase.initial
+            ? previousState.copyWith(phase: InventoryPhase.choosingShelf)
+            : previousState;
+      }
     }
   }
 
   Future<void> selectShelf(String shelfId) async {
-    if (state.phase != InventoryPhase.choosingShelf && state.phase != InventoryPhase.counting) return;
+    if (state.phase != InventoryPhase.choosingShelf &&
+        state.phase != InventoryPhase.counting &&
+        state.phase != InventoryPhase.loadFailure) {
+      return;
+    }
     final shelf = state.shelves.where((candidate) => candidate.id == shelfId).firstOrNull;
     if (shelf == null) return;
     _pendingSubmissionCommand = null;
     final generation = ++_generation;
     final cancellation = _beginRead();
+    final previousState = state;
     state = state.copyWith(
       phase: InventoryPhase.loadingProducts,
       selectedShelf: shelf,
@@ -150,10 +162,20 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
         baselineQuantities: {for (final product in products) product.id: null},
         quantityInputValues: {for (final product in products) product.id: ''},
       );
-    } on Object {
+    } on InventoryRepositoryException {
       if (generation != _generation) return;
       state = state.copyWith(phase: InventoryPhase.loadFailure);
+    } finally {
+      if (ref.mounted && generation == _generation && state.phase == InventoryPhase.loadingProducts) {
+        state = previousState;
+      }
     }
+  }
+
+  Future<void> retryProducts() async {
+    final shelf = state.selectedShelf;
+    if (state.phase != InventoryPhase.loadFailure || shelf == null) return;
+    await selectShelf(shelf.id);
   }
 
   InventoryRequestCancellation _beginRead() {
@@ -259,6 +281,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     }
 
     final generation = _generation;
+    final previousState = state;
     final command = _pendingSubmissionCommand ??= _createSubmissionCommand();
     state = state.copyWith(
       phase: InventoryPhase.submitting,
@@ -289,12 +312,10 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
         _pendingSubmissionCommand = null;
       }
       state = state.copyWith(phase: InventoryPhase.submitFailure, submissionFailureKind: error.kind);
-    } on Object {
-      if (!ref.mounted || generation != _generation) return;
-      state = state.copyWith(
-        phase: InventoryPhase.submitFailure,
-        submissionFailureKind: InventorySubmissionFailureKind.unknown,
-      );
+    } finally {
+      if (ref.mounted && generation == _generation && state.phase == InventoryPhase.submitting) {
+        state = previousState;
+      }
     }
   }
 

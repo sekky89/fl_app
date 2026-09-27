@@ -178,7 +178,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `app`: アプリ全体のRouter、Theme、認証前・認証後の共有Store、root provider overrideなどcomposition rootを配置する。`app/bootstrap.dart`はFlutter binding、SDK初期化、root `ProviderScope`の構築を担当し、`main.dart`はこれを呼ぶ薄い入口とする。`app/composition/<responsibility>`にはRepository実装、SDK等のstatelessな結線providerだけを責務単位で置き、featureのmutable stateや外部SDKの具象adapterは置かない。業務機能は置かない。
 - 独立した`usecase`層は設けない。認証前・認証後の共有actionはそれぞれを所有するApp／Login session Store、複数画面にまたがる業務actionはFlow Storeが実行する。画面固有の表示・入力状態と操作はScreen ViewModel／Storeが所有し、共有業務stateを必要とするときだけ画面向けの型付き契約を介してFlow Storeを利用する。
 - `app/config`: flavorから解決した環境設定とアプリ設定の型、およびbuild値を読み込むplatform loaderを配置する。独立したトップレベルの`config`／`bootstrap`層は設けない。
-- `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
+- `routing`: route定義、redirect、ShellRoute、providerをwatchするlifecycle hostと終了処理を配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
 - `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、infrastructure実装、Storeへ依存させない。
@@ -312,8 +312,8 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 表示フィードバックは、`design_system` のUI primitive、アプリ共通の `ui/core`、feature固有UIの3階層に分ける。
 - `design_system` は任意個数のアクションを持つ `AppDialog` と、その上に構成する `ConfirmDialog`／`NotificationDialog`、`LoadingIndicator`、`BlockingOverlay`、`showBottomSheet`、`showSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
 - アプリで使用する確認・通知Dialogは対象platformによらずCupertino alertの視覚・操作様式へ統一し、`design_system`の`showConfirmDialog`／`showNotificationDialog`を共通入口とする。各アクションの文言・文字スタイル・操作は `AppDialogAction` で指定する。Material component catalogに置く標準Widgetの参照見本は、プロダクト用Dialogの実装方針には含めない。
-- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Screen loading、エラー領域、Semantics等の画面共通動作を担う `AppScreenFrame` を提供する。Screen loadingは本文を先にbuildしてマウントしたまま、その上に操作を遮るoverlayを表示し、データ到着後に同じ本文を更新する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
-- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが文言や `BuildContext` ではなく表示の意味を表す型付きの `UiEffect` を一度限りの副作用として公開し、Screen scopeのView／`AppScreenFrame`が`ref.listen`で受け取って文言を解決し表示する。選択結果はViewModelへ返す。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
+- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Screen loading、Semantics等の画面共通動作を担う `AppScreenFrame` を提供する。Screen loadingは本文を先にbuildしてマウントしたまま、その上に操作を遮るoverlayを表示し、データ到着後に同じ本文を更新する。Frameは`child`と任意のLoading表示だけを受け取り、取得・送信失敗を解釈して本文を差し替えない。失敗表示と再試行のcompositionはScreenが所有する。
+- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが文言や `BuildContext` ではなく表示の意味を表す型付きの `UiEffect` を一度限りの副作用として公開し、Screen scopeのViewが`ref.listen`または既存のUiEffect listenerで受け取って文言を解決し表示する。選択結果はViewModelへ返す。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
 - Loadingはcomponent、screen、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。
 - `MaterialApp.router`付近にApp scopeの `AppOverlayHost` を配置し、認証期限切れ、メンテナンス、強制アップデート、サービス全体停止、致命的な初期化エラー、基盤の継続不能な異常など、アプリ横断で一貫した扱いが必要な通知を表示する。
 - 通信層とRepositoryは例外を共通のエラー型へ変換して上位層へ返し、UIを直接操作しない。画面の取得／送信失敗、validation、業務エラーは原則としてfeature側で扱い、認証期限切れやサービス全体停止等だけをglobal通知へ昇格する。
@@ -327,7 +327,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - アプリ起動時にroot `ProviderScope`を1つ構築し、App scopeとしてアプリ終了まで維持する。
 - `ProviderContainer`を直接作るのは、unit test、Dart-only entrypoint、UIツリーから独立した処理など、状態コンテナを分離する明確な理由がある場合に限定する。
 - App、Login session、Business flow、Screenというscope名は業務上の論理的な寿命を表し、それぞれにmutable stateを保持するnested `ProviderScope`／`ProviderContainer`を必ず作ることを意味しない。
-- Login session、Business flow、Screenの状態は、安定した`sessionId`、`flowInstanceId`、`screenInstanceId`等をkeyにしたprovider familyとauto-disposeを基本とする。route subtreeのhostが必要なfamilyをwatchし、最後のlistenerが外れた時点でdisposeできる構成にする。
+- Login sessionとBusiness flowはそれぞれ同時に1つだけ存在する。短命stateは生成auto-dispose providerを基本とし、route subtreeのhostが必要な期間watchする。寿命を表すだけのUUIDやID keyed familyは作らない。同一screenも原則1つとし、共通のScreen ownerを分離する必要がある場合は安定した画面種別をkeyにする。
 - nested `ProviderScope`は、現在のcontext ID、flavor／stub／事前初期化済み実装の注入など、明確なsubtree差が必要な場合に限定する。mutableなViewModel／業務state一式をoverrideして寿命管理する用途には使用しない。
 - familyのkeyは型付きのimmutable valueとし、安定した`==`／`hashCode`を持たせる。業務model全体や可変collectionをkeyへ使用しない。
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
@@ -342,30 +342,30 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
 - Filter条件は一律にApp scopeへ集約せず、Screen内だけならScreen scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
-- Login session scopeはログイン成功後の`sessionId`をkeyとするLogin session Store providerとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。認証前のApp Storeとは別の所有者とし、logout／認証期限切れ時は対応familyを明示的にinvalidateして別ユーザーへ引き継がない。App Storeは維持し、未認証状態へ戻す。
-- Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose familyを作る。stateのない論理寿命を表すためだけのmarker providerは作らない。flow stateをhostから直接watchできない構成では、通常のflow exit navigationが確定した後に該当keyを明示的にinvalidateし、logout／認証期限切れではsession終了処理から破棄する。
-- Screen scopeは各route screenの`screenInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。screenをpopして最後のlistenerが外れた時にdisposeする。
-- Business flowのTree scopeとScreen scopeはNavigator上の対応するroute subtree／screenの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。stateがある場合はroute hostのwatchとkey付きprovider、またはflow exit navigationの確定後に実行する明示的なinvalidateによって関係を示す。
+- Login session scopeは単一のLogin session Storeとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。認証前のApp Storeとは別の所有者とし、logout／認証期限切れ時に明示的にinvalidateする。App Storeは維持して未認証へ戻し、終了処理中の再認証を抑止する。旧Storeの非同期結果は破棄後に反映しない。
+- Business flow scopeはメニューから業務へ入って業務Shellを離れるまでの単一の寿命とし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose providerを作る。stateのない寿命を表すmarker providerは作らない。flow hostがstateをwatchし、通常のflow exit、logout／認証期限切れでhostを外して破棄する。route外所有のstateだけは終了確定後に明示的にinvalidateする。
+- Screen scopeは画面ごとのauto-dispose providerで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。同じScreen ownerを複数の画面種別で共有する場合だけ安定した型付き画面種別のfamilyを使用する。screenをpopして最後のlistenerが外れた時にdisposeする。再進入にUUIDは必要なく、前回のownerの破棄で状態を分離する。
+- Business flowのTree scopeとScreen scopeは対応するroute subtree／screenの寿命に結び付けるが、Navigatorがproviderを自動生成・破棄するとはみなさない。route hostのwatchとauto-dispose、必要な明示的終了処理によって関係を示す。
 - 子画面をpushしている間は親のScreen scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のScreen scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのScreen scopeとTree scopeを破棄する。
 - `@riverpod`／code generationのauto-disposeをBusiness flow／Screenの短命な状態の既定とする。Business flow host等、必要な期間だけwatchを維持する所有者を明示し、偶発的なWidgetのwatch状態だけに業務stateの寿命を依存させない。
 - 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。
 - `@Riverpod(keepAlive: true)` はApp scope等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Screen stateを安易にkeepAliveにしない。
 - APIレスポンスをメモリ上でstale dataとして保持する場合は、所有するViewModel／Storeのscope、再取得契機、有効期限、破棄条件を明示する。Repository内部にはcacheしない。
 - Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
-- logout／認証期限切れ時はLogin session、Business flow、Screenのroute hostをtreeから外して対応するauto-dispose familyを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route hostに直接所有されないsession Storeだけをcomposition rootから明示的にinvalidateし、tokenは認証Storage／SDKから明示的に消去する。
-- Business flowの終了時は該当`flowInstanceId`のhostと配下のScreen hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態でfamilyを先にinvalidateすると同一keyのstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
+- logout／認証期限切れ時はLogin session、Business flow、Screenのroute hostをtreeから外してauto-dispose providerを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route外で保持するLogin session Storeは明示的にinvalidateし、tokenは認証Storage／SDKから明示的に消去する。
+- Business flowの終了時はhostと配下のScreen hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態で先にinvalidateするとstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
 
 ### Scopeとoverride
 
 - flavor、テスト、スタブ、Fake、事前初期化済み依存の差し替えにはroot `ProviderScope.overrides`を使用する。
-- Login session、Business flow、Screenのmutable stateはID付きfamilyで表現し、route側は対応IDの発行、受け渡し、hostでのwatch、host除去によるauto-disposeを担当する。
-- Business flow hostは`flowInstanceId`付きproviderをwatchし、子routeへ遷移しても親Shellが存在する間は同じstateを維持する。具体的な業務dataは同じkeyのfamilyから参照し、root providerへ退避して延命しない。
-- Screen scopeはscreen内でwatchする`screenInstanceId`付きauto-dispose providerで表現する。同一screenを複数積む例外機能でもkeyによってinstanceを分離する。
-- 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`、flow ID、hostへ変換する。具体的なprovider名、override実装、mutable stateをロードデータへ含めない。
-- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作で業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。該当flow／screen familyはhostのlistener終了によってauto-disposeされることをlifecycle testで保証する。
+- Login session、Business flow、Screenのmutable stateは各ownerのproviderで表現し、route側はhostでのwatchとhost除去によるauto-disposeを担当する。Login session Storeの明示終了は認証ownerが担当する。
+- Business flow hostは引数なしのFlow providerをwatchし、子routeへ遷移しても親Shellが存在する間は同じstateを維持する。別flowを既存flowへpushして同時保持することは許可しない。業務dataをApp stateへ退避して延命しない。
+- Screen scopeはscreen内でwatchするauto-dispose providerで表現する。同一screenを複数積む例外要件が実際に生じた場合だけ、instance keyによる分離を設計する。
+- 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`とhostへ変換する。具体的なprovider名、override実装、mutable state、寿命管理用UUIDをロードデータへ含めない。
+- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。Flow／Screen providerがhostのlistener終了によってauto-disposeされ、次回進入時に初期状態になることをlifecycle testで保証する。
 - entity IDや検索条件を渡す用途では引数付きproviderを使用し、値を渡すためだけのnested scopeを作らない。
 - context ID等のscoped providerを例外的に導入する場合は`dependencies`を明示し、`riverpod_lint`で不足を検出する。Dialog／Overlay／Router shellをまたぐ利用では意図したoverrideが継承されることをwidget testで確認する。
-- Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰、logoutについて、対応familyが意図した時点でdispose／invalidateされ、`ref.onDispose`による通信、Stream、Timer等のcancelが実行されることをwidget testで確認する。
+- Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰、logout、認証期限切れ、再ログインについて、対応providerが意図した時点でdispose／invalidateされ、`ref.onDispose`による通信、Stream、Timer等のcancelと遅延結果の無効化が行われることを検証する。
 - provider overrideをサービスロケータのように各画面へ多用せず、環境差、テスト差、明確なsubtree差に用途を限定する。
 - Riverpod 3では非表示Widgetのlistenerが`TickerMode`に基づいてpauseされる。pause／resumeは処理負荷の制御として利用し、業務データを保持する保証は明示したscope寿命で与える。
 
@@ -426,7 +426,7 @@ Native Launch Screen（flutter_native_splash）
 - 業務ルートの path、親子関係、遷移可能な画面構成、メニューからの遷移先は、Login 後にロードするデータに基づいて可変とする。
 - アプリが実装済みの画面と builder は screen ID をキーとする静的 registry へ登録し、ロードデータから任意の Dart コードや未知の Widget を生成しない。ロードデータは registry 上の画面を組み合わせて route graph を構築するために使用する。
 - route設定データはschema versionを持ち、アプリが対応するversionだけを受け入れる。route ID、screen ID、path、親子関係、表示方法、scope種別などの具体的なschemaは設計工程で定義する。
-- 動的な route graph は `GoRouter.routingConfig` と `RoutingConfig` を用いて反映し、固定ルートと同じ Router 配下で管理する。動的ルートにも必要なShellRoute、flow ID、Business flow providerをwatchするlifecycle hostを構築する。
+- 動的な route graph は `GoRouter.routingConfig` と `RoutingConfig` を用いて反映し、固定ルートと同じ Router 配下で管理する。動的ルートにも必要なShellRoute、Business flow providerをwatchするlifecycle hostを構築する。
 - route graph は Login 後の Session loading でメニュー定義とともに一度だけ取得・検証し、Login session scope にimmutableな設定 snapshot と version を保持する。取得または検証に失敗した場合は Menu を表示せず、再試行可能な設定エラーとして扱う。
 - Login session中はroute graphとメニュー定義を再取得・更新せず、同じin-memory snapshotを使用する。次回の取得はlogout後の再ログイン、認証期限切れ後の再認証、またはLogin session全体を明示的に再初期化する場合に限定する。
 - `GoRouter.routingConfig` は固定の起動／認証ルートへ、Session loadingで構築した業務route graphを一度反映するために使用し、操作中のhot update機構としては使用しない。logout／認証期限切れ時は業務route graphを破棄して固定ルートだけへ戻す。
@@ -486,6 +486,7 @@ Native Launch Screen（flutter_native_splash）
 ## エラー処理と観測性
 
 - App scope／Login session scopeの構築に必要な環境設定、認証状態、ユーザー情報、メニュー／route graph、必須SDK、必須DB等を確定できない場合は先へ進めず、Splash／Session loading上で再試行可能なエラー画面を表示する。
+- 通常の取得・送信失敗はRepository契約の型付きエラーとしてScreen／ViewModel／Flow Storeで扱い、画面に失敗と明示的な再試行を提示する。未知の例外をcatch-allで通常の通信失敗へ変換しない。予期せぬ例外は上位のエラー報告と継続不能時のfallback境界へ渡す。Flutterのbuild error表示は非同期通信失敗を捕捉しないため、Future／callbackのエラー経路を別に維持する。
 - Analytics、Crash Reportingの送信、Haptic Feedback、推奨更新情報、補助的な監視設定等の縮退可能な依存は、初期化に失敗しても該当機能を無効化してアプリ起動を継続する。
 - Native releaseのクラッシュ／非fatal例外／ANRの一次解析基盤としてFirebase Crashlyticsを採用する。AndroidはGoogle Play ConsoleのAndroid Vitals、iOSはApp Store Connect／Xcodeのクラッシュ・ハング情報を併用し、SDK初期化前やplatform固有の問題を補完する。
 - `FlutterError.onError` と `PlatformDispatcher.instance.onError` をbootstrapで設定し、Flutter framework内の未処理例外と非同期の未処理例外を自動収集する。開発中の例外表示を失わず、debugではconsole、releaseではCrashlyticsへ適切に転送する。
@@ -498,10 +499,10 @@ Native Launch Screen（flutter_native_splash）
 - debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。
 - 更新の送信開始／成功／失敗、認証遷移、動的route設定のvalidation等、業務上意味のある境界イベントだけはアプリ側で明示的に記録する。個々のViewに`print`やlogger呼び出しを散在させない。
 - `print`／`debugPrint`の直接利用とlogging層以外からのTalker直接参照を禁止し、既存lintで検出できない規則はcustom lintまたはreview skillで補完する。
-- 明示ログのevent名は`領域.対象.結果`を基本とする固定の技術識別子とし、operation ID／flow IDを相関付ける。文字列を各Viewへ散在させず、logging層の型または共通catalogで管理する。
+- 明示ログのevent名は`領域.対象.結果`を基本とする固定の技術識別子とし、operation IDと安定したworkflow IDを相関付ける。文字列を各Viewへ散在させず、logging層の型または共通catalogで管理する。
 - アプリが生成するbackground isolateは共通runner経由で起動し、operation名を付けて例外を親isolateのloggerへ転送してからrethrowする。SDKやpackageが内部生成するisolateはFuture／callbackへ返るerrorを各adapter境界で記録し、長寿命isolateを直接生成する場合はerror portも接続する。
 - debugでは利用SDKが提供するnative loggingを有効にし、iOSはXcode Console／Console.app、AndroidはLogcatで確認可能にする。SDKがlog callbackを提供する場合はTalkerへ中継し、アプリ独自のSwift／Kotlin処理は共通MethodChannel／EventChannel adapterからlevel、category、messageを送る。OSや第三者SDKのnative log全体を無理に横取りせず、callbackを提供しないものはplatform consoleを一次情報とする。
-- crash reportには、flavor、アプリversion／build number、Flutter version、OTA release／patch、route ID、screen ID、route config version、flow instance ID、operation ID、error分類等の非機密contextをcustom key／breadcrumbとして付与する。
+- crash reportには、flavor、アプリversion／build number、Flutter version、OTA release／patch、route ID、screen ID、route config version、workflow ID、operation ID、error分類等の非機密contextをcustom key／breadcrumbとして付与する。
 - debugのTalkerログは認証情報、API payload、画像認識値等を含み得る機密な開発データとして扱い、consoleとin-memory historyに限定する。ファイルexport、問い合わせ添付、外部ログサービスへ自動転送しない。CIではTalker自体を別flagで切り替えず、機密データを使用しないtest構成によってCI logへの流出を防ぐ。
 - releaseのCrashlytics／platform telemetryにはtoken、認証情報、個人情報、画像認識値、raw image、API payload、任意のpath／query parameterを送らない。自動収集する例外messageやDio errorにもこれらが含まれ得るため、release adapterで送信対象のerror型、reason、custom keyを安全な値へ正規化する。識別子を付与する場合も個人を特定しない安定した技術識別子に限定する。
 - releaseではすべてのdebug logを外部送信せず、重要な状態遷移、warning、error、crash解析に必要な直近breadcrumbだけを保持する。ログ量、重複、samplingを制御し、ログ送信失敗によって業務処理を失敗させない。

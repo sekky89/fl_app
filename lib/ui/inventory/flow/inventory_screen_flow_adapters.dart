@@ -1,14 +1,13 @@
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-InventoryShelfSelectionFlowPort inventoryShelfSelectionStorePort(Ref ref, FlowInstanceId flowId) {
-  final flow = ref.watch(inventoryFlowStoreProvider(flowId));
+InventoryShelfSelectionFlowPort inventoryShelfSelectionStorePort(Ref ref) {
+  final flow = ref.watch(inventoryFlowStoreProvider);
   return _ShelfPort(
     InventoryShelfSelectionState(phase: flow.phase, shelves: flow.shelves),
-    ref.read(inventoryFlowStoreProvider(flowId).notifier),
+    ref.read(inventoryFlowStoreProvider.notifier),
   );
 }
 
@@ -23,8 +22,8 @@ final class _ShelfPort implements InventoryShelfSelectionFlowPort {
   Future<void> selectShelf(String shelfId) => _store.selectShelf(shelfId);
 }
 
-InventoryCountingFlowPort inventoryCountingStorePort(Ref ref, FlowInstanceId flowId) {
-  final flow = ref.watch(inventoryFlowStoreProvider(flowId));
+InventoryCountingFlowPort inventoryCountingStorePort(Ref ref) {
+  final flow = ref.watch(inventoryFlowStoreProvider);
   return _CountingPort(
     InventoryCountingState(
       phase: flow.phase,
@@ -34,7 +33,7 @@ InventoryCountingFlowPort inventoryCountingStorePort(Ref ref, FlowInstanceId flo
       submissionFieldErrors: flow.submissionFieldErrors,
       isDirty: flow.isDirty,
     ),
-    ref.read(inventoryFlowStoreProvider(flowId).notifier),
+    ref.read(inventoryFlowStoreProvider.notifier),
   );
 }
 
@@ -44,6 +43,8 @@ final class _CountingPort implements InventoryCountingFlowPort {
   final InventoryCountingState state;
   final InventoryFlowStore _store;
   @override
+  Future<void> retryProducts() => _store.retryProducts();
+  @override
   InventoryActionResult setQuantityInput(String productId, String value) => _store.setQuantityInput(productId, value);
   @override
   InventoryActionResult beginReview() => _store.beginReview();
@@ -51,15 +52,15 @@ final class _CountingPort implements InventoryCountingFlowPort {
   void discardPendingChanges() => _store.discardPendingChanges();
 }
 
-InventoryReviewFlowPort inventoryReviewStorePort(Ref ref, FlowInstanceId flowId) {
-  final flow = ref.watch(inventoryFlowStoreProvider(flowId));
+InventoryReviewFlowPort inventoryReviewStorePort(Ref ref) {
+  final flow = ref.watch(inventoryFlowStoreProvider);
   return _ReviewPort(
     InventoryReviewState(
       phase: flow.phase,
       lines: flow.lines,
       submissionNavigationIntent: flow.submissionNavigationIntent,
     ),
-    ref.read(inventoryFlowStoreProvider(flowId).notifier),
+    ref.read(inventoryFlowStoreProvider.notifier),
   );
 }
 

@@ -12,10 +12,8 @@ void main() {
         home: AppScreenFrame(
           semanticId: ScreenSemanticIds.inventoryList,
           title: const Text('Fixture'),
-          state: AppScreenReady(
-            Center(
-              child: ElevatedButton(onPressed: () {}, child: const Text('Child action')),
-            ),
+          child: Center(
+            child: ElevatedButton(onPressed: () {}, child: const Text('Child action')),
           ),
         ),
       ),
@@ -26,13 +24,13 @@ void main() {
     expect(tester.getSemantics(find.byType(ElevatedButton)).getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
   });
 
-  testWidgets('keeps ready content mounted beneath loading and renders failure state', (tester) async {
-    AppScreenBodyState bodyState = const AppScreenReady(
-      Text('Ready content'),
-      loading: AppScreenLoading(semanticId: FeedbackSemanticIds.loading, semanticsLabel: 'Loading records'),
+  testWidgets('keeps content mounted while loading blocks screen actions', (tester) async {
+    AppScreenLoading? loading = const AppScreenLoading(
+      semanticId: FeedbackSemanticIds.loading,
+      semanticsLabel: 'Loading records',
     );
     late StateSetter setState;
-    var retries = 0;
+    var actions = 0;
     await tester.pumpWidget(
       MaterialApp(
         home: StatefulBuilder(
@@ -41,42 +39,25 @@ void main() {
             return AppScreenFrame(
               semanticId: ScreenSemanticIds.inventoryList,
               title: const Text('Fixture'),
-              state: bodyState,
-              semanticsValue: 'Fixture state',
-              bottomNavigationBar: const Text('Bottom action'),
+              loading: loading,
+              bottomNavigationBar: TextButton(onPressed: () => actions++, child: const Text('Bottom action')),
+              child: TextButton(onPressed: () => actions++, child: const Text('Ready content')),
             );
           },
         ),
       ),
     );
-
-    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
-    expect(
-      tester.getSemantics(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value)).value,
-      'Fixture state',
-    );
-    expect(find.text('Bottom action'), findsOneWidget);
-    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsOneWidget);
-    expect(find.text('Ready content'), findsOneWidget);
     final contentElement = tester.element(find.text('Ready content'));
-    expect(find.byWidgetPredicate((widget) => widget is AbsorbPointer && widget.absorbing), findsWidgets);
-
-    setState(() => bodyState = const AppScreenReady(Text('Ready content')));
+    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsOneWidget);
+    await tester.tap(find.text('Ready content'), warnIfMissed: false);
+    await tester.tap(find.text('Bottom action'), warnIfMissed: false);
+    expect(actions, 0);
+    setState(() => loading = null);
     await tester.pump();
     expect(tester.element(find.text('Ready content')), same(contentElement));
     expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsNothing);
-
-    setState(
-      () => bodyState = AppScreenFailure(
-        semanticId: FeedbackSemanticIds.error,
-        title: 'Could not load',
-        retryLabel: 'Retry',
-        onRetry: () => retries++,
-      ),
-    );
-    await tester.pump();
-    expect(find.bySemanticsIdentifier(FeedbackSemanticIds.error.value), findsOneWidget);
-    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.errorRetry.value));
-    expect(retries, 1);
+    await tester.tap(find.text('Ready content'));
+    await tester.tap(find.text('Bottom action'));
+    expect(actions, 2);
   });
 }

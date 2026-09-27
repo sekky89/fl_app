@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const activeStep2 = ActiveRouteLocation(
     routeName: 'business:inventory-step2',
-    matchedLocation: '/workflows/inventory/flow-1/step-2/shelf-a',
+    matchedLocation: '/workflows/inventory/step-2/shelf-a',
   );
 
   test('dynamic route names cannot collide with fixed or debug route names', () {
@@ -19,47 +19,43 @@ void main() {
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
         targetRouteId: 'inventory-step2',
-        targetPathParameters: const {'workflowId': 'inventory', 'flowInstanceId': 'flow-1', 'step1ItemId': 'shelf-a'},
         activeRoutes: const [activeStep2],
       ),
       'workflow_step2',
     );
   });
 
-  test('allows the same page screen for another item', () {
+  test('rejects a second active counting screen even for another item', () {
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
         targetRouteId: 'inventory-step2',
-        targetPathParameters: const {'workflowId': 'inventory', 'flowInstanceId': 'flow-1', 'step1ItemId': 'shelf-b'},
         activeRoutes: const [activeStep2],
       ),
-      isNull,
+      'workflow_step2',
     );
   });
 
-  test('allows the same page screen for another flow instance', () {
+  test('rejects another active counting screen', () {
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
         targetRouteId: 'inventory-step2',
-        targetPathParameters: const {'workflowId': 'inventory', 'flowInstanceId': 'flow-2', 'step1ItemId': 'shelf-a'},
         activeRoutes: const [activeStep2],
       ),
-      isNull,
+      'workflow_step2',
     );
   });
 
-  test('business-flow root is singleton only within the same flow instance', () {
+  test('business-flow root is singleton', () {
     const active = ActiveRouteLocation(
       routeName: 'business:inventory-step1',
-      matchedLocation: '/workflows/inventory/flow-1/step-1',
+      matchedLocation: '/workflows/inventory/step-1',
     );
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
         targetRouteId: 'inventory-step1',
-        targetPathParameters: const {'workflowId': 'inventory', 'flowInstanceId': 'flow-1'},
         activeRoutes: const [active],
       ),
       'workflow_step1',
@@ -68,10 +64,9 @@ void main() {
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
         targetRouteId: 'inventory-step1',
-        targetPathParameters: const {'workflowId': 'inventory', 'flowInstanceId': 'flow-2'},
         activeRoutes: const [active],
       ),
-      isNull,
+      'workflow_step1',
     );
   });
 
@@ -80,7 +75,6 @@ void main() {
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
         targetRouteId: 'inventory-step2',
-        targetPathParameters: const {'workflowId': 'inventory', 'flowInstanceId': 'flow-1', 'step1ItemId': 'shelf-a'},
         activeRoutes: const [ActiveRouteLocation(routeName: 'inventory-step2', matchedLocation: '/unrelated')],
       ),
       isNull,

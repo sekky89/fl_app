@@ -1,6 +1,5 @@
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
-import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/config/app_config.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
@@ -45,15 +44,11 @@ sealed class SessionState with _$SessionState {
 
   const factory SessionState.loading({required AppConfig appConfig}) = SessionLoading;
 
-  const factory SessionState.ready({
-    required AppConfig appConfig,
-    required LoginSessionId sessionId,
-    required SessionConfiguration configuration,
-  }) = SessionReady;
+  const factory SessionState.ready({required AppConfig appConfig, required SessionConfiguration configuration}) =
+      SessionReady;
 
   const factory SessionState.loadError({
     required AppConfig appConfig,
-    required LoginSessionId sessionId,
     required SessionLoadFailureKind kind,
     @Default([]) List<ConfigurationIssue> issues,
   }) = SessionLoadError;
@@ -66,12 +61,6 @@ extension SessionStateValues on SessionState {
     SessionLoading() => SessionStatus.loading,
     SessionReady() => SessionStatus.ready,
     SessionLoadError() => SessionStatus.configurationError,
-  };
-
-  LoginSessionId? get sessionId => switch (this) {
-    SessionReady(:final sessionId) => sessionId,
-    SessionLoadError(:final sessionId) => sessionId,
-    _ => null,
   };
 
   AppConfig? get appConfig => switch (this) {
@@ -100,8 +89,7 @@ sealed class BootstrapState with _$BootstrapState {
 
   const factory BootstrapState.authenticating({required AppConfig appConfig}) = BootstrapAuthenticating;
 
-  const factory BootstrapState.authenticated({required AppConfig appConfig, required LoginSessionId sessionId}) =
-      BootstrapAuthenticated;
+  const factory BootstrapState.authenticated({required AppConfig appConfig}) = BootstrapAuthenticated;
 }
 
 @freezed
@@ -128,18 +116,11 @@ SessionState sessionView(Ref ref) {
       authenticationFailure: authenticationFailure,
     ),
     BootstrapAuthenticating(:final appConfig) => SessionState.loading(appConfig: appConfig),
-    BootstrapAuthenticated(:final appConfig, :final sessionId) => switch (ref.watch(
-      loginSessionStoreProvider(sessionId),
-    )) {
+    BootstrapAuthenticated(:final appConfig) => switch (ref.watch(loginSessionStoreProvider)) {
       LoginSessionLoading() => SessionState.loading(appConfig: appConfig),
-      LoginSessionReady(:final configuration) => SessionState.ready(
-        appConfig: appConfig,
-        sessionId: sessionId,
-        configuration: configuration,
-      ),
+      LoginSessionReady(:final configuration) => SessionState.ready(appConfig: appConfig, configuration: configuration),
       LoginSessionLoadError(:final kind, :final issues) => SessionState.loadError(
         appConfig: appConfig,
-        sessionId: sessionId,
         kind: kind,
         issues: issues,
       ),
@@ -148,16 +129,16 @@ SessionState sessionView(Ref ref) {
 }
 
 @riverpod
-SessionConfiguration loginSessionConfiguration(Ref ref, LoginSessionId id) {
+SessionConfiguration loginSessionConfiguration(Ref ref) {
   // Capture the validated snapshot without watching teardown in a mounted route.
-  final session = ref.read(loginSessionStoreProvider(id));
-  if (ref.read(bootstrapStoreProvider) case BootstrapAuthenticated(sessionId: final currentId) when currentId == id) {
+  final session = ref.read(loginSessionStoreProvider);
+  if (ref.read(bootstrapStoreProvider) case BootstrapAuthenticated()) {
     if (session case LoginSessionReady(:final configuration)) return configuration;
   }
-  throw StateError('Login session ${id.value} is no longer active.');
+  throw StateError('Login session is no longer active.');
 }
 
-/// App-lifetime owner of startup, authentication and session identity.
+/// App-lifetime owner of startup and authentication.
 @Riverpod(keepAlive: true)
 final class BootstrapStore extends _$BootstrapStore {
   int _generation = 0;
@@ -186,7 +167,7 @@ final class BootstrapStore extends _$BootstrapStore {
               AppLogEvent.startupStepFailed,
               error,
               stackTrace,
-            context: AppLogContext(
+              context: AppLogContext(
                 attributes: {'step': 'authenticationRestore', 'failureKind': 'authenticationUnavailable'},
               ),
             );
@@ -292,9 +273,8 @@ final class BootstrapStore extends _$BootstrapStore {
   }
 
   Future<void> _openSession(AppConfig appConfig, int generation) async {
-    final id = LoginSessionId(ref.read(uuidProvider).v4());
-    state = BootstrapState.authenticated(appConfig: appConfig, sessionId: id);
-    await ref.read(loginSessionStoreProvider(id).notifier).load();
+    state = BootstrapState.authenticated(appConfig: appConfig);
+    await ref.read(loginSessionStoreProvider.notifier).load();
     if (generation != _generation) return;
   }
 
@@ -306,8 +286,8 @@ final class BootstrapStore extends _$BootstrapStore {
   Future<void> _endSession({required bool signOut}) async {
     _generation++;
     final ending = state;
-    if (ending case BootstrapAuthenticated(:final appConfig, :final sessionId)) {
-      final current = ref.read(loginSessionStoreProvider(sessionId));
+    if (ending case BootstrapAuthenticated(:final appConfig)) {
+      final current = ref.read(loginSessionStoreProvider);
       state = BootstrapState.unauthenticated(appConfig: appConfig);
       try {
         if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
@@ -315,7 +295,7 @@ final class BootstrapStore extends _$BootstrapStore {
           await ref.read(sessionTerminationProvider)(configuration.currentUser.userId);
         }
       } finally {
-        ref.invalidate(loginSessionStoreProvider(sessionId));
+        ref.invalidate(loginSessionStoreProvider);
       }
     } else if (ending case BootstrapUnauthenticated(:final appConfig)) {
       if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
@@ -334,35 +314,48 @@ final class BootstrapStore extends _$BootstrapStore {
 @Riverpod(keepAlive: true)
 final class LoginSessionStore extends _$LoginSessionStore {
   Future<void>? _loadRun;
+  int _generation = 0;
 
   @override
-  LoginSessionState build(LoginSessionId id) => const LoginSessionState.loading();
+  LoginSessionState build() {
+    // Riverpod can rebuild a retained Notifier on invalidate. Its pending work
+    // belongs to the previous session even when the Notifier object is reused.
+    _generation++;
+    _loadRun = null;
+    ref.onDispose(() => _generation++);
+    return const LoginSessionState.loading();
+  }
 
-  Future<void> load() => _loadRun ??= _runLoad().whenComplete(() => _loadRun = null);
+  Future<void> load() {
+    final generation = _generation;
+    return _loadRun ??= _runLoad(generation).whenComplete(() {
+      if (generation == _generation) _loadRun = null;
+    });
+  }
 
   Future<void> retrySessionLoad() => load();
 
-  Future<void> _runLoad() async {
+  Future<void> _runLoad(int generation) async {
     state = const LoginSessionState.loading();
     try {
       final configuration = (await ref.read(sessionRepositoryProvider).loadConfiguration()).immutableCopy();
-      if (!ref.mounted || !_isActive) return;
+      if (!ref.mounted || generation != _generation || !_isActive) return;
       final issues = SessionConfigurationValidator.validate(
         configuration,
-        supportedScreenIds: BusinessScreenIds.values,
+        supportedScreenIds: WorkflowScreen.values.map((screen) => screen.screenId).toSet(),
       );
       state = issues.isEmpty
           ? LoginSessionState.ready(configuration)
           : LoginSessionState.loadError(kind: SessionLoadFailureKind.invalidConfiguration, issues: issues);
     } on Object catch (error, stackTrace) {
-      if (!ref.mounted || !_isActive) return;
+      if (!ref.mounted || generation != _generation || !_isActive) return;
       ref.read(appLoggerProvider).error(AppLogEvent.startupStepFailed, error, stackTrace);
       state = const LoginSessionState.loadError(kind: SessionLoadFailureKind.unavailable);
     }
   }
 
   bool get _isActive => switch (ref.read(bootstrapStoreProvider)) {
-    BootstrapAuthenticated(sessionId: final currentId) => currentId == id,
+    BootstrapAuthenticated() => true,
     _ => false,
   };
 }

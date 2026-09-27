@@ -101,8 +101,8 @@ abstract final class SessionConfigurationValidator {
           step2.scope != RouteScope.page ||
           step1.presentation != RoutePresentation.page ||
           step2.presentation != RoutePresentation.page ||
-          !_hasPathParameters(step1.path, const {'workflowId', 'flowInstanceId'}) ||
-          !_hasPathParameters(step2.path, const {'workflowId', 'flowInstanceId', 'step1ItemId'})) {
+          !_hasPathParameters(step1.path, const {'workflowId'}) ||
+          !_hasPathParameters(step2.path, const {'workflowId', 'step1ItemId'})) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidRouteContract, workflow.workflowId));
       }
     }

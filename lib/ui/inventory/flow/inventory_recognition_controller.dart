@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -93,9 +92,9 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
   Future<void>? _disposeFuture;
 
   @override
-  InventoryRecognitionState build(FlowInstanceId flowInstanceId) {
-    _session = ref.watch(inventoryRecognitionSessionProvider(flowInstanceId));
-    _adapter = ref.watch(inventoryRecognitionAdapterProvider(flowInstanceId));
+  InventoryRecognitionState build() {
+    _session = ref.watch(inventoryRecognitionSessionProvider);
+    _adapter = ref.watch(inventoryRecognitionAdapterProvider);
     ref.onDispose(() => unawaited(_disposeResources()));
     return const InventoryRecognitionCheckingPermission();
   }
@@ -238,7 +237,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     final adapted = _adapter.adapt(result);
     switch (adapted) {
       case InventoryRecognitionAccepted(:final scanResult):
-        final action = ref.read(inventoryFlowStoreProvider(flowInstanceId).notifier).applyScan(scanResult);
+        final action = ref.read(inventoryFlowStoreProvider.notifier).applyScan(scanResult);
         state = action == InventoryActionResult.accepted
             ? InventoryRecognitionAcceptedState(scanResult)
             : InventoryRecognitionRejectedState(inventoryResult: action);

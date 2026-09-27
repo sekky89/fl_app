@@ -133,8 +133,8 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                       : l10n.configurationError,
                   actionLabel: l10n.retry,
                   onAction: () {
-                    if (ref.read(bootstrapStoreProvider) case BootstrapAuthenticated(:final sessionId)) {
-                      unawaited(ref.read(loginSessionStoreProvider(sessionId).notifier).retrySessionLoad());
+                    if (ref.read(bootstrapStoreProvider) case BootstrapAuthenticated()) {
+                      unawaited(ref.read(loginSessionStoreProvider.notifier).retrySessionLoad());
                     }
                   },
                 ),

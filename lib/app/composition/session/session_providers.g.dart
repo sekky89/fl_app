@@ -56,46 +56,6 @@ final class SessionRepositoryProvider
 
 String _$sessionRepositoryHash() => r'7c4935cfb58601834b468659443b6e2def764303';
 
-@ProviderFor(uuid)
-final uuidProvider = UuidProvider._();
-
-final class UuidProvider extends $FunctionalProvider<Uuid, Uuid, Uuid>
-    with $Provider<Uuid> {
-  UuidProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'uuidProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$uuidHash();
-
-  @$internal
-  @override
-  $ProviderElement<Uuid> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  Uuid create(Ref ref) {
-    return uuid(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(Uuid value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<Uuid>(value),
-    );
-  }
-}
-
-String _$uuidHash() => r'63633bd7add95a8e80ee3cd2fbccd7919f6eebc9';
-
 @ProviderFor(splashDelay)
 final splashDelayProvider = SplashDelayProvider._();
 

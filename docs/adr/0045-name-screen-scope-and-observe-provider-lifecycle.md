@@ -1,6 +1,7 @@
 # ADR 0045: 画面寿命をScreenと呼び、Riverpodの破棄を直接確認する
 
 - Status: Accepted
+- Partially superseded by: ADR 0047（instance ID必須の決定）
 - Date: 2026-09-27
 - Clarifies: ADR 0043のPageという画面寿命の呼称
 

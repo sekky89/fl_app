@@ -12,7 +12,7 @@ part of 'inventory_recognition_controller.dart';
 
 @ProviderFor(InventoryRecognitionController)
 final inventoryRecognitionControllerProvider =
-    InventoryRecognitionControllerFamily._();
+    InventoryRecognitionControllerProvider._();
 
 /// Owns recognition resources for one inventory business-flow instance.
 final class InventoryRecognitionControllerProvider
@@ -22,26 +22,19 @@ final class InventoryRecognitionControllerProvider
           InventoryRecognitionState
         > {
   /// Owns recognition resources for one inventory business-flow instance.
-  InventoryRecognitionControllerProvider._({
-    required InventoryRecognitionControllerFamily super.from,
-    required FlowInstanceId super.argument,
-  }) : super(
-         retry: null,
-         name: r'inventoryRecognitionControllerProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  InventoryRecognitionControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'inventoryRecognitionControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$inventoryRecognitionControllerHash();
-
-  @override
-  String toString() {
-    return r'inventoryRecognitionControllerProvider'
-        ''
-        '($argument)';
-  }
 
   @$internal
   @override
@@ -54,62 +47,16 @@ final class InventoryRecognitionControllerProvider
       providerOverride: $SyncValueProvider<InventoryRecognitionState>(value),
     );
   }
-
-  @override
-  bool operator ==(Object other) {
-    return other is InventoryRecognitionControllerProvider &&
-        other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
 }
 
 String _$inventoryRecognitionControllerHash() =>
-    r'75c96ea41dfc50dccf7fc268b3eeb9f5269e0be8';
-
-/// Owns recognition resources for one inventory business-flow instance.
-
-final class InventoryRecognitionControllerFamily extends $Family
-    with
-        $ClassFamilyOverride<
-          InventoryRecognitionController,
-          InventoryRecognitionState,
-          InventoryRecognitionState,
-          InventoryRecognitionState,
-          FlowInstanceId
-        > {
-  InventoryRecognitionControllerFamily._()
-    : super(
-        retry: null,
-        name: r'inventoryRecognitionControllerProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  /// Owns recognition resources for one inventory business-flow instance.
-
-  InventoryRecognitionControllerProvider call(FlowInstanceId flowInstanceId) =>
-      InventoryRecognitionControllerProvider._(
-        argument: flowInstanceId,
-        from: this,
-      );
-
-  @override
-  String toString() => r'inventoryRecognitionControllerProvider';
-}
+    r'de3f12be4ae13f58c254cbb9a4b623ff6609922c';
 
 /// Owns recognition resources for one inventory business-flow instance.
 
 abstract class _$InventoryRecognitionController
     extends $Notifier<InventoryRecognitionState> {
-  late final _$args = ref.$arg as FlowInstanceId;
-  FlowInstanceId get flowInstanceId => _$args;
-
-  InventoryRecognitionState build(FlowInstanceId flowInstanceId);
+  InventoryRecognitionState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -123,6 +70,6 @@ abstract class _$InventoryRecognitionController
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, build);
   }
 }

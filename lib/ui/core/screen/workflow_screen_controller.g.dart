@@ -23,7 +23,7 @@ final class WorkflowScreenControllerProvider
   /// Shared screen-scoped UI state for typed workflow navigation effects.
   WorkflowScreenControllerProvider._({
     required WorkflowScreenControllerFamily super.from,
-    required ScreenInstanceId super.argument,
+    required WorkflowScreen super.argument,
   }) : super(
          retry: null,
          name: r'workflowScreenControllerProvider',
@@ -69,7 +69,7 @@ final class WorkflowScreenControllerProvider
 }
 
 String _$workflowScreenControllerHash() =>
-    r'feafa3f4de80ff74660e089c1c94cc374f0ff4a4';
+    r'd47f6c7c535efbd7640ed561852e47df0fc016d2';
 
 /// Shared screen-scoped UI state for typed workflow navigation effects.
 
@@ -80,7 +80,7 @@ final class WorkflowScreenControllerFamily extends $Family
           WorkflowScreenControllerState,
           WorkflowScreenControllerState,
           WorkflowScreenControllerState,
-          ScreenInstanceId
+          WorkflowScreen
         > {
   WorkflowScreenControllerFamily._()
     : super(
@@ -93,11 +93,8 @@ final class WorkflowScreenControllerFamily extends $Family
 
   /// Shared screen-scoped UI state for typed workflow navigation effects.
 
-  WorkflowScreenControllerProvider call(ScreenInstanceId screenInstanceId) =>
-      WorkflowScreenControllerProvider._(
-        argument: screenInstanceId,
-        from: this,
-      );
+  WorkflowScreenControllerProvider call(WorkflowScreen screen) =>
+      WorkflowScreenControllerProvider._(argument: screen, from: this);
 
   @override
   String toString() => r'workflowScreenControllerProvider';
@@ -107,10 +104,10 @@ final class WorkflowScreenControllerFamily extends $Family
 
 abstract class _$WorkflowScreenController
     extends $Notifier<WorkflowScreenControllerState> {
-  late final _$args = ref.$arg as ScreenInstanceId;
-  ScreenInstanceId get screenInstanceId => _$args;
+  late final _$args = ref.$arg as WorkflowScreen;
+  WorkflowScreen get screen => _$args;
 
-  WorkflowScreenControllerState build(ScreenInstanceId screenInstanceId);
+  WorkflowScreenControllerState build(WorkflowScreen screen);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {

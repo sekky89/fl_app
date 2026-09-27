@@ -15,13 +15,11 @@ typedef MenuOpenRoute =
 class MenuScreen extends ConsumerWidget {
   const MenuScreen({
     required this.configuration,
-    required this.createFlowInstanceId,
     required this.onOpenRoute,
     required this.onLogoutRequested,
     super.key,
   });
   final SessionConfiguration configuration;
-  final String Function() createFlowInstanceId;
   final MenuOpenRoute onOpenRoute;
   final Future<void> Function(BuildContext context) onLogoutRequested;
 
@@ -62,11 +60,7 @@ class MenuScreen extends ConsumerWidget {
                     return Column(
                       children: [
                         for (final workflow in workflows) ...[
-                          _WorkflowCard(
-                            workflow: workflow,
-                            createFlowInstanceId: createFlowInstanceId,
-                            onOpenRoute: onOpenRoute,
-                          ),
+                          _WorkflowCard(workflow: workflow, onOpenRoute: onOpenRoute),
                           const SizedBox(height: ds.AppSpacing.medium),
                         ],
                       ],
@@ -83,11 +77,8 @@ class MenuScreen extends ConsumerWidget {
                       mainAxisSpacing: ds.AppSpacing.medium,
                       mainAxisExtent: 200,
                     ),
-                    itemBuilder: (context, index) => _WorkflowCard(
-                      workflow: workflows[index],
-                      createFlowInstanceId: createFlowInstanceId,
-                      onOpenRoute: onOpenRoute,
-                    ),
+                    itemBuilder: (context, index) =>
+                        _WorkflowCard(workflow: workflows[index], onOpenRoute: onOpenRoute),
                   );
                 },
               ),
@@ -100,22 +91,17 @@ class MenuScreen extends ConsumerWidget {
 }
 
 class _WorkflowCard extends StatelessWidget {
-  const _WorkflowCard({required this.workflow, required this.createFlowInstanceId, required this.onOpenRoute});
+  const _WorkflowCard({required this.workflow, required this.onOpenRoute});
   final WorkflowDefinition workflow;
-  final String Function() createFlowInstanceId;
   final MenuOpenRoute onOpenRoute;
 
   @override
   Widget build(BuildContext context) {
     final label = workflow.menuLabel.resolve(Localizations.localeOf(context).languageCode);
     void openWorkflow() {
-      final flowInstanceId = createFlowInstanceId();
       onOpenRoute(
         routeId: workflow.rootRouteId,
-        pathParameters: [
-          RouteParameter(name: 'workflowId', value: workflow.workflowId),
-          RouteParameter(name: 'flowInstanceId', value: flowInstanceId),
-        ],
+        pathParameters: [RouteParameter(name: 'workflowId', value: workflow.workflowId)],
       );
     }
 

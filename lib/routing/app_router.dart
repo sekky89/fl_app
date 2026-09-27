@@ -6,9 +6,7 @@ import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -26,7 +24,7 @@ GoRouter router(Ref ref) {
     errorBuilder: (context, state) => Scaffold(body: Center(child: Text(state.error.toString()))),
   );
   ref.listen(sessionViewProvider, (previous, next) {
-    final sessionChanged = previous?.status != next.status || previous?.sessionId != next.sessionId;
+    final sessionChanged = previous?.status != next.status;
     routingConfig.value = _routingConfigFor(next);
     if (sessionChanged) {
       final destination = _fixedLocationFor(next);
@@ -52,15 +50,7 @@ RoutingConfig _routingConfigFor(SessionState session) {
       ...$appRoutes,
       if (session.status == SessionStatus.ready)
         ShellRoute(
-          builder: (context, state, child) {
-            final rawFlowId = state.pathParameters['flowInstanceId'];
-            if (rawFlowId == null || rawFlowId.isEmpty) return child;
-            return _BusinessFlowHost(
-              key: ValueKey<String>(rawFlowId),
-              flowInstanceId: FlowInstanceId(rawFlowId),
-              child: child,
-            );
-          },
+          builder: (context, state, child) => buildRegisteredBusinessFlowHost(child: child),
           routes: [for (final definition in session.configuration!.routes) buildRegisteredBusinessRoute(definition)],
         ),
     ],
@@ -92,23 +82,6 @@ String _fixedLocationFor(SessionState session) => switch (session.status) {
   SessionStatus.ready => const MenuRoute().location,
   SessionStatus.configurationError => const ConfigurationErrorRoute().location,
 };
-
-class _BusinessFlowHost extends ConsumerStatefulWidget {
-  const _BusinessFlowHost({required this.flowInstanceId, required this.child, super.key});
-
-  final FlowInstanceId flowInstanceId;
-  final Widget child;
-
-  @override
-  ConsumerState<_BusinessFlowHost> createState() => _BusinessFlowHostState();
-}
-
-class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
-  @override
-  Widget build(BuildContext context) {
-    return buildRegisteredBusinessFlowHost(flowInstanceId: widget.flowInstanceId, child: widget.child);
-  }
-}
 
 String resolveRouteLocation(
   GoRouter router,

@@ -11,7 +11,8 @@ part of 'inventory_counting_view_model.dart';
 /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 
 @ProviderFor(InventoryCountingViewModel)
-final inventoryCountingViewModelProvider = InventoryCountingViewModelFamily._();
+final inventoryCountingViewModelProvider =
+    InventoryCountingViewModelProvider._();
 
 /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 final class InventoryCountingViewModelProvider
@@ -21,26 +22,19 @@ final class InventoryCountingViewModelProvider
           InventoryCountingViewModelState
         > {
   /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
-  InventoryCountingViewModelProvider._({
-    required InventoryCountingViewModelFamily super.from,
-    required ScreenInstanceId super.argument,
-  }) : super(
-         retry: null,
-         name: r'inventoryCountingViewModelProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  InventoryCountingViewModelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'inventoryCountingViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$inventoryCountingViewModelHash();
-
-  @override
-  String toString() {
-    return r'inventoryCountingViewModelProvider'
-        ''
-        '($argument)';
-  }
 
   @$internal
   @override
@@ -55,62 +49,16 @@ final class InventoryCountingViewModelProvider
       ),
     );
   }
-
-  @override
-  bool operator ==(Object other) {
-    return other is InventoryCountingViewModelProvider &&
-        other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
 }
 
 String _$inventoryCountingViewModelHash() =>
-    r'7c376e2a9a16e64b9e27d1e87a0052569af5685e';
-
-/// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
-
-final class InventoryCountingViewModelFamily extends $Family
-    with
-        $ClassFamilyOverride<
-          InventoryCountingViewModel,
-          InventoryCountingViewModelState,
-          InventoryCountingViewModelState,
-          InventoryCountingViewModelState,
-          ScreenInstanceId
-        > {
-  InventoryCountingViewModelFamily._()
-    : super(
-        retry: null,
-        name: r'inventoryCountingViewModelProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
-
-  InventoryCountingViewModelProvider call(ScreenInstanceId screenInstanceId) =>
-      InventoryCountingViewModelProvider._(
-        argument: screenInstanceId,
-        from: this,
-      );
-
-  @override
-  String toString() => r'inventoryCountingViewModelProvider';
-}
+    r'f0fdf07ae99267728b21fedeac8c575ec3c592d9';
 
 /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 
 abstract class _$InventoryCountingViewModel
     extends $Notifier<InventoryCountingViewModelState> {
-  late final _$args = ref.$arg as ScreenInstanceId;
-  ScreenInstanceId get screenInstanceId => _$args;
-
-  InventoryCountingViewModelState build(ScreenInstanceId screenInstanceId);
+  InventoryCountingViewModelState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -131,6 +79,6 @@ abstract class _$InventoryCountingViewModel
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, build);
   }
 }

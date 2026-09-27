@@ -95,14 +95,14 @@ const fixtureSessionConfiguration = SessionConfiguration(
     RouteDefinition(
       routeId: 'inventory-step1',
       screenId: BusinessScreenIds.workflowStep1,
-      path: '/workflows/:workflowId/:flowInstanceId/step-1',
+      path: '/workflows/:workflowId/step-1',
       presentation: RoutePresentation.page,
       scope: RouteScope.businessFlow,
     ),
     RouteDefinition(
       routeId: 'inventory-step2',
       screenId: BusinessScreenIds.workflowStep2,
-      path: '/workflows/:workflowId/:flowInstanceId/step-2/:step1ItemId',
+      path: '/workflows/:workflowId/step-2/:step1ItemId',
       parentRouteId: 'inventory-step1',
       presentation: RoutePresentation.page,
       scope: RouteScope.page,
@@ -110,7 +110,7 @@ const fixtureSessionConfiguration = SessionConfiguration(
     RouteDefinition(
       routeId: 'inventory-review',
       screenId: BusinessScreenIds.inventoryReview,
-      path: '/workflows/:workflowId/:flowInstanceId/review',
+      path: '/workflows/:workflowId/review',
       parentRouteId: 'inventory-step2',
       presentation: RoutePresentation.page,
       scope: RouteScope.page,

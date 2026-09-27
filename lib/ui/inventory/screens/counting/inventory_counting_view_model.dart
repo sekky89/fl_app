@@ -1,4 +1,3 @@
-import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
@@ -31,20 +30,21 @@ final class InventoryCountingViewModel extends _$InventoryCountingViewModel {
   UiEffectIdSequence? _effectIds;
 
   @override
-  InventoryCountingViewModelState build(ScreenInstanceId screenInstanceId) {
-    _effectIds ??= UiEffectIdSequence('${screenInstanceId.flowInstanceId.value}:${screenInstanceId.value}:dialog');
-    final flowPort = inventoryCountingFlowPortProvider(screenInstanceId.flowInstanceId);
+  InventoryCountingViewModelState build() {
+    _effectIds ??= UiEffectIdSequence('counting:dialog');
+    final flowPort = inventoryCountingFlowPortProvider;
     ref.listen(flowPort, (_, next) {
       state = state.copyWith(counting: next.state);
     });
     return InventoryCountingViewModelState(counting: ref.read(flowPort).state);
   }
 
-  InventoryActionResult setQuantityInput(String productId, String value) =>
-      ref.read(inventoryCountingFlowPortProvider(screenInstanceId.flowInstanceId)).setQuantityInput(productId, value);
+  Future<void> retryProducts() => ref.read(inventoryCountingFlowPortProvider).retryProducts();
 
-  InventoryActionResult beginReview() =>
-      ref.read(inventoryCountingFlowPortProvider(screenInstanceId.flowInstanceId)).beginReview();
+  InventoryActionResult setQuantityInput(String productId, String value) =>
+      ref.read(inventoryCountingFlowPortProvider).setQuantityInput(productId, value);
+
+  InventoryActionResult beginReview() => ref.read(inventoryCountingFlowPortProvider).beginReview();
 
   void requestDiscardConfirmation() {
     if (state.dialogEffect != null) return;
@@ -55,8 +55,8 @@ final class InventoryCountingViewModel extends _$InventoryCountingViewModel {
     if (state.dialogEffect?.id != id) return;
     state = state.copyWith(dialogEffect: null);
     if (!discard) return;
-    ref.read(inventoryCountingFlowPortProvider(screenInstanceId.flowInstanceId)).discardPendingChanges();
-    ref.read(workflowScreenControllerProvider(screenInstanceId).notifier).back();
+    ref.read(inventoryCountingFlowPortProvider).discardPendingChanges();
+    ref.read(workflowScreenControllerProvider(WorkflowScreen.counting).notifier).back();
   }
 
   void consumeDialog(UiEffectId id) {

@@ -37,10 +37,10 @@ void main() {
     final consumed = <UiEffectId>[];
     late final GoRouter router;
     router = GoRouter(
-      initialLocation: '/workflows/inventory/flow-1/step-2/shelf-a',
+      initialLocation: '/workflows/inventory/step-2/shelf-a',
       routes: [
         GoRoute(
-          path: '/workflows/:workflowId/:flowInstanceId/step-2/:step1ItemId',
+          path: '/workflows/:workflowId/step-2/:step1ItemId',
           name: dynamicRouteName('inventory-step2'),
           builder: (context, state) => const Text('step 2'),
         ),
@@ -54,7 +54,6 @@ void main() {
               routeId: 'inventory-step2',
               pathParameters: const [
                 RouteParameter(name: 'workflowId', value: 'inventory'),
-                RouteParameter(name: 'flowInstanceId', value: 'flow-1'),
                 RouteParameter(name: 'step1ItemId', value: 'shelf-a'),
               ],
             ),

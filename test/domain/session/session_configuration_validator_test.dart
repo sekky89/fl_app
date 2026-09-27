@@ -90,7 +90,7 @@ void main() {
         const RouteDefinition(
           routeId: 'orphan-review',
           screenId: 'inventory_review',
-          path: '/orphan/:workflowId/:flowInstanceId',
+          path: '/orphan/:workflowId',
           presentation: RoutePresentation.page,
           scope: RouteScope.page,
         ),
@@ -193,14 +193,14 @@ SessionConfiguration _configuration() => const SessionConfiguration(
     RouteDefinition(
       routeId: 'step1',
       screenId: 'workflow_step1',
-      path: '/workflows/:workflowId/:flowInstanceId/step-1',
+      path: '/workflows/:workflowId/step-1',
       presentation: RoutePresentation.page,
       scope: RouteScope.businessFlow,
     ),
     RouteDefinition(
       routeId: 'step2',
       screenId: 'workflow_step2',
-      path: '/workflows/:workflowId/:flowInstanceId/step-2/:step1ItemId',
+      path: '/workflows/:workflowId/step-2/:step1ItemId',
       parentRouteId: 'step1',
       presentation: RoutePresentation.page,
       scope: RouteScope.page,

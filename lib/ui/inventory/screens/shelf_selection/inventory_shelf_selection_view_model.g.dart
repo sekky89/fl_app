@@ -12,7 +12,7 @@ part of 'inventory_shelf_selection_view_model.dart';
 
 @ProviderFor(InventoryShelfSelectionViewModel)
 final inventoryShelfSelectionViewModelProvider =
-    InventoryShelfSelectionViewModelFamily._();
+    InventoryShelfSelectionViewModelProvider._();
 
 /// Screen-facing projection of the inventory flow shared with later screens.
 final class InventoryShelfSelectionViewModelProvider
@@ -22,26 +22,19 @@ final class InventoryShelfSelectionViewModelProvider
           InventoryShelfSelectionState
         > {
   /// Screen-facing projection of the inventory flow shared with later screens.
-  InventoryShelfSelectionViewModelProvider._({
-    required InventoryShelfSelectionViewModelFamily super.from,
-    required FlowInstanceId super.argument,
-  }) : super(
-         retry: null,
-         name: r'inventoryShelfSelectionViewModelProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  InventoryShelfSelectionViewModelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'inventoryShelfSelectionViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$inventoryShelfSelectionViewModelHash();
-
-  @override
-  String toString() {
-    return r'inventoryShelfSelectionViewModelProvider'
-        ''
-        '($argument)';
-  }
 
   @$internal
   @override
@@ -55,63 +48,16 @@ final class InventoryShelfSelectionViewModelProvider
       providerOverride: $SyncValueProvider<InventoryShelfSelectionState>(value),
     );
   }
-
-  @override
-  bool operator ==(Object other) {
-    return other is InventoryShelfSelectionViewModelProvider &&
-        other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
 }
 
 String _$inventoryShelfSelectionViewModelHash() =>
-    r'21638dde07506c00cfb563f1439ca5886b8e54d8';
-
-/// Screen-facing projection of the inventory flow shared with later screens.
-
-final class InventoryShelfSelectionViewModelFamily extends $Family
-    with
-        $ClassFamilyOverride<
-          InventoryShelfSelectionViewModel,
-          InventoryShelfSelectionState,
-          InventoryShelfSelectionState,
-          InventoryShelfSelectionState,
-          FlowInstanceId
-        > {
-  InventoryShelfSelectionViewModelFamily._()
-    : super(
-        retry: null,
-        name: r'inventoryShelfSelectionViewModelProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  /// Screen-facing projection of the inventory flow shared with later screens.
-
-  InventoryShelfSelectionViewModelProvider call(
-    FlowInstanceId flowInstanceId,
-  ) => InventoryShelfSelectionViewModelProvider._(
-    argument: flowInstanceId,
-    from: this,
-  );
-
-  @override
-  String toString() => r'inventoryShelfSelectionViewModelProvider';
-}
+    r'8b6fc73fb4077fa126bb59b040f7ae5d0515d163';
 
 /// Screen-facing projection of the inventory flow shared with later screens.
 
 abstract class _$InventoryShelfSelectionViewModel
     extends $Notifier<InventoryShelfSelectionState> {
-  late final _$args = ref.$arg as FlowInstanceId;
-  FlowInstanceId get flowInstanceId => _$args;
-
-  InventoryShelfSelectionState build(FlowInstanceId flowInstanceId);
+  InventoryShelfSelectionState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -129,6 +75,6 @@ abstract class _$InventoryShelfSelectionViewModel
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, build);
   }
 }
