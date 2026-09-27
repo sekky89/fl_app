@@ -2,7 +2,7 @@ import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/login_session_id.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
-import 'package:fl_app/config/app_config.dart';
+import 'package:fl_app/app/config/app_config.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';

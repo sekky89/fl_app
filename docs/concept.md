@@ -115,19 +115,19 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 ```text
 .
 ├── lib/
-│   ├── bootstrap/
-│   │   ├── bootstrap.dart
-│   │   └── platform_app_config_loader.dart
 │   ├── app/
 │   │   ├── app.dart
+│   │   ├── bootstrap.dart
+│   │   ├── config/
+│   │   │   ├── app_config.dart
+│   │   │   └── platform_app_config_loader.dart
 │   │   ├── composition/
 │   │   │   └── <responsibility>/
 │   │   └── locale/
-│   ├── config/
 │   ├── routing/
 │   ├── ui/
 │   │   ├── core/
-│   │   │   ├── page/
+│   │   │   ├── screen/
 │   │   │   ├── ui/
 │   │   │   └── themes/
 │   │   ├── splash/
@@ -142,10 +142,10 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   │   └── sample_feature/
 │   │       ├── flow/
 │   │       │   └── sample_flow_store.dart
-│   │       ├── pages/
+│   │       ├── screens/
 │   │       │   └── sample/
-│   │       │       ├── sample_page.dart
-│   │       │       ├── sample_page_controller.dart
+│   │       │       ├── sample_screen.dart
+│   │       │       ├── sample_screen_controller.dart
 │   │       │       └── widgets/
 │   │       └── widgets/
 │   ├── domain/
@@ -175,10 +175,9 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 └── fnox.toml
 ```
 
-- `bootstrap`: flavor設定の読み込み、Flutter binding、SDK初期化、root `ProviderScope` の構築を担当する。
-- `app`: アプリ全体のRouter、Theme、認証前・認証後の共有Store、root provider overrideなどcomposition rootを配置する。`app/composition/<responsibility>`にはRepository実装、SDK等のstatelessな結線providerだけを責務単位で置き、featureのmutable stateや外部SDKの具象adapterは置かない。業務機能は置かない。
+- `app`: アプリ全体のRouter、Theme、認証前・認証後の共有Store、root provider overrideなどcomposition rootを配置する。`app/bootstrap.dart`はFlutter binding、SDK初期化、root `ProviderScope`の構築を担当し、`main.dart`はこれを呼ぶ薄い入口とする。`app/composition/<responsibility>`にはRepository実装、SDK等のstatelessな結線providerだけを責務単位で置き、featureのmutable stateや外部SDKの具象adapterは置かない。業務機能は置かない。
 - 独立した`usecase`層は設けない。認証前・認証後の共有actionはそれぞれを所有するApp／Login session Store、複数画面にまたがる業務actionはFlow Storeが実行する。画面固有の表示・入力状態と操作はScreen ViewModel／Storeが所有し、共有業務stateを必要とするときだけ画面向けの型付き契約を介してFlow Storeを利用する。
-- `config`: flavorから解決した環境設定とアプリ設定の型を配置する。
+- `app/config`: flavorから解決した環境設定とアプリ設定の型、およびbuild値を読み込むplatform loaderを配置する。独立したトップレベルの`config`／`bootstrap`層は設けない。
 - `routing`: route定義、redirect、ShellRoute、routeごとのscope ID発行、familyをwatchするlifecycle hostを配置する。
 - `ui`: Flutter公式の構成に合わせ、feature単位でView、ViewModel、UI Stateを近接させる。
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
@@ -206,10 +205,10 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
   - Service: API、ネイティブ SDK など外部システムとの接続
   - Storage: DB等の永続状態とtransactionの所有
 - 独立したUseCase層は置かない。Flow Storeがその業務のactionとRepository呼び出しを所有し、認証・sessionのactionは対応するApp／Login session Storeが所有する
-- 一つのPage／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
+- 一つのScreen／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
 - Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／StoreからService／Storageを直接更新しない。
 - infrastructure層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、Store、ViewModelへ公開せず、domainからinfrastructure実装または生成packageへ依存させない。
-- メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のPage／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
+- メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のScreen／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
 - Screen ViewModel／Storeは画面固有の表示・入力操作を担当し、共有業務stateのactionはFlow Storeへ委譲する。同じView／ViewModelを複数のFlow Storeから再利用できるよう、ViewModelは具体的なFlow Store型ではなく、その画面に必要な最小限の型付きscreen-facing契約へ依存する。全画面共通の万能interfaceは作らない。Screen ViewModelからbusiness Repositoryを直接read／watchしない。Flow StoreはdomainのRepository契約を利用し、読み取りsnapshot、更新中状態、再試行を所有する。
 - App／Login session Storeはそれぞれの寿命で必要な認証・session actionを所有する。Storeから利用するRepository実装の選択と結線だけをcomposition providerが担当する。Storeを置くためだけに不要な中間層や委譲classを作らない。
@@ -244,7 +243,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 ## 入力フォーム／Validation
 
 - 初期の業務画面は入力項目が少ないため、`reactive_forms`、`flutter_form_builder`等の包括的なform libraryを導入せず、Flutter標準の`Form`／`FormField`／入力WidgetとRiverpod ViewModelの型付きForm Stateを使用する。動的な項目追加、深いFormArray、複雑なcross-field依存、非同期validationが多数の画面で反復する段階になった場合に再評価する。
-- Form Stateは少なくとも各項目の型付きvalue／error code／dirty、form全体の`isDirty`／`isValid`、submission stateを保持する。`TextEditingController`、`FocusNode`、`ScrollController`等のFlutter objectはPageローカルで管理し、ViewModelへ保持させない。
+- Form Stateは少なくとも各項目の型付きvalue／error code／dirty、form全体の`isDirty`／`isValid`、submission stateを保持する。`TextEditingController`、`FocusNode`、`ScrollController`等のFlutter objectはScreenローカルで管理し、ViewModelへ保持させない。
 - client validationは利用者が入力を開始した後、入力変更のたびに実行して表示へ反映する。初期表示直後から未入力errorを一斉表示せず、編集された項目または送信操作後の項目を対象とする。
 - 必須、形式、文字数、値域、項目間整合等の即時計算可能な規則はclientで検証し、同じ制約をserverでも検証する。client validationは操作支援、server validationは最終的な正当性保証とし、clientを通過したことをserverが信頼する前提にしない。
 - 入力中にserverへ問い合わせる非同期validationは、業務上必要な重複確認等に限定し、debounce、古いrequestのcancel／結果無視、loading表示を設ける。通常のserver validationは送信時に行う。
@@ -256,14 +255,14 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `isDirty`は初期値または直近の送信成功値と現在の正規化済みvalueを比較して判定する。送信成功時は現在値を新しいbaselineとしてdirtyを解除し、単なるfocus／blurや表示formatの差だけでdirtyにしない。
 - dirtyなformから離脱する場合は確認Dialogを表示し、編集を継続するか入力途中データを破棄して遷移するかを選択させる。AppBar back、Android system back、iOS back gesture、Routerによるpopを同じ`PopScope`方針で扱い、送信成功後または明示的な破棄後はDialogを表示しない。
 - dirty離脱Dialogは利用者が開始した通常の離脱操作を対象とする。認証期限切れ、強制更新、致命的なsession破棄、OSによるprocess終了では遷移を阻害せず、既定方針どおり入力途中データを破棄する。
-- 入力途中データはPage／Business flow scopeの既存方針どおり永続化せず、破棄を選択した場合またはscope終了時に消去する。アプリ終了やOSによるprocess終了後の復元は行わない。
+- 入力途中データはScreen／Business flow scopeの既存方針どおり永続化せず、破棄を選択した場合またはscope終了時に消去する。アプリ終了やOSによるprocess終了後の復元は行わない。
 - unit testではfield単位、cross-field、dirty、submissionの状態遷移を検証し、widget testでは入力中error、二重送信抑止、最初のerrorへのscroll／focus、dirty離脱Dialogを検証する。
 
 ## 共有Widgetの扱い
 
 Widgetは最初から共通化せず、最も狭い利用範囲で所有する。配置先は次の順序で判断する。
 
-1. 1画面だけで使用する場合はPageと同じfeatureの `ui/<feature>/widgets` に置く。
+1. 1画面だけで使用する場合はScreenと同じfeatureの `ui/<feature>/widgets` に置く。
 2. 同じfeature内の複数画面で使用する場合も、そのfeature内に留める。
 3. 複数featureで使用するアプリ固有の複合Widgetは、アプリの `ui/core/ui` へ昇格する。
 4. 業務概念に依存せず、見た目・操作・アクセシビリティを標準化するWidgetは `design_system` packageへ昇格する。
@@ -313,9 +312,9 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 表示フィードバックは、`design_system` のUI primitive、アプリ共通の `ui/core`、feature固有UIの3階層に分ける。
 - `design_system` は `ConfirmDialog`、`LoadingIndicator`、`BlockingOverlay`、`showBottomSheet`、`showSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
 - アプリで使用する確認Dialogは対象platformによらずCupertino alertの視覚・操作様式へ統一し、`design_system`の`ConfirmDialog`／`showConfirmDialog`を唯一の共通入口とする。Material component catalogに置く標準Widgetの参照見本は、プロダクト用Dialogの実装方針には含めない。
-- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Page loading、エラー領域、Semantics等の画面共通動作を担う `AppPageFrame` を提供する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
-- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが型付きの `UiEffect` を一度限りの副作用として公開し、Page scopeのView／`AppPageFrame`が`ref.listen`で受け取って表示する。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
-- Loadingはcomponent、page、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。
+- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Screen loading、エラー領域、Semantics等の画面共通動作を担う `AppScreenFrame` を提供する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
+- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが型付きの `UiEffect` を一度限りの副作用として公開し、Screen scopeのView／`AppScreenFrame`が`ref.listen`で受け取って表示する。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
+- Loadingはcomponent、screen、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。
 - `MaterialApp.router`付近にApp scopeの `AppOverlayHost` を配置し、認証期限切れ、メンテナンス、強制アップデート、サービス全体停止、致命的な初期化エラー、基盤の継続不能な異常など、アプリ横断で一貫した扱いが必要な通知を表示する。
 - 通信層とRepositoryは例外を共通のエラー型へ変換して上位層へ返し、UIを直接操作しない。画面の取得／送信失敗、validation、業務エラーは原則としてfeature側で扱い、認証期限切れやサービス全体停止等だけをglobal通知へ昇格する。
 - `AppOverlayHost` は通知の一意なeffect ID、重複排除、優先度、直列表示、background中の保留、logout時のユーザー固有通知破棄を管理し、複数のDialogやOverlayを同時表示しない。
@@ -327,43 +326,43 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 
 - アプリ起動時にroot `ProviderScope`を1つ構築し、App scopeとしてアプリ終了まで維持する。
 - `ProviderContainer`を直接作るのは、unit test、Dart-only entrypoint、UIツリーから独立した処理など、状態コンテナを分離する明確な理由がある場合に限定する。
-- App、Login session、Business flow、Pageというscope名は業務上の論理的な寿命を表し、それぞれにmutable stateを保持するnested `ProviderScope`／`ProviderContainer`を必ず作ることを意味しない。
-- Login session、Business flow、Pageの状態は、安定した`sessionId`、`flowInstanceId`、`pageInstanceId`等をkeyにしたprovider familyとauto-disposeを基本とする。route subtreeのhostが必要なfamilyをwatchし、最後のlistenerが外れた時点でdisposeできる構成にする。
+- App、Login session、Business flow、Screenというscope名は業務上の論理的な寿命を表し、それぞれにmutable stateを保持するnested `ProviderScope`／`ProviderContainer`を必ず作ることを意味しない。
+- Login session、Business flow、Screenの状態は、安定した`sessionId`、`flowInstanceId`、`screenInstanceId`等をkeyにしたprovider familyとauto-disposeを基本とする。route subtreeのhostが必要なfamilyをwatchし、最後のlistenerが外れた時点でdisposeできる構成にする。
 - nested `ProviderScope`は、現在のcontext ID、flavor／stub／事前初期化済み実装の注入など、明確なsubtree差が必要な場合に限定する。mutableなViewModel／業務state一式をoverrideして寿命管理する用途には使用しない。
 - familyのkeyは型付きのimmutable valueとし、安定した`==`／`hashCode`を持たせる。業務model全体や可変collectionをkeyへ使用しない。
 - provider定義は巨大な共通ファイルへ集約せず、状態または依存を所有するfeature／packageの近くに置く。
-- mutable stateを所有できるproviderは、責務と寿命を明示したViewModelまたはPage／Business flow／Login session Storeに限定する。単なる依存注入providerとstate owner providerを命名・配置・reviewで混同しない。
+- mutable stateを所有できるproviderは、責務と寿命を明示したViewModelまたはScreen／Business flow／Login session Storeに限定する。単なる依存注入providerとstate owner providerを命名・配置・reviewで混同しない。
 - `app/composition/<responsibility>`には、環境設定、事前初期化済みSDK、Repository実装の結線など、composition rootとして必要なDependency providerだけを責務単位で置く。mutable state owner、Widget、外部SDKの具象adapterを置かず、巨大な単一providerディレクトリへ戻さない。
-- Screen state ownerは`ui/<feature>/pages/<page>`、複数画面をまたぐFlow Storeは`ui/<feature>/flow`へ配置する。認証前／認証後の共有Storeは`app/<responsibility>`へ置き、App全体のUI表現だけを`ui/core`へ置ける。Repository実装、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。所有寿命を隠す汎用`view_models`ディレクトリへstate ownerを置かない。
+- Screen state ownerは`ui/<feature>/screens/<screen>`、複数画面をまたぐFlow Storeは`ui/<feature>/flow`へ配置する。認証前／認証後の共有Storeは`app/<responsibility>`へ置き、App全体のUI表現だけを`ui/core`へ置ける。Repository実装、外部SDK等の実装選択を行うproviderは`app/composition/<responsibility>`へ置き、独立package自身がruntime instanceを所有する場合だけそのpackageへ配置する。所有寿命を隠す汎用`view_models`ディレクトリへstate ownerを置かない。
 
 ### 寿命
 
-- providerの論理的な寿命を、App scope、Login session scope、Business flow（Tree）scope、Page scopeの4段階に分ける。
+- providerの論理的な寿命を、App scope、Login session scope、Business flow（Tree）scope、Screen scopeの4段階に分ける。
 - App scopeには、環境設定、Router、認証Repository、HTTP client、DB、監視、SDK基盤など、未ログイン時を含めアプリ全体で共有する依存を置く。
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
-- Filter条件は一律にApp scopeへ集約せず、Page内だけならPage scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
+- Filter条件は一律にApp scopeへ集約せず、Screen内だけならScreen scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
 - Login session scopeはログイン成功後の`sessionId`をkeyとするLogin session Store providerとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。認証前のApp Storeとは別の所有者とし、logout／認証期限切れ時は対応familyを明示的にinvalidateして別ユーザーへ引き継がない。App Storeは維持し、未認証状態へ戻す。
 - Business flow scopeはメニューから業務へ入るたびに発行する`flowInstanceId`をkeyとし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose familyを作る。stateのない論理寿命を表すためだけのmarker providerは作らない。flow stateをhostから直接watchできない構成では、通常のflow exit navigationが確定した後に該当keyを明示的にinvalidateし、logout／認証期限切れではsession終了処理から破棄する。
-- Page scopeは各route pageの`pageInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。pageをpopして最後のlistenerが外れた時にdisposeする。
-- Business flowのTree scopeとPage scopeはNavigator上の対応するroute subtree／pageの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。stateがある場合はroute hostのwatchとkey付きprovider、またはflow exit navigationの確定後に実行する明示的なinvalidateによって関係を示す。
-- 子画面をpushしている間は親のPage scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のPage scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのPage scopeとTree scopeを破棄する。
-- `@riverpod`／code generationのauto-disposeをBusiness flow／Pageの短命な状態の既定とする。Business flow host等、必要な期間だけwatchを維持する所有者を明示し、偶発的なWidgetのwatch状態だけに業務stateの寿命を依存させない。
+- Screen scopeは各route screenの`screenInstanceId`または同一instanceを特定できる安定したkeyを使うauto-dispose familyで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。screenをpopして最後のlistenerが外れた時にdisposeする。
+- Business flowのTree scopeとScreen scopeはNavigator上の対応するroute subtree／screenの寿命に結び付けるが、Navigatorがprovider instanceを自動生成・破棄するとはみなさない。stateがある場合はroute hostのwatchとkey付きprovider、またはflow exit navigationの確定後に実行する明示的なinvalidateによって関係を示す。
+- 子画面をpushしている間は親のScreen scopeとBusiness flowのTree scopeを維持する。子画面をpopした場合は子のScreen scopeだけを破棄し、最初のMenuへ戻った場合は業務配下のすべてのScreen scopeとTree scopeを破棄する。
+- `@riverpod`／code generationのauto-disposeをBusiness flow／Screenの短命な状態の既定とする。Business flow host等、必要な期間だけwatchを維持する所有者を明示し、偶発的なWidgetのwatch状態だけに業務stateの寿命を依存させない。
 - 引数を受け取るproviderは、引数の組み合わせごとに状態が生成されるため、原則auto-disposeとする。引数には安定した `==`／`hashCode` を持つimmutableな値を使用する。
-- `@Riverpod(keepAlive: true)` はApp scope等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Page stateを安易にkeepAliveにしない。
+- `@Riverpod(keepAlive: true)` はApp scope等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Screen stateを安易にkeepAliveにしない。
 - APIレスポンスをメモリ上でstale dataとして保持する場合は、所有するViewModel／Storeのscope、再取得契機、有効期限、破棄条件を明示する。Repository内部にはcacheしない。
 - Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
-- logout／認証期限切れ時はLogin session、Business flow、Pageのroute hostをtreeから外して対応するauto-dispose familyを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route hostに直接所有されないsession Storeだけをcomposition rootから明示的にinvalidateし、tokenは認証Storage／SDKから明示的に消去する。
-- Business flowの終了時は該当`flowInstanceId`のhostと配下のPage hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態でfamilyを先にinvalidateすると同一keyのstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
+- logout／認証期限切れ時はLogin session、Business flow、Screenのroute hostをtreeから外して対応するauto-dispose familyを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route hostに直接所有されないsession Storeだけをcomposition rootから明示的にinvalidateし、tokenは認証Storage／SDKから明示的に消去する。
+- Business flowの終了時は該当`flowInstanceId`のhostと配下のScreen hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態でfamilyを先にinvalidateすると同一keyのstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
 
 ### Scopeとoverride
 
 - flavor、テスト、スタブ、Fake、事前初期化済み依存の差し替えにはroot `ProviderScope.overrides`を使用する。
-- Login session、Business flow、Pageのmutable stateはID付きfamilyで表現し、route側は対応IDの発行、受け渡し、hostでのwatch、host除去によるauto-disposeを担当する。
+- Login session、Business flow、Screenのmutable stateはID付きfamilyで表現し、route側は対応IDの発行、受け渡し、hostでのwatch、host除去によるauto-disposeを担当する。
 - Business flow hostは`flowInstanceId`付きproviderをwatchし、子routeへ遷移しても親Shellが存在する間は同じstateを維持する。具体的な業務dataは同じkeyのfamilyから参照し、root providerへ退避して延命しない。
-- Page scopeはpage内でwatchする`pageInstanceId`付きauto-dispose providerで表現する。同一screenを複数積む例外機能でもkeyによってinstanceを分離する。
+- Screen scopeはscreen内でwatchする`screenInstanceId`付きauto-dispose providerで表現する。同一screenを複数積む例外機能でもkeyによってinstanceを分離する。
 - 動的routingでは、ロードデータにBusiness flowの境界とroute groupを定義し、routing層が業務用`ShellRoute`、flow ID、hostへ変換する。具体的なprovider名、override実装、mutable stateをロードデータへ含めない。
-- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作で業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。該当flow／page familyはhostのlistener終了によってauto-disposeされることをlifecycle testで保証する。
+- 最初のMenuはBusiness flowの`ShellRoute`外に配置し、戻る操作で業務Shellがroute treeから削除されたことをTree scopeの終了条件とする。該当flow／screen familyはhostのlistener終了によってauto-disposeされることをlifecycle testで保証する。
 - entity IDや検索条件を渡す用途では引数付きproviderを使用し、値を渡すためだけのnested scopeを作らない。
 - context ID等のscoped providerを例外的に導入する場合は`dependencies`を明示し、`riverpod_lint`で不足を検出する。Dialog／Overlay／Router shellをまたぐ利用では意図したoverrideが継承されることをwidget testで確認する。
 - Business flowへの進入、子画面のpush／pop、最初のMenuへの復帰、logoutについて、対応familyが意図した時点でdispose／invalidateされ、`ref.onDispose`による通信、Stream、Timer等のcancelが実行されることをwidget testで確認する。
@@ -398,8 +397,8 @@ Native Launch Screen（flutter_native_splash）
     └── Login session scope
         └── Menu
             └── Business flow scope
-                ├── Business root page scope
-                └── Child page scope
+                ├── Business root screen scope
+                └── Child screen scope
 ```
 
 認証前と認証後は二つのstate ownerに分ける。App StoreはSplashでの環境設定、認証復元／Universal Login、必須SDK初期化と未認証状態を所有し、Login session Storeは認証成功後のsession設定取得、不変snapshot化、route契約の検証、current userとメニューを所有する。Routerは両者の状態から導出し、同じ意味のstatusを別の長寿命controllerへ複製しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗はSplashへ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。logout・認証期限切れ時はLogin session Storeと配下のFlow／Screen Storeを破棄し、App Storeは未認証状態へ戻す。進行中のsession取得結果で旧sessionを復活させない。
@@ -407,7 +406,7 @@ Native Launch Screen（flutter_native_splash）
 - `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
 - `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
 - Native Launch Screenの直後にFlutterのSplash／Bootstrap画面を表示し、環境設定、認証セッション復元、最低限必要なSDKの初期化を非同期で行う。
-- OSによるプロセス終了後は、業務Navigator stack、Navigation Intent／UiEffect、App scopeのFilter条件、Page scope、Business flowのTree scope、入力途中状態を復元しない。Flutterのstate restorationを業務画面の復元には使用せず、再起動時はSplashからbootstrapをやり直す。
+- OSによるプロセス終了後は、業務Navigator stack、Navigation Intent／UiEffect、App scopeのFilter条件、Screen scope、Business flowのTree scope、入力途中状態を復元しない。Flutterのstate restorationを業務画面の復元には使用せず、再起動時はSplashからbootstrapをやり直す。
 - Auth0 Credentials Managerに有効な認証セッションが残っている場合も、Session loadingでユーザー情報、メニュー定義、route graphを再取得し、以前の業務画面ではなく最初のMenuを表示する。
 - Native Launch ScreenとFlutter Splashの背景色、ロゴ位置を合わせ、切り替え時の白画面や視覚的なjumpを抑える。
 - `dev`、`stg`、`prod`ごとに `flutter_native_splash-<flavor>.yaml` を用意し、`dart run flutter_native_splash:create --all-flavors`で生成する。ロゴ、背景色、Android 12以降の設定を各flavorで明示する。
@@ -416,7 +415,7 @@ Native Launch Screen（flutter_native_splash）
 - Universal Login成功後はSession loadingでユーザー情報、権限、メニュー定義などを取得し、Login session scopeを構築してからMenuを表示する。
 - Splash、Login、Session loadingから次画面への遷移はreplace／redirectとして扱い、システムbackで過去の起動画面へ戻らないようにする。
 - 認証期限切れまたはlogout時はBusiness flowとLogin session scopeを破棄し、Loginへredirectする。
-- 認証期限切れ時は動的route graphを固定ルートだけの状態へ戻し、業務Navigator stack、未処理のNavigation Intent、Page scope、Business flow scope、Login session scopeを破棄してLoginへ遷移する。App scopeは維持する。
+- 認証期限切れ時は動的route graphを固定ルートだけの状態へ戻し、業務Navigator stack、未処理のNavigation Intent、Screen scope、Business flow scope、Login session scopeを破棄してLoginへ遷移する。App scopeは維持する。
 - 再ログイン後はSession loadingでメニューとroute graphを再取得し、期限切れ前の業務画面やroute parameterへ自動復帰しない。
 - Menuから業務画面へ入るroute subtreeは `ShellRoute`を基本とし、親にBusiness flow scopeを配置する。小画面へのpush中も親Shellを保持する。
 - BottomNavigationBarなど複数branchのNavigator stackを保持する要件がある場合のみ `StatefulShellRoute`を使用する。
@@ -439,18 +438,18 @@ Native Launch Screen（flutter_native_splash）
 - 画面遷移はロード・検証済みの menu／route model を起点とし、任意の文字列 path を UI 層へ散在させない。未知の route へ利用者が直接遷移する利用形態は初期要件に含めない。
 - 動的routeのlocation生成は登録済みroute nameと`GoRouter.namedLocation`の`pathParameters`／`queryParameters`へ一本化し、path templateの文字列置換や事前encodeを独自実装しない。
 - route経由で受け渡す値はpath parameterとquery parameterに限定する。必須の識別子はpath、任意の表示条件やfilterはqueryを基本とし、Router境界で型変換とvalidationを行う。
-- 親画面から子画面へ引き継ぐ具体的な業務データや入力状態は、routeの`extra`や任意のMapへ格納せず、Business flow scopeまたはPage scopeのproviderを介して共有する。route parameterには共有状態を特定するために必要な安定したIDだけを含める。
-- 子画面で選択・編集した具体的な業務データはTree／Page scopeのproviderを更新し、戻り先の画面が同じproviderを監視して反映する。Navigatorの戻り値へ業務modelや任意のMapを格納しない。
+- 親画面から子画面へ引き継ぐ具体的な業務データや入力状態は、routeの`extra`や任意のMapへ格納せず、Business flow scopeまたはScreen scopeのproviderを介して共有する。route parameterには共有状態を特定するために必要な安定したIDだけを含める。
+- 子画面で選択・編集した具体的な業務データはTree／Screen scopeのproviderを更新し、戻り先の画面が同じproviderを監視して反映する。Navigatorの戻り値へ業務modelや任意のMapを格納しない。
 - `push<T>`の戻り値を使用する場合は、確定、キャンセル、削除等の画面制御に必要な小さなsealed class／enumに限定する。戻る操作自体は通常の`pop`とし、業務データのsource of truthはscope内のproviderに維持する。
 - 画面遷移の要求はsealed class等で表現した型付きのNavigation Intentとし、route ID、型付きpath parameter、型付きquery parameterを保持する。任意の文字列pathや`Map<String, dynamic>`をViewModelから直接渡さない。
 - ViewModelはNavigation Intentを一度限りのUI副作用として公開し、View側の`ref.listen`が動的route graph上のpathへ解決して`GoRouter`を実行する。ViewModelへ`BuildContext`、`GoRouter`、Navigator keyを渡さない。
 - `build`中に画面遷移を実行せず、各Navigation Intentに一意なeffect IDを持たせるなど、rebuildやlistener再登録によって同じ遷移を複数回実行しない仕組みを設ける。
 - 同一Navigator stackへ同じscreen IDを複数積む構成は原則として採用しない。現在のstack上に存在するscreenへの重複pushを検出し、同一intentの無視、既存画面への復帰、設定エラーのいずれかとしてrouteの用途に応じて処理する。
-- 同一screenを異なる対象について複数積む必要が生じた機能だけを例外とし、page instance ID、Page key、provider family／scopeの分離、back時の破棄を個別に設計する。初期構成では汎用的な複数instance対応を前提にしない。
+- 同一screenを異なる対象について複数積む必要が生じた機能だけを例外とし、screen instance ID、Screen key、provider family／scopeの分離、back時の破棄を個別に設計する。初期構成では汎用的な複数instance対応を前提にしない。
 - Back操作は原則としてNavigator stackをpopし、固定のMenu routeへ直接遷移せず遷移元の画面へ戻る。Androidのsystem back、iOSのback gesture、AppBarの戻る操作で同じstackと離脱規則を使用する。
 - Business flowのrootから戻った結果として最初のMenuが再表示された場合に、業務用ShellRouteとTree scopeを破棄する。「Menuへ戻る」専用操作は基本フローに含めず、必要な業務だけ例外として明示する。
 - 離脱確認、処理中のBack抑止、カメラ／音声等の停止は各画面またはBusiness flowの要件として定義し、動的route設定から任意の処理を実行させない。
-- 動的route graphは通常のPageと必要なfullscreen dialogを対象とする。一般的なDialog／BottomSheet／Snackbar／Loadingはrouteとして動的定義せず、design systemと各画面の`AppPageFrame`／`UiEffect`で管理する。
+- 動的route graphは通常のScreenと必要なfullscreen dialogを対象とする。一般的なDialog／BottomSheet／Snackbar／Loadingはrouteとして動的定義せず、design systemと各画面の`AppScreenFrame`／`UiEffect`で管理する。
 - 初期実装のクライアント側制御は、ロードデータに基づくメニューおよび route の表示・非表示までとし、詳細なクライアント認可モデルは設けない。
 - メニュー／routeの非表示はUX上の制御でありsecurity boundaryとはしない。APIの認証・認可はバックエンドで常に検証し、非表示routeへ到達できないことだけを権限保証として扱わない。
 - Deep Link／Universal Link／App Link から業務ルートへ直接遷移する機能は初期検討対象外とする。
@@ -521,7 +520,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## ローカルデータ管理
 
-- 業務画面の入力途中データは原則としてメモリ上のPage／Business flow scopeにだけ保持し、画面またはflow終了時に破棄する。明示的な一時保存要件が追加された機能だけを例外とする。
+- 業務画面の入力途中データは原則としてメモリ上のScreen／Business flow scopeにだけ保持し、画面またはflow終了時に破棄する。明示的な一時保存要件が追加された機能だけを例外とする。
 - 画像認識結果は検出時点で業務処理へ渡し、結果そのものやraw image／camera frameは永続化しない。
 - APIから取得した読み取りデータは、必要な最小scopeのViewModel／Storeだけに保持し、Repositoryへcacheせず、端末へ永続化しない。
 - アプリ終了後の復元やオフライン表示が必要になった場合は、保存対象、TTL、容量、ユーザー分離、更新検知、整合性、削除条件、migrationを要件として定義してからStorageを導入する。

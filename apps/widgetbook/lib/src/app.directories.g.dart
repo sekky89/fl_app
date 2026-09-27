@@ -12,8 +12,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
-import 'package:widgetbook_catalog/src/screens/tabbed_list_search_page_use_cases.dart'
-    as _widgetbook_catalog_src_screens_tabbed_list_search_page_use_cases;
+import 'package:widgetbook_catalog/src/screens/tabbed_list_search_screen_use_cases.dart'
+    as _widgetbook_catalog_src_screens_tabbed_list_search_screen_use_cases;
 
 final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookCategory(
@@ -23,12 +23,12 @@ final directories = <_widgetbook.WidgetbookNode>[
         name: 'List, Tabs and Search',
         children: [
           _widgetbook.WidgetbookComponent(
-            name: 'TabbedListSearchPage',
+            name: 'TabbedListSearchScreen',
             useCases: [
               _widgetbook.WidgetbookUseCase(
                 name: 'Default',
                 builder:
-                    _widgetbook_catalog_src_screens_tabbed_list_search_page_use_cases
+                    _widgetbook_catalog_src_screens_tabbed_list_search_screen_use_cases
                         .tabbedListSearchScreenDefaultUseCase,
               ),
             ],

@@ -7,20 +7,11 @@ import { parse as parseYaml } from "yaml";
 
 export const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 export const DESIGN_SYSTEM = "packages/design_system";
-export const ALLOWED_LIB_DIRECTORIES = new Set([
-  "app",
-  "bootstrap",
-  "config",
-  "infrastructure",
-  "domain",
-  "l10n",
-  "routing",
-  "ui",
-]);
+export const ALLOWED_LIB_DIRECTORIES = new Set(["app", "infrastructure", "domain", "l10n", "routing", "ui"]);
 export const REQUIRED_FILES = new Set([
   "app/app.dart",
-  "bootstrap/platform_app_config_loader.dart",
-  "bootstrap/bootstrap.dart",
+  "app/config/platform_app_config_loader.dart",
+  "app/bootstrap.dart",
   "ui/core/automation/semantic_ids.dart",
 ]);
 export const REQUIRED_DIRECTORIES = new Set(["ui/core/ui", "ui/login", "ui/menu", "ui/splash"]);
@@ -36,13 +27,11 @@ const APP_FORBIDDEN_PACKAGE_IMPORTS = new Set(["widgetbook", "widgetbook_annotat
 const APP_FORBIDDEN_PACKAGE_DIRECTIVES = new Set(["design_system/widgetbook_catalog.dart"]);
 const APP_STATE_OWNER_DIRECTORIES = new Set(["filter", "locale", "session", "startup"]);
 export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string>>([
-  ["app", new Set(["config", "infrastructure", "domain", "l10n", "routing", "ui"])],
-  ["bootstrap", new Set(["app", "config", "infrastructure", "domain", "ui"])],
-  ["config", new Set()],
+  ["app", new Set(["infrastructure", "domain", "l10n", "routing", "ui"])],
   ["infrastructure", new Set(["domain"])],
   ["domain", new Set()],
   ["l10n", new Set()],
-  ["main.dart", new Set(["bootstrap"])],
+  ["main.dart", new Set(["app"])],
   ["routing", new Set(["app", "domain", "l10n", "ui"])],
   ["ui", new Set(["app", "domain", "l10n", "routing"])],
 ]);
@@ -491,12 +480,12 @@ export const validateStateOwnerPlacement = (appLib = join(REPOSITORY_ROOT, "lib"
     if (ownerClasses.length === 0) return [];
 
     const isCoreOwner = parts[1] === "core";
-    const isPageOwner = parts.includes("pages");
+    const isScreenOwner = parts.includes("screens");
     const isFlowOwner = parts.includes("flow");
     return [
-      ...(parts.includes("view_models") || (!isCoreOwner && !isPageOwner && !isFlowOwner)
+      ...(parts.includes("view_models") || (!isCoreOwner && !isScreenOwner && !isFlowOwner)
         ? [
-            `${relativePath}: UI state owner ${ownerClasses.join(", ")} must be placed under pages/<page>, flow, or ui/core`,
+            `${relativePath}: UI state owner ${ownerClasses.join(", ")} must be placed under screens/<screen>, flow, or ui/core`,
           ]
         : []),
       ...(isFlowOwner && !/\bbuild\s*\(\s*FlowInstanceId\b/.test(content)

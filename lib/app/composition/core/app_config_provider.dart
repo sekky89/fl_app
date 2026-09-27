@@ -1,5 +1,5 @@
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/config/app_config.dart';
+import 'package:fl_app/app/config/app_config.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_config_provider.g.dart';

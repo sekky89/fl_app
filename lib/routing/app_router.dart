@@ -6,7 +6,6 @@ import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
 import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -105,23 +104,6 @@ class _BusinessFlowHost extends ConsumerStatefulWidget {
 }
 
 class _BusinessFlowHostState extends ConsumerState<_BusinessFlowHost> {
-  late final WorkflowScopeLifecycleObserver _lifecycleObserver;
-
-  @override
-  void initState() {
-    super.initState();
-    _lifecycleObserver = ref.read(workflowScopeLifecycleObserverProvider);
-  }
-
-  @override
-  void dispose() {
-    final flowInstanceId = widget.flowInstanceId;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _lifecycleObserver.didDispose(FlowScopeDisposed(flowInstanceId));
-    });
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return buildRegisteredBusinessFlowHost(flowInstanceId: widget.flowInstanceId, child: widget.child);

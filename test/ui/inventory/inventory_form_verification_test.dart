@@ -13,7 +13,7 @@ import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
-import 'package:fl_app/ui/inventory/pages/counting/inventory_counting_page.dart';
+import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +40,7 @@ void main() {
     await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
-    final screen = tester.widget<InventoryCountingPage>(find.byType(InventoryCountingPage));
+    final screen = tester.widget<InventoryCountingScreen>(find.byType(InventoryCountingScreen));
     final provider = inventoryFlowStoreProvider(screen.flowInstanceId);
     final firstField = find.byType(TextFormField).first;
     expect(find.byType(Form), findsOneWidget);
@@ -174,7 +174,7 @@ void main() {
     await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
     await tester.pumpAndSettle();
 
-    final flowId = tester.widget<InventoryCountingPage>(find.byType(InventoryCountingPage)).flowInstanceId;
+    final flowId = tester.widget<InventoryCountingScreen>(find.byType(InventoryCountingScreen)).flowInstanceId;
     final inventory = container.read(inventoryFlowStoreProvider(flowId).notifier);
     for (final line in container.read(inventoryFlowStoreProvider(flowId)).lines) {
       inventory.setCountedQuantity(line.product.id, 1);

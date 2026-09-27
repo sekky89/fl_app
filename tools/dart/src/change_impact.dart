@@ -6,7 +6,7 @@ const _generatedSuffixes = <String>['.g.dart', '.freezed.dart', '.mocks.dart', '
 const _centralPaths = <String>{
   'analysis_options.yaml',
   'config/flavors.json',
-  'lib/bootstrap/bootstrap.dart',
+  'lib/app/bootstrap.dart',
   'lib/routing/app_router.dart',
   'mise.toml',
   'packages/design_system/lib/src/foundations/app_tokens.dart',
@@ -316,7 +316,6 @@ List<String> _recommendedTasks({
   if (changed.any(
     (path) =>
         path.startsWith('lib/app/') ||
-        path.startsWith('lib/bootstrap/') ||
         path.startsWith('lib/infrastructure/') ||
         path.startsWith('lib/domain/') ||
         path.startsWith('lib/routing/') ||

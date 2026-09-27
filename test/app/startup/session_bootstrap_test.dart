@@ -4,7 +4,7 @@ import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
-import 'package:fl_app/config/app_config.dart';
+import 'package:fl_app/app/config/app_config.dart';
 import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

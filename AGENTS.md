@@ -28,8 +28,8 @@
 
 ## Decisions that require semantic review
 
-- Keep state in the narrowest lifetime that satisfies the requirement: Page, Business flow, Login session, then App. State that survives navigation does not automatically belong in App scope.
-- Tie Page and Business flow state to typed instance IDs, auto-dispose families, route hosts, and explicit teardown. Verify child pop, flow exit, logout, and authentication expiry separately.
+- Keep state in the narrowest lifetime that satisfies the requirement: Screen, Business flow, Login session, then App. State that survives navigation does not automatically belong in App scope.
+- Tie Screen and Business flow state to typed instance IDs, auto-dispose families, route hosts, and explicit teardown. Verify child pop, flow exit, logout, and authentication expiry separately.
 - Keep mutable business state in the narrowest App, Login session, Flow, or Screen Store/ViewModel; repositories remain stateless data-access boundaries. Use StatefulWidget only for Widget-owned lifecycle resources such as controllers, focus, animation, scrolling, or platform lifecycle integration.
 - Do not add an application UseCase layer. Keep pre-auth bootstrap/auth actions in an App Store and post-auth session actions in a separate Login session Store; invalidate the latter on logout while the former returns to unauthenticated state. Put shared multi-screen business actions in the Flow Store. Screen ViewModels use only their minimal typed screen-facing contract supplied by the flow, so the same View/ViewModel can work with different Flow Stores; they do not read business repositories directly. State-owner dependencies point from shorter to longer lifetimes, never from broader owners to narrower ones. Keep Repository -> Service as the external-I/O boundary.
 - Place a Widget at the narrowest ownership boundary. Promote it only when responsibility and reasons to change are shared, not merely because two screens look similar.
@@ -54,7 +54,7 @@
 - Reviews must lead with actionable findings ordered by severity and cite file and line evidence. Do not report analyzer-formatting findings as manual review findings.
 - Do not treat PoC status or an explicitly deferred integration as permission to violate a dependency, ownership, directory, or lifecycle contract that applies to code already present. Keep fixtures behind the same boundary intended for production adapters.
 - When the user asks whether the repository or implementation conforms to `docs/concept.md`, audit the requested repository scope rather than only the current diff. State separately what is conformant, structurally non-conformant, intentionally deferred, and unverified.
-- Run `mise run architecture:validate` after moving application code, adding a provider or package, or changing an import across `app`, `bootstrap`, `infrastructure`, `domain`, `routing`, or `ui` boundaries.
+- Run `mise run architecture:validate` after moving application code, adding a provider or package, or changing an import across `app`, `infrastructure`, `domain`, `routing`, or `ui` boundaries.
 - Declare every production Riverpod provider with `@riverpod`/`@Riverpod`; do not handwrite `Provider`, `NotifierProvider`, or related constructors. Generate ViewModel providers and Freezed ViewModel State, use go_router_builder for fixed routes, and run `mise run generate:dart:check` after changing these sources.
 
 ## Completion

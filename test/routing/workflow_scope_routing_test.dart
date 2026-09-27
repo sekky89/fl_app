@@ -3,9 +3,11 @@ import 'package:fl_app/app/composition/inventory/inventory_repository_providers.
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
-import 'package:fl_app/routing/scopes/workflow_scope_lifecycle.dart';
+import 'package:fl_app/routing/scopes/workflow_scope_ids.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,14 +15,12 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/business_app_test_harness.dart';
 
 void main() {
-  testWidgets('route pop disposes page scope before flow scope', (tester) async {
-    final lifecycle = _RecordingLifecycleObserver();
+  testWidgets('route pop disposes screen scope before flow scope', (tester) async {
     await pumpBusinessApp(
       tester,
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-        workflowScopeLifecycleObserverProvider.overrideWithValue(lifecycle),
       ],
     );
 
@@ -32,7 +32,13 @@ void main() {
 
     await openFirstInventoryItem(tester);
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
-    expect(lifecycle.disposals, isEmpty);
+    final flowInstanceId = tester.widget<InventoryCountingScreen>(find.byType(InventoryCountingScreen)).flowInstanceId;
+    final shelfScreenId = ScreenInstanceId(flowInstanceId: flowInstanceId, value: 'shelf-list');
+    final countingScreenId = ScreenInstanceId(flowInstanceId: flowInstanceId, value: 'count-shelf-a-01');
+    final container = ProviderScope.containerOf(tester.element(find.byType(App)));
+    expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isTrue);
+    expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isTrue);
+    expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isTrue);
 
     await tester.enterText(find.byType(TextFormField).first, '1');
     await tester.pump();
@@ -44,45 +50,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
 
-    final pageDisposalsAfterCountPop = lifecycle.disposals.whereType<PageScopeDisposed>().toList();
-    expect(pageDisposalsAfterCountPop, hasLength(1));
-    expect(pageDisposalsAfterCountPop.single.pageInstanceId.value, 'count-shelf-a-01');
-    expect(lifecycle.disposals.whereType<FlowScopeDisposed>(), isEmpty);
-
-    final flowInstanceId = pageDisposalsAfterCountPop.single.pageInstanceId.flowInstanceId;
-    final container = ProviderScope.containerOf(tester.element(find.byType(App)));
+    await container.pump();
+    expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isFalse);
+    expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isTrue);
     expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isTrue);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.menu.value), findsOneWidget);
     await container.pump();
+    expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isFalse);
     expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isFalse);
-
-    expect(
-      lifecycle.disposals.whereType<PageScopeDisposed>().map((event) => event.pageInstanceId.value),
-      containsAll(<String>['count-shelf-a-01', 'shelf-list']),
-    );
-    expect(lifecycle.disposals.whereType<FlowScopeDisposed>().map((event) => event.flowInstanceId), [flowInstanceId]);
   });
 
   for (final teardown in _ForcedSessionTeardown.values) {
-    testWidgets('${teardown.name} bypasses a dirty page dialog and disposes page and flow scopes', (tester) async {
-      final lifecycle = _RecordingLifecycleObserver();
+    testWidgets('${teardown.name} bypasses a dirty screen dialog and disposes screen and flow scopes', (tester) async {
       await pumpBusinessApp(
         tester,
         overrides: [
           splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-          workflowScopeLifecycleObserverProvider.overrideWithValue(lifecycle),
         ],
       );
       await loginBusinessApp(tester);
       await openFirstWorkflow(tester);
       await openFirstInventoryItem(tester);
+      final flowInstanceId = tester.widget<InventoryCountingScreen>(find.byType(InventoryCountingScreen)).flowInstanceId;
+      final shelfScreenId = ScreenInstanceId(flowInstanceId: flowInstanceId, value: 'shelf-list');
+      final countingScreenId = ScreenInstanceId(flowInstanceId: flowInstanceId, value: 'count-shelf-a-01');
       await tester.enterText(find.byType(TextFormField).first, '1');
       await tester.pump();
 
       final container = ProviderScope.containerOf(tester.element(find.byType(App)));
+      expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isTrue);
+      expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isTrue);
+      expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isTrue);
       final controller = container.read(bootstrapStoreProvider.notifier);
       switch (teardown) {
         case _ForcedSessionTeardown.logout:
@@ -94,23 +95,12 @@ void main() {
 
       expect(find.bySemanticsIdentifier('screen.login'), findsOneWidget);
       expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsNothing);
-      expect(lifecycle.disposals.whereType<PageScopeDisposed>(), isNotEmpty);
-      final flowDisposals = lifecycle.disposals.whereType<FlowScopeDisposed>().toList();
-      expect(flowDisposals, hasLength(1));
-      final flowInstanceId = flowDisposals.single.flowInstanceId;
       await container.pump();
+      expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isFalse);
+      expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isFalse);
       expect(container.exists(inventoryFlowStoreProvider(flowInstanceId)), isFalse);
     });
   }
 }
 
 enum _ForcedSessionTeardown { logout, authenticationExpiry }
-
-final class _RecordingLifecycleObserver implements WorkflowScopeLifecycleObserver {
-  final disposals = <WorkflowScopeDisposal>[];
-
-  @override
-  void didDispose(WorkflowScopeDisposal disposal) {
-    disposals.add(disposal);
-  }
-}

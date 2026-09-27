@@ -99,12 +99,12 @@ test("structure validator accepts the contract and reports missing or unowned pa
 
     mkdirSync(join(appLib, "application"));
     mkdirSync(join(appLib, "providers"));
-    rmSync(join(appLib, "bootstrap/bootstrap.dart"));
+    rmSync(join(appLib, "app/bootstrap.dart"));
     expect(validateStructure(appLib)).toEqual(
       expect.arrayContaining([
         "lib/application: top-level directory is not part of the agreed structure",
         "lib/providers: top-level directory is not part of the agreed structure",
-        "lib/bootstrap/bootstrap.dart: required architecture file is missing",
+        "lib/app/bootstrap.dart: required architecture file is missing",
       ]),
     );
   }));
@@ -166,8 +166,6 @@ test("application imports follow the declared layer dependency graph", () =>
   withRoot((root) => {
     const sourcePaths = new Map([
       ["app", "app/composition/graph_probe.dart"],
-      ["bootstrap", "bootstrap/graph_probe.dart"],
-      ["config", "config/graph_probe.dart"],
       ["infrastructure", "infrastructure/graph_probe.dart"],
       ["domain", "domain/graph_probe.dart"],
       ["l10n", "l10n/graph_probe.dart"],
@@ -379,26 +377,26 @@ test("automation identifiers must come from the typed catalog", () =>
     expect(validateSemanticIds(appLib)).toEqual([]);
   }));
 
-test("UI state owners expose Page or Business flow lifetime in their path", () =>
+test("UI state owners expose Screen or Business flow lifetime in their path", () =>
   withRoot((root) => {
     const annotation = "@riverpod\n";
     const owner = "final class InventoryViewModel extends _$InventoryViewModel {";
     const close = "}\n";
-    const pageSource = `${annotation}${owner}\n  Object build() => Object();\n${close}`;
+    const screenSource = `${annotation}${owner}\n  Object build() => Object();\n${close}`;
     const flowSource = `${annotation}${owner}\n  Object build(FlowInstanceId flowInstanceId) => Object();\n${close}`;
     const invalidFlowSource = `${annotation}${owner}\n  Object build(String flowId) => Object();\n${close}`;
     const appLib = createAppStructure(root);
 
-    write(appLib, "ui/inventory/pages/counting/inventory_page_controller.dart", pageSource);
+    write(appLib, "ui/inventory/screens/counting/inventory_screen_controller.dart", screenSource);
     write(appLib, "ui/inventory/flow/inventory_flow_view_model.dart", flowSource);
     expect(validateStateOwnerPlacement(appLib)).toEqual([]);
 
-    write(appLib, "ui/inventory/view_models/legacy_view_model.dart", pageSource);
+    write(appLib, "ui/inventory/view_models/legacy_view_model.dart", screenSource);
     write(appLib, "ui/inventory/flow/invalid_flow_view_model.dart", invalidFlowSource);
     expect(validateStateOwnerPlacement(appLib)).toEqual(
       expect.arrayContaining([
         expect.stringContaining("must use FlowInstanceId"),
-        expect.stringContaining("must be placed under pages/<page>, flow, or ui/core"),
+        expect.stringContaining("must be placed under screens/<screen>, flow, or ui/core"),
       ]),
     );
   }));

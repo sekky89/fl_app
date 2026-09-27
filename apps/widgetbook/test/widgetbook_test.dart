@@ -12,7 +12,7 @@ void main() {
       _useCaseAt(appScreenCatalogDirectories, const [
         'App Screens',
         'List, Tabs and Search',
-        'TabbedListSearchPage',
+        'TabbedListSearchScreen',
         'Default',
       ]),
       isA<WidgetbookUseCase>(),
@@ -41,7 +41,7 @@ void main() {
     final useCase = _useCaseAt(appScreenCatalogDirectories, const [
       'App Screens',
       'List, Tabs and Search',
-      'TabbedListSearchPage',
+      'TabbedListSearchScreen',
       'Default',
     ]);
 
