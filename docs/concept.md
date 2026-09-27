@@ -456,6 +456,8 @@ Native Launch Screen（flutter_native_splash）
 
 ## データモデルとコード生成
 
+- アプリおよびmock APIが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、UUIDの形式だけを理由に外部IDをv7へ限定しない。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
+
 - `freezed` と `freezed_annotation` を利用する。
 - JSON シリアライズには `json_serializable` を利用する。
 - ルーティングには `go_router` を利用する。`go_router_builder` による型安全な生成は Splash、Login、Session loading、Menu、エラー画面などの固定ルートに使用し、業務ルートはロードデータから実行時に構築する。

@@ -133,7 +133,10 @@ func (s *Server) ExecuteWorkflowAction(ctx context.Context, request api.ExecuteW
 	if response := actionError(c.errorKind, firstTargetItemID(request.Body.Targets)); response != nil {
 		return response, nil
 	}
-	record, idempotencyConflict := s.operationFor(request, c.async)
+	record, idempotencyConflict, err := s.operationFor(request, c.async)
+	if err != nil {
+		return nil, err
+	}
 	if idempotencyConflict {
 		return conflictResponse("idempotency.conflict", false), nil
 	}
@@ -177,21 +180,24 @@ func (s *Server) GetOperation(ctx context.Context, request api.GetOperationReque
 	return api.GetOperation200JSONResponse(status), nil
 }
 
-func (s *Server) operationFor(request api.ExecuteWorkflowActionRequestObject, asynchronous bool) (operationRecord, bool) {
+func (s *Server) operationFor(request api.ExecuteWorkflowActionRequestObject, asynchronous bool) (operationRecord, bool, error) {
 	key := request.Params.IdempotencyKey
 	fingerprint := actionRequestFingerprint(request)
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if operationID, ok := s.operationsByKey[key]; ok {
 		record := s.operations[operationID]
-		return record, record.requestFingerprint != fingerprint
+		return record, record.requestFingerprint != fingerprint, nil
 	}
 
 	targetIDs := make([]string, len(request.Body.Targets))
 	for index, target := range request.Body.Targets {
 		targetIDs[index] = target.ItemId
 	}
-	operationID := uuid.NewSHA1(uuid.NameSpaceURL, []byte("fieldflow.mock.operation/"+key.String()))
+	operationID, err := uuid.NewV7()
+	if err != nil {
+		return operationRecord{}, false, fmt.Errorf("generate operation ID: %w", err)
+	}
 	record := operationRecord{
 		operationID:        operationID,
 		clientOperationID:  request.Body.ClientOperationId,
@@ -201,7 +207,7 @@ func (s *Server) operationFor(request api.ExecuteWorkflowActionRequestObject, as
 	}
 	s.operations[operationID] = record
 	s.operationsByKey[key] = operationID
-	return record, false
+	return record, false, nil
 }
 
 func actionRequestFingerprint(request api.ExecuteWorkflowActionRequestObject) string {

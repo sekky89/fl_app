@@ -56,7 +56,7 @@ final class InventoryOperationIdFactoryProvider
 }
 
 String _$inventoryOperationIdFactoryHash() =>
-    r'bd35b32dc9cbcfa6a19ba39531518fc8ae77fcd3';
+    r'1d2dba5af2bc4a965e905e117dfedd691b90ed0f';
 
 @ProviderFor(InventoryFlowStore)
 final inventoryFlowStoreProvider = InventoryFlowStoreProvider._();

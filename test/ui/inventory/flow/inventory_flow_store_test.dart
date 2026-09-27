@@ -259,6 +259,44 @@ void main() {
     });
   }
 
+  test('generated UUID v7 identifies one update across retry and changes for the next update', () async {
+    final gateway = _FailOnceInventorySubmissionGateway(InventorySubmissionFailureKind.timeout);
+    final container = _container(FakeInventoryRepository(delay: Duration.zero), gateway: gateway);
+    addTearDown(container.dispose);
+    final provider = inventoryFlowStoreProvider;
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+    final store = container.read(provider.notifier);
+
+    Future<void> prepareUpdate() async {
+      await store.loadShelves();
+      await store.selectShelf('shelf-a-01');
+      for (final line in container.read(provider).lines) {
+        store.setCountedQuantity(line.product.id, 1);
+      }
+      expect(store.beginReview(), InventoryActionResult.accepted);
+    }
+
+    await prepareUpdate();
+    await store.submit();
+    expect(container.read(provider).phase, InventoryPhase.submitFailure);
+    final first = gateway.commands.single;
+    final uuidV7 = RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+    expect(first.request.operationId, matches(uuidV7));
+    expect(first.idempotencyKey, first.request.operationId);
+
+    await store.submit();
+    expect(gateway.commands.last, same(first));
+    expect(container.read(provider).phase, InventoryPhase.completed);
+
+    await prepareUpdate();
+    await store.submit();
+    final next = gateway.commands.last;
+    expect(next.request.operationId, matches(uuidV7));
+    expect(next.request.operationId, isNot(first.request.operationId));
+    expect(next.idempotencyKey, next.request.operationId);
+  });
+
   test('creates a new submission command after editing a failed submission', () async {
     final gateway = _FailOnceInventorySubmissionGateway(InventorySubmissionFailureKind.unknown);
     var generatedOperationIds = 0;
@@ -329,7 +367,7 @@ ProviderContainer _container(
 }) => ProviderContainer(
   overrides: [
     inventoryRepositoryProvider.overrideWithValue(repository),
-    inventoryOperationIdFactoryProvider.overrideWithValue(operationIdFactory ?? () => 'operation-default'),
+    if (operationIdFactory != null) inventoryOperationIdFactoryProvider.overrideWithValue(operationIdFactory),
     if (clock != null) appClockProvider.overrideWithValue(clock),
     inventorySubmissionContextProvider.overrideWithValue(
       const InventorySubmissionContext(

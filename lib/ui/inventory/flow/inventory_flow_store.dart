@@ -76,7 +76,7 @@ typedef InventoryOperationIdFactory = String Function();
 
 @Riverpod(keepAlive: true)
 InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
-    () => const Uuid().v4();
+    () => const Uuid().v7();
 
 @riverpod
 final class InventoryFlowStore extends _$InventoryFlowStore {

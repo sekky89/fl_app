@@ -80,6 +80,9 @@ func TestAsyncActionAndOperationState(t *testing.T) {
 	}
 	var acceptedBody api.ActionAccepted
 	decodeJSON(t, accepted.Body, &acceptedBody)
+	if acceptedBody.OperationId.Version() != 7 {
+		t.Fatalf("generated operation ID = %s, want UUID v7", acceptedBody.OperationId)
+	}
 	if acceptedBody.ClientOperationId.String() != "10000000-0000-4000-8000-000000000001" {
 		t.Fatalf("client operation ID = %q", acceptedBody.ClientOperationId)
 	}
