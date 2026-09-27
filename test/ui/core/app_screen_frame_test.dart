@@ -26,10 +26,10 @@ void main() {
     expect(tester.getSemantics(find.byType(ElevatedButton)).getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
   });
 
-  testWidgets('renders typed loading, ready, and failure states under one screen contract', (tester) async {
-    AppScreenBodyState bodyState = const AppScreenLoading(
-      semanticId: FeedbackSemanticIds.loading,
-      semanticsLabel: 'Loading records',
+  testWidgets('keeps ready content mounted beneath loading and renders failure state', (tester) async {
+    AppScreenBodyState bodyState = const AppScreenReady(
+      Text('Ready content'),
+      loading: AppScreenLoading(semanticId: FeedbackSemanticIds.loading, semanticsLabel: 'Loading records'),
     );
     late StateSetter setState;
     var retries = 0;
@@ -57,10 +57,13 @@ void main() {
     );
     expect(find.text('Bottom action'), findsOneWidget);
     expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsOneWidget);
+    expect(find.text('Ready content'), findsOneWidget);
+    final contentElement = tester.element(find.text('Ready content'));
+    expect(find.byWidgetPredicate((widget) => widget is AbsorbPointer && widget.absorbing), findsWidgets);
 
     setState(() => bodyState = const AppScreenReady(Text('Ready content')));
     await tester.pump();
-    expect(find.text('Ready content'), findsOneWidget);
+    expect(tester.element(find.text('Ready content')), same(contentElement));
     expect(find.bySemanticsIdentifier(FeedbackSemanticIds.loading.value), findsNothing);
 
     setState(

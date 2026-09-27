@@ -7,12 +7,15 @@ sealed class AppScreenBodyState {
 }
 
 final class AppScreenReady extends AppScreenBodyState {
-  const AppScreenReady(this.child);
+  const AppScreenReady(this.child, {this.loading});
 
   final Widget child;
+
+  /// Keeps [child] mounted while a screen-wide operation is in progress.
+  final AppScreenLoading? loading;
 }
 
-final class AppScreenLoading extends AppScreenBodyState {
+final class AppScreenLoading {
   const AppScreenLoading({required this.semanticId, this.semanticsLabel});
 
   final String? semanticsLabel;
@@ -60,48 +63,62 @@ class AppScreenFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: title, leading: leading, actions: actions),
-      floatingActionButton: floatingActionButton,
-      bottomNavigationBar: bottomNavigationBar,
-      body: Semantics(
-        identifier: semanticId.value,
-        container: true,
-        value: semanticsValue,
-        child: SafeArea(
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            excludeFromSemantics: true,
-            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-            child: switch (state) {
-              AppScreenReady(:final child) => child,
-              AppScreenLoading(:final semanticsLabel, semanticId: final loadingSemanticId) => Center(
-                child: ds.LoadingIndicator(semanticId: loadingSemanticId, semanticsLabel: semanticsLabel),
-              ),
-              AppScreenFailure(
-                :final title,
-                :final message,
-                :final retryLabel,
-                :final onRetry,
-                semanticId: final failureSemanticId,
-              ) =>
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(ds.AppSpacing.medium),
-                    child: ds.StateCard(
-                      semanticId: failureSemanticId,
-                      variant: ds.StateCardVariant.error,
-                      title: title,
-                      message: message,
-                      actionLabel: retryLabel,
-                      actionSemanticId: FeedbackSemanticIds.errorRetry,
-                      onAction: onRetry,
-                    ),
-                  ),
+    final overlay = switch (state) {
+      AppScreenReady(:final loading) => loading,
+      _ => null,
+    };
+    return Semantics(
+      identifier: semanticId.value,
+      container: true,
+      value: semanticsValue,
+      child: Stack(
+        children: [
+          AbsorbPointer(
+            absorbing: overlay != null,
+            child: Scaffold(
+              appBar: AppBar(title: title, leading: leading, actions: actions),
+              floatingActionButton: floatingActionButton,
+              bottomNavigationBar: bottomNavigationBar,
+              body: SafeArea(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  excludeFromSemantics: true,
+                  onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+                  child: switch (state) {
+                    AppScreenReady(:final child) => child,
+                    AppScreenFailure(
+                      :final title,
+                      :final message,
+                      :final retryLabel,
+                      :final onRetry,
+                      semanticId: final failureSemanticId,
+                    ) =>
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(ds.AppSpacing.medium),
+                          child: ds.StateCard(
+                            semanticId: failureSemanticId,
+                            variant: ds.StateCardVariant.error,
+                            title: title,
+                            message: message,
+                            actionLabel: retryLabel,
+                            actionSemanticId: FeedbackSemanticIds.errorRetry,
+                            onAction: onRetry,
+                          ),
+                        ),
+                      ),
+                  },
                 ),
-            },
+              ),
+            ),
           ),
-        ),
+          if (overlay != null) ...[
+            const Positioned.fill(child: ModalBarrier(dismissible: false, color: Colors.black26)),
+            Center(
+              child: ds.LoadingIndicator(semanticId: overlay.semanticId, semanticsLabel: overlay.semanticsLabel),
+            ),
+          ],
+        ],
       ),
     );
   }

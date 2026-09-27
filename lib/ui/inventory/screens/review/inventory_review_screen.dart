@@ -83,10 +83,6 @@ class InventoryReviewScreen extends ConsumerWidget {
             _ => l10n.inventoryReviewDescription,
           },
           state: switch (state.phase) {
-            InventoryPhase.submitting => AppScreenLoading(
-              semanticId: InventorySemanticIds.submitLoading,
-              semanticsLabel: l10n.inventorySubmitting,
-            ),
             InventoryPhase.completed => AppScreenReady(
               Center(
                 child: Padding(
@@ -148,6 +144,12 @@ class InventoryReviewScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              loading: state.phase == InventoryPhase.submitting
+                  ? AppScreenLoading(
+                      semanticId: InventorySemanticIds.submitLoading,
+                      semanticsLabel: l10n.inventorySubmitting,
+                    )
+                  : null,
             ),
           },
         ),

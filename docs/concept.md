@@ -310,10 +310,10 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 ### Dialog／BottomSheet／Loadingの階層
 
 - 表示フィードバックは、`design_system` のUI primitive、アプリ共通の `ui/core`、feature固有UIの3階層に分ける。
-- `design_system` は `ConfirmDialog`、`LoadingIndicator`、`BlockingOverlay`、`showBottomSheet`、`showSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
-- アプリで使用する確認Dialogは対象platformによらずCupertino alertの視覚・操作様式へ統一し、`design_system`の`ConfirmDialog`／`showConfirmDialog`を唯一の共通入口とする。Material component catalogに置く標準Widgetの参照見本は、プロダクト用Dialogの実装方針には含めない。
-- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Screen loading、エラー領域、Semantics等の画面共通動作を担う `AppScreenFrame` を提供する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
-- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが型付きの `UiEffect` を一度限りの副作用として公開し、Screen scopeのView／`AppScreenFrame`が`ref.listen`で受け取って表示する。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
+- `design_system` は任意個数のアクションを持つ `AppDialog` と、その上に構成する `ConfirmDialog`／`NotificationDialog`、`LoadingIndicator`、`BlockingOverlay`、`showBottomSheet`、`showSnackbar` 等の見た目と基本操作を提供し、Riverpod、Repository、通信エラー分類、画面遷移へ依存しない。
+- アプリで使用する確認・通知Dialogは対象platformによらずCupertino alertの視覚・操作様式へ統一し、`design_system`の`showConfirmDialog`／`showNotificationDialog`を共通入口とする。各アクションの文言・文字スタイル・操作は `AppDialogAction` で指定する。Material component catalogに置く標準Widgetの参照見本は、プロダクト用Dialogの実装方針には含めない。
+- `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Screen loading、エラー領域、Semantics等の画面共通動作を担う `AppScreenFrame` を提供する。Screen loadingは本文を先にbuildしてマウントしたまま、その上に操作を遮るoverlayを表示し、データ到着後に同じ本文を更新する。多数のboolean flagで状態を表現せず、型付きstate、slot、compositionを使用する。
+- feature固有のDialog／BottomSheet／Snackbarは、ViewModelが文言や `BuildContext` ではなく表示の意味を表す型付きの `UiEffect` を一度限りの副作用として公開し、Screen scopeのView／`AppScreenFrame`が`ref.listen`で受け取って文言を解決し表示する。選択結果はViewModelへ返す。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
 - Loadingはcomponent、screen、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。
 - `MaterialApp.router`付近にApp scopeの `AppOverlayHost` を配置し、認証期限切れ、メンテナンス、強制アップデート、サービス全体停止、致命的な初期化エラー、基盤の継続不能な異常など、アプリ横断で一貫した扱いが必要な通知を表示する。
 - 通信層とRepositoryは例外を共通のエラー型へ変換して上位層へ返し、UIを直接操作しない。画面の取得／送信失敗、validation、業務エラーは原則としてfeature側で扱い、認証期限切れやサービス全体停止等だけをglobal通知へ昇格する。

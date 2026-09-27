@@ -177,6 +177,9 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Discard your changes?'), findsOneWidget);
+    await tester.tap(find.bySemanticsIdentifier(FeedbackSemanticIds.dialogConfirm.value));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

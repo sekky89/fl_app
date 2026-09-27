@@ -8,19 +8,22 @@ part of 'inventory_counting_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns counting-screen commands while the flow store owns count data.
+/// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 
 @ProviderFor(InventoryCountingViewModel)
 final inventoryCountingViewModelProvider = InventoryCountingViewModelFamily._();
 
-/// Owns counting-screen commands while the flow store owns count data.
+/// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 final class InventoryCountingViewModelProvider
     extends
-        $NotifierProvider<InventoryCountingViewModel, InventoryCountingState> {
-  /// Owns counting-screen commands while the flow store owns count data.
+        $NotifierProvider<
+          InventoryCountingViewModel,
+          InventoryCountingViewModelState
+        > {
+  /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
   InventoryCountingViewModelProvider._({
     required InventoryCountingViewModelFamily super.from,
-    required FlowInstanceId super.argument,
+    required ScreenInstanceId super.argument,
   }) : super(
          retry: null,
          name: r'inventoryCountingViewModelProvider',
@@ -44,10 +47,12 @@ final class InventoryCountingViewModelProvider
   InventoryCountingViewModel create() => InventoryCountingViewModel();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(InventoryCountingState value) {
+  Override overrideWithValue(InventoryCountingViewModelState value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<InventoryCountingState>(value),
+      providerOverride: $SyncValueProvider<InventoryCountingViewModelState>(
+        value,
+      ),
     );
   }
 
@@ -64,18 +69,18 @@ final class InventoryCountingViewModelProvider
 }
 
 String _$inventoryCountingViewModelHash() =>
-    r'648b915a680ea488c5d432c0bd494db4d9953060';
+    r'7c376e2a9a16e64b9e27d1e87a0052569af5685e';
 
-/// Owns counting-screen commands while the flow store owns count data.
+/// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 
 final class InventoryCountingViewModelFamily extends $Family
     with
         $ClassFamilyOverride<
           InventoryCountingViewModel,
-          InventoryCountingState,
-          InventoryCountingState,
-          InventoryCountingState,
-          FlowInstanceId
+          InventoryCountingViewModelState,
+          InventoryCountingViewModelState,
+          InventoryCountingViewModelState,
+          ScreenInstanceId
         > {
   InventoryCountingViewModelFamily._()
     : super(
@@ -86,11 +91,11 @@ final class InventoryCountingViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Owns counting-screen commands while the flow store owns count data.
+  /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 
-  InventoryCountingViewModelProvider call(FlowInstanceId flowInstanceId) =>
+  InventoryCountingViewModelProvider call(ScreenInstanceId screenInstanceId) =>
       InventoryCountingViewModelProvider._(
-        argument: flowInstanceId,
+        argument: screenInstanceId,
         from: this,
       );
 
@@ -98,24 +103,31 @@ final class InventoryCountingViewModelFamily extends $Family
   String toString() => r'inventoryCountingViewModelProvider';
 }
 
-/// Owns counting-screen commands while the flow store owns count data.
+/// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 
 abstract class _$InventoryCountingViewModel
-    extends $Notifier<InventoryCountingState> {
-  late final _$args = ref.$arg as FlowInstanceId;
-  FlowInstanceId get flowInstanceId => _$args;
+    extends $Notifier<InventoryCountingViewModelState> {
+  late final _$args = ref.$arg as ScreenInstanceId;
+  ScreenInstanceId get screenInstanceId => _$args;
 
-  InventoryCountingState build(FlowInstanceId flowInstanceId);
+  InventoryCountingViewModelState build(ScreenInstanceId screenInstanceId);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
     final ref =
-        this.ref as $Ref<InventoryCountingState, InventoryCountingState>;
+        this.ref
+            as $Ref<
+              InventoryCountingViewModelState,
+              InventoryCountingViewModelState
+            >;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<InventoryCountingState, InventoryCountingState>,
-              InventoryCountingState,
+              AnyNotifier<
+                InventoryCountingViewModelState,
+                InventoryCountingViewModelState
+              >,
+              InventoryCountingViewModelState,
               Object?,
               Object?
             >;

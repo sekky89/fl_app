@@ -11,8 +11,10 @@ platformごとに見た目を切り替えず、プロダクトとして一貫し
 
 ## 決定
 
-- `ConfirmDialog`は`CupertinoAlertDialog`と`CupertinoDialogAction`で構成する。
+- `AppDialog`は`CupertinoAlertDialog`と`CupertinoDialogAction`で構成する。
+- 任意個数のアクションと各アクションの文字スタイル・操作を受け取る`AppDialog`を共通ベースとし、`ConfirmDialog`と一つのOKアクションを持つ`NotificationDialog`をその上に構成する。各アクションの安定したSemantics IDもベースで扱う。
 - `showConfirmDialog`は`showCupertinoDialog`を使用する。
+- `showNotificationDialog`も`showCupertinoDialog`を使用する。ViewModelは表示の意味を通知し、文言の解決とDialogの表示はView側で行う。
 - destructive actionはCupertinoのdestructive action表現を使用する。
 - この方針はiOS、Android、Webの全対象platformへ同じように適用する。
 - `[Material]` catalogにあるFlutter標準Material Dialogの参照見本は、プロダクト用Dialogとは分離して維持する。

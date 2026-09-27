@@ -49,10 +49,6 @@ class _InventoryShelfSelectionScreenState extends ConsumerState<InventoryShelfSe
     ref.watch(workflowScreenControllerProvider(screenId));
 
     final pageState = switch (state.phase) {
-      InventoryPhase.initial || InventoryPhase.loadingShelves => AppScreenLoading(
-        semanticsLabel: l10n.inventorySelectShelfDescription,
-        semanticId: FeedbackSemanticIds.loading,
-      ),
       InventoryPhase.loadFailure => AppScreenFailure(
         title: l10n.loadError,
         retryLabel: l10n.retry,
@@ -98,6 +94,12 @@ class _InventoryShelfSelectionScreenState extends ConsumerState<InventoryShelfSe
             ),
           ],
         ),
+        loading: state.phase == InventoryPhase.initial || state.phase == InventoryPhase.loadingShelves
+            ? AppScreenLoading(
+                semanticsLabel: l10n.inventorySelectShelfDescription,
+                semanticId: FeedbackSemanticIds.loading,
+              )
+            : null,
       ),
     };
 

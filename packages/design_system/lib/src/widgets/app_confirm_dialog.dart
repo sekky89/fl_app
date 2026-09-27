@@ -2,15 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Center, FilledButton, Scaffold, Text;
-// Dev-only catalog support; Widgetbook remains a package dev dependency.
+// Dev-only catalog support; Widgetbook remains package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 import '../automation/semantic_id.dart';
+import 'app_dialog.dart';
 
-/// Provider-free confirmation primitive shared by feature effect handlers.
+/// Two-action confirmation built from the common dialog surface.
 class ConfirmDialog extends StatelessWidget {
   const ConfirmDialog({
     required this.semanticId,
@@ -34,39 +35,24 @@ class ConfirmDialog extends StatelessWidget {
   final bool isDestructive;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    key: ValueKey<String>(semanticId.value),
-    identifier: semanticId.value,
-    container: true,
-    child: CupertinoAlertDialog(
-      title: Text(title),
-      content: Text(message),
-      actions: [
-        Semantics(
-          key: ValueKey<String>(cancelSemanticId.value),
-          identifier: cancelSemanticId.value,
-          label: cancelLabel,
-          button: true,
-          onTap: () => Navigator.of(context).pop(false),
-          excludeSemantics: true,
-          child: CupertinoDialogAction(onPressed: () => Navigator.of(context).pop(false), child: Text(cancelLabel)),
-        ),
-        Semantics(
-          key: ValueKey<String>(confirmSemanticId.value),
-          identifier: confirmSemanticId.value,
-          label: confirmLabel,
-          button: true,
-          onTap: () => Navigator.of(context).pop(true),
-          excludeSemantics: true,
-          child: CupertinoDialogAction(
-            onPressed: () => Navigator.of(context).pop(true),
-            isDefaultAction: !isDestructive,
-            isDestructiveAction: isDestructive,
-            child: Text(confirmLabel),
-          ),
-        ),
-      ],
-    ),
+  Widget build(BuildContext context) => AppDialog(
+    semanticId: semanticId,
+    title: title,
+    message: message,
+    actions: [
+      AppDialogAction(
+        semanticId: cancelSemanticId,
+        label: cancelLabel,
+        onPressed: () => Navigator.of(context).pop(false),
+      ),
+      AppDialogAction(
+        semanticId: confirmSemanticId,
+        label: confirmLabel,
+        onPressed: () => Navigator.of(context).pop(true),
+        isDefaultAction: !isDestructive,
+        isDestructiveAction: isDestructive,
+      ),
+    ],
   );
 }
 

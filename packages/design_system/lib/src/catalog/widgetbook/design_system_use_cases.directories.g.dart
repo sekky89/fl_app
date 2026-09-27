@@ -37,6 +37,8 @@ import 'package:design_system/src/widgets/app_choice_chip.dart'
     as _design_system_src_widgets_app_choice_chip;
 import 'package:design_system/src/widgets/app_confirm_dialog.dart'
     as _design_system_src_widgets_app_confirm_dialog;
+import 'package:design_system/src/widgets/app_dialog.dart'
+    as _design_system_src_widgets_app_dialog;
 import 'package:design_system/src/widgets/app_feedback_surfaces.dart'
     as _design_system_src_widgets_app_feedback_surfaces;
 import 'package:design_system/src/widgets/app_icon_button.dart'
@@ -45,6 +47,8 @@ import 'package:design_system/src/widgets/app_list_tile.dart'
     as _design_system_src_widgets_app_list_tile;
 import 'package:design_system/src/widgets/app_loading_indicator.dart'
     as _design_system_src_widgets_app_loading_indicator;
+import 'package:design_system/src/widgets/app_notification_dialog.dart'
+    as _design_system_src_widgets_app_notification_dialog;
 import 'package:design_system/src/widgets/app_progress_indicator.dart'
     as _design_system_src_widgets_app_progress_indicator;
 import 'package:design_system/src/widgets/app_state_card.dart'
@@ -62,6 +66,15 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'Default',
             builder:
                 _design_system_src_widgets_app_bar_title.appBarTitleUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'AppDialog',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Multiple actions',
+            builder: _design_system_src_widgets_app_dialog.appDialogUseCase,
           ),
         ],
       ),
@@ -131,6 +144,16 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'Progress',
             builder: _design_system_src_widgets_app_loading_indicator
                 .loadingIndicatorUseCase,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'NotificationDialog',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Notification',
+            builder: _design_system_src_widgets_app_notification_dialog
+                .notificationDialogUseCase,
           ),
         ],
       ),
