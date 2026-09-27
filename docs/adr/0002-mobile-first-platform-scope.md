@@ -1,7 +1,8 @@
 # ADR 0002: モバイルを主対象とするプラットフォーム範囲
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-07-20
+- Superseded by: ADR 0042
 
 ## 背景
 

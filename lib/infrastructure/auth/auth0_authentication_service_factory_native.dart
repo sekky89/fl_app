@@ -11,7 +11,7 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
   Auth0Configuration configuration, {
   AppLogger? logger,
 }) {
-  if (!Platform.isAndroid && !Platform.isIOS && !Platform.isMacOS) {
+  if (!Platform.isAndroid && !Platform.isIOS) {
     return Auth0AuthenticationService(
       restoreCredentials: () => _unavailable(),
       signInCredentials: () => _unavailable(),

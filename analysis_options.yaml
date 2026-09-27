@@ -7,9 +7,6 @@ analyzer:
     - android/**
     - ios/**
     - web/**
-    - windows/**
-    - macos/**
-    - linux/**
     # Semgrep fixtures intentionally contain architecture violations.
     - tools/semgrep/rules/**/*.dart
   language:
