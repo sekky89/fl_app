@@ -114,6 +114,27 @@ description = "Install the pinned Very Good CLI in the project-local Pub cache"
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 run = "dart pub global activate very_good_cli 1.5.0"
 
+[tasks."install:cider"]
+description = "Install the pinned Cider CLI in the project-local Pub cache"
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global activate cider 0.2.10"
+
+[tasks.version]
+description = "Show or set the application version with Cider"
+dir = "{{config_root}}"
+depends = ["install:cider"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+raw_args = true
+run = "dart pub global run cider:cider version"
+
+[tasks."version:bump"]
+description = "Bump the application version with Cider (pass a part and --bump-build for releases)"
+dir = "{{config_root}}"
+depends = ["install:cider"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+raw_args = true
+run = "dart pub global run cider:cider bump"
+
 [tasks."test:business-app"]
 description = "Run business application tests"
 dir = "{{config_root}}"

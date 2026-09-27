@@ -39,6 +39,8 @@ Flutterを中心としたDart Pub workspaceです。
 
 Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリポジトリ専用の`.pub-cache`へ自動導入して実行します。Goのmock APIテストは従来どおり`go test`を使用します。
 
+アプリの`pubspec.yaml`のバージョンはCiderで管理します。`mise run version`で確認し、`mise run version -- 0.2.0+2`で明示的に設定します。`mise run version:bump -- patch --bump-build`のように更新すると、ストア向けbuild numberも増やせます。Ciderはmiseから固定版をリポジトリ専用の`.pub-cache`へ導入します。
+
 flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`のいずれかを必ず選択します。未指定のdebug／buildは
 開始前に失敗します。対応表の正本は
 `config/flavors.json`で、debug／build開始前とpre-pushでfnox profile、native identifier、表示名、icon、Schemeとの
