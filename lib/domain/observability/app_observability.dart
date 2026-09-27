@@ -25,19 +25,13 @@ final class LogOperationId {
   final String value;
 }
 
-final class LogFlowId {
-  const LogFlowId(this.value) : assert(value != '');
-  final String value;
-}
-
 final class AppLogContext {
-  AppLogContext({this.operationId, this.flowId, Map<String, String> attributes = const {}})
+  AppLogContext({this.operationId, Map<String, String> attributes = const {}})
     : attributes = Map.unmodifiable(attributes);
 
-  const AppLogContext.empty() : operationId = null, flowId = null, attributes = const {};
+  const AppLogContext.empty() : operationId = null, attributes = const {};
 
   final LogOperationId? operationId;
-  final LogFlowId? flowId;
   final Map<String, String> attributes;
 }
 

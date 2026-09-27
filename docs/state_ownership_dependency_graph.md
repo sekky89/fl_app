@@ -44,8 +44,8 @@ Repository実装はService／Storageを隠蔽し、domainのRepository契約へ�
 | 寿命・責務 | state owner | provider契約 | 終了条件 |
 | --- | --- | --- | --- |
 | Screen内だけ | `ui/<feature>/screens/<screen>`のViewModel／Store | `@riverpod`を既定とし、複数instanceが必要なら型付きscreen keyを使う | screen pop後に最後のlistenerが外れる |
-| 複数Screenにまたがる業務 | `ui/<feature>/flow`のFlow Store | `FlowInstanceId`をkeyにしたauto-dispose family | flow route hostがtreeから外れる |
-| 認証後に共有 | `app/<responsibility>`のLogin session Store | App Storeとは別のownerとし、session境界を明示して別userへ引き継がない | logout／認証期限切れでinvalidate |
+| 複数Screenにまたがる業務 | `ui/<feature>/flow`のFlow Store | 同時に1つのFlowを引数なしの生成auto-dispose providerで保持 | flow route hostがtreeから外れる |
+| 認証後に共有 | `app/<responsibility>`のLogin session Store | 同時に1つ。App Storeとは別のownerとし、session境界を明示して別userへ引き継がない | logout／認証期限切れでinvalidate |
 | 認証前も共有 | `app/<responsibility>`のApp Store | bootstrap・認証と未認証状態を所有し、`keepAlive: true`の理由を明示する | root `ProviderScope`の破棄。logout時は維持して未認証状態へ戻す |
 | 再起動後も必要 | `infrastructure/<responsibility>`のStorage | Storage／DBを正本とする | Storage契約による |
 

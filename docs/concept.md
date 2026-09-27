@@ -499,7 +499,7 @@ Native Launch Screen（flutter_native_splash）
 - debugのDioには`talker_dio_logger`を接続し、request／response／error、method、実URL、path、query、headers、body、redirect、status、所要時間を自動記録する。認証headerを含めマスクせず、ローカルでAPI挙動を再現・確認できる情報を優先する。
 - 更新の送信開始／成功／失敗、認証遷移、動的route設定のvalidation等、業務上意味のある境界イベントだけはアプリ側で明示的に記録する。個々のViewに`print`やlogger呼び出しを散在させない。
 - `print`／`debugPrint`の直接利用とlogging層以外からのTalker直接参照を禁止し、既存lintで検出できない規則はcustom lintまたはreview skillで補完する。
-- 明示ログのevent名は`領域.対象.結果`を基本とする固定の技術識別子とし、operation IDと安定したworkflow IDを相関付ける。文字列を各Viewへ散在させず、logging層の型または共通catalogで管理する。
+- 明示ログのevent名は`領域.対象.結果`を基本とする固定の技術識別子とし、operation IDと安定したworkflow IDを相関付ける。同時に1つのFlowを識別するためのinstance IDは、ログcontextやrelease telemetryにも設けない。文字列を各Viewへ散在させず、logging層の型または共通catalogで管理する。
 - アプリが生成するbackground isolateは共通runner経由で起動し、operation名を付けて例外を親isolateのloggerへ転送してからrethrowする。SDKやpackageが内部生成するisolateはFuture／callbackへ返るerrorを各adapter境界で記録し、長寿命isolateを直接生成する場合はerror portも接続する。
 - debugでは利用SDKが提供するnative loggingを有効にし、iOSはXcode Console／Console.app、AndroidはLogcatで確認可能にする。SDKがlog callbackを提供する場合はTalkerへ中継し、アプリ独自のSwift／Kotlin処理は共通MethodChannel／EventChannel adapterからlevel、category、messageを送る。OSや第三者SDKのnative log全体を無理に横取りせず、callbackを提供しないものはplatform consoleを一次情報とする。
 - crash reportには、flavor、アプリversion／build number、Flutter version、OTA release／patch、route ID、screen ID、route config version、workflow ID、operation ID、error分類等の非機密contextをcustom key／breadcrumbとして付与する。

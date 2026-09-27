@@ -31,9 +31,9 @@ test可能性を改善する。runtime性能は別途計測し、短いコード
   `load`／`refresh`等の契約で表す。
 - RepositoryのlifecycleはRiverpodが所有するが、Repository自身はRiverpodへ
   依存しない。
-- flow内cacheが必要な場合はtyped flow IDでinstanceを分離し、user／session、
-  locale、query key、容量、TTL、in-flight共有、invalidate、logout／flow exit時の
-  disposeを定義する。
+- flow内の読み取りsnapshotは、同時に1つのFlow Storeが所有する。寿命専用IDを設けず、
+  route hostとauto-disposeでlogout／認証期限切れ／flow exit時に破棄する。
+  保持期間、再取得契機、進行中処理のcancelと遅延結果の無効化を定義する。
 - filter、sort、paging、locale等のquery次元が反復・増加した時だけtyped immutable
   query modelを導入する。現行の単純な棚卸取得へ汎用query frameworkを先行導入しない。
 

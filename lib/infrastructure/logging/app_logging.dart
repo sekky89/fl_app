@@ -80,7 +80,6 @@ class TalkerAppLogger implements AppLogger {
     final values = <String>[
       event.id,
       if (context.operationId case final value?) 'operationId=${value.value}',
-      if (context.flowId case final value?) 'flowId=${value.value}',
       for (final entry in context.attributes.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
         '${entry.key}=${entry.value}',
     ];

@@ -10,7 +10,6 @@ void main() {
       severity: ReleaseTelemetrySeverity.nonFatal,
       context: AppLogContext(
         operationId: const LogOperationId('Bearer secret-token'),
-        flowId: const LogFlowId('/users/42?token=secret'),
         attributes: {
           'routeId': '/inventory/42?token=secret',
           'payload': '{"recognition":"ABC123"}',
@@ -21,11 +20,7 @@ void main() {
     );
 
     expect(record.reason, ReleaseTelemetryReason.responseDecodeFailure);
-    expect(record.context.keys.toSet(), {
-      ReleaseTelemetryContextKey.operationId,
-      ReleaseTelemetryContextKey.flowInstanceId,
-      ReleaseTelemetryContextKey.routeId,
-    });
+    expect(record.context.keys.toSet(), {ReleaseTelemetryContextKey.operationId, ReleaseTelemetryContextKey.routeId});
     final serialized = '${record.event.id} ${record.reason.name} ${record.context}';
     expect(serialized, isNot(contains('secret')));
     expect(serialized, isNot(contains('/inventory')));

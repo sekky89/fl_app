@@ -12,14 +12,10 @@ void main() {
 
     logger.info(
       AppLogEvent.authenticationSignedIn,
-      context: AppLogContext(
-        operationId: const LogOperationId('operation-1'),
-        flowId: const LogFlowId('flow-1'),
-        attributes: {'attempt': '2'},
-      ),
+      context: AppLogContext(operationId: const LogOperationId('operation-1'), attributes: {'attempt': '2'}),
     );
 
-    expect(talker.history.single.message, 'auth.session.signed_in operationId=operation-1 flowId=flow-1 attempt=2');
+    expect(talker.history.single.message, 'auth.session.signed_in operationId=operation-1 attempt=2');
   });
 
   test('release AppLogger classifies caught errors as non-fatal', () async {

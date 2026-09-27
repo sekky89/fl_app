@@ -10,7 +10,7 @@
 
 ## 決定
 
-- LoginSessionId、FlowInstanceId、ScreenInstanceIdによる汎用的なinstance分離を廃止する。
+- LoginSessionId、FlowInstanceId、ScreenInstanceIdによる汎用的なinstance分離を廃止する。ログにも寿命専用のIDは残さず、`LogFlowId`とrelease telemetryの`flowInstanceId`項目を削除する。
 - Login session Storeは単一とし、認証ownerが終了時に明示的にinvalidateする。終了処理中は再認証を開始せず、破棄済みownerの遅延結果を反映しない。
 - Business flow Storeは引数なしの生成auto-dispose providerとする。業務Shellのhostがwatchを維持し、子画面push中は生存、flow exit・logout・認証期限切れでhostを外して破棄する。
 - Screen固有ownerもauto-disposeとし、共通ownerを異なる画面に使う場合のみ安定した画面種別で区別する。同一画面・別Flowの重複pushは受け入れない。

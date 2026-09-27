@@ -14,7 +14,6 @@ enum ReleaseTelemetryReason {
 
 enum ReleaseTelemetryContextKey {
   operationId,
-  flowInstanceId,
   flavor,
   appVersion,
   buildNumber,
@@ -84,10 +83,7 @@ class ReleaseTelemetryNormalizer {
     AppLogContext context = const AppLogContext.empty(),
   }) {
     final normalized = <ReleaseTelemetryContextKey, String>{
-      if (context.operationId case final id?)
-        ReleaseTelemetryContextKey.operationId: _fingerprint(id.value),
-      if (context.flowId case final id?)
-        ReleaseTelemetryContextKey.flowInstanceId: _fingerprint(id.value),
+      if (context.operationId case final id?) ReleaseTelemetryContextKey.operationId: _fingerprint(id.value),
     };
 
     for (final entry in context.attributes.entries) {
@@ -97,12 +93,7 @@ class ReleaseTelemetryNormalizer {
       }
     }
 
-    return ReleaseTelemetryRecord(
-      event: event,
-      severity: severity,
-      reason: _reasonFor(event),
-      context: normalized,
-    );
+    return ReleaseTelemetryRecord(event: event, severity: severity, reason: _reasonFor(event), context: normalized);
   }
 
   ReleaseTelemetryReason _reasonFor(AppLogEvent event) => switch (event) {
@@ -110,8 +101,8 @@ class ReleaseTelemetryNormalizer {
     AppLogEvent.dartAsyncUnhandled => ReleaseTelemetryReason.dartAsyncUnhandled,
     AppLogEvent.startupStepFailed => ReleaseTelemetryReason.startupFailure,
     AppLogEvent.responseDecodeFailed => ReleaseTelemetryReason.responseDecodeFailure,
-    AppLogEvent.navigationBackRejected || AppLogEvent.navigationIntentRejected =>
-      ReleaseTelemetryReason.navigationFailure,
+    AppLogEvent.navigationBackRejected ||
+    AppLogEvent.navigationIntentRejected => ReleaseTelemetryReason.navigationFailure,
     AppLogEvent.authenticationAdapterFailed => ReleaseTelemetryReason.authenticationFailure,
     _ => ReleaseTelemetryReason.unexpectedFailure,
   };
