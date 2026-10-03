@@ -1,18 +1,21 @@
 [tools]
-flutter = { version = "3.47.5", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
-fnox = "1.35.2"
+flutter = { version = "3.47.6", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } } }
+fnox = "1.36.0"
 java = "27"
 go = "1.27.1"
 jujutsu = "0.45.1"
-lefthook = "2.1.14"
+lefthook = "2.1.16"
 ruby = "4.0.7"
 bun = "1.4.2"
-python = "3.14.7"
-uv = "0.12.17"
-"pipx:semgrep" = "1.177.0"
+python = "3.14.8"
+uv = "0.12.22"
+"pipx:semgrep" = "1.179.0"
 
 [settings.ruby]
 compile = false
+
+[env]
+_.path = '$HOME/.pub-cache/bin'
 
 [tasks.debug]
 description = "Run on ios, android, or web (FNOX_PROFILE is required)"
@@ -98,7 +101,10 @@ run = "dart run tools/dart/check_dart_generation.dart --check . packages/design_
 [tasks."l10n:validate"]
 description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"
 dir = "{{config_root}}/tools/checks"
-run = ["bun test test/quality/validate-l10n.test.ts", "bun run src/quality/validate-l10n.ts {{config_root}}"]
+run = [
+  "bun test test/quality/validate-l10n.test.ts",
+  "bun run src/quality/validate-l10n.ts {{config_root}}",
+]
 
 [tasks."flavor:validate"]
 description = "Validate the canonical flavor mapping against fnox, Android, and iOS configuration"
@@ -107,7 +113,13 @@ run = "dart run tools/dart/validate_flavor_contract.dart"
 
 [tasks.test]
 description = "Run tests for every workspace member"
-run = ["mise run test:business-app", "mise run test:widgetbook", "mise run test:design-system", "mise run test:image-recognition", "mise run test:mock-api"]
+run = [
+  "mise run test:business-app",
+  "mise run test:widgetbook",
+  "mise run test:design-system",
+  "mise run test:image-recognition",
+  "mise run test:mock-api",
+]
 
 [tasks."install:very-good"]
 description = "Install the pinned Very Good CLI in the project-local Pub cache"
