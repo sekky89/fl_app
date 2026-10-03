@@ -1,4 +1,4 @@
-include: package:flutter_lints/flutter.yaml
+include: package:very_good_analysis/analysis_options.10.3.0.yaml
 
 analyzer:
   exclude:
@@ -9,29 +9,24 @@ analyzer:
     - web/**
     # Semgrep fixtures intentionally contain architecture violations.
     - tools/semgrep/rules/**/*.dart
-  language:
-    strict-casts: true
-    strict-inference: true
-    strict-raw-types: true
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gen.dart"
+    - lib/l10n/app_localizations*.dart
+  errors:
+    # Very Good Analysis suppresses this diagnostic by default.
+    close_sinks: info
 
 linter:
   rules:
-    always_use_package_imports: true
-    avoid_dynamic_calls: true
-    avoid_print: true
-    avoid_web_libraries_in_flutter: true
-    cancel_subscriptions: true
+    # Keep the workspace formatter and line-width policy aligned.
+    lines_longer_than_80_chars: false
+    # Single-operation interfaces are intentional Repository/Service contracts.
+    one_member_abstracts: false
+    # Let the Dart formatter determine trailing commas at 120 columns.
+    require_trailing_commas: false
+    # Enable sink lifecycle checks in addition to the included rules.
     close_sinks: true
-    depend_on_referenced_packages: true
-    discarded_futures: true
-    document_ignores: true
-    implementation_imports: true
-    prefer_const_constructors: true
-    prefer_const_declarations: true
-    unawaited_futures: true
-    unnecessary_ignore: true
-    use_build_context_synchronously: true
-    use_key_in_widget_constructors: true
 
 plugins:
   # Analyzer plugins resolve outside pubspec.lock. Keep this aligned with the
@@ -40,3 +35,4 @@ plugins:
 
 formatter:
   page_width: 120
+  trailing_commas: automate

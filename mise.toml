@@ -71,7 +71,7 @@ run = "flutter pub get"
 
 [tasks.analyze]
 description = "Analyze every package in the Dart workspace"
-run = "dart analyze"
+run = "dart analyze --fatal-infos"
 
 [tasks."change:impact"]
 description = "Report dependency impact and verification cost for paths or the current jj diff"
