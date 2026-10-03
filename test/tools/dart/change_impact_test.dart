@@ -123,6 +123,21 @@ void main() {
     expect(report.recommendedTasks, contains('mise run test:business-app -- test/tools/dart'));
     expect(report.recommendedTasks, isNot(contains('mise run test:business-app')));
   });
+
+  test('routes standalone analyzer plugin changes and tests to their own gate', () {
+    final report = ChangeImpactAnalyzer(
+      fixture,
+    ).analyze(['tools/architecture_lints/lib/main.dart', 'tools/architecture_lints/test/rules_test.dart']);
+
+    expect(report.recommendedTasks, contains('mise run architecture:lints'));
+    expect(report.recommendedTasks.any((task) => task.startsWith('mise run test:business-app')), isFalse);
+  });
+
+  test('keeps analyzer plugin checks when workspace dependencies also change', () {
+    final report = ChangeImpactAnalyzer(fixture).analyze(['pubspec.yaml', 'tools/architecture_lints/lib/main.dart']);
+
+    expect(report.recommendedTasks, containsAll(['mise run test', 'mise run architecture:lints']));
+  });
 }
 
 void _write(Directory root, String path, String contents) {

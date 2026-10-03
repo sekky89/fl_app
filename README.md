@@ -25,9 +25,12 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run pub:get`: workspace全体の依存関係を解決
 - `mise run analyze`: workspace全体を解析
 - `mise run test`: workspace全体のテストを実行
+- `mise run coverage`: アプリ・design_system・image_recognitionのlibrary coverageを計測し、LCOVを出力
+- `mise run coverage:widgetbook`: 開発専用Widgetbookを独立して計測
 - `mise run test:business-app -- test/<path>_test.dart`: Very Good CLIで指定したテストを実行
-- `mise run architecture:validate`: layer許可依存グラフ、構造、生成規約、Semgrep rule test／production scanを一括検証
-- `mise run architecture:semgrep`: 調査時にSemgrep部分だけを実行
+- `mise run architecture:validate`: layer許可依存グラフ、構造、生成規約、Analyzer Pluginのrule test／解析を一括検証
+- `mise run architecture:lints`: architecture lintのrule testとworkspace解析を実行
+- `mise run architecture:lints:test`: architecture lintのrule testだけを実行
 - `mise run api:mock:run`: HTTP性能・失敗系計測用のOpenAPI mock serverを起動
 - `mise run test:mock-api`: mock serverのfixture／middleware testを実行
 - `mise run test:mock-api-client`: strict mock serverを起動し、生成Dart clientとの実接続を検証
@@ -52,11 +55,40 @@ lintルールは別パッケージのVery Good Analysisが提供します。10.3
 - Riverpod: 既存の公式Analyzer Pluginによるprovider検査を継続
 
 例外は`analysis_options.yaml`に理由付きで明示します。行幅は既存の120文字を維持し、末尾カンマはDart formatterに
-任せます。単一操作のinterfaceはRepository／Serviceの契約として許可します。生成コードとSemgrepの違反fixtureは解析対象から除外します。
+任せます。単一操作のinterfaceはRepository／Serviceの契約として許可します。生成コードは解析対象から除外します。
 Very Good Analysisが既定で抑制する`close_sinks`も有効にしています。
 
 `mise run analyze`はinfoを含む指摘があれば失敗します。IDEとpre-pushでも同じ設定を使います。
 既存コードに違反があってもルールを緩めず、コード側を修正します。
+
+プロジェクト固有のDart規約は`tools/architecture_lints`の公式Analyzer Pluginで検査します。domain／infrastructureの
+Riverpod import、productionでの独自ProviderContainer生成、Repositoryのmutable field、ScreenからのRepository provider
+直接参照を検出します。解決済みASTを使い、import alias、型、継承を考慮します。IDEと`mise run analyze`で同じ診断を
+表示し、`--fatal-infos`により違反時は失敗します。既存Semgrepの4ルールはこのPluginへ移行しました。
+Plugin設定を変更した後はIDEのDart Analysis Serverを再起動してください。依存グラフ・workspace構造・生成同期などの
+repository全体の検査は既存ツールを継続します。ルールの詳細と抑制方法は[Plugin README](tools/architecture_lints/README.md)を参照してください。
+
+## Coverage
+
+公式共通の合格率はありません。このプロジェクトでは**手書きlibrary全体のline coverage 80%、重要な業務ロジック90%以上**を
+改善の目安として提案します。閾値による強制停止は導入せず、まず実測値を確認します。数値だけを上げるテストや、
+未テストの業務処理を除外する対応は避け、異常系・境界値・状態遷移・副作用もテストで確認します。
+
+`mise run coverage`は導入済みのVery Good CLIでunit／widget testを実行し、各packageの`coverage/lcov.info`を出力します。
+専用の計測コードや新しい依存は追加しません。個別計測は`coverage:business-app`、`coverage:design-system`、
+`coverage:image-recognition`で実行できます。`--show-uncovered`で未カバーのファイル・行を表示します。
+必要になった段階で`--min-coverage=80`による合格率のチェックも既存CLIで追加できます。
+
+生成ディレクトリ、生成suffix、生成localizationはCLIのcoverage算定と未カバー行表示から除外します。
+Very Good CLIの除外指定は、既に収集された生成コードのrecordをLCOVから削除する機能ではありません。
+LCOVを別のviewerで表示する場合は、そのviewerにも同じ除外設定が必要です。
+対象は各packageの`lib/`で、そこに配置された開発用catalog／fixtureも含みます。Widgetbookは開発専用のため別計測、
+api_clientは生成専用のため集計対象外、Goのmock APIと実機integration testはこの計測に含めません。
+Widgetbookの既存golden失敗は独立taskの失敗として扱います。
+
+`--collect-coverage-from=all`により未importのファイルも0%として含めます。ただしVery Good CLI 1.5.0は、そのファイルの
+分母を実行可能行ではなくコメント等を除いた文字行から推定します。branch coverageや実機品質の保証には使いません。
+テストが失敗した計測結果は採用しません。LCOVはGit管理対象外です。
 
 ## バージョン／環境管理
 

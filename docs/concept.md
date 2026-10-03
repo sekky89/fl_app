@@ -697,7 +697,7 @@ Native Launch Screen（flutter_native_splash）
 - Dart の公式 Analyzer Plugin をプロジェクト内で管理し、UI 層からの未許可な生の操作 Widget の使用、automation ID の欠落、識別子への文字列補間などを検出対象とする。例外を認める場合は ignore と理由をコード上へ明記する。
 - `riverpod_lint`を新しい公式Analyzer Plugin形式で導入し、family parameter、scoped providerのdependencies、providerの誤用を`flutter analyze`とIDEで検出する。Riverpod本体、annotation、generator、lintの互換versionを一組として更新する。
 - Analyzer だけでは判断できない識別子の重複、実際の Semantics tree への反映、重要な状態の存在は widget test で検証し、`flutter analyze` とテストを pre-push／CI の品質ゲートに含める。
-- `mise run architecture:validate`を依存グラフ、repository構造、生成規約、Semgrep rule test／production Dart scanの統合入口とし、機械判定できる層越境とstate graphの複製入口をpre-push／CI相当の品質ゲートに含める。`architecture:semgrep`は調査用の部分実行入口として維持する。
+- `mise run architecture:validate`を依存グラフ、repository構造、生成規約、公式Analyzer Pluginのrule test／workspace解析の統合入口とし、機械判定できる層越境とstate graphの複製入口をpre-push／CI相当の品質ゲートに含める。Dartの規約は`tools/architecture_lints`で解決済みASTと型・参照情報を使って検査し、IDEと`mise run analyze`にも同じ診断を表示する。`architecture:lints`はrule testと解析、`architecture:lints:test`はrule testだけの部分実行入口とする。repository全体の構造・依存グラフは既存validatorが所有し、scopeやstateの意味の妥当性はsemantic reviewと動作テストで確認する。
 - Review Skill には、新規画面の画面識別子、主要操作、重要な表示値、非同期状態、エラー状態の網羅と、lint 抑制理由の妥当性を確認するチェックリストを持たせる。Review Skill は機械検査を補完するものとし、唯一の品質ゲートにはしない。
 - Web build と主要画面の smoke test
 - オフライン、復帰、認証期限切れ、強制更新、OTA patch 適用のシナリオテスト

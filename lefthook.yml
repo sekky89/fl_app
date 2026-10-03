@@ -17,9 +17,9 @@ pre-push:
         - "**/test/.test_coverage.dart"
         - "lib/l10n/app_localizations*.dart"
       run: mise exec -- dart format --line-length 120 --output=none --set-exit-if-changed {push_files}
-    analyze:
+    architecture-and-analyze:
       priority: 2
-      run: mise run analyze
+      run: mise run architecture:validate
     generate-l10n:
       priority: 2
       run: mise run l10n:validate
@@ -29,9 +29,6 @@ pre-push:
     test:
       priority: 3
       run: mise run test
-    architecture-validate:
-      priority: 4
-      run: mise run architecture:validate
     flavor-validate:
       priority: 4
       run: mise run flavor:validate

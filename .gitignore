@@ -62,3 +62,5 @@ mise.local.toml
 .env.*
 !.env.example
 .tokensave
+# Widget Preview related
+.widget_preview/

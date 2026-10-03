@@ -7,9 +7,6 @@ jujutsu = "0.45.1"
 lefthook = "2.1.16"
 ruby = "4.0.7"
 bun = "1.4.2"
-python = "3.14.8"
-uv = "0.12.22"
-"pipx:semgrep" = "1.179.0"
 
 [settings.ruby]
 compile = false
@@ -71,6 +68,8 @@ run = "flutter pub get"
 
 [tasks.analyze]
 description = "Analyze every package in the Dart workspace"
+dir = "{{config_root}}"
+depends = ["architecture:lints:prepare"]
 run = "dart analyze --fatal-infos"
 
 [tasks."change:impact"]
@@ -193,6 +192,42 @@ depends = ["install:very-good"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 run = "dart pub global run very_good_cli:very_good dart test"
 
+[tasks.coverage]
+description = "Measure Dart/Flutter library coverage with Very Good CLI"
+run = [
+  "mise run coverage:business-app",
+  "mise run coverage:design-system",
+  "mise run coverage:image-recognition",
+]
+
+[tasks."coverage:business-app"]
+description = "Measure business-app coverage with generated sources excluded from CLI metrics"
+dir = "{{config_root}}"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good test --coverage --report-on=lib --collect-coverage-from=all --show-uncovered --exclude-coverage '{**/generated/**,**/*.g.dart,**/*.freezed.dart,**/*.gen.dart,**/*.drift.dart,**/*.mocks.dart,**/*.gr.dart,**/l10n/app_localizations*.dart}' -- --coverage-package='^fl_app$'"
+
+[tasks."coverage:design-system"]
+description = "Measure design-system coverage with generated sources excluded from CLI metrics"
+dir = "{{config_root}}/packages/design_system"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good test --coverage --report-on=lib --collect-coverage-from=all --show-uncovered --exclude-coverage '{**/generated/**,**/*.g.dart,**/*.freezed.dart,**/*.gen.dart,**/*.drift.dart,**/*.mocks.dart,**/*.gr.dart,**/l10n/app_localizations*.dart}' -- --coverage-package='^design_system$'"
+
+[tasks."coverage:image-recognition"]
+description = "Measure image-recognition coverage with generated sources excluded from CLI metrics"
+dir = "{{config_root}}/packages/image_recognition"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good dart test --coverage --report-on=lib --collect-coverage-from=all --show-uncovered --exclude-coverage '{**/generated/**,**/*.g.dart,**/*.freezed.dart,**/*.gen.dart,**/*.drift.dart,**/*.mocks.dart,**/*.gr.dart,**/l10n/app_localizations*.dart}'"
+
+[tasks."coverage:widgetbook"]
+description = "Measure widgetbook coverage with generated sources excluded from CLI metrics"
+dir = "{{config_root}}/apps/widgetbook"
+depends = ["install:very-good"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub global run very_good_cli:very_good test --coverage --report-on=lib --collect-coverage-from=all --show-uncovered --exclude-coverage '{**/generated/**,**/*.g.dart,**/*.freezed.dart,**/*.gen.dart,**/*.drift.dart,**/*.mocks.dart,**/*.gr.dart,**/l10n/app_localizations*.dart}' -- --coverage-package='^widgetbook_catalog$'"
+
 [tasks."test:integration"]
 description = "Run the Flutter integration smoke flow on a supported mobile device (pass -d <device>)"
 dir = "{{config_root}}"
@@ -204,7 +239,7 @@ run = "dart pub global run very_good_cli:very_good test integration_test/app_smo
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"
 run = [
-  "mise run analyze",
+  "mise run architecture:validate",
   "mise run test",
   "mise run build:web",
   "mise run build:widgetbook:web",
@@ -214,31 +249,38 @@ run = [
   "mise run generate:dart:check",
   "mise run l10n:validate",
   "mise run flavor:validate",
-  "mise run architecture:validate",
   "mise run tools:checks",
 ]
 
 [tasks."architecture:validate"]
-description = "Run the complete architecture gate, including dependency graph and Semgrep checks"
+description = "Run the complete architecture gate, including dependency graph and Analyzer Plugin checks"
 dir = "{{config_root}}/tools/checks"
 run = [
   "bun test test/quality/validate-architecture.test.ts",
   "bun run src/quality/validate-architecture.ts",
-  "mise run architecture:semgrep",
+  "mise run architecture:lints",
 ]
 
-[tasks."architecture:semgrep"]
-description = "Run only the Semgrep subset of the architecture gate"
+[tasks."architecture:lints"]
+description = "Test architecture lint rules and analyze the workspace with official Analyzer Plugins"
 dir = "{{config_root}}"
 run = [
-  "semgrep test tools/semgrep/rules",
-  "semgrep scan --config tools/semgrep/rules --error --metrics=off --no-git-ignore lib",
+  "mise run architecture:lints:test",
+  "mise run analyze",
 ]
 
-[tasks."architecture:semgrep:test"]
-description = "Run Semgrep rule tests"
-dir = "{{config_root}}"
-run = "semgrep test tools/semgrep/rules"
+[tasks."architecture:lints:test"]
+description = "Run resolved-AST architecture lint regression tests"
+dir = "{{config_root}}/tools/architecture_lints"
+depends = ["architecture:lints:prepare"]
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart test"
+
+[tasks."architecture:lints:prepare"]
+description = "Resolve the standalone Analyzer Plugin's locked development dependencies"
+dir = "{{config_root}}/tools/architecture_lints"
+env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
+run = "dart pub get --enforce-lockfile"
 
 [tasks."api:validate"]
 description = "Validate the OpenAPI contract"

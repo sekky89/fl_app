@@ -1,6 +1,7 @@
 # ADR 0023: SemgrepでDart architecture guardrailを検査する
 
-- Status: Accepted
+- Status: Superseded
+- Superseded by: [ADR 0051](0051-analyzer-plugin-architecture-guardrails.md)
 - Date: 2026-08-23
 
 ## 文脈

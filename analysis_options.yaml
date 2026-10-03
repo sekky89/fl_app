@@ -7,8 +7,6 @@ analyzer:
     - android/**
     - ios/**
     - web/**
-    # Semgrep fixtures intentionally contain architecture violations.
-    - tools/semgrep/rules/**/*.dart
     - "**/generated/**"
     - "**/*.g.dart"
     - "**/*.freezed.dart"
@@ -35,6 +33,13 @@ linter:
     close_sinks: true
 
 plugins:
+  architecture_lints:
+    path: tools/architecture_lints
+    diagnostics:
+      no_riverpod_import_in_model: true
+      no_provider_container_in_production: true
+      no_mutable_field_in_repository: true
+      no_direct_repository_provider_read_in_screen: true
   # Analyzer plugins resolve outside pubspec.lock. Keep this aligned with the
   # analyzer 13 / Riverpod 3.4 dependency generation used by this workspace.
   riverpod_lint: 3.1.8

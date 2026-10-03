@@ -283,6 +283,9 @@ List<String> _recommendedTasks({
   required List<String> centralTouches,
 }) {
   final tasks = <String>{'mise run analyze'};
+  if (impactedPackages.contains('tools/architecture_lints')) {
+    tasks.add('mise run architecture:lints');
+  }
   if (centralTouches.any((path) => path == 'pubspec.yaml' || path == 'pubspec.lock')) {
     tasks.add('mise run test');
   } else {
@@ -293,6 +296,7 @@ List<String> _recommendedTasks({
         'packages/api_client' => 'mise run api:client:generate:check',
         'packages/design_system' => 'mise run test:design-system',
         'packages/image_recognition' => 'mise run test:image-recognition',
+        'tools/architecture_lints' => 'mise run architecture:lints',
         'tools/checks' => 'mise run tools:checks',
         'tools/dart' => 'mise run test:business-app -- test/tools/dart',
         _ => 'mise run test:business-app',
@@ -323,8 +327,9 @@ List<String> _recommendedTasks({
   )) {
     tasks.add('mise run architecture:validate');
   }
-  if (impactedTests.isNotEmpty && impactedTests.length <= 5) {
-    tasks.add('mise run test:business-app -- ${impactedTests.join(' ')}');
+  final businessTestPaths = impactedTests.where((path) => !path.startsWith('tools/architecture_lints/')).toList();
+  if (businessTestPaths.isNotEmpty && businessTestPaths.length <= 5) {
+    tasks.add('mise run test:business-app -- ${businessTestPaths.join(' ')}');
   }
   final result = tasks.toList()..sort();
   return result;
