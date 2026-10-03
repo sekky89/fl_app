@@ -64,8 +64,12 @@ final class InventoryShelfSelectionFlowPortProvider
 String _$inventoryShelfSelectionFlowPortHash() =>
     r'20c9cebbf0e053622f9bb445f8de2842bcc1bdbf';
 
+/// Binds the counting ViewModel to the active flow implementation.
+
 @ProviderFor(inventoryCountingFlowPort)
 final inventoryCountingFlowPortProvider = InventoryCountingFlowPortProvider._();
+
+/// Binds the counting ViewModel to the active flow implementation.
 
 final class InventoryCountingFlowPortProvider
     extends
@@ -75,6 +79,7 @@ final class InventoryCountingFlowPortProvider
           InventoryCountingFlowPort
         >
     with $Provider<InventoryCountingFlowPort> {
+  /// Binds the counting ViewModel to the active flow implementation.
   InventoryCountingFlowPortProvider._()
     : super(
         from: null,
@@ -112,8 +117,12 @@ final class InventoryCountingFlowPortProvider
 String _$inventoryCountingFlowPortHash() =>
     r'3f3217305bdc61e86d13efa4f98ed6d5b4145958';
 
+/// Binds the review ViewModel to the active flow implementation.
+
 @ProviderFor(inventoryReviewFlowPort)
 final inventoryReviewFlowPortProvider = InventoryReviewFlowPortProvider._();
+
+/// Binds the review ViewModel to the active flow implementation.
 
 final class InventoryReviewFlowPortProvider
     extends
@@ -123,6 +132,7 @@ final class InventoryReviewFlowPortProvider
           InventoryReviewFlowPort
         >
     with $Provider<InventoryReviewFlowPort> {
+  /// Binds the review ViewModel to the active flow implementation.
   InventoryReviewFlowPortProvider._()
     : super(
         from: null,

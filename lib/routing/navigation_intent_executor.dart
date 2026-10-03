@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 /// The only widget allowed to translate a typed feature intent into router IO.
 /// Invalid session data is logged and leaves the current screen untouched.
 class NavigationIntentExecutor extends StatelessWidget {
+  /// Creates a view-owned executor for the current session navigation intent.
   const NavigationIntentExecutor({
     required this.configuration,
     required this.intent,
@@ -21,11 +22,22 @@ class NavigationIntentExecutor extends StatelessWidget {
     super.key,
   });
 
+  /// Validated session snapshot used to resolve business routes.
   final SessionConfiguration? configuration;
+
+  /// Pending one-shot navigation effect, or null when no effect is pending.
   final NavigationIntent? intent;
+
+  /// Acknowledges an effect before navigation can unmount this executor.
   final ValueChanged<UiEffectId> onConsumed;
+
+  /// Records rejected navigation without displaying UI from the logging boundary.
   final AppLogger logger;
+
+  /// Screen subtree whose navigation effects this widget executes.
   final Widget child;
+
+  /// Reports whether back navigation actually popped a route.
   final ValueChanged<bool>? onBackResult;
 
   @override
@@ -77,7 +89,7 @@ class NavigationIntentExecutor extends StatelessWidget {
         case ResetToSessionRootNavigationIntent():
           const MenuRoute().go(context);
       }
-    } catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       if (intent is BackNavigationIntent) onBackResult?.call(false);
       logger.error(
         AppLogEvent.navigationIntentRejected,

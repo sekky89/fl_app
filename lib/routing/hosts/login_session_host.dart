@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Route lifecycle host for dependencies shared by one authenticated session.
 class LoginSessionHost extends ConsumerWidget {
+  /// Creates the host that binds menu navigation to the active session.
   const LoginSessionHost({super.key});
 
   @override

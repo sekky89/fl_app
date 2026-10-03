@@ -1,9 +1,9 @@
 import 'package:fl_app/app/composition/core/app_clock_provider.dart';
-import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
-import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
@@ -14,10 +14,10 @@ import 'package:uuid/uuid.dart';
 part 'inventory_flow_store.freezed.dart';
 part 'inventory_flow_store.g.dart';
 
+/// Unsaved inventory data retained for one active business flow.
 @freezed
 abstract class InventoryFlowState with _$InventoryFlowState {
-  const InventoryFlowState._();
-
+  /// Creates an immutable snapshot of unsaved counts and submission feedback.
   const factory InventoryFlowState({
     @Default(InventoryPhase.initial) InventoryPhase phase,
     @Default([]) List<InventoryShelf> shelves,
@@ -32,13 +32,17 @@ abstract class InventoryFlowState with _$InventoryFlowState {
     InventorySubmissionReceipt? receipt,
     NavigationIntent? submissionNavigationIntent,
   }) = _InventoryFlowState;
+  const InventoryFlowState._();
 
+  /// Current count rows indexed by stable product identity.
   Map<String, InventoryCountLine> get linesByProductId => {for (final line in lines) line.product.id: line};
 
+  /// Input and validation projections for all current count rows.
   List<InventoryQuantityFieldState> get quantityFields => [
     for (final line in lines) quantityFieldFor(line.product.id)!,
   ];
 
+  /// Returns the product input projection, or null when the product is absent.
   InventoryQuantityFieldState? quantityFieldFor(String productId) {
     final line = linesByProductId[productId];
     if (line == null) return null;
@@ -53,10 +57,13 @@ abstract class InventoryFlowState with _$InventoryFlowState {
     );
   }
 
+  /// Whether entered quantities differ from their accepted baseline.
   bool get isDirty => quantityFields.any((field) => field.isDirty);
 
+  /// Whether every current quantity field has no validation error.
   bool get isValid => quantityFields.every((field) => field.errorCode == null);
 
+  /// Whether an inventory submission is currently in flight.
   bool get isSubmitting => phase == InventoryPhase.submitting;
 
   InventoryQuantityErrorCode? _quantityErrorFor(InventoryCountLine line, String rawValue, int? parsedValue) {
@@ -72,12 +79,15 @@ abstract class InventoryFlowState with _$InventoryFlowState {
   }
 }
 
+/// Creates an identity for a new logical submission, reused on uncertain retries.
 typedef InventoryOperationIdFactory = String Function();
 
+/// Supplies the operation identity generator independently of flow state.
 @Riverpod(keepAlive: true)
 InventoryOperationIdFactory inventoryOperationIdFactory(Ref ref) =>
     () => const Uuid().v7();
 
+/// Owns in-memory counting data, cancellable reads, and explicit submission retries.
 @riverpod
 final class InventoryFlowStore extends _$InventoryFlowStore {
   int _generation = 0;
@@ -95,6 +105,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     return const InventoryFlowState();
   }
 
+  /// Loads available shelves and replaces the current unsaved selection.
   Future<void> loadShelves() async {
     if (state.phase == InventoryPhase.loadingShelves) return;
     _pendingSubmissionCommand = null;
@@ -130,6 +141,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     }
   }
 
+  /// Selects a known shelf and loads its products for counting.
   Future<void> selectShelf(String shelfId) async {
     if (state.phase != InventoryPhase.choosingShelf &&
         state.phase != InventoryPhase.counting &&
@@ -172,6 +184,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     }
   }
 
+  /// Retries product loading for the selected shelf after a read failure.
   Future<void> retryProducts() async {
     final shelf = state.selectedShelf;
     if (state.phase != InventoryPhase.loadFailure || shelf == null) return;
@@ -183,6 +196,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     return _activeReadCancellation = InventoryRequestCancellation();
   }
 
+  /// Applies one recognized product once per accepted scan event identity.
   InventoryActionResult applyScan(InventoryScanResult result) {
     if (state.phase != InventoryPhase.counting) return InventoryActionResult.invalidState;
     if (state.appliedScanEventIds.contains(result.eventId)) return InventoryActionResult.duplicateScan;
@@ -205,10 +219,12 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     return InventoryActionResult.accepted;
   }
 
+  /// Updates a product quantity using the same validation path as text input.
   InventoryActionResult setCountedQuantity(String productId, int? quantity) {
     return setQuantityInput(productId, quantity?.toString() ?? '');
   }
 
+  /// Stores raw input and refreshes quantity validation for the product.
   InventoryActionResult setQuantityInput(String productId, String rawValue) {
     if (state.phase != InventoryPhase.counting) return InventoryActionResult.invalidState;
     final index = state.lines.indexWhere((line) => line.product.id == productId);
@@ -243,6 +259,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     );
   }
 
+  /// Enters review only when the current counts pass validation.
   InventoryActionResult beginReview() {
     if (state.phase != InventoryPhase.counting) return InventoryActionResult.invalidState;
     if (!state.isValid) {
@@ -263,12 +280,14 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     return InventoryActionResult.accepted;
   }
 
+  /// Returns from review or submission failure while retaining entered counts.
   void returnToCounting() {
     if (state.phase == InventoryPhase.reviewing || state.phase == InventoryPhase.submitFailure) {
       state = state.copyWith(phase: InventoryPhase.counting, validationIssues: const []);
     }
   }
 
+  /// Submits reviewed counts; uncertain retries reuse the pending operation identity.
   Future<void> submit() async {
     if (state.phase == InventoryPhase.submitting) return;
     if (state.phase != InventoryPhase.reviewing && state.phase != InventoryPhase.submitFailure) {
@@ -319,6 +338,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
     }
   }
 
+  /// Clears pending submission navigation only when its effect identity matches.
   void consumeSubmissionNavigation(UiEffectId id) {
     if (state.submissionNavigationIntent?.id == id) {
       state = state.copyWith(submissionNavigationIntent: null);

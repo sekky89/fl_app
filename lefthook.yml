@@ -13,6 +13,9 @@ pre-push:
         - "**/*.mocks.dart"
         - "**/*.gen.dart"
         - "**/*.gr.dart"
+        - "**/test/.test_optimizer.dart"
+        - "**/test/.test_coverage.dart"
+        - "lib/l10n/app_localizations*.dart"
       run: mise exec -- dart format --line-length 120 --output=none --set-exit-if-changed {push_files}
     analyze:
       priority: 2

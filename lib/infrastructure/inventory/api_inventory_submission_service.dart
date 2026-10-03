@@ -2,13 +2,14 @@ import 'dart:async';
 
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
-import 'package:fl_app/infrastructure/api/api_runtime.dart';
-import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
+import 'package:fl_app/infrastructure/api/api_runtime.dart';
+import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 
 /// Generated-client adapter for foreground inventory submission.
 final class ApiInventorySubmissionService implements InventoryRemoteSubmissionService {
+  /// Composes foreground submission and bounded completion polling.
   factory ApiInventorySubmissionService({
     required WorkflowsClient api,
     required OperationsClient operationsApi,
@@ -96,7 +97,6 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
           xRequestId: command.request.operationId,
           body: _request(command),
           options: RequestOptions(
-            path: '',
             cancelToken: cancelToken,
             headers: _additionalHeaders,
             validateStatus: (status) => status == 200,
@@ -150,7 +150,7 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
           operationId: accepted.operationId,
           acceptLanguage: AcceptLanguage.fromJson(_acceptLanguage),
           xRequestId: command.request.operationId,
-          options: RequestOptions(path: '', cancelToken: cancelToken, headers: _additionalHeaders),
+          options: RequestOptions(cancelToken: cancelToken, headers: _additionalHeaders),
         ),
         cancellation: operationCancellation.cancellation,
       );
@@ -176,7 +176,9 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
       if (operation.state == OperationStatusState.failed) {
         final error = operation.error;
         throw InventoryRemoteSubmissionException(
-          disposition: error?.retryable == true ? InventorySubmissionDisposition.transientFailure : InventorySubmissionDisposition.permanentFailure,
+          disposition: error?.retryable == true
+              ? InventorySubmissionDisposition.transientFailure
+              : InventorySubmissionDisposition.permanentFailure,
           failureKind: error?.retryable == true
               ? InventorySubmissionFailureKind.serviceUnavailable
               : InventorySubmissionFailureKind.invalidRequest,
@@ -318,7 +320,9 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         code: code,
       ),
       409 => InventoryRemoteSubmissionException(
-        disposition: code == 'pessimistic_lock.conflict' ? InventorySubmissionDisposition.lockConflict : InventorySubmissionDisposition.dataConflict,
+        disposition: code == 'pessimistic_lock.conflict'
+            ? InventorySubmissionDisposition.lockConflict
+            : InventorySubmissionDisposition.dataConflict,
         failureKind: InventorySubmissionFailureKind.conflict,
         code: code,
       ),
@@ -338,7 +342,9 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         code: code,
       ),
       _ => InventoryRemoteSubmissionException(
-        disposition: status >= 500 ? InventorySubmissionDisposition.transientFailure : InventorySubmissionDisposition.permanentFailure,
+        disposition: status >= 500
+            ? InventorySubmissionDisposition.transientFailure
+            : InventorySubmissionDisposition.permanentFailure,
         failureKind: status >= 500
             ? InventorySubmissionFailureKind.serviceUnavailable
             : InventorySubmissionFailureKind.incompatibleContract,

@@ -97,9 +97,9 @@ List<String> buildFlutterArguments({
   required String platform,
   required String nativeFlavor,
   required String? webPort,
+  required List<String> forwarded,
   String? deviceId,
   List<String> dartDefines = const [],
-  required List<String> forwarded,
 }) => switch ((operation, platform)) {
   ('debug', 'web') => ['run', '-d', 'web-server', '--web-port', webPort!, ...forwarded],
   ('debug', _) => [
@@ -256,7 +256,7 @@ String? managedFlutterArgumentError({
 
 Future<bool> isTcpPortAvailable(int port) async {
   try {
-    final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, port, shared: false);
+    final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, port);
     await socket.close();
     return true;
   } on SocketException {
@@ -300,7 +300,7 @@ Future<void> _openBrowser(Uri uri) async {
     if (Platform.isMacOS) {
       await Process.start('open', [uri.toString()]);
     } else if (Platform.isWindows) {
-      await Process.start('cmd', ['/c', 'start', '', uri.toString()], runInShell: false);
+      await Process.start('cmd', ['/c', 'start', '', uri.toString()]);
     } else if (Platform.isLinux) {
       await Process.start('xdg-open', [uri.toString()]);
     }

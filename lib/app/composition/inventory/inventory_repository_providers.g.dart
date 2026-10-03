@@ -8,9 +8,12 @@ part of 'inventory_repository_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Composes stateless inventory reads for the configured API and language.
 
 @ProviderFor(inventoryRepository)
 final inventoryRepositoryProvider = InventoryRepositoryProvider._();
+
+/// Composes stateless inventory reads for the configured API and language.
 
 final class InventoryRepositoryProvider
     extends
@@ -20,6 +23,7 @@ final class InventoryRepositoryProvider
           InventoryRepository
         >
     with $Provider<InventoryRepository> {
+  /// Composes stateless inventory reads for the configured API and language.
   InventoryRepositoryProvider._()
     : super(
         from: null,

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Route lifecycle host that starts bootstrap while Splash is mounted.
 class StartupSessionHost extends ConsumerStatefulWidget {
+  /// Creates a splash host that starts bootstrap on mounting.
   const StartupSessionHost({super.key});
 
   @override

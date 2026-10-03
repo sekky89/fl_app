@@ -1,14 +1,16 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Presents authentication actions and authentication progress.
 class LoginScreen extends ConsumerWidget {
+  /// Creates the authentication screen with session-owned actions.
   const LoginScreen({super.key});
 
   @override
@@ -86,7 +88,9 @@ class LoginScreen extends ConsumerWidget {
   }
 }
 
+/// Blocks navigation while the login-session configuration is loaded.
 class SessionLoadingScreen extends StatelessWidget {
+  /// Creates the blocking session-configuration progress screen.
   const SessionLoadingScreen({super.key});
 
   @override
@@ -107,7 +111,9 @@ class SessionLoadingScreen extends StatelessWidget {
   }
 }
 
+/// Presents session-configuration failure and a logout recovery action.
 class ConfigurationErrorScreen extends ConsumerWidget {
+  /// Creates the session-configuration recovery screen.
   const ConfigurationErrorScreen({super.key});
 
   @override

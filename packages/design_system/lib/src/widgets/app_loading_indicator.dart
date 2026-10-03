@@ -1,14 +1,15 @@
+import 'package:design_system/src/automation/semantic_id.dart';
 import 'package:flutter/material.dart';
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/semantic_id.dart';
-
 /// A consistently sized progress indicator with an automation identifier.
 class LoadingIndicator extends StatelessWidget {
+  /// Creates an identified indeterminate indicator with explicit dimensions.
   const LoadingIndicator({
     required this.semanticId,
     this.semanticsLabel,
@@ -17,9 +18,16 @@ class LoadingIndicator extends StatelessWidget {
     super.key,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Accessible description supplied by the caller.
   final String? semanticsLabel;
+
+  /// Width and height of the indicator in logical pixels.
   final double size;
+
+  /// Thickness of the progress arc in logical pixels.
   final double strokeWidth;
 
   @override
@@ -37,6 +45,7 @@ class LoadingIndicator extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Progress', type: LoadingIndicator, path: '[Components]')
 Widget loadingIndicatorUseCase(BuildContext context) => LoadingIndicator(
   semanticId: const SemanticId('catalog.loading-indicator'),

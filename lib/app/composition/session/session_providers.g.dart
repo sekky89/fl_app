@@ -8,9 +8,12 @@ part of 'session_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Supplies session snapshots through a stateless repository boundary.
 
 @ProviderFor(sessionRepository)
 final sessionRepositoryProvider = SessionRepositoryProvider._();
+
+/// Supplies session snapshots through a stateless repository boundary.
 
 final class SessionRepositoryProvider
     extends
@@ -20,6 +23,7 @@ final class SessionRepositoryProvider
           SessionRepository
         >
     with $Provider<SessionRepository> {
+  /// Supplies session snapshots through a stateless repository boundary.
   SessionRepositoryProvider._()
     : super(
         from: null,
@@ -56,12 +60,17 @@ final class SessionRepositoryProvider
 
 String _$sessionRepositoryHash() => r'7c4935cfb58601834b468659443b6e2def764303';
 
+/// Minimum initial splash delay, overridable by deterministic tests.
+
 @ProviderFor(splashDelay)
 final splashDelayProvider = SplashDelayProvider._();
+
+/// Minimum initial splash delay, overridable by deterministic tests.
 
 final class SplashDelayProvider
     extends $FunctionalProvider<Duration, Duration, Duration>
     with $Provider<Duration> {
+  /// Minimum initial splash delay, overridable by deterministic tests.
   SplashDelayProvider._()
     : super(
         from: null,

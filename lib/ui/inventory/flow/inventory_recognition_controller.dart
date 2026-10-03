@@ -12,64 +12,76 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'inventory_recognition_controller.freezed.dart';
 part 'inventory_recognition_controller.g.dart';
 
+/// Recognition status retained for the active inventory flow.
 sealed class InventoryRecognitionState {
+  /// Initializes the common recognition-state base.
   const InventoryRecognitionState();
 }
 
+/// Recognition is waiting for the platform permission decision.
 @freezed
 abstract class InventoryRecognitionCheckingPermission extends InventoryRecognitionState
     with _$InventoryRecognitionCheckingPermission {
-  const InventoryRecognitionCheckingPermission._() : super();
-
+  /// Marks permission checking before the session accepts results.
   const factory InventoryRecognitionCheckingPermission() = _InventoryRecognitionCheckingPermission;
+  const InventoryRecognitionCheckingPermission._() : super();
 }
 
-enum InventoryRecognitionSettingsIntent { openApplicationSettings }
+/// Screen action available when permission cannot be requested again.
+enum InventoryRecognitionSettingsIntent {
+  /// Ask the View to open the platform application settings.
+  openApplicationSettings,
+}
 
+/// Permission rejection with an optional application-settings action.
 @freezed
 abstract class InventoryRecognitionPermissionDeniedState extends InventoryRecognitionState
     with _$InventoryRecognitionPermissionDeniedState {
-  const InventoryRecognitionPermissionDeniedState._() : super();
-
+  /// Records the denied permission and available settings action.
   const factory InventoryRecognitionPermissionDeniedState({
     required RecognitionPermissionState permissionState,
     InventoryRecognitionSettingsIntent? settingsIntent,
   }) = _InventoryRecognitionPermissionDeniedState;
+  const InventoryRecognitionPermissionDeniedState._() : super();
 }
 
+/// The recognition session is accepting results.
 @freezed
 abstract class InventoryRecognitionRunning extends InventoryRecognitionState with _$InventoryRecognitionRunning {
-  const InventoryRecognitionRunning._() : super();
-
+  /// Marks a session ready to accept recognition callbacks.
   const factory InventoryRecognitionRunning() = _InventoryRecognitionRunning;
+  const InventoryRecognitionRunning._() : super();
 }
 
+/// A recognized product has been applied to the inventory count.
 @freezed
 abstract class InventoryRecognitionAcceptedState extends InventoryRecognitionState
     with _$InventoryRecognitionAcceptedState {
-  const InventoryRecognitionAcceptedState._() : super();
-
+  /// Records the scan already applied to the count.
   const factory InventoryRecognitionAcceptedState(InventoryScanResult scanResult) = _InventoryRecognitionAcceptedState;
+  const InventoryRecognitionAcceptedState._() : super();
 }
 
+/// A result rejected either by the adapter or the inventory flow.
 @freezed
 abstract class InventoryRecognitionRejectedState extends InventoryRecognitionState
     with _$InventoryRecognitionRejectedState {
-  const InventoryRecognitionRejectedState._() : super();
-
+  /// Records exactly one rejection source.
   @Assert('(adapterReason == null) != (inventoryResult == null)', 'Exactly one rejection source must be provided.')
   const factory InventoryRecognitionRejectedState({
     InventoryRecognitionRejection? adapterReason,
     InventoryActionResult? inventoryResult,
   }) = _InventoryRecognitionRejectedState;
+  const InventoryRecognitionRejectedState._() : super();
 }
 
+/// Platform or session failure to present on the scan surface.
 @freezed
 abstract class InventoryRecognitionFailureState extends InventoryRecognitionState
     with _$InventoryRecognitionFailureState {
-  const InventoryRecognitionFailureState._() : super();
-
+  /// Records the platform failure for scan feedback.
   const factory InventoryRecognitionFailureState(RecognitionFailure failure) = _InventoryRecognitionFailureState;
+  const InventoryRecognitionFailureState._() : super();
 }
 
 /// Owns recognition resources for one inventory business-flow instance.
@@ -99,6 +111,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     return const InventoryRecognitionCheckingPermission();
   }
 
+  /// Serializes permission checking and startup of the recognition session.
   Future<void> start() {
     if (_disposed) {
       throw StateError('Cannot start a disposed inventory recognition controller.');
@@ -168,6 +181,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     }
   }
 
+  /// Stops accepting callbacks before serializing a platform pause.
   Future<void> pause() {
     if (_disposed) return _disposeFuture ?? Future.value();
     _acceptingCallbacks = false;
@@ -190,6 +204,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     }
   }
 
+  /// Serializes session resume and accepts callbacks after it succeeds.
   Future<void> resume() {
     if (_disposed) return _disposeFuture ?? Future.value();
     return _lifecycle = _lifecycle.then((_) => _resume());
@@ -214,6 +229,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     }
   }
 
+  /// Serializes shutdown and invalidates callbacks from the previous run.
   Future<void> stop() {
     if (_disposed) return _disposeFuture ?? Future.value();
     return _lifecycle = _lifecycle.then((_) => _stop());
@@ -229,6 +245,7 @@ final class InventoryRecognitionController extends _$InventoryRecognitionControl
     await _session.stop();
   }
 
+  /// Releases recognition subscriptions and platform resources once.
   Future<void> dispose() => _disposeResources();
 
   void _handleResult(RecognitionResult result, int generation) {

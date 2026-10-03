@@ -57,12 +57,7 @@ Directory _findRepositoryRoot(Directory start) {
 final class _Options {
   const _Options({required this.changedPaths, required this.fromRevision, required this.format, this.outputPath});
 
-  final List<String> changedPaths;
-  final String fromRevision;
-  final String format;
-  final String? outputPath;
-
-  static _Options parse(List<String> arguments) {
+  factory _Options.parse(List<String> arguments) {
     final changed = <String>[];
     var from = '@-';
     var format = 'markdown';
@@ -92,4 +87,9 @@ final class _Options {
     }
     return _Options(changedPaths: changed, fromRevision: from, format: format, outputPath: output);
   }
+
+  final List<String> changedPaths;
+  final String fromRevision;
+  final String format;
+  final String? outputPath;
 }

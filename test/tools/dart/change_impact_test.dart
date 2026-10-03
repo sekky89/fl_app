@@ -37,7 +37,11 @@ void main() {
     expect(report.changedHandwrittenFiles, ['lib/domain/item.dart']);
     expect(
       report.downstreamDartFiles,
-      containsAll(['lib/infrastructure/item_repository.dart', 'lib/ui/item_screen.dart', 'test/ui/item_screen_test.dart']),
+      containsAll([
+        'lib/infrastructure/item_repository.dart',
+        'lib/ui/item_screen.dart',
+        'test/ui/item_screen_test.dart',
+      ]),
     );
     expect(
       report.impactedModules,

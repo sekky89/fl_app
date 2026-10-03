@@ -1,18 +1,19 @@
+import 'package:design_system/src/automation/semantic_id.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
-
-import '../foundations/app_tokens.dart';
-import '../automation/semantic_id.dart';
 
 /// A presentational, application-blocking surface.
 ///
 /// Queueing, priorities, localization, and business decisions intentionally
 /// remain outside the design system.
 class BlockingOverlay extends StatelessWidget {
+  /// Creates a blocking surface; optional secondary action values must agree.
   const BlockingOverlay({
     required this.semanticId,
     required this.title,
@@ -33,18 +34,36 @@ class BlockingOverlay extends StatelessWidget {
          'secondaryActionSemanticId is required exactly when a secondary action is present.',
        );
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Caller-provided supporting text rendered below the heading.
   final String message;
+
+  /// Visible text for the primary action.
   final String primaryActionLabel;
+
+  /// Primary handler; null renders the action disabled.
   final VoidCallback? onPrimaryAction;
+
+  /// Stable identifier of the primary action.
   final SemanticId primaryActionSemanticId;
+
+  /// Secondary action text; requires its handler and identifier together.
   final String? secondaryActionLabel;
+
+  /// Optional secondary handler supplied with its label and identifier.
   final VoidCallback? onSecondaryAction;
+
+  /// Stable identifier supplied when a secondary action is present.
   final SemanticId? secondaryActionSemanticId;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedActionId = secondaryActionSemanticId;
     return Semantics(
       identifier: semanticId.value,
       container: true,
@@ -78,9 +97,9 @@ class BlockingOverlay extends StatelessWidget {
                             const SizedBox(height: AppSpacing.large),
                             if (secondaryActionLabel != null) ...[
                               Semantics(
-                                key: ValueKey<String>(secondaryActionSemanticId!.value),
-                                identifier: secondaryActionSemanticId!.value,
-                                label: secondaryActionLabel!,
+                                key: ValueKey<String>(resolvedActionId!.value),
+                                identifier: resolvedActionId.value,
+                                label: secondaryActionLabel,
                                 button: true,
                                 enabled: onSecondaryAction != null,
                                 onTap: onSecondaryAction,
@@ -123,6 +142,7 @@ class BlockingOverlay extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Actions', type: BlockingOverlay, path: '[Components]')
 Widget blockingOverlayUseCase(BuildContext context) {
   final hasSecondaryAction = context.knobs.boolean(label: 'Secondary action', initialValue: true);

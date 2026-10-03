@@ -89,7 +89,7 @@ final class FlavorContract {
     );
     final androidResources = Directory.fromUri(repositoryRoot.uri.resolve('android/app/src/main/res/drawable/'));
     final iosAssets = Directory.fromUri(repositoryRoot.uri.resolve('ios/Runner/Assets.xcassets/'));
-    _expect(iosEntitlements, 'webcredentials:\$(AUTH0_DOMAIN)', 'iOS Auth0 associated domain', errors);
+    _expect(iosEntitlements, r'webcredentials:$(AUTH0_DOMAIN)', 'iOS Auth0 associated domain', errors);
 
     for (final flavor in flavors.values) {
       _expect(fnox, '[profiles.${flavor.fnoxProfile}.secrets]', 'fnox profile ${flavor.fnoxProfile}', errors);
@@ -109,7 +109,7 @@ final class FlavorContract {
       _expect(config.value, 'CLANG_ENABLE_MODULES=YES', 'iOS ${config.key} Clang modules', errors);
       _expect(
         config.value,
-        'LD_RUNPATH_SEARCH_PATHS=\$(inherited) @executable_path/Frameworks',
+        r'LD_RUNPATH_SEARCH_PATHS=$(inherited) @executable_path/Frameworks',
         'iOS ${config.key} runtime framework search path',
         errors,
       );
@@ -203,7 +203,7 @@ void _validateIos(
     for (final mode in ['Debug', 'Profile', 'Release']) {
       _expect(contents, '$mode-${flavor.name}', 'iOS scheme ${flavor.name} $mode mapping', errors);
     }
-    const lldbInit = 'customLLDBInitFile="\$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"';
+    const lldbInit = r'customLLDBInitFile="$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"';
     if (RegExp(RegExp.escape(lldbInit)).allMatches(contents).length < 2) {
       errors.add('iOS scheme ${flavor.name} must configure Flutter LLDB init for Run and Test');
     }

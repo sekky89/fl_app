@@ -34,9 +34,10 @@ void main() {
     final error = StateError('sensitive payload');
     final stack = StackTrace.fromString('https://example.test/path?token=secret');
 
-    recorder.recordFatal(AppLogEvent.flutterFrameworkUnhandled, error, stack);
-    recorder.recordFatal(AppLogEvent.flutterFrameworkUnhandled, error, stack);
-    recorder.recordNonFatal(AppLogEvent.responseDecodeFailed, StateError('another sensitive payload'), stack);
+    recorder
+      ..recordFatal(AppLogEvent.flutterFrameworkUnhandled, error, stack)
+      ..recordFatal(AppLogEvent.flutterFrameworkUnhandled, error, stack)
+      ..recordNonFatal(AppLogEvent.responseDecodeFailed, StateError('another sensitive payload'), stack);
     await Future<void>.delayed(Duration.zero);
 
     expect(sink.records, hasLength(2));

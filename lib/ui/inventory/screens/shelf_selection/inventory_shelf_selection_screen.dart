@@ -1,22 +1,25 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
+import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:fl_app/ui/inventory/screens/shelf_selection/inventory_shelf_selection_view_model.dart';
-import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 
+/// Loads shelves and owns entry and exit of the inventory business flow.
 class InventoryShelfSelectionScreen extends ConsumerStatefulWidget {
+  /// Creates shelf selection for the declared session workflow.
   const InventoryShelfSelectionScreen({required this.workflowId, super.key});
 
+  /// Session workflow identity used when resolving typed business routes.
   final String workflowId;
 
   @override

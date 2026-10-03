@@ -1,17 +1,25 @@
+import 'package:design_system/src/automation/semantic_id.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../foundations/app_tokens.dart';
-import '../automation/semantic_id.dart';
+/// Selects the presentation and observable state of a content-area card.
+enum StateCardVariant {
+  /// No content is available yet.
+  empty,
 
-enum StateCardVariant { empty, error }
+  /// Content could not be loaded or an operation failed.
+  error,
+}
 
 /// A non-blocking empty or error state suitable for lists and content areas.
 class StateCard extends StatelessWidget {
+  /// Creates a feedback card; optional action values must be supplied together.
   const StateCard({
     required this.semanticId,
     required this.variant,
@@ -31,17 +39,33 @@ class StateCard extends StatelessWidget {
          'actionSemanticId is required exactly when an action is present.',
        );
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Selects empty-state or error-state colors, icon, and observable semantics.
   final StateCardVariant variant;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Caller-provided supporting text; omitted when no explanation is needed.
   final String? message;
+
+  /// Optional action text supplied together with its handler and identifier.
   final String? actionLabel;
+
+  /// Stable action identifier supplied when an action is present.
   final SemanticId? actionSemanticId;
+
+  /// Optional caller-owned action handler.
   final VoidCallback? onAction;
+
+  /// Visual icon; state surfaces choose a default when omitted.
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedActionId = actionSemanticId;
     final colorScheme = Theme.of(context).colorScheme;
     final isError = variant == StateCardVariant.error;
     final foreground = isError ? colorScheme.onErrorContainer : colorScheme.onSurfaceVariant;
@@ -79,9 +103,9 @@ class StateCard extends StatelessWidget {
               if (actionLabel != null) ...[
                 const SizedBox(height: AppSpacing.medium),
                 Semantics(
-                  key: ValueKey<String>(actionSemanticId!.value),
-                  identifier: actionSemanticId!.value,
-                  label: actionLabel!,
+                  key: ValueKey<String>(resolvedActionId!.value),
+                  identifier: resolvedActionId.value,
+                  label: actionLabel,
                   button: true,
                   enabled: onAction != null,
                   onTap: onAction,
@@ -97,6 +121,7 @@ class StateCard extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Empty or error', type: StateCard, path: '[Components]')
 Widget stateCardUseCase(BuildContext context) {
   final hasAction = context.knobs.boolean(label: 'Action', initialValue: true);

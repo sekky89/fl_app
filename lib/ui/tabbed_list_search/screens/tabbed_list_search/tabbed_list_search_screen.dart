@@ -5,9 +5,12 @@ import 'package:fl_app/ui/tabbed_list_search/screens/tabbed_list_search/tabbed_l
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Renders tabs and draft search controls with widget-owned tab animation.
 class TabbedListSearchScreen extends ConsumerStatefulWidget {
+  /// Creates the search screen with an optional View-owned back action.
   const TabbedListSearchScreen({super.key, this.onBack});
 
+  /// Optional View-owned handler for the screen back action.
   final VoidCallback? onBack;
 
   @override

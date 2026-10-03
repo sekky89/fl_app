@@ -1,27 +1,32 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
-import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
-import 'package:fl_app/ui/inventory/screens/counting/widgets/inventory_scan_sheet.dart';
+import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
 import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_view_model.dart';
-import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
+import 'package:fl_app/ui/inventory/screens/counting/widgets/inventory_scan_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Renders count inputs and owns form, focus, scroll, and discard-dialog resources.
 class InventoryCountingScreen extends ConsumerStatefulWidget {
+  /// Creates counting for the workflow and preceding shelf route identity.
   const InventoryCountingScreen({required this.workflowId, required this.step1ItemId, super.key});
 
+  /// Session workflow identity used when resolving typed business routes.
   final String workflowId;
+
+  /// Selected shelf route identity supplied by the preceding workflow step.
   final String step1ItemId;
 
   @override
@@ -371,7 +376,7 @@ class _InventoryLineCard extends StatefulWidget {
 }
 
 class _InventoryLineCardState extends State<_InventoryLineCard> {
-  final _fieldKey = GlobalKey();
+  final GlobalKey<State<StatefulWidget>> _fieldKey = GlobalKey();
   final _focusNode = FocusNode();
   late final TextEditingController _controller;
 

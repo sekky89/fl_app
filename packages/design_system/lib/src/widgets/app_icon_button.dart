@@ -1,15 +1,16 @@
-import 'package:flutter/material.dart' hide IconButton;
+import 'package:design_system/src/automation/semantic_id.dart';
 import 'package:flutter/material.dart' as material show IconButton;
+import 'package:flutter/material.dart' hide IconButton;
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/semantic_id.dart';
-
 /// Standard icon-only action with a stable automation contract.
 class IconButton extends StatelessWidget {
+  /// Creates an identified icon action; a null handler disables interaction.
   const IconButton({
     required this.semanticId,
     required this.tooltip,
@@ -22,13 +23,28 @@ class IconButton extends StatelessWidget {
     super.key,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Visible tooltip and accessible action label.
   final String tooltip;
+
+  /// Visual icon; state surfaces choose a default when omitted.
   final Widget icon;
+
+  /// Caller-owned action handler; nullable handlers render disabled controls.
   final VoidCallback? onPressed;
+
+  /// Optional icon dimension passed to the Material control.
   final double? iconSize;
+
+  /// Optional content inset passed to the Material control.
   final EdgeInsetsGeometry? padding;
+
+  /// Optional size constraints passed to the Material control.
   final BoxConstraints? constraints;
+
+  /// Optional Material button styling.
   final ButtonStyle? style;
 
   @override
@@ -53,6 +69,7 @@ class IconButton extends StatelessWidget {
   );
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Playground', type: IconButton, path: '[Components]')
 Widget iconButtonUseCase(BuildContext context) => IconButton(
   semanticId: const SemanticId('catalog.app-icon-button'),

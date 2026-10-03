@@ -1,11 +1,13 @@
-import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
+import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:talker/talker.dart';
 
+/// Logger that discards application diagnostics.
 class NoopAppLogger implements AppLogger {
+  /// Creates a logger that discards every diagnostic event.
   const NoopAppLogger();
 
   @override
@@ -26,7 +28,9 @@ class NoopAppLogger implements AppLogger {
   void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 }
 
+/// Logger forwarding errors through the normalized release telemetry recorder.
 class ReleaseTelemetryAppLogger implements AppLogger {
+  /// Routes logged errors through the supplied telemetry recorder.
   const ReleaseTelemetryAppLogger(this._recorder);
 
   final ReleaseTelemetryRecorder _recorder;
@@ -49,7 +53,9 @@ class ReleaseTelemetryAppLogger implements AppLogger {
   void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
 }
 
+/// Development logger formatting application events and their diagnostic context.
 class TalkerAppLogger implements AppLogger {
+  /// Writes application diagnostics to the supplied development logger.
   const TalkerAppLogger(this._talker);
 
   final Talker _talker;
@@ -87,21 +93,31 @@ class TalkerAppLogger implements AppLogger {
   }
 }
 
+/// Development diagnostic adapters sharing one bounded Talker history.
 class AppLogging {
   AppLogging._(this.talker)
     : logger = TalkerAppLogger(talker),
       routeObserver = SafeTalkerRouteObserver(talker),
       dioDiagnostics = DevelopmentDioDiagnostics(talker);
 
+  /// Creates shared development adapters with a bounded diagnostic history.
   factory AppLogging.create() {
     return AppLogging._(Talker(settings: TalkerSettings(maxHistoryItems: 500)));
   }
 
+  /// Bounded development diagnostic history shared by these adapters.
   final Talker talker;
+
+  /// Optional application event logger.
   final AppLogger logger;
+
+  /// Navigation observer exposing only stable route identifiers.
   final NavigatorObserver routeObserver;
+
+  /// Detailed development-only diagnostics for API transports.
   final DevelopmentDioDiagnostics dioDiagnostics;
 
+  /// Chains existing Flutter handlers and records otherwise unhandled errors.
   void installFlutterErrorHandlers({ReleaseTelemetryRecorder? releaseTelemetry}) {
     final previousFlutterErrorHandler = FlutterError.onError;
     FlutterError.onError = (details) {
@@ -123,6 +139,7 @@ class AppLogging {
   }
 }
 
+/// Chains existing Flutter handlers with normalized fatal telemetry reporting.
 void installReleaseFlutterErrorHandlers(ReleaseTelemetryRecorder releaseTelemetry) {
   final previousFlutterErrorHandler = FlutterError.onError;
   FlutterError.onError = (details) {
@@ -144,6 +161,7 @@ void installReleaseFlutterErrorHandlers(ReleaseTelemetryRecorder releaseTelemetr
 /// Logs only a stable route name (or route type), never route arguments,
 /// locations, path parameters, or query parameters.
 class SafeTalkerRouteObserver extends NavigatorObserver {
+  /// Reports route lifecycle events through the supplied development logger.
   SafeTalkerRouteObserver(Talker talker) : _logger = TalkerAppLogger(talker);
 
   final AppLogger _logger;

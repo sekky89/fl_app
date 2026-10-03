@@ -8,10 +8,13 @@ part of 'inventory_flow_store.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Supplies the operation identity generator independently of flow state.
 
 @ProviderFor(inventoryOperationIdFactory)
 final inventoryOperationIdFactoryProvider =
     InventoryOperationIdFactoryProvider._();
+
+/// Supplies the operation identity generator independently of flow state.
 
 final class InventoryOperationIdFactoryProvider
     extends
@@ -21,6 +24,7 @@ final class InventoryOperationIdFactoryProvider
           InventoryOperationIdFactory
         >
     with $Provider<InventoryOperationIdFactory> {
+  /// Supplies the operation identity generator independently of flow state.
   InventoryOperationIdFactoryProvider._()
     : super(
         from: null,
@@ -58,11 +62,15 @@ final class InventoryOperationIdFactoryProvider
 String _$inventoryOperationIdFactoryHash() =>
     r'1d2dba5af2bc4a965e905e117dfedd691b90ed0f';
 
+/// Owns in-memory counting data, cancellable reads, and explicit submission retries.
+
 @ProviderFor(InventoryFlowStore)
 final inventoryFlowStoreProvider = InventoryFlowStoreProvider._();
 
+/// Owns in-memory counting data, cancellable reads, and explicit submission retries.
 final class InventoryFlowStoreProvider
     extends $NotifierProvider<InventoryFlowStore, InventoryFlowState> {
+  /// Owns in-memory counting data, cancellable reads, and explicit submission retries.
   InventoryFlowStoreProvider._()
     : super(
         from: null,
@@ -92,6 +100,8 @@ final class InventoryFlowStoreProvider
 
 String _$inventoryFlowStoreHash() =>
     r'7bd048259147af573c2a7512e73cb1b5bb0939f7';
+
+/// Owns in-memory counting data, cancellable reads, and explicit submission retries.
 
 abstract class _$InventoryFlowStore extends $Notifier<InventoryFlowState> {
   InventoryFlowState build();

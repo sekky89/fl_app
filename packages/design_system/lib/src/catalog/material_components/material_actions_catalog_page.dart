@@ -1,18 +1,22 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialActionsCatalogPage, path: '[Material]/components')
 Widget materialActionsOverview(BuildContext context) {
   return MaterialActionsCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
+/// Interactive examples of Material action controls.
 class MaterialActionsCatalogPage extends StatefulWidget {
+  /// Creates action specimens with optional Japanese preview labels.
   const MaterialActionsCatalogPage({this.japanese = false, super.key});
 
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -44,7 +48,6 @@ class _MaterialActionsCatalogPageState extends State<MaterialActionsCatalogPage>
               MaterialVariantGroup(
                 label: text('Enabled', '有効'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
@@ -59,7 +62,6 @@ class _MaterialActionsCatalogPageState extends State<MaterialActionsCatalogPage>
               MaterialVariantGroup(
                 label: text('With icon', 'アイコン付き'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
@@ -94,7 +96,6 @@ class _MaterialActionsCatalogPageState extends State<MaterialActionsCatalogPage>
               MaterialVariantGroup(
                 label: text('Disabled', '無効'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
@@ -118,7 +119,6 @@ class _MaterialActionsCatalogPageState extends State<MaterialActionsCatalogPage>
               MaterialVariantGroup(
                 label: text('Standard constructors', '標準コンストラクター'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.medium,
                   runSpacing: AppSpacing.medium,
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -165,7 +165,6 @@ class _MaterialActionsCatalogPageState extends State<MaterialActionsCatalogPage>
           id: 'actions.fabs',
           title: text('Floating action buttons', 'フローティングアクションボタン'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             crossAxisAlignment: WrapCrossAlignment.center,

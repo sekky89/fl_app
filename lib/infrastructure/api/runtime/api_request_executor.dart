@@ -4,10 +4,12 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/infrastructure/api/runtime/api_request_cancellation.dart';
 import 'package:fl_app/infrastructure/api/runtime/api_transport_exception.dart';
 
+/// Transport request receiving its owned Dio cancellation token.
 typedef ApiRequest<T> = Future<T> Function(CancelToken cancelToken);
 
 /// Owns request deadlines, transport cancellation, and Dio error normalization.
 final class ApiRequestExecutor {
+  /// Creates an executor, rejecting a non-positive request deadline.
   factory ApiRequestExecutor({Duration timeout = const Duration(seconds: 15)}) {
     if (timeout <= Duration.zero) {
       throw ArgumentError.value(timeout, 'timeout', 'must be positive');
@@ -17,8 +19,10 @@ final class ApiRequestExecutor {
 
   const ApiRequestExecutor._(this.timeout);
 
+  /// Deadline enforced for a request before a timeout failure is returned.
   final Duration timeout;
 
+  /// Executes a request with deadline, cancellation, and normalized failures.
   Future<T> execute<T>(ApiRequest<T> request, {ApiRequestCancellation? cancellation}) async {
     final cancelToken = CancelToken();
     final removeCancellationListener = cancellation?.addListener(() => cancelToken.cancel('caller cancelled'));

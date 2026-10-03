@@ -13,14 +13,21 @@ part 'app_locale_provider.g.dart';
 /// prevents UI and transport configuration from resolving the platform locale
 /// independently.
 enum ResolvedAppLocale {
+  /// Japanese presentation and transport language.
   japanese(Locale('ja'), 'ja'),
+
+  /// English presentation and transport language, also used as the fallback.
   english(Locale('en'), 'en');
 
   const ResolvedAppLocale(this.locale, this.acceptLanguage);
 
+  /// Flutter locale used by application localization delegates.
   final Locale locale;
+
+  /// Language code supplied to HTTP requests.
   final String acceptLanguage;
 
+  /// Uses Japanese when the preferred platform language is Japanese; otherwise English.
   static ResolvedAppLocale fromPlatformLocales(List<Locale> locales) {
     if (locales.isNotEmpty && locales.first.languageCode.toLowerCase() == 'ja') {
       return japanese;
@@ -29,11 +36,13 @@ enum ResolvedAppLocale {
   }
 }
 
+/// App-lifetime owner of the locale shared by presentation and HTTP consumers.
 @Riverpod(keepAlive: true)
 final class AppLocaleController extends _$AppLocaleController {
   @override
   ResolvedAppLocale build() => ResolvedAppLocale.fromPlatformLocales(PlatformDispatcher.instance.locales);
 
+  /// Re-resolves the shared locale when the platform language preference changes.
   void platformLocalesChanged(List<Locale>? locales) {
     state = ResolvedAppLocale.fromPlatformLocales(locales ?? const <Locale>[]);
   }
@@ -41,8 +50,10 @@ final class AppLocaleController extends _$AppLocaleController {
 
 /// Bridges Flutter's runtime locale notification into App-scope state.
 final class AppLocaleBinding extends ConsumerStatefulWidget {
+  /// Creates a lifecycle bridge around the localized application subtree.
   const AppLocaleBinding({required this.child, super.key});
 
+  /// Application subtree that receives the resolved locale.
   final Widget child;
 
   @override

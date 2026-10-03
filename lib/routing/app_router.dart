@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
@@ -12,6 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
 
+/// Owns routing resources and replaces the graph when the session snapshot changes.
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
   final navigatorObservers = ref.watch(navigatorObserversProvider);
@@ -83,6 +84,9 @@ String _fixedLocationFor(SessionState session) => switch (session.status) {
   SessionStatus.configurationError => const ConfigurationErrorRoute().location,
 };
 
+/// Resolves a unique session route and its declared parameters to a location.
+///
+/// Throws [StateError] when [routeId] is not registered exactly once.
 String resolveRouteLocation(
   GoRouter router,
   SessionConfiguration configuration,
@@ -99,6 +103,7 @@ String resolveRouteLocation(
   );
 }
 
+/// Resolves the unique route associated with [screenId] in the session snapshot.
 String resolveScreenLocation(
   GoRouter router,
   SessionConfiguration configuration,

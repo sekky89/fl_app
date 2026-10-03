@@ -1,33 +1,74 @@
 import 'package:fl_app/domain/session/session_configuration.dart';
 
+/// Validation failures that prevent activating a session route snapshot.
 enum ConfigurationIssueCode {
+  /// The snapshot uses an unsupported configuration schema.
   unsupportedSchema,
+
+  /// The menu exceeds the supported workflow count.
   tooManyWorkflows,
+
+  /// The snapshot exceeds the supported route count.
   tooManyRoutes,
+
+  /// A workflow menu position falls outside the supported range.
   invalidMenuOrder,
+
+  /// Two workflows use the same identifier.
   duplicateWorkflowId,
+
+  /// Two workflows use the same menu position.
   duplicateMenuOrder,
+
+  /// Two routes use the same identifier.
   duplicateRouteId,
+
+  /// Two routes use the same path.
   duplicateRoutePath,
+
+  /// A route references a screen not implemented by the application.
   unknownScreen,
+
+  /// A route references a parent absent from the snapshot.
   missingParent,
+
+  /// Route parent relationships form a cycle.
   cyclicRoute,
+
+  /// A workflow root references a route absent from the snapshot.
   missingWorkflowRoute,
+
+  /// Workflow step routes do not form the required root-and-child relationship.
   invalidWorkflowSteps,
+
+  /// A workflow route has incompatible screen, scope, presentation, or parameters.
   invalidRouteContract,
+
+  /// A route cannot be reached from any workflow root.
   unreachableRoute,
+
+  /// A required Japanese or English label is blank.
   missingLocale,
 }
 
+/// One invalid configuration contract and the subject that violated it.
 final class ConfigurationIssue {
+  /// Identifies the violated contract and the offending configuration value.
   const ConfigurationIssue(this.code, this.subject);
+
+  /// Optional stable adapter or server failure code.
   final ConfigurationIssueCode code;
+
+  /// Identifier or value locating the invalid configuration entry.
   final String subject;
 }
 
+/// Checks the loaded menu and route graph before session activation.
 abstract final class SessionConfigurationValidator {
+  /// Configuration schema version accepted by this application.
   static const supportedSchemaVersion = 1;
 
+  /// Collects schema, menu, localization, and route-contract violations.
   static List<ConfigurationIssue> validate(
     SessionConfiguration configuration, {
     required Set<String> supportedScreenIds,
@@ -110,7 +151,7 @@ abstract final class SessionConfigurationValidator {
   }
 
   static bool _hasPathParameters(String path, Set<String> required) {
-    final parameters = RegExp(r':([A-Za-z][A-Za-z0-9_]*)').allMatches(path).map((match) => match.group(1)!).toSet();
+    final parameters = RegExp(':([A-Za-z][A-Za-z0-9_]*)').allMatches(path).map((match) => match.group(1)!).toSet();
     return parameters.containsAll(required);
   }
 

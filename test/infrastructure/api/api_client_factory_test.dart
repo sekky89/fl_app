@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:fl_app/infrastructure/api/api_runtime.dart';
-import 'package:fl_app/infrastructure/api/api_client_factory.dart';
-import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
+import 'package:fl_app/infrastructure/api/api_client_factory.dart';
+import 'package:fl_app/infrastructure/api/api_runtime.dart';
+import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talker/talker.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';

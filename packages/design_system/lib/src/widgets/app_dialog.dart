@@ -1,15 +1,15 @@
 import 'dart:async';
 
+import 'package:design_system/src/automation/semantic_id.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Center, FilledButton, Scaffold;
 // Dev-only catalog support; Widgetbook remains package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/semantic_id.dart';
-
 /// An independently styled and handled action in an [AppDialog].
 class AppDialogAction {
+  /// Creates a caller-owned action with its stable identifier and handler.
   const AppDialogAction({
     required this.semanticId,
     required this.label,
@@ -19,16 +19,28 @@ class AppDialogAction {
     this.isDestructiveAction = false,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Visible label supplied by the caller.
   final String label;
+
+  /// Caller-owned handler invoked when this action is selected.
   final VoidCallback onPressed;
+
+  /// Optional action text styling overriding the dialog default.
   final TextStyle? textStyle;
+
+  /// Whether Cupertino emphasizes this as the preferred action.
   final bool isDefaultAction;
+
+  /// Whether Cupertino uses destructive-action styling.
   final bool isDestructiveAction;
 }
 
 /// Provider-free Cupertino dialog with an arbitrary number of actions.
 class AppDialog extends StatelessWidget {
+  /// Creates an identified Cupertino dialog with ordered caller-owned actions.
   const AppDialog({
     required this.semanticId,
     required this.title,
@@ -37,9 +49,16 @@ class AppDialog extends StatelessWidget {
     super.key,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Caller-provided supporting text rendered below the heading.
   final String message;
+
+  /// Actions rendered in order; each owns its label, styling, and handler.
   final List<AppDialogAction> actions;
 
   @override
@@ -72,6 +91,7 @@ class AppDialog extends StatelessWidget {
   );
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Multiple actions', type: AppDialog, path: '[Components]')
 Widget appDialogUseCase(BuildContext context) => Scaffold(
   body: Center(

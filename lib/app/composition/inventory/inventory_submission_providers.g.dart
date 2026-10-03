@@ -8,10 +8,17 @@ part of 'inventory_submission_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Resolves update metadata from the active validated login-session snapshot.
+///
+/// Throws [StateError] when the session or inventory action is unavailable.
 
 @ProviderFor(configuredInventorySubmissionContext)
 final configuredInventorySubmissionContextProvider =
     ConfiguredInventorySubmissionContextProvider._();
+
+/// Resolves update metadata from the active validated login-session snapshot.
+///
+/// Throws [StateError] when the session or inventory action is unavailable.
 
 final class ConfiguredInventorySubmissionContextProvider
     extends
@@ -21,6 +28,9 @@ final class ConfiguredInventorySubmissionContextProvider
           InventorySubmissionContext
         >
     with $Provider<InventorySubmissionContext> {
+  /// Resolves update metadata from the active validated login-session snapshot.
+  ///
+  /// Throws [StateError] when the session or inventory action is unavailable.
   ConfiguredInventorySubmissionContextProvider._()
     : super(
         from: null,
@@ -59,9 +69,13 @@ final class ConfiguredInventorySubmissionContextProvider
 String _$configuredInventorySubmissionContextHash() =>
     r'10a33f1861e3f30d8a5e8c9dbbb756bee2e288f9';
 
+/// Composes the online submission boundary for inventory updates.
+
 @ProviderFor(inventorySubmissionGateway)
 final inventorySubmissionGatewayProvider =
     InventorySubmissionGatewayProvider._();
+
+/// Composes the online submission boundary for inventory updates.
 
 final class InventorySubmissionGatewayProvider
     extends
@@ -71,6 +85,7 @@ final class InventorySubmissionGatewayProvider
           InventorySubmissionGateway
         >
     with $Provider<InventorySubmissionGateway> {
+  /// Composes the online submission boundary for inventory updates.
   InventorySubmissionGatewayProvider._()
     : super(
         from: null,
@@ -108,9 +123,13 @@ final class InventorySubmissionGatewayProvider
 String _$inventorySubmissionGatewayHash() =>
     r'30db76bd76e9bc6e7b7737d9fbf2ae8dde5fbb65';
 
+/// Exposes configured submission metadata for the active consumer lifetime.
+
 @ProviderFor(inventorySubmissionContext)
 final inventorySubmissionContextProvider =
     InventorySubmissionContextProvider._();
+
+/// Exposes configured submission metadata for the active consumer lifetime.
 
 final class InventorySubmissionContextProvider
     extends
@@ -120,6 +139,7 @@ final class InventorySubmissionContextProvider
           InventorySubmissionContext
         >
     with $Provider<InventorySubmissionContext> {
+  /// Exposes configured submission metadata for the active consumer lifetime.
   InventorySubmissionContextProvider._()
     : super(
         from: null,

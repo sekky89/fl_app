@@ -1,8 +1,7 @@
+import 'package:design_system/src/foundations/app_choice_chip_theme.dart';
+import 'package:design_system/src/foundations/app_layout_theme.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
-
-import 'app_choice_chip_theme.dart';
-import 'app_layout_theme.dart';
-import 'app_tokens.dart';
 
 /// Builds the independently owned custom light theme.
 ///
@@ -132,7 +131,6 @@ ThemeData buildLightVariantTheme({required Color seedColor}) {
 ThemeData _buildBaseTheme(Color seedColor) {
   final generatedColorScheme = ColorScheme.fromSeed(
     seedColor: seedColor,
-    brightness: Brightness.light,
     dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
   );
   final colorScheme = generatedColorScheme.copyWith(

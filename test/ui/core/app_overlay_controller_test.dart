@@ -5,12 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('deduplicates IDs and presents queued effects by priority without preemption', () {
     final container = ProviderContainer.test();
-    final controller = container.read(appOverlayControllerProvider.notifier);
-
-    controller.enqueue(_effect('active', GlobalOverlayPriority.normal));
-    controller.enqueue(_effect('queued-normal', GlobalOverlayPriority.normal));
-    controller.enqueue(_effect('queued-critical', GlobalOverlayPriority.critical));
-    controller.enqueue(_effect('queued-critical', GlobalOverlayPriority.critical));
+    final controller = container.read(appOverlayControllerProvider.notifier)
+      ..enqueue(_effect('active', GlobalOverlayPriority.normal))
+      ..enqueue(_effect('queued-normal', GlobalOverlayPriority.normal))
+      ..enqueue(_effect('queued-critical', GlobalOverlayPriority.critical))
+      ..enqueue(_effect('queued-critical', GlobalOverlayPriority.critical));
 
     expect(container.read(appOverlayControllerProvider).active?.id, 'active');
     expect(container.read(appOverlayControllerProvider).queued.map((effect) => effect.id), [
@@ -26,12 +25,12 @@ void main() {
 
   test('holds presentation in background and discards only the ending user effects', () {
     final container = ProviderContainer.test();
-    final controller = container.read(appOverlayControllerProvider.notifier);
-    controller.enqueue(_effect('user-a-active', GlobalOverlayPriority.normal, userId: 'user-a'));
-    controller.enqueue(_effect('app-critical', GlobalOverlayPriority.critical));
-    controller.enqueue(_effect('user-a-queued', GlobalOverlayPriority.high, userId: 'user-a'));
-    controller.enqueue(_effect('user-b-queued', GlobalOverlayPriority.normal, userId: 'user-b'));
-    controller.setForeground(false);
+    final controller = container.read(appOverlayControllerProvider.notifier)
+      ..enqueue(_effect('user-a-active', GlobalOverlayPriority.normal, userId: 'user-a'))
+      ..enqueue(_effect('app-critical', GlobalOverlayPriority.critical))
+      ..enqueue(_effect('user-a-queued', GlobalOverlayPriority.high, userId: 'user-a'))
+      ..enqueue(_effect('user-b-queued', GlobalOverlayPriority.normal, userId: 'user-b'))
+      ..setForeground(isForeground: false);
 
     expect(container.read(appOverlayControllerProvider).isForeground, isFalse);
     controller.discardForLogout('user-a');

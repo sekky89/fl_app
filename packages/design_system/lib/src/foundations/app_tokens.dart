@@ -2,22 +2,37 @@ import 'package:flutter/material.dart';
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 /// Spacing values used by shared application components.
 abstract final class AppSpacing {
+  /// Spacing of 4 logical pixels.
   static const double xSmall = 4;
+
+  /// Spacing of 8 logical pixels.
   static const double small = 8;
+
+  /// Spacing of 16 logical pixels.
   static const double medium = 16;
+
+  /// Spacing of 24 logical pixels.
   static const double large = 24;
+
+  /// Spacing of 32 logical pixels.
   static const double xLarge = 32;
 }
 
 /// Corner radii used by shared application components.
 abstract final class AppRadii {
+  /// Corner radius of 8 logical pixels.
   static const double small = 8;
+
+  /// Corner radius of 12 logical pixels.
   static const double medium = 12;
+
+  /// Corner radius of 20 logical pixels.
   static const double large = 20;
 }
 
@@ -25,11 +40,19 @@ abstract final class AppRadii {
 /// [ColorScheme].
 @immutable
 final class AppColors extends ThemeExtension<AppColors> {
+  /// Creates paired semantic colors for success and warning feedback.
   const AppColors({required this.success, required this.onSuccess, required this.warning, required this.onWarning});
 
+  /// Background color for successful outcomes.
   final Color success;
+
+  /// Foreground color suitable for the success background.
   final Color onSuccess;
+
+  /// Background color for warnings.
   final Color warning;
+
+  /// Foreground color suitable for the warning background.
   final Color onWarning;
 
   @override
@@ -56,7 +79,9 @@ final class AppColors extends ThemeExtension<AppColors> {
   }
 }
 
+/// Accesses required application color extensions on a Material theme.
 extension AppThemeData on ThemeData {
+  /// Semantic colors; the theme must have registered [AppColors].
   AppColors get appColors {
     final colors = extension<AppColors>();
     assert(colors != null, 'AppColors must be registered on ThemeData.');
@@ -64,7 +89,9 @@ extension AppThemeData on ThemeData {
   }
 }
 
+/// Displays semantic backgrounds with their paired foreground colors.
 class ColorPaletteCatalogSpecimen extends StatelessWidget {
+  /// Creates the semantic palette preview for the active theme.
   const ColorPaletteCatalogSpecimen({super.key});
 
   @override
@@ -100,12 +127,16 @@ class ColorPaletteCatalogSpecimen extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Semantic palette', type: ColorPaletteCatalogSpecimen, path: '[Foundations]')
 Widget colorPaletteUseCase(BuildContext context) => const SingleChildScrollView(child: ColorPaletteCatalogSpecimen());
 
+/// Compares one sample text across the Material typography scale.
 class TypographyCatalogSpecimen extends StatelessWidget {
+  /// Creates a typography comparison using the supplied sample text.
   const TypographyCatalogSpecimen({required this.sampleText, super.key});
 
+  /// Text rendered at every typography level for comparison.
   final String sampleText;
 
   @override
@@ -135,6 +166,7 @@ class TypographyCatalogSpecimen extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Material type scale', type: TypographyCatalogSpecimen, path: '[Foundations]')
 Widget typographyUseCase(BuildContext context) => SingleChildScrollView(
   child: TypographyCatalogSpecimen(
@@ -146,7 +178,9 @@ Widget typographyUseCase(BuildContext context) => SingleChildScrollView(
   ),
 );
 
+/// Visual comparison of shared spacing and corner-radius tokens.
 class TokenScaleCatalogSpecimen extends StatelessWidget {
+  /// Creates a visual reference of shared spacing and radius values.
   const TokenScaleCatalogSpecimen({super.key});
 
   @override
@@ -205,5 +239,6 @@ class TokenScaleCatalogSpecimen extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Token scale', type: TokenScaleCatalogSpecimen, path: '[Foundations]')
 Widget tokenScaleUseCase(BuildContext context) => const SingleChildScrollView(child: TokenScaleCatalogSpecimen());

@@ -8,13 +8,17 @@ part of 'session_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Combines bootstrap and session state into one read-only routing projection.
 
 @ProviderFor(sessionView)
 final sessionViewProvider = SessionViewProvider._();
 
+/// Combines bootstrap and session state into one read-only routing projection.
+
 final class SessionViewProvider
     extends $FunctionalProvider<SessionState, SessionState, SessionState>
     with $Provider<SessionState> {
+  /// Combines bootstrap and session state into one read-only routing projection.
   SessionViewProvider._()
     : super(
         from: null,
@@ -50,8 +54,16 @@ final class SessionViewProvider
 
 String _$sessionViewHash() => r'c01b6c55935b685d27e7237dd5b8c17b9ac39d11';
 
+/// Captures the active validated snapshot for mounted session consumers.
+///
+/// Throws [StateError] after the authenticated session has ended.
+
 @ProviderFor(loginSessionConfiguration)
 final loginSessionConfigurationProvider = LoginSessionConfigurationProvider._();
+
+/// Captures the active validated snapshot for mounted session consumers.
+///
+/// Throws [StateError] after the authenticated session has ended.
 
 final class LoginSessionConfigurationProvider
     extends
@@ -61,6 +73,9 @@ final class LoginSessionConfigurationProvider
           SessionConfiguration
         >
     with $Provider<SessionConfiguration> {
+  /// Captures the active validated snapshot for mounted session consumers.
+  ///
+  /// Throws [StateError] after the authenticated session has ended.
   LoginSessionConfigurationProvider._()
     : super(
         from: null,

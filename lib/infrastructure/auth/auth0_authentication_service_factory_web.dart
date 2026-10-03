@@ -1,10 +1,11 @@
 import 'package:auth0_flutter/auth0_flutter_web.dart';
 import 'package:auth0_flutter_platform_interface/auth0_flutter_platform_interface.dart' show CacheMode, Credentials;
-import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
-import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
+import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
+import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
 
+/// Composes authentication using this platform implementation.
 Auth0AuthenticationService createPlatformAuth0AuthenticationService(
   Auth0Configuration configuration, {
   AppLogger? logger,

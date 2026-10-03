@@ -1,14 +1,15 @@
 import 'package:design_system/design_system.dart' as ds;
+import 'package:design_system/widgetbook_catalog.dart' as design_system_catalog;
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
-import 'package:design_system/widgetbook_catalog.dart' as design_system_catalog;
-
 import 'package:widgetbook_catalog/src/app.directories.g.dart';
 
+/// Widgetbook catalog with application themes, localization, and accessibility controls.
 @widgetbook.App()
 class App extends StatelessWidget {
+  /// Creates the catalog root with widget-owned configuration.
   const App({super.key});
 
   @override
@@ -46,8 +47,10 @@ class App extends StatelessWidget {
   }
 }
 
+/// Generated catalog entries contributed by application screens.
 List<WidgetbookNode> get appScreenCatalogDirectories => directories;
 
+/// Combines application screens and design primitives into separate catalog groups.
 List<WidgetbookNode> get aggregateCatalogDirectories => [
   WidgetbookCategory(
     name: 'App Screens',
@@ -59,4 +62,5 @@ List<WidgetbookNode> get aggregateCatalogDirectories => [
   WidgetbookCategory(name: 'Design System', children: designSystemCatalogDirectories),
 ];
 
+/// Catalog entries exported by the design-system package.
 List<WidgetbookNode> get designSystemCatalogDirectories => design_system_catalog.directories;

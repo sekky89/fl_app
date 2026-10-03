@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';

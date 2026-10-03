@@ -56,7 +56,7 @@ lintルールは別パッケージのVery Good Analysisが提供します。10.3
 Very Good Analysisが既定で抑制する`close_sinks`も有効にしています。
 
 `mise run analyze`はinfoを含む指摘があれば失敗します。IDEとpre-pushでも同じ設定を使います。
-既存コードに違反があってもルールを緩めず、コードの移行は別途行います。
+既存コードに違反があってもルールを緩めず、コード側を修正します。
 
 ## バージョン／環境管理
 

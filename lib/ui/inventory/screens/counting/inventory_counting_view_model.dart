@@ -10,14 +10,17 @@ part 'inventory_counting_view_model.g.dart';
 
 /// A screen-owned request to confirm leaving with unsaved counts.
 final class ConfirmDiscardCountingEffect implements UiEffect {
+  /// Requests a discard decision under the supplied one-shot identity.
   const ConfirmDiscardCountingEffect(this.id);
 
   @override
   final UiEffectId id;
 }
 
+/// Counting projection and pending screen-owned confirmation dialog.
 @freezed
 abstract class InventoryCountingViewModelState with _$InventoryCountingViewModelState {
+  /// Combines flow count data with a screen-owned discard dialog request.
   const factory InventoryCountingViewModelState({
     required InventoryCountingState counting,
     ConfirmDiscardCountingEffect? dialogEffect,
@@ -39,18 +42,23 @@ final class InventoryCountingViewModel extends _$InventoryCountingViewModel {
     return InventoryCountingViewModelState(counting: ref.read(flowPort).state);
   }
 
+  /// Retries product loading for the selected shelf after a read failure.
   Future<void> retryProducts() => ref.read(inventoryCountingFlowPortProvider).retryProducts();
 
+  /// Stores raw input and refreshes quantity validation for the product.
   InventoryActionResult setQuantityInput(String productId, String value) =>
       ref.read(inventoryCountingFlowPortProvider).setQuantityInput(productId, value);
 
+  /// Enters review only when the current counts pass validation.
   InventoryActionResult beginReview() => ref.read(inventoryCountingFlowPortProvider).beginReview();
 
+  /// Emits one confirmation dialog while another is not pending.
   void requestDiscardConfirmation() {
     if (state.dialogEffect != null) return;
     state = state.copyWith(dialogEffect: ConfirmDiscardCountingEffect(_effectIds!.next()));
   }
 
+  /// Applies a matching dialog response and navigates back after discarding.
   void resolveDiscardConfirmation(UiEffectId id, {required bool discard}) {
     if (state.dialogEffect?.id != id) return;
     state = state.copyWith(dialogEffect: null);
@@ -59,6 +67,7 @@ final class InventoryCountingViewModel extends _$InventoryCountingViewModel {
     ref.read(workflowScreenControllerProvider(WorkflowScreen.counting).notifier).back();
   }
 
+  /// Clears only the matching pending confirmation effect.
   void consumeDialog(UiEffectId id) {
     if (state.dialogEffect?.id == id) state = state.copyWith(dialogEffect: null);
   }

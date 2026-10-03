@@ -8,13 +8,17 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Owns routing resources and replaces the graph when the session snapshot changes.
 
 @ProviderFor(router)
 final routerProvider = RouterProvider._();
 
+/// Owns routing resources and replaces the graph when the session snapshot changes.
+
 final class RouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
+  /// Owns routing resources and replaces the graph when the session snapshot changes.
   RouterProvider._()
     : super(
         from: null,

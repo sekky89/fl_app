@@ -1,9 +1,9 @@
-import 'package:widgetbook_catalog/src/app.dart';
 import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_catalog/src/app.dart';
 
 void main() {
   const cases = <_GoldenCase>[
@@ -127,10 +127,7 @@ class _GoldenUseCaseHostState extends State<_GoldenUseCaseHost> {
   @override
   void initState() {
     super.initState();
-    _widgetbookState = WidgetbookState(
-      queryParams: const {},
-      root: WidgetbookRoot(children: const []),
-    );
+    _widgetbookState = WidgetbookState(root: WidgetbookRoot(children: const []));
   }
 
   @override
@@ -150,7 +147,7 @@ class _GoldenUseCaseHostState extends State<_GoldenUseCaseHost> {
       theme: widget.theme,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(textScaler: widget.textScaler),
-        child: RepaintBoundary(key: _GoldenUseCaseHost.boundaryKey, child: child!),
+        child: RepaintBoundary(key: _GoldenUseCaseHost.boundaryKey, child: child),
       ),
       home: Builder(builder: widget.useCase.builder),
     ),

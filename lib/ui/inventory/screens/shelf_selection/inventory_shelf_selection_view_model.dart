@@ -10,7 +10,9 @@ final class InventoryShelfSelectionViewModel extends _$InventoryShelfSelectionVi
   @override
   InventoryShelfSelectionState build() => ref.watch(inventoryShelfSelectionFlowPortProvider).state;
 
+  /// Loads available shelves and replaces the current unsaved selection.
   Future<void> loadShelves() => ref.read(inventoryShelfSelectionFlowPortProvider).loadShelves();
 
+  /// Selects a known shelf and loads its products for counting.
   Future<void> selectShelf(String shelfId) => ref.read(inventoryShelfSelectionFlowPortProvider).selectShelf(shelfId);
 }

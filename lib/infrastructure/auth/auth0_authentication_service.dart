@@ -5,6 +5,7 @@ import 'package:fl_app/domain/observability/app_observability.dart';
 
 /// Adapts platform Auth0 operations to the application's authentication contract.
 final class Auth0AuthenticationService implements AuthenticationService {
+  /// Composes SDK credential operations with an injectable expiry clock.
   Auth0AuthenticationService({
     required this.restoreCredentials,
     required this.signInCredentials,
@@ -15,12 +16,25 @@ final class Auth0AuthenticationService implements AuthenticationService {
     this.logger,
   });
 
+  /// SDK operation restoring persisted credentials when available.
   final Future<Credentials?> Function() restoreCredentials;
+
+  /// SDK operation performing interactive sign-in.
   final Future<Credentials> Function() signInCredentials;
+
+  /// SDK operation ending authentication.
   final Future<void> Function() signOutSdk;
+
+  /// SDK operation reading current credentials without app-level token storage.
   final Future<Credentials?> Function() readCredentials;
+
+  /// Time source used to evaluate credential expiry.
   final Clock clock;
+
+  /// Minimum remaining credential lifetime required for a usable session.
   final Duration expiryLeeway;
+
+  /// Optional application event logger.
   final AppLogger? logger;
 
   AuthenticationState _currentState = const AuthenticationSignedOut();

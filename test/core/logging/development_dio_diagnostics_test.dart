@@ -9,10 +9,9 @@ void main() {
       final dio = Dio();
       final transformer = dio.transformer;
       final initialInterceptorCount = dio.interceptors.length;
-      final diagnostics = DevelopmentDioDiagnostics(_silentTalker());
-
-      diagnostics.attachTo(dio);
-      diagnostics.attachTo(dio);
+      DevelopmentDioDiagnostics(_silentTalker())
+        ..attachTo(dio)
+        ..attachTo(dio);
 
       expect(dio.transformer, same(transformer));
       expect(dio.interceptors.length, initialInterceptorCount + 1);

@@ -8,15 +8,15 @@ part of 'app_overlay_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
+/// Owns only global notification ordering. Rendering remains in `AppOverlayHost`.
 
 @ProviderFor(AppOverlayController)
 final appOverlayControllerProvider = AppOverlayControllerProvider._();
 
-/// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
+/// Owns only global notification ordering. Rendering remains in `AppOverlayHost`.
 final class AppOverlayControllerProvider
     extends $NotifierProvider<AppOverlayController, AppOverlayState> {
-  /// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
+  /// Owns only global notification ordering. Rendering remains in `AppOverlayHost`.
   AppOverlayControllerProvider._()
     : super(
         from: null,
@@ -45,9 +45,9 @@ final class AppOverlayControllerProvider
 }
 
 String _$appOverlayControllerHash() =>
-    r'c37f9d855717acb3b18f4d0a2aeb90c894dfbe79';
+    r'5acc318e892b3404b3ae228b525c5b921ea1b8d8';
 
-/// Owns only global notification ordering. Rendering remains in [AppOverlayHost].
+/// Owns only global notification ordering. Rendering remains in `AppOverlayHost`.
 
 abstract class _$AppOverlayController extends $Notifier<AppOverlayState> {
   AppOverlayState build();

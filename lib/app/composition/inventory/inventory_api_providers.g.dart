@@ -61,13 +61,18 @@ final class InventoryApiClientProvider
 String _$inventoryApiClientHash() =>
     r'b5fe7efa4b009ec8e42111bc7ad5d49024cb1845';
 
+/// Keeps inventory HTTP requests aligned with the resolved application language.
+
 @ProviderFor(inventoryApiAcceptLanguage)
 final inventoryApiAcceptLanguageProvider =
     InventoryApiAcceptLanguageProvider._();
 
+/// Keeps inventory HTTP requests aligned with the resolved application language.
+
 final class InventoryApiAcceptLanguageProvider
     extends $FunctionalProvider<String, String, String>
     with $Provider<String> {
+  /// Keeps inventory HTTP requests aligned with the resolved application language.
   InventoryApiAcceptLanguageProvider._()
     : super(
         from: null,
@@ -104,9 +109,13 @@ final class InventoryApiAcceptLanguageProvider
 String _$inventoryApiAcceptLanguageHash() =>
     r'7ec7831c91ad429322a6c49c8f9e7902fadfa8d3';
 
+/// Composes remote inventory updates from the configured client and language.
+
 @ProviderFor(inventoryRemoteSubmissionService)
 final inventoryRemoteSubmissionServiceProvider =
     InventoryRemoteSubmissionServiceProvider._();
+
+/// Composes remote inventory updates from the configured client and language.
 
 final class InventoryRemoteSubmissionServiceProvider
     extends
@@ -116,6 +125,7 @@ final class InventoryRemoteSubmissionServiceProvider
           InventoryRemoteSubmissionService
         >
     with $Provider<InventoryRemoteSubmissionService> {
+  /// Composes remote inventory updates from the configured client and language.
   InventoryRemoteSubmissionServiceProvider._()
     : super(
         from: null,

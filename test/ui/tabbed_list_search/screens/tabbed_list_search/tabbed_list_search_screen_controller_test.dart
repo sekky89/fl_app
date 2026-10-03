@@ -8,11 +8,10 @@ void main() {
     addTearDown(container.dispose);
     final subscription = container.listen(tabbedListSearchScreenControllerProvider, (_, _) {});
     addTearDown(subscription.close);
-    final viewModel = container.read(tabbedListSearchScreenControllerProvider.notifier);
-
-    viewModel.selectTab(TabbedListSearchTab.assigned);
-    viewModel.selectFilter(TabbedListSearchFilter.archived);
-    viewModel.updateQuery('  bolts  ');
+    final viewModel = container.read(tabbedListSearchScreenControllerProvider.notifier)
+      ..selectTab(TabbedListSearchTab.assigned)
+      ..selectFilter(TabbedListSearchFilter.archived)
+      ..updateQuery('  bolts  ');
 
     var state = container.read(tabbedListSearchScreenControllerProvider);
     expect(state.selectedTab, TabbedListSearchTab.assigned);
@@ -32,13 +31,12 @@ void main() {
     addTearDown(container.dispose);
     final subscription = container.listen(tabbedListSearchScreenControllerProvider, (_, _) {});
     addTearDown(subscription.close);
-    final viewModel = container.read(tabbedListSearchScreenControllerProvider.notifier);
-
-    viewModel.selectTab(TabbedListSearchTab.all);
-    viewModel.selectFilter(TabbedListSearchFilter.active);
-    viewModel.updateQuery('item');
-    viewModel.applyFilters();
-    viewModel.resetFilters();
+    container.read(tabbedListSearchScreenControllerProvider.notifier)
+      ..selectTab(TabbedListSearchTab.all)
+      ..selectFilter(TabbedListSearchFilter.active)
+      ..updateQuery('item')
+      ..applyFilters()
+      ..resetFilters();
 
     expect(
       container.read(tabbedListSearchScreenControllerProvider),

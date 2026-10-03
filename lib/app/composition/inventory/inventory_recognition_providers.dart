@@ -1,7 +1,7 @@
-import 'package:fl_app/infrastructure/inventory/fixture_inventory_recognition_control.dart';
-import 'package:fl_app/infrastructure/inventory/image_recognition_inventory_adapter.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
+import 'package:fl_app/infrastructure/inventory/fixture_inventory_recognition_control.dart';
+import 'package:fl_app/infrastructure/inventory/image_recognition_inventory_adapter.dart';
 import 'package:image_recognition/image_recognition.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -14,6 +14,7 @@ FixtureImageRecognitionSession _fixtureInventoryRecognitionSession(Ref ref) => F
 @riverpod
 ImageRecognitionSession inventoryRecognitionSession(Ref ref) => ref.watch(_fixtureInventoryRecognitionSessionProvider);
 
+/// Adapts SDK-neutral recognition results to inventory business values.
 @riverpod
 InventoryRecognitionAdapter inventoryRecognitionAdapter(Ref ref) => ImageRecognitionInventoryAdapter();
 

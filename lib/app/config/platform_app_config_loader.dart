@@ -2,12 +2,15 @@ import 'package:fl_app/app/config/app_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+/// Startup boundary for loading the selected environment configuration.
 abstract interface class AppConfigLoader {
+  /// Loads configuration or fails before authenticated services are composed.
   Future<AppConfig> load();
 }
 
 /// Loads the Flutter flavor and build-time configuration selected by mise.
 final class PlatformAppConfigLoader implements AppConfigLoader {
+  /// Creates the native build-value loader with development-host defaults.
   const PlatformAppConfigLoader();
 
   @override

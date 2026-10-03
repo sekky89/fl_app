@@ -1,13 +1,19 @@
-import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
+import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
 
+/// Deterministic session configuration and list data with simulated latency.
 final class FakeSessionRepository implements SessionRepository {
+  /// Uses the supplied session snapshot with simulated read latency.
   const FakeSessionRepository({
     this.delay = const Duration(milliseconds: 350),
     this.configuration = fixtureSessionConfiguration,
   });
+
+  /// Simulated latency before a fixture operation resolves.
   final Duration delay;
+
+  /// Configuration snapshot returned by this session fixture.
   final SessionConfiguration configuration;
 
   @override
@@ -59,6 +65,7 @@ final class FakeSessionRepository implements SessionRepository {
   }
 }
 
+/// Default two-workflow configuration returned by development sessions.
 const fixtureSessionConfiguration = SessionConfiguration(
   schemaVersion: 1,
   configurationVersion: 'fixture-1',

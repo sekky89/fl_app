@@ -9,12 +9,22 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 /// content plus the fixed inset. This keeps one-, two-, and three-line rows
 /// consistent and centers [leading] and [trailing] against the whole row.
 class ListTile extends StatelessWidget {
+  /// Creates a content-sized row with optional leading and trailing widgets.
   const ListTile({required this.title, this.leading, this.subtitle, this.trailing, this.onTap, super.key});
 
+  /// Caller-provided heading; localization belongs to the caller.
   final Widget title;
+
+  /// Optional content before the main text column.
   final Widget? leading;
+
+  /// Optional supporting content below the title.
   final Widget? subtitle;
+
+  /// Optional content after the main text column.
   final Widget? trailing;
+
+  /// Caller-owned row activation handler; null leaves the row non-interactive.
   final VoidCallback? onTap;
 
   @override
@@ -32,7 +42,6 @@ class ListTile extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (leading != null) ...[leading!, const SizedBox(width: 16)],
               Expanded(
@@ -58,6 +67,7 @@ class ListTile extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Default', type: ListTile, path: '[Components]')
 Widget listTileUseCase(BuildContext context) => ListTile(
   leading: const Icon(Icons.inventory_2_outlined),

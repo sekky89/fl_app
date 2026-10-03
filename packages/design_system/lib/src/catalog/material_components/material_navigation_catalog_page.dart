@@ -1,18 +1,22 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialNavigationCatalogPage, path: '[Material]/components')
 Widget materialNavigationOverview(BuildContext context) {
   return MaterialNavigationCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
+/// Interactive examples of navigation components and app bars.
 class MaterialNavigationCatalogPage extends StatefulWidget {
+  /// Creates navigation specimens using the selected preview language.
   const MaterialNavigationCatalogPage({required this.japanese, super.key});
 
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -159,7 +163,6 @@ class _MaterialNavigationCatalogPageState extends State<MaterialNavigationCatalo
           id: 'navigation.drawer',
           title: text('Navigation drawer', 'ナビゲーションドロワー'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             children: [
@@ -237,6 +240,7 @@ class _MaterialNavigationCatalogPageState extends State<MaterialNavigationCatalo
 class _AppBarSpecimen extends StatelessWidget {
   const _AppBarSpecimen({required this.japanese});
 
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -258,6 +262,8 @@ class _SliverAppBarSpecimen extends StatelessWidget {
   const _SliverAppBarSpecimen({required this.medium, required this.japanese});
 
   final bool medium;
+
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -269,12 +275,12 @@ class _SliverAppBarSpecimen extends StatelessWidget {
           if (medium)
             SliverAppBar.medium(
               title: Text(japanese ? '中サイズのアプリバー' : 'Medium app bar'),
-              actions: [const IconButton(onPressed: _doNothing, icon: Icon(Icons.search))],
+              actions: const [IconButton(onPressed: _doNothing, icon: Icon(Icons.search))],
             )
           else
             SliverAppBar.large(
               title: Text(japanese ? '大サイズのアプリバー' : 'Large app bar'),
-              actions: [const IconButton(onPressed: _doNothing, icon: Icon(Icons.search))],
+              actions: const [IconButton(onPressed: _doNothing, icon: Icon(Icons.search))],
             ),
           SliverToBoxAdapter(
             child: SizedBox(height: 240, child: Center(child: Text(japanese ? 'スクロール可能なコンテンツ' : 'Scrollable content'))),

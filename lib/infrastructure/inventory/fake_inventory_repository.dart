@@ -1,20 +1,28 @@
-import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
-import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
 
+/// Deterministic inventory reads with simulated latency and cancellation.
 final class FakeInventoryRepository implements InventoryRepository {
+  /// Uses supplied or default inventory fixtures with simulated latency.
   FakeInventoryRepository({
     this.delay = const Duration(milliseconds: 250),
     this.shelves = fixtureInventoryShelves,
     this.productsByShelf = fixtureInventoryProductsByShelf,
   });
 
+  /// Reads the immutable records from a generated fixture dataset.
   FakeInventoryRepository.fromDataset(FixtureInventoryDataset dataset, {this.delay = const Duration(milliseconds: 250)})
     : shelves = dataset.shelves,
       productsByShelf = dataset.productsByShelf;
 
+  /// Simulated latency before a fixture operation resolves.
   final Duration delay;
+
+  /// Shelves returned by this inventory fixture.
   final List<InventoryShelf> shelves;
+
+  /// Fixture products indexed by their owning shelf identifier.
   final Map<String, List<InventoryProduct>> productsByShelf;
   @override
   Future<List<InventoryShelf>> loadShelves({InventoryRequestCancellation? cancellation}) async {
@@ -39,11 +47,13 @@ final class FakeInventoryRepository implements InventoryRepository {
   }
 }
 
+/// Small default shelf dataset used by development inventory reads.
 const fixtureInventoryShelves = [
   InventoryShelf(id: 'shelf-a-01', version: 'fixture-v1', name: 'A-01', locationCount: 2),
   InventoryShelf(id: 'shelf-b-01', version: 'fixture-v1', name: 'B-01', locationCount: 2),
 ];
 
+/// Default fixture products grouped by shelf.
 const fixtureInventoryProductsByShelf = <String, List<InventoryProduct>>{
   'shelf-a-01': [
     InventoryProduct(
@@ -83,6 +93,7 @@ const fixtureInventoryProductsByShelf = <String, List<InventoryProduct>>{
   ],
 };
 
+/// Deterministic recognition events matching the default fixture products.
 const fixtureInventoryScans = [
   InventoryScanResult(eventId: 'scan-001', productCode: '490000000001'),
   InventoryScanResult(eventId: 'scan-002', productCode: '490000000002'),

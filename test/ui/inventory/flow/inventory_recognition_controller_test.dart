@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
-import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
+import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

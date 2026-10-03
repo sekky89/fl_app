@@ -3,6 +3,7 @@ import 'package:fl_app/domain/auth/authentication.dart';
 /// Development-safe authentication boundary used until an Auth0 composition
 /// is supplied by the application bootstrap.
 final class SignedOutAuthenticationService implements AuthenticationService {
+  /// Creates a development adapter that restores only signed-out state.
   const SignedOutAuthenticationService();
 
   @override

@@ -1,6 +1,6 @@
-import 'package:fl_app/infrastructure/logging/crashlytics_release_telemetry.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
+import 'package:fl_app/infrastructure/logging/crashlytics_release_telemetry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

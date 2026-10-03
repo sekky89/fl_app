@@ -1,12 +1,12 @@
+import 'package:design_system/src/foundations/app_light_variant_theme.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
-
-import 'app_light_variant_theme.dart';
-import 'app_tokens.dart';
 
 /// Creates the standard application themes and exposes the custom light theme.
 abstract final class AppTheme {
   static const _variantSeed = Color(0xFF381B20);
 
+  /// Standard light Material theme with application semantic colors.
   static ThemeData light() => _withSemanticColors(ThemeData.light());
 
   /// Compatibility entry point for the separately owned custom theme.
@@ -14,6 +14,7 @@ abstract final class AppTheme {
     return buildLightVariantTheme(seedColor: seedColor);
   }
 
+  /// Standard dark Material theme with application semantic colors.
   static ThemeData dark() => _withSemanticColors(ThemeData.dark());
 
   static ThemeData _withSemanticColors(ThemeData theme) {

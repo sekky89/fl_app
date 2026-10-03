@@ -1,10 +1,10 @@
-import 'package:widgetbook_catalog/src/app.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_catalog/src/app.dart';
 
 void main() {
   test('tabbed list and search has an app-owned Widgetbook path', () {
@@ -62,7 +62,7 @@ void main() {
 }
 
 WidgetbookUseCase _useCaseAt(Iterable<WidgetbookNode> roots, List<String> path) {
-  Iterable<WidgetbookNode> candidates = roots;
+  var candidates = roots;
   WidgetbookNode? current;
   for (final segment in path) {
     final matches = candidates.where((node) => node.name == segment).toList();

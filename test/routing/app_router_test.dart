@@ -1,6 +1,6 @@
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:flutter_test/flutter_test.dart';

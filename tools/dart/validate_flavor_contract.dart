@@ -8,9 +8,7 @@ void main() {
     final contract = FlavorContract.load(File.fromUri(root.uri.resolve('config/flavors.json')));
     final errors = contract.validateRepository(root);
     if (errors.isNotEmpty) {
-      for (final error in errors) {
-        stderr.writeln(error);
-      }
+      errors.forEach(stderr.writeln);
       exitCode = 1;
       return;
     }

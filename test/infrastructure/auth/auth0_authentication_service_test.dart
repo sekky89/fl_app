@@ -1,9 +1,9 @@
 import 'package:auth0_flutter_platform_interface/auth0_flutter_platform_interface.dart' show Credentials, UserProfile;
 import 'package:clock/clock.dart';
+import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
 import 'package:fl_app/infrastructure/auth/auth0_authentication_service_factory.dart';
 import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
-import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

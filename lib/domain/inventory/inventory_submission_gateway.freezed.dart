@@ -876,7 +876,7 @@ $InventorySubmissionReceiptCopyWith<$Res> get receipt {
 /// @nodoc
 mixin _$InventorySubmissionFieldError {
 
- String? get targetItemId; String get fieldId; String get code;
+ String get fieldId; String get code; String? get targetItemId;
 /// Create a copy of InventorySubmissionFieldError
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -888,20 +888,20 @@ $InventorySubmissionFieldErrorCopyWith<InventorySubmissionFieldError> get copyWi
 @override
 bool operator ==(Object other) {
   final _this = this as InventorySubmissionFieldError;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionFieldError&&const DeepCollectionEquality().equals(other.parameters, _this.parameters)&&(identical(other.targetItemId, _this.targetItemId) || other.targetItemId == _this.targetItemId)&&(identical(other.fieldId, _this.fieldId) || other.fieldId == _this.fieldId)&&(identical(other.code, _this.code) || other.code == _this.code));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventorySubmissionFieldError&&const DeepCollectionEquality().equals(other.parameters, _this.parameters)&&(identical(other.fieldId, _this.fieldId) || other.fieldId == _this.fieldId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.targetItemId, _this.targetItemId) || other.targetItemId == _this.targetItemId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as InventorySubmissionFieldError;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.parameters),_this.targetItemId,_this.fieldId,_this.code);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.parameters),_this.fieldId,_this.code,_this.targetItemId);
 }
 
 @override
 String toString() {
   final _this = this as InventorySubmissionFieldError;
-  return 'InventorySubmissionFieldError(parameters: ${_this.parameters}, targetItemId: ${_this.targetItemId}, fieldId: ${_this.fieldId}, code: ${_this.code})';
+  return 'InventorySubmissionFieldError(parameters: ${_this.parameters}, fieldId: ${_this.fieldId}, code: ${_this.code}, targetItemId: ${_this.targetItemId})';
 }
 
 
@@ -912,7 +912,7 @@ abstract mixin class $InventorySubmissionFieldErrorCopyWith<$Res>  {
   factory $InventorySubmissionFieldErrorCopyWith(InventorySubmissionFieldError value, $Res Function(InventorySubmissionFieldError) _then) = _$InventorySubmissionFieldErrorCopyWithImpl;
 @useResult
 $Res call({
- String? targetItemId, String fieldId, String code, Map<String, String> parameters
+ String fieldId, String code, String? targetItemId, Map<String, String> parameters
 });
 
 
@@ -929,12 +929,12 @@ class _$InventorySubmissionFieldErrorCopyWithImpl<$Res>
 
 /// Create a copy of InventorySubmissionFieldError
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? targetItemId = freezed,Object? fieldId = null,Object? code = null,Object? parameters = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? fieldId = null,Object? code = null,Object? targetItemId = freezed,Object? parameters = null,}) {
   return _then(InventorySubmissionFieldError(
-targetItemId: freezed == targetItemId ? _self.targetItemId : targetItemId // ignore: cast_nullable_to_non_nullable
-as String?,fieldId: null == fieldId ? _self.fieldId : fieldId // ignore: cast_nullable_to_non_nullable
+fieldId: null == fieldId ? _self.fieldId : fieldId // ignore: cast_nullable_to_non_nullable
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String,parameters: null == parameters ? _self.parameters : parameters // ignore: cast_nullable_to_non_nullable
+as String,targetItemId: freezed == targetItemId ? _self.targetItemId : targetItemId // ignore: cast_nullable_to_non_nullable
+as String?,parameters: null == parameters ? _self.parameters : parameters // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,
   ));
 }
@@ -1020,10 +1020,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? targetItemId,  String fieldId,  String code,  Map<String, String> parameters)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String fieldId,  String code,  String? targetItemId,  Map<String, String> parameters)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventorySubmissionFieldError() when $default != null:
-return $default(_that.targetItemId,_that.fieldId,_that.code,_that.parameters);case _:
+return $default(_that.fieldId,_that.code,_that.targetItemId,_that.parameters);case _:
   return orElse();
 
 }
@@ -1041,10 +1041,10 @@ return $default(_that.targetItemId,_that.fieldId,_that.code,_that.parameters);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? targetItemId,  String fieldId,  String code,  Map<String, String> parameters)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String fieldId,  String code,  String? targetItemId,  Map<String, String> parameters)  $default,) {final _that = this;
 switch (_that) {
 case _InventorySubmissionFieldError():
-return $default(_that.targetItemId,_that.fieldId,_that.code,_that.parameters);case _:
+return $default(_that.fieldId,_that.code,_that.targetItemId,_that.parameters);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1061,10 +1061,10 @@ return $default(_that.targetItemId,_that.fieldId,_that.code,_that.parameters);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? targetItemId,  String fieldId,  String code,  Map<String, String> parameters)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String fieldId,  String code,  String? targetItemId,  Map<String, String> parameters)?  $default,) {final _that = this;
 switch (_that) {
 case _InventorySubmissionFieldError() when $default != null:
-return $default(_that.targetItemId,_that.fieldId,_that.code,_that.parameters);case _:
+return $default(_that.fieldId,_that.code,_that.targetItemId,_that.parameters);case _:
   return null;
 
 }
@@ -1076,12 +1076,12 @@ return $default(_that.targetItemId,_that.fieldId,_that.code,_that.parameters);ca
 
 
 class _InventorySubmissionFieldError extends InventorySubmissionFieldError {
-   _InventorySubmissionFieldError({this.targetItemId, required this.fieldId, required this.code,  Map<String, String> parameters = const {}}): super._(parameters: parameters);
+   _InventorySubmissionFieldError({required this.fieldId, required this.code, this.targetItemId,  Map<String, String> parameters = const {}}): super._(parameters: parameters);
   
 
-@override final  String? targetItemId;
 @override final  String fieldId;
 @override final  String code;
+@override final  String? targetItemId;
 
 /// Create a copy of InventorySubmissionFieldError
 /// with the given fields replaced by the non-null parameter values.
@@ -1093,18 +1093,18 @@ _$InventorySubmissionFieldErrorCopyWith<_InventorySubmissionFieldError> get copy
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionFieldError&&(identical(other.targetItemId, targetItemId) || other.targetItemId == targetItemId)&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, parameters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventorySubmissionFieldError&&(identical(other.fieldId, fieldId) || other.fieldId == fieldId)&&(identical(other.code, code) || other.code == code)&&(identical(other.targetItemId, targetItemId) || other.targetItemId == targetItemId)&&const DeepCollectionEquality().equals(other.parameters, parameters));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,targetItemId,fieldId,code,const DeepCollectionEquality().hash(parameters));
+    return Object.hash(runtimeType,fieldId,code,targetItemId,const DeepCollectionEquality().hash(parameters));
 }
 
 @override
 String toString() {
-    return 'InventorySubmissionFieldError(targetItemId: $targetItemId, fieldId: $fieldId, code: $code, parameters: $parameters)';
+    return 'InventorySubmissionFieldError(fieldId: $fieldId, code: $code, targetItemId: $targetItemId, parameters: $parameters)';
 }
 
 
@@ -1115,7 +1115,7 @@ abstract mixin class _$InventorySubmissionFieldErrorCopyWith<$Res> implements $I
   factory _$InventorySubmissionFieldErrorCopyWith(_InventorySubmissionFieldError value, $Res Function(_InventorySubmissionFieldError) _then) = __$InventorySubmissionFieldErrorCopyWithImpl;
 @override @useResult
 $Res call({
- String? targetItemId, String fieldId, String code, Map<String, String> parameters
+ String fieldId, String code, String? targetItemId, Map<String, String> parameters
 });
 
 
@@ -1132,12 +1132,12 @@ class __$InventorySubmissionFieldErrorCopyWithImpl<$Res>
 
 /// Create a copy of InventorySubmissionFieldError
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? targetItemId = freezed,Object? fieldId = null,Object? code = null,Object? parameters = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldId = null,Object? code = null,Object? targetItemId = freezed,Object? parameters = null,}) {
   return _then(_InventorySubmissionFieldError(
-targetItemId: freezed == targetItemId ? _self.targetItemId : targetItemId // ignore: cast_nullable_to_non_nullable
-as String?,fieldId: null == fieldId ? _self.fieldId : fieldId // ignore: cast_nullable_to_non_nullable
+fieldId: null == fieldId ? _self.fieldId : fieldId // ignore: cast_nullable_to_non_nullable
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String,parameters: null == parameters ? _self.parameters : parameters // ignore: cast_nullable_to_non_nullable
+as String,targetItemId: freezed == targetItemId ? _self.targetItemId : targetItemId // ignore: cast_nullable_to_non_nullable
+as String?,parameters: null == parameters ? _self.parameters : parameters // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,
   ));
 }

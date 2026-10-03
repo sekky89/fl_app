@@ -5,7 +5,7 @@ import 'package:fl_app/domain/inventory/inventory_models.dart';
 /// Deterministic inventory data for UI and scrolling checks.
 ///
 /// The presets deliberately generate their records instead of storing thousands
-/// of fixture literals. Supplying the same [seed] always produces the same IDs
+/// of fixture literals. Supplying the same `seed` always produces the same IDs
 /// and values.
 final class FixtureInventoryDataset {
   FixtureInventoryDataset._({
@@ -18,26 +18,25 @@ final class FixtureInventoryDataset {
        });
 
   /// A compact dataset equivalent in size to the original hand-written fixture.
-  factory FixtureInventoryDataset.small({int seed = 1}) => _generate(seed: seed, shelfCount: 2, productsPerShelf: 2);
+  factory FixtureInventoryDataset.small({int seed = 1}) =>
+      FixtureInventoryDataset._generate(seed: seed, shelfCount: 2, productsPerShelf: 2);
 
   /// 50 shelves with 100 products each (5,000 products in total).
   factory FixtureInventoryDataset.medium({int seed = 1}) =>
-      _generate(seed: seed, shelfCount: 50, productsPerShelf: 100);
+      FixtureInventoryDataset._generate(seed: seed, shelfCount: 50, productsPerShelf: 100);
 
   /// 100 shelves, including one target shelf with 2,000 products.
   ///
   /// Non-target shelves contain 40 products so menu and shelf-level screens
   /// also exercise a meaningful data volume without allocating 200,000 rows.
-  factory FixtureInventoryDataset.large({int seed = 1}) =>
-      _generate(seed: seed, shelfCount: 100, productsPerShelf: 40, targetShelfProductCount: 2000);
+  factory FixtureInventoryDataset.large({int seed = 1}) => FixtureInventoryDataset._generate(
+    seed: seed,
+    shelfCount: 100,
+    productsPerShelf: 40,
+    targetShelfProductCount: 2000,
+  );
 
-  final List<InventoryShelf> shelves;
-  final Map<String, List<InventoryProduct>> productsByShelf;
-  final String targetShelfId;
-
-  int get productCount => productsByShelf.values.fold(0, (total, products) => total + products.length);
-
-  static FixtureInventoryDataset _generate({
+  factory FixtureInventoryDataset._generate({
     required int seed,
     required int shelfCount,
     required int productsPerShelf,
@@ -90,4 +89,16 @@ final class FixtureInventoryDataset {
       targetShelfId: shelves.first.id,
     );
   }
+
+  /// Shelves returned by this inventory fixture.
+  final List<InventoryShelf> shelves;
+
+  /// Fixture products indexed by their owning shelf identifier.
+  final Map<String, List<InventoryProduct>> productsByShelf;
+
+  /// Shelf used for the preset's largest-product scenario.
+  final String targetShelfId;
+
+  /// Total number of products across all fixture shelves.
+  int get productCount => productsByShelf.values.fold(0, (total, products) => total + products.length);
 }

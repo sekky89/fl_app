@@ -87,9 +87,7 @@ void main() {
 
     test('classifies unknown failures without a response', () async {
       await expectLater(
-        ApiRequestExecutor().execute<int>(
-          (_) => Future.error(DioException(requestOptions: RequestOptions(), type: DioExceptionType.unknown)),
-        ),
+        ApiRequestExecutor().execute<int>((_) => Future.error(DioException(requestOptions: RequestOptions()))),
         throwsA(_transportFailure(ApiTransportFailureKind.unknown)),
       );
     });

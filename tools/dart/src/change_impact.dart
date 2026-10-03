@@ -107,7 +107,7 @@ final class ChangeImpactAnalyzer {
     ).allMatches(contents);
     final result = <String>{};
     for (final directive in directives) {
-      for (final match in RegExp(r'''["']([^"']+)["']''').allMatches(directive.group(1)!)) {
+      for (final match in RegExp('''["']([^"']+)["']''').allMatches(directive.group(1)!)) {
         final uri = match.group(1)!;
         String? resolved;
         if (uri.startsWith('package:')) {
@@ -132,7 +132,7 @@ final class ChangeImpactAnalyzer {
     final rootPath = repositoryRoot.absolute.path;
     final rootPrefix = rootPath.endsWith(Platform.pathSeparator) ? rootPath : '$rootPath${Platform.pathSeparator}';
     if (!absolutePath.startsWith(rootPrefix)) return '';
-    return absolutePath.substring(rootPrefix.length).replaceAll('\\', '/');
+    return absolutePath.substring(rootPrefix.length).replaceAll(r'\', '/');
   }
 }
 

@@ -55,6 +55,7 @@ const CATALOG_ALLOWED_DEV_DEPENDENCIES = new Set([
   "flutter_lints",
   "flutter_localizations",
   "flutter_test",
+  "very_good_analysis",
   "widgetbook",
   "widgetbook_annotation",
   "widgetbook_generator",

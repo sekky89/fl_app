@@ -1,5 +1,5 @@
-import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
+import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

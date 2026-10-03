@@ -1,11 +1,12 @@
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
-import 'package:fl_app/infrastructure/api/api_runtime.dart';
-import 'package:fl_app/domain/inventory/inventory_repository.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:fl_app/infrastructure/api/api_runtime.dart';
 
 /// Inventory read adapter backed by the generated OpenAPI client.
 final class ApiInventoryRepository implements InventoryRepository {
+  /// Composes paginated inventory reads with validated transport headers.
   factory ApiInventoryRepository({
     required WorkflowsClient api,
     required String workflowId,
@@ -35,10 +36,20 @@ final class ApiInventoryRepository implements InventoryRepository {
 
   final WorkflowsClient _api;
   final ApiRequestExecutor _requestExecutor;
+
+  /// Workflow whose inventory items are read by this adapter.
   final String workflowId;
+
+  /// Language requested for server-provided display text.
   final String acceptLanguage;
+
+  /// Deadline enforced for a request before a timeout failure is returned.
   final Duration timeout;
+
+  /// Maximum number of items requested in each paginated read.
   final int pageSize;
+
+  /// Validated extra headers included in each request.
   final Map<String, dynamic> additionalHeaders;
 
   @override
@@ -53,7 +64,7 @@ final class ApiInventoryRepository implements InventoryRepository {
           acceptLanguage: AcceptLanguage.fromJson(acceptLanguage),
           cursor: cursor,
           pageSize: pageSize,
-          options: RequestOptions(path: '', cancelToken: cancelToken, headers: additionalHeaders),
+          options: RequestOptions(cancelToken: cancelToken, headers: additionalHeaders),
         ),
         cancellation,
       );
@@ -86,7 +97,7 @@ final class ApiInventoryRepository implements InventoryRepository {
           step1ItemId: shelfId,
           cursor: cursor,
           pageSize: pageSize,
-          options: RequestOptions(path: '', cancelToken: cancelToken, headers: additionalHeaders),
+          options: RequestOptions(cancelToken: cancelToken, headers: additionalHeaders),
         ),
         cancellation,
       );
@@ -164,7 +175,7 @@ InventoryRepositoryException _normalizeTransportException(ApiTransportException 
       429 => InventoryRepositoryFailureKind.rateLimited,
       500 || 502 || 503 || 504 => InventoryRepositoryFailureKind.serviceUnavailable,
       null => InventoryRepositoryFailureKind.invalidResponse,
-      int code when code >= 200 && code < 300 => InventoryRepositoryFailureKind.invalidResponse,
+      final int code when code >= 200 && code < 300 => InventoryRepositoryFailureKind.invalidResponse,
       _ => InventoryRepositoryFailureKind.unknown,
     },
     ApiTransportFailureKind.unknown => InventoryRepositoryFailureKind.unknown,

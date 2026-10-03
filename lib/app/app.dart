@@ -6,7 +6,9 @@ import 'package:fl_app/ui/core/ui/app_overlay_host.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Root application widget composing routing, themes, locale, and global feedback.
 class App extends ConsumerWidget {
+  /// Creates the application presentation root.
   const App({super.key});
 
   @override

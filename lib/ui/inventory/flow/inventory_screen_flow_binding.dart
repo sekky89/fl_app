@@ -8,8 +8,10 @@ part 'inventory_screen_flow_binding.g.dart';
 @riverpod
 InventoryShelfSelectionFlowPort inventoryShelfSelectionFlowPort(Ref ref) => inventoryShelfSelectionStorePort(ref);
 
+/// Binds the counting ViewModel to the active flow implementation.
 @riverpod
 InventoryCountingFlowPort inventoryCountingFlowPort(Ref ref) => inventoryCountingStorePort(ref);
 
+/// Binds the review ViewModel to the active flow implementation.
 @riverpod
 InventoryReviewFlowPort inventoryReviewFlowPort(Ref ref) => inventoryReviewStorePort(ref);

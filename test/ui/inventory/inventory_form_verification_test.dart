@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/app.dart';
-import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
+import 'package:fl_app/domain/inventory/inventory_models.dart';
+import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/infrastructure/inventory/fixture_inventory_dataset.dart';
 import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
-import 'package:fl_app/domain/inventory/inventory_models.dart';
-import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter/material.dart';

@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart' hide ChoiceChip;
+import 'package:design_system/src/automation/semantic_id.dart';
+import 'package:design_system/src/foundations/app_choice_chip_theme.dart';
 import 'package:flutter/material.dart' as material show ChoiceChip;
+import 'package:flutter/material.dart' hide ChoiceChip;
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../foundations/app_choice_chip_theme.dart';
-import '../automation/semantic_id.dart';
-
 /// A compact single-selection control backed by Material [ChoiceChip].
 class ChoiceChip extends StatelessWidget {
+  /// Creates a controlled chip whose parent owns the selection state.
   const ChoiceChip({
     required this.semanticId,
     required this.label,
@@ -16,9 +17,16 @@ class ChoiceChip extends StatelessWidget {
     super.key,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Visible label supplied by the caller.
   final String label;
+
+  /// Current selection state owned by the parent.
   final bool selected;
+
+  /// Reports requested selection changes; null disables the chip.
   final ValueChanged<bool>? onSelected;
 
   @override
@@ -68,6 +76,7 @@ class ChoiceChip extends StatelessWidget {
   }
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Single selection', type: ChoiceChip, path: '[Components]')
 Widget choiceChipUseCase(BuildContext context) => const _ChoiceChipSpecimen();
 

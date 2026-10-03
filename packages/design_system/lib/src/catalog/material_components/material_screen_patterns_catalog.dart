@@ -1,25 +1,32 @@
+import 'package:design_system/src/foundations/app_layout_theme.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
+import 'package:design_system/src/widgets/app_bar_title.dart';
+import 'package:design_system/src/widgets/app_list_tile.dart' as ds;
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_layout_theme.dart';
-import '../../foundations/app_tokens.dart';
-import '../../widgets/app_bar_title.dart';
-import '../../widgets/app_list_tile.dart' as ds;
-
+/// Widgetbook grouping for complete Material screen patterns.
 abstract final class MaterialScreenPatternsCatalog {}
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'List and search', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
+/// Previews a list screen with local search and navigation examples.
 Widget materialListAndSearchPattern(BuildContext context) {
   return const _ListAndSearchScreen();
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Details', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
+/// Previews a scrollable details screen using the current theme.
 Widget materialDetailsPattern(BuildContext context) {
   return const _DetailsScreen();
 }
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Form', type: MaterialScreenPatternsCatalog, path: '[Material]/patterns')
+/// Previews a form whose input state stays inside the specimen.
 Widget materialFormPattern(BuildContext context) {
   return const _FormScreen();
 }

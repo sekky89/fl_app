@@ -8,9 +8,12 @@ part of 'user_feedback_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Provides app-owned audio feedback, overridden by bootstrap with a platform service.
 
 @ProviderFor(audioFeedbackService)
 final audioFeedbackServiceProvider = AudioFeedbackServiceProvider._();
+
+/// Provides app-owned audio feedback, overridden by bootstrap with a platform service.
 
 final class AudioFeedbackServiceProvider
     extends
@@ -20,6 +23,7 @@ final class AudioFeedbackServiceProvider
           AudioFeedbackService
         >
     with $Provider<AudioFeedbackService> {
+  /// Provides app-owned audio feedback, overridden by bootstrap with a platform service.
   AudioFeedbackServiceProvider._()
     : super(
         from: null,
@@ -57,8 +61,12 @@ final class AudioFeedbackServiceProvider
 String _$audioFeedbackServiceHash() =>
     r'ad8e14f2de196cb0cd7026db9108cb00e873cd99';
 
+/// Provides haptic feedback with a safe no-op default for development hosts.
+
 @ProviderFor(hapticFeedbackService)
 final hapticFeedbackServiceProvider = HapticFeedbackServiceProvider._();
+
+/// Provides haptic feedback with a safe no-op default for development hosts.
 
 final class HapticFeedbackServiceProvider
     extends
@@ -68,6 +76,7 @@ final class HapticFeedbackServiceProvider
           HapticFeedbackService
         >
     with $Provider<HapticFeedbackService> {
+  /// Provides haptic feedback with a safe no-op default for development hosts.
   HapticFeedbackServiceProvider._()
     : super(
         from: null,

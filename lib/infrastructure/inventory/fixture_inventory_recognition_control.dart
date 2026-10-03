@@ -1,7 +1,9 @@
 import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
 import 'package:image_recognition/image_recognition.dart';
 
+/// Replays inventory recognition events into an active fixture camera run.
 final class FixtureInventoryRecognitionControl implements InventoryRecognitionFixtureControl {
+  /// Controls replay into the supplied fixture session.
   const FixtureInventoryRecognitionControl(this._session);
 
   final FixtureImageRecognitionSession _session;

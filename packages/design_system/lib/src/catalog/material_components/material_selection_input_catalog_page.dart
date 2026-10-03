@@ -1,18 +1,22 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialSelectionInputCatalogPage, path: '[Material]/components')
 Widget materialSelectionInputOverview(BuildContext context) {
   return MaterialSelectionInputCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
+/// Interactive examples of selection and input controls.
 class MaterialSelectionInputCatalogPage extends StatefulWidget {
+  /// Creates selection specimens with optional Japanese preview labels.
   const MaterialSelectionInputCatalogPage({this.japanese = false, super.key});
 
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -47,7 +51,6 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
           id: 'selection-input.binary',
           title: text('Checkboxes and switches', 'チェックボックスとスイッチ'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.small,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -90,7 +93,6 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
               if (value != null) setState(() => _radioValue = value);
             },
             child: Wrap(
-              alignment: materialCatalogWrap,
               spacing: AppSpacing.medium,
               runSpacing: AppSpacing.small,
               children: [
@@ -147,7 +149,6 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
           id: 'selection-input.chips',
           title: text('Chips', 'チップ'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.small,
             runSpacing: AppSpacing.small,
             children: [
@@ -173,7 +174,7 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
                 label: Text(text('Action', 'アクション')),
                 onPressed: _doNothing,
               ),
-              FilterChip(label: Text(text('Disabled', '無効')), selected: false, onSelected: null),
+              FilterChip(label: Text(text('Disabled', '無効')), onSelected: null),
               ActionChip.elevated(label: Text(text('Elevated action', '立体アクション')), onPressed: _doNothing),
               FilterChip.elevated(
                 label: Text(text('Elevated filter', '立体フィルター')),
@@ -192,7 +193,6 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
           id: 'selection-input.text-fields',
           title: text('Text fields', 'テキストフィールド'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             children: [
@@ -259,7 +259,6 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
           id: 'selection-input.dropdown-search',
           title: text('Dropdown and search', 'ドロップダウンと検索'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -325,7 +324,6 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
           id: 'selection-input.pickers',
           title: text('Date and time pickers', '日付と時刻のピッカー'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.small,
             runSpacing: AppSpacing.small,
             children: [
@@ -380,6 +378,7 @@ class _MaterialSelectionInputCatalogPageState extends State<MaterialSelectionInp
 class _LabeledControl extends StatelessWidget {
   const _LabeledControl({required this.label, required this.control});
 
+  /// Visible label supplied by the caller.
   final String label;
   final Widget control;
 

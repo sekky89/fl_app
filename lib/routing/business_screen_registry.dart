@@ -1,14 +1,15 @@
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_screen.dart';
 import 'package:fl_app/ui/inventory/screens/review/inventory_review_screen.dart';
 import 'package:fl_app/ui/inventory/screens/shelf_selection/inventory_shelf_selection_screen.dart';
-import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_screen.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+/// Builds a registered screen using typed session routes and router parameters.
 typedef BusinessScreenBuilder = Widget Function(BuildContext context, GoRouterState state);
 
 /// The single registry of business screens that can be referenced by a loaded
@@ -32,6 +33,7 @@ BusinessScreenBuilder _builderFor(WorkflowScreen screen) => switch (screen) {
   WorkflowScreen.review => (context, state) => _ScreenScopeHost(screen: screen, child: const InventoryReviewScreen()),
 };
 
+/// Builds a route for a validated definition, rejecting unsupported screen IDs.
 GoRoute buildRegisteredBusinessRoute(RouteDefinition definition) {
   final builder = businessScreenRegistry[definition.screenId];
   if (builder == null) {

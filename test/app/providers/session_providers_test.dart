@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
+import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -219,7 +219,7 @@ final class _FailingSessionRepository implements SessionRepository {
 final class _SequentialSessionRepository implements SessionRepository {
   final firstStarted = Completer<void>();
   final first = Completer<SessionConfiguration>();
-  var calls = 0;
+  int calls = 0;
 
   @override
   Future<SessionConfiguration> loadConfiguration() {

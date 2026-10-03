@@ -8,13 +8,17 @@ part of 'logging_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Provides the application logger; bootstrap replaces the no-op default.
 
 @ProviderFor(appLogger)
 final appLoggerProvider = AppLoggerProvider._();
 
+/// Provides the application logger; bootstrap replaces the no-op default.
+
 final class AppLoggerProvider
     extends $FunctionalProvider<AppLogger, AppLogger, AppLogger>
     with $Provider<AppLogger> {
+  /// Provides the application logger; bootstrap replaces the no-op default.
   AppLoggerProvider._()
     : super(
         from: null,
@@ -50,8 +54,12 @@ final class AppLoggerProvider
 
 String _$appLoggerHash() => r'd4d0d7fea50cdc0022e269b86c3fb83edb6ddbfa';
 
+/// Supplies optional navigation observers installed during bootstrap.
+
 @ProviderFor(navigatorObservers)
 final navigatorObserversProvider = NavigatorObserversProvider._();
+
+/// Supplies optional navigation observers installed during bootstrap.
 
 final class NavigatorObserversProvider
     extends
@@ -61,6 +69,7 @@ final class NavigatorObserversProvider
           List<NavigatorObserver>
         >
     with $Provider<List<NavigatorObserver>> {
+  /// Supplies optional navigation observers installed during bootstrap.
   NavigatorObserversProvider._()
     : super(
         from: null,
@@ -98,8 +107,12 @@ final class NavigatorObserversProvider
 String _$navigatorObserversHash() =>
     r'39a041e01cb553cd60a999d06dfe541e7ae562cb';
 
+/// Supplies HTTP diagnostics only when bootstrap enables development logging.
+
 @ProviderFor(developmentDioDiagnostics)
 final developmentDioDiagnosticsProvider = DevelopmentDioDiagnosticsProvider._();
+
+/// Supplies HTTP diagnostics only when bootstrap enables development logging.
 
 final class DevelopmentDioDiagnosticsProvider
     extends
@@ -109,6 +122,7 @@ final class DevelopmentDioDiagnosticsProvider
           DevelopmentDioDiagnostics?
         >
     with $Provider<DevelopmentDioDiagnostics?> {
+  /// Supplies HTTP diagnostics only when bootstrap enables development logging.
   DevelopmentDioDiagnosticsProvider._()
     : super(
         from: null,

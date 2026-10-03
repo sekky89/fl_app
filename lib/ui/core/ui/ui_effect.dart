@@ -1,8 +1,12 @@
 import 'package:flutter/widgets.dart';
 
+/// Value identity used to deduplicate one-shot effects within their owner.
+@immutable
 final class UiEffectId {
-  const UiEffectId(this.value) : assert(value != '');
+  /// Creates a nonempty effect identity.
+  const UiEffectId(this.value) : assert(value != '', 'Effect identities must not be empty.');
 
+  /// Nonempty identity value compared by equality.
   final String value;
 
   @override
@@ -14,20 +18,31 @@ final class UiEffectId {
 
 /// Generates page- or flow-owned effect IDs without owning effect state.
 final class UiEffectIdSequence {
-  UiEffectIdSequence(this.prefix) : assert(prefix != '');
+  /// Creates an owner-local effect identity sequence.
+  UiEffectIdSequence(this.prefix) : assert(prefix != '', 'Effect identity prefixes must not be empty.');
 
+  /// Owner-local namespace prepended to generated effect identities.
   final String prefix;
   int _sequence = 0;
 
+  /// Allocates the next identity in this owner-local sequence.
   UiEffectId next() => UiEffectId('$prefix:${++_sequence}');
 }
 
 /// Marker for one-shot effects emitted by a ViewModel and consumed by a View.
 abstract interface class UiEffect {
+  /// Identity used to acknowledge and deduplicate this notification.
   UiEffectId get id;
 }
 
-enum UiEffectConsumption { afterHandling, beforeHandling }
+/// Determines when an effect is removed from its emitting state.
+enum UiEffectConsumption {
+  /// Acknowledge after the View completes handling.
+  afterHandling,
+
+  /// Acknowledge before handling so route removal cannot prevent cleanup.
+  beforeHandling,
+}
 
 /// Delivers each effect ID at most once while this page listener is mounted.
 ///
@@ -36,6 +51,7 @@ enum UiEffectConsumption { afterHandling, beforeHandling }
 /// Navigation uses [UiEffectConsumption.beforeHandling] because a successful
 /// pop or replacement can unmount this listener before post-handling cleanup.
 class UiEffectListener<T extends UiEffect> extends StatefulWidget {
+  /// Creates a listener whose handling callback remains owned by the View.
   const UiEffectListener({
     required this.effect,
     required this.onEffect,
@@ -45,10 +61,19 @@ class UiEffectListener<T extends UiEffect> extends StatefulWidget {
     super.key,
   });
 
+  /// Pending output from the state owner, or null when none is queued.
   final T? effect;
+
+  /// View-owned asynchronous handler invoked once per new effect identity.
   final Future<void> Function(BuildContext context, T effect) onEffect;
+
+  /// Acknowledges the handled effect to its emitting state owner.
   final ValueChanged<UiEffectId> onConsumed;
+
+  /// Content kept mounted while this wrapper supplies layout or feedback.
   final Widget child;
+
+  /// Whether acknowledgement precedes or follows the asynchronous handler.
   final UiEffectConsumption consumption;
 
   @override

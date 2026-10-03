@@ -276,7 +276,7 @@ test("design-system accepts Widgetbook in dev dependencies and colocated owner s
       root,
       "packages/design_system/pubspec.yaml",
       "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\ndev_dependencies:\n" +
-        "  build_runner: any\n  flutter_lints: any\n  flutter_localizations: any\n  flutter_test: any\n" +
+        "  build_runner: any\n  very_good_analysis: any\n  flutter_localizations: any\n  flutter_test: any\n" +
         "  widgetbook: any\n  widgetbook_annotation: any\n  widgetbook_generator: any\n",
     );
     write(

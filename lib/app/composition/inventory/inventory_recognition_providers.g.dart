@@ -115,9 +115,13 @@ final class InventoryRecognitionSessionProvider
 String _$inventoryRecognitionSessionHash() =>
     r'a2f29cd7b598f3dad2ff6c45f44266e4d84a0b53';
 
+/// Adapts SDK-neutral recognition results to inventory business values.
+
 @ProviderFor(inventoryRecognitionAdapter)
 final inventoryRecognitionAdapterProvider =
     InventoryRecognitionAdapterProvider._();
+
+/// Adapts SDK-neutral recognition results to inventory business values.
 
 final class InventoryRecognitionAdapterProvider
     extends
@@ -127,6 +131,7 @@ final class InventoryRecognitionAdapterProvider
           InventoryRecognitionAdapter
         >
     with $Provider<InventoryRecognitionAdapter> {
+  /// Adapts SDK-neutral recognition results to inventory business values.
   InventoryRecognitionAdapterProvider._()
     : super(
         from: null,

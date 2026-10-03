@@ -8,17 +8,20 @@ part of 'tabbed_list_search_screen_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Owns draft and applied filters for the lifetime of the search screen.
 
 @ProviderFor(TabbedListSearchScreenController)
 final tabbedListSearchScreenControllerProvider =
     TabbedListSearchScreenControllerProvider._();
 
+/// Owns draft and applied filters for the lifetime of the search screen.
 final class TabbedListSearchScreenControllerProvider
     extends
         $NotifierProvider<
           TabbedListSearchScreenController,
           TabbedListSearchScreenState
         > {
+  /// Owns draft and applied filters for the lifetime of the search screen.
   TabbedListSearchScreenControllerProvider._()
     : super(
         from: null,
@@ -49,6 +52,8 @@ final class TabbedListSearchScreenControllerProvider
 
 String _$tabbedListSearchScreenControllerHash() =>
     r'2c5d3907f5c6f7a6e0ec2d212a5548c6be879e10';
+
+/// Owns draft and applied filters for the lifetime of the search screen.
 
 abstract class _$TabbedListSearchScreenController
     extends $Notifier<TabbedListSearchScreenState> {

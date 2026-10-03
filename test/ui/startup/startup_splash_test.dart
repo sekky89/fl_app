@@ -1,7 +1,7 @@
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
-import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/config/app_config.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

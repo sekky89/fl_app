@@ -1,15 +1,21 @@
 import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 
+/// Accessible loading feedback that blocks screen interactions.
 final class AppScreenLoading {
+  /// Creates the loading surface description.
   const AppScreenLoading({required this.semanticId, this.semanticsLabel});
 
+  /// Localized spoken description of the loading operation.
   final String? semanticsLabel;
+
+  /// Stable automation identity for this screen or feedback surface.
   final ds.SemanticId semanticId;
 }
 
 /// App-specific screen behavior composed from provider-free design primitives.
 class AppScreenFrame extends StatelessWidget {
+  /// Creates a screen frame with screen-owned content and optional blocking feedback.
   const AppScreenFrame({
     required this.semanticId,
     required this.title,
@@ -24,8 +30,13 @@ class AppScreenFrame extends StatelessWidget {
     super.key,
   });
 
+  /// Stable automation identity for this screen or feedback surface.
   final ds.SemanticId semanticId;
+
+  /// Heading displayed in the screen app bar.
   final Widget title;
+
+  /// Content kept mounted while this wrapper supplies layout or feedback.
   final Widget child;
 
   /// Keeps the child mounted while blocking screen interactions.
@@ -38,10 +49,20 @@ class AppScreenFrame extends StatelessWidget {
   /// explicit physics on the child take precedence. The screen owns refresh
   /// errors and feedback, and the returned future controls the indicator.
   final RefreshCallback? onRefresh;
+
+  /// Trailing app-bar actions owned by the screen.
   final List<Widget> actions;
+
+  /// Optional leading app-bar control.
   final Widget? leading;
+
+  /// Optional primary floating screen action.
   final Widget? floatingActionButton;
+
+  /// Optional navigation controls below the screen body.
   final Widget? bottomNavigationBar;
+
+  /// Observable screen state exposed to assistive technology.
   final String? semanticsValue;
 
   @override

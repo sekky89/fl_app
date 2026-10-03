@@ -1,18 +1,19 @@
 import 'dart:async';
 
+import 'package:design_system/src/automation/semantic_id.dart';
+import 'package:design_system/src/widgets/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Center, FilledButton, Scaffold, Text;
 // Dev-only catalog support; Widgetbook remains package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/semantic_id.dart';
-import 'app_dialog.dart';
-
 /// Two-action confirmation built from the common dialog surface.
 class ConfirmDialog extends StatelessWidget {
+  /// Creates actions that return false for cancellation and true for confirmation.
   const ConfirmDialog({
     required this.semanticId,
     required this.cancelSemanticId,
@@ -25,13 +26,28 @@ class ConfirmDialog extends StatelessWidget {
     super.key,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Stable identifier of the cancel action.
   final SemanticId cancelSemanticId;
+
+  /// Stable identifier of the confirm action.
   final SemanticId confirmSemanticId;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Caller-provided supporting text rendered below the heading.
   final String message;
+
+  /// Localized text of the action that returns false.
   final String cancelLabel;
+
+  /// Localized text of the action that returns true.
   final String confirmLabel;
+
+  /// Whether confirmation uses destructive styling instead of default emphasis.
   final bool isDestructive;
 
   @override
@@ -56,6 +72,7 @@ class ConfirmDialog extends StatelessWidget {
   );
 }
 
+/// Returns true only for confirmation; cancellation and dismissal return false.
 Future<bool> showConfirmDialog({
   required BuildContext context,
   required SemanticId semanticId,
@@ -83,6 +100,7 @@ Future<bool> showConfirmDialog({
     ) ??
     false;
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Destructive confirmation', type: ConfirmDialog, path: '[Components]')
 Widget confirmDialogUseCase(BuildContext context) => Scaffold(
   body: Center(

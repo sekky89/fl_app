@@ -1,13 +1,16 @@
 import 'package:design_system/design_system.dart' as ds;
+import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
-import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Renders application notifications and forwards foreground lifecycle changes.
 class AppOverlayHost extends ConsumerStatefulWidget {
+  /// Wraps mounted content with lifecycle-aware global notification rendering.
   const AppOverlayHost({required this.child, super.key});
 
+  /// Content kept mounted while this wrapper supplies layout or feedback.
   final Widget child;
 
   @override
@@ -29,7 +32,7 @@ class _AppOverlayHostState extends ConsumerState<AppOverlayHost> with WidgetsBin
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    ref.read(appOverlayControllerProvider.notifier).setForeground(state == AppLifecycleState.resumed);
+    ref.read(appOverlayControllerProvider.notifier).setForeground(isForeground: state == AppLifecycleState.resumed);
   }
 
   @override

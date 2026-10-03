@@ -1,7 +1,8 @@
-import 'package:fl_app/infrastructure/feedback/flutter_user_feedback.dart';
 import 'package:fl_app/domain/feedback/user_feedback.dart';
+import 'package:fl_app/infrastructure/feedback/flutter_user_feedback.dart';
 import 'package:flutter/foundation.dart';
 
+/// Audio and haptic boundaries composed for the application shell.
 typedef UserFeedbackServices = ({AudioFeedbackService audio, HapticFeedbackService haptic});
 
 /// Creates native feedback only on the supported mobile targets.

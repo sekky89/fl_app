@@ -1,16 +1,16 @@
 import 'dart:async';
 
+import 'package:design_system/src/automation/semantic_id.dart';
+import 'package:design_system/src/widgets/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Center, FilledButton, Scaffold;
 // Dev-only catalog support; Widgetbook remains package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../automation/semantic_id.dart';
-import 'app_dialog.dart';
-
 /// One-action notification built from the common dialog surface.
 class NotificationDialog extends StatelessWidget {
+  /// Creates a notification whose only action dismisses the dialog.
   const NotificationDialog({
     required this.semanticId,
     required this.okSemanticId,
@@ -20,10 +20,19 @@ class NotificationDialog extends StatelessWidget {
     super.key,
   });
 
+  /// Stable identifier exposed to accessibility and automation tools.
   final SemanticId semanticId;
+
+  /// Stable identifier of the dismiss action.
   final SemanticId okSemanticId;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Caller-provided supporting text rendered below the heading.
   final String message;
+
+  /// Localized label of the action that dismisses the notification.
   final String okLabel;
 
   @override
@@ -42,6 +51,7 @@ class NotificationDialog extends StatelessWidget {
   );
 }
 
+/// Shows a notification and completes after its dismiss action closes it.
 Future<void> showNotificationDialog({
   required BuildContext context,
   required SemanticId semanticId,
@@ -51,7 +61,6 @@ Future<void> showNotificationDialog({
   required String okLabel,
 }) => showCupertinoDialog<void>(
   context: context,
-  barrierDismissible: false,
   builder: (_) => NotificationDialog(
     semanticId: semanticId,
     okSemanticId: okSemanticId,
@@ -61,6 +70,7 @@ Future<void> showNotificationDialog({
   ),
 );
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Notification', type: NotificationDialog, path: '[Components]')
 Widget notificationDialogUseCase(BuildContext context) => Scaffold(
   body: Center(

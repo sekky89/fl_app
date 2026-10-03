@@ -1,19 +1,21 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:fl_app/ui/inventory/screens/review/inventory_review_view_model.dart';
-import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Renders the flow-owned submission review and its result feedback.
 class InventoryReviewScreen extends ConsumerWidget {
+  /// Creates the review screen bound to the current inventory flow.
   const InventoryReviewScreen({super.key});
 
   @override

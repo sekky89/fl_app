@@ -9,6 +9,7 @@ import 'package:flutter_soloud/flutter_soloud.dart';
 /// [initialize]. Calls made while initialization is incomplete are ignored so
 /// scan processing can never be held up by audio setup.
 final class SoLoudAudioFeedbackService implements AudioFeedbackService {
+  /// Uses the supplied sound engine or the shared platform engine.
   SoLoudAudioFeedbackService({SoLoud? player}) : _player = player ?? SoLoud.instance;
 
   final SoLoud _player;
@@ -83,6 +84,7 @@ final class SoLoudAudioFeedbackService implements AudioFeedbackService {
 /// Native haptics with a stable semantic mapping. Web intentionally does
 /// nothing because it is only a lightweight verification target.
 final class FlutterHapticFeedbackService implements HapticFeedbackService {
+  /// Creates the native semantic haptic adapter.
   const FlutterHapticFeedbackService();
 
   @override

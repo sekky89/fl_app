@@ -1,26 +1,35 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/ui/core/ui/responsive_content.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
+import 'package:fl_app/ui/core/ui/responsive_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// View-owned callback that executes menu navigation with named route parameters.
 typedef MenuOpenRoute =
     void Function({required String routeId, List<RouteParameter> pathParameters, List<RouteParameter> queryParameters});
 
+/// Renders workflows from the validated immutable login-session snapshot.
 class MenuScreen extends ConsumerWidget {
+  /// Creates a menu from a validated snapshot and View-owned route executors.
   const MenuScreen({
     required this.configuration,
     required this.onOpenRoute,
     required this.onLogoutRequested,
     super.key,
   });
+
+  /// Validated login-session snapshot supplying the menu workflows.
   final SessionConfiguration configuration;
+
+  /// View-owned executor for a selected workflow route.
   final MenuOpenRoute onOpenRoute;
+
+  /// View-owned asynchronous logout action.
   final Future<void> Function(BuildContext context) onLogoutRequested;
 
   @override

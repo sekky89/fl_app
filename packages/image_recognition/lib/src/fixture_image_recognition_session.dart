@@ -1,15 +1,19 @@
 import 'dart:async';
 
-import 'image_recognition_session.dart';
-import 'recognition_failure.dart';
-import 'recognition_permission_state.dart';
-import 'recognition_result.dart';
-import 'recognition_session_state.dart';
+import 'package:image_recognition/src/image_recognition_session.dart';
+import 'package:image_recognition/src/recognition_failure.dart';
+import 'package:image_recognition/src/recognition_permission_state.dart';
+import 'package:image_recognition/src/recognition_result.dart';
+import 'package:image_recognition/src/recognition_session_state.dart';
+
+import 'package:meta/meta.dart';
 
 /// Identifies one active run so callbacks from an older native run can be dropped.
+@immutable
 final class RecognitionRunToken {
   const RecognitionRunToken._(this.value);
 
+  /// Monotonically increasing generation within the owning fixture session.
   final int value;
 
   @override
@@ -24,6 +28,7 @@ final class RecognitionRunToken {
 /// Native adapters should apply the same run-token rule: callbacks are accepted
 /// only while running and only for the run that registered the callback.
 final class FixtureImageRecognitionSession implements ImageRecognitionSession {
+  /// Creates a fixture with a configurable initial permission outcome.
   FixtureImageRecognitionSession({
     RecognitionPermissionState initialPermissionState = RecognitionPermissionState.granted,
   }) : _permissionState = initialPermissionState;
@@ -44,6 +49,7 @@ final class FixtureImageRecognitionSession implements ImageRecognitionSession {
   @override
   RecognitionPermissionState get permissionState => _permissionState;
 
+  /// Current callback generation, or null while capture is not running.
   RecognitionRunToken? get activeRunToken => _activeRunToken;
 
   @override
@@ -79,6 +85,7 @@ final class FixtureImageRecognitionSession implements ImageRecognitionSession {
   @override
   Future<RecognitionPermissionState> requestPermission() async => _permissionState;
 
+  /// Emits a changed permission state; updates after disposal are ignored.
   void setPermissionState(RecognitionPermissionState next) {
     if (_state == RecognitionSessionState.disposed) return;
     if (_permissionState == next) return;

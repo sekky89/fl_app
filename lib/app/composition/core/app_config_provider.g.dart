@@ -8,13 +8,17 @@ part of 'app_config_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Returns startup configuration, failing while configuration is unavailable.
 
 @ProviderFor(appConfig)
 final appConfigProvider = AppConfigProvider._();
 
+/// Returns startup configuration, failing while configuration is unavailable.
+
 final class AppConfigProvider
     extends $FunctionalProvider<AppConfig, AppConfig, AppConfig>
     with $Provider<AppConfig> {
+  /// Returns startup configuration, failing while configuration is unavailable.
   AppConfigProvider._()
     : super(
         from: null,

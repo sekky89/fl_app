@@ -43,19 +43,19 @@ dependencies:
   uuid: ^4.6.0
 
 dev_dependencies:
+  # 2.16.0 can stall after generation on this workspace; keep members aligned.
+  build_runner: ^2.16.1
+  envied_generator: ^1.3.10
+  flutter_native_splash: ^2.4.8
   # Flutter 3.47's test stack and Riverpod tooling resolve on analyzer 13.
   flutter_test:
     sdk: flutter
+  freezed: ^4.0.1
+  go_router_builder: ^4.3.0
   integration_test:
     sdk: flutter
-  flutter_native_splash: ^2.4.8
-  # 2.16.0 can stall after generation on this workspace; keep members aligned.
-  build_runner: ^2.16.1
-  go_router_builder: ^4.3.0
   patrol: ^4.9.0
   riverpod_generator: ^4.0.8
-  envied_generator: ^1.3.10
-  freezed: ^4.0.1
   very_good_analysis: 10.3.0
 
 flutter:

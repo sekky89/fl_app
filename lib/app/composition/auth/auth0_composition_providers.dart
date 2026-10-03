@@ -1,7 +1,7 @@
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
 import 'package:fl_app/infrastructure/auth/auth0_authentication_service_factory.dart';
 import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
-import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth0_composition_providers.g.dart';

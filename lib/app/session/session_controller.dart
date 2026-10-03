@@ -1,7 +1,7 @@
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
-import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/app/config/app_config.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
@@ -13,12 +13,37 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'session_controller.freezed.dart';
 part 'session_controller.g.dart';
 
-enum StartupStep { environmentConfiguration, authenticationRestore, requiredSdk }
+/// Ordered startup boundary currently being executed.
+enum StartupStep {
+  /// Environment configuration loading and validation.
+  environmentConfiguration,
 
-enum StartupFailureKind { invalidConfiguration, authenticationUnavailable, requiredSdkUnavailable, unknown }
+  /// Authentication restoration or initial sign-in.
+  authenticationRestore,
 
+  /// Initialization of required platform SDKs.
+  requiredSdk,
+}
+
+/// Stable startup failure categories available to presentation.
+enum StartupFailureKind {
+  /// Required configuration is missing or invalid.
+  invalidConfiguration,
+
+  /// Authentication could not be restored or completed.
+  authenticationUnavailable,
+
+  /// A required SDK failed to initialize.
+  requiredSdkUnavailable,
+
+  /// An unexpected startup failure.
+  unknown,
+}
+
+/// Typed startup failure with retry and sign-out capabilities for the splash view.
 @freezed
 abstract class StartupFailure with _$StartupFailure {
+  /// Creates feedback for the failed startup boundary without retaining raw errors.
   const factory StartupFailure({
     required StartupStep step,
     required StartupFailureKind kind,
@@ -27,9 +52,32 @@ abstract class StartupFailure with _$StartupFailure {
   }) = _StartupFailure;
 }
 
-enum SessionLoadFailureKind { invalidConfiguration, unavailable }
+/// Reasons a login-session snapshot cannot be presented.
+enum SessionLoadFailureKind {
+  /// The loaded menu or route graph failed validation.
+  invalidConfiguration,
 
-enum SessionStatus { splash, unauthenticated, loading, ready, configurationError }
+  /// The snapshot could not be loaded.
+  unavailable,
+}
+
+/// Presentation and routing status projected from the two state owners.
+enum SessionStatus {
+  /// Startup is pending or failed before login.
+  splash,
+
+  /// Configuration is available and sign-in is required.
+  unauthenticated,
+
+  /// Authentication or session loading is in progress.
+  loading,
+
+  /// The validated session snapshot is available.
+  ready,
+
+  /// Session loading or snapshot validation failed.
+  configurationError,
+}
 
 /// A read-only projection for routing and presentation, not a third state owner.
 @freezed
@@ -54,7 +102,9 @@ sealed class SessionState with _$SessionState {
   }) = SessionLoadError;
 }
 
+/// Shared read-only projections used by routing and application composition.
 extension SessionStateValues on SessionState {
+  /// Presentation status corresponding to this session projection.
   SessionStatus get status => switch (this) {
     SessionSplash() => SessionStatus.splash,
     SessionUnauthenticated() => SessionStatus.unauthenticated,
@@ -63,6 +113,7 @@ extension SessionStateValues on SessionState {
     SessionLoadError() => SessionStatus.configurationError,
   };
 
+  /// Loaded environment configuration, or null before startup loads it.
   AppConfig? get appConfig => switch (this) {
     SessionSplash(:final appConfig) => appConfig,
     SessionUnauthenticated(:final appConfig) => appConfig,
@@ -71,12 +122,14 @@ extension SessionStateValues on SessionState {
     SessionLoadError(:final appConfig) => appConfig,
   };
 
+  /// Validated menu and route snapshot, available only in the ready state.
   SessionConfiguration? get configuration => switch (this) {
     SessionReady(:final configuration) => configuration,
     _ => null,
   };
 }
 
+/// App-lifetime startup and authentication state, independent of session business data.
 @freezed
 sealed class BootstrapState with _$BootstrapState {
   const factory BootstrapState.splash({AppConfig? appConfig, StartupStep? activeStep, StartupFailure? failure}) =
@@ -92,6 +145,7 @@ sealed class BootstrapState with _$BootstrapState {
   const factory BootstrapState.authenticated({required AppConfig appConfig}) = BootstrapAuthenticated;
 }
 
+/// Login-session loading state invalidated on logout or authentication expiry.
 @freezed
 sealed class LoginSessionState with _$LoginSessionState {
   const factory LoginSessionState.loading() = LoginSessionLoading;
@@ -102,6 +156,7 @@ sealed class LoginSessionState with _$LoginSessionState {
   }) = LoginSessionLoadError;
 }
 
+/// Combines bootstrap and session state into one read-only routing projection.
 @Riverpod(keepAlive: true)
 SessionState sessionView(Ref ref) {
   final bootstrap = ref.watch(bootstrapStoreProvider);
@@ -128,6 +183,9 @@ SessionState sessionView(Ref ref) {
   };
 }
 
+/// Captures the active validated snapshot for mounted session consumers.
+///
+/// Throws [StateError] after the authenticated session has ended.
 @riverpod
 SessionConfiguration loginSessionConfiguration(Ref ref) {
   // Capture the validated snapshot without watching teardown in a mounted route.
@@ -149,10 +207,13 @@ final class BootstrapStore extends _$BootstrapStore {
   @override
   BootstrapState build() => const BootstrapState.splash();
 
+  /// Runs startup once at a time, sharing completion with concurrent callers.
   Future<void> bootstrap() => _bootstrapRun ??= _runBootstrap().whenComplete(() => _bootstrapRun = null);
 
+  /// Starts an explicit retry of startup after a reported failure.
   Future<void> retryBootstrap() => bootstrap();
 
+  /// Clears recoverable authentication state and retries the failed bootstrap.
   Future<void> signOutAfterBootstrapFailure() async {
     if (state case BootstrapSplash(
       failure: StartupFailure(step: StartupStep.authenticationRestore, canSignOut: true),
@@ -244,6 +305,7 @@ final class BootstrapStore extends _$BootstrapStore {
     }
   }
 
+  /// Starts sign-in from the unauthenticated state and opens a session on success.
   Future<void> authenticate() async {
     if (state is! BootstrapUnauthenticated || _terminationRun != null) return;
     final appConfig = (state as BootstrapUnauthenticated).appConfig;
@@ -278,8 +340,10 @@ final class BootstrapStore extends _$BootstrapStore {
     if (generation != _generation) return;
   }
 
+  /// Signs out and tears down the current session, coalescing concurrent requests.
   Future<void> logout() => _terminationRun ??= _endSession(signOut: true).whenComplete(() => _terminationRun = null);
 
+  /// Tears down expired session state without issuing an additional sign-out.
   Future<void> authenticationExpired() =>
       _terminationRun ??= _endSession(signOut: false).whenComplete(() => _terminationRun = null);
 
@@ -326,6 +390,7 @@ final class LoginSessionStore extends _$LoginSessionStore {
     return const LoginSessionState.loading();
   }
 
+  /// Loads and validates one immutable session snapshot, sharing concurrent work.
   Future<void> load() {
     final generation = _generation;
     return _loadRun ??= _runLoad(generation).whenComplete(() {
@@ -333,6 +398,7 @@ final class LoginSessionStore extends _$LoginSessionStore {
     });
   }
 
+  /// Starts an explicit retry of loading the active session snapshot.
   Future<void> retrySessionLoad() => load();
 
   Future<void> _runLoad(int generation) async {

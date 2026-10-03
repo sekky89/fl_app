@@ -144,6 +144,7 @@ void main() {
     await session.dispose();
     await session.dispose();
     await streamDone;
+    await subscription.cancel();
 
     expect(session.state, RecognitionSessionState.disposed);
     expect(states, [RecognitionSessionState.running, RecognitionSessionState.disposed]);

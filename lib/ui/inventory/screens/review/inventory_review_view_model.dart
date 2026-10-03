@@ -11,10 +11,13 @@ final class InventoryReviewViewModel extends _$InventoryReviewViewModel {
   @override
   InventoryReviewState build() => ref.watch(inventoryReviewFlowPortProvider).state;
 
+  /// Returns from review or submission failure while retaining entered counts.
   void returnToCounting() => ref.read(inventoryReviewFlowPortProvider).returnToCounting();
 
+  /// Submits reviewed counts; uncertain retries reuse the pending operation identity.
   Future<void> submit() => ref.read(inventoryReviewFlowPortProvider).submit();
 
+  /// Clears pending submission navigation only when its effect identity matches.
   void consumeSubmissionNavigation(UiEffectId id) =>
       ref.read(inventoryReviewFlowPortProvider).consumeSubmissionNavigation(id);
 }

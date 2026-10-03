@@ -1,5 +1,3 @@
-library;
-
 export 'runtime/api_additional_headers.dart';
 export 'runtime/api_request_cancellation.dart';
 export 'runtime/api_request_executor.dart';

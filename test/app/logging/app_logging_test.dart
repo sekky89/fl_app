@@ -1,6 +1,6 @@
-import 'package:fl_app/infrastructure/logging/app_logging.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
+import 'package:fl_app/infrastructure/logging/app_logging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talker/talker.dart';
@@ -8,9 +8,7 @@ import 'package:talker/talker.dart';
 void main() {
   test('Talker logger emits catalog event with typed correlation context', () {
     final talker = Talker(settings: TalkerSettings(useConsoleLogs: false));
-    final logger = TalkerAppLogger(talker);
-
-    logger.info(
+    TalkerAppLogger(talker).info(
       AppLogEvent.authenticationSignedIn,
       context: AppLogContext(operationId: const LogOperationId('operation-1'), attributes: {'attempt': '2'}),
     );
@@ -21,9 +19,9 @@ void main() {
   test('release AppLogger classifies caught errors as non-fatal', () async {
     final sink = _RecordingReleaseTelemetrySink();
     final recorder = await ReleaseTelemetryRecorder.initialize(initializeSink: () async => sink);
-    final logger = ReleaseTelemetryAppLogger(recorder);
-
-    logger.error(AppLogEvent.authenticationAdapterFailed, StateError('token'), StackTrace.current);
+    ReleaseTelemetryAppLogger(
+      recorder,
+    ).error(AppLogEvent.authenticationAdapterFailed, StateError('token'), StackTrace.current);
     await Future<void>.delayed(Duration.zero);
 
     expect(sink.records.single.severity, ReleaseTelemetrySeverity.nonFatal);

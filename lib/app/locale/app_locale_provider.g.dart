@@ -8,12 +8,15 @@ part of 'app_locale_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// App-lifetime owner of the locale shared by presentation and HTTP consumers.
 
 @ProviderFor(AppLocaleController)
 final appLocaleControllerProvider = AppLocaleControllerProvider._();
 
+/// App-lifetime owner of the locale shared by presentation and HTTP consumers.
 final class AppLocaleControllerProvider
     extends $NotifierProvider<AppLocaleController, ResolvedAppLocale> {
+  /// App-lifetime owner of the locale shared by presentation and HTTP consumers.
   AppLocaleControllerProvider._()
     : super(
         from: null,
@@ -43,6 +46,8 @@ final class AppLocaleControllerProvider
 
 String _$appLocaleControllerHash() =>
     r'971b63acf1ab0866b5c694e103d3b2749aa2fdc8';
+
+/// App-lifetime owner of the locale shared by presentation and HTTP consumers.
 
 abstract class _$AppLocaleController extends $Notifier<ResolvedAppLocale> {
   ResolvedAppLocale build();

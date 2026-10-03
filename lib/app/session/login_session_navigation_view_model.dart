@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'login_session_navigation_view_model.g.dart';
 
+/// Owns pending menu navigation effects for one mounted login session.
 @riverpod
 final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationViewModel {
   UiEffectIdSequence? _effectIds;
@@ -14,6 +15,7 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
     return null;
   }
 
+  /// Emits an intent for a route in the validated session snapshot.
   void openRoute({
     required String routeId,
     List<RouteParameter> pathParameters = const [],
@@ -27,6 +29,7 @@ final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationView
     );
   }
 
+  /// Clears the pending intent only when its effect ID matches [id].
   void consume(UiEffectId id) {
     if (state?.id == id) state = null;
   }

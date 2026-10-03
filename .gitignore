@@ -33,6 +33,9 @@ migrate_working_dir/
 **/.pub/
 **/build/
 **/coverage/
+**/test/.test_optimizer.dart
+**/test/.test_coverage.dart
+**/test/failures/
 **/node_modules/
 /apps/*/pubspec.lock
 /packages/*/pubspec.lock

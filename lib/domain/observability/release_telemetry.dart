@@ -1,28 +1,71 @@
 import 'package:fl_app/domain/observability/app_observability.dart';
 
-enum ReleaseTelemetrySeverity { fatal, nonFatal }
+/// Whether a recorded error terminates the owning execution.
+enum ReleaseTelemetrySeverity {
+  /// An error classified as fatal by its owning execution.
+  fatal,
 
+  /// A recoverable error observed without terminating execution.
+  nonFatal,
+}
+
+/// Non-payload classification of a release telemetry error.
 enum ReleaseTelemetryReason {
+  /// An unhandled Flutter framework error was observed.
   flutterFrameworkUnhandled,
+
+  /// An unhandled asynchronous Dart error was observed.
   dartAsyncUnhandled,
+
+  /// A required application startup operation failed.
   startupFailure,
+
+  /// Response decoding failed at the API boundary.
   responseDecodeFailure,
+
+  /// A navigation contract rejected the operation.
   navigationFailure,
+
+  /// An authentication adapter operation failed.
   authenticationFailure,
+
+  /// An error not covered by a more specific telemetry category.
   unexpectedFailure,
 }
 
+/// Allowlisted metadata keys accepted by release telemetry.
 enum ReleaseTelemetryContextKey {
+  /// Correlation fingerprint of the owning operation.
   operationId,
+
+  /// Fingerprint of the selected application flavor.
   flavor,
+
+  /// Fingerprint of the application version.
   appVersion,
+
+  /// Fingerprint of the application build number.
   buildNumber,
+
+  /// Fingerprint of the Flutter runtime version.
   flutterVersion,
+
+  /// Fingerprint of the over-the-air release identifier.
   otaRelease,
+
+  /// Fingerprint of the over-the-air patch identifier.
   otaPatch,
+
+  /// Fingerprint of the active route identifier.
   routeId,
+
+  /// Fingerprint of the active screen identifier.
   screenId,
+
+  /// Fingerprint of the loaded route configuration version.
   routeConfigVersion,
+
+  /// Fingerprint of an allowlisted error classification.
   errorClassification,
 }
 
@@ -32,6 +75,7 @@ enum ReleaseTelemetryContextKey {
 /// trace. Firebase transport and symbolication are connected only after their
 /// project configuration and data inspection are available.
 final class ReleaseTelemetryRecord {
+  /// Captures normalized error metadata in an unmodifiable context map.
   ReleaseTelemetryRecord({
     required this.event,
     required this.severity,
@@ -39,17 +83,28 @@ final class ReleaseTelemetryRecord {
     Map<ReleaseTelemetryContextKey, String> context = const {},
   }) : context = Map.unmodifiable(context);
 
+  /// Stable application event associated with the error.
   final AppLogEvent event;
+
+  /// Fatal or non-fatal classification of the error.
   final ReleaseTelemetrySeverity severity;
+
+  /// Normalized error category independent of the original payload.
   final ReleaseTelemetryReason reason;
+
+  /// Unmodifiable allowlisted metadata for the release record.
   final Map<ReleaseTelemetryContextKey, String> context;
 }
 
+/// Transport boundary accepting only normalized release records.
 abstract interface class ReleaseTelemetrySink {
+  /// Records a normalized release event through the configured transport.
   Future<void> record(ReleaseTelemetryRecord record);
 }
 
+/// Sink that discards telemetry when reporting is unavailable.
 class NoopReleaseTelemetrySink implements ReleaseTelemetrySink {
+  /// Creates a sink that ignores release records.
   const NoopReleaseTelemetrySink();
 
   @override
@@ -62,6 +117,7 @@ class NoopReleaseTelemetrySink implements ReleaseTelemetrySink {
 /// boundary. This keeps correlation useful without forwarding tokens, API
 /// payloads, recognition values, raw image data, paths, or query strings.
 class ReleaseTelemetryNormalizer {
+  /// Creates the allowlisted metadata normalizer.
   const ReleaseTelemetryNormalizer();
 
   static const _allowedAttributes = <String, ReleaseTelemetryContextKey>{
@@ -77,6 +133,7 @@ class ReleaseTelemetryNormalizer {
     'errorClassification': ReleaseTelemetryContextKey.errorClassification,
   };
 
+  /// Filters and fingerprints context before it crosses the telemetry boundary.
   ReleaseTelemetryRecord normalize({
     required AppLogEvent event,
     required ReleaseTelemetrySeverity severity,
@@ -119,9 +176,11 @@ class ReleaseTelemetryNormalizer {
   }
 }
 
+/// Normalizes and deduplicates errors without blocking business operations.
 class ReleaseTelemetryRecorder {
   ReleaseTelemetryRecorder._(this._sink, this._normalizer);
 
+  /// Initializes a sink and falls back to disabled telemetry on failure.
   static Future<ReleaseTelemetryRecorder> initialize({
     required Future<ReleaseTelemetrySink> Function() initializeSink,
     ReleaseTelemetryNormalizer normalizer = const ReleaseTelemetryNormalizer(),
@@ -138,6 +197,7 @@ class ReleaseTelemetryRecorder {
   final List<Object> _recentErrors = <Object>[];
   static const _deduplicationCapacity = 128;
 
+  /// Records a fatal error once without waiting for telemetry delivery.
   void recordFatal(
     AppLogEvent event,
     Object error,
@@ -145,6 +205,7 @@ class ReleaseTelemetryRecorder {
     AppLogContext context = const AppLogContext.empty(),
   }) => _record(event, error, stackTrace, ReleaseTelemetrySeverity.fatal, context);
 
+  /// Records a non-fatal error once without waiting for telemetry delivery.
   void recordNonFatal(
     AppLogEvent event,
     Object error,

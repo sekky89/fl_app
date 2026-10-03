@@ -1,8 +1,9 @@
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 
-import '../../foundations/app_tokens.dart';
-
+/// Scrollable catalog page that supplies fallback bounds in unbounded previews.
 class MaterialCatalogPage extends StatelessWidget {
+  /// Creates a scrollable page with ordered sections and stable derived keys.
   const MaterialCatalogPage({
     required this.id,
     required this.title,
@@ -11,9 +12,16 @@ class MaterialCatalogPage extends StatelessWidget {
     super.key,
   });
 
+  /// Catalog identity used to derive stable keys for the page or section.
   final String id;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Introductory text explaining the catalog examples.
   final String description;
+
+  /// Ordered component sections rendered in the scrollable catalog.
   final List<Widget> sections;
 
   @override
@@ -45,16 +53,18 @@ class MaterialCatalogPage extends StatelessWidget {
   }
 }
 
+/// Titled catalog section with a stable section key.
 class MaterialCatalogSection extends StatelessWidget {
-  const MaterialCatalogSection({
-    required this.id,
-    required this.title,
-    required this.child,
-    super.key,
-  });
+  /// Creates a titled section and derives its key from the supplied identity.
+  const MaterialCatalogSection({required this.id, required this.title, required this.child, super.key});
 
+  /// Catalog identity used to derive stable keys for the page or section.
   final String id;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Content rendered inside this presentation surface.
   final Widget child;
 
   @override
@@ -74,14 +84,15 @@ class MaterialCatalogSection extends StatelessWidget {
   }
 }
 
+/// Labeled variant group for comparing component configurations.
 class MaterialVariantGroup extends StatelessWidget {
-  const MaterialVariantGroup({
-    required this.label,
-    required this.child,
-    super.key,
-  });
+  /// Groups one component variant with an explanatory label.
+  const MaterialVariantGroup({required this.label, required this.child, super.key});
 
+  /// Visible label supplied by the caller.
   final String label;
+
+  /// Content rendered inside this presentation surface.
   final Widget child;
 
   @override
@@ -100,4 +111,5 @@ class MaterialVariantGroup extends StatelessWidget {
   }
 }
 
-const materialCatalogWrap = WrapAlignment.start;
+/// Leading alignment shared by wrapping catalog specimens.
+const WrapAlignment materialCatalogWrap = WrapAlignment.start;

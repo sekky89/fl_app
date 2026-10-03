@@ -52,7 +52,7 @@ Future<void> main(List<String> arguments) async {
 }
 
 Map<String, String> _generatedSources(List<Directory> packages) => {
-  for (final file in _generatedFiles(packages)) file.path.replaceAll('\\', '/'): file.readAsStringSync(),
+  for (final file in _generatedFiles(packages)) file.path.replaceAll(r'\', '/'): file.readAsStringSync(),
 };
 
 Iterable<File> _generatedFiles(List<Directory> packages) sync* {

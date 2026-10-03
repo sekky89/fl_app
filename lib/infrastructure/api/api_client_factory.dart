@@ -1,21 +1,28 @@
 import 'package:api_client/api_client.dart';
 import 'package:dio/dio.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
 import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
-import 'package:fl_app/domain/observability/app_observability.dart';
 
 /// Creates generated API clients for normal application traffic.
 ///
 /// Dio owns the default [FusedTransformer] response-transform policy. Local
 /// development diagnostics may wrap that policy when explicitly composed.
 final class ApiClientFactory {
+  /// Composes optional diagnostics, event logging, and per-request token reading.
   const ApiClientFactory({this.diagnostics, this.logger, this.accessToken});
 
+  /// Optional detailed local-development transport diagnostics.
   final DevelopmentDioDiagnostics? diagnostics;
+
+  /// Optional application event logger.
   final AppLogger? logger;
+
+  /// Reads the current SDK-managed token immediately before a request.
   final Future<String?> Function()? accessToken;
 
+  /// Creates a connection whose transport lifecycle belongs to the caller.
   ApiClientConnection create(String baseUrl) {
     final dio = Dio(BaseOptions(baseUrl: baseUrl));
     final tokenReader = accessToken;

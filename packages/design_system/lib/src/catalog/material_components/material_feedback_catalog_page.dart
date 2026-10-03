@@ -1,16 +1,19 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialFeedbackCatalogPage, path: '[Material]/components')
 Widget materialFeedbackOverview(BuildContext context) {
   return const MaterialFeedbackCatalogPage();
 }
 
+/// Preview of Material feedback surfaces and launchers.
 class MaterialFeedbackCatalogPage extends StatefulWidget {
+  /// Creates launchers for transient and modal feedback specimens.
   const MaterialFeedbackCatalogPage({super.key});
 
   @override
@@ -44,7 +47,6 @@ class _MaterialFeedbackCatalogPageState extends State<MaterialFeedbackCatalogPag
                 id: 'feedback.dialogs',
                 title: _localized(isJapanese, 'Dialogs', 'ダイアログ'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
@@ -67,7 +69,6 @@ class _MaterialFeedbackCatalogPageState extends State<MaterialFeedbackCatalogPag
                 id: 'feedback.bottom-sheets',
                 title: _localized(isJapanese, 'Bottom sheets', 'ボトムシート'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
@@ -86,7 +87,6 @@ class _MaterialFeedbackCatalogPageState extends State<MaterialFeedbackCatalogPag
                 id: 'feedback.snackbars',
                 title: _localized(isJapanese, 'Snackbars', 'スナックバー'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.small,
                   runSpacing: AppSpacing.small,
                   children: [
@@ -155,7 +155,6 @@ class _MaterialFeedbackCatalogPageState extends State<MaterialFeedbackCatalogPag
                     MaterialVariantGroup(
                       label: _localized(isJapanese, 'Anchored and popup menus', 'アンカーとポップアップメニュー'),
                       child: Wrap(
-                        alignment: materialCatalogWrap,
                         spacing: AppSpacing.medium,
                         runSpacing: AppSpacing.medium,
                         crossAxisAlignment: WrapCrossAlignment.center,
@@ -210,7 +209,6 @@ class _MaterialFeedbackCatalogPageState extends State<MaterialFeedbackCatalogPag
                 id: 'feedback.progress',
                 title: _localized(isJapanese, 'Progress indicators', '進行状況インジケーター'),
                 child: Wrap(
-                  alignment: materialCatalogWrap,
                   spacing: AppSpacing.large,
                   runSpacing: AppSpacing.large,
                   crossAxisAlignment: WrapCrossAlignment.center,

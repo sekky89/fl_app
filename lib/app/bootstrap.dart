@@ -5,20 +5,23 @@ import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/auth/auth0_composition_providers.dart';
 import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
-import 'package:fl_app/app/startup/startup_providers.dart';
-import 'package:fl_app/infrastructure/logging/crashlytics_release_telemetry.dart';
-import 'package:fl_app/app/config/platform_app_config_loader.dart';
-import 'package:fl_app/infrastructure/feedback/user_feedback_factory.dart';
-import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
-import 'package:fl_app/infrastructure/logging/app_logging.dart';
+import 'package:fl_app/app/config/platform_app_config_loader.dart';
+import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/observability/release_telemetry.dart';
+import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
+import 'package:fl_app/infrastructure/feedback/user_feedback_factory.dart';
+import 'package:fl_app/infrastructure/logging/app_logging.dart';
+import 'package:fl_app/infrastructure/logging/crashlytics_release_telemetry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:marionette_flutter/marionette_flutter.dart';
 import 'package:riverpod_devtools/riverpod_devtools.dart';
 
+/// Initializes platform bindings, telemetry, and services before mounting the app.
+///
+/// [configLoader] supplies the environment configuration used during startup.
 Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLoader()}) async {
   if (kDebugMode) {
     MarionetteBinding.ensureInitialized();

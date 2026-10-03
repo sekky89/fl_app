@@ -7,7 +7,9 @@ import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Presents startup progress and recovery actions before session navigation.
 class SplashScreen extends ConsumerWidget {
+  /// Creates the startup progress and recovery screen.
   const SplashScreen({super.key});
 
   @override

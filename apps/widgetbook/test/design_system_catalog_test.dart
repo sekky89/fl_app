@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:widgetbook_catalog/src/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_catalog/src/app.dart';
 
 List<WidgetbookNode> get designSystemCatalogDirectories =>
     aggregateCatalogDirectories.singleWhere((node) => node.name == 'Design System').children!;
@@ -263,7 +263,7 @@ class _MaterialCatalogCase {
 }
 
 WidgetbookUseCase _useCaseAt(Iterable<WidgetbookNode> roots, List<String> path) {
-  Iterable<WidgetbookNode> candidates = roots;
+  var candidates = roots;
   WidgetbookNode? current;
   for (final segment in path) {
     final matches = candidates.where((node) => node.name == segment).toList();
@@ -321,10 +321,7 @@ class _UseCaseHostState extends State<_UseCaseHost> {
   @override
   void initState() {
     super.initState();
-    _widgetbookState = WidgetbookState(
-      queryParams: const {},
-      root: WidgetbookRoot(children: const []),
-    );
+    _widgetbookState = WidgetbookState(root: WidgetbookRoot(children: const []));
   }
 
   @override

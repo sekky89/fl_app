@@ -1,10 +1,11 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialComponentsCatalogPage, path: '[Material]/components')
 Widget materialComponentsOverview(BuildContext context) {
   return MaterialComponentsCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
@@ -12,8 +13,10 @@ Widget materialComponentsOverview(BuildContext context) {
 
 /// Keeps the original Widgetbook path valid after the catalog was split.
 class MaterialComponentsCatalogPage extends StatelessWidget {
+  /// Creates the component overview using the selected preview language.
   const MaterialComponentsCatalogPage({required this.japanese, super.key});
 
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -29,7 +32,6 @@ class MaterialComponentsCatalogPage extends StatelessWidget {
           id: 'overview.categories',
           title: japanese ? 'カテゴリ' : 'Categories',
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             children: [
@@ -74,8 +76,13 @@ class MaterialComponentsCatalogPage extends StatelessWidget {
 class _CategoryCard extends StatelessWidget {
   const _CategoryCard({required this.icon, required this.title, required this.description});
 
+  /// Visual icon; state surfaces choose a default when omitted.
   final IconData icon;
+
+  /// Caller-provided heading; localization belongs to the caller.
   final String title;
+
+  /// Introductory text explaining the catalog examples.
   final String description;
 
   @override

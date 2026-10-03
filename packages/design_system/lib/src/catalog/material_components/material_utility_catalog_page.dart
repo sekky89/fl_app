@@ -1,16 +1,19 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialUtilityCatalogPage, path: '[Material]/components')
 Widget materialUtilityOverview(BuildContext context) {
   return const MaterialUtilityCatalogPage();
 }
 
+/// Interactive examples of refresh, dismissal, and utility components.
 class MaterialUtilityCatalogPage extends StatefulWidget {
+  /// Creates refresh and dismissal specimens with locally owned demo state.
   const MaterialUtilityCatalogPage({super.key});
 
   @override
@@ -101,7 +104,6 @@ class _MaterialUtilityCatalogPageState extends State<MaterialUtilityCatalogPage>
           id: 'utility.ink',
           title: _localized(isJapanese, 'Ink responses', 'インクレスポンス'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             children: [

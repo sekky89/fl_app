@@ -66,7 +66,7 @@ void main() {
   });
 
   test('detects an occupied loopback port before starting Flutter', () async {
-    final listener = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0, shared: false);
+    final listener = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(listener.close);
 
     expect(await flutter_task.isTcpPortAvailable(listener.port), isFalse);

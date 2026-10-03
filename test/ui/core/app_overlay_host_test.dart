@@ -1,5 +1,5 @@
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_controller.dart';
 import 'package:fl_app/ui/core/ui/app_overlay_host.dart';
 import 'package:flutter/material.dart';
@@ -20,21 +20,21 @@ void main() {
         ),
       ),
     );
-    final controller = container.read(appOverlayControllerProvider.notifier);
-    controller.enqueue(
-      const GlobalOverlayEffect(
-        id: 'maintenance',
-        kind: GlobalOverlayKind.maintenance,
-        priority: GlobalOverlayPriority.normal,
-      ),
-    );
-    controller.enqueue(
-      const GlobalOverlayEffect(
-        id: 'fatal',
-        kind: GlobalOverlayKind.fatalInitialization,
-        priority: GlobalOverlayPriority.critical,
-      ),
-    );
+    container.read(appOverlayControllerProvider.notifier)
+      ..enqueue(
+        const GlobalOverlayEffect(
+          id: 'maintenance',
+          kind: GlobalOverlayKind.maintenance,
+          priority: GlobalOverlayPriority.normal,
+        ),
+      )
+      ..enqueue(
+        const GlobalOverlayEffect(
+          id: 'fatal',
+          kind: GlobalOverlayKind.fatalInitialization,
+          priority: GlobalOverlayPriority.critical,
+        ),
+      );
     await tester.pump();
 
     expect(find.bySemanticsIdentifier(OverlaySemanticIds.global.value), findsOneWidget);
@@ -59,14 +59,15 @@ void main() {
         ),
       ),
     );
-    final controller = container.read(appOverlayControllerProvider.notifier);
-    controller.enqueue(
-      const GlobalOverlayEffect(
-        id: 'service',
-        kind: GlobalOverlayKind.serviceUnavailable,
-        priority: GlobalOverlayPriority.high,
-      ),
-    );
+    container
+        .read(appOverlayControllerProvider.notifier)
+        .enqueue(
+          const GlobalOverlayEffect(
+            id: 'service',
+            kind: GlobalOverlayKind.serviceUnavailable,
+            priority: GlobalOverlayPriority.high,
+          ),
+        );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await tester.pump();
     expect(find.bySemanticsIdentifier(OverlaySemanticIds.global.value), findsNothing);

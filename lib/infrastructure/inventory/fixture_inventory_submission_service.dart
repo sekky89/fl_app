@@ -1,12 +1,37 @@
-import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
-enum FixtureSubmissionOutcome { success, offline, transientFailure, pessimisticLockConflict, dataConflict, serverValidation }
+import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 
+/// Deterministic server outcomes available to development submission fixtures.
+enum FixtureSubmissionOutcome {
+  /// The fixture returns a successful server receipt.
+  success,
+
+  /// The fixture reports an unavailable network connection.
+  offline,
+
+  /// A temporary failure prevented remote completion.
+  transientFailure,
+
+  /// The fixture reports a server-side lock conflict.
+  pessimisticLockConflict,
+
+  /// The update conflicts with current server data.
+  dataConflict,
+
+  /// The fixture returns server-side field validation errors.
+  serverValidation,
+}
+
+/// Submission fixture that produces the selected server outcome after a delay.
 final class FixtureInventorySubmissionService implements InventoryRemoteSubmissionService {
+  /// Selects a deterministic remote result and simulated submission latency.
   const FixtureInventorySubmissionService(this.outcome, {this.delay = const Duration(milliseconds: 250)});
 
+  /// Remote result produced by every call to this submission fixture.
   final FixtureSubmissionOutcome outcome;
+
+  /// Simulated latency before a fixture operation resolves.
   final Duration delay;
 
   @override
@@ -29,7 +54,10 @@ final class FixtureInventorySubmissionService implements InventoryRemoteSubmissi
           code: 'fixture.transient',
         );
       case FixtureSubmissionOutcome.pessimisticLockConflict:
-        throw const InventoryRemoteSubmissionException(disposition: InventorySubmissionDisposition.lockConflict, code: 'fixture.lock');
+        throw const InventoryRemoteSubmissionException(
+          disposition: InventorySubmissionDisposition.lockConflict,
+          code: 'fixture.lock',
+        );
       case FixtureSubmissionOutcome.dataConflict:
         throw const InventoryRemoteSubmissionException(
           disposition: InventorySubmissionDisposition.dataConflict,

@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/app/composition/core/app_clock_provider.dart';
-import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
 import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
+import 'package:fl_app/app/composition/inventory/inventory_recognition_providers.dart';
 import 'package:fl_app/domain/feedback/user_feedback.dart';
-import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
 import 'package:fl_app/domain/inventory/inventory_recognition.dart';
+import 'package:fl_app/domain/inventory/inventory_recognition_fixture_control.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_recognition_controller.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
 import 'package:flutter/material.dart';
@@ -20,9 +20,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// this screen or the inventory flow. Web intentionally exposes fixture replay
 /// controls instead of pretending to provide a production camera experience.
 class InventoryScanSheet extends ConsumerStatefulWidget {
+  /// Creates a scan surface with an optional View-owned accepted-result callback.
   const InventoryScanSheet({required this.productCode, this.onAccepted, super.key});
 
+  /// Product code used by the deterministic scan replay controls.
   final String productCode;
+
+  /// View-owned callback invoked when a scan is accepted by the flow.
   final VoidCallback? onAccepted;
 
   @override

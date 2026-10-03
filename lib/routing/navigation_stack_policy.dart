@@ -12,10 +12,15 @@ String? _dynamicRouteId(String? routeName) {
   return routeName.substring(_dynamicRouteNamePrefix.length);
 }
 
+/// Named route and concrete location captured from the active Navigator stack.
 final class ActiveRouteLocation {
+  /// Creates a snapshot of one active route match.
   const ActiveRouteLocation({required this.routeName, required this.matchedLocation});
 
+  /// Router name distinguishing dynamic business routes from fixed routes.
   final String routeName;
+
+  /// Concrete location matched by the router.
   final String matchedLocation;
 }
 

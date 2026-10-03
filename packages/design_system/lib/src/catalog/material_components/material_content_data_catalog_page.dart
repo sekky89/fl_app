@@ -1,18 +1,22 @@
+import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../../foundations/app_tokens.dart';
-import 'material_catalog_shared.dart';
-
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Overview', type: MaterialContentDataCatalogPage, path: '[Material]/components')
 Widget materialContentDataOverview(BuildContext context) {
   return MaterialContentDataCatalogPage(japanese: Localizations.localeOf(context).languageCode == 'ja');
 }
 
+/// Interactive examples of Material content and data displays.
 class MaterialContentDataCatalogPage extends StatefulWidget {
+  /// Creates content specimens using the selected preview language.
   const MaterialContentDataCatalogPage({required this.japanese, super.key});
 
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -34,7 +38,7 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
   void didUpdateWidget(covariant MaterialContentDataCatalogPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.japanese != widget.japanese) {
-      _dataSource.updateLanguage(widget.japanese);
+      _dataSource.updateLanguage(value: widget.japanese);
     }
   }
 
@@ -64,7 +68,6 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
           id: 'content-data.cards',
           title: text('Cards', 'カード'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.medium,
             runSpacing: AppSpacing.medium,
             children: [
@@ -163,7 +166,6 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
               width: dataTableWidth,
               child: DataTable(
                 sortColumnIndex: 0,
-                sortAscending: true,
                 columns: [
                   DataColumn(label: Text(text('Name', '名前'))),
                   DataColumn(label: Text(text('Status', '状態'))),
@@ -250,11 +252,7 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
                 state: StepState.editing,
                 isActive: true,
               ),
-              Step(
-                title: Text(text('Review', '確認')),
-                content: Text(text('Upcoming step content', '次のステップの内容')),
-                state: StepState.indexed,
-              ),
+              Step(title: Text(text('Review', '確認')), content: Text(text('Upcoming step content', '次のステップの内容'))),
             ],
           ),
         ),
@@ -283,7 +281,7 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
                 child: SizedBox(
                   height: 160,
                   child: CarouselView.weighted(
-                    flexWeights: [1, 2, 1],
+                    flexWeights: const [1, 2, 1],
                     children: [
                       _CarouselItem(label: text('First', '1番目')),
                       _CarouselItem(label: text('Second', '2番目')),
@@ -300,7 +298,6 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
           id: 'content-data.content',
           title: text('Content primitives', 'コンテンツプリミティブ'),
           child: Wrap(
-            alignment: materialCatalogWrap,
             spacing: AppSpacing.large,
             runSpacing: AppSpacing.large,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -335,8 +332,11 @@ class _MaterialContentDataCatalogPageState extends State<MaterialContentDataCata
 class _ExampleCard extends StatelessWidget {
   const _ExampleCard({required this.label, required this.card, required this.japanese});
 
+  /// Visible label supplied by the caller.
   final String label;
   final Widget card;
+
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -351,7 +351,10 @@ class _ExampleCard extends StatelessWidget {
 class _CardContents extends StatelessWidget {
   const _CardContents({required this.label, required this.japanese});
 
+  /// Visible label supplied by the caller.
   final String label;
+
+  /// Whether the specimen uses Japanese labels to exercise localization.
   final bool japanese;
 
   @override
@@ -373,6 +376,7 @@ class _CardContents extends StatelessWidget {
 class _CarouselItem extends StatelessWidget {
   const _CarouselItem({required this.label});
 
+  /// Visible label supplied by the caller.
   final String label;
 
   @override
@@ -386,7 +390,7 @@ class _CatalogDataSource extends DataTableSource {
 
   bool japanese;
 
-  void updateLanguage(bool value) {
+  void updateLanguage({required bool value}) {
     if (japanese == value) return;
     japanese = value;
     notifyListeners();

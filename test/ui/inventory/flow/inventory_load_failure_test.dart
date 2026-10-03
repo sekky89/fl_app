@@ -1,8 +1,8 @@
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
-import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/app/composition/inventory/inventory_submission_providers.dart';
-import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
+import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_repository.dart';
+import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
@@ -67,9 +67,10 @@ void main() {
     final store = container.read(inventoryFlowStoreProvider.notifier);
     await store.loadShelves();
     await store.selectShelf('shelf-a-01');
-    store.setCountedQuantity('product-001', 1);
-    store.setCountedQuantity('product-002', 2);
-    store.beginReview();
+    store
+      ..setCountedQuantity('product-001', 1)
+      ..setCountedQuantity('product-002', 2)
+      ..beginReview();
     await expectLater(store.submit(), throwsA(same(gateway.defect)));
     expect(container.read(inventoryFlowStoreProvider).phase, InventoryPhase.reviewing);
     expect(container.read(inventoryFlowStoreProvider).submissionFailureKind, isNull);
@@ -108,6 +109,8 @@ final class _FailingReads implements InventoryRepository {
 
   @override
   Future<List<InventoryShelf>> loadShelves({InventoryRequestCancellation? cancellation}) async {
+    // Exercise unchanged propagation of both Exception and Error instances.
+    // ignore: only_throw_errors
     if (shelfFailure case final Object failure) throw failure;
     return _delegate.loadShelves(cancellation: cancellation);
   }
@@ -115,6 +118,8 @@ final class _FailingReads implements InventoryRepository {
   @override
   Future<List<InventoryProduct>> loadProducts(String shelfId, {InventoryRequestCancellation? cancellation}) async {
     requestedShelves.add(shelfId);
+    // Exercise unchanged propagation of both Exception and Error instances.
+    // ignore: only_throw_errors
     if (productFailure case final Object failure) throw failure;
     return _delegate.loadProducts(shelfId, cancellation: cancellation);
   }

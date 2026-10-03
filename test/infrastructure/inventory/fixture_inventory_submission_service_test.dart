@@ -1,7 +1,7 @@
-import 'package:fl_app/infrastructure/inventory/fixture_inventory_submission_service.dart';
-import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 import 'package:fl_app/domain/inventory/inventory_models.dart';
 import 'package:fl_app/domain/inventory/inventory_submission_gateway.dart';
+import 'package:fl_app/infrastructure/inventory/fixture_inventory_submission_service.dart';
+import 'package:fl_app/infrastructure/inventory/inventory_remote_submission_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -8,14 +8,17 @@ part of 'login_session_navigation_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Owns pending menu navigation effects for one mounted login session.
 
 @ProviderFor(LoginSessionNavigationViewModel)
 final loginSessionNavigationViewModelProvider =
     LoginSessionNavigationViewModelProvider._();
 
+/// Owns pending menu navigation effects for one mounted login session.
 final class LoginSessionNavigationViewModelProvider
     extends
         $NotifierProvider<LoginSessionNavigationViewModel, NavigationIntent?> {
+  /// Owns pending menu navigation effects for one mounted login session.
   LoginSessionNavigationViewModelProvider._()
     : super(
         from: null,
@@ -45,6 +48,8 @@ final class LoginSessionNavigationViewModelProvider
 
 String _$loginSessionNavigationViewModelHash() =>
     r'd7200fbe01bca7e73a4a73fbae05ee73c75397cf';
+
+/// Owns pending menu navigation effects for one mounted login session.
 
 abstract class _$LoginSessionNavigationViewModel
     extends $Notifier<NavigationIntent?> {

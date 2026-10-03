@@ -1,22 +1,23 @@
 import 'dart:io';
 
 import 'package:auth0_flutter/auth0_flutter.dart';
-import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
-import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
+import 'package:fl_app/infrastructure/auth/auth0_authentication_service.dart';
+import 'package:fl_app/infrastructure/auth/auth0_configuration.dart';
 import 'package:flutter/services.dart';
 
+/// Composes authentication using this platform implementation.
 Auth0AuthenticationService createPlatformAuth0AuthenticationService(
   Auth0Configuration configuration, {
   AppLogger? logger,
 }) {
   if (!Platform.isAndroid && !Platform.isIOS) {
     return Auth0AuthenticationService(
-      restoreCredentials: () => _unavailable(),
-      signInCredentials: () => _unavailable(),
-      signOutSdk: () => _unavailable(),
-      readCredentials: () => _unavailable(),
+      restoreCredentials: _unavailable,
+      signInCredentials: _unavailable,
+      signOutSdk: _unavailable,
+      readCredentials: _unavailable,
       logger: logger,
     );
   }

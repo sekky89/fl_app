@@ -1,15 +1,16 @@
 import 'dart:async';
 
+import 'package:design_system/src/automation/semantic_id.dart';
+import 'package:design_system/src/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';
+// Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-import '../foundations/app_tokens.dart';
-import '../automation/semantic_id.dart';
-
+/// Shows transient feedback with a stable identifier and live-region semantics.
 void showSnackbar({required BuildContext context, required SemanticId semanticId, required String message}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
@@ -23,6 +24,9 @@ void showSnackbar({required BuildContext context, required SemanticId semanticId
   );
 }
 
+/// Shows caller-owned sheet content inside an identified semantic container.
+///
+/// Completes with the modal result when the sheet closes.
 Future<T?> showBottomSheet<T>({
   required BuildContext context,
   required SemanticId semanticId,
@@ -42,8 +46,10 @@ Future<T?> showBottomSheet<T>({
   ),
 );
 
+/// Widgetbook grouping for transient live-region feedback.
 abstract final class SnackbarCatalogUseCase {}
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Live region message', type: SnackbarCatalogUseCase, path: '[Components]')
 Widget snackbarUseCase(BuildContext context) {
   final message = context.knobs.string(label: 'Message', initialValue: 'The changes were saved.', maxLines: 4);
@@ -54,8 +60,10 @@ Widget snackbarUseCase(BuildContext context) {
   );
 }
 
+/// Widgetbook grouping for safe-area modal sheets.
 abstract final class BottomSheetCatalogUseCase {}
 
+/// Widgetbook entry point for exercising this component under the active theme.
 @widgetbook.UseCase(name: 'Safe-area sheet', type: BottomSheetCatalogUseCase, path: '[Components]')
 Widget bottomSheetUseCase(BuildContext context) {
   final title = context.knobs.string(label: 'Title', initialValue: 'Sheet content');
@@ -90,7 +98,10 @@ Widget bottomSheetUseCase(BuildContext context) {
 class _CatalogLauncher extends StatelessWidget {
   const _CatalogLauncher({required this.label, required this.onPressed});
 
+  /// Visible label supplied by the caller.
   final String label;
+
+  /// Caller-owned handler receiving the context used to launch this preview.
   final ValueChanged<BuildContext> onPressed;
 
   @override

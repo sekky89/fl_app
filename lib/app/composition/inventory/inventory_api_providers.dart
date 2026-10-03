@@ -25,10 +25,12 @@ ApiClientConnection inventoryApiClient(Ref ref) {
   return client;
 }
 
+/// Keeps inventory HTTP requests aligned with the resolved application language.
 @Riverpod(keepAlive: true)
 String inventoryApiAcceptLanguage(Ref ref) =>
     ref.watch(appLocaleControllerProvider.select((locale) => locale.acceptLanguage));
 
+/// Composes remote inventory updates from the configured client and language.
 @Riverpod(keepAlive: true)
 InventoryRemoteSubmissionService inventoryRemoteSubmissionService(Ref ref) {
   final client = ref.watch(inventoryApiClientProvider);

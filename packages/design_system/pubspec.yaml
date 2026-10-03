@@ -14,14 +14,14 @@ dependencies:
 dev_dependencies:
   # Keep aligned with the workspace root; 2.16.0 can stall after generation.
   build_runner: ^2.16.1
-  flutter_test:
-    sdk: flutter
   flutter_localizations:
     sdk: flutter
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: 10.3.0
   widgetbook: 3.25.0
   widgetbook_annotation: 3.11.0
   widgetbook_generator: 3.24.0
-  very_good_analysis: 10.3.0
 
 flutter:
   uses-material-design: true

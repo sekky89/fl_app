@@ -1,8 +1,9 @@
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+/// Adapts the active flow to the shelf-selection screen contract.
 InventoryShelfSelectionFlowPort inventoryShelfSelectionStorePort(Ref ref) {
   final flow = ref.watch(inventoryFlowStoreProvider);
   return _ShelfPort(
@@ -22,6 +23,7 @@ final class _ShelfPort implements InventoryShelfSelectionFlowPort {
   Future<void> selectShelf(String shelfId) => _store.selectShelf(shelfId);
 }
 
+/// Projects current count state and commands through the screen-facing contract.
 InventoryCountingFlowPort inventoryCountingStorePort(Ref ref) {
   final flow = ref.watch(inventoryFlowStoreProvider);
   return _CountingPort(
@@ -52,6 +54,7 @@ final class _CountingPort implements InventoryCountingFlowPort {
   void discardPendingChanges() => _store.discardPendingChanges();
 }
 
+/// Projects current review state and commands through the screen-facing contract.
 InventoryReviewFlowPort inventoryReviewStorePort(Ref ref) {
   final flow = ref.watch(inventoryFlowStoreProvider);
   return _ReviewPort(

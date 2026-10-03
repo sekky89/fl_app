@@ -1,8 +1,15 @@
+/// Build environment selected by the flavor configuration.
 enum AppFlavor {
+  /// Development environment.
   dev,
+
+  /// Staging environment.
   stg,
+
+  /// Production environment.
   prod;
 
+  /// Parses a configured flavor name, throwing [FormatException] for unknown values.
   static AppFlavor parse(String value) => switch (value) {
     'dev' => dev,
     'stg' => stg,
@@ -11,7 +18,9 @@ enum AppFlavor {
   };
 }
 
+/// Immutable environment values consumed by app composition and startup.
 final class AppConfig {
+  /// Creates a configuration from already validated environment values.
   const AppConfig({
     required this.flavor,
     required this.apiBaseUrl,
@@ -19,6 +28,7 @@ final class AppConfig {
     required this.auth0ClientId,
   });
 
+  /// Validates build values and rejects missing values or a non-absolute API URL.
   factory AppConfig.fromBuildValues({
     required String? flavor,
     required String apiBaseUrl,
@@ -45,8 +55,15 @@ final class AppConfig {
     );
   }
 
+  /// Environment whose services this application instance uses.
   final AppFlavor flavor;
+
+  /// Absolute base URL of the business API.
   final Uri apiBaseUrl;
+
+  /// Auth0 tenant domain used for authentication.
   final String auth0Domain;
+
+  /// Auth0 application identifier for the selected environment.
   final String auth0ClientId;
 }
