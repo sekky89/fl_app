@@ -63,6 +63,12 @@ Future<void> main(List<String> arguments) async {
     final errors = contract.validateResolvedEnvironment(flavor, resolvedEnvironment, repositoryRoot);
     if (errors.isNotEmpty) _fail('Native build configuration is invalid:\n${errors.join('\n')}');
   }
+  if (platform == 'ios' && flavor.name == 'dev') {
+    final teamId = Platform.environment['APPLE_TEAM_ID'];
+    if (teamId == null || !RegExp(r'^[A-Z0-9]{10}$').hasMatch(teamId)) {
+      _fail('The dev iOS build requires a valid APPLE_TEAM_ID from the selected fnox profile');
+    }
+  }
 
   if (isWebDebug) {
     final port = resolvedEnvironment['WEB_PORT']!;

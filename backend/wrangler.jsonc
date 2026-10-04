@@ -1,0 +1,19 @@
+{
+  "name": "fl-app-backend-poc",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-04",
+  "d1_databases": [
+    {
+      "binding": "TENANT_A_DB",
+      "database_name": "tenant-a-local",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "drizzle"
+    },
+    {
+      "binding": "TENANT_B_DB",
+      "database_name": "tenant-b-local",
+      "database_id": "00000000-0000-4000-8000-000000000002",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

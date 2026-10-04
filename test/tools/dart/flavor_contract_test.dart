@@ -73,9 +73,9 @@ void main() {
       'API_BASE_URL': 'https://api.example.invalid',
       'AUTH0_DOMAIN': 'auth.example.invalid',
       'AUTH0_CLIENT_ID': 'client',
-      'ANDROID_APPLICATION_ID': 'jp.example.fieldflow',
-      'IOS_BUNDLE_IDENTIFIER': 'jp.example.fieldflow',
-      'APP_DISPLAY_NAME_ENV': 'FieldFlow Staging',
+      'ANDROID_APPLICATION_ID': 'com.h4cca.camel',
+      'IOS_BUNDLE_IDENTIFIER': 'com.h4cca.camel',
+      'APP_DISPLAY_NAME_ENV': 'Camel Staging',
     }, root);
 
     expect(errors, contains('ANDROID_APPLICATION_ID for stg matches the reserved identity of prod'));

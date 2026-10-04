@@ -13,7 +13,7 @@ val androidApplicationId = requiredEnvironment("ANDROID_APPLICATION_ID")
 val appDisplayName = requiredEnvironment("APP_DISPLAY_NAME_ENV")
 
 android {
-    namespace = "jp.example.fieldflow"
+    namespace = "com.h4cca.camel"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

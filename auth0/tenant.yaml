@@ -1,0 +1,24 @@
+clients:
+  - name: fl-camel
+    app_type: native
+    token_endpoint_auth_method: none
+    mobile:
+      android:
+        app_package_name: '##ANDROID_APP_ID##'
+        sha256_cert_fingerprints:
+          - CD:19:AA:EA:A2:B1:B8:B7:DC:4A:32:7F:19:4A:00:72:26:BB:88:A9:B1:4D:CF:B2:E1:A4:EC:A8:81:D7:14:E7
+      ios:
+        team_id: '##APPLE_TEAM_ID##'
+        app_bundle_identifier: '##IOS_BUNDLE_ID##'
+    callbacks:
+      - https://##AUTH0_TENANT_DOMAIN##/android/##ANDROID_APP_ID##/callback
+      - https://##AUTH0_TENANT_DOMAIN##/ios/##IOS_BUNDLE_ID##/callback
+      - '##IOS_BUNDLE_ID##://##AUTH0_TENANT_DOMAIN##/ios/##IOS_BUNDLE_ID##/callback'
+    allowed_logout_urls:
+      - https://##AUTH0_TENANT_DOMAIN##/android/##ANDROID_APP_ID##/callback
+      - https://##AUTH0_TENANT_DOMAIN##/ios/##IOS_BUNDLE_ID##/callback
+      - '##IOS_BUNDLE_ID##://##AUTH0_TENANT_DOMAIN##/ios/##IOS_BUNDLE_ID##/callback'
+resourceServers:
+  - name: fl-camel-api-dev
+    identifier: '##AUTH0_API_AUDIENCE##'
+    signing_alg: RS256

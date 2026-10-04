@@ -41,6 +41,7 @@ macos/Flutter/GeneratedPluginRegistrant.swift
 **/test/.test_coverage.dart
 **/test/failures/
 **/node_modules/
+**/.wrangler/
 /apps/*/pubspec.lock
 /packages/*/pubspec.lock
 
@@ -58,6 +59,7 @@ app.*.map.json
 **/android/app/release/
 
 # Local developer configuration and secrets
+fnox.local.toml
 .mise.local.toml
 .mise/
 mise.local.toml

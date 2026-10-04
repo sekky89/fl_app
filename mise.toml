@@ -2,6 +2,7 @@
 android-sdk = "23.0"
 flutter = { version = "3.47.6", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } } }
 fnox = "1.36.0"
+age = "1.3.2"
 java = "temurin-17.0.20+101"
 go = "1.27.1"
 jujutsu = "0.45.1"
@@ -293,6 +294,59 @@ run = "dart pub get --enforce-lockfile"
 description = "Validate the OpenAPI contract"
 dir = "{{config_root}}/tools/checks"
 run = "bun run src/openapi/validate-openapi.ts {{config_root}}"
+
+[tasks."auth0:install"]
+description = "Install the pinned Auth0 Deploy CLI"
+dir = "{{config_root}}/auth0"
+run = "bun install --frozen-lockfile"
+
+[tasks."auth0:plan:dev"]
+description = "Preview changes to the dedicated fl-camel Auth0 app and Worker API"
+dir = "{{config_root}}/auth0"
+depends = ["auth0:install"]
+run = "fnox -P dev,auth0-dev exec -- bun scripts/deploy.ts plan"
+
+[tasks."auth0:apply:dev"]
+description = "Apply the reviewed fl-camel Auth0 app and Worker API configuration"
+dir = "{{config_root}}/auth0"
+depends = ["auth0:install"]
+run = "fnox -P dev,auth0-dev exec -- bun scripts/deploy.ts apply"
+
+[tasks."backend:install"]
+description = "Install the backend's pinned TypeScript dependencies"
+dir = "{{config_root}}/backend"
+run = "bun install --frozen-lockfile"
+
+[tasks."backend:migrate:local"]
+description = "Apply reviewed Drizzle migrations to both local D1 databases"
+dir = "{{config_root}}/backend"
+depends = ["backend:install"]
+env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false", CI = "true" }
+run = [
+  "bunx wrangler d1 migrations apply TENANT_A_DB --local",
+  "bunx wrangler d1 migrations apply TENANT_B_DB --local",
+]
+
+[tasks."backend:check"]
+description = "Check the local Worker, Drizzle, and Kysely D1 proof of concept"
+dir = "{{config_root}}/backend"
+depends = ["backend:install"]
+env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
+run = ["bun run typecheck", "bun run test"]
+
+[tasks."backend:dev"]
+description = "Run the local Worker with the dev profile's API_BASE_URL port"
+dir = "{{config_root}}/backend"
+depends = ["backend:migrate:local"]
+env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
+run = "fnox -P dev exec -- bun scripts/local-dev.ts"
+
+[tasks."backend:migration:generate"]
+description = "Generate SQL migration from the Drizzle schema"
+dir = "{{config_root}}/backend"
+depends = ["backend:install"]
+run = "bun run db:generate"
+
 
 [tasks."api:client:generate"]
 description = "Regenerate the swagger_parser, Freezed, Retrofit, and Dio API client"

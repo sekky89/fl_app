@@ -119,6 +119,62 @@ final class StartupAuthenticationServiceProvider
 String _$startupAuthenticationServiceHash() =>
     r'4220febdefd5ae28dc75d784d457085dce10480a';
 
+/// Keeps startup independent of providers derived from its own state.
+
+@ProviderFor(startupAuthenticationServiceResolver)
+final startupAuthenticationServiceResolverProvider =
+    StartupAuthenticationServiceResolverProvider._();
+
+/// Keeps startup independent of providers derived from its own state.
+
+final class StartupAuthenticationServiceResolverProvider
+    extends
+        $FunctionalProvider<
+          StartupAuthenticationServiceResolver,
+          StartupAuthenticationServiceResolver,
+          StartupAuthenticationServiceResolver
+        >
+    with $Provider<StartupAuthenticationServiceResolver> {
+  /// Keeps startup independent of providers derived from its own state.
+  StartupAuthenticationServiceResolverProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'startupAuthenticationServiceResolverProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() =>
+      _$startupAuthenticationServiceResolverHash();
+
+  @$internal
+  @override
+  $ProviderElement<StartupAuthenticationServiceResolver> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  StartupAuthenticationServiceResolver create(Ref ref) {
+    return startupAuthenticationServiceResolver(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(StartupAuthenticationServiceResolver value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride:
+          $SyncValueProvider<StartupAuthenticationServiceResolver>(value),
+    );
+  }
+}
+
+String _$startupAuthenticationServiceResolverHash() =>
+    r'3542fa84ab16968250d47780c6a2ff0a150f931a';
+
 /// Required native SDK initialization is supplied by bootstrap. Tests can
 /// inject deterministic completion and failure behavior.
 

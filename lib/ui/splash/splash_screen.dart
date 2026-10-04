@@ -32,7 +32,7 @@ class SplashScreen extends ConsumerWidget {
                 children: [
                   Icon(Icons.qr_code_scanner_rounded, size: 72, color: Theme.of(context).colorScheme.primary),
                   const SizedBox(height: ds.AppSpacing.medium),
-                  Text('FieldFlow', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
+                  Text(l10n.appTitle, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
                   const SizedBox(height: ds.AppSpacing.large),
                   Semantics(
                     identifier: SplashSemanticIds.status.value,

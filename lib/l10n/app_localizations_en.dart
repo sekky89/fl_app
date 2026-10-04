@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'FieldFlow';
+  String get appTitle => 'Camel';
 
   @override
   String get loginTitle => 'Welcome back';

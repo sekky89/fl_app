@@ -39,8 +39,10 @@
 - 環境は将来の追加・削除を前提とし、環境名をアプリコードや CI/CD の条件分岐へ散在させない。環境定義と Store 配布先の対応を一元管理する。
 - iOS は Scheme／Build Configuration、Android は product flavor を環境定義と対応させる。
 - HTTPS の認証callbackを使う iOS ビルドでは、選択した `fnox` profile の `AUTH0_DOMAIN` を Runner の Associated Domains entitlement に反映する。Apple Team と Auth0 側のアプリ設定も一致させる。
+- 開発版iOSの署名Team IDは`dev`の`fnox` profileの`APPLE_TEAM_ID`からXcodeへ渡し、ビルド前に検証する。
 - 各環境で、bundle identifier／application ID、表示名、アイコン、API endpoint、認証設定、認証callback URL、ログ・監視設定を分離できる構成とする。
 - 同一端末へ複数環境をインストールできるよう、少なくとも非本番環境と本番環境の application ID を分ける。
+- アプリ識別子はAndroid／iOSともに`com.h4cca.camel`を本番、`.dev`を開発、`.stg`をステージングへ割り当てる。`com.h4cca.camel.local`はローカル開発用として予約し、現段階では`local` flavorを追加しない。表示名は本番を`Camel`、開発を`Camel Dev`、ステージングを`Camel Staging`とする。
 - ビルド時に対象 flavor を必須指定し、指定漏れによって誤った環境へ接続しないようにする。
 - `prod` の値を暗黙のデフォルトとして扱わず、環境と配布先の組み合わせをビルド前に検証する。
 
@@ -472,6 +474,18 @@ Native Launch Screen（flutter_native_splash）
 - API契約のsource of truthはOpenAPI 3.1.0とし、nullableは`type: [T, "null"]`または`anyOf`で表現する。契約を消費するclient／mock generatorは3.1対応版へ固定し、同じ契約からの生成差分をCIで検証する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。
+
+## バックエンドとDB契約
+
+- バックエンドはTypeScript製のCloudflare Workerとし、構造化データをD1、オブジェクトをR2へ保存する。既存のFlutterアプリはOpenAPIで定義したHTTP契約を介して接続する。
+- `openapi/openapi.yaml`をHTTP request／responseのsource of truthとし、Worker側の契約型も同じ定義から生成する。DBの行型をそのまま公開API型とみなさず、境界で明示的に変換する。型生成に加え、実行時の入力検証と契約testを行う。
+- D1のスキーマはDrizzleのTypeScript定義をsource of truthとする。Drizzle KitでSQL migrationを生成し、内容をレビューしたうえでWranglerのD1 migration履歴を使って適用する。運用環境へスキーマを直接pushしない。
+- Workerの通常クエリはKyselyで記述する。Kyselyのtable／column型はDrizzle定義から`Kyselify`で導出し、同じ列定義を手書きで重複させない。D1 bindingへ接続するdialectは実装時に互換性と保守状態を検証して選び、transaction、batch、SQLite値変換の差異をadapter境界に閉じ込める。
+- テナントごとにD1 databaseを分離する。単一WorkerへテナントごとのD1 bindingを宣言し、WorkerはAuth0のAPI向けaccess tokenを検証して、Auth0 Organizationsの`org_id`をサーバー管理の登録情報へ照合して接続先bindingを選ぶ。claimにCloudflareのdatabase IDやbinding名を指定させず、未登録／無効なテナントは接続しない。組織を指定したログインから発行されたaccess tokenを使い、`org_id`がないtokenは拒否する。新規テナント追加時はD1作成、migration、binding登録、Worker再デプロイを行う。
+- Auth0の設定は検証段階ではFreeプランと公式Auth0 Deploy CLIを使う。検証用Auth0テナントを共有し、このFlutterアプリには別のAuth0 Native Applicationと新しいバックエンド用APIを用意する。設定値はこのリポジトリと選択した`fnox` profileへ複製して独立管理し、他リポジトリの設定ファイルやsecretを参照しない。既存アプリのclient ID、API audience、Post Login Action／trigger設定は流用・上書きしない。リポジトリで管理する静的な設定の範囲を先に決め、適用前にdry-runの差分を確認する。Deploy CLIの資格情報は`fnox`で注入し、削除を許可しない。動的に作成するテナント組織はIaCの管理対象から外す。Freeプランの組織数などの上限内で検証し、`dev`／`stg`／`prod`を分離したAuth0環境の運用可否は本番化前に再評価する。
+- 検証用Auth0テナント内で新規作成するこのアプリのNative Application名は`fl-camel`とする。
+- 検証用Worker APIのAuth0 audienceは`urn:com:h4cca:camel:api:dev`とし、Native Applicationとは別のresource serverとして管理する。
+- Drizzle、Drizzle Kit、Kysely、D1 dialectの互換versionを固定する。生成差分、Kysely型検査、local D1へのmigration再生、実際のD1 bindingを使う代表クエリを品質ゲートで検証する。開発者向け操作は`mise` taskを入口とし、環境依存値は選択した`fnox` profileから解決する。
 
 ## 通信とパース処理
 

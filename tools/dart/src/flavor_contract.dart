@@ -146,6 +146,7 @@ final class FlavorContract {
       for (final name in {...nativeBuildEnvironment, ...webRuntimeEnvironment}) {
         _expectProfileSecret(fnox, flavor.fnoxProfile, name, errors);
       }
+      if (flavor.name == 'dev') _expectProfileSecret(fnox, flavor.fnoxProfile, 'APPLE_TEAM_ID', errors);
       _validateAndroid(flavor, android, androidResources, errors);
       _validateIos(flavor, iosDeploymentTarget, xcode, schemesDirectory, iosAssets, errors);
     }
@@ -242,7 +243,9 @@ void _validateIos(
     final expected =
         r'APP_DISPLAY_NAME = "$(APP_DISPLAY_NAME_ENV)"; '
         'ASSETCATALOG_COMPILER_APPICON_NAME = "${flavor.iosIcon}"; '
-        'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements; INFOPLIST_FILE = Runner/Info.plist; '
+        'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements; '
+        '${flavor.name == 'dev' ? r'DEVELOPMENT_TEAM = "$(APPLE_TEAM_ID)"; ' : ''}'
+        'INFOPLIST_FILE = Runner/Info.plist; '
         r'PRODUCT_BUNDLE_IDENTIFIER = "$(IOS_BUNDLE_IDENTIFIER)";';
     _expect(source, expected, 'iOS $mode-${flavor.name} settings', errors);
     _expect(source, 'name = "$mode-${flavor.name}";', 'iOS build configuration $mode-${flavor.name}', errors);

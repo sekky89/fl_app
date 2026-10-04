@@ -1,0 +1,8 @@
+{
+  "name": "@fl-app/auth0-config",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "auth0-deploy-cli": "8.44.0"
+  }
+}

@@ -8,7 +8,7 @@ import 'clients/session_client.dart';
 import 'clients/workflows_client.dart';
 import 'clients/operations_client.dart';
 
-/// FieldFlow PoC API `v0.1.0`.
+/// Camel PoC API `v0.1.0`.
 ///
 /// Initial API contract for the concept-validation application.
 ///

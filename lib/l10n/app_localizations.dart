@@ -95,7 +95,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In ja, this message translates to:
-  /// **'FieldFlow'**
+  /// **'Camel'**
   String get appTitle;
 
   /// No description provided for @loginTitle.

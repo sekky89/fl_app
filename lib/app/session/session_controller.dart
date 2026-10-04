@@ -207,6 +207,9 @@ final class BootstrapStore extends _$BootstrapStore {
   @override
   BootstrapState build() => const BootstrapState.splash();
 
+  AuthenticationService _authenticationService(AppConfig configuration) =>
+      ref.read(startupAuthenticationServiceResolverProvider)(configuration);
+
   /// Runs startup once at a time, sharing completion with concurrent callers.
   Future<void> bootstrap() => _bootstrapRun ??= _runBootstrap().whenComplete(() => _bootstrapRun = null);
 
@@ -219,7 +222,7 @@ final class BootstrapStore extends _$BootstrapStore {
       failure: StartupFailure(step: StartupStep.authenticationRestore, canSignOut: true),
     )) {
       try {
-        await ref.read(startupAuthenticationServiceProvider).signOut();
+        await _authenticationService(state.appConfig!).signOut();
         await bootstrap();
       } on Object catch (error, stackTrace) {
         ref
@@ -265,10 +268,10 @@ final class BootstrapStore extends _$BootstrapStore {
     try {
       configuration = await execute(StartupStep.environmentConfiguration, ref.read(startupConfigurationLoaderProvider));
       if (generation != _generation) return;
-      // Auth0 composition reads appConfigProvider during restoration.
+      // Make the loaded configuration available to other app dependencies.
       state = BootstrapState.splash(appConfig: configuration);
       authentication = await execute(StartupStep.authenticationRestore, () async {
-        final service = ref.read(startupAuthenticationServiceProvider);
+        final service = _authenticationService(configuration!);
         final restored = await service.restore();
         if (restored is AuthenticationSignedIn) return restored;
         try {
@@ -312,7 +315,7 @@ final class BootstrapStore extends _$BootstrapStore {
     final generation = ++_generation;
     state = BootstrapState.authenticating(appConfig: appConfig);
     try {
-      await ref.read(startupAuthenticationServiceProvider).signIn();
+      await _authenticationService(appConfig).signIn();
     } on AuthenticationException catch (error) {
       if (generation == _generation) {
         state = BootstrapState.unauthenticated(
@@ -354,7 +357,7 @@ final class BootstrapStore extends _$BootstrapStore {
       final current = ref.read(loginSessionStoreProvider);
       state = BootstrapState.unauthenticated(appConfig: appConfig);
       try {
-        if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
+        if (signOut) await _authenticationService(appConfig).signOut();
         if (current case LoginSessionReady(:final configuration)) {
           await ref.read(sessionTerminationProvider)(configuration.currentUser.userId);
         }
@@ -362,13 +365,13 @@ final class BootstrapStore extends _$BootstrapStore {
         ref.invalidate(loginSessionStoreProvider);
       }
     } else if (ending case BootstrapUnauthenticated(:final appConfig)) {
-      if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
+      if (signOut) await _authenticationService(appConfig).signOut();
       state = BootstrapState.unauthenticated(appConfig: appConfig);
     } else if (ending case BootstrapAuthenticating(:final appConfig)) {
-      if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
+      if (signOut) await _authenticationService(appConfig).signOut();
       state = BootstrapState.unauthenticated(appConfig: appConfig);
     } else if (ending case BootstrapSplash(:final appConfig) when appConfig != null) {
-      if (signOut) await ref.read(startupAuthenticationServiceProvider).signOut();
+      if (signOut) await _authenticationService(appConfig).signOut();
       state = BootstrapState.unauthenticated(appConfig: appConfig);
     }
   }

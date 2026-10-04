@@ -12,10 +12,12 @@ ADR 0038 では `fnox` の値を `--dart-define` に変換し、アプリ識別�
 
 - `mise` をビルド・実行の公開入口とし、選択した `FNOX_PROFILE` に対する `fnox exec` の子プロセスで全ての環境依存値を解決する。
 - Android product flavor と iOS Scheme／Build Configuration は `dev`、`stg`、`prod` のネイティブ構成、アイコン、Flutter の `appFlavor` の選択に残す。アプリ識別子と表示名は選択した `fnox` profile から供給する。
+- Android application IDとiOS bundle identifierは両方とも本番`com.h4cca.camel`、開発`com.h4cca.camel.dev`、ステージング`com.h4cca.camel.stg`とする。`com.h4cca.camel.local`は予約し、現時点では`local` flavorを作らない。表示名は順に`Camel`、`Camel Dev`、`Camel Staging`とする。
 - ビルド入口で必要な値、識別子の形式、flavor と profile の対応を長いビルドの前に検証する。Android Gradle と iOS Xcode は同じ子プロセスの環境変数を読む。
 - Dart が必要とする API／認証の値は `envied` がビルド時の環境変数から生成する。`--dart-define` は使わない。生成前に build_runner のキャッシュを破棄し、別 profile の生成値を流用しない。値を含む生成ファイルは Git の管理対象にしない。
 - `envied` の `obfuscate` は XOR による難読化として使う。復元用の情報もアプリへ含まれ、埋め込んだ値の秘匿は保証しない。
 - Android の認証 callback 用 manifest と iOS の Associated Domains entitlement に必要な `AUTH0_DOMAIN` は引き続きネイティブビルドへ渡す。
+- 開発版iOSの署名Team IDは`dev`の`fnox` profileに置き、Xcodeの`Debug-dev`／`Profile-dev`／`Release-dev`で同じ`APPLE_TEAM_ID`を参照する。iOS build入口はTeam IDの形式を生成・ビルド前に検証する。
 
 ## 却下案
 

@@ -11,6 +11,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('startup resolves authentication from loaded configuration without a provider cycle', () async {
+    final authentication = _FakeAuthenticationService(
+      restoreResult: const AuthenticationSignedOut(),
+      signInError: const AuthenticationException(AuthenticationFailureKind.cancelled),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        splashDelayProvider.overrideWithValue(Duration.zero),
+        startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
+        startupAuthenticationServiceResolverProvider.overrideWith((ref) => (configuration) {
+          expect(configuration, same(_configuration));
+          return authentication;
+        }),
+        startupAuthenticationServiceProvider.overrideWith((ref) {
+          expect(ref.watch(appConfigProvider), same(_configuration));
+          return authentication;
+        }),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
+
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
+    expect(container.read(startupAuthenticationServiceProvider), same(authentication));
+  });
+
   test('runs bootstrap dependencies in order and publishes app configuration', () async {
     final calls = <String>[];
     final authentication = _FakeAuthenticationService(

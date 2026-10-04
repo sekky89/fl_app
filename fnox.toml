@@ -4,29 +4,39 @@ env = "exec"
 [providers.local]
 type = "plain"
 
+[providers.age]
+type = "age"
+recipients = ["age1rakkquh993qj2yg793cdh6gj7thj92pl05ywarujjsqcsej84uns8egs0q"]
+
+[profiles.auth0-dev.secrets]
+AUTH0_DEPLOY_CLIENT_ID= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBRRDlYc3A3WlpXL1l2eUFWZFVnenY4SmhhbTA5VlRPNEpnWnBmSWdvTUNrCnRtbE9tNGZNZGN1VHF2d28rbkI0SWtIa1RjMzJaVHY2eVlnVGtuTGJuOU0KLT4gaS1ncmVhc2UgbFxlOzQ7ZCkKb2h6NnZTYVlhbVRhVkEKLS0tIHVwTjhNM0RSdkZXWDVXNE1XY085MTdJSmwzeWlzZ2RKT2J4a05STFNBUXcKr9kP9XfYvR4tGOlw7gZ+pDKfB66tjbLd8oJgZVFQ+VGRVr1jgbYmlifKPCszseGW+JUfbGjf5ytK0v6OY1SciQ==" }
+AUTH0_DEPLOY_CLIENT_SECRET= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBqc2ZKajhTMlFaNWdoSzkyVkIxZkh4M1kxYUlIRHkrekxXUWRFT05YWm1jCjBJNDJXaWhjL2ZzZXBxMTcyUDVnQzZycjA3Y1d0WmdodmRpMXNNL1dqbTQKLT4gUnklL0tELWdyZWFzZSAwQVxRQXB7IFB2T3h3SH0gbTtobAprdTdGcEJ1UVZFam0xdwotLS0gcnIwOGhOMThJNHlKQ1dOOHVKaElSakRnK0s2MDg4R0JwM2dNMlJRR0Z3dwqAAoPqYzi3YFrkgiR7zB0EvX2jYcMv3X5jKSq1TuHj3O+45+Y5OucFtCf4pb/Cg/Y/OxhdOVlczc1pnUsyelQqJ4H/QNJLwUjK1rlCDt6sh7Yy6/4TcBfKs+x2PGMQkng=" }
+
 [profiles.dev.secrets]
-AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-jmspgehlzf4atvpg.us.auth0.com" }
-AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local", default = "development-client" }
+AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-h4cca.jp.auth0.com" }
+AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local", default = "wowKFYuPdF1IsnJKsx2FYOXW53HEuKbN" }
+AUTH0_AUDIENCE = { description = "Auth0 Worker API audience", provider = "local", default = "urn:com:h4cca:camel:api:dev" }
 API_BASE_URL = { description = "API base URL", provider = "local", default = "http://localhost:18082" }
-ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "jp.example.fieldflow.dev" }
-IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "jp.example.fieldflow.dev" }
-APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "FieldFlow Dev" }
+ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel.dev" }
+IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel.dev" }
+APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "Camel Dev" }
+APPLE_TEAM_ID = { description = "Apple Developer Team ID for Auth0 iOS Universal Links", provider = "local", default = "PLB6R3VU8S" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
 
 [profiles.stg.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
-ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "jp.example.fieldflow.stg" }
-IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "jp.example.fieldflow.stg" }
-APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "FieldFlow Staging" }
+ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel.stg" }
+IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel.stg" }
+APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "Camel Staging" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
 
 [profiles.prod.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
-ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "jp.example.fieldflow" }
-IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "jp.example.fieldflow" }
-APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "FieldFlow" }
+ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel" }
+IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel" }
+APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "Camel" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
