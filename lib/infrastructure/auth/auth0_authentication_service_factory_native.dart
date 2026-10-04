@@ -39,6 +39,7 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
     signInCredentials: () => _runSdk(
       () => auth0.webAuthentication().login(
         audience: configuration.audience,
+        organizationId: configuration.organizationId,
         scopes: configuration.scopes,
         useHTTPS: configuration.useHttpsCallback,
       ),

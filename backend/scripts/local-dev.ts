@@ -25,11 +25,17 @@ function localPort(value: string | undefined): number {
 }
 
 const backendDir = join(dirname(fileURLToPath(import.meta.url)), "..");
-const wranglerPath = join(backendDir, "node_modules", "wrangler", "bin", "wrangler.js");
+const cfPath = join(backendDir, "node_modules", ".bin", "cf");
 const port = localPort(process.env.API_BASE_URL);
+const required = ["AUTH0_DOMAIN", "AUTH0_AUDIENCE", "TENANT_A_ORG_ID", "TENANT_B_ORG_ID"] as const;
+for (const name of required) {
+  if (!process.env[name]?.trim()) throw new Error(`${name} is required`);
+}
 const child = spawn(
-  "node",
-  [wranglerPath, "dev", "--local", "--ip", "127.0.0.1", "--port", String(port)],
+  cfPath,
+  [
+    "dev", "--port", String(port),
+  ],
   { cwd: backendDir, env: process.env, stdio: "inherit" },
 );
 
@@ -37,7 +43,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, () => child.kill(signal));
 }
 child.on("error", (error) => {
-  console.error(`Could not start Wrangler: ${error.message}`);
+  console.error(`Could not start Cloudflare CLI: ${error.message}`);
   process.exitCode = 1;
 });
 child.on("exit", (code, signal) => {

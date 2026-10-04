@@ -10,6 +10,7 @@ abstract class Auth0Configuration with _$Auth0Configuration {
     required String domain,
     required String clientId,
     String? audience,
+    String? organizationId,
     String? webRedirectUrl,
     String? webReturnToUrl,
     @Default(true) bool useHttpsCallback,

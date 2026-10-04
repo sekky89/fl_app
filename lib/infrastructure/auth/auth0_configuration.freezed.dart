@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Auth0Configuration {
 
- String get domain; String get clientId; String? get audience; String? get webRedirectUrl; String? get webReturnToUrl; bool get useHttpsCallback;
+ String get domain; String get clientId; String? get audience; String? get organizationId; String? get webRedirectUrl; String? get webReturnToUrl; bool get useHttpsCallback;
 /// Create a copy of Auth0Configuration
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $Auth0ConfigurationCopyWith<Auth0Configuration> get copyWith => _$Auth0Configura
 @override
 bool operator ==(Object other) {
   final _this = this as Auth0Configuration;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Auth0Configuration&&const DeepCollectionEquality().equals(other.scopes, _this.scopes)&&(identical(other.domain, _this.domain) || other.domain == _this.domain)&&(identical(other.clientId, _this.clientId) || other.clientId == _this.clientId)&&(identical(other.audience, _this.audience) || other.audience == _this.audience)&&(identical(other.webRedirectUrl, _this.webRedirectUrl) || other.webRedirectUrl == _this.webRedirectUrl)&&(identical(other.webReturnToUrl, _this.webReturnToUrl) || other.webReturnToUrl == _this.webReturnToUrl)&&(identical(other.useHttpsCallback, _this.useHttpsCallback) || other.useHttpsCallback == _this.useHttpsCallback));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Auth0Configuration&&const DeepCollectionEquality().equals(other.scopes, _this.scopes)&&(identical(other.domain, _this.domain) || other.domain == _this.domain)&&(identical(other.clientId, _this.clientId) || other.clientId == _this.clientId)&&(identical(other.audience, _this.audience) || other.audience == _this.audience)&&(identical(other.organizationId, _this.organizationId) || other.organizationId == _this.organizationId)&&(identical(other.webRedirectUrl, _this.webRedirectUrl) || other.webRedirectUrl == _this.webRedirectUrl)&&(identical(other.webReturnToUrl, _this.webReturnToUrl) || other.webReturnToUrl == _this.webReturnToUrl)&&(identical(other.useHttpsCallback, _this.useHttpsCallback) || other.useHttpsCallback == _this.useHttpsCallback));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Auth0Configuration;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.scopes),_this.domain,_this.clientId,_this.audience,_this.webRedirectUrl,_this.webReturnToUrl,_this.useHttpsCallback);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.scopes),_this.domain,_this.clientId,_this.audience,_this.organizationId,_this.webRedirectUrl,_this.webReturnToUrl,_this.useHttpsCallback);
 }
 
 @override
 String toString() {
   final _this = this as Auth0Configuration;
-  return 'Auth0Configuration(scopes: ${_this.scopes}, domain: ${_this.domain}, clientId: ${_this.clientId}, audience: ${_this.audience}, webRedirectUrl: ${_this.webRedirectUrl}, webReturnToUrl: ${_this.webReturnToUrl}, useHttpsCallback: ${_this.useHttpsCallback})';
+  return 'Auth0Configuration(scopes: ${_this.scopes}, domain: ${_this.domain}, clientId: ${_this.clientId}, audience: ${_this.audience}, organizationId: ${_this.organizationId}, webRedirectUrl: ${_this.webRedirectUrl}, webReturnToUrl: ${_this.webReturnToUrl}, useHttpsCallback: ${_this.useHttpsCallback})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $Auth0ConfigurationCopyWith<$Res>  {
   factory $Auth0ConfigurationCopyWith(Auth0Configuration value, $Res Function(Auth0Configuration) _then) = _$Auth0ConfigurationCopyWithImpl;
 @useResult
 $Res call({
- String domain, String clientId, String? audience, String? webRedirectUrl, String? webReturnToUrl, bool useHttpsCallback, Set<String> scopes
+ String domain, String clientId, String? audience, String? organizationId, String? webRedirectUrl, String? webReturnToUrl, bool useHttpsCallback, Set<String> scopes
 });
 
 
@@ -68,11 +68,12 @@ class _$Auth0ConfigurationCopyWithImpl<$Res>
 
 /// Create a copy of Auth0Configuration
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? domain = null,Object? clientId = null,Object? audience = freezed,Object? webRedirectUrl = freezed,Object? webReturnToUrl = freezed,Object? useHttpsCallback = null,Object? scopes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? domain = null,Object? clientId = null,Object? audience = freezed,Object? organizationId = freezed,Object? webRedirectUrl = freezed,Object? webReturnToUrl = freezed,Object? useHttpsCallback = null,Object? scopes = null,}) {
   return _then(Auth0Configuration(
 domain: null == domain ? _self.domain : domain // ignore: cast_nullable_to_non_nullable
 as String,clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
 as String,audience: freezed == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
+as String?,organizationId: freezed == organizationId ? _self.organizationId : organizationId // ignore: cast_nullable_to_non_nullable
 as String?,webRedirectUrl: freezed == webRedirectUrl ? _self.webRedirectUrl : webRedirectUrl // ignore: cast_nullable_to_non_nullable
 as String?,webReturnToUrl: freezed == webReturnToUrl ? _self.webReturnToUrl : webReturnToUrl // ignore: cast_nullable_to_non_nullable
 as String?,useHttpsCallback: null == useHttpsCallback ? _self.useHttpsCallback : useHttpsCallback // ignore: cast_nullable_to_non_nullable
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String domain,  String clientId,  String? audience,  String? webRedirectUrl,  String? webReturnToUrl,  bool useHttpsCallback,  Set<String> scopes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String domain,  String clientId,  String? audience,  String? organizationId,  String? webRedirectUrl,  String? webReturnToUrl,  bool useHttpsCallback,  Set<String> scopes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Auth0Configuration() when $default != null:
-return $default(_that.domain,_that.clientId,_that.audience,_that.webRedirectUrl,_that.webReturnToUrl,_that.useHttpsCallback,_that.scopes);case _:
+return $default(_that.domain,_that.clientId,_that.audience,_that.organizationId,_that.webRedirectUrl,_that.webReturnToUrl,_that.useHttpsCallback,_that.scopes);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.domain,_that.clientId,_that.audience,_that.webRedirectUrl,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String domain,  String clientId,  String? audience,  String? webRedirectUrl,  String? webReturnToUrl,  bool useHttpsCallback,  Set<String> scopes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String domain,  String clientId,  String? audience,  String? organizationId,  String? webRedirectUrl,  String? webReturnToUrl,  bool useHttpsCallback,  Set<String> scopes)  $default,) {final _that = this;
 switch (_that) {
 case _Auth0Configuration():
-return $default(_that.domain,_that.clientId,_that.audience,_that.webRedirectUrl,_that.webReturnToUrl,_that.useHttpsCallback,_that.scopes);case _:
+return $default(_that.domain,_that.clientId,_that.audience,_that.organizationId,_that.webRedirectUrl,_that.webReturnToUrl,_that.useHttpsCallback,_that.scopes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.domain,_that.clientId,_that.audience,_that.webRedirectUrl,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String domain,  String clientId,  String? audience,  String? webRedirectUrl,  String? webReturnToUrl,  bool useHttpsCallback,  Set<String> scopes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String domain,  String clientId,  String? audience,  String? organizationId,  String? webRedirectUrl,  String? webReturnToUrl,  bool useHttpsCallback,  Set<String> scopes)?  $default,) {final _that = this;
 switch (_that) {
 case _Auth0Configuration() when $default != null:
-return $default(_that.domain,_that.clientId,_that.audience,_that.webRedirectUrl,_that.webReturnToUrl,_that.useHttpsCallback,_that.scopes);case _:
+return $default(_that.domain,_that.clientId,_that.audience,_that.organizationId,_that.webRedirectUrl,_that.webReturnToUrl,_that.useHttpsCallback,_that.scopes);case _:
   return null;
 
 }
@@ -218,12 +219,13 @@ return $default(_that.domain,_that.clientId,_that.audience,_that.webRedirectUrl,
 
 
 class _Auth0Configuration extends Auth0Configuration {
-   _Auth0Configuration({required this.domain, required this.clientId, this.audience, this.webRedirectUrl, this.webReturnToUrl, this.useHttpsCallback = true,  Set<String> scopes = const {'openid', 'profile', 'email', 'offline_access'}}): super._(scopes: scopes);
+   _Auth0Configuration({required this.domain, required this.clientId, this.audience, this.organizationId, this.webRedirectUrl, this.webReturnToUrl, this.useHttpsCallback = true,  Set<String> scopes = const {'openid', 'profile', 'email', 'offline_access'}}): super._(scopes: scopes);
   
 
 @override final  String domain;
 @override final  String clientId;
 @override final  String? audience;
+@override final  String? organizationId;
 @override final  String? webRedirectUrl;
 @override final  String? webReturnToUrl;
 @override@JsonKey() final  bool useHttpsCallback;
@@ -238,18 +240,18 @@ _$Auth0ConfigurationCopyWith<_Auth0Configuration> get copyWith => __$Auth0Config
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Auth0Configuration&&(identical(other.domain, domain) || other.domain == domain)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.audience, audience) || other.audience == audience)&&(identical(other.webRedirectUrl, webRedirectUrl) || other.webRedirectUrl == webRedirectUrl)&&(identical(other.webReturnToUrl, webReturnToUrl) || other.webReturnToUrl == webReturnToUrl)&&(identical(other.useHttpsCallback, useHttpsCallback) || other.useHttpsCallback == useHttpsCallback)&&const DeepCollectionEquality().equals(other.scopes, scopes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Auth0Configuration&&(identical(other.domain, domain) || other.domain == domain)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.audience, audience) || other.audience == audience)&&(identical(other.organizationId, organizationId) || other.organizationId == organizationId)&&(identical(other.webRedirectUrl, webRedirectUrl) || other.webRedirectUrl == webRedirectUrl)&&(identical(other.webReturnToUrl, webReturnToUrl) || other.webReturnToUrl == webReturnToUrl)&&(identical(other.useHttpsCallback, useHttpsCallback) || other.useHttpsCallback == useHttpsCallback)&&const DeepCollectionEquality().equals(other.scopes, scopes));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,domain,clientId,audience,webRedirectUrl,webReturnToUrl,useHttpsCallback,const DeepCollectionEquality().hash(scopes));
+    return Object.hash(runtimeType,domain,clientId,audience,organizationId,webRedirectUrl,webReturnToUrl,useHttpsCallback,const DeepCollectionEquality().hash(scopes));
 }
 
 @override
 String toString() {
-    return 'Auth0Configuration(domain: $domain, clientId: $clientId, audience: $audience, webRedirectUrl: $webRedirectUrl, webReturnToUrl: $webReturnToUrl, useHttpsCallback: $useHttpsCallback, scopes: $scopes)';
+    return 'Auth0Configuration(domain: $domain, clientId: $clientId, audience: $audience, organizationId: $organizationId, webRedirectUrl: $webRedirectUrl, webReturnToUrl: $webReturnToUrl, useHttpsCallback: $useHttpsCallback, scopes: $scopes)';
 }
 
 
@@ -260,7 +262,7 @@ abstract mixin class _$Auth0ConfigurationCopyWith<$Res> implements $Auth0Configu
   factory _$Auth0ConfigurationCopyWith(_Auth0Configuration value, $Res Function(_Auth0Configuration) _then) = __$Auth0ConfigurationCopyWithImpl;
 @override @useResult
 $Res call({
- String domain, String clientId, String? audience, String? webRedirectUrl, String? webReturnToUrl, bool useHttpsCallback, Set<String> scopes
+ String domain, String clientId, String? audience, String? organizationId, String? webRedirectUrl, String? webReturnToUrl, bool useHttpsCallback, Set<String> scopes
 });
 
 
@@ -277,11 +279,12 @@ class __$Auth0ConfigurationCopyWithImpl<$Res>
 
 /// Create a copy of Auth0Configuration
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? domain = null,Object? clientId = null,Object? audience = freezed,Object? webRedirectUrl = freezed,Object? webReturnToUrl = freezed,Object? useHttpsCallback = null,Object? scopes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? domain = null,Object? clientId = null,Object? audience = freezed,Object? organizationId = freezed,Object? webRedirectUrl = freezed,Object? webReturnToUrl = freezed,Object? useHttpsCallback = null,Object? scopes = null,}) {
   return _then(_Auth0Configuration(
 domain: null == domain ? _self.domain : domain // ignore: cast_nullable_to_non_nullable
 as String,clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
 as String,audience: freezed == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
+as String?,organizationId: freezed == organizationId ? _self.organizationId : organizationId // ignore: cast_nullable_to_non_nullable
 as String?,webRedirectUrl: freezed == webRedirectUrl ? _self.webRedirectUrl : webRedirectUrl // ignore: cast_nullable_to_non_nullable
 as String?,webReturnToUrl: freezed == webReturnToUrl ? _self.webReturnToUrl : webReturnToUrl // ignore: cast_nullable_to_non_nullable
 as String?,useHttpsCallback: null == useHttpsCallback ? _self.useHttpsCallback : useHttpsCallback // ignore: cast_nullable_to_non_nullable

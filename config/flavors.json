@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "iosDeploymentTarget": "15.0",
   "requiredEnvironment": {
-    "nativeBuild": ["API_BASE_URL", "AUTH0_DOMAIN", "AUTH0_CLIENT_ID", "ANDROID_APPLICATION_ID", "IOS_BUNDLE_IDENTIFIER", "APP_DISPLAY_NAME_ENV"],
+    "nativeBuild": ["API_BASE_URL", "AUTH0_DOMAIN", "AUTH0_CLIENT_ID", "AUTH0_AUDIENCE", "AUTH0_ORGANIZATION_ID", "ANDROID_APPLICATION_ID", "IOS_BUNDLE_IDENTIFIER", "APP_DISPLAY_NAME_ENV"],
     "webRuntime": ["WEB_PORT"]
   },
   "flavors": {

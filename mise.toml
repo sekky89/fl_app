@@ -328,16 +328,29 @@ run = [
 ]
 
 [tasks."backend:check"]
-description = "Check the local Worker, Drizzle, and Kysely D1 proof of concept"
+description = "Check the cf Worker build, OpenAPI contract, and D1 integration"
 dir = "{{config_root}}/backend"
 depends = ["backend:install"]
 env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
-run = ["bun run typecheck", "bun run test"]
+run = ["bun run api:check", "bun run typecheck", "bun run test", "fnox -P dev exec -- ./node_modules/.bin/cf deploy --dry-run"]
 
-[tasks."backend:dev"]
-description = "Run the local Worker with the dev profile's API_BASE_URL port"
+[tasks."backend:api:generate"]
+description = "Generate Worker contract types from OpenAPI"
+dir = "{{config_root}}/backend"
+depends = ["backend:install"]
+run = "bun run api:generate"
+
+[tasks."backend:seed:local"]
+description = "Add neutral sample records to each local D1 database"
 dir = "{{config_root}}/backend"
 depends = ["backend:migrate:local"]
+env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
+run = "bun scripts/seed-local.ts"
+
+[tasks."backend:dev"]
+description = "Run the local Worker through cf with the dev profile's API_BASE_URL port"
+dir = "{{config_root}}/backend"
+depends = ["backend:seed:local"]
 env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
 run = "fnox -P dev exec -- bun scripts/local-dev.ts"
 

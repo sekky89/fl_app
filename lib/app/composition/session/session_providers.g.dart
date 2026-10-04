@@ -60,6 +60,59 @@ final class SessionRepositoryProvider
 
 String _$sessionRepositoryHash() => r'7c4935cfb58601834b468659443b6e2def764303';
 
+/// Supplies a repository for the authenticated configuration.
+
+@ProviderFor(sessionRepositoryResolver)
+final sessionRepositoryResolverProvider = SessionRepositoryResolverProvider._();
+
+/// Supplies a repository for the authenticated configuration.
+
+final class SessionRepositoryResolverProvider
+    extends
+        $FunctionalProvider<
+          SessionRepositoryResolver,
+          SessionRepositoryResolver,
+          SessionRepositoryResolver
+        >
+    with $Provider<SessionRepositoryResolver> {
+  /// Supplies a repository for the authenticated configuration.
+  SessionRepositoryResolverProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sessionRepositoryResolverProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sessionRepositoryResolverHash();
+
+  @$internal
+  @override
+  $ProviderElement<SessionRepositoryResolver> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SessionRepositoryResolver create(Ref ref) {
+    return sessionRepositoryResolver(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SessionRepositoryResolver value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionRepositoryResolver>(value),
+    );
+  }
+}
+
+String _$sessionRepositoryResolverHash() =>
+    r'1435aee515760089b7bf62a0f869d2b898d0fa37';
+
 /// Minimum initial splash delay, overridable by deterministic tests.
 
 @ProviderFor(splashDelay)

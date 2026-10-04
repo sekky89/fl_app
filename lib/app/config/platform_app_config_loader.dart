@@ -29,6 +29,8 @@ final class PlatformAppConfigLoader implements AppConfigLoader {
       apiBaseUrl: EnviedAppConfig.apiBaseUrl,
       auth0Domain: EnviedAppConfig.auth0Domain,
       auth0ClientId: EnviedAppConfig.auth0ClientId,
+      auth0Audience: EnviedAppConfig.auth0Audience,
+      auth0OrganizationId: EnviedAppConfig.auth0OrganizationId,
     );
   }
 }

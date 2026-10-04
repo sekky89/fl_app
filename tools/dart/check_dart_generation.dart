@@ -43,6 +43,8 @@ Future<void> main(List<String> arguments) async {
               'API_BASE_URL': 'https://api.example.invalid',
               'AUTH0_DOMAIN': 'auth.example.invalid',
               'AUTH0_CLIENT_ID': 'example-client',
+              'AUTH0_AUDIENCE': 'urn:example:api',
+              'AUTH0_ORGANIZATION_ID': 'org_example',
             }
           : null,
       mode: ProcessStartMode.inheritStdio,

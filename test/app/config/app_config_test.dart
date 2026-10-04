@@ -8,6 +8,8 @@ void main() {
       apiBaseUrl: 'https://stg-api.example.invalid',
       auth0Domain: 'stg-auth.example.invalid',
       auth0ClientId: 'stg-client',
+      auth0Audience: 'urn:example:api',
+      auth0OrganizationId: 'org_example',
     );
 
     expect(config.flavor, AppFlavor.stg);
@@ -21,6 +23,8 @@ void main() {
         apiBaseUrl: 'https://api.example.invalid',
         auth0Domain: 'auth.example.invalid',
         auth0ClientId: 'client',
+        auth0Audience: 'urn:example:api',
+        auth0OrganizationId: 'org_example',
       ),
       throwsFormatException,
     );
@@ -30,6 +34,8 @@ void main() {
         apiBaseUrl: 'relative',
         auth0Domain: 'auth.example.invalid',
         auth0ClientId: 'client',
+        auth0Audience: 'urn:example:api',
+        auth0OrganizationId: 'org_example',
       ),
       throwsFormatException,
     );
@@ -39,6 +45,8 @@ void main() {
         apiBaseUrl: 'https://api.example.invalid',
         auth0Domain: 'auth.example.invalid',
         auth0ClientId: 'client',
+        auth0Audience: 'urn:example:api',
+        auth0OrganizationId: 'org_example',
       ),
       throwsFormatException,
     );

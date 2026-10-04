@@ -26,6 +26,8 @@ final class AppConfig {
     required this.apiBaseUrl,
     required this.auth0Domain,
     required this.auth0ClientId,
+    this.auth0Audience = '',
+    this.auth0OrganizationId = '',
   });
 
   /// Validates build values and rejects missing values or a non-absolute API URL.
@@ -34,6 +36,8 @@ final class AppConfig {
     required String apiBaseUrl,
     required String auth0Domain,
     required String auth0ClientId,
+    required String auth0Audience,
+    required String auth0OrganizationId,
   }) {
     String requiredString(String? value, String name) {
       if (value == null || value.trim().isEmpty) {
@@ -52,6 +56,8 @@ final class AppConfig {
       apiBaseUrl: parsedApiBaseUrl,
       auth0Domain: requiredString(auth0Domain, 'auth0Domain'),
       auth0ClientId: requiredString(auth0ClientId, 'auth0ClientId'),
+      auth0Audience: requiredString(auth0Audience, 'auth0Audience'),
+      auth0OrganizationId: requiredString(auth0OrganizationId, 'auth0OrganizationId'),
     );
   }
 
@@ -66,4 +72,10 @@ final class AppConfig {
 
   /// Auth0 application identifier for the selected environment.
   final String auth0ClientId;
+
+  /// API audience requested during organization login.
+  final String auth0Audience;
+
+  /// Organization ID requested during login.
+  final String auth0OrganizationId;
 }

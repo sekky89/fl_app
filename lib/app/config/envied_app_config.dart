@@ -16,4 +16,12 @@ abstract final class EnviedAppConfig {
   /// Auth0 public client identifier embedded for the selected build profile.
   @EnviedField(varName: 'AUTH0_CLIENT_ID')
   static final String auth0ClientId = _EnviedAppConfig.auth0ClientId;
+
+  /// Auth0 audience registered for the Worker API.
+  @EnviedField(varName: 'AUTH0_AUDIENCE')
+  static final String auth0Audience = _EnviedAppConfig.auth0Audience;
+
+  /// Organization selected for this build's sign-in flow.
+  @EnviedField(varName: 'AUTH0_ORGANIZATION_ID')
+  static final String auth0OrganizationId = _EnviedAppConfig.auth0OrganizationId;
 }

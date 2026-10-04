@@ -29,7 +29,7 @@ const child = Bun.spawn(args, {
     AUTH0_CLIENT_ID: process.env.AUTH0_DEPLOY_CLIENT_ID!,
     AUTH0_CLIENT_SECRET: process.env.AUTH0_DEPLOY_CLIENT_SECRET!,
     AUTH0_ALLOW_DELETE: 'false',
-    AUTH0_INCLUDED_ONLY: '["clients","resourceServers"]',
+    AUTH0_INCLUDED_ONLY: '["clients","resourceServers","organizations"]',
     AUTH0_KEYWORD_REPLACE_MAPPINGS: JSON.stringify({
       AUTH0_TENANT_DOMAIN: process.env.AUTH0_DOMAIN,
       ANDROID_APP_ID: process.env.ANDROID_APPLICATION_ID,

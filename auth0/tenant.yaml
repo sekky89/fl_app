@@ -1,6 +1,8 @@
 clients:
   - name: fl-camel
     app_type: native
+    organization_usage: require
+    organization_require_behavior: no_prompt
     token_endpoint_auth_method: none
     mobile:
       android:
@@ -22,3 +24,20 @@ resourceServers:
   - name: fl-camel-api-dev
     identifier: '##AUTH0_API_AUDIENCE##'
     signing_alg: RS256
+organizations:
+  - name: camel-dev-tenant-a
+    display_name: Camel Dev Tenant A
+    connections:
+      - name: Username-Password-Authentication
+        assign_membership_on_login: true
+        is_signup_enabled: true
+      - name: google-oauth2
+        assign_membership_on_login: true
+  - name: camel-dev-tenant-b
+    display_name: Camel Dev Tenant B
+    connections:
+      - name: Username-Password-Authentication
+        assign_membership_on_login: true
+        is_signup_enabled: true
+      - name: google-oauth2
+        assign_membership_on_login: true

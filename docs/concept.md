@@ -482,10 +482,10 @@ Native Launch Screen（flutter_native_splash）
 - D1のスキーマはDrizzleのTypeScript定義をsource of truthとする。Drizzle KitでSQL migrationを生成し、内容をレビューしたうえでWranglerのD1 migration履歴を使って適用する。運用環境へスキーマを直接pushしない。
 - Workerの通常クエリはKyselyで記述する。Kyselyのtable／column型はDrizzle定義から`Kyselify`で導出し、同じ列定義を手書きで重複させない。D1 bindingへ接続するdialectは実装時に互換性と保守状態を検証して選び、transaction、batch、SQLite値変換の差異をadapter境界に閉じ込める。
 - テナントごとにD1 databaseを分離する。単一WorkerへテナントごとのD1 bindingを宣言し、WorkerはAuth0のAPI向けaccess tokenを検証して、Auth0 Organizationsの`org_id`をサーバー管理の登録情報へ照合して接続先bindingを選ぶ。claimにCloudflareのdatabase IDやbinding名を指定させず、未登録／無効なテナントは接続しない。組織を指定したログインから発行されたaccess tokenを使い、`org_id`がないtokenは拒否する。新規テナント追加時はD1作成、migration、binding登録、Worker再デプロイを行う。
-- Auth0の設定は検証段階ではFreeプランと公式Auth0 Deploy CLIを使う。検証用Auth0テナントを共有し、このFlutterアプリには別のAuth0 Native Applicationと新しいバックエンド用APIを用意する。設定値はこのリポジトリと選択した`fnox` profileへ複製して独立管理し、他リポジトリの設定ファイルやsecretを参照しない。既存アプリのclient ID、API audience、Post Login Action／trigger設定は流用・上書きしない。リポジトリで管理する静的な設定の範囲を先に決め、適用前にdry-runの差分を確認する。Deploy CLIの資格情報は`fnox`で注入し、削除を許可しない。動的に作成するテナント組織はIaCの管理対象から外す。Freeプランの組織数などの上限内で検証し、`dev`／`stg`／`prod`を分離したAuth0環境の運用可否は本番化前に再評価する。
+- Auth0の設定は検証段階ではFreeプランと公式Auth0 Deploy CLIを使う。検証用Auth0テナントを共有し、このFlutterアプリには別のAuth0 Native Applicationと新しいバックエンド用APIを用意する。設定値はこのリポジトリと選択した`fnox` profileへ複製して独立管理し、他リポジトリの設定ファイルやsecretを参照しない。既存アプリのclient ID、API audience、Post Login Action／trigger設定は流用・上書きしない。リポジトリで管理する静的な設定の範囲を先に決め、適用前にdry-runの差分を確認する。Deploy CLIの資格情報は`fnox`で注入し、削除を許可しない。検証用の固定組織と接続設定をYAMLで管理し、利用者の所属は別途管理する。Freeプランの組織数などの上限内で検証し、`dev`／`stg`／`prod`を分離したAuth0環境の運用可否は本番化前に再評価する。
 - 検証用Auth0テナント内で新規作成するこのアプリのNative Application名は`fl-camel`とする。
 - 検証用Worker APIのAuth0 audienceは`urn:com:h4cca:camel:api:dev`とし、Native Applicationとは別のresource serverとして管理する。
-- Drizzle、Drizzle Kit、Kysely、D1 dialectの互換versionを固定する。生成差分、Kysely型検査、local D1へのmigration再生、実際のD1 bindingを使う代表クエリを品質ゲートで検証する。開発者向け操作は`mise` taskを入口とし、環境依存値は選択した`fnox` profileから解決する。
+- Drizzle、Drizzle Kit、Kysely、D1 dialectの互換versionを固定する。生成差分、Kysely型検査、local D1へのmigration再生、実際のD1 bindingを使う代表クエリを品質ゲートで検証する。開発者向け操作は`mise` taskを入口とし、CloudflareのWorker開発・ビルドには`cf` CLIを使用する。環境依存値は選択した`fnox` profileから解決する。現行の`cf` betaでローカルD1操作が正常終了しない環境では、migrationとseedに限りWranglerを使用して適用結果を検証する。
 
 ## 通信とパース処理
 

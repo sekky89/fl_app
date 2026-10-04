@@ -207,7 +207,7 @@ final class LoginSessionStoreProvider
   }
 }
 
-String _$loginSessionStoreHash() => r'693712c890cd25532839323b66af4c51c4703292';
+String _$loginSessionStoreHash() => r'a0c92d0652b70ac65edd2b143bfd1d54f62f5568';
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 

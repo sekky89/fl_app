@@ -42,6 +42,7 @@ macos/Flutter/GeneratedPluginRegistrant.swift
 **/test/failures/
 **/node_modules/
 **/.wrangler/
+**/.cloudflare/
 /apps/*/pubspec.lock
 /packages/*/pubspec.lock
 

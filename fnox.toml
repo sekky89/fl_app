@@ -16,6 +16,9 @@ AUTH0_DEPLOY_CLIENT_SECRET= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3J
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-h4cca.jp.auth0.com" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local", default = "wowKFYuPdF1IsnJKsx2FYOXW53HEuKbN" }
 AUTH0_AUDIENCE = { description = "Auth0 Worker API audience", provider = "local", default = "urn:com:h4cca:camel:api:dev" }
+AUTH0_ORGANIZATION_ID = { description = "Auth0 Organization for app sign-in", provider = "local", default = "org_GVq29aEwMDn1eDl3" }
+TENANT_A_ORG_ID = { description = "Organization routed to tenant A D1", provider = "local", default = "org_GVq29aEwMDn1eDl3" }
+TENANT_B_ORG_ID = { description = "Organization routed to tenant B D1", provider = "local", default = "org_dpqrbuhuq41U2Q52" }
 API_BASE_URL = { description = "API base URL", provider = "local", default = "http://localhost:18082" }
 ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel.dev" }
 IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel.dev" }
@@ -26,6 +29,8 @@ WEB_PORT = { description = "Flutter web development server port", provider = "lo
 [profiles.stg.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
+AUTH0_AUDIENCE = { description = "Auth0 Worker API audience", provider = "local" }
+AUTH0_ORGANIZATION_ID = { description = "Auth0 Organization for app sign-in", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
 ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel.stg" }
 IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel.stg" }
@@ -35,6 +40,8 @@ WEB_PORT = { description = "Flutter web development server port", provider = "lo
 [profiles.prod.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
+AUTH0_AUDIENCE = { description = "Auth0 Worker API audience", provider = "local" }
+AUTH0_ORGANIZATION_ID = { description = "Auth0 Organization for app sign-in", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
 ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel" }
 IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel" }

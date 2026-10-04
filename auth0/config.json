@@ -1,4 +1,4 @@
 {
   "AUTH0_ALLOW_DELETE": false,
-  "AUTH0_INCLUDED_ONLY": ["clients", "resourceServers"]
+  "AUTH0_INCLUDED_ONLY": ["clients", "resourceServers", "organizations"]
 }

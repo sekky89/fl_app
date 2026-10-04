@@ -407,7 +407,10 @@ final class LoginSessionStore extends _$LoginSessionStore {
   Future<void> _runLoad(int generation) async {
     state = const LoginSessionState.loading();
     try {
-      final configuration = (await ref.read(sessionRepositoryProvider).loadConfiguration()).immutableCopy();
+      final bootstrap = ref.read(bootstrapStoreProvider);
+      if (bootstrap is! BootstrapAuthenticated) return;
+      final repository = ref.read(sessionRepositoryResolverProvider)(bootstrap.appConfig);
+      final configuration = (await repository.loadConfiguration()).immutableCopy();
       if (!ref.mounted || generation != _generation || !_isActive) return;
       final issues = SessionConfigurationValidator.validate(
         configuration,
