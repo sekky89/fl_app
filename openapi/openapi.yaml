@@ -1,9 +1,10 @@
 openapi: 3.1.0
 info:
-  title: Camel PoC API
-  version: 0.1.0
+  title: Camel API
+  version: 0.2.0
   description: |
-    Initial API contract for the concept-validation application.
+    Tenant-scoped API for warehouse master data, inventory posting, counts,
+    and the existing concept-validation workflows.
 
     The application loads up to eight workflow definitions during Session loading.
     Every workflow starts with a Step 1 list. Selecting a Step 1 item opens a
@@ -23,6 +24,10 @@ tags:
   - name: Session
   - name: Workflows
   - name: Operations
+  - name: Masters
+  - name: Inventory
+  - name: BusinessDocuments
+  - name: WarehouseWorks
 
 paths:
   /v1/session/configuration:
@@ -166,6 +171,7 @@ paths:
             schema:
               $ref: '#/components/schemas/ActionExecutionRequest'
       responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
         '200':
           description: Action completed synchronously
           content:
@@ -229,6 +235,1365 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /v1/parties:
+    get:
+      tags: [Masters]
+      operationId: listParties
+      summary: List active and inactive parties
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Party page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PartyPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createParty
+      summary: Create a Party master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePartyRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created Party
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Party' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/parties/{partyId}:
+    get:
+      tags: [Masters]
+      operationId: getParty
+      summary: Get a Party master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: partyId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Party record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Party' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateParty
+      summary: Update a Party master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: partyId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdatePartyRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated Party
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Party' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/sites:
+    get:
+      tags: [Masters]
+      operationId: listSites
+      summary: List active and inactive sites
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Site page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createSite
+      summary: Create a Site master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSiteRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created Site
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Site' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/sites/{siteId}:
+    get:
+      tags: [Masters]
+      operationId: getSite
+      summary: Get a Site master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: siteId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Site record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Site' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateSite
+      summary: Update a Site master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: siteId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateSiteRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated Site
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Site' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/product-families:
+    get:
+      tags: [Masters]
+      operationId: listProductFamilies
+      summary: List active and inactive product-families
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: ProductFamily page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductFamilyPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createProductFamily
+      summary: Create a ProductFamily master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateProductFamilyRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created ProductFamily
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductFamily' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/product-families/{productFamilyId}:
+    get:
+      tags: [Masters]
+      operationId: getProductFamily
+      summary: Get a ProductFamily master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: productFamilyId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: ProductFamily record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductFamily' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateProductFamily
+      summary: Update a ProductFamily master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: productFamilyId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateProductFamilyRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated ProductFamily
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductFamily' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/products:
+    get:
+      tags: [Masters]
+      operationId: listProducts
+      summary: List active and inactive products
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Product page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createProduct
+      summary: Create a Product master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateProductRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created Product
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/products/{productId}:
+    get:
+      tags: [Masters]
+      operationId: getProduct
+      summary: Get a Product master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: productId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Product record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateProduct
+      summary: Update a Product master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: productId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateProductRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated Product
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/package-contents:
+    get:
+      tags: [Masters]
+      operationId: listPackageContents
+      summary: List active and inactive package-contents
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: PackageContent page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PackageContentPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createPackageContent
+      summary: Create a PackageContent master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePackageContentRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created PackageContent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PackageContent' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/warehouses:
+    get:
+      tags: [Masters]
+      operationId: listWarehouses
+      summary: List active and inactive warehouses
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Warehouse page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WarehousePage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createWarehouse
+      summary: Create a Warehouse master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateWarehouseRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created Warehouse
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/warehouses/{warehouseId}:
+    get:
+      tags: [Masters]
+      operationId: getWarehouse
+      summary: Get a Warehouse master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: warehouseId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Warehouse record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateWarehouse
+      summary: Update a Warehouse master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: warehouseId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateWarehouseRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated Warehouse
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/locations:
+    get:
+      tags: [Masters]
+      operationId: listLocations
+      summary: List active and inactive locations
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Location page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LocationPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createLocation
+      summary: Create a Location master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateLocationRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created Location
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Location' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/locations/{locationId}:
+    get:
+      tags: [Masters]
+      operationId: getLocation
+      summary: Get a Location master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: locationId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Location record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Location' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateLocation
+      summary: Update a Location master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: locationId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateLocationRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated Location
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Location' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/lots:
+    get:
+      tags: [Masters]
+      operationId: listLots
+      summary: List active and inactive lots
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Lot page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LotPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createLot
+      summary: Create a Lot master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateLotRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created Lot
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lot' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/lots/{lotId}:
+    get:
+      tags: [Masters]
+      operationId: getLot
+      summary: Get a Lot master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: lotId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Lot record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lot' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateLot
+      summary: Update a Lot master record
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: lotId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateLotRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated Lot
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lot' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/product-identifiers:
+    get:
+      tags: [Masters]
+      operationId: listProductIdentifiers
+      summary: List product identifiers for scanning and external-code lookup
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+        - name: scheme
+          in: query
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 64 }
+        - name: code
+          in: query
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 256 }
+        - name: scopePartyId
+          in: query
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - name: productId
+          in: query
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Product identifier page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductIdentifierPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Masters]
+      operationId: createProductIdentifier
+      summary: Register a product identifier
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateProductIdentifierRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created product identifier
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductIdentifier' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /v1/product-identifiers/{productIdentifierId}:
+    get:
+      tags: [Masters]
+      operationId: getProductIdentifier
+      summary: Get a product identifier
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: productIdentifierId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Product identifier
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductIdentifier' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    patch:
+      tags: [Masters]
+      operationId: updateProductIdentifier
+      summary: Update a product identifier mapping
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: productIdentifierId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateProductIdentifierRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Updated product identifier
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductIdentifier' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /v1/business-documents:
+    get:
+      tags: [BusinessDocuments]
+      operationId: listBusinessDocuments
+      summary: List business documents
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Business document page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BusinessDocumentPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [BusinessDocuments]
+      operationId: createBusinessDocument
+      summary: Create a draft receipt or shipment document
+      description: Requires document:write. The idempotency key must equal clientOperationId.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateBusinessDocumentRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Draft document
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BusinessDocument' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/business-documents/{documentId}:
+    get:
+      tags: [BusinessDocuments]
+      operationId: getBusinessDocument
+      summary: Get document with its lines
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/DocumentId'
+      responses:
+        '200':
+          description: Business document
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BusinessDocument' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/business-documents/{documentId}/lines:
+    post:
+      tags: [BusinessDocuments]
+      operationId: addBusinessDocumentLine
+      summary: Add a line to a draft document
+      description: Requires document:write. The idempotency key must equal clientOperationId.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/DocumentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddBusinessDocumentLineRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Added line
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BusinessDocumentLine' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/business-documents/{documentId}/issue:
+    post:
+      tags: [BusinessDocuments]
+      operationId: issueBusinessDocument
+      summary: Issue a document containing at least one line
+      description: Requires document:write. Issued documents cannot receive more lines.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/DocumentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IssueBusinessDocumentRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Issued document
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentTransitionResult' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/warehouse-works:
+    get:
+      tags: [WarehouseWorks]
+      operationId: listWarehouseWorks
+      summary: List warehouse works
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Warehouse work page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WarehouseWorkPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [WarehouseWorks]
+      operationId: createWarehouseWork
+      summary: Create a draft warehouse work
+      description: Requires work:write. The idempotency key must equal clientOperationId.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateWarehouseWorkRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Draft work
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WarehouseWork' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/warehouse-works/{workId}:
+    get:
+      tags: [WarehouseWorks]
+      operationId: getWarehouseWork
+      summary: Get work with lines, allocations, and results
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/WorkId'
+      responses:
+        '200':
+          description: Warehouse work
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WarehouseWork' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/warehouse-works/{workId}/lines:
+    post:
+      tags: [WarehouseWorks]
+      operationId: addWarehouseWorkLine
+      summary: Add a line to draft work
+      description: Requires work:write. The idempotency key must equal clientOperationId.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/WorkId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddWarehouseWorkLineRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Added work line
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WarehouseWorkLine' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/warehouse-works/{workId}/lines/{workLineId}/allocations:
+    post:
+      tags: [WarehouseWorks]
+      operationId: allocateWarehouseWorkLine
+      summary: Allocate one issued document line to a draft work line
+      description: Requires work:write. A work line can refer to at most one document line.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/WorkId'
+        - $ref: '#/components/parameters/WorkLineId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AllocateWarehouseWorkLineRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Created allocation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkAllocation' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/warehouse-works/{workId}/release:
+    post:
+      tags: [WarehouseWorks]
+      operationId: releaseWarehouseWork
+      summary: Release work containing at least one line
+      description: Requires work:write. Released work can receive confirmations.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/WorkId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReleaseWarehouseWorkRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Released work
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkTransitionResult' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/warehouse-works/{workId}/lines/{workLineId}/confirm:
+    post:
+      tags: [WarehouseWorks]
+      operationId: confirmWarehouseWorkLine
+      summary: Confirm a partial work result and append its stock posting atomically
+      description: |
+        Requires work:confirm. The idempotency key must equal clientOperationId.
+        Repeated confirmations may be partial; their total cannot exceed plannedQuantity.
+        Completing every line moves the work to completed. Each result references one
+        immutable balanced stock posting.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/WorkId'
+        - $ref: '#/components/parameters/WorkLineId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConfirmWarehouseWorkLineRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Confirmed result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkResult' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
+  /v1/stock-postings:
+    post:
+      tags: [Inventory]
+      operationId: createStockPosting
+      summary: Post one privileged, atomic stock transaction
+      description: |
+        Direct posting requires an inventory-posting permission. Normal warehouse
+        work must use its typed work-confirmation endpoint. The same idempotency
+        key and request body return the first result; a changed body is a conflict.
+        All signed lines are committed together. Internal transfers must balance.
+        Source work and count references are assigned only by their server-side
+        confirmation and approval handlers.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateStockPostingRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Posted transaction
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockPosting' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /v1/stock-postings/{postingId}:
+    get:
+      tags: [Inventory]
+      operationId: getStockPosting
+      summary: Get an immutable stock posting
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: postingId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Stock posting
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockPosting' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/stock-balances:
+    get:
+      tags: [Inventory]
+      operationId: listStockBalances
+      summary: Read stock balances derived from immutable posting lines
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: warehouseId
+          in: query
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - name: ownerPartyId
+          in: query
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - name: productId
+          in: query
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 128 }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Derived balance page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockBalancePage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/inventory-counts:
+    post:
+      tags: [Inventory]
+      operationId: createInventoryCount
+      summary: Open a count session for one warehouse scope
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateInventoryCountRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Opened count session
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InventoryCount' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/inventory-counts/{countId}:
+    get:
+      tags: [Inventory]
+      operationId: getInventoryCount
+      summary: Get count session with recorded lines and baselines
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - name: countId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Count session
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InventoryCount' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/inventory-counts/{countId}/lines:
+    post:
+      tags: [Inventory]
+      operationId: recordInventoryCountLine
+      summary: Record explicit observed quantity with a server-captured stock baseline
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: countId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RecordInventoryCountLineRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '201':
+          description: Recorded count line
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InventoryCountLine' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /v1/inventory-counts/{countId}/approve:
+    post:
+      tags: [Inventory]
+      operationId: approveInventoryCount
+      summary: Approve count differences and append adjustment postings
+      description: |
+        Approval compares each counted stock key with its captured posting
+        baseline. A subsequent posting on any counted key returns 409 Conflict,
+        requiring reconciliation or recount. An already-approved count submitted
+        with a different operation ID also returns 409. An exact retry with the
+        same Idempotency-Key returns the original result.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: countId
+          in: path
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ApproveInventoryCountRequest' }
+      responses:
+        '410': { $ref: '#/components/responses/ExpiredIdempotencyKey' }
+        '200':
+          description: Approved count session
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InventoryCount' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -237,6 +1602,21 @@ components:
       bearerFormat: JWT
 
   parameters:
+    DocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 128 }
+    WorkId:
+      name: workId
+      in: path
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 128 }
+    WorkLineId:
+      name: workLineId
+      in: path
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 128 }
     AcceptLanguage:
       name: Accept-Language
       in: header
@@ -294,14 +1674,26 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      description: Stable UUID reused for every retry of the same operation
+      description: |
+        Canonical lowercase UUIDv7 reused for every retry of the same operation.
+        Its timestamp may be at most five minutes ahead of server time and must
+        be less than 24 hours old. Expired keys are rejected even after the
+        stored result is deleted. When the request body has clientOperationId,
+        this header must equal that value.
       schema:
         type: string
         format: uuid
+        pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
 
   responses:
     BadRequest:
       description: Request syntax or parameter conversion failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ExpiredIdempotencyKey:
+      description: The Idempotency-Key is older than the 24-hour replay window
       content:
         application/json:
           schema:
@@ -368,6 +1760,975 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
 
   schemas:
+    BusinessDocumentLine:
+      type: object
+      additionalProperties: false
+      required: [documentLineId, lineNo, ownerPartyId, productId, quantity]
+      properties:
+        documentLineId: { type: string, minLength: 1, maxLength: 128 }
+        lineNo: { type: integer, minimum: 1 }
+        ownerPartyId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        quantity: { $ref: '#/components/schemas/PositiveDecimal' }
+    BusinessDocument:
+      type: object
+      additionalProperties: false
+      required: [documentId, type, status, issuerSiteId, counterpartySiteId, lines]
+      properties:
+        documentId: { type: string, minLength: 1, maxLength: 128 }
+        type: { type: string, enum: [receipt, shipment] }
+        status: { type: string, enum: [draft, issued] }
+        issuerSiteId: { type: [string, 'null'] }
+        counterpartySiteId: { type: [string, 'null'] }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/BusinessDocumentLine' }
+    BusinessDocumentPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/BusinessDocument' }
+        nextCursor: { type: [string, 'null'] }
+        hasMore: { type: boolean }
+    CreateBusinessDocumentRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, type, issuerSiteId, counterpartySiteId]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        type: { type: string, enum: [receipt, shipment] }
+        issuerSiteId: { type: [string, 'null'] }
+        counterpartySiteId: { type: [string, 'null'] }
+    AddBusinessDocumentLineRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, lineNo, ownerPartyId, productId, quantity]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        lineNo: { type: integer, minimum: 1 }
+        ownerPartyId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        quantity: { $ref: '#/components/schemas/PositiveDecimal' }
+    IssueBusinessDocumentRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+    DocumentTransitionResult:
+      type: object
+      additionalProperties: false
+      required: [documentId, status]
+      properties:
+        documentId: { type: string, minLength: 1, maxLength: 128 }
+        status: { type: string, enum: [issued] }
+    WorkAllocation:
+      type: object
+      additionalProperties: false
+      required: [documentLineId, workLineId, allocatedQuantity]
+      properties:
+        documentLineId: { type: string, minLength: 1, maxLength: 128 }
+        workLineId: { type: string, minLength: 1, maxLength: 128 }
+        allocatedQuantity: { $ref: '#/components/schemas/PositiveDecimal' }
+    WorkResult:
+      type: object
+      additionalProperties: false
+      required: [resultId, workLineId, quantity, performedAt, postingId]
+      properties:
+        resultId: { type: string, minLength: 1, maxLength: 128 }
+        workLineId: { type: string, minLength: 1, maxLength: 128 }
+        quantity: { $ref: '#/components/schemas/PositiveDecimal' }
+        performedAt: { type: string, format: date-time }
+        postingId: { type: string, minLength: 1, maxLength: 128 }
+    WarehouseWorkLine:
+      type: object
+      additionalProperties: false
+      required: [workLineId, lineNo, ownerPartyId, productId, lotId, sourceLocationId, destinationLocationId, plannedQuantity, confirmedQuantity, allocations, results]
+      properties:
+        workLineId: { type: string, minLength: 1, maxLength: 128 }
+        lineNo: { type: integer, minimum: 1 }
+        ownerPartyId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        lotId: { type: [string, 'null'] }
+        sourceLocationId: { type: [string, 'null'] }
+        destinationLocationId: { type: [string, 'null'] }
+        plannedQuantity: { $ref: '#/components/schemas/PositiveDecimal' }
+        confirmedQuantity: { $ref: '#/components/schemas/NonnegativeDecimal' }
+        allocations:
+          type: array
+          items: { $ref: '#/components/schemas/WorkAllocation' }
+        results:
+          type: array
+          items: { $ref: '#/components/schemas/WorkResult' }
+    WarehouseWork:
+      type: object
+      additionalProperties: false
+      required: [workId, type, status, lines]
+      properties:
+        workId: { type: string, minLength: 1, maxLength: 128 }
+        type: { type: string, enum: [receipt, shipment, transfer] }
+        status: { type: string, enum: [draft, released, completed] }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/WarehouseWorkLine' }
+    WarehouseWorkPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/WarehouseWork' }
+        nextCursor: { type: [string, 'null'] }
+        hasMore: { type: boolean }
+    CreateWarehouseWorkRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, type]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        type: { type: string, enum: [receipt, shipment, transfer] }
+    AddWarehouseWorkLineRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, lineNo, ownerPartyId, productId, lotId, sourceLocationId, destinationLocationId, plannedQuantity]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        lineNo: { type: integer, minimum: 1 }
+        ownerPartyId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        lotId: { type: [string, 'null'] }
+        sourceLocationId: { type: [string, 'null'] }
+        destinationLocationId: { type: [string, 'null'] }
+        plannedQuantity: { $ref: '#/components/schemas/PositiveDecimal' }
+    AllocateWarehouseWorkLineRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, documentLineId, allocatedQuantity]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        documentLineId: { type: string, minLength: 1, maxLength: 128 }
+        allocatedQuantity: { $ref: '#/components/schemas/PositiveDecimal' }
+    ReleaseWarehouseWorkRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+    WorkTransitionResult:
+      type: object
+      additionalProperties: false
+      required: [workId, status]
+      properties:
+        workId: { type: string, minLength: 1, maxLength: 128 }
+        status: { type: string, enum: [released] }
+    ConfirmWarehouseWorkLineRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, quantity]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        quantity: { $ref: '#/components/schemas/PositiveDecimal' }
+    PositiveDecimal:
+      type: string
+      description: Exact positive decimal; interpretation uses the product quantity scale where applicable
+      pattern: '^(?:0*[1-9][0-9]*(?:\.[0-9]+)?|0*\.[0-9]*[1-9][0-9]*)$'
+    SignedDecimal:
+      type: string
+      description: Exact nonzero signed decimal, never a floating-point JSON number
+      pattern: '^-?(?:0*[1-9][0-9]*(?:\.[0-9]+)?|0*\.[0-9]*[1-9][0-9]*)$'
+    Decimal:
+      type: string
+      description: Exact signed decimal, including zero
+      pattern: '^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$'
+    NonnegativeDecimal:
+      type: string
+      description: Exact nonnegative decimal, including explicit zero for an observed empty count
+      pattern: '^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$'
+    Party:
+      type: object
+      additionalProperties: false
+      required:
+        - partyId
+        - code
+        - name
+        - roles
+        - active
+      properties:
+        partyId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        roles:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [own_organization, stock_owner, supplier, customer]
+        active:
+          type: boolean
+    PartyPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Party'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreatePartyRequest:
+      type: object
+      additionalProperties: false
+      required: [code, name, roles, active]
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        roles:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [own_organization, stock_owner, supplier, customer]
+        active:
+          type: boolean
+    UpdatePartyRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        roles:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [own_organization, stock_owner, supplier, customer]
+        active:
+          type: boolean
+    Site:
+      type: object
+      additionalProperties: false
+      required:
+        - siteId
+        - partyId
+        - code
+        - name
+        - active
+      properties:
+        siteId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        partyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    SitePage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Site'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreateSiteRequest:
+      type: object
+      additionalProperties: false
+      required: [partyId, code, name, active]
+      properties:
+        partyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    UpdateSiteRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        partyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    ProductFamily:
+      type: object
+      additionalProperties: false
+      required:
+        - productFamilyId
+        - code
+        - name
+        - active
+      properties:
+        productFamilyId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    ProductFamilyPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductFamily'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreateProductFamilyRequest:
+      type: object
+      additionalProperties: false
+      required: [code, name, active]
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    UpdateProductFamilyRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    Product:
+      type: object
+      additionalProperties: false
+      required:
+        - productId
+        - productFamilyId
+        - code
+        - name
+        - packageKind
+        - unitLabel
+        - quantityScale
+        - active
+      properties:
+        productId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        productFamilyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        packageKind:
+          type: string
+        unitLabel:
+          type: string
+        quantityScale:
+          type: integer
+          minimum: 0
+          maximum: 6
+        active:
+          type: boolean
+    ProductPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreateProductRequest:
+      type: object
+      additionalProperties: false
+      required: [productFamilyId, code, name, packageKind, unitLabel, quantityScale, active]
+      properties:
+        productFamilyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        packageKind:
+          type: string
+        unitLabel:
+          type: string
+        quantityScale:
+          type: integer
+          minimum: 0
+          maximum: 6
+        active:
+          type: boolean
+    UpdateProductRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        productFamilyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        packageKind:
+          type: string
+        unitLabel:
+          type: string
+        quantityScale:
+          type: integer
+          minimum: 0
+          maximum: 6
+        active:
+          type: boolean
+    PackageContent:
+      type: object
+      additionalProperties: false
+      required:
+        - parentProductId
+        - childProductId
+        - quantity
+      properties:
+        parentProductId:
+          type: string
+        childProductId:
+          type: string
+        quantity:
+          $ref: '#/components/schemas/PositiveDecimal'
+    PackageContentPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PackageContent'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreatePackageContentRequest:
+      type: object
+      additionalProperties: false
+      required: [parentProductId, childProductId, quantity ]
+      properties:
+        parentProductId:
+          type: string
+        childProductId:
+          type: string
+        quantity:
+          $ref: '#/components/schemas/PositiveDecimal'
+    ProductIdentifier:
+      type: object
+      additionalProperties: false
+      required: [productIdentifierId, productId, scheme, code, scopePartyId]
+      properties:
+        productIdentifierId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        scheme: { type: string, minLength: 1, maxLength: 64 }
+        code: { type: string, minLength: 1, maxLength: 256 }
+        scopePartyId: { type: [string, 'null'], minLength: 1, maxLength: 128 }
+    ProductIdentifierPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductIdentifier'
+        nextCursor: { type: [string, 'null'] }
+        hasMore: { type: boolean }
+    CreateProductIdentifierRequest:
+      type: object
+      additionalProperties: false
+      required: [productId, scheme, code]
+      properties:
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        scheme: { type: string, minLength: 1, maxLength: 64 }
+        code: { type: string, minLength: 1, maxLength: 256 }
+        scopePartyId: { type: [string, 'null'], minLength: 1, maxLength: 128 }
+    UpdateProductIdentifierRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        scheme: { type: string, minLength: 1, maxLength: 64 }
+        code: { type: string, minLength: 1, maxLength: 256 }
+        scopePartyId: { type: [string, 'null'], minLength: 1, maxLength: 128 }
+    Warehouse:
+      type: object
+      additionalProperties: false
+      required:
+        - warehouseId
+        - operatorSiteId
+        - code
+        - name
+        - active
+      properties:
+        warehouseId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        operatorSiteId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    WarehousePage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Warehouse'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreateWarehouseRequest:
+      type: object
+      additionalProperties: false
+      required: [operatorSiteId, code, name, active]
+      properties:
+        operatorSiteId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    UpdateWarehouseRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        operatorSiteId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        active:
+          type: boolean
+    Location:
+      type: object
+      additionalProperties: false
+      required:
+        - locationId
+        - warehouseId
+        - parentLocationId
+        - code
+        - name
+        - kind
+        - active
+      properties:
+        locationId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        warehouseId:
+          type: string
+        parentLocationId:
+          type: [string, 'null']
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        kind:
+          type: string
+          enum: [group, stock]
+        active:
+          type: boolean
+    LocationPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Location'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreateLocationRequest:
+      type: object
+      additionalProperties: false
+      required: [warehouseId, parentLocationId, code, name, kind, active]
+      properties:
+        warehouseId:
+          type: string
+        parentLocationId:
+          type: [string, 'null']
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        kind:
+          type: string
+          enum: [group, stock]
+        active:
+          type: boolean
+    UpdateLocationRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        warehouseId:
+          type: string
+        parentLocationId:
+          type: [string, 'null']
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        kind:
+          type: string
+          enum: [group, stock]
+        active:
+          type: boolean
+    Lot:
+      type: object
+      additionalProperties: false
+      required:
+        - lotId
+        - productFamilyId
+        - code
+        - expiresOn
+        - active
+      properties:
+        lotId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        productFamilyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        expiresOn:
+          type: [string, 'null']
+          format: date
+        active:
+          type: boolean
+    LotPage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lot'
+        nextCursor:
+          type: [string, 'null']
+        hasMore:
+          type: boolean
+    CreateLotRequest:
+      type: object
+      additionalProperties: false
+      required: [productFamilyId, code, expiresOn, active]
+      properties:
+        productFamilyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        expiresOn:
+          type: [string, 'null']
+          format: date
+        active:
+          type: boolean
+    UpdateLotRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        productFamilyId:
+          type: string
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+        expiresOn:
+          type: [string, 'null']
+          format: date
+        active:
+          type: boolean
+    StockPostingLine:
+      type: object
+      additionalProperties: false
+      required: [lineNo, accountKind, ownerPartyId, productId, lotId, locationId, quantityDelta]
+      properties:
+        lineNo: { type: integer, minimum: 1 }
+        accountKind:
+          type: string
+          enum: [location, external, adjustment]
+        ownerPartyId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        lotId: { type: [string, 'null'] }
+        locationId: { type: [string, 'null'] }
+        quantityDelta:
+          $ref: '#/components/schemas/SignedDecimal'
+    CreateStockPostingRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, postingType, lines]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        postingType:
+          type: string
+          enum: [opening, receipt, shipment, transfer, package_conversion, ownership_transfer, adjustment, reversal]
+        reversesPostingId: { type: [string, 'null'] }
+        lines:
+          type: array
+          minItems: 2
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/StockPostingLine'
+    PackageConversionSnapshot:
+      type: object
+      additionalProperties: false
+      required: [parentProductId, childProductId, containedChildAtomsPerParentUnit, parentQuantityScale]
+      properties:
+        parentProductId: { type: string, minLength: 1, maxLength: 128 }
+        childProductId: { type: string, minLength: 1, maxLength: 128 }
+        containedChildAtomsPerParentUnit: { type: integer, minimum: 1 }
+        parentQuantityScale: { type: integer, minimum: 0, maximum: 6 }
+    StockPosting:
+      type: object
+      additionalProperties: false
+      required: [postingId, postingSequence, clientOperationId, postingType, postedAt, packageConversion, lines]
+      properties:
+        postingId: { type: string, minLength: 1, maxLength: 128 }
+        postingSequence: { type: integer, minimum: 1 }
+        clientOperationId: { type: string, format: uuid }
+        postingType:
+          type: string
+          enum: [opening, receipt, shipment, transfer, package_conversion, ownership_transfer, adjustment, reversal]
+        postedAt: { type: string, format: date-time }
+        sourceWorkResultId: { type: [string, 'null'] }
+        sourceCountId: { type: [string, 'null'] }
+        reversesPostingId: { type: [string, 'null'] }
+        packageConversion:
+          anyOf:
+            - $ref: '#/components/schemas/PackageConversionSnapshot'
+            - type: 'null'
+        lines:
+          type: array
+          minItems: 2
+          items:
+            $ref: '#/components/schemas/StockPostingLine'
+    StockBalance:
+      type: object
+      additionalProperties: false
+      required: [ownerPartyId, productId, lotId, locationId, quantity, asOfPostingSequence]
+      properties:
+        ownerPartyId: { type: string }
+        productId: { type: string }
+        lotId: { type: [string, 'null'] }
+        locationId: { type: string }
+        quantity:
+          $ref: '#/components/schemas/Decimal'
+        asOfPostingSequence: { type: integer, minimum: 0 }
+    StockBalancePage:
+      type: object
+      additionalProperties: false
+      required: [items, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/StockBalance'
+        nextCursor: { type: [string, 'null'] }
+        hasMore: { type: boolean }
+    CreateInventoryCountRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, warehouseId, scopeLocationId]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        warehouseId: { type: string, minLength: 1, maxLength: 128 }
+        scopeLocationId: { type: [string, 'null'], minLength: 1, maxLength: 128 }
+    RecordInventoryCountLineRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId, ownerPartyId, productId, lotId, locationId, countedQuantity]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+        ownerPartyId: { type: string, minLength: 1, maxLength: 128 }
+        productId: { type: string, minLength: 1, maxLength: 128 }
+        lotId: { type: [string, 'null'] }
+        locationId: { type: string, minLength: 1, maxLength: 128 }
+        countedQuantity:
+          $ref: '#/components/schemas/NonnegativeDecimal'
+    InventoryCountLine:
+      type: object
+      additionalProperties: false
+      required: [countLineId, ownerPartyId, productId, lotId, locationId, countedQuantity, baselinePostingSequence, baselineQuantity, version]
+      properties:
+        countLineId: { type: string, minLength: 1, maxLength: 128 }
+        ownerPartyId: { type: string }
+        productId: { type: string }
+        lotId: { type: [string, 'null'] }
+        locationId: { type: string }
+        countedQuantity:
+          $ref: '#/components/schemas/NonnegativeDecimal'
+        baselinePostingSequence: { type: integer, minimum: 0 }
+        baselineQuantity:
+          $ref: '#/components/schemas/Decimal'
+        version: { type: integer, minimum: 1 }
+    InventoryCount:
+      type: object
+      additionalProperties: false
+      required: [countId, warehouseId, scopeLocationId, state, openedAt, lines]
+      properties:
+        countId: { type: string, minLength: 1, maxLength: 128 }
+        warehouseId: { type: string }
+        scopeLocationId: { type: [string, 'null'] }
+        state:
+          type: string
+          enum: [open, approved]
+        openedAt: { type: string, format: date-time }
+        approvedAt: { type: [string, 'null'], format: date-time }
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryCountLine'
+    ApproveInventoryCountRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOperationId]
+      properties:
+        clientOperationId: { type: string, format: uuid }
+
     SessionConfiguration:
       type: object
       additionalProperties: false

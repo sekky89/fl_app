@@ -1,0 +1,291 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'package_content.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$PackageContent {
+
+ String get parentProductId; String get childProductId; PositiveDecimal get quantity;
+/// Create a copy of PackageContent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PackageContentCopyWith<PackageContent> get copyWith => _$PackageContentCopyWithImpl<PackageContent>(this as PackageContent, _$identity);
+
+  /// Serializes this PackageContent to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PackageContent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PackageContent&&(identical(other.parentProductId, _this.parentProductId) || other.parentProductId == _this.parentProductId)&&(identical(other.childProductId, _this.childProductId) || other.childProductId == _this.childProductId)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PackageContent;
+  return Object.hash(runtimeType,_this.parentProductId,_this.childProductId,_this.quantity);
+}
+
+@override
+String toString() {
+  final _this = this as PackageContent;
+  return 'PackageContent(parentProductId: ${_this.parentProductId}, childProductId: ${_this.childProductId}, quantity: ${_this.quantity})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PackageContentCopyWith<$Res>  {
+  factory $PackageContentCopyWith(PackageContent value, $Res Function(PackageContent) _then) = _$PackageContentCopyWithImpl;
+@useResult
+$Res call({
+ String parentProductId, String childProductId, PositiveDecimal quantity
+});
+
+
+
+
+}
+/// @nodoc
+class _$PackageContentCopyWithImpl<$Res>
+    implements $PackageContentCopyWith<$Res> {
+  _$PackageContentCopyWithImpl(this._self, this._then);
+
+  final PackageContent _self;
+  final $Res Function(PackageContent) _then;
+
+/// Create a copy of PackageContent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? parentProductId = null,Object? childProductId = null,Object? quantity = null,}) {
+  return _then(PackageContent(
+parentProductId: null == parentProductId ? _self.parentProductId : parentProductId // ignore: cast_nullable_to_non_nullable
+as String,childProductId: null == childProductId ? _self.childProductId : childProductId // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as PositiveDecimal,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PackageContent].
+extension PackageContentPatterns on PackageContent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PackageContent value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PackageContent() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PackageContent value)  $default,){
+final _that = this;
+switch (_that) {
+case _PackageContent():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PackageContent value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PackageContent() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String parentProductId,  String childProductId,  PositiveDecimal quantity)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PackageContent() when $default != null:
+return $default(_that.parentProductId,_that.childProductId,_that.quantity);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String parentProductId,  String childProductId,  PositiveDecimal quantity)  $default,) {final _that = this;
+switch (_that) {
+case _PackageContent():
+return $default(_that.parentProductId,_that.childProductId,_that.quantity);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String parentProductId,  String childProductId,  PositiveDecimal quantity)?  $default,) {final _that = this;
+switch (_that) {
+case _PackageContent() when $default != null:
+return $default(_that.parentProductId,_that.childProductId,_that.quantity);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PackageContent implements PackageContent {
+  const _PackageContent({required this.parentProductId, required this.childProductId, required this.quantity});
+  factory _PackageContent.fromJson(Map<String, dynamic> json) => _$PackageContentFromJson(json);
+
+@override final  String parentProductId;
+@override final  String childProductId;
+@override final  PositiveDecimal quantity;
+
+/// Create a copy of PackageContent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PackageContentCopyWith<_PackageContent> get copyWith => __$PackageContentCopyWithImpl<_PackageContent>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PackageContentToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PackageContent&&(identical(other.parentProductId, parentProductId) || other.parentProductId == parentProductId)&&(identical(other.childProductId, childProductId) || other.childProductId == childProductId)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,parentProductId,childProductId,quantity);
+}
+
+@override
+String toString() {
+    return 'PackageContent(parentProductId: $parentProductId, childProductId: $childProductId, quantity: $quantity)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PackageContentCopyWith<$Res> implements $PackageContentCopyWith<$Res> {
+  factory _$PackageContentCopyWith(_PackageContent value, $Res Function(_PackageContent) _then) = __$PackageContentCopyWithImpl;
+@override @useResult
+$Res call({
+ String parentProductId, String childProductId, PositiveDecimal quantity
+});
+
+
+
+
+}
+/// @nodoc
+class __$PackageContentCopyWithImpl<$Res>
+    implements _$PackageContentCopyWith<$Res> {
+  __$PackageContentCopyWithImpl(this._self, this._then);
+
+  final _PackageContent _self;
+  final $Res Function(_PackageContent) _then;
+
+/// Create a copy of PackageContent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? parentProductId = null,Object? childProductId = null,Object? quantity = null,}) {
+  return _then(_PackageContent(
+parentProductId: null == parentProductId ? _self.parentProductId : parentProductId // ignore: cast_nullable_to_non_nullable
+as String,childProductId: null == childProductId ? _self.childProductId : childProductId // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as PositiveDecimal,
+  ));
+}
+
+
+}
+
+// dart format on

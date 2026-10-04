@@ -80,6 +80,7 @@ abstract class InventoryReviewState with _$InventoryReviewState {
   const factory InventoryReviewState({
     required InventoryPhase phase,
     required List<InventoryCountLine> lines,
+    InventorySubmissionFailureKind? submissionFailureKind,
     NavigationIntent? submissionNavigationIntent,
   }) = _InventoryReviewState;
 }

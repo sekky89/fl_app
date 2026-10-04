@@ -128,6 +128,52 @@ void main() {
     expect(find.bySemanticsIdentifier(InventorySemanticIds.submitSuccess.value), findsOneWidget);
   });
 
+  testWidgets('expired operation shows reconciliation guidance and no retry action', (tester) async {
+    final gateway = _ExpiredOperationGateway();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          splashDelayProvider.overrideWithValue(Duration.zero),
+          inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
+          inventorySubmissionGatewayProvider.overrideWithValue(gateway),
+          inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('login.submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(MenuSemanticIds.option.value));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.listItem.value).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).at(0), '24');
+    await tester.enterText(find.byType(TextFormField).at(1), '8');
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(ValueKey<String>(InventorySemanticIds.reviewSubmit.value)));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('submission result is unknown'), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.reviewSubmit.value), findsNothing);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.submitExpiredExit.value), findsOneWidget);
+    expect(gateway.commands, hasLength(1));
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryReview.value), findsOneWidget);
+    expect(find.bySemanticsIdentifier(InventorySemanticIds.reviewSubmit.value), findsNothing);
+    expect(gateway.commands, hasLength(1));
+
+    await tester.tap(find.bySemanticsIdentifier(InventorySemanticIds.submitExpiredExit.value));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier(MenuSemanticIds.option.value), findsWidgets);
+  });
+
   testWidgets('server field validation scrolls to and focuses its offscreen target item', (tester) async {
     final dataset = FixtureInventoryDataset.medium(seed: 31);
     final sourceProducts = dataset.productsByShelf[dataset.targetShelfId]!;
@@ -222,4 +268,14 @@ final class _ServerValidationGateway implements InventorySubmissionGateway {
       InventorySubmissionFieldError(targetItemId: targetItemId, fieldId: 'quantity', code: 'quantity.out_of_range'),
     ],
   );
+}
+
+final class _ExpiredOperationGateway implements InventorySubmissionGateway {
+  final commands = <InventorySubmissionCommand>[];
+
+  @override
+  Future<InventorySubmissionOutcome> submit(InventorySubmissionCommand command) async {
+    commands.add(command);
+    throw const InventorySubmissionException(InventorySubmissionFailureKind.expiredOperation);
+  }
 }

@@ -178,6 +178,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inventorySubmitFailure => '棚卸結果を送信できませんでした。';
 
   @override
+  String get inventorySubmitExpired => '送信結果を確認できません。以前の送信が反映された可能性があります。棚卸データを更新して結果を確認してください。';
+
+  @override
+  String get inventorySubmitExpiredExit => 'メニューに戻る';
+
+  @override
   String get inventoryFinish => '棚卸を終了';
 
   @override

@@ -326,6 +326,11 @@ final class ApiInventorySubmissionService implements InventoryRemoteSubmissionSe
         failureKind: InventorySubmissionFailureKind.conflict,
         code: code,
       ),
+      410 => InventoryRemoteSubmissionException(
+        disposition: InventorySubmissionDisposition.permanentFailure,
+        failureKind: InventorySubmissionFailureKind.expiredOperation,
+        code: code,
+      ),
       408 => InventoryRemoteSubmissionException(
         disposition: InventorySubmissionDisposition.transientFailure,
         failureKind: InventorySubmissionFailureKind.timeout,

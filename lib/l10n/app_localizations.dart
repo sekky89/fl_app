@@ -410,6 +410,18 @@ abstract class AppLocalizations {
   /// **'棚卸結果を送信できませんでした。'**
   String get inventorySubmitFailure;
 
+  /// No description provided for @inventorySubmitExpired.
+  ///
+  /// In ja, this message translates to:
+  /// **'送信結果を確認できません。以前の送信が反映された可能性があります。棚卸データを更新して結果を確認してください。'**
+  String get inventorySubmitExpired;
+
+  /// No description provided for @inventorySubmitExpiredExit.
+  ///
+  /// In ja, this message translates to:
+  /// **'メニューに戻る'**
+  String get inventorySubmitExpiredExit;
+
   /// No description provided for @inventoryFinish.
   ///
   /// In ja, this message translates to:
