@@ -1,7 +1,8 @@
 [tools]
+android-sdk = "23.0"
 flutter = { version = "3.47.6", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } } }
 fnox = "1.36.0"
-java = "27"
+java = "temurin-17.0.20+101"
 go = "1.27.1"
 jujutsu = "0.45.1"
 lefthook = "2.1.16"
@@ -70,7 +71,7 @@ run = "flutter pub get"
 [tasks.analyze]
 description = "Analyze every package in the Dart workspace"
 dir = "{{config_root}}"
-depends = ["architecture:lints:prepare"]
+depends = ["architecture:lints:prepare", "generate:dart:fixture"]
 run = "dart analyze --fatal-infos"
 
 [tasks."change:impact"]
@@ -87,6 +88,11 @@ run = "flutter gen-l10n"
 [tasks."generate:dart"]
 description = "Generate application and Widgetbook annotation-driven Dart sources"
 run = "dart run tools/dart/check_dart_generation.dart . packages/design_system apps/widgetbook"
+
+[tasks."generate:dart:fixture"]
+description = "Generate the ignored app configuration from non-secret fixture values for host checks"
+dir = "{{config_root}}"
+run = "dart run tools/dart/check_dart_generation.dart --fresh ."
 
 [tasks."generate:widgetbook:watch"]
 description = "Watch and regenerate app Screen Widgetbook navigation sources"
@@ -150,7 +156,7 @@ run = "dart pub global run cider:cider bump"
 [tasks."test:business-app"]
 description = "Run business application tests"
 dir = "{{config_root}}"
-depends = ["install:very-good"]
+depends = ["install:very-good", "generate:dart:fixture"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 raw_args = true
 run = "dart pub global run very_good_cli:very_good test"
@@ -204,7 +210,7 @@ run = [
 [tasks."coverage:business-app"]
 description = "Measure business-app coverage with generated sources excluded from CLI metrics"
 dir = "{{config_root}}"
-depends = ["install:very-good"]
+depends = ["install:very-good", "generate:dart:fixture"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 run = "dart pub global run very_good_cli:very_good test --coverage --report-on=lib --collect-coverage-from=all --show-uncovered --exclude-coverage '{**/generated/**,**/*.g.dart,**/*.freezed.dart,**/*.gen.dart,**/*.drift.dart,**/*.mocks.dart,**/*.gr.dart,**/l10n/app_localizations*.dart}' -- --coverage-package='^fl_app$'"
 

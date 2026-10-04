@@ -1,4 +1,5 @@
 import 'package:fl_app/app/config/app_config.dart';
+import 'package:fl_app/app/config/envied_app_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -25,9 +26,9 @@ final class PlatformAppConfigLoader implements AppConfigLoader {
     }
     return AppConfig.fromBuildValues(
       flavor: appFlavor,
-      apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
-      auth0Domain: const String.fromEnvironment('AUTH0_DOMAIN'),
-      auth0ClientId: const String.fromEnvironment('AUTH0_CLIENT_ID'),
+      apiBaseUrl: EnviedAppConfig.apiBaseUrl,
+      auth0Domain: EnviedAppConfig.auth0Domain,
+      auth0ClientId: EnviedAppConfig.auth0ClientId,
     );
   }
 }

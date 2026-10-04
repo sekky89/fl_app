@@ -8,16 +8,25 @@ type = "plain"
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local", default = "dev-jmspgehlzf4atvpg.us.auth0.com" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local", default = "development-client" }
 API_BASE_URL = { description = "API base URL", provider = "local", default = "http://localhost:18082" }
+ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "jp.example.fieldflow.dev" }
+IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "jp.example.fieldflow.dev" }
+APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "FieldFlow Dev" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
 
 [profiles.stg.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
+ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "jp.example.fieldflow.stg" }
+IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "jp.example.fieldflow.stg" }
+APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "FieldFlow Staging" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
 
 [profiles.prod.secrets]
 AUTH0_DOMAIN = { description = "AUTH0 Domain", provider = "local" }
 AUTH0_CLIENT_ID = { description = "Auth0 client ID", provider = "local" }
 API_BASE_URL = { description = "API base URL", provider = "local" }
+ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "jp.example.fieldflow" }
+IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "jp.example.fieldflow" }
+APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "FieldFlow" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }

@@ -50,11 +50,11 @@
 - 環境依存値とシークレットは `mise` と `fnox` を組み合わせて管理し、`dev`、`stg`、`prod` に対応する profile／設定を明示する。
 - シークレットの実体、平文の `.env`、署名鍵、Store API key、サービスアカウント鍵をリポジトリへコミットしない。
 - ローカル開発と GitHub Actions の双方で、同じ名前と解決規則を用いて必要な値を実行時またはビルド時に注入する。
-- ネイティブアプリの flavor 名は Flutter の `appFlavor` で取得する。アプリが必要とする環境依存値は、`mise` task が選択した `fnox` profile の環境変数からビルド入口で読み取り、Flutter のコンパイル定義へ渡す。設定取得だけの MethodChannel や中間 `.env` ファイルを設けない。
+- ネイティブアプリの flavor 名は Flutter の `appFlavor` で取得し、Android product flavor／iOS Scheme はネイティブのビルド構成とアイコンの選択に使う。アプリ識別子、表示名、API／認証設定は、`mise` task が選択した `fnox` profile の環境変数で管理する。ビルド入口は profile と必須値を検証し、Dart 側の設定値を `envied` でコード生成して難読化する。生成値の再利用による profile 混在を防ぎ、生成ソースをリポジトリへコミットしない。設定取得だけの MethodChannel や中間 `.env` ファイルを設けない。
 - 値の必須チェックをビルド開始前に行い、不足、空文字、対象環境との不一致がある場合はfail-fastする。
 - debug実行ではAPI通信やSDK挙動の確認を優先し、Talkerのconsole／in-memory historyへ認証header、token、request／response payload等のシークレットが出ることを許容する。debug logは機密な開発データとして扱い、共有、export、問い合わせ添付、外部サービスへの送信を行わない。
 - CIのdebug testはstub／fixtureと非機密のtest dataを使用し、実際のtokenや機密payloadをTalkerへ流すcredential付きシナリオを通常のCIで実行しない。CI出力、test成果物、profile／release log、Crashlytics等の外部telemetry、ビルド成果物へシークレットを出力しない。必要な一時ファイルはジョブ終了時に破棄する。
-- モバイルアプリへ埋め込まれた値は利用者が解析できるため、クライアントシークレットとして扱わない。秘匿が必要な資格情報や認可判断はバックエンド側へ保持する。
+- `envied` の難読化は配布物からの単純な文字列抽出を妨げるが、復元用の情報もアプリに含まれる。モバイルアプリへ埋め込まれた値は利用者が解析できるため、クライアントシークレットとして扱わない。秘匿が必要な資格情報や認可判断はバックエンド側へ保持する。
 - シークレットの保管先、アクセス権、ローテーション、失効手順、緊急時対応の詳細は別途定義する。
 
 ## 多言語化／日時／数値

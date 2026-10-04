@@ -59,6 +59,10 @@ Future<void> main(List<String> arguments) async {
       ? const <String>[]
       : contract.nativeBuildEnvironment;
   final resolvedEnvironment = {for (final name in requiredNames) name: _requiredEnvironment(name)};
+  if (platform != 'web') {
+    final errors = contract.validateResolvedEnvironment(flavor, resolvedEnvironment, repositoryRoot);
+    if (errors.isNotEmpty) _fail('Native build configuration is invalid:\n${errors.join('\n')}');
+  }
 
   if (isWebDebug) {
     final port = resolvedEnvironment['WEB_PORT']!;
@@ -73,15 +77,18 @@ Future<void> main(List<String> arguments) async {
       ? await _resolveDeviceId(platform)
       : null;
 
+  if (platform == 'web') {
+    await generateWebAppConfig();
+  } else {
+    await generateNativeAppConfig();
+  }
+
   final flutterArguments = buildFlutterArguments(
     operation: operation,
     platform: platform,
     nativeFlavor: flavor.name,
     webPort: resolvedEnvironment['WEB_PORT'],
     deviceId: deviceId,
-    dartDefines: platform == 'web'
-        ? const []
-        : resolvedEnvironment.entries.map((entry) => '${entry.key}=${entry.value}').toList(),
     forwarded: forwarded,
   );
   if (isWebDebug) {
@@ -99,36 +106,37 @@ List<String> buildFlutterArguments({
   required String? webPort,
   required List<String> forwarded,
   String? deviceId,
-  List<String> dartDefines = const [],
 }) => switch ((operation, platform)) {
   ('debug', 'web') => ['run', '-d', 'web-server', '--web-port', webPort!, ...forwarded],
   ('debug', _) => [
     'run',
     '--flavor',
     nativeFlavor,
-    for (final define in dartDefines) '--dart-define=$define',
     if (deviceId != null) ...['-d', deviceId],
     ...forwarded,
   ],
-  ('build', 'ios') => [
-    'build',
-    'ios',
-    '--flavor',
-    nativeFlavor,
-    for (final define in dartDefines) '--dart-define=$define',
-    ...forwarded,
-  ],
-  ('build', 'android') => [
-    'build',
-    'appbundle',
-    '--flavor',
-    nativeFlavor,
-    for (final define in dartDefines) '--dart-define=$define',
-    ...forwarded,
-  ],
+  ('build', 'ios') => ['build', 'ios', '--flavor', nativeFlavor, ...forwarded],
+  ('build', 'android') => ['build', 'appbundle', '--flavor', nativeFlavor, ...forwarded],
   ('build', 'web') => ['build', 'web', ...forwarded],
   _ => throw StateError('unreachable'),
 };
+
+/// The envied builder reads the generator process environment, which build_runner
+/// does not track as an input. Clear its cache so a profile switch cannot reuse
+/// the previous profile's generated values.
+Future<void> generateNativeAppConfig() async {
+  for (final action in ['clean', 'build']) {
+    final child = await Process.start('dart', ['run', 'build_runner', action], mode: ProcessStartMode.inheritStdio);
+    final result = await child.exitCode;
+    if (result != 0) _fail('Dart code generation $action failed ($result)');
+  }
+}
+
+Future<void> generateWebAppConfig() async {
+  final child = await Process.start('mise', ['run', 'generate:dart:fixture'], mode: ProcessStartMode.inheritStdio);
+  final result = await child.exitCode;
+  if (result != 0) _fail('Web fixture code generation failed ($result)');
+}
 
 List<String> normalizeForwardedArguments(Iterable<String> arguments) {
   final result = arguments.toList();

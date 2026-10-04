@@ -5,9 +5,6 @@ final class FlavorDefinition {
   const FlavorDefinition({
     required this.name,
     required this.fnoxProfile,
-    required this.androidApplicationId,
-    required this.iosBundleIdentifier,
-    required this.displayName,
     required this.androidIcon,
     required this.iosIcon,
     required this.auth0Scheme,
@@ -16,9 +13,6 @@ final class FlavorDefinition {
   factory FlavorDefinition.fromJson(String name, Map<String, Object?> json) => FlavorDefinition(
     name: name,
     fnoxProfile: _requiredString(json, 'fnoxProfile'),
-    androidApplicationId: _requiredString(json, 'androidApplicationId'),
-    iosBundleIdentifier: _requiredString(json, 'iosBundleIdentifier'),
-    displayName: _requiredString(json, 'displayName'),
     androidIcon: _requiredString(json, 'androidIcon'),
     iosIcon: _requiredString(json, 'iosIcon'),
     auth0Scheme: _requiredString(json, 'auth0Scheme'),
@@ -26,9 +20,6 @@ final class FlavorDefinition {
 
   final String name;
   final String fnoxProfile;
-  final String androidApplicationId;
-  final String iosBundleIdentifier;
-  final String displayName;
   final String androidIcon;
   final String iosIcon;
   final String auth0Scheme;
@@ -73,6 +64,46 @@ final class FlavorContract {
     return matches.single;
   }
 
+  List<String> validateResolvedEnvironment(
+    FlavorDefinition flavor,
+    Map<String, String> environment,
+    Directory repositoryRoot,
+  ) {
+    final errors = <String>[];
+    for (final name in nativeBuildEnvironment) {
+      if (environment[name]?.trim().isNotEmpty != true) {
+        errors.add('fnox profile ${flavor.fnoxProfile} must provide non-empty $name');
+      }
+    }
+    final androidId = environment['ANDROID_APPLICATION_ID'];
+    final iosId = environment['IOS_BUNDLE_IDENTIFIER'];
+    final displayName = environment['APP_DISPLAY_NAME_ENV'];
+    final androidPattern = RegExp(r'^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$');
+    final iosPattern = RegExp(r'^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$');
+    if (androidId != null && androidId.isNotEmpty && !androidPattern.hasMatch(androidId)) {
+      errors.add('ANDROID_APPLICATION_ID is not a valid Android application ID');
+    }
+    if (iosId != null && iosId.isNotEmpty && !iosPattern.hasMatch(iosId)) {
+      errors.add('IOS_BUNDLE_IDENTIFIER is not a valid iOS bundle identifier');
+    }
+    if (displayName != null &&
+        displayName.isNotEmpty &&
+        (displayName.trim() != displayName || RegExp(r'[\x00-\x1F\x7F]').hasMatch(displayName))) {
+      errors.add('APP_DISPLAY_NAME_ENV must not contain surrounding whitespace or control characters');
+    }
+    final fnox = File.fromUri(repositoryRoot.uri.resolve('fnox.toml')).readAsStringSync();
+    for (final name in ['ANDROID_APPLICATION_ID', 'IOS_BUNDLE_IDENTIFIER']) {
+      final resolved = environment[name];
+      if (resolved == null || resolved.isEmpty) continue;
+      for (final other in flavors.values.where((candidate) => candidate.fnoxProfile != flavor.fnoxProfile)) {
+        if (resolved == _profileDefaultValue(fnox, other.fnoxProfile, name)) {
+          errors.add('$name for ${flavor.fnoxProfile} matches the reserved identity of ${other.fnoxProfile}');
+        }
+      }
+    }
+    return errors;
+  }
+
   List<String> validateRepository(Directory repositoryRoot) {
     final errors = <String>[];
     final profiles = flavors.values.map((flavor) => flavor.fnoxProfile).toList();
@@ -80,6 +111,7 @@ final class FlavorContract {
 
     final fnox = _read(repositoryRoot, 'fnox.toml', errors);
     final android = _read(repositoryRoot, 'android/app/build.gradle.kts', errors);
+    final androidManifest = _read(repositoryRoot, 'android/app/src/main/AndroidManifest.xml', errors);
     final xcode = _read(repositoryRoot, 'ios/Runner.xcodeproj/project.pbxproj', errors);
     final iosEntitlements = _read(repositoryRoot, 'ios/Runner/Runner.entitlements', errors);
     final iosDebugConfig = _read(repositoryRoot, 'ios/Flutter/Debug.xcconfig', errors);
@@ -90,6 +122,24 @@ final class FlavorContract {
     final androidResources = Directory.fromUri(repositoryRoot.uri.resolve('android/app/src/main/res/drawable/'));
     final iosAssets = Directory.fromUri(repositoryRoot.uri.resolve('ios/Runner/Assets.xcassets/'));
     _expect(iosEntitlements, r'webcredentials:$(AUTH0_DOMAIN)', 'iOS Auth0 associated domain', errors);
+    for (final name in ['ANDROID_APPLICATION_ID', 'IOS_BUNDLE_IDENTIFIER', 'APP_DISPLAY_NAME_ENV']) {
+      if (!nativeBuildEnvironment.contains(name)) errors.add('nativeBuild must require $name');
+    }
+    _expect(android, 'applicationId = androidApplicationId', 'Android application ID environment binding', errors);
+    _expect(
+      android,
+      'manifestPlaceholders["appDisplayName"] = appDisplayName',
+      'Android display name environment binding',
+      errors,
+    );
+    _expect(androidManifest, r'android:label="${appDisplayName}"', 'Android manifest display name binding', errors);
+    _expect(
+      android,
+      'requiredEnvironment("ANDROID_APPLICATION_ID")',
+      'Android application ID environment source',
+      errors,
+    );
+    _expect(android, 'requiredEnvironment("APP_DISPLAY_NAME_ENV")', 'Android display name environment source', errors);
 
     for (final flavor in flavors.values) {
       _expect(fnox, '[profiles.${flavor.fnoxProfile}.secrets]', 'fnox profile ${flavor.fnoxProfile}', errors);
@@ -98,6 +148,19 @@ final class FlavorContract {
       }
       _validateAndroid(flavor, android, androidResources, errors);
       _validateIos(flavor, iosDeploymentTarget, xcode, schemesDirectory, iosAssets, errors);
+    }
+    for (final name in ['ANDROID_APPLICATION_ID', 'IOS_BUNDLE_IDENTIFIER']) {
+      final seen = <String, String>{};
+      for (final flavor in flavors.values) {
+        final value = _profileDefaultValue(fnox, flavor.fnoxProfile, name);
+        if (value == null) continue;
+        final previous = seen[value];
+        if (previous != null) {
+          errors.add('$name defaults must differ between fnox profiles $previous and ${flavor.fnoxProfile}');
+        } else {
+          seen[value] = flavor.fnoxProfile;
+        }
+      }
     }
     for (final config in {'Debug.xcconfig': iosDebugConfig, 'Release.xcconfig': iosReleaseConfig}.entries) {
       _expect(
@@ -142,25 +205,14 @@ Directory findRepositoryRoot(Directory start) {
 }
 
 void _validateAndroid(FlavorDefinition flavor, String source, Directory resources, List<String> errors) {
-  final suffix = _applicationIdSuffix(flavor.androidApplicationId);
   final block = _namedBlock(source, 'create("${flavor.name}")');
   if (block == null) {
     errors.add('Android product flavor is missing: ${flavor.name}');
     return;
   }
-  if (suffix == null) {
-    if (block.contains('applicationIdSuffix')) {
-      errors.add('Android prod applicationId must not have an applicationIdSuffix');
-    }
-  } else {
-    _expect(block, 'applicationIdSuffix = "$suffix"', 'Android application ID ${flavor.androidApplicationId}', errors);
+  if (block.contains('applicationId') || block.contains('app_name')) {
+    errors.add('Android ${flavor.name} must use the shared fnox identity bindings');
   }
-  _expect(
-    block,
-    'resValue("string", "app_name", "${flavor.displayName}")',
-    'Android display name ${flavor.name}',
-    errors,
-  );
   _expect(
     block,
     'manifestPlaceholders["appIcon"] = "@drawable/${flavor.androidIcon}"',
@@ -188,10 +240,10 @@ void _validateIos(
       errors,
     );
     final expected =
-        'APP_DISPLAY_NAME = ${_pbxValue(flavor.displayName)}; '
+        r'APP_DISPLAY_NAME = "$(APP_DISPLAY_NAME_ENV)"; '
         'ASSETCATALOG_COMPILER_APPICON_NAME = "${flavor.iosIcon}"; '
         'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements; INFOPLIST_FILE = Runner/Info.plist; '
-        'PRODUCT_BUNDLE_IDENTIFIER = ${flavor.iosBundleIdentifier};';
+        r'PRODUCT_BUNDLE_IDENTIFIER = "$(IOS_BUNDLE_IDENTIFIER)";';
     _expect(source, expected, 'iOS $mode-${flavor.name} settings', errors);
     _expect(source, 'name = "$mode-${flavor.name}";', 'iOS build configuration $mode-${flavor.name}', errors);
   }
@@ -213,17 +265,6 @@ void _validateIos(
     errors.add('${icon.path}: configured iOS icon set does not exist');
   }
 }
-
-String? _applicationIdSuffix(String applicationId) {
-  const base = 'jp.example.fieldflow';
-  if (applicationId == base) return null;
-  if (!applicationId.startsWith('$base.')) {
-    throw FormatException('Android application ID must derive from $base: $applicationId');
-  }
-  return applicationId.substring(base.length);
-}
-
-String _pbxValue(String value) => value.contains(' ') ? '"$value"' : value;
 
 String? _namedBlock(String source, String marker) {
   final start = source.indexOf(marker);
@@ -252,6 +293,14 @@ String? _tomlProfileBlock(String source, String profile) {
   if (start < 0) return null;
   final next = source.indexOf('\n[', start + marker.length);
   return source.substring(start + marker.length, next < 0 ? source.length : next);
+}
+
+String? _profileDefaultValue(String source, String profile, String name) {
+  final block = _tomlProfileBlock(source, profile);
+  if (block == null) return null;
+  final line = RegExp('^${RegExp.escape(name)}\\s*=\\s*\\{[^\\n]*', multiLine: true).firstMatch(block)?.group(0);
+  if (line == null) return null;
+  return RegExp(r'\bdefault\s*=\s*"([^"]*)"').firstMatch(line)?.group(1);
 }
 
 String _read(Directory root, String relative, List<String> errors) {

@@ -13,7 +13,11 @@ void main() {
 
     expect(contract.validateRepository(root), isEmpty);
     expect(contract.iosDeploymentTarget, '15.0');
-    expect(contract.requireFlavor('stg').iosBundleIdentifier, 'jp.example.fieldflow.stg');
+    expect(contract.requireFlavor('stg').fnoxProfile, 'stg');
+    expect(
+      contract.nativeBuildEnvironment,
+      containsAll(['ANDROID_APPLICATION_ID', 'IOS_BUNDLE_IDENTIFIER', 'APP_DISPLAY_NAME_ENV']),
+    );
   });
 
   test('rejects an unknown profile', () {
@@ -29,31 +33,59 @@ void main() {
     expect(contract.validateRepository(root), isEmpty);
   });
 
-  test('detects a native mapping that differs from the canonical contract', () {
+  test('requires fnox-managed native identity values in the flavor contract', () {
     final root = findRepositoryRoot(Directory.current);
     final original = jsonDecode(File.fromUri(root.uri.resolve('config/flavors.json')).readAsStringSync());
     final temporaryDirectory = Directory.systemTemp.createTempSync('flavor-contract-test-');
     addTearDown(() => temporaryDirectory.deleteSync(recursive: true));
     final json = original as Map<String, Object?>;
-    final flavors = json['flavors']! as Map<String, Object?>;
-    final dev = flavors['dev']! as Map<String, Object?>;
-    dev['displayName'] = 'Unexpected Name';
+    final requiredEnvironment = json['requiredEnvironment']! as Map<String, Object?>;
+    (requiredEnvironment['nativeBuild']! as List<Object?>).remove('APP_DISPLAY_NAME_ENV');
     final file = File.fromUri(temporaryDirectory.uri.resolve('flavors.json'))..writeAsStringSync(jsonEncode(json));
     final contract = FlavorContract.load(file);
 
     final errors = contract.validateRepository(root);
 
-    expect(errors, contains('Android display name dev does not match config/flavors.json'));
-    expect(errors, contains('iOS Debug-dev settings does not match config/flavors.json'));
+    expect(errors, contains('nativeBuild must require APP_DISPLAY_NAME_ENV'));
+  });
+
+  test('rejects malformed native identity values before a build', () {
+    final root = findRepositoryRoot(Directory.current);
+    final contract = FlavorContract.load(File.fromUri(root.uri.resolve('config/flavors.json')));
+    final errors = contract.validateResolvedEnvironment(contract.requireFlavor('dev'), {
+      'API_BASE_URL': 'https://api.example.invalid',
+      'AUTH0_DOMAIN': 'auth.example.invalid',
+      'AUTH0_CLIENT_ID': 'client',
+      'ANDROID_APPLICATION_ID': 'invalid id',
+      'IOS_BUNDLE_IDENTIFIER': 'invalid id',
+      'APP_DISPLAY_NAME_ENV': ' Bad name ',
+    }, root);
+
+    expect(errors, contains('ANDROID_APPLICATION_ID is not a valid Android application ID'));
+    expect(errors, contains('IOS_BUNDLE_IDENTIFIER is not a valid iOS bundle identifier'));
+    expect(errors, contains('APP_DISPLAY_NAME_ENV must not contain surrounding whitespace or control characters'));
+  });
+
+  test('rejects another profile’s reserved app identities before a build', () {
+    final root = findRepositoryRoot(Directory.current);
+    final contract = FlavorContract.load(File.fromUri(root.uri.resolve('config/flavors.json')));
+    final errors = contract.validateResolvedEnvironment(contract.requireFlavor('stg'), {
+      'API_BASE_URL': 'https://api.example.invalid',
+      'AUTH0_DOMAIN': 'auth.example.invalid',
+      'AUTH0_CLIENT_ID': 'client',
+      'ANDROID_APPLICATION_ID': 'jp.example.fieldflow',
+      'IOS_BUNDLE_IDENTIFIER': 'jp.example.fieldflow',
+      'APP_DISPLAY_NAME_ENV': 'FieldFlow Staging',
+    }, root);
+
+    expect(errors, contains('ANDROID_APPLICATION_ID for stg matches the reserved identity of prod'));
+    expect(errors, contains('IOS_BUNDLE_IDENTIFIER for stg matches the reserved identity of prod'));
   });
 
   test('uses native flavor name when fnox profile has a different name', () {
     const definition = FlavorDefinition(
       name: 'dev',
       fnoxProfile: 'local-development',
-      androidApplicationId: 'jp.example.fieldflow.dev',
-      iosBundleIdentifier: 'jp.example.fieldflow.dev',
-      displayName: 'FieldFlow Dev',
       androidIcon: 'ic_launcher_dev',
       iosIcon: 'AppIcon-dev',
       auth0Scheme: 'https',
@@ -64,24 +96,10 @@ void main() {
       platform: 'android',
       nativeFlavor: definition.name,
       webPort: null,
-      dartDefines: const [
-        'API_BASE_URL=https://api.example.invalid',
-        'AUTH0_DOMAIN=auth.example.invalid',
-        'AUTH0_CLIENT_ID=client',
-      ],
       forwarded: const ['--release'],
     );
 
-    expect(arguments, [
-      'build',
-      'appbundle',
-      '--flavor',
-      'dev',
-      '--dart-define=API_BASE_URL=https://api.example.invalid',
-      '--dart-define=AUTH0_DOMAIN=auth.example.invalid',
-      '--dart-define=AUTH0_CLIENT_ID=client',
-      '--release',
-    ]);
+    expect(arguments, ['build', 'appbundle', '--flavor', 'dev', '--release']);
     expect(arguments, isNot(contains(definition.fnoxProfile)));
   });
 
@@ -106,18 +124,9 @@ void main() {
         nativeFlavor: 'dev',
         webPort: null,
         deviceId: 'simulator-id',
-        dartDefines: const ['API_BASE_URL=https://api.example.invalid'],
         forwarded: const ['--verbose'],
       ),
-      [
-        'run',
-        '--flavor',
-        'dev',
-        '--dart-define=API_BASE_URL=https://api.example.invalid',
-        '-d',
-        'simulator-id',
-        '--verbose',
-      ],
+      ['run', '--flavor', 'dev', '-d', 'simulator-id', '--verbose'],
     );
   });
 

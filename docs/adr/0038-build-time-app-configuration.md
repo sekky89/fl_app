@@ -1,6 +1,7 @@
 # ADR 0038: ビルド時のアプリ設定を Flutter 標準機能で受け渡す
 
-- Status: Accepted
+- Status: Superseded
+- Superseded by: ADR 0052
 - Date: 2026-09-23
 - Supersedes: なし
 

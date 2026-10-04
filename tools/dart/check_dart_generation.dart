@@ -2,9 +2,12 @@ import 'dart:io';
 
 Future<void> main(List<String> arguments) async {
   final checkOnly = arguments.contains('--check');
-  final packagePaths = arguments.where((argument) => argument != '--check').toList(growable: false);
+  final fresh = arguments.contains('--fresh');
+  final packagePaths = arguments
+      .where((argument) => argument != '--check' && argument != '--fresh')
+      .toList(growable: false);
   if (packagePaths.isEmpty) {
-    stderr.writeln('Usage: check_dart_generation.dart [--check] <package-path>...');
+    stderr.writeln('Usage: check_dart_generation.dart [--check] [--fresh] <package-path>...');
     exit(64);
   }
 
@@ -18,10 +21,30 @@ Future<void> main(List<String> arguments) async {
 
   final before = _generatedSources(packages);
   for (final package in packages) {
+    if (fresh && package.path == '.') {
+      final clean = await Process.start(
+        Platform.resolvedExecutable,
+        const ['run', 'build_runner', 'clean'],
+        workingDirectory: package.path,
+        mode: ProcessStartMode.inheritStdio,
+      );
+      final cleanExitCode = await clean.exitCode;
+      if (cleanExitCode != 0) exit(cleanExitCode);
+    }
     final process = await Process.start(
       Platform.resolvedExecutable,
       const ['run', 'build_runner', 'build'],
       workingDirectory: package.path,
+      // The application config is generated separately with the selected
+      // fnox profile before a Flutter run or build. Generic generation checks
+      // use harmless values and never depend on a developer's credentials.
+      environment: package.path == '.'
+          ? const {
+              'API_BASE_URL': 'https://api.example.invalid',
+              'AUTH0_DOMAIN': 'auth.example.invalid',
+              'AUTH0_CLIENT_ID': 'example-client',
+            }
+          : null,
       mode: ProcessStartMode.inheritStdio,
     );
     final exitCode = await process.exitCode;
@@ -65,4 +88,6 @@ Iterable<File> _generatedFiles(List<Directory> packages) sync* {
   }
 }
 
-bool _isGenerated(String path) => path.endsWith('.g.dart') || path.endsWith('.freezed.dart');
+bool _isGenerated(String path) =>
+    !path.replaceAll(r'\', '/').endsWith('/lib/app/config/envied_app_config.g.dart') &&
+    (path.endsWith('.g.dart') || path.endsWith('.freezed.dart'));

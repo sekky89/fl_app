@@ -17,6 +17,8 @@ analyzer:
     - "**/test/.test_optimizer.dart"
     - "**/test/.test_coverage.dart"
     - lib/l10n/app_localizations*.dart
+    - macos/**
+    - linux/**
   errors:
     # Very Good Analysis suppresses this diagnostic by default.
     close_sinks: info

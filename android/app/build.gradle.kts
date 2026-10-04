@@ -9,6 +9,8 @@ fun requiredEnvironment(name: String): String = System.getenv(name)
     ?: throw GradleException("Environment variable $name must be set and non-empty.")
 
 val auth0Domain = requiredEnvironment("AUTH0_DOMAIN")
+val androidApplicationId = requiredEnvironment("ANDROID_APPLICATION_ID")
+val appDisplayName = requiredEnvironment("APP_DISPLAY_NAME_ENV")
 
 android {
     namespace = "jp.example.fieldflow"
@@ -21,7 +23,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "jp.example.fieldflow"
+        applicationId = androidApplicationId
+        manifestPlaceholders["appDisplayName"] = appDisplayName
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -34,19 +37,14 @@ android {
     productFlavors {
         create("dev") {
             dimension = "environment"
-            applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "FieldFlow Dev")
             manifestPlaceholders["appIcon"] = "@drawable/ic_launcher_dev"
         }
         create("stg") {
             dimension = "environment"
-            applicationIdSuffix = ".stg"
-            resValue("string", "app_name", "FieldFlow Staging")
             manifestPlaceholders["appIcon"] = "@drawable/ic_launcher_stg"
         }
         create("prod") {
             dimension = "environment"
-            resValue("string", "app_name", "FieldFlow")
             manifestPlaceholders["appIcon"] = "@drawable/ic_launcher_prod"
         }
     }
