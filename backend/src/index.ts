@@ -1,23 +1,36 @@
-import { authenticate, type WorkerEnv } from "./auth.ts";
+import { Hono } from "hono";
+import { cors } from "hono/cors";
+import { authenticate, type AuthenticatedTenant, type WorkerEnv } from "./auth.ts";
 import { handleApi } from "./api.ts";
+import { expiredKeyUpperBound, IDEMPOTENCY_WINDOW_MS } from "./application/idempotency_window.ts";
+import { cleanupExpiredOperationResults } from "./infrastructure/operation_retention_repository.ts";
 
-function withCors(response: Response): Response {
-  const headers = new Headers(response.headers);
-  headers.set("Access-Control-Allow-Origin", "*");
-  headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  headers.set("Access-Control-Allow-Headers", "Accept-Language, Authorization, Content-Type, Idempotency-Key, X-Request-Id");
-  return new Response(response.body, { status: response.status, headers });
-}
+const app = new Hono<{ Bindings: WorkerEnv; Variables: { tenant: AuthenticatedTenant } }>();
+app.use("*", cors({
+  origin: "*",
+  allowMethods: ["GET", "POST", "PATCH", "OPTIONS"],
+  allowHeaders: ["Accept-Language", "Authorization", "Content-Type", "Idempotency-Key", "X-Request-Id"],
+}));
+app.use("*", async (context, next) => {
+  const tenant = await authenticate(context.req.raw, context.env);
+  if (tenant instanceof Response) return tenant;
+  context.set("tenant", tenant);
+  await next();
+});
+app.all("*", (context) => handleApi(context.req.raw, context.get("tenant")));
+app.onError(() => new Response("Service Unavailable", { status: 503 }));
 
 export default {
-  async fetch(request: Request, env: WorkerEnv): Promise<Response> {
-    if (request.method === "OPTIONS") return withCors(new Response(null, { status: 204 }));
-    const tenant = await authenticate(request, env);
-    if (tenant instanceof Response) return withCors(tenant);
-    try {
-      return withCors(await handleApi(request, tenant));
-    } catch {
-      return withCors(new Response("Service Unavailable", { status: 503 }));
-    }
+  fetch(request: Request, env: WorkerEnv, context: ExecutionContext): Response | Promise<Response> {
+    return app.fetch(request, env, context);
   },
-} satisfies ExportedHandler<WorkerEnv>;
+  async scheduled(_event: ScheduledEvent, env: WorkerEnv): Promise<void> {
+    const now = Date.now();
+    const upperBound = expiredKeyUpperBound(now);
+    const legacyCutoff = now - IDEMPOTENCY_WINDOW_MS;
+    await Promise.all([
+      cleanupExpiredOperationResults(env.TENANT_A_DB, upperBound, legacyCutoff),
+      cleanupExpiredOperationResults(env.TENANT_B_DB, upperBound, legacyCutoff),
+    ]);
+  },
+};

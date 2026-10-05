@@ -7,10 +7,15 @@ import 'package:dio/dio.dart';
 import 'clients/session_client.dart';
 import 'clients/workflows_client.dart';
 import 'clients/operations_client.dart';
+import 'clients/masters_client.dart';
+import 'clients/business_documents_client.dart';
+import 'clients/warehouse_works_client.dart';
+import 'clients/inventory_client.dart';
 
-/// Camel PoC API `v0.1.0`.
+/// Camel API `v0.2.0`.
 ///
-/// Initial API contract for the concept-validation application.
+/// Tenant-scoped API for warehouse master data, inventory posting, counts,.
+/// and the existing concept-validation workflows.
 ///
 /// The application loads up to eight workflow definitions during Session loading.
 /// Every workflow starts with a Step 1 list. Selecting a Step 1 item opens a.
@@ -30,15 +35,27 @@ class ApiClient {
   final Dio _dio;
   final String? _baseUrl;
 
-  static String get version => '0.1.0';
+  static String get version => '0.2.0';
 
   SessionClient? _session;
   WorkflowsClient? _workflows;
   OperationsClient? _operations;
+  MastersClient? _masters;
+  BusinessDocumentsClient? _businessDocuments;
+  WarehouseWorksClient? _warehouseWorks;
+  InventoryClient? _inventory;
 
   SessionClient get session => _session ??= SessionClient(_dio, baseUrl: _baseUrl);
 
   WorkflowsClient get workflows => _workflows ??= WorkflowsClient(_dio, baseUrl: _baseUrl);
 
   OperationsClient get operations => _operations ??= OperationsClient(_dio, baseUrl: _baseUrl);
+
+  MastersClient get masters => _masters ??= MastersClient(_dio, baseUrl: _baseUrl);
+
+  BusinessDocumentsClient get businessDocuments => _businessDocuments ??= BusinessDocumentsClient(_dio, baseUrl: _baseUrl);
+
+  WarehouseWorksClient get warehouseWorks => _warehouseWorks ??= WarehouseWorksClient(_dio, baseUrl: _baseUrl);
+
+  InventoryClient get inventory => _inventory ??= InventoryClient(_dio, baseUrl: _baseUrl);
 }

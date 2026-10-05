@@ -91,6 +91,8 @@
   "inventorySubmitting": "Submitting inventory count",
   "inventorySubmitSuccess": "Inventory count submitted.",
   "inventorySubmitFailure": "The inventory count could not be submitted.",
+  "inventorySubmitExpired": "The submission result is unknown. Your earlier submission may have been applied. Refresh the inventory data and check the result before starting again.",
+  "inventorySubmitExpiredExit": "Return to menu",
   "inventoryFinish": "Finish inventory count",
   "inventoryDiscardTitle": "Discard your changes?",
   "inventoryDiscardMessage": "The quantities entered for this shelf will be discarded.",

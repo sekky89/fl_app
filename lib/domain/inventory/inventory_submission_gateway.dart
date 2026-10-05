@@ -78,6 +78,9 @@ enum InventorySubmissionFailureKind {
   /// The operation conflicts with current server state.
   conflict,
 
+  /// The idempotency window closed before the prior outcome could be resolved.
+  expiredOperation,
+
   /// The operation was cancelled before completion.
   cancelled,
 

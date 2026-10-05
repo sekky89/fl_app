@@ -591,7 +591,7 @@ as bool,
 /// @nodoc
 mixin _$InventoryReviewState {
 
- InventoryPhase get phase; List<InventoryCountLine> get lines; NavigationIntent? get submissionNavigationIntent;
+ InventoryPhase get phase; List<InventoryCountLine> get lines; InventorySubmissionFailureKind? get submissionFailureKind; NavigationIntent? get submissionNavigationIntent;
 /// Create a copy of InventoryReviewState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -603,20 +603,20 @@ $InventoryReviewStateCopyWith<InventoryReviewState> get copyWith => _$InventoryR
 @override
 bool operator ==(Object other) {
   final _this = this as InventoryReviewState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryReviewState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.submissionNavigationIntent, _this.submissionNavigationIntent) || other.submissionNavigationIntent == _this.submissionNavigationIntent));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryReviewState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.submissionFailureKind, _this.submissionFailureKind) || other.submissionFailureKind == _this.submissionFailureKind)&&(identical(other.submissionNavigationIntent, _this.submissionNavigationIntent) || other.submissionNavigationIntent == _this.submissionNavigationIntent));
 }
 
 
 @override
 int get hashCode {
   final _this = this as InventoryReviewState;
-  return Object.hash(runtimeType,_this.phase,const DeepCollectionEquality().hash(_this.lines),_this.submissionNavigationIntent);
+  return Object.hash(runtimeType,_this.phase,const DeepCollectionEquality().hash(_this.lines),_this.submissionFailureKind,_this.submissionNavigationIntent);
 }
 
 @override
 String toString() {
   final _this = this as InventoryReviewState;
-  return 'InventoryReviewState(phase: ${_this.phase}, lines: ${_this.lines}, submissionNavigationIntent: ${_this.submissionNavigationIntent})';
+  return 'InventoryReviewState(phase: ${_this.phase}, lines: ${_this.lines}, submissionFailureKind: ${_this.submissionFailureKind}, submissionNavigationIntent: ${_this.submissionNavigationIntent})';
 }
 
 
@@ -627,7 +627,7 @@ abstract mixin class $InventoryReviewStateCopyWith<$Res>  {
   factory $InventoryReviewStateCopyWith(InventoryReviewState value, $Res Function(InventoryReviewState) _then) = _$InventoryReviewStateCopyWithImpl;
 @useResult
 $Res call({
- InventoryPhase phase, List<InventoryCountLine> lines, NavigationIntent? submissionNavigationIntent
+ InventoryPhase phase, List<InventoryCountLine> lines, InventorySubmissionFailureKind? submissionFailureKind, NavigationIntent? submissionNavigationIntent
 });
 
 
@@ -644,11 +644,12 @@ class _$InventoryReviewStateCopyWithImpl<$Res>
 
 /// Create a copy of InventoryReviewState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? lines = null,Object? submissionNavigationIntent = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? lines = null,Object? submissionFailureKind = freezed,Object? submissionNavigationIntent = freezed,}) {
   return _then(InventoryReviewState(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as InventoryPhase,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
-as List<InventoryCountLine>,submissionNavigationIntent: freezed == submissionNavigationIntent ? _self.submissionNavigationIntent : submissionNavigationIntent // ignore: cast_nullable_to_non_nullable
+as List<InventoryCountLine>,submissionFailureKind: freezed == submissionFailureKind ? _self.submissionFailureKind : submissionFailureKind // ignore: cast_nullable_to_non_nullable
+as InventorySubmissionFailureKind?,submissionNavigationIntent: freezed == submissionNavigationIntent ? _self.submissionNavigationIntent : submissionNavigationIntent // ignore: cast_nullable_to_non_nullable
 as NavigationIntent?,
   ));
 }
@@ -734,10 +735,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InventoryPhase phase,  List<InventoryCountLine> lines,  NavigationIntent? submissionNavigationIntent)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InventoryPhase phase,  List<InventoryCountLine> lines,  InventorySubmissionFailureKind? submissionFailureKind,  NavigationIntent? submissionNavigationIntent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventoryReviewState() when $default != null:
-return $default(_that.phase,_that.lines,_that.submissionNavigationIntent);case _:
+return $default(_that.phase,_that.lines,_that.submissionFailureKind,_that.submissionNavigationIntent);case _:
   return orElse();
 
 }
@@ -755,10 +756,10 @@ return $default(_that.phase,_that.lines,_that.submissionNavigationIntent);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InventoryPhase phase,  List<InventoryCountLine> lines,  NavigationIntent? submissionNavigationIntent)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InventoryPhase phase,  List<InventoryCountLine> lines,  InventorySubmissionFailureKind? submissionFailureKind,  NavigationIntent? submissionNavigationIntent)  $default,) {final _that = this;
 switch (_that) {
 case _InventoryReviewState():
-return $default(_that.phase,_that.lines,_that.submissionNavigationIntent);case _:
+return $default(_that.phase,_that.lines,_that.submissionFailureKind,_that.submissionNavigationIntent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -775,10 +776,10 @@ return $default(_that.phase,_that.lines,_that.submissionNavigationIntent);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InventoryPhase phase,  List<InventoryCountLine> lines,  NavigationIntent? submissionNavigationIntent)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InventoryPhase phase,  List<InventoryCountLine> lines,  InventorySubmissionFailureKind? submissionFailureKind,  NavigationIntent? submissionNavigationIntent)?  $default,) {final _that = this;
 switch (_that) {
 case _InventoryReviewState() when $default != null:
-return $default(_that.phase,_that.lines,_that.submissionNavigationIntent);case _:
+return $default(_that.phase,_that.lines,_that.submissionFailureKind,_that.submissionNavigationIntent);case _:
   return null;
 
 }
@@ -790,7 +791,7 @@ return $default(_that.phase,_that.lines,_that.submissionNavigationIntent);case _
 
 
 class _InventoryReviewState implements InventoryReviewState {
-  const _InventoryReviewState({required this.phase, required  List<InventoryCountLine> lines, this.submissionNavigationIntent}): _lines = lines;
+  const _InventoryReviewState({required this.phase, required  List<InventoryCountLine> lines, this.submissionFailureKind, this.submissionNavigationIntent}): _lines = lines;
   
 
 @override final  InventoryPhase phase;
@@ -801,6 +802,7 @@ class _InventoryReviewState implements InventoryReviewState {
   return EqualUnmodifiableListView(_lines);
 }
 
+@override final  InventorySubmissionFailureKind? submissionFailureKind;
 @override final  NavigationIntent? submissionNavigationIntent;
 
 /// Create a copy of InventoryReviewState
@@ -813,18 +815,18 @@ _$InventoryReviewStateCopyWith<_InventoryReviewState> get copyWith => __$Invento
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryReviewState&&(identical(other.phase, phase) || other.phase == phase)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.submissionNavigationIntent, submissionNavigationIntent) || other.submissionNavigationIntent == submissionNavigationIntent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryReviewState&&(identical(other.phase, phase) || other.phase == phase)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.submissionFailureKind, submissionFailureKind) || other.submissionFailureKind == submissionFailureKind)&&(identical(other.submissionNavigationIntent, submissionNavigationIntent) || other.submissionNavigationIntent == submissionNavigationIntent));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,phase,const DeepCollectionEquality().hash(_lines),submissionNavigationIntent);
+    return Object.hash(runtimeType,phase,const DeepCollectionEquality().hash(_lines),submissionFailureKind,submissionNavigationIntent);
 }
 
 @override
 String toString() {
-    return 'InventoryReviewState(phase: $phase, lines: $lines, submissionNavigationIntent: $submissionNavigationIntent)';
+    return 'InventoryReviewState(phase: $phase, lines: $lines, submissionFailureKind: $submissionFailureKind, submissionNavigationIntent: $submissionNavigationIntent)';
 }
 
 
@@ -835,7 +837,7 @@ abstract mixin class _$InventoryReviewStateCopyWith<$Res> implements $InventoryR
   factory _$InventoryReviewStateCopyWith(_InventoryReviewState value, $Res Function(_InventoryReviewState) _then) = __$InventoryReviewStateCopyWithImpl;
 @override @useResult
 $Res call({
- InventoryPhase phase, List<InventoryCountLine> lines, NavigationIntent? submissionNavigationIntent
+ InventoryPhase phase, List<InventoryCountLine> lines, InventorySubmissionFailureKind? submissionFailureKind, NavigationIntent? submissionNavigationIntent
 });
 
 
@@ -852,11 +854,12 @@ class __$InventoryReviewStateCopyWithImpl<$Res>
 
 /// Create a copy of InventoryReviewState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? lines = null,Object? submissionNavigationIntent = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? lines = null,Object? submissionFailureKind = freezed,Object? submissionNavigationIntent = freezed,}) {
   return _then(_InventoryReviewState(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as InventoryPhase,lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
-as List<InventoryCountLine>,submissionNavigationIntent: freezed == submissionNavigationIntent ? _self.submissionNavigationIntent : submissionNavigationIntent // ignore: cast_nullable_to_non_nullable
+as List<InventoryCountLine>,submissionFailureKind: freezed == submissionFailureKind ? _self.submissionFailureKind : submissionFailureKind // ignore: cast_nullable_to_non_nullable
+as InventorySubmissionFailureKind?,submissionNavigationIntent: freezed == submissionNavigationIntent ? _self.submissionNavigationIntent : submissionNavigationIntent // ignore: cast_nullable_to_non_nullable
 as NavigationIntent?,
   ));
 }

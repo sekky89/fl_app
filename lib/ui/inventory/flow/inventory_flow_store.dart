@@ -121,6 +121,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
       submissionFieldErrors: const [],
       baselineQuantities: const {},
       quantityInputValues: const {},
+      submissionFailureKind: null,
       receipt: null,
     );
     try {
@@ -163,6 +164,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
       submissionFieldErrors: const [],
       baselineQuantities: const {},
       quantityInputValues: const {},
+      submissionFailureKind: null,
       receipt: null,
     );
     try {
@@ -282,6 +284,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
 
   /// Returns from review or submission failure while retaining entered counts.
   void returnToCounting() {
+    if (state.submissionFailureKind == InventorySubmissionFailureKind.expiredOperation) return;
     if (state.phase == InventoryPhase.reviewing || state.phase == InventoryPhase.submitFailure) {
       state = state.copyWith(phase: InventoryPhase.counting, validationIssues: const []);
     }
@@ -289,6 +292,7 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
 
   /// Submits reviewed counts; uncertain retries reuse the pending operation identity.
   Future<void> submit() async {
+    if (state.submissionFailureKind == InventorySubmissionFailureKind.expiredOperation) return;
     if (state.phase == InventoryPhase.submitting) return;
     if (state.phase != InventoryPhase.reviewing && state.phase != InventoryPhase.submitFailure) {
       return;
@@ -325,6 +329,10 @@ final class InventoryFlowStore extends _$InventoryFlowStore {
       if (error.fieldErrors.isNotEmpty) {
         _pendingSubmissionCommand = null;
         _returnToCountingAfterSubmissionValidation(submissionFieldErrors: error.fieldErrors);
+        return;
+      }
+      if (error.kind == InventorySubmissionFailureKind.expiredOperation) {
+        state = state.copyWith(phase: InventoryPhase.submitFailure, submissionFailureKind: error.kind);
         return;
       }
       if (_isDefinitiveSubmissionFailure(error.kind)) {
@@ -401,6 +409,7 @@ bool _isDefinitiveSubmissionFailure(InventorySubmissionFailureKind kind) => swit
   InventorySubmissionFailureKind.unauthorized ||
   InventorySubmissionFailureKind.forbidden ||
   InventorySubmissionFailureKind.conflict ||
+  InventorySubmissionFailureKind.expiredOperation ||
   InventorySubmissionFailureKind.incompatibleContract => true,
   InventorySubmissionFailureKind.cancelled ||
   InventorySubmissionFailureKind.timeout ||

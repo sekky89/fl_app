@@ -359,6 +359,39 @@ void main() {
 
     expect(gateway.commands.map((command) => command.request.operationId), ['operation-1', 'operation-2']);
   });
+
+  test('expired operation blocks retry and editing until the flow reloads', () async {
+    final gateway = _FailOnceInventorySubmissionGateway(InventorySubmissionFailureKind.expiredOperation);
+    var generatedOperationIds = 0;
+    final container = _container(
+      FakeInventoryRepository(delay: Duration.zero),
+      gateway: gateway,
+      operationIdFactory: () => 'operation-${++generatedOperationIds}',
+    );
+    addTearDown(container.dispose);
+    final provider = inventoryFlowStoreProvider;
+    final subscription = container.listen(provider, (_, _) {});
+    addTearDown(subscription.close);
+    final store = container.read(provider.notifier);
+    await store.loadShelves();
+    await store.selectShelf('shelf-a-01');
+    for (final line in container.read(provider).lines) {
+      store.setCountedQuantity(line.product.id, 1);
+    }
+    expect(store.beginReview(), InventoryActionResult.accepted);
+
+    await store.submit();
+    expect(container.read(provider).submissionFailureKind, InventorySubmissionFailureKind.expiredOperation);
+    store.returnToCounting();
+    expect(container.read(provider).phase, InventoryPhase.submitFailure);
+    await store.submit();
+    expect(gateway.commands, hasLength(1));
+    expect(generatedOperationIds, 1);
+
+    await store.loadShelves();
+    expect(container.read(provider).phase, InventoryPhase.choosingShelf);
+    expect(container.read(provider).submissionFailureKind, isNull);
+  });
 }
 
 ProviderContainer _container(

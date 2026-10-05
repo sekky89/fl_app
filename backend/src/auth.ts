@@ -18,6 +18,7 @@ export type AuthenticatedTenant = {
   database: D1Database;
   subject: string;
   organizationId: string;
+  permissions?: readonly string[];
 };
 
 const remoteKeys = new Map<string, JWTVerifyGetKey>();
@@ -77,5 +78,9 @@ export async function authenticate(
       : null;
   if (!database) return new Response("Forbidden", { status: 403 });
 
-  return { database, subject: claims.sub, organizationId: claims.org_id };
+  const claimPermissions = Array.isArray(claims.permissions)
+    ? claims.permissions.filter((value): value is string => typeof value === "string")
+    : [];
+  const claimScopes = typeof claims.scope === "string" ? claims.scope.split(" ") : [];
+  return { database, subject: claims.sub, organizationId: claims.org_id, permissions: [...new Set([...claimPermissions, ...claimScopes])] };
 }

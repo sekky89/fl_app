@@ -61,6 +61,7 @@ InventoryReviewFlowPort inventoryReviewStorePort(Ref ref) {
     InventoryReviewState(
       phase: flow.phase,
       lines: flow.lines,
+      submissionFailureKind: flow.submissionFailureKind,
       submissionNavigationIntent: flow.submissionNavigationIntent,
     ),
     ref.read(inventoryFlowStoreProvider.notifier),

@@ -57,6 +57,19 @@ void main() {
     );
   });
 
+  test('maps an expired idempotency key to a distinct non-retryable failure', () async {
+    final service = _service(_httpError(410, _errorBody('idempotency_key.expired', retryable: false)));
+
+    await expectLater(
+      service.submit(_command()),
+      throwsA(
+        isA<InventoryRemoteSubmissionException>()
+            .having((error) => error.disposition, 'disposition', InventorySubmissionDisposition.permanentFailure)
+            .having((error) => error.failureKind, 'kind', InventorySubmissionFailureKind.expiredOperation),
+      ),
+    );
+  });
+
   test('normalizes field validation without exposing generated models', () async {
     final service = _service(
       _httpError(422, {

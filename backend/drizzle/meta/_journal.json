@@ -15,6 +15,41 @@
       "when": 1791127658880,
       "tag": "0001_curious_omega_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791131218058,
+      "tag": "0002_odd_doctor_doom",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1791131854125,
+      "tag": "0003_goofy_harpoon",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791153980132,
+      "tag": "0004_curly_peter_quill",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1791161121567,
+      "tag": "0005_previous_santa_claus",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1791161803615,
+      "tag": "0006_confused_bedlam",
+      "breakpoints": true
     }
   ]
 }

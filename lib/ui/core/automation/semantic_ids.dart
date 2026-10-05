@@ -179,6 +179,9 @@ abstract final class InventorySemanticIds {
   /// Submission failure feedback.
   static const submitError = ds.SemanticId('inventory.submit.error');
 
+  /// Expired operation exit action.
+  static const submitExpiredExit = ds.SemanticId('inventory.submit.expired.exit');
+
   /// Completed-flow exit action.
   static const submitFinish = ds.SemanticId('inventory.submit.finish');
 }
@@ -273,6 +276,7 @@ abstract final class SemanticIds {
     InventorySemanticIds.submitLoading,
     InventorySemanticIds.submitSuccess,
     InventorySemanticIds.submitError,
+    InventorySemanticIds.submitExpiredExit,
     InventorySemanticIds.submitFinish,
     FeedbackSemanticIds.loading,
     FeedbackSemanticIds.error,

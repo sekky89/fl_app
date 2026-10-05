@@ -1,0 +1,2076 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "b92db99c-e42c-4755-be17-9b0bf95f4aa5",
+  "prevId": "a14f6edc-272c-4311-9a9a-df3c348cd2eb",
+  "tables": {
+    "business_document_lines": {
+      "name": "business_document_lines",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "document_id": {
+          "name": "document_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "line_no": {
+          "name": "line_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner_party_id": {
+          "name": "owner_party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product_id": {
+          "name": "product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity_atoms": {
+          "name": "quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "business_document_lines_number_unique": {
+          "name": "business_document_lines_number_unique",
+          "columns": [
+            "document_id",
+            "line_no"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "business_document_lines_document_id_business_documents_id_fk": {
+          "name": "business_document_lines_document_id_business_documents_id_fk",
+          "tableFrom": "business_document_lines",
+          "tableTo": "business_documents",
+          "columnsFrom": [
+            "document_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "business_document_lines_owner_party_id_parties_id_fk": {
+          "name": "business_document_lines_owner_party_id_parties_id_fk",
+          "tableFrom": "business_document_lines",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "owner_party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "business_document_lines_product_id_products_id_fk": {
+          "name": "business_document_lines_product_id_products_id_fk",
+          "tableFrom": "business_document_lines",
+          "tableTo": "products",
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "business_document_lines_number_check": {
+          "name": "business_document_lines_number_check",
+          "value": "\"business_document_lines\".\"line_no\" > 0"
+        },
+        "business_document_lines_quantity_check": {
+          "name": "business_document_lines_quantity_check",
+          "value": "\"business_document_lines\".\"quantity_atoms\" > 0"
+        }
+      }
+    },
+    "business_documents": {
+      "name": "business_documents",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "issuer_site_id": {
+          "name": "issuer_site_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "counterparty_site_id": {
+          "name": "counterparty_site_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "business_documents_issuer_site_id_party_sites_id_fk": {
+          "name": "business_documents_issuer_site_id_party_sites_id_fk",
+          "tableFrom": "business_documents",
+          "tableTo": "party_sites",
+          "columnsFrom": [
+            "issuer_site_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "business_documents_counterparty_site_id_party_sites_id_fk": {
+          "name": "business_documents_counterparty_site_id_party_sites_id_fk",
+          "tableFrom": "business_documents",
+          "tableTo": "party_sites",
+          "columnsFrom": [
+            "counterparty_site_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "business_documents_type_check": {
+          "name": "business_documents_type_check",
+          "value": "\"business_documents\".\"type\" in ('receipt', 'shipment')"
+        },
+        "business_documents_status_check": {
+          "name": "business_documents_status_check",
+          "value": "\"business_documents\".\"status\" in ('draft', 'issued')"
+        }
+      }
+    },
+    "inventory_count_lines": {
+      "name": "inventory_count_lines",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "count_id": {
+          "name": "count_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner_party_id": {
+          "name": "owner_party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product_id": {
+          "name": "product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lot_id": {
+          "name": "lot_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "location_id": {
+          "name": "location_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "counted_quantity_atoms": {
+          "name": "counted_quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "baseline_posting_sequence": {
+          "name": "baseline_posting_sequence",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "baseline_quantity_atoms": {
+          "name": "baseline_quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "inventory_count_lines_count_idx": {
+          "name": "inventory_count_lines_count_idx",
+          "columns": [
+            "count_id"
+          ],
+          "isUnique": false
+        },
+        "inventory_count_lines_unlotted_stock_key_unique": {
+          "name": "inventory_count_lines_unlotted_stock_key_unique",
+          "columns": [
+            "count_id",
+            "owner_party_id",
+            "product_id",
+            "location_id"
+          ],
+          "isUnique": true,
+          "where": "\"inventory_count_lines\".\"lot_id\" is null"
+        },
+        "inventory_count_lines_lotted_stock_key_unique": {
+          "name": "inventory_count_lines_lotted_stock_key_unique",
+          "columns": [
+            "count_id",
+            "owner_party_id",
+            "product_id",
+            "location_id",
+            "lot_id"
+          ],
+          "isUnique": true,
+          "where": "\"inventory_count_lines\".\"lot_id\" is not null"
+        }
+      },
+      "foreignKeys": {
+        "inventory_count_lines_count_id_inventory_counts_id_fk": {
+          "name": "inventory_count_lines_count_id_inventory_counts_id_fk",
+          "tableFrom": "inventory_count_lines",
+          "tableTo": "inventory_counts",
+          "columnsFrom": [
+            "count_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inventory_count_lines_owner_party_id_parties_id_fk": {
+          "name": "inventory_count_lines_owner_party_id_parties_id_fk",
+          "tableFrom": "inventory_count_lines",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "owner_party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inventory_count_lines_product_id_products_id_fk": {
+          "name": "inventory_count_lines_product_id_products_id_fk",
+          "tableFrom": "inventory_count_lines",
+          "tableTo": "products",
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inventory_count_lines_lot_id_lots_id_fk": {
+          "name": "inventory_count_lines_lot_id_lots_id_fk",
+          "tableFrom": "inventory_count_lines",
+          "tableTo": "lots",
+          "columnsFrom": [
+            "lot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inventory_count_lines_location_id_locations_id_fk": {
+          "name": "inventory_count_lines_location_id_locations_id_fk",
+          "tableFrom": "inventory_count_lines",
+          "tableTo": "locations",
+          "columnsFrom": [
+            "location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "inventory_count_lines_quantity_check": {
+          "name": "inventory_count_lines_quantity_check",
+          "value": "\"inventory_count_lines\".\"counted_quantity_atoms\" is null or \"inventory_count_lines\".\"counted_quantity_atoms\" >= 0"
+        },
+        "inventory_count_lines_version_check": {
+          "name": "inventory_count_lines_version_check",
+          "value": "\"inventory_count_lines\".\"version\" > 0"
+        },
+        "inventory_count_lines_baseline_check": {
+          "name": "inventory_count_lines_baseline_check",
+          "value": "\"inventory_count_lines\".\"baseline_posting_sequence\" >= 0"
+        }
+      }
+    },
+    "inventory_counts": {
+      "name": "inventory_counts",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "warehouse_id": {
+          "name": "warehouse_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "scope_location_id": {
+          "name": "scope_location_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "opened_at": {
+          "name": "opened_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "approved_at": {
+          "name": "approved_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "inventory_counts_warehouse_idx": {
+          "name": "inventory_counts_warehouse_idx",
+          "columns": [
+            "warehouse_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "inventory_counts_warehouse_id_warehouses_id_fk": {
+          "name": "inventory_counts_warehouse_id_warehouses_id_fk",
+          "tableFrom": "inventory_counts",
+          "tableTo": "warehouses",
+          "columnsFrom": [
+            "warehouse_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inventory_counts_scope_location_id_locations_id_fk": {
+          "name": "inventory_counts_scope_location_id_locations_id_fk",
+          "tableFrom": "inventory_counts",
+          "tableTo": "locations",
+          "columnsFrom": [
+            "scope_location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "locations": {
+      "name": "locations",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "warehouse_id": {
+          "name": "warehouse_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "parent_location_id": {
+          "name": "parent_location_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "locations_warehouse_code_unique": {
+          "name": "locations_warehouse_code_unique",
+          "columns": [
+            "warehouse_id",
+            "code"
+          ],
+          "isUnique": true
+        },
+        "locations_parent_idx": {
+          "name": "locations_parent_idx",
+          "columns": [
+            "parent_location_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "locations_warehouse_id_warehouses_id_fk": {
+          "name": "locations_warehouse_id_warehouses_id_fk",
+          "tableFrom": "locations",
+          "tableTo": "warehouses",
+          "columnsFrom": [
+            "warehouse_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "locations_parent_location_id_locations_id_fk": {
+          "name": "locations_parent_location_id_locations_id_fk",
+          "tableFrom": "locations",
+          "tableTo": "locations",
+          "columnsFrom": [
+            "parent_location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "locations_kind_check": {
+          "name": "locations_kind_check",
+          "value": "\"locations\".\"kind\" in ('group', 'stock')"
+        },
+        "locations_active_check": {
+          "name": "locations_active_check",
+          "value": "\"locations\".\"active\" in (0, 1)"
+        },
+        "locations_not_self_parent_check": {
+          "name": "locations_not_self_parent_check",
+          "value": "\"locations\".\"parent_location_id\" is null or \"locations\".\"parent_location_id\" <> \"locations\".\"id\""
+        }
+      }
+    },
+    "lots": {
+      "name": "lots",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product_family_id": {
+          "name": "product_family_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_on": {
+          "name": "expires_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "lots_family_code_unique": {
+          "name": "lots_family_code_unique",
+          "columns": [
+            "product_family_id",
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "lots_product_family_id_product_families_id_fk": {
+          "name": "lots_product_family_id_product_families_id_fk",
+          "tableFrom": "lots",
+          "tableTo": "product_families",
+          "columnsFrom": [
+            "product_family_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "lots_active_check": {
+          "name": "lots_active_check",
+          "value": "\"lots\".\"active\" in (0, 1)"
+        }
+      }
+    },
+    "operation_records": {
+      "name": "operation_records",
+      "columns": {
+        "operation_id": {
+          "name": "operation_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "client_operation_id": {
+          "name": "client_operation_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_fingerprint": {
+          "name": "request_fingerprint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "result_json": {
+          "name": "result_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "operation_records_idempotency_key_unique": {
+          "name": "operation_records_idempotency_key_unique",
+          "columns": [
+            "idempotency_key"
+          ],
+          "isUnique": true
+        },
+        "operation_records_client_operation_id_unique": {
+          "name": "operation_records_client_operation_id_unique",
+          "columns": [
+            "client_operation_id"
+          ],
+          "isUnique": true
+        },
+        "operation_records_created_at_idx": {
+          "name": "operation_records_created_at_idx",
+          "columns": [
+            "created_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "package_contents": {
+      "name": "package_contents",
+      "columns": {
+        "parent_product_id": {
+          "name": "parent_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "child_product_id": {
+          "name": "child_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "contained_quantity_atoms": {
+          "name": "contained_quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "package_contents_parent_product_id_products_id_fk": {
+          "name": "package_contents_parent_product_id_products_id_fk",
+          "tableFrom": "package_contents",
+          "tableTo": "products",
+          "columnsFrom": [
+            "parent_product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "package_contents_child_product_id_products_id_fk": {
+          "name": "package_contents_child_product_id_products_id_fk",
+          "tableFrom": "package_contents",
+          "tableTo": "products",
+          "columnsFrom": [
+            "child_product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "package_contents_parent_product_id_child_product_id_pk": {
+          "columns": [
+            "parent_product_id",
+            "child_product_id"
+          ],
+          "name": "package_contents_parent_product_id_child_product_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "package_contents_positive_check": {
+          "name": "package_contents_positive_check",
+          "value": "\"package_contents\".\"contained_quantity_atoms\" > 0"
+        },
+        "package_contents_not_self_check": {
+          "name": "package_contents_not_self_check",
+          "value": "\"package_contents\".\"parent_product_id\" <> \"package_contents\".\"child_product_id\""
+        }
+      }
+    },
+    "parties": {
+      "name": "parties",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "parties_code_unique": {
+          "name": "parties_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "parties_active_check": {
+          "name": "parties_active_check",
+          "value": "\"parties\".\"active\" in (0, 1)"
+        }
+      }
+    },
+    "party_roles": {
+      "name": "party_roles",
+      "columns": {
+        "party_id": {
+          "name": "party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "party_roles_party_id_parties_id_fk": {
+          "name": "party_roles_party_id_parties_id_fk",
+          "tableFrom": "party_roles",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "party_roles_party_id_role_pk": {
+          "columns": [
+            "party_id",
+            "role"
+          ],
+          "name": "party_roles_party_id_role_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "party_roles_role_check": {
+          "name": "party_roles_role_check",
+          "value": "\"party_roles\".\"role\" in ('own_organization', 'stock_owner', 'supplier', 'customer')"
+        }
+      }
+    },
+    "party_sites": {
+      "name": "party_sites",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "party_id": {
+          "name": "party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "party_sites_party_code_unique": {
+          "name": "party_sites_party_code_unique",
+          "columns": [
+            "party_id",
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "party_sites_party_id_parties_id_fk": {
+          "name": "party_sites_party_id_parties_id_fk",
+          "tableFrom": "party_sites",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "party_sites_active_check": {
+          "name": "party_sites_active_check",
+          "value": "\"party_sites\".\"active\" in (0, 1)"
+        }
+      }
+    },
+    "probe_records": {
+      "name": "probe_records",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "product_families": {
+      "name": "product_families",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "product_families_code_unique": {
+          "name": "product_families_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "product_families_active_check": {
+          "name": "product_families_active_check",
+          "value": "\"product_families\".\"active\" in (0, 1)"
+        }
+      }
+    },
+    "product_identifiers": {
+      "name": "product_identifiers",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product_id": {
+          "name": "product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "scheme": {
+          "name": "scheme",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "scope_party_id": {
+          "name": "scope_party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "product_identifiers_product_idx": {
+          "name": "product_identifiers_product_idx",
+          "columns": [
+            "product_id"
+          ],
+          "isUnique": false
+        },
+        "product_identifiers_global_unique": {
+          "name": "product_identifiers_global_unique",
+          "columns": [
+            "scheme",
+            "code"
+          ],
+          "isUnique": true,
+          "where": "\"product_identifiers\".\"scope_party_id\" is null"
+        },
+        "product_identifiers_scoped_unique": {
+          "name": "product_identifiers_scoped_unique",
+          "columns": [
+            "scheme",
+            "code",
+            "scope_party_id"
+          ],
+          "isUnique": true,
+          "where": "\"product_identifiers\".\"scope_party_id\" is not null"
+        }
+      },
+      "foreignKeys": {
+        "product_identifiers_product_id_products_id_fk": {
+          "name": "product_identifiers_product_id_products_id_fk",
+          "tableFrom": "product_identifiers",
+          "tableTo": "products",
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "product_identifiers_scope_party_id_parties_id_fk": {
+          "name": "product_identifiers_scope_party_id_parties_id_fk",
+          "tableFrom": "product_identifiers",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "scope_party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "products": {
+      "name": "products",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "family_id": {
+          "name": "family_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "package_kind": {
+          "name": "package_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "unit_label": {
+          "name": "unit_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity_scale": {
+          "name": "quantity_scale",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "products_code_unique": {
+          "name": "products_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        },
+        "products_family_idx": {
+          "name": "products_family_idx",
+          "columns": [
+            "family_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "products_family_id_product_families_id_fk": {
+          "name": "products_family_id_product_families_id_fk",
+          "tableFrom": "products",
+          "tableTo": "product_families",
+          "columnsFrom": [
+            "family_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "products_scale_check": {
+          "name": "products_scale_check",
+          "value": "\"products\".\"quantity_scale\" between 0 and 6"
+        },
+        "products_active_check": {
+          "name": "products_active_check",
+          "value": "\"products\".\"active\" in (0, 1)"
+        }
+      }
+    },
+    "stock_posting_lines": {
+      "name": "stock_posting_lines",
+      "columns": {
+        "posting_id": {
+          "name": "posting_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "line_no": {
+          "name": "line_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "account_kind": {
+          "name": "account_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner_party_id": {
+          "name": "owner_party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product_id": {
+          "name": "product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lot_id": {
+          "name": "lot_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "location_id": {
+          "name": "location_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "quantity_atoms": {
+          "name": "quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "stock_posting_lines_stock_key_idx": {
+          "name": "stock_posting_lines_stock_key_idx",
+          "columns": [
+            "account_kind",
+            "owner_party_id",
+            "product_id",
+            "location_id",
+            "lot_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "stock_posting_lines_posting_id_stock_postings_id_fk": {
+          "name": "stock_posting_lines_posting_id_stock_postings_id_fk",
+          "tableFrom": "stock_posting_lines",
+          "tableTo": "stock_postings",
+          "columnsFrom": [
+            "posting_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_posting_lines_owner_party_id_parties_id_fk": {
+          "name": "stock_posting_lines_owner_party_id_parties_id_fk",
+          "tableFrom": "stock_posting_lines",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "owner_party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_posting_lines_product_id_products_id_fk": {
+          "name": "stock_posting_lines_product_id_products_id_fk",
+          "tableFrom": "stock_posting_lines",
+          "tableTo": "products",
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_posting_lines_lot_id_lots_id_fk": {
+          "name": "stock_posting_lines_lot_id_lots_id_fk",
+          "tableFrom": "stock_posting_lines",
+          "tableTo": "lots",
+          "columnsFrom": [
+            "lot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_posting_lines_location_id_locations_id_fk": {
+          "name": "stock_posting_lines_location_id_locations_id_fk",
+          "tableFrom": "stock_posting_lines",
+          "tableTo": "locations",
+          "columnsFrom": [
+            "location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "stock_posting_lines_posting_id_line_no_pk": {
+          "columns": [
+            "posting_id",
+            "line_no"
+          ],
+          "name": "stock_posting_lines_posting_id_line_no_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "stock_posting_lines_account_check": {
+          "name": "stock_posting_lines_account_check",
+          "value": "(\"stock_posting_lines\".\"account_kind\" = 'location' and \"stock_posting_lines\".\"location_id\" is not null) or (\"stock_posting_lines\".\"account_kind\" in ('external', 'adjustment') and \"stock_posting_lines\".\"location_id\" is null)"
+        },
+        "stock_posting_lines_nonzero_check": {
+          "name": "stock_posting_lines_nonzero_check",
+          "value": "\"stock_posting_lines\".\"quantity_atoms\" <> 0"
+        }
+      }
+    },
+    "stock_postings": {
+      "name": "stock_postings",
+      "columns": {
+        "posting_sequence": {
+          "name": "posting_sequence",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "posting_type": {
+          "name": "posting_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "client_operation_id": {
+          "name": "client_operation_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "conversion_parent_product_id": {
+          "name": "conversion_parent_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "conversion_child_product_id": {
+          "name": "conversion_child_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "conversion_child_atoms_per_parent_unit": {
+          "name": "conversion_child_atoms_per_parent_unit",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "conversion_parent_quantity_scale": {
+          "name": "conversion_parent_quantity_scale",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "source_work_result_id": {
+          "name": "source_work_result_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "source_count_id": {
+          "name": "source_count_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "reverses_posting_id": {
+          "name": "reverses_posting_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "posted_at": {
+          "name": "posted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "stock_postings_id_unique": {
+          "name": "stock_postings_id_unique",
+          "columns": [
+            "id"
+          ],
+          "isUnique": true
+        },
+        "stock_postings_operation_unique": {
+          "name": "stock_postings_operation_unique",
+          "columns": [
+            "operation_id"
+          ],
+          "isUnique": true
+        },
+        "stock_postings_work_result_unique": {
+          "name": "stock_postings_work_result_unique",
+          "columns": [
+            "source_work_result_id"
+          ],
+          "isUnique": true
+        },
+        "stock_postings_count_unique": {
+          "name": "stock_postings_count_unique",
+          "columns": [
+            "source_count_id"
+          ],
+          "isUnique": true
+        },
+        "stock_postings_reversal_unique": {
+          "name": "stock_postings_reversal_unique",
+          "columns": [
+            "reverses_posting_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "stock_postings_source_work_result_id_work_results_id_fk": {
+          "name": "stock_postings_source_work_result_id_work_results_id_fk",
+          "tableFrom": "stock_postings",
+          "tableTo": "work_results",
+          "columnsFrom": [
+            "source_work_result_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_postings_source_count_id_inventory_counts_id_fk": {
+          "name": "stock_postings_source_count_id_inventory_counts_id_fk",
+          "tableFrom": "stock_postings",
+          "tableTo": "inventory_counts",
+          "columnsFrom": [
+            "source_count_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_postings_reverses_posting_id_stock_postings_id_fk": {
+          "name": "stock_postings_reverses_posting_id_stock_postings_id_fk",
+          "tableFrom": "stock_postings",
+          "tableTo": "stock_postings",
+          "columnsFrom": [
+            "reverses_posting_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "stock_postings_conversion_snapshot_check": {
+          "name": "stock_postings_conversion_snapshot_check",
+          "value": "\n    (\"stock_postings\".\"posting_type\" = 'package_conversion'\n      AND \"stock_postings\".\"conversion_parent_product_id\" IS NOT NULL\n      AND \"stock_postings\".\"conversion_child_product_id\" IS NOT NULL\n      AND \"stock_postings\".\"conversion_parent_product_id\" <> \"stock_postings\".\"conversion_child_product_id\"\n      AND \"stock_postings\".\"conversion_child_atoms_per_parent_unit\" IS NOT NULL\n      AND \"stock_postings\".\"conversion_child_atoms_per_parent_unit\" > 0\n      AND \"stock_postings\".\"conversion_parent_quantity_scale\" IS NOT NULL\n      AND \"stock_postings\".\"conversion_parent_quantity_scale\" BETWEEN 0 AND 6)\n    OR (\"stock_postings\".\"posting_type\" <> 'package_conversion'\n      AND \"stock_postings\".\"conversion_parent_product_id\" IS NULL\n      AND \"stock_postings\".\"conversion_child_product_id\" IS NULL\n      AND \"stock_postings\".\"conversion_child_atoms_per_parent_unit\" IS NULL\n      AND \"stock_postings\".\"conversion_parent_quantity_scale\" IS NULL)\n  "
+        }
+      }
+    },
+    "warehouse_work_lines": {
+      "name": "warehouse_work_lines",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "line_no": {
+          "name": "line_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner_party_id": {
+          "name": "owner_party_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product_id": {
+          "name": "product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lot_id": {
+          "name": "lot_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "source_location_id": {
+          "name": "source_location_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "destination_location_id": {
+          "name": "destination_location_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "planned_quantity_atoms": {
+          "name": "planned_quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "warehouse_work_lines_number_unique": {
+          "name": "warehouse_work_lines_number_unique",
+          "columns": [
+            "work_id",
+            "line_no"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "warehouse_work_lines_work_id_warehouse_works_id_fk": {
+          "name": "warehouse_work_lines_work_id_warehouse_works_id_fk",
+          "tableFrom": "warehouse_work_lines",
+          "tableTo": "warehouse_works",
+          "columnsFrom": [
+            "work_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "warehouse_work_lines_owner_party_id_parties_id_fk": {
+          "name": "warehouse_work_lines_owner_party_id_parties_id_fk",
+          "tableFrom": "warehouse_work_lines",
+          "tableTo": "parties",
+          "columnsFrom": [
+            "owner_party_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "warehouse_work_lines_product_id_products_id_fk": {
+          "name": "warehouse_work_lines_product_id_products_id_fk",
+          "tableFrom": "warehouse_work_lines",
+          "tableTo": "products",
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "warehouse_work_lines_lot_id_lots_id_fk": {
+          "name": "warehouse_work_lines_lot_id_lots_id_fk",
+          "tableFrom": "warehouse_work_lines",
+          "tableTo": "lots",
+          "columnsFrom": [
+            "lot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "warehouse_work_lines_source_location_id_locations_id_fk": {
+          "name": "warehouse_work_lines_source_location_id_locations_id_fk",
+          "tableFrom": "warehouse_work_lines",
+          "tableTo": "locations",
+          "columnsFrom": [
+            "source_location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "warehouse_work_lines_destination_location_id_locations_id_fk": {
+          "name": "warehouse_work_lines_destination_location_id_locations_id_fk",
+          "tableFrom": "warehouse_work_lines",
+          "tableTo": "locations",
+          "columnsFrom": [
+            "destination_location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "warehouse_work_lines_number_check": {
+          "name": "warehouse_work_lines_number_check",
+          "value": "\"warehouse_work_lines\".\"line_no\" > 0"
+        },
+        "warehouse_work_lines_quantity_check": {
+          "name": "warehouse_work_lines_quantity_check",
+          "value": "\"warehouse_work_lines\".\"planned_quantity_atoms\" > 0"
+        }
+      }
+    },
+    "warehouse_works": {
+      "name": "warehouse_works",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "warehouse_works_type_check": {
+          "name": "warehouse_works_type_check",
+          "value": "\"warehouse_works\".\"type\" in ('receipt', 'shipment', 'transfer')"
+        },
+        "warehouse_works_status_check": {
+          "name": "warehouse_works_status_check",
+          "value": "\"warehouse_works\".\"status\" in ('draft', 'released', 'completed')"
+        }
+      }
+    },
+    "warehouses": {
+      "name": "warehouses",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "operator_site_id": {
+          "name": "operator_site_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "warehouses_code_unique": {
+          "name": "warehouses_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        },
+        "warehouses_operator_site_idx": {
+          "name": "warehouses_operator_site_idx",
+          "columns": [
+            "operator_site_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "warehouses_operator_site_id_party_sites_id_fk": {
+          "name": "warehouses_operator_site_id_party_sites_id_fk",
+          "tableFrom": "warehouses",
+          "tableTo": "party_sites",
+          "columnsFrom": [
+            "operator_site_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "warehouses_active_check": {
+          "name": "warehouses_active_check",
+          "value": "\"warehouses\".\"active\" in (0, 1)"
+        }
+      }
+    },
+    "work_allocations": {
+      "name": "work_allocations",
+      "columns": {
+        "document_line_id": {
+          "name": "document_line_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "work_line_id": {
+          "name": "work_line_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "allocated_quantity_atoms": {
+          "name": "allocated_quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "work_allocations_work_line_unique": {
+          "name": "work_allocations_work_line_unique",
+          "columns": [
+            "work_line_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "work_allocations_document_line_id_business_document_lines_id_fk": {
+          "name": "work_allocations_document_line_id_business_document_lines_id_fk",
+          "tableFrom": "work_allocations",
+          "tableTo": "business_document_lines",
+          "columnsFrom": [
+            "document_line_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "work_allocations_work_line_id_warehouse_work_lines_id_fk": {
+          "name": "work_allocations_work_line_id_warehouse_work_lines_id_fk",
+          "tableFrom": "work_allocations",
+          "tableTo": "warehouse_work_lines",
+          "columnsFrom": [
+            "work_line_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_allocations_document_line_id_work_line_id_pk": {
+          "columns": [
+            "document_line_id",
+            "work_line_id"
+          ],
+          "name": "work_allocations_document_line_id_work_line_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "work_allocations_quantity_check": {
+          "name": "work_allocations_quantity_check",
+          "value": "\"work_allocations\".\"allocated_quantity_atoms\" > 0"
+        }
+      }
+    },
+    "work_results": {
+      "name": "work_results",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "work_line_id": {
+          "name": "work_line_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity_atoms": {
+          "name": "quantity_atoms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "performed_at": {
+          "name": "performed_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "work_results_work_line_idx": {
+          "name": "work_results_work_line_idx",
+          "columns": [
+            "work_line_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "work_results_work_line_id_warehouse_work_lines_id_fk": {
+          "name": "work_results_work_line_id_warehouse_work_lines_id_fk",
+          "tableFrom": "work_results",
+          "tableTo": "warehouse_work_lines",
+          "columnsFrom": [
+            "work_line_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "work_results_quantity_check": {
+          "name": "work_results_quantity_check",
+          "value": "\"work_results\".\"quantity_atoms\" > 0"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

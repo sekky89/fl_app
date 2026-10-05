@@ -82,28 +82,28 @@ func (e ActionExecutionResultState) Valid() bool {
 
 // Defines values for ActionFieldDefinitionValueType.
 const (
-	Boolean  ActionFieldDefinitionValueType = "boolean"
-	Date     ActionFieldDefinitionValueType = "date"
-	DateTime ActionFieldDefinitionValueType = "date_time"
-	Decimal  ActionFieldDefinitionValueType = "decimal"
-	Integer  ActionFieldDefinitionValueType = "integer"
-	String   ActionFieldDefinitionValueType = "string"
+	ActionFieldDefinitionValueTypeBoolean  ActionFieldDefinitionValueType = "boolean"
+	ActionFieldDefinitionValueTypeDate     ActionFieldDefinitionValueType = "date"
+	ActionFieldDefinitionValueTypeDateTime ActionFieldDefinitionValueType = "date_time"
+	ActionFieldDefinitionValueTypeDecimal  ActionFieldDefinitionValueType = "decimal"
+	ActionFieldDefinitionValueTypeInteger  ActionFieldDefinitionValueType = "integer"
+	ActionFieldDefinitionValueTypeString   ActionFieldDefinitionValueType = "string"
 )
 
 // Valid indicates whether the value is a known member of the ActionFieldDefinitionValueType enum.
 func (e ActionFieldDefinitionValueType) Valid() bool {
 	switch e {
-	case Boolean:
+	case ActionFieldDefinitionValueTypeBoolean:
 		return true
-	case Date:
+	case ActionFieldDefinitionValueTypeDate:
 		return true
-	case DateTime:
+	case ActionFieldDefinitionValueTypeDateTime:
 		return true
-	case Decimal:
+	case ActionFieldDefinitionValueTypeDecimal:
 		return true
-	case Integer:
+	case ActionFieldDefinitionValueTypeInteger:
 		return true
-	case String:
+	case ActionFieldDefinitionValueTypeString:
 		return true
 	default:
 		return false
@@ -128,6 +128,192 @@ func (e ActionItemResultState) Valid() bool {
 	}
 }
 
+// Defines values for BusinessDocumentStatus.
+const (
+	BusinessDocumentStatusDraft  BusinessDocumentStatus = "draft"
+	BusinessDocumentStatusIssued BusinessDocumentStatus = "issued"
+)
+
+// Valid indicates whether the value is a known member of the BusinessDocumentStatus enum.
+func (e BusinessDocumentStatus) Valid() bool {
+	switch e {
+	case BusinessDocumentStatusDraft:
+		return true
+	case BusinessDocumentStatusIssued:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BusinessDocumentType.
+const (
+	BusinessDocumentTypeReceipt  BusinessDocumentType = "receipt"
+	BusinessDocumentTypeShipment BusinessDocumentType = "shipment"
+)
+
+// Valid indicates whether the value is a known member of the BusinessDocumentType enum.
+func (e BusinessDocumentType) Valid() bool {
+	switch e {
+	case BusinessDocumentTypeReceipt:
+		return true
+	case BusinessDocumentTypeShipment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateBusinessDocumentRequestType.
+const (
+	CreateBusinessDocumentRequestTypeReceipt  CreateBusinessDocumentRequestType = "receipt"
+	CreateBusinessDocumentRequestTypeShipment CreateBusinessDocumentRequestType = "shipment"
+)
+
+// Valid indicates whether the value is a known member of the CreateBusinessDocumentRequestType enum.
+func (e CreateBusinessDocumentRequestType) Valid() bool {
+	switch e {
+	case CreateBusinessDocumentRequestTypeReceipt:
+		return true
+	case CreateBusinessDocumentRequestTypeShipment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateLocationRequestKind.
+const (
+	CreateLocationRequestKindGroup CreateLocationRequestKind = "group"
+	CreateLocationRequestKindStock CreateLocationRequestKind = "stock"
+)
+
+// Valid indicates whether the value is a known member of the CreateLocationRequestKind enum.
+func (e CreateLocationRequestKind) Valid() bool {
+	switch e {
+	case CreateLocationRequestKindGroup:
+		return true
+	case CreateLocationRequestKindStock:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatePartyRequestRoles.
+const (
+	CreatePartyRequestRolesCustomer        CreatePartyRequestRoles = "customer"
+	CreatePartyRequestRolesOwnOrganization CreatePartyRequestRoles = "own_organization"
+	CreatePartyRequestRolesStockOwner      CreatePartyRequestRoles = "stock_owner"
+	CreatePartyRequestRolesSupplier        CreatePartyRequestRoles = "supplier"
+)
+
+// Valid indicates whether the value is a known member of the CreatePartyRequestRoles enum.
+func (e CreatePartyRequestRoles) Valid() bool {
+	switch e {
+	case CreatePartyRequestRolesCustomer:
+		return true
+	case CreatePartyRequestRolesOwnOrganization:
+		return true
+	case CreatePartyRequestRolesStockOwner:
+		return true
+	case CreatePartyRequestRolesSupplier:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateStockPostingRequestPostingType.
+const (
+	CreateStockPostingRequestPostingTypeAdjustment        CreateStockPostingRequestPostingType = "adjustment"
+	CreateStockPostingRequestPostingTypeOpening           CreateStockPostingRequestPostingType = "opening"
+	CreateStockPostingRequestPostingTypeOwnershipTransfer CreateStockPostingRequestPostingType = "ownership_transfer"
+	CreateStockPostingRequestPostingTypePackageConversion CreateStockPostingRequestPostingType = "package_conversion"
+	CreateStockPostingRequestPostingTypeReceipt           CreateStockPostingRequestPostingType = "receipt"
+	CreateStockPostingRequestPostingTypeReversal          CreateStockPostingRequestPostingType = "reversal"
+	CreateStockPostingRequestPostingTypeShipment          CreateStockPostingRequestPostingType = "shipment"
+	CreateStockPostingRequestPostingTypeTransfer          CreateStockPostingRequestPostingType = "transfer"
+)
+
+// Valid indicates whether the value is a known member of the CreateStockPostingRequestPostingType enum.
+func (e CreateStockPostingRequestPostingType) Valid() bool {
+	switch e {
+	case CreateStockPostingRequestPostingTypeAdjustment:
+		return true
+	case CreateStockPostingRequestPostingTypeOpening:
+		return true
+	case CreateStockPostingRequestPostingTypeOwnershipTransfer:
+		return true
+	case CreateStockPostingRequestPostingTypePackageConversion:
+		return true
+	case CreateStockPostingRequestPostingTypeReceipt:
+		return true
+	case CreateStockPostingRequestPostingTypeReversal:
+		return true
+	case CreateStockPostingRequestPostingTypeShipment:
+		return true
+	case CreateStockPostingRequestPostingTypeTransfer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWarehouseWorkRequestType.
+const (
+	CreateWarehouseWorkRequestTypeReceipt  CreateWarehouseWorkRequestType = "receipt"
+	CreateWarehouseWorkRequestTypeShipment CreateWarehouseWorkRequestType = "shipment"
+	CreateWarehouseWorkRequestTypeTransfer CreateWarehouseWorkRequestType = "transfer"
+)
+
+// Valid indicates whether the value is a known member of the CreateWarehouseWorkRequestType enum.
+func (e CreateWarehouseWorkRequestType) Valid() bool {
+	switch e {
+	case CreateWarehouseWorkRequestTypeReceipt:
+		return true
+	case CreateWarehouseWorkRequestTypeShipment:
+		return true
+	case CreateWarehouseWorkRequestTypeTransfer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DocumentTransitionResultStatus.
+const (
+	DocumentTransitionResultStatusIssued DocumentTransitionResultStatus = "issued"
+)
+
+// Valid indicates whether the value is a known member of the DocumentTransitionResultStatus enum.
+func (e DocumentTransitionResultStatus) Valid() bool {
+	switch e {
+	case DocumentTransitionResultStatusIssued:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InventoryCountState.
+const (
+	Approved InventoryCountState = "approved"
+	Open     InventoryCountState = "open"
+)
+
+// Valid indicates whether the value is a known member of the InventoryCountState enum.
+func (e InventoryCountState) Valid() bool {
+	switch e {
+	case Approved:
+		return true
+	case Open:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListStepDefinitionStepId.
 const (
 	Step1 ListStepDefinitionStepId = "step1"
@@ -140,6 +326,24 @@ func (e ListStepDefinitionStepId) Valid() bool {
 	case Step1:
 		return true
 	case Step2:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LocationKind.
+const (
+	LocationKindGroup LocationKind = "group"
+	LocationKindStock LocationKind = "stock"
+)
+
+// Valid indicates whether the value is a known member of the LocationKind enum.
+func (e LocationKind) Valid() bool {
+	switch e {
+	case LocationKindGroup:
+		return true
+	case LocationKindStock:
 		return true
 	default:
 		return false
@@ -164,6 +368,30 @@ func (e OperationStatusState) Valid() bool {
 	case OperationStatusStateFailed:
 		return true
 	case OperationStatusStateProcessing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PartyRoles.
+const (
+	PartyRolesCustomer        PartyRoles = "customer"
+	PartyRolesOwnOrganization PartyRoles = "own_organization"
+	PartyRolesStockOwner      PartyRoles = "stock_owner"
+	PartyRolesSupplier        PartyRoles = "supplier"
+)
+
+// Valid indicates whether the value is a known member of the PartyRoles enum.
+func (e PartyRoles) Valid() bool {
+	switch e {
+	case PartyRolesCustomer:
+		return true
+	case PartyRolesOwnOrganization:
+		return true
+	case PartyRolesStockOwner:
+		return true
+	case PartyRolesSupplier:
 		return true
 	default:
 		return false
@@ -209,6 +437,162 @@ func (e RouteDefinitionScope) Valid() bool {
 	}
 }
 
+// Defines values for StockPostingPostingType.
+const (
+	StockPostingPostingTypeAdjustment        StockPostingPostingType = "adjustment"
+	StockPostingPostingTypeOpening           StockPostingPostingType = "opening"
+	StockPostingPostingTypeOwnershipTransfer StockPostingPostingType = "ownership_transfer"
+	StockPostingPostingTypePackageConversion StockPostingPostingType = "package_conversion"
+	StockPostingPostingTypeReceipt           StockPostingPostingType = "receipt"
+	StockPostingPostingTypeReversal          StockPostingPostingType = "reversal"
+	StockPostingPostingTypeShipment          StockPostingPostingType = "shipment"
+	StockPostingPostingTypeTransfer          StockPostingPostingType = "transfer"
+)
+
+// Valid indicates whether the value is a known member of the StockPostingPostingType enum.
+func (e StockPostingPostingType) Valid() bool {
+	switch e {
+	case StockPostingPostingTypeAdjustment:
+		return true
+	case StockPostingPostingTypeOpening:
+		return true
+	case StockPostingPostingTypeOwnershipTransfer:
+		return true
+	case StockPostingPostingTypePackageConversion:
+		return true
+	case StockPostingPostingTypeReceipt:
+		return true
+	case StockPostingPostingTypeReversal:
+		return true
+	case StockPostingPostingTypeShipment:
+		return true
+	case StockPostingPostingTypeTransfer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StockPostingLineAccountKind.
+const (
+	StockPostingLineAccountKindAdjustment StockPostingLineAccountKind = "adjustment"
+	StockPostingLineAccountKindExternal   StockPostingLineAccountKind = "external"
+	StockPostingLineAccountKindLocation   StockPostingLineAccountKind = "location"
+)
+
+// Valid indicates whether the value is a known member of the StockPostingLineAccountKind enum.
+func (e StockPostingLineAccountKind) Valid() bool {
+	switch e {
+	case StockPostingLineAccountKindAdjustment:
+		return true
+	case StockPostingLineAccountKindExternal:
+		return true
+	case StockPostingLineAccountKindLocation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLocationRequestKind.
+const (
+	UpdateLocationRequestKindGroup UpdateLocationRequestKind = "group"
+	UpdateLocationRequestKindStock UpdateLocationRequestKind = "stock"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLocationRequestKind enum.
+func (e UpdateLocationRequestKind) Valid() bool {
+	switch e {
+	case UpdateLocationRequestKindGroup:
+		return true
+	case UpdateLocationRequestKindStock:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdatePartyRequestRoles.
+const (
+	UpdatePartyRequestRolesCustomer        UpdatePartyRequestRoles = "customer"
+	UpdatePartyRequestRolesOwnOrganization UpdatePartyRequestRoles = "own_organization"
+	UpdatePartyRequestRolesStockOwner      UpdatePartyRequestRoles = "stock_owner"
+	UpdatePartyRequestRolesSupplier        UpdatePartyRequestRoles = "supplier"
+)
+
+// Valid indicates whether the value is a known member of the UpdatePartyRequestRoles enum.
+func (e UpdatePartyRequestRoles) Valid() bool {
+	switch e {
+	case UpdatePartyRequestRolesCustomer:
+		return true
+	case UpdatePartyRequestRolesOwnOrganization:
+		return true
+	case UpdatePartyRequestRolesStockOwner:
+		return true
+	case UpdatePartyRequestRolesSupplier:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WarehouseWorkStatus.
+const (
+	WarehouseWorkStatusCompleted WarehouseWorkStatus = "completed"
+	WarehouseWorkStatusDraft     WarehouseWorkStatus = "draft"
+	WarehouseWorkStatusReleased  WarehouseWorkStatus = "released"
+)
+
+// Valid indicates whether the value is a known member of the WarehouseWorkStatus enum.
+func (e WarehouseWorkStatus) Valid() bool {
+	switch e {
+	case WarehouseWorkStatusCompleted:
+		return true
+	case WarehouseWorkStatusDraft:
+		return true
+	case WarehouseWorkStatusReleased:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WarehouseWorkType.
+const (
+	WarehouseWorkTypeReceipt  WarehouseWorkType = "receipt"
+	WarehouseWorkTypeShipment WarehouseWorkType = "shipment"
+	WarehouseWorkTypeTransfer WarehouseWorkType = "transfer"
+)
+
+// Valid indicates whether the value is a known member of the WarehouseWorkType enum.
+func (e WarehouseWorkType) Valid() bool {
+	switch e {
+	case WarehouseWorkTypeReceipt:
+		return true
+	case WarehouseWorkTypeShipment:
+		return true
+	case WarehouseWorkTypeTransfer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkTransitionResultStatus.
+const (
+	WorkTransitionResultStatusReleased WorkTransitionResultStatus = "released"
+)
+
+// Valid indicates whether the value is a known member of the WorkTransitionResultStatus enum.
+func (e WorkTransitionResultStatus) Valid() bool {
+	switch e {
+	case WorkTransitionResultStatusReleased:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AcceptLanguage.
 const (
 	AcceptLanguageEn AcceptLanguage = "en"
@@ -221,6 +605,312 @@ func (e AcceptLanguage) Valid() bool {
 	case AcceptLanguageEn:
 		return true
 	case AcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListBusinessDocumentsParamsAcceptLanguage.
+const (
+	ListBusinessDocumentsParamsAcceptLanguageEn ListBusinessDocumentsParamsAcceptLanguage = "en"
+	ListBusinessDocumentsParamsAcceptLanguageJa ListBusinessDocumentsParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListBusinessDocumentsParamsAcceptLanguage enum.
+func (e ListBusinessDocumentsParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListBusinessDocumentsParamsAcceptLanguageEn:
+		return true
+	case ListBusinessDocumentsParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateBusinessDocumentParamsAcceptLanguage.
+const (
+	CreateBusinessDocumentParamsAcceptLanguageEn CreateBusinessDocumentParamsAcceptLanguage = "en"
+	CreateBusinessDocumentParamsAcceptLanguageJa CreateBusinessDocumentParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateBusinessDocumentParamsAcceptLanguage enum.
+func (e CreateBusinessDocumentParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateBusinessDocumentParamsAcceptLanguageEn:
+		return true
+	case CreateBusinessDocumentParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetBusinessDocumentParamsAcceptLanguage.
+const (
+	GetBusinessDocumentParamsAcceptLanguageEn GetBusinessDocumentParamsAcceptLanguage = "en"
+	GetBusinessDocumentParamsAcceptLanguageJa GetBusinessDocumentParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetBusinessDocumentParamsAcceptLanguage enum.
+func (e GetBusinessDocumentParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetBusinessDocumentParamsAcceptLanguageEn:
+		return true
+	case GetBusinessDocumentParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for IssueBusinessDocumentParamsAcceptLanguage.
+const (
+	IssueBusinessDocumentParamsAcceptLanguageEn IssueBusinessDocumentParamsAcceptLanguage = "en"
+	IssueBusinessDocumentParamsAcceptLanguageJa IssueBusinessDocumentParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the IssueBusinessDocumentParamsAcceptLanguage enum.
+func (e IssueBusinessDocumentParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case IssueBusinessDocumentParamsAcceptLanguageEn:
+		return true
+	case IssueBusinessDocumentParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddBusinessDocumentLineParamsAcceptLanguage.
+const (
+	AddBusinessDocumentLineParamsAcceptLanguageEn AddBusinessDocumentLineParamsAcceptLanguage = "en"
+	AddBusinessDocumentLineParamsAcceptLanguageJa AddBusinessDocumentLineParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the AddBusinessDocumentLineParamsAcceptLanguage enum.
+func (e AddBusinessDocumentLineParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case AddBusinessDocumentLineParamsAcceptLanguageEn:
+		return true
+	case AddBusinessDocumentLineParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateInventoryCountParamsAcceptLanguage.
+const (
+	CreateInventoryCountParamsAcceptLanguageEn CreateInventoryCountParamsAcceptLanguage = "en"
+	CreateInventoryCountParamsAcceptLanguageJa CreateInventoryCountParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateInventoryCountParamsAcceptLanguage enum.
+func (e CreateInventoryCountParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateInventoryCountParamsAcceptLanguageEn:
+		return true
+	case CreateInventoryCountParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInventoryCountParamsAcceptLanguage.
+const (
+	GetInventoryCountParamsAcceptLanguageEn GetInventoryCountParamsAcceptLanguage = "en"
+	GetInventoryCountParamsAcceptLanguageJa GetInventoryCountParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetInventoryCountParamsAcceptLanguage enum.
+func (e GetInventoryCountParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetInventoryCountParamsAcceptLanguageEn:
+		return true
+	case GetInventoryCountParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApproveInventoryCountParamsAcceptLanguage.
+const (
+	ApproveInventoryCountParamsAcceptLanguageEn ApproveInventoryCountParamsAcceptLanguage = "en"
+	ApproveInventoryCountParamsAcceptLanguageJa ApproveInventoryCountParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ApproveInventoryCountParamsAcceptLanguage enum.
+func (e ApproveInventoryCountParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ApproveInventoryCountParamsAcceptLanguageEn:
+		return true
+	case ApproveInventoryCountParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RecordInventoryCountLineParamsAcceptLanguage.
+const (
+	RecordInventoryCountLineParamsAcceptLanguageEn RecordInventoryCountLineParamsAcceptLanguage = "en"
+	RecordInventoryCountLineParamsAcceptLanguageJa RecordInventoryCountLineParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the RecordInventoryCountLineParamsAcceptLanguage enum.
+func (e RecordInventoryCountLineParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case RecordInventoryCountLineParamsAcceptLanguageEn:
+		return true
+	case RecordInventoryCountLineParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListLocationsParamsAcceptLanguage.
+const (
+	ListLocationsParamsAcceptLanguageEn ListLocationsParamsAcceptLanguage = "en"
+	ListLocationsParamsAcceptLanguageJa ListLocationsParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListLocationsParamsAcceptLanguage enum.
+func (e ListLocationsParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListLocationsParamsAcceptLanguageEn:
+		return true
+	case ListLocationsParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateLocationParamsAcceptLanguage.
+const (
+	CreateLocationParamsAcceptLanguageEn CreateLocationParamsAcceptLanguage = "en"
+	CreateLocationParamsAcceptLanguageJa CreateLocationParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateLocationParamsAcceptLanguage enum.
+func (e CreateLocationParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateLocationParamsAcceptLanguageEn:
+		return true
+	case CreateLocationParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLocationParamsAcceptLanguage.
+const (
+	GetLocationParamsAcceptLanguageEn GetLocationParamsAcceptLanguage = "en"
+	GetLocationParamsAcceptLanguageJa GetLocationParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetLocationParamsAcceptLanguage enum.
+func (e GetLocationParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetLocationParamsAcceptLanguageEn:
+		return true
+	case GetLocationParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLocationParamsAcceptLanguage.
+const (
+	UpdateLocationParamsAcceptLanguageEn UpdateLocationParamsAcceptLanguage = "en"
+	UpdateLocationParamsAcceptLanguageJa UpdateLocationParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLocationParamsAcceptLanguage enum.
+func (e UpdateLocationParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateLocationParamsAcceptLanguageEn:
+		return true
+	case UpdateLocationParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListLotsParamsAcceptLanguage.
+const (
+	ListLotsParamsAcceptLanguageEn ListLotsParamsAcceptLanguage = "en"
+	ListLotsParamsAcceptLanguageJa ListLotsParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListLotsParamsAcceptLanguage enum.
+func (e ListLotsParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListLotsParamsAcceptLanguageEn:
+		return true
+	case ListLotsParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateLotParamsAcceptLanguage.
+const (
+	CreateLotParamsAcceptLanguageEn CreateLotParamsAcceptLanguage = "en"
+	CreateLotParamsAcceptLanguageJa CreateLotParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateLotParamsAcceptLanguage enum.
+func (e CreateLotParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateLotParamsAcceptLanguageEn:
+		return true
+	case CreateLotParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLotParamsAcceptLanguage.
+const (
+	GetLotParamsAcceptLanguageEn GetLotParamsAcceptLanguage = "en"
+	GetLotParamsAcceptLanguageJa GetLotParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetLotParamsAcceptLanguage enum.
+func (e GetLotParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetLotParamsAcceptLanguageEn:
+		return true
+	case GetLotParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLotParamsAcceptLanguage.
+const (
+	UpdateLotParamsAcceptLanguageEn UpdateLotParamsAcceptLanguage = "en"
+	UpdateLotParamsAcceptLanguageJa UpdateLotParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLotParamsAcceptLanguage enum.
+func (e UpdateLotParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateLotParamsAcceptLanguageEn:
+		return true
+	case UpdateLotParamsAcceptLanguageJa:
 		return true
 	default:
 		return false
@@ -245,6 +935,330 @@ func (e GetOperationParamsAcceptLanguage) Valid() bool {
 	}
 }
 
+// Defines values for ListPackageContentsParamsAcceptLanguage.
+const (
+	ListPackageContentsParamsAcceptLanguageEn ListPackageContentsParamsAcceptLanguage = "en"
+	ListPackageContentsParamsAcceptLanguageJa ListPackageContentsParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListPackageContentsParamsAcceptLanguage enum.
+func (e ListPackageContentsParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListPackageContentsParamsAcceptLanguageEn:
+		return true
+	case ListPackageContentsParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatePackageContentParamsAcceptLanguage.
+const (
+	CreatePackageContentParamsAcceptLanguageEn CreatePackageContentParamsAcceptLanguage = "en"
+	CreatePackageContentParamsAcceptLanguageJa CreatePackageContentParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreatePackageContentParamsAcceptLanguage enum.
+func (e CreatePackageContentParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreatePackageContentParamsAcceptLanguageEn:
+		return true
+	case CreatePackageContentParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListPartiesParamsAcceptLanguage.
+const (
+	ListPartiesParamsAcceptLanguageEn ListPartiesParamsAcceptLanguage = "en"
+	ListPartiesParamsAcceptLanguageJa ListPartiesParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListPartiesParamsAcceptLanguage enum.
+func (e ListPartiesParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListPartiesParamsAcceptLanguageEn:
+		return true
+	case ListPartiesParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatePartyParamsAcceptLanguage.
+const (
+	CreatePartyParamsAcceptLanguageEn CreatePartyParamsAcceptLanguage = "en"
+	CreatePartyParamsAcceptLanguageJa CreatePartyParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreatePartyParamsAcceptLanguage enum.
+func (e CreatePartyParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreatePartyParamsAcceptLanguageEn:
+		return true
+	case CreatePartyParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPartyParamsAcceptLanguage.
+const (
+	GetPartyParamsAcceptLanguageEn GetPartyParamsAcceptLanguage = "en"
+	GetPartyParamsAcceptLanguageJa GetPartyParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetPartyParamsAcceptLanguage enum.
+func (e GetPartyParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetPartyParamsAcceptLanguageEn:
+		return true
+	case GetPartyParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdatePartyParamsAcceptLanguage.
+const (
+	UpdatePartyParamsAcceptLanguageEn UpdatePartyParamsAcceptLanguage = "en"
+	UpdatePartyParamsAcceptLanguageJa UpdatePartyParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdatePartyParamsAcceptLanguage enum.
+func (e UpdatePartyParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdatePartyParamsAcceptLanguageEn:
+		return true
+	case UpdatePartyParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListProductFamiliesParamsAcceptLanguage.
+const (
+	ListProductFamiliesParamsAcceptLanguageEn ListProductFamiliesParamsAcceptLanguage = "en"
+	ListProductFamiliesParamsAcceptLanguageJa ListProductFamiliesParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListProductFamiliesParamsAcceptLanguage enum.
+func (e ListProductFamiliesParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListProductFamiliesParamsAcceptLanguageEn:
+		return true
+	case ListProductFamiliesParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateProductFamilyParamsAcceptLanguage.
+const (
+	CreateProductFamilyParamsAcceptLanguageEn CreateProductFamilyParamsAcceptLanguage = "en"
+	CreateProductFamilyParamsAcceptLanguageJa CreateProductFamilyParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateProductFamilyParamsAcceptLanguage enum.
+func (e CreateProductFamilyParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateProductFamilyParamsAcceptLanguageEn:
+		return true
+	case CreateProductFamilyParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProductFamilyParamsAcceptLanguage.
+const (
+	GetProductFamilyParamsAcceptLanguageEn GetProductFamilyParamsAcceptLanguage = "en"
+	GetProductFamilyParamsAcceptLanguageJa GetProductFamilyParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetProductFamilyParamsAcceptLanguage enum.
+func (e GetProductFamilyParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetProductFamilyParamsAcceptLanguageEn:
+		return true
+	case GetProductFamilyParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProductFamilyParamsAcceptLanguage.
+const (
+	UpdateProductFamilyParamsAcceptLanguageEn UpdateProductFamilyParamsAcceptLanguage = "en"
+	UpdateProductFamilyParamsAcceptLanguageJa UpdateProductFamilyParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProductFamilyParamsAcceptLanguage enum.
+func (e UpdateProductFamilyParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateProductFamilyParamsAcceptLanguageEn:
+		return true
+	case UpdateProductFamilyParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListProductIdentifiersParamsAcceptLanguage.
+const (
+	ListProductIdentifiersParamsAcceptLanguageEn ListProductIdentifiersParamsAcceptLanguage = "en"
+	ListProductIdentifiersParamsAcceptLanguageJa ListProductIdentifiersParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListProductIdentifiersParamsAcceptLanguage enum.
+func (e ListProductIdentifiersParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListProductIdentifiersParamsAcceptLanguageEn:
+		return true
+	case ListProductIdentifiersParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateProductIdentifierParamsAcceptLanguage.
+const (
+	CreateProductIdentifierParamsAcceptLanguageEn CreateProductIdentifierParamsAcceptLanguage = "en"
+	CreateProductIdentifierParamsAcceptLanguageJa CreateProductIdentifierParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateProductIdentifierParamsAcceptLanguage enum.
+func (e CreateProductIdentifierParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateProductIdentifierParamsAcceptLanguageEn:
+		return true
+	case CreateProductIdentifierParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProductIdentifierParamsAcceptLanguage.
+const (
+	GetProductIdentifierParamsAcceptLanguageEn GetProductIdentifierParamsAcceptLanguage = "en"
+	GetProductIdentifierParamsAcceptLanguageJa GetProductIdentifierParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetProductIdentifierParamsAcceptLanguage enum.
+func (e GetProductIdentifierParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetProductIdentifierParamsAcceptLanguageEn:
+		return true
+	case GetProductIdentifierParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProductIdentifierParamsAcceptLanguage.
+const (
+	UpdateProductIdentifierParamsAcceptLanguageEn UpdateProductIdentifierParamsAcceptLanguage = "en"
+	UpdateProductIdentifierParamsAcceptLanguageJa UpdateProductIdentifierParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProductIdentifierParamsAcceptLanguage enum.
+func (e UpdateProductIdentifierParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateProductIdentifierParamsAcceptLanguageEn:
+		return true
+	case UpdateProductIdentifierParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListProductsParamsAcceptLanguage.
+const (
+	ListProductsParamsAcceptLanguageEn ListProductsParamsAcceptLanguage = "en"
+	ListProductsParamsAcceptLanguageJa ListProductsParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListProductsParamsAcceptLanguage enum.
+func (e ListProductsParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListProductsParamsAcceptLanguageEn:
+		return true
+	case ListProductsParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateProductParamsAcceptLanguage.
+const (
+	CreateProductParamsAcceptLanguageEn CreateProductParamsAcceptLanguage = "en"
+	CreateProductParamsAcceptLanguageJa CreateProductParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateProductParamsAcceptLanguage enum.
+func (e CreateProductParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateProductParamsAcceptLanguageEn:
+		return true
+	case CreateProductParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProductParamsAcceptLanguage.
+const (
+	GetProductParamsAcceptLanguageEn GetProductParamsAcceptLanguage = "en"
+	GetProductParamsAcceptLanguageJa GetProductParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetProductParamsAcceptLanguage enum.
+func (e GetProductParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetProductParamsAcceptLanguageEn:
+		return true
+	case GetProductParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProductParamsAcceptLanguage.
+const (
+	UpdateProductParamsAcceptLanguageEn UpdateProductParamsAcceptLanguage = "en"
+	UpdateProductParamsAcceptLanguageJa UpdateProductParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProductParamsAcceptLanguage enum.
+func (e UpdateProductParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateProductParamsAcceptLanguageEn:
+		return true
+	case UpdateProductParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetSessionConfigurationParamsAcceptLanguage.
 const (
 	GetSessionConfigurationParamsAcceptLanguageEn GetSessionConfigurationParamsAcceptLanguage = "en"
@@ -257,6 +1271,330 @@ func (e GetSessionConfigurationParamsAcceptLanguage) Valid() bool {
 	case GetSessionConfigurationParamsAcceptLanguageEn:
 		return true
 	case GetSessionConfigurationParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListSitesParamsAcceptLanguage.
+const (
+	ListSitesParamsAcceptLanguageEn ListSitesParamsAcceptLanguage = "en"
+	ListSitesParamsAcceptLanguageJa ListSitesParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListSitesParamsAcceptLanguage enum.
+func (e ListSitesParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListSitesParamsAcceptLanguageEn:
+		return true
+	case ListSitesParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateSiteParamsAcceptLanguage.
+const (
+	CreateSiteParamsAcceptLanguageEn CreateSiteParamsAcceptLanguage = "en"
+	CreateSiteParamsAcceptLanguageJa CreateSiteParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateSiteParamsAcceptLanguage enum.
+func (e CreateSiteParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateSiteParamsAcceptLanguageEn:
+		return true
+	case CreateSiteParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSiteParamsAcceptLanguage.
+const (
+	GetSiteParamsAcceptLanguageEn GetSiteParamsAcceptLanguage = "en"
+	GetSiteParamsAcceptLanguageJa GetSiteParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetSiteParamsAcceptLanguage enum.
+func (e GetSiteParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetSiteParamsAcceptLanguageEn:
+		return true
+	case GetSiteParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateSiteParamsAcceptLanguage.
+const (
+	UpdateSiteParamsAcceptLanguageEn UpdateSiteParamsAcceptLanguage = "en"
+	UpdateSiteParamsAcceptLanguageJa UpdateSiteParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateSiteParamsAcceptLanguage enum.
+func (e UpdateSiteParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateSiteParamsAcceptLanguageEn:
+		return true
+	case UpdateSiteParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListStockBalancesParamsAcceptLanguage.
+const (
+	ListStockBalancesParamsAcceptLanguageEn ListStockBalancesParamsAcceptLanguage = "en"
+	ListStockBalancesParamsAcceptLanguageJa ListStockBalancesParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListStockBalancesParamsAcceptLanguage enum.
+func (e ListStockBalancesParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListStockBalancesParamsAcceptLanguageEn:
+		return true
+	case ListStockBalancesParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateStockPostingParamsAcceptLanguage.
+const (
+	CreateStockPostingParamsAcceptLanguageEn CreateStockPostingParamsAcceptLanguage = "en"
+	CreateStockPostingParamsAcceptLanguageJa CreateStockPostingParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateStockPostingParamsAcceptLanguage enum.
+func (e CreateStockPostingParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateStockPostingParamsAcceptLanguageEn:
+		return true
+	case CreateStockPostingParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetStockPostingParamsAcceptLanguage.
+const (
+	GetStockPostingParamsAcceptLanguageEn GetStockPostingParamsAcceptLanguage = "en"
+	GetStockPostingParamsAcceptLanguageJa GetStockPostingParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetStockPostingParamsAcceptLanguage enum.
+func (e GetStockPostingParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetStockPostingParamsAcceptLanguageEn:
+		return true
+	case GetStockPostingParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListWarehouseWorksParamsAcceptLanguage.
+const (
+	ListWarehouseWorksParamsAcceptLanguageEn ListWarehouseWorksParamsAcceptLanguage = "en"
+	ListWarehouseWorksParamsAcceptLanguageJa ListWarehouseWorksParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListWarehouseWorksParamsAcceptLanguage enum.
+func (e ListWarehouseWorksParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListWarehouseWorksParamsAcceptLanguageEn:
+		return true
+	case ListWarehouseWorksParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWarehouseWorkParamsAcceptLanguage.
+const (
+	CreateWarehouseWorkParamsAcceptLanguageEn CreateWarehouseWorkParamsAcceptLanguage = "en"
+	CreateWarehouseWorkParamsAcceptLanguageJa CreateWarehouseWorkParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateWarehouseWorkParamsAcceptLanguage enum.
+func (e CreateWarehouseWorkParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateWarehouseWorkParamsAcceptLanguageEn:
+		return true
+	case CreateWarehouseWorkParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWarehouseWorkParamsAcceptLanguage.
+const (
+	GetWarehouseWorkParamsAcceptLanguageEn GetWarehouseWorkParamsAcceptLanguage = "en"
+	GetWarehouseWorkParamsAcceptLanguageJa GetWarehouseWorkParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetWarehouseWorkParamsAcceptLanguage enum.
+func (e GetWarehouseWorkParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetWarehouseWorkParamsAcceptLanguageEn:
+		return true
+	case GetWarehouseWorkParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddWarehouseWorkLineParamsAcceptLanguage.
+const (
+	AddWarehouseWorkLineParamsAcceptLanguageEn AddWarehouseWorkLineParamsAcceptLanguage = "en"
+	AddWarehouseWorkLineParamsAcceptLanguageJa AddWarehouseWorkLineParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the AddWarehouseWorkLineParamsAcceptLanguage enum.
+func (e AddWarehouseWorkLineParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case AddWarehouseWorkLineParamsAcceptLanguageEn:
+		return true
+	case AddWarehouseWorkLineParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AllocateWarehouseWorkLineParamsAcceptLanguage.
+const (
+	AllocateWarehouseWorkLineParamsAcceptLanguageEn AllocateWarehouseWorkLineParamsAcceptLanguage = "en"
+	AllocateWarehouseWorkLineParamsAcceptLanguageJa AllocateWarehouseWorkLineParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the AllocateWarehouseWorkLineParamsAcceptLanguage enum.
+func (e AllocateWarehouseWorkLineParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case AllocateWarehouseWorkLineParamsAcceptLanguageEn:
+		return true
+	case AllocateWarehouseWorkLineParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConfirmWarehouseWorkLineParamsAcceptLanguage.
+const (
+	ConfirmWarehouseWorkLineParamsAcceptLanguageEn ConfirmWarehouseWorkLineParamsAcceptLanguage = "en"
+	ConfirmWarehouseWorkLineParamsAcceptLanguageJa ConfirmWarehouseWorkLineParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ConfirmWarehouseWorkLineParamsAcceptLanguage enum.
+func (e ConfirmWarehouseWorkLineParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ConfirmWarehouseWorkLineParamsAcceptLanguageEn:
+		return true
+	case ConfirmWarehouseWorkLineParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReleaseWarehouseWorkParamsAcceptLanguage.
+const (
+	ReleaseWarehouseWorkParamsAcceptLanguageEn ReleaseWarehouseWorkParamsAcceptLanguage = "en"
+	ReleaseWarehouseWorkParamsAcceptLanguageJa ReleaseWarehouseWorkParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ReleaseWarehouseWorkParamsAcceptLanguage enum.
+func (e ReleaseWarehouseWorkParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ReleaseWarehouseWorkParamsAcceptLanguageEn:
+		return true
+	case ReleaseWarehouseWorkParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListWarehousesParamsAcceptLanguage.
+const (
+	ListWarehousesParamsAcceptLanguageEn ListWarehousesParamsAcceptLanguage = "en"
+	ListWarehousesParamsAcceptLanguageJa ListWarehousesParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the ListWarehousesParamsAcceptLanguage enum.
+func (e ListWarehousesParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case ListWarehousesParamsAcceptLanguageEn:
+		return true
+	case ListWarehousesParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWarehouseParamsAcceptLanguage.
+const (
+	CreateWarehouseParamsAcceptLanguageEn CreateWarehouseParamsAcceptLanguage = "en"
+	CreateWarehouseParamsAcceptLanguageJa CreateWarehouseParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the CreateWarehouseParamsAcceptLanguage enum.
+func (e CreateWarehouseParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case CreateWarehouseParamsAcceptLanguageEn:
+		return true
+	case CreateWarehouseParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWarehouseParamsAcceptLanguage.
+const (
+	GetWarehouseParamsAcceptLanguageEn GetWarehouseParamsAcceptLanguage = "en"
+	GetWarehouseParamsAcceptLanguageJa GetWarehouseParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the GetWarehouseParamsAcceptLanguage enum.
+func (e GetWarehouseParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case GetWarehouseParamsAcceptLanguageEn:
+		return true
+	case GetWarehouseParamsAcceptLanguageJa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWarehouseParamsAcceptLanguage.
+const (
+	UpdateWarehouseParamsAcceptLanguageEn UpdateWarehouseParamsAcceptLanguage = "en"
+	UpdateWarehouseParamsAcceptLanguageJa UpdateWarehouseParamsAcceptLanguage = "ja"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWarehouseParamsAcceptLanguage enum.
+func (e UpdateWarehouseParamsAcceptLanguage) Valid() bool {
+	switch e {
+	case UpdateWarehouseParamsAcceptLanguageEn:
+		return true
+	case UpdateWarehouseParamsAcceptLanguageJa:
 		return true
 	default:
 		return false
@@ -413,11 +1751,215 @@ type ActionTarget struct {
 	ItemId          string        `json:"itemId"`
 }
 
+// AddBusinessDocumentLineRequest defines model for AddBusinessDocumentLineRequest.
+type AddBusinessDocumentLineRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+	LineNo            int                `json:"lineNo"`
+	OwnerPartyId      string             `json:"ownerPartyId"`
+	ProductId         string             `json:"productId"`
+
+	// Quantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	Quantity PositiveDecimal `json:"quantity"`
+}
+
+// AddWarehouseWorkLineRequest defines model for AddWarehouseWorkLineRequest.
+type AddWarehouseWorkLineRequest struct {
+	ClientOperationId     openapi_types.UUID `json:"clientOperationId"`
+	DestinationLocationId *string            `json:"destinationLocationId"`
+	LineNo                int                `json:"lineNo"`
+	LotId                 *string            `json:"lotId"`
+	OwnerPartyId          string             `json:"ownerPartyId"`
+
+	// PlannedQuantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	PlannedQuantity  PositiveDecimal `json:"plannedQuantity"`
+	ProductId        string          `json:"productId"`
+	SourceLocationId *string         `json:"sourceLocationId"`
+}
+
+// AllocateWarehouseWorkLineRequest defines model for AllocateWarehouseWorkLineRequest.
+type AllocateWarehouseWorkLineRequest struct {
+	// AllocatedQuantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	AllocatedQuantity PositiveDecimal    `json:"allocatedQuantity"`
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+	DocumentLineId    string             `json:"documentLineId"`
+}
+
+// ApproveInventoryCountRequest defines model for ApproveInventoryCountRequest.
+type ApproveInventoryCountRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+}
+
+// BusinessDocument defines model for BusinessDocument.
+type BusinessDocument struct {
+	CounterpartySiteId *string                `json:"counterpartySiteId"`
+	DocumentId         string                 `json:"documentId"`
+	IssuerSiteId       *string                `json:"issuerSiteId"`
+	Lines              []BusinessDocumentLine `json:"lines"`
+	Status             BusinessDocumentStatus `json:"status"`
+	Type               BusinessDocumentType   `json:"type"`
+}
+
+// BusinessDocumentStatus defines model for BusinessDocument.Status.
+type BusinessDocumentStatus string
+
+// BusinessDocumentType defines model for BusinessDocument.Type.
+type BusinessDocumentType string
+
+// BusinessDocumentLine defines model for BusinessDocumentLine.
+type BusinessDocumentLine struct {
+	DocumentLineId string `json:"documentLineId"`
+	LineNo         int    `json:"lineNo"`
+	OwnerPartyId   string `json:"ownerPartyId"`
+	ProductId      string `json:"productId"`
+
+	// Quantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	Quantity PositiveDecimal `json:"quantity"`
+}
+
+// BusinessDocumentPage defines model for BusinessDocumentPage.
+type BusinessDocumentPage struct {
+	HasMore    bool               `json:"hasMore"`
+	Items      []BusinessDocument `json:"items"`
+	NextCursor *string            `json:"nextCursor,omitempty"`
+}
+
+// ConfirmWarehouseWorkLineRequest defines model for ConfirmWarehouseWorkLineRequest.
+type ConfirmWarehouseWorkLineRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+
+	// Quantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	Quantity PositiveDecimal `json:"quantity"`
+}
+
+// CreateBusinessDocumentRequest defines model for CreateBusinessDocumentRequest.
+type CreateBusinessDocumentRequest struct {
+	ClientOperationId  openapi_types.UUID                `json:"clientOperationId"`
+	CounterpartySiteId *string                           `json:"counterpartySiteId"`
+	IssuerSiteId       *string                           `json:"issuerSiteId"`
+	Type               CreateBusinessDocumentRequestType `json:"type"`
+}
+
+// CreateBusinessDocumentRequestType defines model for CreateBusinessDocumentRequest.Type.
+type CreateBusinessDocumentRequestType string
+
+// CreateInventoryCountRequest defines model for CreateInventoryCountRequest.
+type CreateInventoryCountRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+	ScopeLocationId   *string            `json:"scopeLocationId"`
+	WarehouseId       string             `json:"warehouseId"`
+}
+
+// CreateLocationRequest defines model for CreateLocationRequest.
+type CreateLocationRequest struct {
+	Active           bool                      `json:"active"`
+	Code             string                    `json:"code"`
+	Kind             CreateLocationRequestKind `json:"kind"`
+	Name             string                    `json:"name"`
+	ParentLocationId *string                   `json:"parentLocationId"`
+	WarehouseId      string                    `json:"warehouseId"`
+}
+
+// CreateLocationRequestKind defines model for CreateLocationRequest.Kind.
+type CreateLocationRequestKind string
+
+// CreateLotRequest defines model for CreateLotRequest.
+type CreateLotRequest struct {
+	Active          bool                `json:"active"`
+	Code            string              `json:"code"`
+	ExpiresOn       *openapi_types.Date `json:"expiresOn"`
+	ProductFamilyId string              `json:"productFamilyId"`
+}
+
+// CreatePackageContentRequest defines model for CreatePackageContentRequest.
+type CreatePackageContentRequest struct {
+	ChildProductId  string `json:"childProductId"`
+	ParentProductId string `json:"parentProductId"`
+
+	// Quantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	Quantity PositiveDecimal `json:"quantity"`
+}
+
+// CreatePartyRequest defines model for CreatePartyRequest.
+type CreatePartyRequest struct {
+	Active bool                      `json:"active"`
+	Code   string                    `json:"code"`
+	Name   string                    `json:"name"`
+	Roles  []CreatePartyRequestRoles `json:"roles"`
+}
+
+// CreatePartyRequestRoles defines model for CreatePartyRequest.Roles.
+type CreatePartyRequestRoles string
+
+// CreateProductFamilyRequest defines model for CreateProductFamilyRequest.
+type CreateProductFamilyRequest struct {
+	Active bool   `json:"active"`
+	Code   string `json:"code"`
+	Name   string `json:"name"`
+}
+
+// CreateProductIdentifierRequest defines model for CreateProductIdentifierRequest.
+type CreateProductIdentifierRequest struct {
+	Code         string  `json:"code"`
+	ProductId    string  `json:"productId"`
+	Scheme       string  `json:"scheme"`
+	ScopePartyId *string `json:"scopePartyId,omitempty"`
+}
+
+// CreateProductRequest defines model for CreateProductRequest.
+type CreateProductRequest struct {
+	Active          bool   `json:"active"`
+	Code            string `json:"code"`
+	Name            string `json:"name"`
+	PackageKind     string `json:"packageKind"`
+	ProductFamilyId string `json:"productFamilyId"`
+	QuantityScale   int    `json:"quantityScale"`
+	UnitLabel       string `json:"unitLabel"`
+}
+
+// CreateSiteRequest defines model for CreateSiteRequest.
+type CreateSiteRequest struct {
+	Active  bool   `json:"active"`
+	Code    string `json:"code"`
+	Name    string `json:"name"`
+	PartyId string `json:"partyId"`
+}
+
+// CreateStockPostingRequest defines model for CreateStockPostingRequest.
+type CreateStockPostingRequest struct {
+	ClientOperationId openapi_types.UUID                   `json:"clientOperationId"`
+	Lines             []StockPostingLine                   `json:"lines"`
+	PostingType       CreateStockPostingRequestPostingType `json:"postingType"`
+	ReversesPostingId *string                              `json:"reversesPostingId,omitempty"`
+}
+
+// CreateStockPostingRequestPostingType defines model for CreateStockPostingRequest.PostingType.
+type CreateStockPostingRequestPostingType string
+
+// CreateWarehouseRequest defines model for CreateWarehouseRequest.
+type CreateWarehouseRequest struct {
+	Active         bool   `json:"active"`
+	Code           string `json:"code"`
+	Name           string `json:"name"`
+	OperatorSiteId string `json:"operatorSiteId"`
+}
+
+// CreateWarehouseWorkRequest defines model for CreateWarehouseWorkRequest.
+type CreateWarehouseWorkRequest struct {
+	ClientOperationId openapi_types.UUID             `json:"clientOperationId"`
+	Type              CreateWarehouseWorkRequestType `json:"type"`
+}
+
+// CreateWarehouseWorkRequestType defines model for CreateWarehouseWorkRequest.Type.
+type CreateWarehouseWorkRequestType string
+
 // CurrentUser defines model for CurrentUser.
 type CurrentUser struct {
 	DisplayName string `json:"displayName"`
 	UserId      string `json:"userId"`
 }
+
+// Decimal Exact signed decimal, including zero
+type Decimal = string
 
 // DisplayValue defines model for DisplayValue.
 type DisplayValue struct {
@@ -425,6 +1967,15 @@ type DisplayValue struct {
 	Label   LocalizedText `json:"label"`
 	Value   string        `json:"value"`
 }
+
+// DocumentTransitionResult defines model for DocumentTransitionResult.
+type DocumentTransitionResult struct {
+	DocumentId string                         `json:"documentId"`
+	Status     DocumentTransitionResultStatus `json:"status"`
+}
+
+// DocumentTransitionResultStatus defines model for DocumentTransitionResult.Status.
+type DocumentTransitionResultStatus string
 
 // ErrorParameter defines model for ErrorParameter.
 type ErrorParameter struct {
@@ -448,6 +1999,42 @@ type FieldError struct {
 
 	// TargetItemId Item whose action input failed validation; omitted for request-wide fields
 	TargetItemId *string `json:"targetItemId,omitempty"`
+}
+
+// InventoryCount defines model for InventoryCount.
+type InventoryCount struct {
+	ApprovedAt      *time.Time           `json:"approvedAt,omitempty"`
+	CountId         string               `json:"countId"`
+	Lines           []InventoryCountLine `json:"lines"`
+	OpenedAt        time.Time            `json:"openedAt"`
+	ScopeLocationId *string              `json:"scopeLocationId"`
+	State           InventoryCountState  `json:"state"`
+	WarehouseId     string               `json:"warehouseId"`
+}
+
+// InventoryCountState defines model for InventoryCount.State.
+type InventoryCountState string
+
+// InventoryCountLine defines model for InventoryCountLine.
+type InventoryCountLine struct {
+	BaselinePostingSequence int `json:"baselinePostingSequence"`
+
+	// BaselineQuantity Exact signed decimal, including zero
+	BaselineQuantity Decimal `json:"baselineQuantity"`
+	CountLineId      string  `json:"countLineId"`
+
+	// CountedQuantity Exact nonnegative decimal, including explicit zero for an observed empty count
+	CountedQuantity NonnegativeDecimal `json:"countedQuantity"`
+	LocationId      string             `json:"locationId"`
+	LotId           *string            `json:"lotId"`
+	OwnerPartyId    string             `json:"ownerPartyId"`
+	ProductId       string             `json:"productId"`
+	Version         int                `json:"version"`
+}
+
+// IssueBusinessDocumentRequest defines model for IssueBusinessDocumentRequest.
+type IssueBusinessDocumentRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
 }
 
 // ItemReference defines model for ItemReference.
@@ -475,6 +2062,46 @@ type LocalizedText struct {
 	Ja string `json:"ja"`
 }
 
+// Location defines model for Location.
+type Location struct {
+	Active           bool         `json:"active"`
+	Code             string       `json:"code"`
+	Kind             LocationKind `json:"kind"`
+	LocationId       string       `json:"locationId"`
+	Name             string       `json:"name"`
+	ParentLocationId *string      `json:"parentLocationId"`
+	WarehouseId      string       `json:"warehouseId"`
+}
+
+// LocationKind defines model for Location.Kind.
+type LocationKind string
+
+// LocationPage defines model for LocationPage.
+type LocationPage struct {
+	HasMore    bool       `json:"hasMore"`
+	Items      []Location `json:"items"`
+	NextCursor *string    `json:"nextCursor,omitempty"`
+}
+
+// Lot defines model for Lot.
+type Lot struct {
+	Active          bool                `json:"active"`
+	Code            string              `json:"code"`
+	ExpiresOn       *openapi_types.Date `json:"expiresOn"`
+	LotId           string              `json:"lotId"`
+	ProductFamilyId string              `json:"productFamilyId"`
+}
+
+// LotPage defines model for LotPage.
+type LotPage struct {
+	HasMore    bool    `json:"hasMore"`
+	Items      []Lot   `json:"items"`
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// NonnegativeDecimal Exact nonnegative decimal, including explicit zero for an observed empty count
+type NonnegativeDecimal = string
+
 // OperationStatus defines model for OperationStatus.
 type OperationStatus struct {
 	ClientOperationId openapi_types.UUID     `json:"clientOperationId"`
@@ -487,6 +2114,119 @@ type OperationStatus struct {
 
 // OperationStatusState defines model for OperationStatus.State.
 type OperationStatusState string
+
+// PackageContent defines model for PackageContent.
+type PackageContent struct {
+	ChildProductId  string `json:"childProductId"`
+	ParentProductId string `json:"parentProductId"`
+
+	// Quantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	Quantity PositiveDecimal `json:"quantity"`
+}
+
+// PackageContentPage defines model for PackageContentPage.
+type PackageContentPage struct {
+	HasMore    bool             `json:"hasMore"`
+	Items      []PackageContent `json:"items"`
+	NextCursor *string          `json:"nextCursor,omitempty"`
+}
+
+// PackageConversionSnapshot defines model for PackageConversionSnapshot.
+type PackageConversionSnapshot struct {
+	ChildProductId                   string `json:"childProductId"`
+	ContainedChildAtomsPerParentUnit int    `json:"containedChildAtomsPerParentUnit"`
+	ParentProductId                  string `json:"parentProductId"`
+	ParentQuantityScale              int    `json:"parentQuantityScale"`
+}
+
+// Party defines model for Party.
+type Party struct {
+	Active  bool         `json:"active"`
+	Code    string       `json:"code"`
+	Name    string       `json:"name"`
+	PartyId string       `json:"partyId"`
+	Roles   []PartyRoles `json:"roles"`
+}
+
+// PartyRoles defines model for Party.Roles.
+type PartyRoles string
+
+// PartyPage defines model for PartyPage.
+type PartyPage struct {
+	HasMore    bool    `json:"hasMore"`
+	Items      []Party `json:"items"`
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// PositiveDecimal Exact positive decimal; interpretation uses the product quantity scale where applicable
+type PositiveDecimal = string
+
+// Product defines model for Product.
+type Product struct {
+	Active          bool   `json:"active"`
+	Code            string `json:"code"`
+	Name            string `json:"name"`
+	PackageKind     string `json:"packageKind"`
+	ProductFamilyId string `json:"productFamilyId"`
+	ProductId       string `json:"productId"`
+	QuantityScale   int    `json:"quantityScale"`
+	UnitLabel       string `json:"unitLabel"`
+}
+
+// ProductFamily defines model for ProductFamily.
+type ProductFamily struct {
+	Active          bool   `json:"active"`
+	Code            string `json:"code"`
+	Name            string `json:"name"`
+	ProductFamilyId string `json:"productFamilyId"`
+}
+
+// ProductFamilyPage defines model for ProductFamilyPage.
+type ProductFamilyPage struct {
+	HasMore    bool            `json:"hasMore"`
+	Items      []ProductFamily `json:"items"`
+	NextCursor *string         `json:"nextCursor,omitempty"`
+}
+
+// ProductIdentifier defines model for ProductIdentifier.
+type ProductIdentifier struct {
+	Code                string  `json:"code"`
+	ProductId           string  `json:"productId"`
+	ProductIdentifierId string  `json:"productIdentifierId"`
+	Scheme              string  `json:"scheme"`
+	ScopePartyId        *string `json:"scopePartyId"`
+}
+
+// ProductIdentifierPage defines model for ProductIdentifierPage.
+type ProductIdentifierPage struct {
+	HasMore    bool                `json:"hasMore"`
+	Items      []ProductIdentifier `json:"items"`
+	NextCursor *string             `json:"nextCursor,omitempty"`
+}
+
+// ProductPage defines model for ProductPage.
+type ProductPage struct {
+	HasMore    bool      `json:"hasMore"`
+	Items      []Product `json:"items"`
+	NextCursor *string   `json:"nextCursor,omitempty"`
+}
+
+// RecordInventoryCountLineRequest defines model for RecordInventoryCountLineRequest.
+type RecordInventoryCountLineRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+
+	// CountedQuantity Exact nonnegative decimal, including explicit zero for an observed empty count
+	CountedQuantity NonnegativeDecimal `json:"countedQuantity"`
+	LocationId      string             `json:"locationId"`
+	LotId           *string            `json:"lotId"`
+	OwnerPartyId    string             `json:"ownerPartyId"`
+	ProductId       string             `json:"productId"`
+}
+
+// ReleaseWarehouseWorkRequest defines model for ReleaseWarehouseWorkRequest.
+type ReleaseWarehouseWorkRequest struct {
+	ClientOperationId openapi_types.UUID `json:"clientOperationId"`
+}
 
 // RouteDefinition defines model for RouteDefinition.
 type RouteDefinition struct {
@@ -512,6 +2252,25 @@ type SessionConfiguration struct {
 	Routes               []RouteDefinition    `json:"routes"`
 	SchemaVersion        int                  `json:"schemaVersion"`
 	Workflows            []WorkflowDefinition `json:"workflows"`
+}
+
+// SignedDecimal Exact nonzero signed decimal, never a floating-point JSON number
+type SignedDecimal = string
+
+// Site defines model for Site.
+type Site struct {
+	Active  bool   `json:"active"`
+	Code    string `json:"code"`
+	Name    string `json:"name"`
+	PartyId string `json:"partyId"`
+	SiteId  string `json:"siteId"`
+}
+
+// SitePage defines model for SitePage.
+type SitePage struct {
+	HasMore    bool    `json:"hasMore"`
+	Items      []Site  `json:"items"`
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
 // Step1Item defines model for Step1Item.
@@ -550,8 +2309,134 @@ type Step2ItemPage struct {
 	Step1Item  ItemReference `json:"step1Item"`
 }
 
+// StockBalance defines model for StockBalance.
+type StockBalance struct {
+	AsOfPostingSequence int     `json:"asOfPostingSequence"`
+	LocationId          string  `json:"locationId"`
+	LotId               *string `json:"lotId"`
+	OwnerPartyId        string  `json:"ownerPartyId"`
+	ProductId           string  `json:"productId"`
+
+	// Quantity Exact signed decimal, including zero
+	Quantity Decimal `json:"quantity"`
+}
+
+// StockBalancePage defines model for StockBalancePage.
+type StockBalancePage struct {
+	HasMore    bool           `json:"hasMore"`
+	Items      []StockBalance `json:"items"`
+	NextCursor *string        `json:"nextCursor,omitempty"`
+}
+
+// StockPosting defines model for StockPosting.
+type StockPosting struct {
+	ClientOperationId  openapi_types.UUID         `json:"clientOperationId"`
+	Lines              []StockPostingLine         `json:"lines"`
+	PackageConversion  *PackageConversionSnapshot `json:"packageConversion"`
+	PostedAt           time.Time                  `json:"postedAt"`
+	PostingId          string                     `json:"postingId"`
+	PostingSequence    int                        `json:"postingSequence"`
+	PostingType        StockPostingPostingType    `json:"postingType"`
+	ReversesPostingId  *string                    `json:"reversesPostingId,omitempty"`
+	SourceCountId      *string                    `json:"sourceCountId,omitempty"`
+	SourceWorkResultId *string                    `json:"sourceWorkResultId,omitempty"`
+}
+
+// StockPostingPostingType defines model for StockPosting.PostingType.
+type StockPostingPostingType string
+
+// StockPostingLine defines model for StockPostingLine.
+type StockPostingLine struct {
+	AccountKind  StockPostingLineAccountKind `json:"accountKind"`
+	LineNo       int                         `json:"lineNo"`
+	LocationId   *string                     `json:"locationId"`
+	LotId        *string                     `json:"lotId"`
+	OwnerPartyId string                      `json:"ownerPartyId"`
+	ProductId    string                      `json:"productId"`
+
+	// QuantityDelta Exact nonzero signed decimal, never a floating-point JSON number
+	QuantityDelta SignedDecimal `json:"quantityDelta"`
+}
+
+// StockPostingLineAccountKind defines model for StockPostingLine.AccountKind.
+type StockPostingLineAccountKind string
+
 // TechnicalId defines model for TechnicalId.
 type TechnicalId = string
+
+// UpdateLocationRequest defines model for UpdateLocationRequest.
+type UpdateLocationRequest struct {
+	Active           *bool                      `json:"active,omitempty"`
+	Code             *string                    `json:"code,omitempty"`
+	Kind             *UpdateLocationRequestKind `json:"kind,omitempty"`
+	Name             *string                    `json:"name,omitempty"`
+	ParentLocationId *string                    `json:"parentLocationId,omitempty"`
+	WarehouseId      *string                    `json:"warehouseId,omitempty"`
+}
+
+// UpdateLocationRequestKind defines model for UpdateLocationRequest.Kind.
+type UpdateLocationRequestKind string
+
+// UpdateLotRequest defines model for UpdateLotRequest.
+type UpdateLotRequest struct {
+	Active          *bool               `json:"active,omitempty"`
+	Code            *string             `json:"code,omitempty"`
+	ExpiresOn       *openapi_types.Date `json:"expiresOn,omitempty"`
+	ProductFamilyId *string             `json:"productFamilyId,omitempty"`
+}
+
+// UpdatePartyRequest defines model for UpdatePartyRequest.
+type UpdatePartyRequest struct {
+	Active *bool                      `json:"active,omitempty"`
+	Code   *string                    `json:"code,omitempty"`
+	Name   *string                    `json:"name,omitempty"`
+	Roles  *[]UpdatePartyRequestRoles `json:"roles,omitempty"`
+}
+
+// UpdatePartyRequestRoles defines model for UpdatePartyRequest.Roles.
+type UpdatePartyRequestRoles string
+
+// UpdateProductFamilyRequest defines model for UpdateProductFamilyRequest.
+type UpdateProductFamilyRequest struct {
+	Active *bool   `json:"active,omitempty"`
+	Code   *string `json:"code,omitempty"`
+	Name   *string `json:"name,omitempty"`
+}
+
+// UpdateProductIdentifierRequest defines model for UpdateProductIdentifierRequest.
+type UpdateProductIdentifierRequest struct {
+	Code         *string `json:"code,omitempty"`
+	ProductId    *string `json:"productId,omitempty"`
+	Scheme       *string `json:"scheme,omitempty"`
+	ScopePartyId *string `json:"scopePartyId,omitempty"`
+}
+
+// UpdateProductRequest defines model for UpdateProductRequest.
+type UpdateProductRequest struct {
+	Active          *bool   `json:"active,omitempty"`
+	Code            *string `json:"code,omitempty"`
+	Name            *string `json:"name,omitempty"`
+	PackageKind     *string `json:"packageKind,omitempty"`
+	ProductFamilyId *string `json:"productFamilyId,omitempty"`
+	QuantityScale   *int    `json:"quantityScale,omitempty"`
+	UnitLabel       *string `json:"unitLabel,omitempty"`
+}
+
+// UpdateSiteRequest defines model for UpdateSiteRequest.
+type UpdateSiteRequest struct {
+	Active  *bool   `json:"active,omitempty"`
+	Code    *string `json:"code,omitempty"`
+	Name    *string `json:"name,omitempty"`
+	PartyId *string `json:"partyId,omitempty"`
+}
+
+// UpdateWarehouseRequest defines model for UpdateWarehouseRequest.
+type UpdateWarehouseRequest struct {
+	Active         *bool   `json:"active,omitempty"`
+	Code           *string `json:"code,omitempty"`
+	Name           *string `json:"name,omitempty"`
+	OperatorSiteId *string `json:"operatorSiteId,omitempty"`
+}
 
 // ValidationErrorResponse defines model for ValidationErrorResponse.
 type ValidationErrorResponse struct {
@@ -561,6 +2446,90 @@ type ValidationErrorResponse struct {
 	Parameters  []ErrorParameter   `json:"parameters"`
 	Retryable   bool               `json:"retryable"`
 }
+
+// Warehouse defines model for Warehouse.
+type Warehouse struct {
+	Active         bool   `json:"active"`
+	Code           string `json:"code"`
+	Name           string `json:"name"`
+	OperatorSiteId string `json:"operatorSiteId"`
+	WarehouseId    string `json:"warehouseId"`
+}
+
+// WarehousePage defines model for WarehousePage.
+type WarehousePage struct {
+	HasMore    bool        `json:"hasMore"`
+	Items      []Warehouse `json:"items"`
+	NextCursor *string     `json:"nextCursor,omitempty"`
+}
+
+// WarehouseWork defines model for WarehouseWork.
+type WarehouseWork struct {
+	Lines  []WarehouseWorkLine `json:"lines"`
+	Status WarehouseWorkStatus `json:"status"`
+	Type   WarehouseWorkType   `json:"type"`
+	WorkId string              `json:"workId"`
+}
+
+// WarehouseWorkStatus defines model for WarehouseWork.Status.
+type WarehouseWorkStatus string
+
+// WarehouseWorkType defines model for WarehouseWork.Type.
+type WarehouseWorkType string
+
+// WarehouseWorkLine defines model for WarehouseWorkLine.
+type WarehouseWorkLine struct {
+	Allocations []WorkAllocation `json:"allocations"`
+
+	// ConfirmedQuantity Exact nonnegative decimal, including explicit zero for an observed empty count
+	ConfirmedQuantity     NonnegativeDecimal `json:"confirmedQuantity"`
+	DestinationLocationId *string            `json:"destinationLocationId"`
+	LineNo                int                `json:"lineNo"`
+	LotId                 *string            `json:"lotId"`
+	OwnerPartyId          string             `json:"ownerPartyId"`
+
+	// PlannedQuantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	PlannedQuantity  PositiveDecimal `json:"plannedQuantity"`
+	ProductId        string          `json:"productId"`
+	Results          []WorkResult    `json:"results"`
+	SourceLocationId *string         `json:"sourceLocationId"`
+	WorkLineId       string          `json:"workLineId"`
+}
+
+// WarehouseWorkPage defines model for WarehouseWorkPage.
+type WarehouseWorkPage struct {
+	HasMore    bool            `json:"hasMore"`
+	Items      []WarehouseWork `json:"items"`
+	NextCursor *string         `json:"nextCursor,omitempty"`
+}
+
+// WorkAllocation defines model for WorkAllocation.
+type WorkAllocation struct {
+	// AllocatedQuantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	AllocatedQuantity PositiveDecimal `json:"allocatedQuantity"`
+	DocumentLineId    string          `json:"documentLineId"`
+	WorkLineId        string          `json:"workLineId"`
+}
+
+// WorkResult defines model for WorkResult.
+type WorkResult struct {
+	PerformedAt time.Time `json:"performedAt"`
+	PostingId   string    `json:"postingId"`
+
+	// Quantity Exact positive decimal; interpretation uses the product quantity scale where applicable
+	Quantity   PositiveDecimal `json:"quantity"`
+	ResultId   string          `json:"resultId"`
+	WorkLineId string          `json:"workLineId"`
+}
+
+// WorkTransitionResult defines model for WorkTransitionResult.
+type WorkTransitionResult struct {
+	Status WorkTransitionResultStatus `json:"status"`
+	WorkId string                     `json:"workId"`
+}
+
+// WorkTransitionResultStatus defines model for WorkTransitionResult.Status.
+type WorkTransitionResultStatus string
 
 // WorkflowDefinition defines model for WorkflowDefinition.
 type WorkflowDefinition struct {
@@ -585,6 +2554,9 @@ type ActionId = string
 // Cursor defines model for Cursor.
 type Cursor = string
 
+// DocumentId defines model for DocumentId.
+type DocumentId = string
+
 // IdempotencyKey defines model for IdempotencyKey.
 type IdempotencyKey = openapi_types.UUID
 
@@ -597,6 +2569,12 @@ type PageSize = int
 // RequestId defines model for RequestId.
 type RequestId = openapi_types.UUID
 
+// WorkId defines model for WorkId.
+type WorkId = string
+
+// WorkLineId defines model for WorkLineId.
+type WorkLineId = string
+
 // WorkflowId defines model for WorkflowId.
 type WorkflowId = string
 
@@ -605,6 +2583,9 @@ type BadRequest = ErrorResponse
 
 // Conflict defines model for Conflict.
 type Conflict = ErrorResponse
+
+// ExpiredIdempotencyKey defines model for ExpiredIdempotencyKey.
+type ExpiredIdempotencyKey = ErrorResponse
 
 // Forbidden defines model for Forbidden.
 type Forbidden = ErrorResponse
@@ -624,6 +2605,289 @@ type Unauthorized = ErrorResponse
 // ValidationFailed defines model for ValidationFailed.
 type ValidationFailed = ValidationErrorResponse
 
+// ListBusinessDocumentsParams defines parameters for ListBusinessDocuments.
+type ListBusinessDocumentsParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListBusinessDocumentsParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListBusinessDocumentsParamsAcceptLanguage defines parameters for ListBusinessDocuments.
+type ListBusinessDocumentsParamsAcceptLanguage string
+
+// CreateBusinessDocumentParams defines parameters for CreateBusinessDocument.
+type CreateBusinessDocumentParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateBusinessDocumentParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateBusinessDocumentParamsAcceptLanguage defines parameters for CreateBusinessDocument.
+type CreateBusinessDocumentParamsAcceptLanguage string
+
+// GetBusinessDocumentParams defines parameters for GetBusinessDocument.
+type GetBusinessDocumentParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetBusinessDocumentParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetBusinessDocumentParamsAcceptLanguage defines parameters for GetBusinessDocument.
+type GetBusinessDocumentParamsAcceptLanguage string
+
+// IssueBusinessDocumentParams defines parameters for IssueBusinessDocument.
+type IssueBusinessDocumentParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage IssueBusinessDocumentParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// IssueBusinessDocumentParamsAcceptLanguage defines parameters for IssueBusinessDocument.
+type IssueBusinessDocumentParamsAcceptLanguage string
+
+// AddBusinessDocumentLineParams defines parameters for AddBusinessDocumentLine.
+type AddBusinessDocumentLineParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage AddBusinessDocumentLineParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// AddBusinessDocumentLineParamsAcceptLanguage defines parameters for AddBusinessDocumentLine.
+type AddBusinessDocumentLineParamsAcceptLanguage string
+
+// CreateInventoryCountParams defines parameters for CreateInventoryCount.
+type CreateInventoryCountParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateInventoryCountParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateInventoryCountParamsAcceptLanguage defines parameters for CreateInventoryCount.
+type CreateInventoryCountParamsAcceptLanguage string
+
+// GetInventoryCountParams defines parameters for GetInventoryCount.
+type GetInventoryCountParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetInventoryCountParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetInventoryCountParamsAcceptLanguage defines parameters for GetInventoryCount.
+type GetInventoryCountParamsAcceptLanguage string
+
+// ApproveInventoryCountParams defines parameters for ApproveInventoryCount.
+type ApproveInventoryCountParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ApproveInventoryCountParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// ApproveInventoryCountParamsAcceptLanguage defines parameters for ApproveInventoryCount.
+type ApproveInventoryCountParamsAcceptLanguage string
+
+// RecordInventoryCountLineParams defines parameters for RecordInventoryCountLine.
+type RecordInventoryCountLineParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage RecordInventoryCountLineParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// RecordInventoryCountLineParamsAcceptLanguage defines parameters for RecordInventoryCountLine.
+type RecordInventoryCountLineParamsAcceptLanguage string
+
+// ListLocationsParams defines parameters for ListLocations.
+type ListLocationsParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListLocationsParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListLocationsParamsAcceptLanguage defines parameters for ListLocations.
+type ListLocationsParamsAcceptLanguage string
+
+// CreateLocationParams defines parameters for CreateLocation.
+type CreateLocationParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateLocationParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateLocationParamsAcceptLanguage defines parameters for CreateLocation.
+type CreateLocationParamsAcceptLanguage string
+
+// GetLocationParams defines parameters for GetLocation.
+type GetLocationParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetLocationParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetLocationParamsAcceptLanguage defines parameters for GetLocation.
+type GetLocationParamsAcceptLanguage string
+
+// UpdateLocationParams defines parameters for UpdateLocation.
+type UpdateLocationParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateLocationParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateLocationParamsAcceptLanguage defines parameters for UpdateLocation.
+type UpdateLocationParamsAcceptLanguage string
+
+// ListLotsParams defines parameters for ListLots.
+type ListLotsParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListLotsParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListLotsParamsAcceptLanguage defines parameters for ListLots.
+type ListLotsParamsAcceptLanguage string
+
+// CreateLotParams defines parameters for CreateLot.
+type CreateLotParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateLotParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateLotParamsAcceptLanguage defines parameters for CreateLot.
+type CreateLotParamsAcceptLanguage string
+
+// GetLotParams defines parameters for GetLot.
+type GetLotParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetLotParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetLotParamsAcceptLanguage defines parameters for GetLot.
+type GetLotParamsAcceptLanguage string
+
+// UpdateLotParams defines parameters for UpdateLot.
+type UpdateLotParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateLotParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateLotParamsAcceptLanguage defines parameters for UpdateLot.
+type UpdateLotParamsAcceptLanguage string
+
 // GetOperationParams defines parameters for GetOperation.
 type GetOperationParams struct {
 	// AcceptLanguage Resolved application locale; initially ja or en
@@ -635,6 +2899,304 @@ type GetOperationParams struct {
 
 // GetOperationParamsAcceptLanguage defines parameters for GetOperation.
 type GetOperationParamsAcceptLanguage string
+
+// ListPackageContentsParams defines parameters for ListPackageContents.
+type ListPackageContentsParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListPackageContentsParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListPackageContentsParamsAcceptLanguage defines parameters for ListPackageContents.
+type ListPackageContentsParamsAcceptLanguage string
+
+// CreatePackageContentParams defines parameters for CreatePackageContent.
+type CreatePackageContentParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreatePackageContentParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreatePackageContentParamsAcceptLanguage defines parameters for CreatePackageContent.
+type CreatePackageContentParamsAcceptLanguage string
+
+// ListPartiesParams defines parameters for ListParties.
+type ListPartiesParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListPartiesParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListPartiesParamsAcceptLanguage defines parameters for ListParties.
+type ListPartiesParamsAcceptLanguage string
+
+// CreatePartyParams defines parameters for CreateParty.
+type CreatePartyParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreatePartyParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreatePartyParamsAcceptLanguage defines parameters for CreateParty.
+type CreatePartyParamsAcceptLanguage string
+
+// GetPartyParams defines parameters for GetParty.
+type GetPartyParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetPartyParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetPartyParamsAcceptLanguage defines parameters for GetParty.
+type GetPartyParamsAcceptLanguage string
+
+// UpdatePartyParams defines parameters for UpdateParty.
+type UpdatePartyParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdatePartyParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdatePartyParamsAcceptLanguage defines parameters for UpdateParty.
+type UpdatePartyParamsAcceptLanguage string
+
+// ListProductFamiliesParams defines parameters for ListProductFamilies.
+type ListProductFamiliesParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListProductFamiliesParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListProductFamiliesParamsAcceptLanguage defines parameters for ListProductFamilies.
+type ListProductFamiliesParamsAcceptLanguage string
+
+// CreateProductFamilyParams defines parameters for CreateProductFamily.
+type CreateProductFamilyParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateProductFamilyParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateProductFamilyParamsAcceptLanguage defines parameters for CreateProductFamily.
+type CreateProductFamilyParamsAcceptLanguage string
+
+// GetProductFamilyParams defines parameters for GetProductFamily.
+type GetProductFamilyParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetProductFamilyParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetProductFamilyParamsAcceptLanguage defines parameters for GetProductFamily.
+type GetProductFamilyParamsAcceptLanguage string
+
+// UpdateProductFamilyParams defines parameters for UpdateProductFamily.
+type UpdateProductFamilyParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateProductFamilyParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateProductFamilyParamsAcceptLanguage defines parameters for UpdateProductFamily.
+type UpdateProductFamilyParamsAcceptLanguage string
+
+// ListProductIdentifiersParams defines parameters for ListProductIdentifiers.
+type ListProductIdentifiersParams struct {
+	Cursor       *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize     *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+	Scheme       *string   `form:"scheme,omitempty" json:"scheme,omitempty"`
+	Code         *string   `form:"code,omitempty" json:"code,omitempty"`
+	ScopePartyId *string   `form:"scopePartyId,omitempty" json:"scopePartyId,omitempty"`
+	ProductId    *string   `form:"productId,omitempty" json:"productId,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListProductIdentifiersParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListProductIdentifiersParamsAcceptLanguage defines parameters for ListProductIdentifiers.
+type ListProductIdentifiersParamsAcceptLanguage string
+
+// CreateProductIdentifierParams defines parameters for CreateProductIdentifier.
+type CreateProductIdentifierParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateProductIdentifierParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateProductIdentifierParamsAcceptLanguage defines parameters for CreateProductIdentifier.
+type CreateProductIdentifierParamsAcceptLanguage string
+
+// GetProductIdentifierParams defines parameters for GetProductIdentifier.
+type GetProductIdentifierParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetProductIdentifierParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetProductIdentifierParamsAcceptLanguage defines parameters for GetProductIdentifier.
+type GetProductIdentifierParamsAcceptLanguage string
+
+// UpdateProductIdentifierParams defines parameters for UpdateProductIdentifier.
+type UpdateProductIdentifierParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateProductIdentifierParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateProductIdentifierParamsAcceptLanguage defines parameters for UpdateProductIdentifier.
+type UpdateProductIdentifierParamsAcceptLanguage string
+
+// ListProductsParams defines parameters for ListProducts.
+type ListProductsParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListProductsParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListProductsParamsAcceptLanguage defines parameters for ListProducts.
+type ListProductsParamsAcceptLanguage string
+
+// CreateProductParams defines parameters for CreateProduct.
+type CreateProductParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateProductParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateProductParamsAcceptLanguage defines parameters for CreateProduct.
+type CreateProductParamsAcceptLanguage string
+
+// GetProductParams defines parameters for GetProduct.
+type GetProductParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetProductParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetProductParamsAcceptLanguage defines parameters for GetProduct.
+type GetProductParamsAcceptLanguage string
+
+// UpdateProductParams defines parameters for UpdateProduct.
+type UpdateProductParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateProductParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateProductParamsAcceptLanguage defines parameters for UpdateProduct.
+type UpdateProductParamsAcceptLanguage string
 
 // GetSessionConfigurationParams defines parameters for GetSessionConfiguration.
 type GetSessionConfigurationParams struct {
@@ -648,6 +3210,307 @@ type GetSessionConfigurationParams struct {
 // GetSessionConfigurationParamsAcceptLanguage defines parameters for GetSessionConfiguration.
 type GetSessionConfigurationParamsAcceptLanguage string
 
+// ListSitesParams defines parameters for ListSites.
+type ListSitesParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListSitesParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListSitesParamsAcceptLanguage defines parameters for ListSites.
+type ListSitesParamsAcceptLanguage string
+
+// CreateSiteParams defines parameters for CreateSite.
+type CreateSiteParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateSiteParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateSiteParamsAcceptLanguage defines parameters for CreateSite.
+type CreateSiteParamsAcceptLanguage string
+
+// GetSiteParams defines parameters for GetSite.
+type GetSiteParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetSiteParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetSiteParamsAcceptLanguage defines parameters for GetSite.
+type GetSiteParamsAcceptLanguage string
+
+// UpdateSiteParams defines parameters for UpdateSite.
+type UpdateSiteParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateSiteParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateSiteParamsAcceptLanguage defines parameters for UpdateSite.
+type UpdateSiteParamsAcceptLanguage string
+
+// ListStockBalancesParams defines parameters for ListStockBalances.
+type ListStockBalancesParams struct {
+	WarehouseId  string    `form:"warehouseId" json:"warehouseId"`
+	OwnerPartyId *string   `form:"ownerPartyId,omitempty" json:"ownerPartyId,omitempty"`
+	ProductId    *string   `form:"productId,omitempty" json:"productId,omitempty"`
+	Cursor       *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize     *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListStockBalancesParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListStockBalancesParamsAcceptLanguage defines parameters for ListStockBalances.
+type ListStockBalancesParamsAcceptLanguage string
+
+// CreateStockPostingParams defines parameters for CreateStockPosting.
+type CreateStockPostingParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateStockPostingParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateStockPostingParamsAcceptLanguage defines parameters for CreateStockPosting.
+type CreateStockPostingParamsAcceptLanguage string
+
+// GetStockPostingParams defines parameters for GetStockPosting.
+type GetStockPostingParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetStockPostingParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetStockPostingParamsAcceptLanguage defines parameters for GetStockPosting.
+type GetStockPostingParamsAcceptLanguage string
+
+// ListWarehouseWorksParams defines parameters for ListWarehouseWorks.
+type ListWarehouseWorksParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListWarehouseWorksParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListWarehouseWorksParamsAcceptLanguage defines parameters for ListWarehouseWorks.
+type ListWarehouseWorksParamsAcceptLanguage string
+
+// CreateWarehouseWorkParams defines parameters for CreateWarehouseWork.
+type CreateWarehouseWorkParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateWarehouseWorkParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateWarehouseWorkParamsAcceptLanguage defines parameters for CreateWarehouseWork.
+type CreateWarehouseWorkParamsAcceptLanguage string
+
+// GetWarehouseWorkParams defines parameters for GetWarehouseWork.
+type GetWarehouseWorkParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetWarehouseWorkParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetWarehouseWorkParamsAcceptLanguage defines parameters for GetWarehouseWork.
+type GetWarehouseWorkParamsAcceptLanguage string
+
+// AddWarehouseWorkLineParams defines parameters for AddWarehouseWorkLine.
+type AddWarehouseWorkLineParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage AddWarehouseWorkLineParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// AddWarehouseWorkLineParamsAcceptLanguage defines parameters for AddWarehouseWorkLine.
+type AddWarehouseWorkLineParamsAcceptLanguage string
+
+// AllocateWarehouseWorkLineParams defines parameters for AllocateWarehouseWorkLine.
+type AllocateWarehouseWorkLineParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage AllocateWarehouseWorkLineParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// AllocateWarehouseWorkLineParamsAcceptLanguage defines parameters for AllocateWarehouseWorkLine.
+type AllocateWarehouseWorkLineParamsAcceptLanguage string
+
+// ConfirmWarehouseWorkLineParams defines parameters for ConfirmWarehouseWorkLine.
+type ConfirmWarehouseWorkLineParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ConfirmWarehouseWorkLineParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// ConfirmWarehouseWorkLineParamsAcceptLanguage defines parameters for ConfirmWarehouseWorkLine.
+type ConfirmWarehouseWorkLineParamsAcceptLanguage string
+
+// ReleaseWarehouseWorkParams defines parameters for ReleaseWarehouseWork.
+type ReleaseWarehouseWorkParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ReleaseWarehouseWorkParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// ReleaseWarehouseWorkParamsAcceptLanguage defines parameters for ReleaseWarehouseWork.
+type ReleaseWarehouseWorkParamsAcceptLanguage string
+
+// ListWarehousesParams defines parameters for ListWarehouses.
+type ListWarehousesParams struct {
+	Cursor   *Cursor   `form:"cursor,omitempty" json:"cursor,omitempty"`
+	PageSize *PageSize `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage ListWarehousesParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// ListWarehousesParamsAcceptLanguage defines parameters for ListWarehouses.
+type ListWarehousesParamsAcceptLanguage string
+
+// CreateWarehouseParams defines parameters for CreateWarehouse.
+type CreateWarehouseParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage CreateWarehouseParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// CreateWarehouseParamsAcceptLanguage defines parameters for CreateWarehouse.
+type CreateWarehouseParamsAcceptLanguage string
+
+// GetWarehouseParams defines parameters for GetWarehouse.
+type GetWarehouseParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage GetWarehouseParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+}
+
+// GetWarehouseParamsAcceptLanguage defines parameters for GetWarehouse.
+type GetWarehouseParamsAcceptLanguage string
+
+// UpdateWarehouseParams defines parameters for UpdateWarehouse.
+type UpdateWarehouseParams struct {
+	// AcceptLanguage Resolved application locale; initially ja or en
+	AcceptLanguage UpdateWarehouseParamsAcceptLanguage `json:"Accept-Language"`
+
+	// XRequestId Non-sensitive correlation identifier generated by the client
+	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
+
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// UpdateWarehouseParamsAcceptLanguage defines parameters for UpdateWarehouse.
+type UpdateWarehouseParamsAcceptLanguage string
+
 // ExecuteWorkflowActionParams defines parameters for ExecuteWorkflowAction.
 type ExecuteWorkflowActionParams struct {
 	// AcceptLanguage Resolved application locale; initially ja or en
@@ -656,7 +3519,11 @@ type ExecuteWorkflowActionParams struct {
 	// XRequestId Non-sensitive correlation identifier generated by the client
 	XRequestId *RequestId `json:"X-Request-Id,omitempty"`
 
-	// IdempotencyKey Stable UUID reused for every retry of the same operation
+	// IdempotencyKey Canonical lowercase UUIDv7 reused for every retry of the same operation.
+	// Its timestamp may be at most five minutes ahead of server time and must
+	// be less than 24 hours old. Expired keys are rejected even after the
+	// stored result is deleted. When the request body has clientOperationId,
+	// this header must equal that value.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -707,6 +3574,93 @@ type ListStep2ItemsParams struct {
 
 // ListStep2ItemsParamsAcceptLanguage defines parameters for ListStep2Items.
 type ListStep2ItemsParamsAcceptLanguage string
+
+// CreateBusinessDocumentJSONRequestBody defines body for CreateBusinessDocument for application/json ContentType.
+type CreateBusinessDocumentJSONRequestBody = CreateBusinessDocumentRequest
+
+// IssueBusinessDocumentJSONRequestBody defines body for IssueBusinessDocument for application/json ContentType.
+type IssueBusinessDocumentJSONRequestBody = IssueBusinessDocumentRequest
+
+// AddBusinessDocumentLineJSONRequestBody defines body for AddBusinessDocumentLine for application/json ContentType.
+type AddBusinessDocumentLineJSONRequestBody = AddBusinessDocumentLineRequest
+
+// CreateInventoryCountJSONRequestBody defines body for CreateInventoryCount for application/json ContentType.
+type CreateInventoryCountJSONRequestBody = CreateInventoryCountRequest
+
+// ApproveInventoryCountJSONRequestBody defines body for ApproveInventoryCount for application/json ContentType.
+type ApproveInventoryCountJSONRequestBody = ApproveInventoryCountRequest
+
+// RecordInventoryCountLineJSONRequestBody defines body for RecordInventoryCountLine for application/json ContentType.
+type RecordInventoryCountLineJSONRequestBody = RecordInventoryCountLineRequest
+
+// CreateLocationJSONRequestBody defines body for CreateLocation for application/json ContentType.
+type CreateLocationJSONRequestBody = CreateLocationRequest
+
+// UpdateLocationJSONRequestBody defines body for UpdateLocation for application/json ContentType.
+type UpdateLocationJSONRequestBody = UpdateLocationRequest
+
+// CreateLotJSONRequestBody defines body for CreateLot for application/json ContentType.
+type CreateLotJSONRequestBody = CreateLotRequest
+
+// UpdateLotJSONRequestBody defines body for UpdateLot for application/json ContentType.
+type UpdateLotJSONRequestBody = UpdateLotRequest
+
+// CreatePackageContentJSONRequestBody defines body for CreatePackageContent for application/json ContentType.
+type CreatePackageContentJSONRequestBody = CreatePackageContentRequest
+
+// CreatePartyJSONRequestBody defines body for CreateParty for application/json ContentType.
+type CreatePartyJSONRequestBody = CreatePartyRequest
+
+// UpdatePartyJSONRequestBody defines body for UpdateParty for application/json ContentType.
+type UpdatePartyJSONRequestBody = UpdatePartyRequest
+
+// CreateProductFamilyJSONRequestBody defines body for CreateProductFamily for application/json ContentType.
+type CreateProductFamilyJSONRequestBody = CreateProductFamilyRequest
+
+// UpdateProductFamilyJSONRequestBody defines body for UpdateProductFamily for application/json ContentType.
+type UpdateProductFamilyJSONRequestBody = UpdateProductFamilyRequest
+
+// CreateProductIdentifierJSONRequestBody defines body for CreateProductIdentifier for application/json ContentType.
+type CreateProductIdentifierJSONRequestBody = CreateProductIdentifierRequest
+
+// UpdateProductIdentifierJSONRequestBody defines body for UpdateProductIdentifier for application/json ContentType.
+type UpdateProductIdentifierJSONRequestBody = UpdateProductIdentifierRequest
+
+// CreateProductJSONRequestBody defines body for CreateProduct for application/json ContentType.
+type CreateProductJSONRequestBody = CreateProductRequest
+
+// UpdateProductJSONRequestBody defines body for UpdateProduct for application/json ContentType.
+type UpdateProductJSONRequestBody = UpdateProductRequest
+
+// CreateSiteJSONRequestBody defines body for CreateSite for application/json ContentType.
+type CreateSiteJSONRequestBody = CreateSiteRequest
+
+// UpdateSiteJSONRequestBody defines body for UpdateSite for application/json ContentType.
+type UpdateSiteJSONRequestBody = UpdateSiteRequest
+
+// CreateStockPostingJSONRequestBody defines body for CreateStockPosting for application/json ContentType.
+type CreateStockPostingJSONRequestBody = CreateStockPostingRequest
+
+// CreateWarehouseWorkJSONRequestBody defines body for CreateWarehouseWork for application/json ContentType.
+type CreateWarehouseWorkJSONRequestBody = CreateWarehouseWorkRequest
+
+// AddWarehouseWorkLineJSONRequestBody defines body for AddWarehouseWorkLine for application/json ContentType.
+type AddWarehouseWorkLineJSONRequestBody = AddWarehouseWorkLineRequest
+
+// AllocateWarehouseWorkLineJSONRequestBody defines body for AllocateWarehouseWorkLine for application/json ContentType.
+type AllocateWarehouseWorkLineJSONRequestBody = AllocateWarehouseWorkLineRequest
+
+// ConfirmWarehouseWorkLineJSONRequestBody defines body for ConfirmWarehouseWorkLine for application/json ContentType.
+type ConfirmWarehouseWorkLineJSONRequestBody = ConfirmWarehouseWorkLineRequest
+
+// ReleaseWarehouseWorkJSONRequestBody defines body for ReleaseWarehouseWork for application/json ContentType.
+type ReleaseWarehouseWorkJSONRequestBody = ReleaseWarehouseWorkRequest
+
+// CreateWarehouseJSONRequestBody defines body for CreateWarehouse for application/json ContentType.
+type CreateWarehouseJSONRequestBody = CreateWarehouseRequest
+
+// UpdateWarehouseJSONRequestBody defines body for UpdateWarehouse for application/json ContentType.
+type UpdateWarehouseJSONRequestBody = UpdateWarehouseRequest
 
 // ExecuteWorkflowActionJSONRequestBody defines body for ExecuteWorkflowAction for application/json ContentType.
 type ExecuteWorkflowActionJSONRequestBody = ActionExecutionRequest
@@ -801,12 +3755,171 @@ func (t *ActionInput_Value) UnmarshalJSON(b []byte) error {
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// ListBusinessDocuments List business documents
+	// (GET /v1/business-documents)
+	ListBusinessDocuments(w http.ResponseWriter, r *http.Request, params ListBusinessDocumentsParams)
+	// CreateBusinessDocument Create a draft receipt or shipment document
+	// (POST /v1/business-documents)
+	CreateBusinessDocument(w http.ResponseWriter, r *http.Request, params CreateBusinessDocumentParams)
+	// GetBusinessDocument Get document with its lines
+	// (GET /v1/business-documents/{documentId})
+	GetBusinessDocument(w http.ResponseWriter, r *http.Request, documentId DocumentId, params GetBusinessDocumentParams)
+	// IssueBusinessDocument Issue a document containing at least one line
+	// (POST /v1/business-documents/{documentId}/issue)
+	IssueBusinessDocument(w http.ResponseWriter, r *http.Request, documentId DocumentId, params IssueBusinessDocumentParams)
+	// AddBusinessDocumentLine Add a line to a draft document
+	// (POST /v1/business-documents/{documentId}/lines)
+	AddBusinessDocumentLine(w http.ResponseWriter, r *http.Request, documentId DocumentId, params AddBusinessDocumentLineParams)
+	// CreateInventoryCount Open a count session for one warehouse scope
+	// (POST /v1/inventory-counts)
+	CreateInventoryCount(w http.ResponseWriter, r *http.Request, params CreateInventoryCountParams)
+	// GetInventoryCount Get count session with recorded lines and baselines
+	// (GET /v1/inventory-counts/{countId})
+	GetInventoryCount(w http.ResponseWriter, r *http.Request, countId string, params GetInventoryCountParams)
+	// ApproveInventoryCount Approve count differences and append adjustment postings
+	// (POST /v1/inventory-counts/{countId}/approve)
+	ApproveInventoryCount(w http.ResponseWriter, r *http.Request, countId string, params ApproveInventoryCountParams)
+	// RecordInventoryCountLine Record explicit observed quantity with a server-captured stock baseline
+	// (POST /v1/inventory-counts/{countId}/lines)
+	RecordInventoryCountLine(w http.ResponseWriter, r *http.Request, countId string, params RecordInventoryCountLineParams)
+	// ListLocations List active and inactive locations
+	// (GET /v1/locations)
+	ListLocations(w http.ResponseWriter, r *http.Request, params ListLocationsParams)
+	// CreateLocation Create a Location master record
+	// (POST /v1/locations)
+	CreateLocation(w http.ResponseWriter, r *http.Request, params CreateLocationParams)
+	// GetLocation Get a Location master record
+	// (GET /v1/locations/{locationId})
+	GetLocation(w http.ResponseWriter, r *http.Request, locationId string, params GetLocationParams)
+	// UpdateLocation Update a Location master record
+	// (PATCH /v1/locations/{locationId})
+	UpdateLocation(w http.ResponseWriter, r *http.Request, locationId string, params UpdateLocationParams)
+	// ListLots List active and inactive lots
+	// (GET /v1/lots)
+	ListLots(w http.ResponseWriter, r *http.Request, params ListLotsParams)
+	// CreateLot Create a Lot master record
+	// (POST /v1/lots)
+	CreateLot(w http.ResponseWriter, r *http.Request, params CreateLotParams)
+	// GetLot Get a Lot master record
+	// (GET /v1/lots/{lotId})
+	GetLot(w http.ResponseWriter, r *http.Request, lotId string, params GetLotParams)
+	// UpdateLot Update a Lot master record
+	// (PATCH /v1/lots/{lotId})
+	UpdateLot(w http.ResponseWriter, r *http.Request, lotId string, params UpdateLotParams)
 	// GetOperation Resolve an asynchronous or ambiguous action result
 	// (GET /v1/operations/{operationId})
 	GetOperation(w http.ResponseWriter, r *http.Request, operationId OperationId, params GetOperationParams)
+	// ListPackageContents List active and inactive package-contents
+	// (GET /v1/package-contents)
+	ListPackageContents(w http.ResponseWriter, r *http.Request, params ListPackageContentsParams)
+	// CreatePackageContent Create a PackageContent master record
+	// (POST /v1/package-contents)
+	CreatePackageContent(w http.ResponseWriter, r *http.Request, params CreatePackageContentParams)
+	// ListParties List active and inactive parties
+	// (GET /v1/parties)
+	ListParties(w http.ResponseWriter, r *http.Request, params ListPartiesParams)
+	// CreateParty Create a Party master record
+	// (POST /v1/parties)
+	CreateParty(w http.ResponseWriter, r *http.Request, params CreatePartyParams)
+	// GetParty Get a Party master record
+	// (GET /v1/parties/{partyId})
+	GetParty(w http.ResponseWriter, r *http.Request, partyId string, params GetPartyParams)
+	// UpdateParty Update a Party master record
+	// (PATCH /v1/parties/{partyId})
+	UpdateParty(w http.ResponseWriter, r *http.Request, partyId string, params UpdatePartyParams)
+	// ListProductFamilies List active and inactive product-families
+	// (GET /v1/product-families)
+	ListProductFamilies(w http.ResponseWriter, r *http.Request, params ListProductFamiliesParams)
+	// CreateProductFamily Create a ProductFamily master record
+	// (POST /v1/product-families)
+	CreateProductFamily(w http.ResponseWriter, r *http.Request, params CreateProductFamilyParams)
+	// GetProductFamily Get a ProductFamily master record
+	// (GET /v1/product-families/{productFamilyId})
+	GetProductFamily(w http.ResponseWriter, r *http.Request, productFamilyId string, params GetProductFamilyParams)
+	// UpdateProductFamily Update a ProductFamily master record
+	// (PATCH /v1/product-families/{productFamilyId})
+	UpdateProductFamily(w http.ResponseWriter, r *http.Request, productFamilyId string, params UpdateProductFamilyParams)
+	// ListProductIdentifiers List product identifiers for scanning and external-code lookup
+	// (GET /v1/product-identifiers)
+	ListProductIdentifiers(w http.ResponseWriter, r *http.Request, params ListProductIdentifiersParams)
+	// CreateProductIdentifier Register a product identifier
+	// (POST /v1/product-identifiers)
+	CreateProductIdentifier(w http.ResponseWriter, r *http.Request, params CreateProductIdentifierParams)
+	// GetProductIdentifier Get a product identifier
+	// (GET /v1/product-identifiers/{productIdentifierId})
+	GetProductIdentifier(w http.ResponseWriter, r *http.Request, productIdentifierId string, params GetProductIdentifierParams)
+	// UpdateProductIdentifier Update a product identifier mapping
+	// (PATCH /v1/product-identifiers/{productIdentifierId})
+	UpdateProductIdentifier(w http.ResponseWriter, r *http.Request, productIdentifierId string, params UpdateProductIdentifierParams)
+	// ListProducts List active and inactive products
+	// (GET /v1/products)
+	ListProducts(w http.ResponseWriter, r *http.Request, params ListProductsParams)
+	// CreateProduct Create a Product master record
+	// (POST /v1/products)
+	CreateProduct(w http.ResponseWriter, r *http.Request, params CreateProductParams)
+	// GetProduct Get a Product master record
+	// (GET /v1/products/{productId})
+	GetProduct(w http.ResponseWriter, r *http.Request, productId string, params GetProductParams)
+	// UpdateProduct Update a Product master record
+	// (PATCH /v1/products/{productId})
+	UpdateProduct(w http.ResponseWriter, r *http.Request, productId string, params UpdateProductParams)
 	// GetSessionConfiguration Load the immutable configuration snapshot for a login session
 	// (GET /v1/session/configuration)
 	GetSessionConfiguration(w http.ResponseWriter, r *http.Request, params GetSessionConfigurationParams)
+	// ListSites List active and inactive sites
+	// (GET /v1/sites)
+	ListSites(w http.ResponseWriter, r *http.Request, params ListSitesParams)
+	// CreateSite Create a Site master record
+	// (POST /v1/sites)
+	CreateSite(w http.ResponseWriter, r *http.Request, params CreateSiteParams)
+	// GetSite Get a Site master record
+	// (GET /v1/sites/{siteId})
+	GetSite(w http.ResponseWriter, r *http.Request, siteId string, params GetSiteParams)
+	// UpdateSite Update a Site master record
+	// (PATCH /v1/sites/{siteId})
+	UpdateSite(w http.ResponseWriter, r *http.Request, siteId string, params UpdateSiteParams)
+	// ListStockBalances Read stock balances derived from immutable posting lines
+	// (GET /v1/stock-balances)
+	ListStockBalances(w http.ResponseWriter, r *http.Request, params ListStockBalancesParams)
+	// CreateStockPosting Post one privileged, atomic stock transaction
+	// (POST /v1/stock-postings)
+	CreateStockPosting(w http.ResponseWriter, r *http.Request, params CreateStockPostingParams)
+	// GetStockPosting Get an immutable stock posting
+	// (GET /v1/stock-postings/{postingId})
+	GetStockPosting(w http.ResponseWriter, r *http.Request, postingId string, params GetStockPostingParams)
+	// ListWarehouseWorks List warehouse works
+	// (GET /v1/warehouse-works)
+	ListWarehouseWorks(w http.ResponseWriter, r *http.Request, params ListWarehouseWorksParams)
+	// CreateWarehouseWork Create a draft warehouse work
+	// (POST /v1/warehouse-works)
+	CreateWarehouseWork(w http.ResponseWriter, r *http.Request, params CreateWarehouseWorkParams)
+	// GetWarehouseWork Get work with lines, allocations, and results
+	// (GET /v1/warehouse-works/{workId})
+	GetWarehouseWork(w http.ResponseWriter, r *http.Request, workId WorkId, params GetWarehouseWorkParams)
+	// AddWarehouseWorkLine Add a line to draft work
+	// (POST /v1/warehouse-works/{workId}/lines)
+	AddWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, params AddWarehouseWorkLineParams)
+	// AllocateWarehouseWorkLine Allocate one issued document line to a draft work line
+	// (POST /v1/warehouse-works/{workId}/lines/{workLineId}/allocations)
+	AllocateWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, workLineId WorkLineId, params AllocateWarehouseWorkLineParams)
+	// ConfirmWarehouseWorkLine Confirm a partial work result and append its stock posting atomically
+	// (POST /v1/warehouse-works/{workId}/lines/{workLineId}/confirm)
+	ConfirmWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, workLineId WorkLineId, params ConfirmWarehouseWorkLineParams)
+	// ReleaseWarehouseWork Release work containing at least one line
+	// (POST /v1/warehouse-works/{workId}/release)
+	ReleaseWarehouseWork(w http.ResponseWriter, r *http.Request, workId WorkId, params ReleaseWarehouseWorkParams)
+	// ListWarehouses List active and inactive warehouses
+	// (GET /v1/warehouses)
+	ListWarehouses(w http.ResponseWriter, r *http.Request, params ListWarehousesParams)
+	// CreateWarehouse Create a Warehouse master record
+	// (POST /v1/warehouses)
+	CreateWarehouse(w http.ResponseWriter, r *http.Request, params CreateWarehouseParams)
+	// GetWarehouse Get a Warehouse master record
+	// (GET /v1/warehouses/{warehouseId})
+	GetWarehouse(w http.ResponseWriter, r *http.Request, warehouseId string, params GetWarehouseParams)
+	// UpdateWarehouse Update a Warehouse master record
+	// (PATCH /v1/warehouses/{warehouseId})
+	UpdateWarehouse(w http.ResponseWriter, r *http.Request, warehouseId string, params UpdateWarehouseParams)
 	// ExecuteWorkflowAction Execute a registered action for Step 2 items
 	// (POST /v1/workflows/{workflowId}/actions/{actionId})
 	ExecuteWorkflowAction(w http.ResponseWriter, r *http.Request, workflowId WorkflowId, actionId ActionId, params ExecuteWorkflowActionParams)
@@ -822,15 +3935,333 @@ type ServerInterface interface {
 
 type Unimplemented struct{}
 
+// ListBusinessDocuments List business documents
+// (GET /v1/business-documents)
+func (_ Unimplemented) ListBusinessDocuments(w http.ResponseWriter, r *http.Request, params ListBusinessDocumentsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateBusinessDocument Create a draft receipt or shipment document
+// (POST /v1/business-documents)
+func (_ Unimplemented) CreateBusinessDocument(w http.ResponseWriter, r *http.Request, params CreateBusinessDocumentParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetBusinessDocument Get document with its lines
+// (GET /v1/business-documents/{documentId})
+func (_ Unimplemented) GetBusinessDocument(w http.ResponseWriter, r *http.Request, documentId DocumentId, params GetBusinessDocumentParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// IssueBusinessDocument Issue a document containing at least one line
+// (POST /v1/business-documents/{documentId}/issue)
+func (_ Unimplemented) IssueBusinessDocument(w http.ResponseWriter, r *http.Request, documentId DocumentId, params IssueBusinessDocumentParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AddBusinessDocumentLine Add a line to a draft document
+// (POST /v1/business-documents/{documentId}/lines)
+func (_ Unimplemented) AddBusinessDocumentLine(w http.ResponseWriter, r *http.Request, documentId DocumentId, params AddBusinessDocumentLineParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateInventoryCount Open a count session for one warehouse scope
+// (POST /v1/inventory-counts)
+func (_ Unimplemented) CreateInventoryCount(w http.ResponseWriter, r *http.Request, params CreateInventoryCountParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetInventoryCount Get count session with recorded lines and baselines
+// (GET /v1/inventory-counts/{countId})
+func (_ Unimplemented) GetInventoryCount(w http.ResponseWriter, r *http.Request, countId string, params GetInventoryCountParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ApproveInventoryCount Approve count differences and append adjustment postings
+// (POST /v1/inventory-counts/{countId}/approve)
+func (_ Unimplemented) ApproveInventoryCount(w http.ResponseWriter, r *http.Request, countId string, params ApproveInventoryCountParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// RecordInventoryCountLine Record explicit observed quantity with a server-captured stock baseline
+// (POST /v1/inventory-counts/{countId}/lines)
+func (_ Unimplemented) RecordInventoryCountLine(w http.ResponseWriter, r *http.Request, countId string, params RecordInventoryCountLineParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListLocations List active and inactive locations
+// (GET /v1/locations)
+func (_ Unimplemented) ListLocations(w http.ResponseWriter, r *http.Request, params ListLocationsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateLocation Create a Location master record
+// (POST /v1/locations)
+func (_ Unimplemented) CreateLocation(w http.ResponseWriter, r *http.Request, params CreateLocationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetLocation Get a Location master record
+// (GET /v1/locations/{locationId})
+func (_ Unimplemented) GetLocation(w http.ResponseWriter, r *http.Request, locationId string, params GetLocationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateLocation Update a Location master record
+// (PATCH /v1/locations/{locationId})
+func (_ Unimplemented) UpdateLocation(w http.ResponseWriter, r *http.Request, locationId string, params UpdateLocationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListLots List active and inactive lots
+// (GET /v1/lots)
+func (_ Unimplemented) ListLots(w http.ResponseWriter, r *http.Request, params ListLotsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateLot Create a Lot master record
+// (POST /v1/lots)
+func (_ Unimplemented) CreateLot(w http.ResponseWriter, r *http.Request, params CreateLotParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetLot Get a Lot master record
+// (GET /v1/lots/{lotId})
+func (_ Unimplemented) GetLot(w http.ResponseWriter, r *http.Request, lotId string, params GetLotParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateLot Update a Lot master record
+// (PATCH /v1/lots/{lotId})
+func (_ Unimplemented) UpdateLot(w http.ResponseWriter, r *http.Request, lotId string, params UpdateLotParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetOperation Resolve an asynchronous or ambiguous action result
 // (GET /v1/operations/{operationId})
 func (_ Unimplemented) GetOperation(w http.ResponseWriter, r *http.Request, operationId OperationId, params GetOperationParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListPackageContents List active and inactive package-contents
+// (GET /v1/package-contents)
+func (_ Unimplemented) ListPackageContents(w http.ResponseWriter, r *http.Request, params ListPackageContentsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreatePackageContent Create a PackageContent master record
+// (POST /v1/package-contents)
+func (_ Unimplemented) CreatePackageContent(w http.ResponseWriter, r *http.Request, params CreatePackageContentParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListParties List active and inactive parties
+// (GET /v1/parties)
+func (_ Unimplemented) ListParties(w http.ResponseWriter, r *http.Request, params ListPartiesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateParty Create a Party master record
+// (POST /v1/parties)
+func (_ Unimplemented) CreateParty(w http.ResponseWriter, r *http.Request, params CreatePartyParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetParty Get a Party master record
+// (GET /v1/parties/{partyId})
+func (_ Unimplemented) GetParty(w http.ResponseWriter, r *http.Request, partyId string, params GetPartyParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateParty Update a Party master record
+// (PATCH /v1/parties/{partyId})
+func (_ Unimplemented) UpdateParty(w http.ResponseWriter, r *http.Request, partyId string, params UpdatePartyParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListProductFamilies List active and inactive product-families
+// (GET /v1/product-families)
+func (_ Unimplemented) ListProductFamilies(w http.ResponseWriter, r *http.Request, params ListProductFamiliesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateProductFamily Create a ProductFamily master record
+// (POST /v1/product-families)
+func (_ Unimplemented) CreateProductFamily(w http.ResponseWriter, r *http.Request, params CreateProductFamilyParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetProductFamily Get a ProductFamily master record
+// (GET /v1/product-families/{productFamilyId})
+func (_ Unimplemented) GetProductFamily(w http.ResponseWriter, r *http.Request, productFamilyId string, params GetProductFamilyParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateProductFamily Update a ProductFamily master record
+// (PATCH /v1/product-families/{productFamilyId})
+func (_ Unimplemented) UpdateProductFamily(w http.ResponseWriter, r *http.Request, productFamilyId string, params UpdateProductFamilyParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListProductIdentifiers List product identifiers for scanning and external-code lookup
+// (GET /v1/product-identifiers)
+func (_ Unimplemented) ListProductIdentifiers(w http.ResponseWriter, r *http.Request, params ListProductIdentifiersParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateProductIdentifier Register a product identifier
+// (POST /v1/product-identifiers)
+func (_ Unimplemented) CreateProductIdentifier(w http.ResponseWriter, r *http.Request, params CreateProductIdentifierParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetProductIdentifier Get a product identifier
+// (GET /v1/product-identifiers/{productIdentifierId})
+func (_ Unimplemented) GetProductIdentifier(w http.ResponseWriter, r *http.Request, productIdentifierId string, params GetProductIdentifierParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateProductIdentifier Update a product identifier mapping
+// (PATCH /v1/product-identifiers/{productIdentifierId})
+func (_ Unimplemented) UpdateProductIdentifier(w http.ResponseWriter, r *http.Request, productIdentifierId string, params UpdateProductIdentifierParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListProducts List active and inactive products
+// (GET /v1/products)
+func (_ Unimplemented) ListProducts(w http.ResponseWriter, r *http.Request, params ListProductsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateProduct Create a Product master record
+// (POST /v1/products)
+func (_ Unimplemented) CreateProduct(w http.ResponseWriter, r *http.Request, params CreateProductParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetProduct Get a Product master record
+// (GET /v1/products/{productId})
+func (_ Unimplemented) GetProduct(w http.ResponseWriter, r *http.Request, productId string, params GetProductParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateProduct Update a Product master record
+// (PATCH /v1/products/{productId})
+func (_ Unimplemented) UpdateProduct(w http.ResponseWriter, r *http.Request, productId string, params UpdateProductParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetSessionConfiguration Load the immutable configuration snapshot for a login session
 // (GET /v1/session/configuration)
 func (_ Unimplemented) GetSessionConfiguration(w http.ResponseWriter, r *http.Request, params GetSessionConfigurationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListSites List active and inactive sites
+// (GET /v1/sites)
+func (_ Unimplemented) ListSites(w http.ResponseWriter, r *http.Request, params ListSitesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateSite Create a Site master record
+// (POST /v1/sites)
+func (_ Unimplemented) CreateSite(w http.ResponseWriter, r *http.Request, params CreateSiteParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetSite Get a Site master record
+// (GET /v1/sites/{siteId})
+func (_ Unimplemented) GetSite(w http.ResponseWriter, r *http.Request, siteId string, params GetSiteParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateSite Update a Site master record
+// (PATCH /v1/sites/{siteId})
+func (_ Unimplemented) UpdateSite(w http.ResponseWriter, r *http.Request, siteId string, params UpdateSiteParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListStockBalances Read stock balances derived from immutable posting lines
+// (GET /v1/stock-balances)
+func (_ Unimplemented) ListStockBalances(w http.ResponseWriter, r *http.Request, params ListStockBalancesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateStockPosting Post one privileged, atomic stock transaction
+// (POST /v1/stock-postings)
+func (_ Unimplemented) CreateStockPosting(w http.ResponseWriter, r *http.Request, params CreateStockPostingParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetStockPosting Get an immutable stock posting
+// (GET /v1/stock-postings/{postingId})
+func (_ Unimplemented) GetStockPosting(w http.ResponseWriter, r *http.Request, postingId string, params GetStockPostingParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListWarehouseWorks List warehouse works
+// (GET /v1/warehouse-works)
+func (_ Unimplemented) ListWarehouseWorks(w http.ResponseWriter, r *http.Request, params ListWarehouseWorksParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateWarehouseWork Create a draft warehouse work
+// (POST /v1/warehouse-works)
+func (_ Unimplemented) CreateWarehouseWork(w http.ResponseWriter, r *http.Request, params CreateWarehouseWorkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetWarehouseWork Get work with lines, allocations, and results
+// (GET /v1/warehouse-works/{workId})
+func (_ Unimplemented) GetWarehouseWork(w http.ResponseWriter, r *http.Request, workId WorkId, params GetWarehouseWorkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AddWarehouseWorkLine Add a line to draft work
+// (POST /v1/warehouse-works/{workId}/lines)
+func (_ Unimplemented) AddWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, params AddWarehouseWorkLineParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AllocateWarehouseWorkLine Allocate one issued document line to a draft work line
+// (POST /v1/warehouse-works/{workId}/lines/{workLineId}/allocations)
+func (_ Unimplemented) AllocateWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, workLineId WorkLineId, params AllocateWarehouseWorkLineParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ConfirmWarehouseWorkLine Confirm a partial work result and append its stock posting atomically
+// (POST /v1/warehouse-works/{workId}/lines/{workLineId}/confirm)
+func (_ Unimplemented) ConfirmWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, workLineId WorkLineId, params ConfirmWarehouseWorkLineParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ReleaseWarehouseWork Release work containing at least one line
+// (POST /v1/warehouse-works/{workId}/release)
+func (_ Unimplemented) ReleaseWarehouseWork(w http.ResponseWriter, r *http.Request, workId WorkId, params ReleaseWarehouseWorkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListWarehouses List active and inactive warehouses
+// (GET /v1/warehouses)
+func (_ Unimplemented) ListWarehouses(w http.ResponseWriter, r *http.Request, params ListWarehousesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateWarehouse Create a Warehouse master record
+// (POST /v1/warehouses)
+func (_ Unimplemented) CreateWarehouse(w http.ResponseWriter, r *http.Request, params CreateWarehouseParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetWarehouse Get a Warehouse master record
+// (GET /v1/warehouses/{warehouseId})
+func (_ Unimplemented) GetWarehouse(w http.ResponseWriter, r *http.Request, warehouseId string, params GetWarehouseParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateWarehouse Update a Warehouse master record
+// (PATCH /v1/warehouses/{warehouseId})
+func (_ Unimplemented) UpdateWarehouse(w http.ResponseWriter, r *http.Request, warehouseId string, params UpdateWarehouseParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -860,6 +4291,1492 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// ListBusinessDocuments operation middleware
+func (siw *ServerInterfaceWrapper) ListBusinessDocuments(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListBusinessDocumentsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListBusinessDocumentsParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListBusinessDocuments(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateBusinessDocument operation middleware
+func (siw *ServerInterfaceWrapper) CreateBusinessDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateBusinessDocumentParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateBusinessDocumentParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateBusinessDocument(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetBusinessDocument operation middleware
+func (siw *ServerInterfaceWrapper) GetBusinessDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId DocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", chi.URLParam(r, "documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetBusinessDocumentParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetBusinessDocumentParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBusinessDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// IssueBusinessDocument operation middleware
+func (siw *ServerInterfaceWrapper) IssueBusinessDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId DocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", chi.URLParam(r, "documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params IssueBusinessDocumentParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage IssueBusinessDocumentParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.IssueBusinessDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AddBusinessDocumentLine operation middleware
+func (siw *ServerInterfaceWrapper) AddBusinessDocumentLine(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId DocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", chi.URLParam(r, "documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AddBusinessDocumentLineParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AddBusinessDocumentLineParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AddBusinessDocumentLine(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryCount operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryCount(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateInventoryCountParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateInventoryCountParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryCount(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventoryCount operation middleware
+func (siw *ServerInterfaceWrapper) GetInventoryCount(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "countId" -------------
+	var countId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "countId", chi.URLParam(r, "countId"), &countId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "countId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryCountParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetInventoryCountParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventoryCount(w, r, countId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ApproveInventoryCount operation middleware
+func (siw *ServerInterfaceWrapper) ApproveInventoryCount(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "countId" -------------
+	var countId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "countId", chi.URLParam(r, "countId"), &countId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "countId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ApproveInventoryCountParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ApproveInventoryCountParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ApproveInventoryCount(w, r, countId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RecordInventoryCountLine operation middleware
+func (siw *ServerInterfaceWrapper) RecordInventoryCountLine(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "countId" -------------
+	var countId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "countId", chi.URLParam(r, "countId"), &countId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "countId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RecordInventoryCountLineParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage RecordInventoryCountLineParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RecordInventoryCountLine(w, r, countId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListLocations operation middleware
+func (siw *ServerInterfaceWrapper) ListLocations(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListLocationsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListLocationsParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListLocations(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateLocation operation middleware
+func (siw *ServerInterfaceWrapper) CreateLocation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateLocationParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateLocationParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateLocation(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetLocation operation middleware
+func (siw *ServerInterfaceWrapper) GetLocation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "locationId" -------------
+	var locationId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "locationId", chi.URLParam(r, "locationId"), &locationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "locationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetLocationParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetLocationParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLocation(w, r, locationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateLocation operation middleware
+func (siw *ServerInterfaceWrapper) UpdateLocation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "locationId" -------------
+	var locationId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "locationId", chi.URLParam(r, "locationId"), &locationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "locationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateLocationParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateLocationParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateLocation(w, r, locationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListLots operation middleware
+func (siw *ServerInterfaceWrapper) ListLots(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListLotsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListLotsParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListLots(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateLot operation middleware
+func (siw *ServerInterfaceWrapper) CreateLot(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateLotParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateLotParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateLot(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetLot operation middleware
+func (siw *ServerInterfaceWrapper) GetLot(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "lotId" -------------
+	var lotId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "lotId", chi.URLParam(r, "lotId"), &lotId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "lotId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetLotParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetLotParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLot(w, r, lotId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateLot operation middleware
+func (siw *ServerInterfaceWrapper) UpdateLot(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "lotId" -------------
+	var lotId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "lotId", chi.URLParam(r, "lotId"), &lotId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "lotId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateLotParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateLotParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateLot(w, r, lotId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // GetOperation operation middleware
 func (siw *ServerInterfaceWrapper) GetOperation(w http.ResponseWriter, r *http.Request) {
@@ -934,6 +5851,1619 @@ func (siw *ServerInterfaceWrapper) GetOperation(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// ListPackageContents operation middleware
+func (siw *ServerInterfaceWrapper) ListPackageContents(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListPackageContentsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListPackageContentsParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListPackageContents(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreatePackageContent operation middleware
+func (siw *ServerInterfaceWrapper) CreatePackageContent(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreatePackageContentParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreatePackageContentParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreatePackageContent(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListParties operation middleware
+func (siw *ServerInterfaceWrapper) ListParties(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListPartiesParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListPartiesParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListParties(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateParty operation middleware
+func (siw *ServerInterfaceWrapper) CreateParty(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreatePartyParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreatePartyParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateParty(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetParty operation middleware
+func (siw *ServerInterfaceWrapper) GetParty(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "partyId" -------------
+	var partyId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "partyId", chi.URLParam(r, "partyId"), &partyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "partyId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetPartyParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetPartyParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetParty(w, r, partyId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateParty operation middleware
+func (siw *ServerInterfaceWrapper) UpdateParty(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "partyId" -------------
+	var partyId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "partyId", chi.URLParam(r, "partyId"), &partyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "partyId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdatePartyParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdatePartyParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateParty(w, r, partyId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListProductFamilies operation middleware
+func (siw *ServerInterfaceWrapper) ListProductFamilies(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListProductFamiliesParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListProductFamiliesParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListProductFamilies(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateProductFamily operation middleware
+func (siw *ServerInterfaceWrapper) CreateProductFamily(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateProductFamilyParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateProductFamilyParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateProductFamily(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetProductFamily operation middleware
+func (siw *ServerInterfaceWrapper) GetProductFamily(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "productFamilyId" -------------
+	var productFamilyId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "productFamilyId", chi.URLParam(r, "productFamilyId"), &productFamilyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productFamilyId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetProductFamilyParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetProductFamilyParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetProductFamily(w, r, productFamilyId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateProductFamily operation middleware
+func (siw *ServerInterfaceWrapper) UpdateProductFamily(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "productFamilyId" -------------
+	var productFamilyId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "productFamilyId", chi.URLParam(r, "productFamilyId"), &productFamilyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productFamilyId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateProductFamilyParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateProductFamilyParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateProductFamily(w, r, productFamilyId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListProductIdentifiers operation middleware
+func (siw *ServerInterfaceWrapper) ListProductIdentifiers(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListProductIdentifiersParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "scheme" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "scheme", r.URL.Query(), &params.Scheme, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "scheme"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "scheme", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "code" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "code", r.URL.Query(), &params.Code, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "code"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "code", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "scopePartyId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "scopePartyId", r.URL.Query(), &params.ScopePartyId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "scopePartyId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "scopePartyId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "productId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "productId", r.URL.Query(), &params.ProductId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "productId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productId", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListProductIdentifiersParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListProductIdentifiers(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateProductIdentifier operation middleware
+func (siw *ServerInterfaceWrapper) CreateProductIdentifier(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateProductIdentifierParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateProductIdentifierParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateProductIdentifier(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetProductIdentifier operation middleware
+func (siw *ServerInterfaceWrapper) GetProductIdentifier(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "productIdentifierId" -------------
+	var productIdentifierId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "productIdentifierId", chi.URLParam(r, "productIdentifierId"), &productIdentifierId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productIdentifierId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetProductIdentifierParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetProductIdentifierParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetProductIdentifier(w, r, productIdentifierId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateProductIdentifier operation middleware
+func (siw *ServerInterfaceWrapper) UpdateProductIdentifier(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "productIdentifierId" -------------
+	var productIdentifierId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "productIdentifierId", chi.URLParam(r, "productIdentifierId"), &productIdentifierId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productIdentifierId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateProductIdentifierParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateProductIdentifierParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateProductIdentifier(w, r, productIdentifierId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListProducts operation middleware
+func (siw *ServerInterfaceWrapper) ListProducts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListProductsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListProductsParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListProducts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateProduct operation middleware
+func (siw *ServerInterfaceWrapper) CreateProduct(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateProductParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateProductParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateProduct(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetProduct operation middleware
+func (siw *ServerInterfaceWrapper) GetProduct(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "productId" -------------
+	var productId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "productId", chi.URLParam(r, "productId"), &productId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetProductParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetProductParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetProduct(w, r, productId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateProduct operation middleware
+func (siw *ServerInterfaceWrapper) UpdateProduct(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "productId" -------------
+	var productId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "productId", chi.URLParam(r, "productId"), &productId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateProductParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateProductParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateProduct(w, r, productId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetSessionConfiguration operation middleware
 func (siw *ServerInterfaceWrapper) GetSessionConfiguration(w http.ResponseWriter, r *http.Request) {
 
@@ -989,6 +7519,1639 @@ func (siw *ServerInterfaceWrapper) GetSessionConfiguration(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetSessionConfiguration(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListSites operation middleware
+func (siw *ServerInterfaceWrapper) ListSites(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSitesParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListSitesParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSites(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateSite operation middleware
+func (siw *ServerInterfaceWrapper) CreateSite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateSiteParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateSiteParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateSite(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSite operation middleware
+func (siw *ServerInterfaceWrapper) GetSite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "siteId" -------------
+	var siteId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "siteId", chi.URLParam(r, "siteId"), &siteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "siteId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSiteParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetSiteParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSite(w, r, siteId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateSite operation middleware
+func (siw *ServerInterfaceWrapper) UpdateSite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "siteId" -------------
+	var siteId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "siteId", chi.URLParam(r, "siteId"), &siteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "siteId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateSiteParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateSiteParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateSite(w, r, siteId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListStockBalances operation middleware
+func (siw *ServerInterfaceWrapper) ListStockBalances(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListStockBalancesParams
+
+	// ------------- Required query parameter "warehouseId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "warehouseId", r.URL.Query(), &params.WarehouseId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "warehouseId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "warehouseId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ownerPartyId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ownerPartyId", r.URL.Query(), &params.OwnerPartyId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ownerPartyId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ownerPartyId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "productId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "productId", r.URL.Query(), &params.ProductId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "productId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "productId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListStockBalancesParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListStockBalances(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateStockPosting operation middleware
+func (siw *ServerInterfaceWrapper) CreateStockPosting(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateStockPostingParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateStockPostingParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateStockPosting(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetStockPosting operation middleware
+func (siw *ServerInterfaceWrapper) GetStockPosting(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "postingId" -------------
+	var postingId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "postingId", chi.URLParam(r, "postingId"), &postingId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "postingId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetStockPostingParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetStockPostingParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetStockPosting(w, r, postingId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListWarehouseWorks operation middleware
+func (siw *ServerInterfaceWrapper) ListWarehouseWorks(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListWarehouseWorksParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListWarehouseWorksParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListWarehouseWorks(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateWarehouseWork operation middleware
+func (siw *ServerInterfaceWrapper) CreateWarehouseWork(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateWarehouseWorkParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateWarehouseWorkParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateWarehouseWork(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetWarehouseWork operation middleware
+func (siw *ServerInterfaceWrapper) GetWarehouseWork(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workId" -------------
+	var workId WorkId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workId", chi.URLParam(r, "workId"), &workId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetWarehouseWorkParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetWarehouseWorkParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWarehouseWork(w, r, workId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AddWarehouseWorkLine operation middleware
+func (siw *ServerInterfaceWrapper) AddWarehouseWorkLine(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workId" -------------
+	var workId WorkId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workId", chi.URLParam(r, "workId"), &workId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AddWarehouseWorkLineParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AddWarehouseWorkLineParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AddWarehouseWorkLine(w, r, workId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AllocateWarehouseWorkLine operation middleware
+func (siw *ServerInterfaceWrapper) AllocateWarehouseWorkLine(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workId" -------------
+	var workId WorkId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workId", chi.URLParam(r, "workId"), &workId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "workLineId" -------------
+	var workLineId WorkLineId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workLineId", chi.URLParam(r, "workLineId"), &workLineId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workLineId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AllocateWarehouseWorkLineParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AllocateWarehouseWorkLineParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AllocateWarehouseWorkLine(w, r, workId, workLineId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ConfirmWarehouseWorkLine operation middleware
+func (siw *ServerInterfaceWrapper) ConfirmWarehouseWorkLine(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workId" -------------
+	var workId WorkId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workId", chi.URLParam(r, "workId"), &workId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "workLineId" -------------
+	var workLineId WorkLineId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workLineId", chi.URLParam(r, "workLineId"), &workLineId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workLineId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ConfirmWarehouseWorkLineParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ConfirmWarehouseWorkLineParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ConfirmWarehouseWorkLine(w, r, workId, workLineId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReleaseWarehouseWork operation middleware
+func (siw *ServerInterfaceWrapper) ReleaseWarehouseWork(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workId" -------------
+	var workId WorkId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workId", chi.URLParam(r, "workId"), &workId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReleaseWarehouseWorkParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ReleaseWarehouseWorkParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReleaseWarehouseWork(w, r, workId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListWarehouses operation middleware
+func (siw *ServerInterfaceWrapper) ListWarehouses(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListWarehousesParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageSize" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageSize", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageSize"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageSize", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage ListWarehousesParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListWarehouses(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateWarehouse operation middleware
+func (siw *ServerInterfaceWrapper) CreateWarehouse(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateWarehouseParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage CreateWarehouseParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateWarehouse(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetWarehouse operation middleware
+func (siw *ServerInterfaceWrapper) GetWarehouse(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "warehouseId" -------------
+	var warehouseId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "warehouseId", chi.URLParam(r, "warehouseId"), &warehouseId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "warehouseId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetWarehouseParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage GetWarehouseParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWarehouse(w, r, warehouseId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateWarehouse operation middleware
+func (siw *ServerInterfaceWrapper) UpdateWarehouse(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "warehouseId" -------------
+	var warehouseId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "warehouseId", chi.URLParam(r, "warehouseId"), &warehouseId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "warehouseId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateWarehouseParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage UpdateWarehouseParamsAcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = AcceptLanguage
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept-Language is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept-Language", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-Request-Id" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Request-Id")]; found {
+		var XRequestId RequestId
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Request-Id", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Request-Id", valueList[0], &XRequestId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Request-Id", Err: err})
+			return
+		}
+
+		params.XRequestId = &XRequestId
+
+	}
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateWarehouse(w, r, warehouseId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1494,6 +9657,165 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/v1/operations/{operationId}", wrapper.GetOperation)
 	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/parties", wrapper.ListParties)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/parties", wrapper.CreateParty)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/parties/{partyId}", wrapper.GetParty)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/parties/{partyId}", wrapper.UpdateParty)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/sites", wrapper.ListSites)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/sites", wrapper.CreateSite)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/sites/{siteId}", wrapper.GetSite)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/sites/{siteId}", wrapper.UpdateSite)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/product-families", wrapper.ListProductFamilies)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/product-families", wrapper.CreateProductFamily)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/product-families/{productFamilyId}", wrapper.GetProductFamily)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/product-families/{productFamilyId}", wrapper.UpdateProductFamily)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/products", wrapper.ListProducts)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/products", wrapper.CreateProduct)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/products/{productId}", wrapper.GetProduct)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/products/{productId}", wrapper.UpdateProduct)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/package-contents", wrapper.ListPackageContents)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/package-contents", wrapper.CreatePackageContent)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/warehouses", wrapper.ListWarehouses)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/warehouses", wrapper.CreateWarehouse)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/warehouses/{warehouseId}", wrapper.GetWarehouse)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/warehouses/{warehouseId}", wrapper.UpdateWarehouse)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/locations", wrapper.ListLocations)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/locations", wrapper.CreateLocation)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/locations/{locationId}", wrapper.GetLocation)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/locations/{locationId}", wrapper.UpdateLocation)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/lots", wrapper.ListLots)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/lots", wrapper.CreateLot)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/lots/{lotId}", wrapper.GetLot)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/lots/{lotId}", wrapper.UpdateLot)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/product-identifiers", wrapper.ListProductIdentifiers)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/product-identifiers", wrapper.CreateProductIdentifier)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/product-identifiers/{productIdentifierId}", wrapper.GetProductIdentifier)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/v1/product-identifiers/{productIdentifierId}", wrapper.UpdateProductIdentifier)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/business-documents", wrapper.ListBusinessDocuments)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/business-documents", wrapper.CreateBusinessDocument)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/business-documents/{documentId}", wrapper.GetBusinessDocument)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/business-documents/{documentId}/lines", wrapper.AddBusinessDocumentLine)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/business-documents/{documentId}/issue", wrapper.IssueBusinessDocument)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/warehouse-works", wrapper.ListWarehouseWorks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/warehouse-works", wrapper.CreateWarehouseWork)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/warehouse-works/{workId}", wrapper.GetWarehouseWork)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/warehouse-works/{workId}/lines", wrapper.AddWarehouseWorkLine)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/warehouse-works/{workId}/lines/{workLineId}/allocations", wrapper.AllocateWarehouseWorkLine)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/warehouse-works/{workId}/release", wrapper.ReleaseWarehouseWork)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/warehouse-works/{workId}/lines/{workLineId}/confirm", wrapper.ConfirmWarehouseWorkLine)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/stock-postings", wrapper.CreateStockPosting)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/stock-postings/{postingId}", wrapper.GetStockPosting)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/stock-balances", wrapper.ListStockBalances)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/inventory-counts", wrapper.CreateInventoryCount)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/inventory-counts/{countId}", wrapper.GetInventoryCount)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/inventory-counts/{countId}/lines", wrapper.RecordInventoryCountLine)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/inventory-counts/{countId}/approve", wrapper.ApproveInventoryCount)
+	})
 
 	return r
 }
@@ -1508,6 +9830,8 @@ type ConflictJSONResponse struct {
 
 	Headers ConflictResponseHeaders
 }
+
+type ExpiredIdempotencyKeyJSONResponse ErrorResponse
 
 type ForbiddenJSONResponse ErrorResponse
 
@@ -1534,6 +9858,1762 @@ type TooManyRequestsJSONResponse struct {
 type UnauthorizedJSONResponse ErrorResponse
 
 type ValidationFailedJSONResponse ValidationErrorResponse
+
+type ListBusinessDocumentsRequestObject struct {
+	Params ListBusinessDocumentsParams
+}
+
+type ListBusinessDocumentsResponseObject interface {
+	VisitListBusinessDocumentsResponse(w http.ResponseWriter) error
+}
+
+type ListBusinessDocuments200JSONResponse BusinessDocumentPage
+
+func (response ListBusinessDocuments200JSONResponse) VisitListBusinessDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBusinessDocuments401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListBusinessDocuments401JSONResponse) VisitListBusinessDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBusinessDocuments403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListBusinessDocuments403JSONResponse) VisitListBusinessDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocumentRequestObject struct {
+	Params CreateBusinessDocumentParams
+	Body   *CreateBusinessDocumentJSONRequestBody
+}
+
+type CreateBusinessDocumentResponseObject interface {
+	VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error
+}
+
+type CreateBusinessDocument201JSONResponse BusinessDocument
+
+func (response CreateBusinessDocument201JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocument400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateBusinessDocument400JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocument401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateBusinessDocument401JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocument403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateBusinessDocument403JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocument409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateBusinessDocument409JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocument410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateBusinessDocument410JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessDocument422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateBusinessDocument422JSONResponse) VisitCreateBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessDocumentRequestObject struct {
+	DocumentId DocumentId `json:"documentId"`
+	Params     GetBusinessDocumentParams
+}
+
+type GetBusinessDocumentResponseObject interface {
+	VisitGetBusinessDocumentResponse(w http.ResponseWriter) error
+}
+
+type GetBusinessDocument200JSONResponse BusinessDocument
+
+func (response GetBusinessDocument200JSONResponse) VisitGetBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessDocument401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetBusinessDocument401JSONResponse) VisitGetBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessDocument403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetBusinessDocument403JSONResponse) VisitGetBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessDocument404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetBusinessDocument404JSONResponse) VisitGetBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocumentRequestObject struct {
+	DocumentId DocumentId `json:"documentId"`
+	Params     IssueBusinessDocumentParams
+	Body       *IssueBusinessDocumentJSONRequestBody
+}
+
+type IssueBusinessDocumentResponseObject interface {
+	VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error
+}
+
+type IssueBusinessDocument200JSONResponse DocumentTransitionResult
+
+func (response IssueBusinessDocument200JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response IssueBusinessDocument400JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response IssueBusinessDocument401JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response IssueBusinessDocument403JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response IssueBusinessDocument404JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument409JSONResponse struct{ ConflictJSONResponse }
+
+func (response IssueBusinessDocument409JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response IssueBusinessDocument410JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IssueBusinessDocument422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response IssueBusinessDocument422JSONResponse) VisitIssueBusinessDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLineRequestObject struct {
+	DocumentId DocumentId `json:"documentId"`
+	Params     AddBusinessDocumentLineParams
+	Body       *AddBusinessDocumentLineJSONRequestBody
+}
+
+type AddBusinessDocumentLineResponseObject interface {
+	VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error
+}
+
+type AddBusinessDocumentLine201JSONResponse BusinessDocumentLine
+
+func (response AddBusinessDocumentLine201JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response AddBusinessDocumentLine400JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response AddBusinessDocumentLine401JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response AddBusinessDocumentLine403JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response AddBusinessDocumentLine404JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine409JSONResponse struct{ ConflictJSONResponse }
+
+func (response AddBusinessDocumentLine409JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response AddBusinessDocumentLine410JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddBusinessDocumentLine422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response AddBusinessDocumentLine422JSONResponse) VisitAddBusinessDocumentLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCountRequestObject struct {
+	Params CreateInventoryCountParams
+	Body   *CreateInventoryCountJSONRequestBody
+}
+
+type CreateInventoryCountResponseObject interface {
+	VisitCreateInventoryCountResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryCount201JSONResponse InventoryCount
+
+func (response CreateInventoryCount201JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCount400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateInventoryCount400JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCount401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateInventoryCount401JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCount403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateInventoryCount403JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCount409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateInventoryCount409JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCount410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateInventoryCount410JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryCount422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateInventoryCount422JSONResponse) VisitCreateInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryCountRequestObject struct {
+	CountId string `json:"countId"`
+	Params  GetInventoryCountParams
+}
+
+type GetInventoryCountResponseObject interface {
+	VisitGetInventoryCountResponse(w http.ResponseWriter) error
+}
+
+type GetInventoryCount200JSONResponse InventoryCount
+
+func (response GetInventoryCount200JSONResponse) VisitGetInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryCount401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetInventoryCount401JSONResponse) VisitGetInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryCount403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetInventoryCount403JSONResponse) VisitGetInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryCount404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetInventoryCount404JSONResponse) VisitGetInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCountRequestObject struct {
+	CountId string `json:"countId"`
+	Params  ApproveInventoryCountParams
+	Body    *ApproveInventoryCountJSONRequestBody
+}
+
+type ApproveInventoryCountResponseObject interface {
+	VisitApproveInventoryCountResponse(w http.ResponseWriter) error
+}
+
+type ApproveInventoryCount200JSONResponse InventoryCount
+
+func (response ApproveInventoryCount200JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response ApproveInventoryCount400JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ApproveInventoryCount401JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ApproveInventoryCount403JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response ApproveInventoryCount404JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount409JSONResponse struct{ ConflictJSONResponse }
+
+func (response ApproveInventoryCount409JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response ApproveInventoryCount410JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ApproveInventoryCount422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response ApproveInventoryCount422JSONResponse) VisitApproveInventoryCountResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLineRequestObject struct {
+	CountId string `json:"countId"`
+	Params  RecordInventoryCountLineParams
+	Body    *RecordInventoryCountLineJSONRequestBody
+}
+
+type RecordInventoryCountLineResponseObject interface {
+	VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error
+}
+
+type RecordInventoryCountLine201JSONResponse InventoryCountLine
+
+func (response RecordInventoryCountLine201JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response RecordInventoryCountLine400JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response RecordInventoryCountLine401JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response RecordInventoryCountLine403JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response RecordInventoryCountLine404JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine409JSONResponse struct{ ConflictJSONResponse }
+
+func (response RecordInventoryCountLine409JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response RecordInventoryCountLine410JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RecordInventoryCountLine422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response RecordInventoryCountLine422JSONResponse) VisitRecordInventoryCountLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLocationsRequestObject struct {
+	Params ListLocationsParams
+}
+
+type ListLocationsResponseObject interface {
+	VisitListLocationsResponse(w http.ResponseWriter) error
+}
+
+type ListLocations200JSONResponse LocationPage
+
+func (response ListLocations200JSONResponse) VisitListLocationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLocations401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListLocations401JSONResponse) VisitListLocationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLocations403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListLocations403JSONResponse) VisitListLocationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLocations503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListLocations503JSONResponse) VisitListLocationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocationRequestObject struct {
+	Params CreateLocationParams
+	Body   *CreateLocationJSONRequestBody
+}
+
+type CreateLocationResponseObject interface {
+	VisitCreateLocationResponse(w http.ResponseWriter) error
+}
+
+type CreateLocation201JSONResponse Location
+
+func (response CreateLocation201JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateLocation400JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateLocation401JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateLocation403JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateLocation409JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateLocation410JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateLocation422JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLocation503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateLocation503JSONResponse) VisitCreateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLocationRequestObject struct {
+	LocationId string `json:"locationId"`
+	Params     GetLocationParams
+}
+
+type GetLocationResponseObject interface {
+	VisitGetLocationResponse(w http.ResponseWriter) error
+}
+
+type GetLocation200JSONResponse Location
+
+func (response GetLocation200JSONResponse) VisitGetLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLocation401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetLocation401JSONResponse) VisitGetLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLocation403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetLocation403JSONResponse) VisitGetLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLocation404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetLocation404JSONResponse) VisitGetLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLocation503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetLocation503JSONResponse) VisitGetLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocationRequestObject struct {
+	LocationId string `json:"locationId"`
+	Params     UpdateLocationParams
+	Body       *UpdateLocationJSONRequestBody
+}
+
+type UpdateLocationResponseObject interface {
+	VisitUpdateLocationResponse(w http.ResponseWriter) error
+}
+
+type UpdateLocation200JSONResponse Location
+
+func (response UpdateLocation200JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateLocation400JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateLocation401JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateLocation403JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateLocation404JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateLocation409JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateLocation410JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateLocation422JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLocation503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateLocation503JSONResponse) VisitUpdateLocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLotsRequestObject struct {
+	Params ListLotsParams
+}
+
+type ListLotsResponseObject interface {
+	VisitListLotsResponse(w http.ResponseWriter) error
+}
+
+type ListLots200JSONResponse LotPage
+
+func (response ListLots200JSONResponse) VisitListLotsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLots401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListLots401JSONResponse) VisitListLotsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLots403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListLots403JSONResponse) VisitListLotsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListLots503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListLots503JSONResponse) VisitListLotsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLotRequestObject struct {
+	Params CreateLotParams
+	Body   *CreateLotJSONRequestBody
+}
+
+type CreateLotResponseObject interface {
+	VisitCreateLotResponse(w http.ResponseWriter) error
+}
+
+type CreateLot201JSONResponse Lot
+
+func (response CreateLot201JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateLot400JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateLot401JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateLot403JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateLot409JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateLot410JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateLot422JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateLot503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateLot503JSONResponse) VisitCreateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLotRequestObject struct {
+	LotId  string `json:"lotId"`
+	Params GetLotParams
+}
+
+type GetLotResponseObject interface {
+	VisitGetLotResponse(w http.ResponseWriter) error
+}
+
+type GetLot200JSONResponse Lot
+
+func (response GetLot200JSONResponse) VisitGetLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLot401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetLot401JSONResponse) VisitGetLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLot403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetLot403JSONResponse) VisitGetLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLot404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetLot404JSONResponse) VisitGetLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLot503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetLot503JSONResponse) VisitGetLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLotRequestObject struct {
+	LotId  string `json:"lotId"`
+	Params UpdateLotParams
+	Body   *UpdateLotJSONRequestBody
+}
+
+type UpdateLotResponseObject interface {
+	VisitUpdateLotResponse(w http.ResponseWriter) error
+}
+
+type UpdateLot200JSONResponse Lot
+
+func (response UpdateLot200JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateLot400JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateLot401JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateLot403JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateLot404JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateLot409JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateLot410JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateLot422JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateLot503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateLot503JSONResponse) VisitUpdateLotResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
 
 type GetOperationRequestObject struct {
 	OperationId OperationId `json:"operationId"`
@@ -1617,6 +11697,1890 @@ func (response GetOperation503JSONResponse) VisitGetOperationResponse(w http.Res
 	return err
 }
 
+type ListPackageContentsRequestObject struct {
+	Params ListPackageContentsParams
+}
+
+type ListPackageContentsResponseObject interface {
+	VisitListPackageContentsResponse(w http.ResponseWriter) error
+}
+
+type ListPackageContents200JSONResponse PackageContentPage
+
+func (response ListPackageContents200JSONResponse) VisitListPackageContentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPackageContents401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListPackageContents401JSONResponse) VisitListPackageContentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPackageContents403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListPackageContents403JSONResponse) VisitListPackageContentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPackageContents503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListPackageContents503JSONResponse) VisitListPackageContentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContentRequestObject struct {
+	Params CreatePackageContentParams
+	Body   *CreatePackageContentJSONRequestBody
+}
+
+type CreatePackageContentResponseObject interface {
+	VisitCreatePackageContentResponse(w http.ResponseWriter) error
+}
+
+type CreatePackageContent201JSONResponse PackageContent
+
+func (response CreatePackageContent201JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreatePackageContent400JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreatePackageContent401JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreatePackageContent403JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreatePackageContent409JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreatePackageContent410JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreatePackageContent422JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePackageContent503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreatePackageContent503JSONResponse) VisitCreatePackageContentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPartiesRequestObject struct {
+	Params ListPartiesParams
+}
+
+type ListPartiesResponseObject interface {
+	VisitListPartiesResponse(w http.ResponseWriter) error
+}
+
+type ListParties200JSONResponse PartyPage
+
+func (response ListParties200JSONResponse) VisitListPartiesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListParties401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListParties401JSONResponse) VisitListPartiesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListParties403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListParties403JSONResponse) VisitListPartiesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListParties503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListParties503JSONResponse) VisitListPartiesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePartyRequestObject struct {
+	Params CreatePartyParams
+	Body   *CreatePartyJSONRequestBody
+}
+
+type CreatePartyResponseObject interface {
+	VisitCreatePartyResponse(w http.ResponseWriter) error
+}
+
+type CreateParty201JSONResponse Party
+
+func (response CreateParty201JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateParty400JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateParty401JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateParty403JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateParty409JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateParty410JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateParty422JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateParty503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateParty503JSONResponse) VisitCreatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPartyRequestObject struct {
+	PartyId string `json:"partyId"`
+	Params  GetPartyParams
+}
+
+type GetPartyResponseObject interface {
+	VisitGetPartyResponse(w http.ResponseWriter) error
+}
+
+type GetParty200JSONResponse Party
+
+func (response GetParty200JSONResponse) VisitGetPartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetParty401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetParty401JSONResponse) VisitGetPartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetParty403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetParty403JSONResponse) VisitGetPartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetParty404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetParty404JSONResponse) VisitGetPartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetParty503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetParty503JSONResponse) VisitGetPartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdatePartyRequestObject struct {
+	PartyId string `json:"partyId"`
+	Params  UpdatePartyParams
+	Body    *UpdatePartyJSONRequestBody
+}
+
+type UpdatePartyResponseObject interface {
+	VisitUpdatePartyResponse(w http.ResponseWriter) error
+}
+
+type UpdateParty200JSONResponse Party
+
+func (response UpdateParty200JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateParty400JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateParty401JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateParty403JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateParty404JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateParty409JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateParty410JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateParty422JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateParty503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateParty503JSONResponse) VisitUpdatePartyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductFamiliesRequestObject struct {
+	Params ListProductFamiliesParams
+}
+
+type ListProductFamiliesResponseObject interface {
+	VisitListProductFamiliesResponse(w http.ResponseWriter) error
+}
+
+type ListProductFamilies200JSONResponse ProductFamilyPage
+
+func (response ListProductFamilies200JSONResponse) VisitListProductFamiliesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductFamilies401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListProductFamilies401JSONResponse) VisitListProductFamiliesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductFamilies403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListProductFamilies403JSONResponse) VisitListProductFamiliesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductFamilies503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListProductFamilies503JSONResponse) VisitListProductFamiliesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamilyRequestObject struct {
+	Params CreateProductFamilyParams
+	Body   *CreateProductFamilyJSONRequestBody
+}
+
+type CreateProductFamilyResponseObject interface {
+	VisitCreateProductFamilyResponse(w http.ResponseWriter) error
+}
+
+type CreateProductFamily201JSONResponse ProductFamily
+
+func (response CreateProductFamily201JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateProductFamily400JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateProductFamily401JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateProductFamily403JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateProductFamily409JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateProductFamily410JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateProductFamily422JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductFamily503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateProductFamily503JSONResponse) VisitCreateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductFamilyRequestObject struct {
+	ProductFamilyId string `json:"productFamilyId"`
+	Params          GetProductFamilyParams
+}
+
+type GetProductFamilyResponseObject interface {
+	VisitGetProductFamilyResponse(w http.ResponseWriter) error
+}
+
+type GetProductFamily200JSONResponse ProductFamily
+
+func (response GetProductFamily200JSONResponse) VisitGetProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductFamily401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetProductFamily401JSONResponse) VisitGetProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductFamily403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetProductFamily403JSONResponse) VisitGetProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductFamily404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetProductFamily404JSONResponse) VisitGetProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductFamily503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetProductFamily503JSONResponse) VisitGetProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamilyRequestObject struct {
+	ProductFamilyId string `json:"productFamilyId"`
+	Params          UpdateProductFamilyParams
+	Body            *UpdateProductFamilyJSONRequestBody
+}
+
+type UpdateProductFamilyResponseObject interface {
+	VisitUpdateProductFamilyResponse(w http.ResponseWriter) error
+}
+
+type UpdateProductFamily200JSONResponse ProductFamily
+
+func (response UpdateProductFamily200JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateProductFamily400JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateProductFamily401JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateProductFamily403JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateProductFamily404JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateProductFamily409JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateProductFamily410JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateProductFamily422JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductFamily503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateProductFamily503JSONResponse) VisitUpdateProductFamilyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductIdentifiersRequestObject struct {
+	Params ListProductIdentifiersParams
+}
+
+type ListProductIdentifiersResponseObject interface {
+	VisitListProductIdentifiersResponse(w http.ResponseWriter) error
+}
+
+type ListProductIdentifiers200JSONResponse ProductIdentifierPage
+
+func (response ListProductIdentifiers200JSONResponse) VisitListProductIdentifiersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductIdentifiers401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListProductIdentifiers401JSONResponse) VisitListProductIdentifiersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductIdentifiers403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListProductIdentifiers403JSONResponse) VisitListProductIdentifiersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductIdentifiers503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListProductIdentifiers503JSONResponse) VisitListProductIdentifiersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifierRequestObject struct {
+	Params CreateProductIdentifierParams
+	Body   *CreateProductIdentifierJSONRequestBody
+}
+
+type CreateProductIdentifierResponseObject interface {
+	VisitCreateProductIdentifierResponse(w http.ResponseWriter) error
+}
+
+type CreateProductIdentifier201JSONResponse ProductIdentifier
+
+func (response CreateProductIdentifier201JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateProductIdentifier400JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateProductIdentifier401JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateProductIdentifier403JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateProductIdentifier409JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateProductIdentifier410JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateProductIdentifier422JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductIdentifier503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateProductIdentifier503JSONResponse) VisitCreateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductIdentifierRequestObject struct {
+	ProductIdentifierId string `json:"productIdentifierId"`
+	Params              GetProductIdentifierParams
+}
+
+type GetProductIdentifierResponseObject interface {
+	VisitGetProductIdentifierResponse(w http.ResponseWriter) error
+}
+
+type GetProductIdentifier200JSONResponse ProductIdentifier
+
+func (response GetProductIdentifier200JSONResponse) VisitGetProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductIdentifier401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetProductIdentifier401JSONResponse) VisitGetProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductIdentifier403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetProductIdentifier403JSONResponse) VisitGetProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductIdentifier404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetProductIdentifier404JSONResponse) VisitGetProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductIdentifier503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetProductIdentifier503JSONResponse) VisitGetProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifierRequestObject struct {
+	ProductIdentifierId string `json:"productIdentifierId"`
+	Params              UpdateProductIdentifierParams
+	Body                *UpdateProductIdentifierJSONRequestBody
+}
+
+type UpdateProductIdentifierResponseObject interface {
+	VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error
+}
+
+type UpdateProductIdentifier200JSONResponse ProductIdentifier
+
+func (response UpdateProductIdentifier200JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateProductIdentifier400JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateProductIdentifier401JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateProductIdentifier403JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateProductIdentifier404JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateProductIdentifier409JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateProductIdentifier410JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateProductIdentifier422JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductIdentifier503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateProductIdentifier503JSONResponse) VisitUpdateProductIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProductsRequestObject struct {
+	Params ListProductsParams
+}
+
+type ListProductsResponseObject interface {
+	VisitListProductsResponse(w http.ResponseWriter) error
+}
+
+type ListProducts200JSONResponse ProductPage
+
+func (response ListProducts200JSONResponse) VisitListProductsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProducts401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListProducts401JSONResponse) VisitListProductsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProducts403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListProducts403JSONResponse) VisitListProductsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProducts503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListProducts503JSONResponse) VisitListProductsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProductRequestObject struct {
+	Params CreateProductParams
+	Body   *CreateProductJSONRequestBody
+}
+
+type CreateProductResponseObject interface {
+	VisitCreateProductResponse(w http.ResponseWriter) error
+}
+
+type CreateProduct201JSONResponse Product
+
+func (response CreateProduct201JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateProduct400JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateProduct401JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateProduct403JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateProduct409JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateProduct410JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateProduct422JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProduct503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateProduct503JSONResponse) VisitCreateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductRequestObject struct {
+	ProductId string `json:"productId"`
+	Params    GetProductParams
+}
+
+type GetProductResponseObject interface {
+	VisitGetProductResponse(w http.ResponseWriter) error
+}
+
+type GetProduct200JSONResponse Product
+
+func (response GetProduct200JSONResponse) VisitGetProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProduct401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetProduct401JSONResponse) VisitGetProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProduct403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetProduct403JSONResponse) VisitGetProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProduct404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetProduct404JSONResponse) VisitGetProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProduct503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetProduct503JSONResponse) VisitGetProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProductRequestObject struct {
+	ProductId string `json:"productId"`
+	Params    UpdateProductParams
+	Body      *UpdateProductJSONRequestBody
+}
+
+type UpdateProductResponseObject interface {
+	VisitUpdateProductResponse(w http.ResponseWriter) error
+}
+
+type UpdateProduct200JSONResponse Product
+
+func (response UpdateProduct200JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateProduct400JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateProduct401JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateProduct403JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateProduct404JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateProduct409JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateProduct410JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateProduct422JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProduct503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateProduct503JSONResponse) VisitUpdateProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetSessionConfigurationRequestObject struct {
 	Params GetSessionConfigurationParams
 }
@@ -1680,6 +13644,1831 @@ func (response GetSessionConfiguration403JSONResponse) VisitGetSessionConfigurat
 type GetSessionConfiguration503JSONResponse struct{ ServiceUnavailableJSONResponse }
 
 func (response GetSessionConfiguration503JSONResponse) VisitGetSessionConfigurationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSitesRequestObject struct {
+	Params ListSitesParams
+}
+
+type ListSitesResponseObject interface {
+	VisitListSitesResponse(w http.ResponseWriter) error
+}
+
+type ListSites200JSONResponse SitePage
+
+func (response ListSites200JSONResponse) VisitListSitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSites401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListSites401JSONResponse) VisitListSitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSites403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListSites403JSONResponse) VisitListSitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSites503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListSites503JSONResponse) VisitListSitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSiteRequestObject struct {
+	Params CreateSiteParams
+	Body   *CreateSiteJSONRequestBody
+}
+
+type CreateSiteResponseObject interface {
+	VisitCreateSiteResponse(w http.ResponseWriter) error
+}
+
+type CreateSite201JSONResponse Site
+
+func (response CreateSite201JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateSite400JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateSite401JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateSite403JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateSite409JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateSite410JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateSite422JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSite503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateSite503JSONResponse) VisitCreateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSiteRequestObject struct {
+	SiteId string `json:"siteId"`
+	Params GetSiteParams
+}
+
+type GetSiteResponseObject interface {
+	VisitGetSiteResponse(w http.ResponseWriter) error
+}
+
+type GetSite200JSONResponse Site
+
+func (response GetSite200JSONResponse) VisitGetSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSite401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetSite401JSONResponse) VisitGetSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSite403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetSite403JSONResponse) VisitGetSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSite404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetSite404JSONResponse) VisitGetSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSite503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetSite503JSONResponse) VisitGetSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSiteRequestObject struct {
+	SiteId string `json:"siteId"`
+	Params UpdateSiteParams
+	Body   *UpdateSiteJSONRequestBody
+}
+
+type UpdateSiteResponseObject interface {
+	VisitUpdateSiteResponse(w http.ResponseWriter) error
+}
+
+type UpdateSite200JSONResponse Site
+
+func (response UpdateSite200JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateSite400JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateSite401JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateSite403JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateSite404JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateSite409JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateSite410JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateSite422JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSite503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateSite503JSONResponse) VisitUpdateSiteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListStockBalancesRequestObject struct {
+	Params ListStockBalancesParams
+}
+
+type ListStockBalancesResponseObject interface {
+	VisitListStockBalancesResponse(w http.ResponseWriter) error
+}
+
+type ListStockBalances200JSONResponse StockBalancePage
+
+func (response ListStockBalances200JSONResponse) VisitListStockBalancesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListStockBalances401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListStockBalances401JSONResponse) VisitListStockBalancesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListStockBalances403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListStockBalances403JSONResponse) VisitListStockBalancesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPostingRequestObject struct {
+	Params CreateStockPostingParams
+	Body   *CreateStockPostingJSONRequestBody
+}
+
+type CreateStockPostingResponseObject interface {
+	VisitCreateStockPostingResponse(w http.ResponseWriter) error
+}
+
+type CreateStockPosting201JSONResponse StockPosting
+
+func (response CreateStockPosting201JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateStockPosting400JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateStockPosting401JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateStockPosting403JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateStockPosting409JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateStockPosting410JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateStockPosting422JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateStockPosting503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateStockPosting503JSONResponse) VisitCreateStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStockPostingRequestObject struct {
+	PostingId string `json:"postingId"`
+	Params    GetStockPostingParams
+}
+
+type GetStockPostingResponseObject interface {
+	VisitGetStockPostingResponse(w http.ResponseWriter) error
+}
+
+type GetStockPosting200JSONResponse StockPosting
+
+func (response GetStockPosting200JSONResponse) VisitGetStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStockPosting401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetStockPosting401JSONResponse) VisitGetStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStockPosting403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetStockPosting403JSONResponse) VisitGetStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStockPosting404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetStockPosting404JSONResponse) VisitGetStockPostingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehouseWorksRequestObject struct {
+	Params ListWarehouseWorksParams
+}
+
+type ListWarehouseWorksResponseObject interface {
+	VisitListWarehouseWorksResponse(w http.ResponseWriter) error
+}
+
+type ListWarehouseWorks200JSONResponse WarehouseWorkPage
+
+func (response ListWarehouseWorks200JSONResponse) VisitListWarehouseWorksResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehouseWorks401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListWarehouseWorks401JSONResponse) VisitListWarehouseWorksResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehouseWorks403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListWarehouseWorks403JSONResponse) VisitListWarehouseWorksResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWorkRequestObject struct {
+	Params CreateWarehouseWorkParams
+	Body   *CreateWarehouseWorkJSONRequestBody
+}
+
+type CreateWarehouseWorkResponseObject interface {
+	VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error
+}
+
+type CreateWarehouseWork201JSONResponse WarehouseWork
+
+func (response CreateWarehouseWork201JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWork400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateWarehouseWork400JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWork401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateWarehouseWork401JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWork403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateWarehouseWork403JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWork409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateWarehouseWork409JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWork410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateWarehouseWork410JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseWork422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateWarehouseWork422JSONResponse) VisitCreateWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouseWorkRequestObject struct {
+	WorkId WorkId `json:"workId"`
+	Params GetWarehouseWorkParams
+}
+
+type GetWarehouseWorkResponseObject interface {
+	VisitGetWarehouseWorkResponse(w http.ResponseWriter) error
+}
+
+type GetWarehouseWork200JSONResponse WarehouseWork
+
+func (response GetWarehouseWork200JSONResponse) VisitGetWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouseWork401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetWarehouseWork401JSONResponse) VisitGetWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouseWork403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetWarehouseWork403JSONResponse) VisitGetWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouseWork404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetWarehouseWork404JSONResponse) VisitGetWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLineRequestObject struct {
+	WorkId WorkId `json:"workId"`
+	Params AddWarehouseWorkLineParams
+	Body   *AddWarehouseWorkLineJSONRequestBody
+}
+
+type AddWarehouseWorkLineResponseObject interface {
+	VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error
+}
+
+type AddWarehouseWorkLine201JSONResponse WarehouseWorkLine
+
+func (response AddWarehouseWorkLine201JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response AddWarehouseWorkLine400JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response AddWarehouseWorkLine401JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response AddWarehouseWorkLine403JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response AddWarehouseWorkLine404JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine409JSONResponse struct{ ConflictJSONResponse }
+
+func (response AddWarehouseWorkLine409JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response AddWarehouseWorkLine410JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AddWarehouseWorkLine422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response AddWarehouseWorkLine422JSONResponse) VisitAddWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLineRequestObject struct {
+	WorkId     WorkId     `json:"workId"`
+	WorkLineId WorkLineId `json:"workLineId"`
+	Params     AllocateWarehouseWorkLineParams
+	Body       *AllocateWarehouseWorkLineJSONRequestBody
+}
+
+type AllocateWarehouseWorkLineResponseObject interface {
+	VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error
+}
+
+type AllocateWarehouseWorkLine201JSONResponse WorkAllocation
+
+func (response AllocateWarehouseWorkLine201JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response AllocateWarehouseWorkLine400JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response AllocateWarehouseWorkLine401JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response AllocateWarehouseWorkLine403JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response AllocateWarehouseWorkLine404JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine409JSONResponse struct{ ConflictJSONResponse }
+
+func (response AllocateWarehouseWorkLine409JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response AllocateWarehouseWorkLine410JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AllocateWarehouseWorkLine422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response AllocateWarehouseWorkLine422JSONResponse) VisitAllocateWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLineRequestObject struct {
+	WorkId     WorkId     `json:"workId"`
+	WorkLineId WorkLineId `json:"workLineId"`
+	Params     ConfirmWarehouseWorkLineParams
+	Body       *ConfirmWarehouseWorkLineJSONRequestBody
+}
+
+type ConfirmWarehouseWorkLineResponseObject interface {
+	VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error
+}
+
+type ConfirmWarehouseWorkLine201JSONResponse WorkResult
+
+func (response ConfirmWarehouseWorkLine201JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response ConfirmWarehouseWorkLine400JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ConfirmWarehouseWorkLine401JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ConfirmWarehouseWorkLine403JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response ConfirmWarehouseWorkLine404JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine409JSONResponse struct{ ConflictJSONResponse }
+
+func (response ConfirmWarehouseWorkLine409JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response ConfirmWarehouseWorkLine410JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmWarehouseWorkLine422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response ConfirmWarehouseWorkLine422JSONResponse) VisitConfirmWarehouseWorkLineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWorkRequestObject struct {
+	WorkId WorkId `json:"workId"`
+	Params ReleaseWarehouseWorkParams
+	Body   *ReleaseWarehouseWorkJSONRequestBody
+}
+
+type ReleaseWarehouseWorkResponseObject interface {
+	VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error
+}
+
+type ReleaseWarehouseWork200JSONResponse WorkTransitionResult
+
+func (response ReleaseWarehouseWork200JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response ReleaseWarehouseWork400JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ReleaseWarehouseWork401JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ReleaseWarehouseWork403JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response ReleaseWarehouseWork404JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork409JSONResponse struct{ ConflictJSONResponse }
+
+func (response ReleaseWarehouseWork409JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response ReleaseWarehouseWork410JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReleaseWarehouseWork422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response ReleaseWarehouseWork422JSONResponse) VisitReleaseWarehouseWorkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehousesRequestObject struct {
+	Params ListWarehousesParams
+}
+
+type ListWarehousesResponseObject interface {
+	VisitListWarehousesResponse(w http.ResponseWriter) error
+}
+
+type ListWarehouses200JSONResponse WarehousePage
+
+func (response ListWarehouses200JSONResponse) VisitListWarehousesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehouses401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListWarehouses401JSONResponse) VisitListWarehousesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehouses403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response ListWarehouses403JSONResponse) VisitListWarehousesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWarehouses503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response ListWarehouses503JSONResponse) VisitListWarehousesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouseRequestObject struct {
+	Params CreateWarehouseParams
+	Body   *CreateWarehouseJSONRequestBody
+}
+
+type CreateWarehouseResponseObject interface {
+	VisitCreateWarehouseResponse(w http.ResponseWriter) error
+}
+
+type CreateWarehouse201JSONResponse Warehouse
+
+func (response CreateWarehouse201JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreateWarehouse400JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreateWarehouse401JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response CreateWarehouse403JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse409JSONResponse struct{ ConflictJSONResponse }
+
+func (response CreateWarehouse409JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response CreateWarehouse410JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response CreateWarehouse422JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateWarehouse503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response CreateWarehouse503JSONResponse) VisitCreateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouseRequestObject struct {
+	WarehouseId string `json:"warehouseId"`
+	Params      GetWarehouseParams
+}
+
+type GetWarehouseResponseObject interface {
+	VisitGetWarehouseResponse(w http.ResponseWriter) error
+}
+
+type GetWarehouse200JSONResponse Warehouse
+
+func (response GetWarehouse200JSONResponse) VisitGetWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouse401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetWarehouse401JSONResponse) VisitGetWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouse403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response GetWarehouse403JSONResponse) VisitGetWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouse404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetWarehouse404JSONResponse) VisitGetWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWarehouse503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response GetWarehouse503JSONResponse) VisitGetWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouseRequestObject struct {
+	WarehouseId string `json:"warehouseId"`
+	Params      UpdateWarehouseParams
+	Body        *UpdateWarehouseJSONRequestBody
+}
+
+type UpdateWarehouseResponseObject interface {
+	VisitUpdateWarehouseResponse(w http.ResponseWriter) error
+}
+
+type UpdateWarehouse200JSONResponse Warehouse
+
+func (response UpdateWarehouse200JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateWarehouse400JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateWarehouse401JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse403JSONResponse struct{ ForbiddenJSONResponse }
+
+func (response UpdateWarehouse403JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdateWarehouse404JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse409JSONResponse struct{ ConflictJSONResponse }
+
+func (response UpdateWarehouse409JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response UpdateWarehouse410JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse422JSONResponse struct{ ValidationFailedJSONResponse }
+
+func (response UpdateWarehouse422JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateWarehouse503JSONResponse struct{ ServiceUnavailableJSONResponse }
+
+func (response UpdateWarehouse503JSONResponse) VisitUpdateWarehouseResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
@@ -1812,6 +15601,22 @@ func (response ExecuteWorkflowAction409JSONResponse) VisitExecuteWorkflowActionR
 		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
 	}
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExecuteWorkflowAction410JSONResponse struct {
+	ExpiredIdempotencyKeyJSONResponse
+}
+
+func (response ExecuteWorkflowAction410JSONResponse) VisitExecuteWorkflowActionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -2058,12 +15863,171 @@ func (response ListStep2Items503JSONResponse) VisitListStep2ItemsResponse(w http
 
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// ListBusinessDocuments List business documents
+	// (GET /v1/business-documents)
+	ListBusinessDocuments(ctx context.Context, request ListBusinessDocumentsRequestObject) (ListBusinessDocumentsResponseObject, error)
+	// CreateBusinessDocument Create a draft receipt or shipment document
+	// (POST /v1/business-documents)
+	CreateBusinessDocument(ctx context.Context, request CreateBusinessDocumentRequestObject) (CreateBusinessDocumentResponseObject, error)
+	// GetBusinessDocument Get document with its lines
+	// (GET /v1/business-documents/{documentId})
+	GetBusinessDocument(ctx context.Context, request GetBusinessDocumentRequestObject) (GetBusinessDocumentResponseObject, error)
+	// IssueBusinessDocument Issue a document containing at least one line
+	// (POST /v1/business-documents/{documentId}/issue)
+	IssueBusinessDocument(ctx context.Context, request IssueBusinessDocumentRequestObject) (IssueBusinessDocumentResponseObject, error)
+	// AddBusinessDocumentLine Add a line to a draft document
+	// (POST /v1/business-documents/{documentId}/lines)
+	AddBusinessDocumentLine(ctx context.Context, request AddBusinessDocumentLineRequestObject) (AddBusinessDocumentLineResponseObject, error)
+	// CreateInventoryCount Open a count session for one warehouse scope
+	// (POST /v1/inventory-counts)
+	CreateInventoryCount(ctx context.Context, request CreateInventoryCountRequestObject) (CreateInventoryCountResponseObject, error)
+	// GetInventoryCount Get count session with recorded lines and baselines
+	// (GET /v1/inventory-counts/{countId})
+	GetInventoryCount(ctx context.Context, request GetInventoryCountRequestObject) (GetInventoryCountResponseObject, error)
+	// ApproveInventoryCount Approve count differences and append adjustment postings
+	// (POST /v1/inventory-counts/{countId}/approve)
+	ApproveInventoryCount(ctx context.Context, request ApproveInventoryCountRequestObject) (ApproveInventoryCountResponseObject, error)
+	// RecordInventoryCountLine Record explicit observed quantity with a server-captured stock baseline
+	// (POST /v1/inventory-counts/{countId}/lines)
+	RecordInventoryCountLine(ctx context.Context, request RecordInventoryCountLineRequestObject) (RecordInventoryCountLineResponseObject, error)
+	// ListLocations List active and inactive locations
+	// (GET /v1/locations)
+	ListLocations(ctx context.Context, request ListLocationsRequestObject) (ListLocationsResponseObject, error)
+	// CreateLocation Create a Location master record
+	// (POST /v1/locations)
+	CreateLocation(ctx context.Context, request CreateLocationRequestObject) (CreateLocationResponseObject, error)
+	// GetLocation Get a Location master record
+	// (GET /v1/locations/{locationId})
+	GetLocation(ctx context.Context, request GetLocationRequestObject) (GetLocationResponseObject, error)
+	// UpdateLocation Update a Location master record
+	// (PATCH /v1/locations/{locationId})
+	UpdateLocation(ctx context.Context, request UpdateLocationRequestObject) (UpdateLocationResponseObject, error)
+	// ListLots List active and inactive lots
+	// (GET /v1/lots)
+	ListLots(ctx context.Context, request ListLotsRequestObject) (ListLotsResponseObject, error)
+	// CreateLot Create a Lot master record
+	// (POST /v1/lots)
+	CreateLot(ctx context.Context, request CreateLotRequestObject) (CreateLotResponseObject, error)
+	// GetLot Get a Lot master record
+	// (GET /v1/lots/{lotId})
+	GetLot(ctx context.Context, request GetLotRequestObject) (GetLotResponseObject, error)
+	// UpdateLot Update a Lot master record
+	// (PATCH /v1/lots/{lotId})
+	UpdateLot(ctx context.Context, request UpdateLotRequestObject) (UpdateLotResponseObject, error)
 	// GetOperation Resolve an asynchronous or ambiguous action result
 	// (GET /v1/operations/{operationId})
 	GetOperation(ctx context.Context, request GetOperationRequestObject) (GetOperationResponseObject, error)
+	// ListPackageContents List active and inactive package-contents
+	// (GET /v1/package-contents)
+	ListPackageContents(ctx context.Context, request ListPackageContentsRequestObject) (ListPackageContentsResponseObject, error)
+	// CreatePackageContent Create a PackageContent master record
+	// (POST /v1/package-contents)
+	CreatePackageContent(ctx context.Context, request CreatePackageContentRequestObject) (CreatePackageContentResponseObject, error)
+	// ListParties List active and inactive parties
+	// (GET /v1/parties)
+	ListParties(ctx context.Context, request ListPartiesRequestObject) (ListPartiesResponseObject, error)
+	// CreateParty Create a Party master record
+	// (POST /v1/parties)
+	CreateParty(ctx context.Context, request CreatePartyRequestObject) (CreatePartyResponseObject, error)
+	// GetParty Get a Party master record
+	// (GET /v1/parties/{partyId})
+	GetParty(ctx context.Context, request GetPartyRequestObject) (GetPartyResponseObject, error)
+	// UpdateParty Update a Party master record
+	// (PATCH /v1/parties/{partyId})
+	UpdateParty(ctx context.Context, request UpdatePartyRequestObject) (UpdatePartyResponseObject, error)
+	// ListProductFamilies List active and inactive product-families
+	// (GET /v1/product-families)
+	ListProductFamilies(ctx context.Context, request ListProductFamiliesRequestObject) (ListProductFamiliesResponseObject, error)
+	// CreateProductFamily Create a ProductFamily master record
+	// (POST /v1/product-families)
+	CreateProductFamily(ctx context.Context, request CreateProductFamilyRequestObject) (CreateProductFamilyResponseObject, error)
+	// GetProductFamily Get a ProductFamily master record
+	// (GET /v1/product-families/{productFamilyId})
+	GetProductFamily(ctx context.Context, request GetProductFamilyRequestObject) (GetProductFamilyResponseObject, error)
+	// UpdateProductFamily Update a ProductFamily master record
+	// (PATCH /v1/product-families/{productFamilyId})
+	UpdateProductFamily(ctx context.Context, request UpdateProductFamilyRequestObject) (UpdateProductFamilyResponseObject, error)
+	// ListProductIdentifiers List product identifiers for scanning and external-code lookup
+	// (GET /v1/product-identifiers)
+	ListProductIdentifiers(ctx context.Context, request ListProductIdentifiersRequestObject) (ListProductIdentifiersResponseObject, error)
+	// CreateProductIdentifier Register a product identifier
+	// (POST /v1/product-identifiers)
+	CreateProductIdentifier(ctx context.Context, request CreateProductIdentifierRequestObject) (CreateProductIdentifierResponseObject, error)
+	// GetProductIdentifier Get a product identifier
+	// (GET /v1/product-identifiers/{productIdentifierId})
+	GetProductIdentifier(ctx context.Context, request GetProductIdentifierRequestObject) (GetProductIdentifierResponseObject, error)
+	// UpdateProductIdentifier Update a product identifier mapping
+	// (PATCH /v1/product-identifiers/{productIdentifierId})
+	UpdateProductIdentifier(ctx context.Context, request UpdateProductIdentifierRequestObject) (UpdateProductIdentifierResponseObject, error)
+	// ListProducts List active and inactive products
+	// (GET /v1/products)
+	ListProducts(ctx context.Context, request ListProductsRequestObject) (ListProductsResponseObject, error)
+	// CreateProduct Create a Product master record
+	// (POST /v1/products)
+	CreateProduct(ctx context.Context, request CreateProductRequestObject) (CreateProductResponseObject, error)
+	// GetProduct Get a Product master record
+	// (GET /v1/products/{productId})
+	GetProduct(ctx context.Context, request GetProductRequestObject) (GetProductResponseObject, error)
+	// UpdateProduct Update a Product master record
+	// (PATCH /v1/products/{productId})
+	UpdateProduct(ctx context.Context, request UpdateProductRequestObject) (UpdateProductResponseObject, error)
 	// GetSessionConfiguration Load the immutable configuration snapshot for a login session
 	// (GET /v1/session/configuration)
 	GetSessionConfiguration(ctx context.Context, request GetSessionConfigurationRequestObject) (GetSessionConfigurationResponseObject, error)
+	// ListSites List active and inactive sites
+	// (GET /v1/sites)
+	ListSites(ctx context.Context, request ListSitesRequestObject) (ListSitesResponseObject, error)
+	// CreateSite Create a Site master record
+	// (POST /v1/sites)
+	CreateSite(ctx context.Context, request CreateSiteRequestObject) (CreateSiteResponseObject, error)
+	// GetSite Get a Site master record
+	// (GET /v1/sites/{siteId})
+	GetSite(ctx context.Context, request GetSiteRequestObject) (GetSiteResponseObject, error)
+	// UpdateSite Update a Site master record
+	// (PATCH /v1/sites/{siteId})
+	UpdateSite(ctx context.Context, request UpdateSiteRequestObject) (UpdateSiteResponseObject, error)
+	// ListStockBalances Read stock balances derived from immutable posting lines
+	// (GET /v1/stock-balances)
+	ListStockBalances(ctx context.Context, request ListStockBalancesRequestObject) (ListStockBalancesResponseObject, error)
+	// CreateStockPosting Post one privileged, atomic stock transaction
+	// (POST /v1/stock-postings)
+	CreateStockPosting(ctx context.Context, request CreateStockPostingRequestObject) (CreateStockPostingResponseObject, error)
+	// GetStockPosting Get an immutable stock posting
+	// (GET /v1/stock-postings/{postingId})
+	GetStockPosting(ctx context.Context, request GetStockPostingRequestObject) (GetStockPostingResponseObject, error)
+	// ListWarehouseWorks List warehouse works
+	// (GET /v1/warehouse-works)
+	ListWarehouseWorks(ctx context.Context, request ListWarehouseWorksRequestObject) (ListWarehouseWorksResponseObject, error)
+	// CreateWarehouseWork Create a draft warehouse work
+	// (POST /v1/warehouse-works)
+	CreateWarehouseWork(ctx context.Context, request CreateWarehouseWorkRequestObject) (CreateWarehouseWorkResponseObject, error)
+	// GetWarehouseWork Get work with lines, allocations, and results
+	// (GET /v1/warehouse-works/{workId})
+	GetWarehouseWork(ctx context.Context, request GetWarehouseWorkRequestObject) (GetWarehouseWorkResponseObject, error)
+	// AddWarehouseWorkLine Add a line to draft work
+	// (POST /v1/warehouse-works/{workId}/lines)
+	AddWarehouseWorkLine(ctx context.Context, request AddWarehouseWorkLineRequestObject) (AddWarehouseWorkLineResponseObject, error)
+	// AllocateWarehouseWorkLine Allocate one issued document line to a draft work line
+	// (POST /v1/warehouse-works/{workId}/lines/{workLineId}/allocations)
+	AllocateWarehouseWorkLine(ctx context.Context, request AllocateWarehouseWorkLineRequestObject) (AllocateWarehouseWorkLineResponseObject, error)
+	// ConfirmWarehouseWorkLine Confirm a partial work result and append its stock posting atomically
+	// (POST /v1/warehouse-works/{workId}/lines/{workLineId}/confirm)
+	ConfirmWarehouseWorkLine(ctx context.Context, request ConfirmWarehouseWorkLineRequestObject) (ConfirmWarehouseWorkLineResponseObject, error)
+	// ReleaseWarehouseWork Release work containing at least one line
+	// (POST /v1/warehouse-works/{workId}/release)
+	ReleaseWarehouseWork(ctx context.Context, request ReleaseWarehouseWorkRequestObject) (ReleaseWarehouseWorkResponseObject, error)
+	// ListWarehouses List active and inactive warehouses
+	// (GET /v1/warehouses)
+	ListWarehouses(ctx context.Context, request ListWarehousesRequestObject) (ListWarehousesResponseObject, error)
+	// CreateWarehouse Create a Warehouse master record
+	// (POST /v1/warehouses)
+	CreateWarehouse(ctx context.Context, request CreateWarehouseRequestObject) (CreateWarehouseResponseObject, error)
+	// GetWarehouse Get a Warehouse master record
+	// (GET /v1/warehouses/{warehouseId})
+	GetWarehouse(ctx context.Context, request GetWarehouseRequestObject) (GetWarehouseResponseObject, error)
+	// UpdateWarehouse Update a Warehouse master record
+	// (PATCH /v1/warehouses/{warehouseId})
+	UpdateWarehouse(ctx context.Context, request UpdateWarehouseRequestObject) (UpdateWarehouseResponseObject, error)
 	// ExecuteWorkflowAction Execute a registered action for Step 2 items
 	// (POST /v1/workflows/{workflowId}/actions/{actionId})
 	ExecuteWorkflowAction(ctx context.Context, request ExecuteWorkflowActionRequestObject) (ExecuteWorkflowActionResponseObject, error)
@@ -2114,6 +16078,528 @@ type strictHandler struct {
 	options     StrictHTTPServerOptions
 }
 
+// ListBusinessDocuments operation middleware
+func (sh *strictHandler) ListBusinessDocuments(w http.ResponseWriter, r *http.Request, params ListBusinessDocumentsParams) {
+	var request ListBusinessDocumentsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListBusinessDocuments(ctx, request.(ListBusinessDocumentsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListBusinessDocuments")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListBusinessDocumentsResponseObject); ok {
+		if err := validResponse.VisitListBusinessDocumentsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateBusinessDocument operation middleware
+func (sh *strictHandler) CreateBusinessDocument(w http.ResponseWriter, r *http.Request, params CreateBusinessDocumentParams) {
+	var request CreateBusinessDocumentRequestObject
+
+	request.Params = params
+
+	var body CreateBusinessDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateBusinessDocument(ctx, request.(CreateBusinessDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateBusinessDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateBusinessDocumentResponseObject); ok {
+		if err := validResponse.VisitCreateBusinessDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBusinessDocument operation middleware
+func (sh *strictHandler) GetBusinessDocument(w http.ResponseWriter, r *http.Request, documentId DocumentId, params GetBusinessDocumentParams) {
+	var request GetBusinessDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBusinessDocument(ctx, request.(GetBusinessDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBusinessDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBusinessDocumentResponseObject); ok {
+		if err := validResponse.VisitGetBusinessDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// IssueBusinessDocument operation middleware
+func (sh *strictHandler) IssueBusinessDocument(w http.ResponseWriter, r *http.Request, documentId DocumentId, params IssueBusinessDocumentParams) {
+	var request IssueBusinessDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body IssueBusinessDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.IssueBusinessDocument(ctx, request.(IssueBusinessDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "IssueBusinessDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(IssueBusinessDocumentResponseObject); ok {
+		if err := validResponse.VisitIssueBusinessDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AddBusinessDocumentLine operation middleware
+func (sh *strictHandler) AddBusinessDocumentLine(w http.ResponseWriter, r *http.Request, documentId DocumentId, params AddBusinessDocumentLineParams) {
+	var request AddBusinessDocumentLineRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body AddBusinessDocumentLineJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AddBusinessDocumentLine(ctx, request.(AddBusinessDocumentLineRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AddBusinessDocumentLine")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AddBusinessDocumentLineResponseObject); ok {
+		if err := validResponse.VisitAddBusinessDocumentLineResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryCount operation middleware
+func (sh *strictHandler) CreateInventoryCount(w http.ResponseWriter, r *http.Request, params CreateInventoryCountParams) {
+	var request CreateInventoryCountRequestObject
+
+	request.Params = params
+
+	var body CreateInventoryCountJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateInventoryCount(ctx, request.(CreateInventoryCountRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryCount")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryCountResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryCountResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventoryCount operation middleware
+func (sh *strictHandler) GetInventoryCount(w http.ResponseWriter, r *http.Request, countId string, params GetInventoryCountParams) {
+	var request GetInventoryCountRequestObject
+
+	request.CountId = countId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetInventoryCount(ctx, request.(GetInventoryCountRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventoryCount")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryCountResponseObject); ok {
+		if err := validResponse.VisitGetInventoryCountResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ApproveInventoryCount operation middleware
+func (sh *strictHandler) ApproveInventoryCount(w http.ResponseWriter, r *http.Request, countId string, params ApproveInventoryCountParams) {
+	var request ApproveInventoryCountRequestObject
+
+	request.CountId = countId
+	request.Params = params
+
+	var body ApproveInventoryCountJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ApproveInventoryCount(ctx, request.(ApproveInventoryCountRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ApproveInventoryCount")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ApproveInventoryCountResponseObject); ok {
+		if err := validResponse.VisitApproveInventoryCountResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RecordInventoryCountLine operation middleware
+func (sh *strictHandler) RecordInventoryCountLine(w http.ResponseWriter, r *http.Request, countId string, params RecordInventoryCountLineParams) {
+	var request RecordInventoryCountLineRequestObject
+
+	request.CountId = countId
+	request.Params = params
+
+	var body RecordInventoryCountLineJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RecordInventoryCountLine(ctx, request.(RecordInventoryCountLineRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RecordInventoryCountLine")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RecordInventoryCountLineResponseObject); ok {
+		if err := validResponse.VisitRecordInventoryCountLineResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListLocations operation middleware
+func (sh *strictHandler) ListLocations(w http.ResponseWriter, r *http.Request, params ListLocationsParams) {
+	var request ListLocationsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListLocations(ctx, request.(ListLocationsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListLocations")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListLocationsResponseObject); ok {
+		if err := validResponse.VisitListLocationsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateLocation operation middleware
+func (sh *strictHandler) CreateLocation(w http.ResponseWriter, r *http.Request, params CreateLocationParams) {
+	var request CreateLocationRequestObject
+
+	request.Params = params
+
+	var body CreateLocationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateLocation(ctx, request.(CreateLocationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateLocation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateLocationResponseObject); ok {
+		if err := validResponse.VisitCreateLocationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetLocation operation middleware
+func (sh *strictHandler) GetLocation(w http.ResponseWriter, r *http.Request, locationId string, params GetLocationParams) {
+	var request GetLocationRequestObject
+
+	request.LocationId = locationId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetLocation(ctx, request.(GetLocationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetLocation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetLocationResponseObject); ok {
+		if err := validResponse.VisitGetLocationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateLocation operation middleware
+func (sh *strictHandler) UpdateLocation(w http.ResponseWriter, r *http.Request, locationId string, params UpdateLocationParams) {
+	var request UpdateLocationRequestObject
+
+	request.LocationId = locationId
+	request.Params = params
+
+	var body UpdateLocationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateLocation(ctx, request.(UpdateLocationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateLocation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateLocationResponseObject); ok {
+		if err := validResponse.VisitUpdateLocationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListLots operation middleware
+func (sh *strictHandler) ListLots(w http.ResponseWriter, r *http.Request, params ListLotsParams) {
+	var request ListLotsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListLots(ctx, request.(ListLotsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListLots")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListLotsResponseObject); ok {
+		if err := validResponse.VisitListLotsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateLot operation middleware
+func (sh *strictHandler) CreateLot(w http.ResponseWriter, r *http.Request, params CreateLotParams) {
+	var request CreateLotRequestObject
+
+	request.Params = params
+
+	var body CreateLotJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateLot(ctx, request.(CreateLotRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateLot")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateLotResponseObject); ok {
+		if err := validResponse.VisitCreateLotResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetLot operation middleware
+func (sh *strictHandler) GetLot(w http.ResponseWriter, r *http.Request, lotId string, params GetLotParams) {
+	var request GetLotRequestObject
+
+	request.LotId = lotId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetLot(ctx, request.(GetLotRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetLot")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetLotResponseObject); ok {
+		if err := validResponse.VisitGetLotResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateLot operation middleware
+func (sh *strictHandler) UpdateLot(w http.ResponseWriter, r *http.Request, lotId string, params UpdateLotParams) {
+	var request UpdateLotRequestObject
+
+	request.LotId = lotId
+	request.Params = params
+
+	var body UpdateLotJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateLot(ctx, request.(UpdateLotRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateLot")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateLotResponseObject); ok {
+		if err := validResponse.VisitUpdateLotResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetOperation operation middleware
 func (sh *strictHandler) GetOperation(w http.ResponseWriter, r *http.Request, operationId OperationId, params GetOperationParams) {
 	var request GetOperationRequestObject
@@ -2141,6 +16627,545 @@ func (sh *strictHandler) GetOperation(w http.ResponseWriter, r *http.Request, op
 	}
 }
 
+// ListPackageContents operation middleware
+func (sh *strictHandler) ListPackageContents(w http.ResponseWriter, r *http.Request, params ListPackageContentsParams) {
+	var request ListPackageContentsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListPackageContents(ctx, request.(ListPackageContentsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListPackageContents")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListPackageContentsResponseObject); ok {
+		if err := validResponse.VisitListPackageContentsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreatePackageContent operation middleware
+func (sh *strictHandler) CreatePackageContent(w http.ResponseWriter, r *http.Request, params CreatePackageContentParams) {
+	var request CreatePackageContentRequestObject
+
+	request.Params = params
+
+	var body CreatePackageContentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreatePackageContent(ctx, request.(CreatePackageContentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreatePackageContent")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreatePackageContentResponseObject); ok {
+		if err := validResponse.VisitCreatePackageContentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListParties operation middleware
+func (sh *strictHandler) ListParties(w http.ResponseWriter, r *http.Request, params ListPartiesParams) {
+	var request ListPartiesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListParties(ctx, request.(ListPartiesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListParties")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListPartiesResponseObject); ok {
+		if err := validResponse.VisitListPartiesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateParty operation middleware
+func (sh *strictHandler) CreateParty(w http.ResponseWriter, r *http.Request, params CreatePartyParams) {
+	var request CreatePartyRequestObject
+
+	request.Params = params
+
+	var body CreatePartyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateParty(ctx, request.(CreatePartyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateParty")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreatePartyResponseObject); ok {
+		if err := validResponse.VisitCreatePartyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetParty operation middleware
+func (sh *strictHandler) GetParty(w http.ResponseWriter, r *http.Request, partyId string, params GetPartyParams) {
+	var request GetPartyRequestObject
+
+	request.PartyId = partyId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetParty(ctx, request.(GetPartyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetParty")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPartyResponseObject); ok {
+		if err := validResponse.VisitGetPartyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateParty operation middleware
+func (sh *strictHandler) UpdateParty(w http.ResponseWriter, r *http.Request, partyId string, params UpdatePartyParams) {
+	var request UpdatePartyRequestObject
+
+	request.PartyId = partyId
+	request.Params = params
+
+	var body UpdatePartyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateParty(ctx, request.(UpdatePartyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateParty")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdatePartyResponseObject); ok {
+		if err := validResponse.VisitUpdatePartyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListProductFamilies operation middleware
+func (sh *strictHandler) ListProductFamilies(w http.ResponseWriter, r *http.Request, params ListProductFamiliesParams) {
+	var request ListProductFamiliesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListProductFamilies(ctx, request.(ListProductFamiliesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListProductFamilies")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListProductFamiliesResponseObject); ok {
+		if err := validResponse.VisitListProductFamiliesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateProductFamily operation middleware
+func (sh *strictHandler) CreateProductFamily(w http.ResponseWriter, r *http.Request, params CreateProductFamilyParams) {
+	var request CreateProductFamilyRequestObject
+
+	request.Params = params
+
+	var body CreateProductFamilyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateProductFamily(ctx, request.(CreateProductFamilyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateProductFamily")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateProductFamilyResponseObject); ok {
+		if err := validResponse.VisitCreateProductFamilyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetProductFamily operation middleware
+func (sh *strictHandler) GetProductFamily(w http.ResponseWriter, r *http.Request, productFamilyId string, params GetProductFamilyParams) {
+	var request GetProductFamilyRequestObject
+
+	request.ProductFamilyId = productFamilyId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetProductFamily(ctx, request.(GetProductFamilyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetProductFamily")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetProductFamilyResponseObject); ok {
+		if err := validResponse.VisitGetProductFamilyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateProductFamily operation middleware
+func (sh *strictHandler) UpdateProductFamily(w http.ResponseWriter, r *http.Request, productFamilyId string, params UpdateProductFamilyParams) {
+	var request UpdateProductFamilyRequestObject
+
+	request.ProductFamilyId = productFamilyId
+	request.Params = params
+
+	var body UpdateProductFamilyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateProductFamily(ctx, request.(UpdateProductFamilyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateProductFamily")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateProductFamilyResponseObject); ok {
+		if err := validResponse.VisitUpdateProductFamilyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListProductIdentifiers operation middleware
+func (sh *strictHandler) ListProductIdentifiers(w http.ResponseWriter, r *http.Request, params ListProductIdentifiersParams) {
+	var request ListProductIdentifiersRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListProductIdentifiers(ctx, request.(ListProductIdentifiersRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListProductIdentifiers")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListProductIdentifiersResponseObject); ok {
+		if err := validResponse.VisitListProductIdentifiersResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateProductIdentifier operation middleware
+func (sh *strictHandler) CreateProductIdentifier(w http.ResponseWriter, r *http.Request, params CreateProductIdentifierParams) {
+	var request CreateProductIdentifierRequestObject
+
+	request.Params = params
+
+	var body CreateProductIdentifierJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateProductIdentifier(ctx, request.(CreateProductIdentifierRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateProductIdentifier")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateProductIdentifierResponseObject); ok {
+		if err := validResponse.VisitCreateProductIdentifierResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetProductIdentifier operation middleware
+func (sh *strictHandler) GetProductIdentifier(w http.ResponseWriter, r *http.Request, productIdentifierId string, params GetProductIdentifierParams) {
+	var request GetProductIdentifierRequestObject
+
+	request.ProductIdentifierId = productIdentifierId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetProductIdentifier(ctx, request.(GetProductIdentifierRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetProductIdentifier")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetProductIdentifierResponseObject); ok {
+		if err := validResponse.VisitGetProductIdentifierResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateProductIdentifier operation middleware
+func (sh *strictHandler) UpdateProductIdentifier(w http.ResponseWriter, r *http.Request, productIdentifierId string, params UpdateProductIdentifierParams) {
+	var request UpdateProductIdentifierRequestObject
+
+	request.ProductIdentifierId = productIdentifierId
+	request.Params = params
+
+	var body UpdateProductIdentifierJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateProductIdentifier(ctx, request.(UpdateProductIdentifierRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateProductIdentifier")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateProductIdentifierResponseObject); ok {
+		if err := validResponse.VisitUpdateProductIdentifierResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListProducts operation middleware
+func (sh *strictHandler) ListProducts(w http.ResponseWriter, r *http.Request, params ListProductsParams) {
+	var request ListProductsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListProducts(ctx, request.(ListProductsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListProducts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListProductsResponseObject); ok {
+		if err := validResponse.VisitListProductsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateProduct operation middleware
+func (sh *strictHandler) CreateProduct(w http.ResponseWriter, r *http.Request, params CreateProductParams) {
+	var request CreateProductRequestObject
+
+	request.Params = params
+
+	var body CreateProductJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateProduct(ctx, request.(CreateProductRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateProduct")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateProductResponseObject); ok {
+		if err := validResponse.VisitCreateProductResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetProduct operation middleware
+func (sh *strictHandler) GetProduct(w http.ResponseWriter, r *http.Request, productId string, params GetProductParams) {
+	var request GetProductRequestObject
+
+	request.ProductId = productId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetProduct(ctx, request.(GetProductRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetProduct")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetProductResponseObject); ok {
+		if err := validResponse.VisitGetProductResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateProduct operation middleware
+func (sh *strictHandler) UpdateProduct(w http.ResponseWriter, r *http.Request, productId string, params UpdateProductParams) {
+	var request UpdateProductRequestObject
+
+	request.ProductId = productId
+	request.Params = params
+
+	var body UpdateProductJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateProduct(ctx, request.(UpdateProductRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateProduct")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateProductResponseObject); ok {
+		if err := validResponse.VisitUpdateProductResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetSessionConfiguration operation middleware
 func (sh *strictHandler) GetSessionConfiguration(w http.ResponseWriter, r *http.Request, params GetSessionConfigurationParams) {
 	var request GetSessionConfigurationRequestObject
@@ -2160,6 +17185,556 @@ func (sh *strictHandler) GetSessionConfiguration(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetSessionConfigurationResponseObject); ok {
 		if err := validResponse.VisitGetSessionConfigurationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListSites operation middleware
+func (sh *strictHandler) ListSites(w http.ResponseWriter, r *http.Request, params ListSitesParams) {
+	var request ListSitesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListSites(ctx, request.(ListSitesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListSites")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListSitesResponseObject); ok {
+		if err := validResponse.VisitListSitesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateSite operation middleware
+func (sh *strictHandler) CreateSite(w http.ResponseWriter, r *http.Request, params CreateSiteParams) {
+	var request CreateSiteRequestObject
+
+	request.Params = params
+
+	var body CreateSiteJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateSite(ctx, request.(CreateSiteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateSite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateSiteResponseObject); ok {
+		if err := validResponse.VisitCreateSiteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSite operation middleware
+func (sh *strictHandler) GetSite(w http.ResponseWriter, r *http.Request, siteId string, params GetSiteParams) {
+	var request GetSiteRequestObject
+
+	request.SiteId = siteId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetSite(ctx, request.(GetSiteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSiteResponseObject); ok {
+		if err := validResponse.VisitGetSiteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateSite operation middleware
+func (sh *strictHandler) UpdateSite(w http.ResponseWriter, r *http.Request, siteId string, params UpdateSiteParams) {
+	var request UpdateSiteRequestObject
+
+	request.SiteId = siteId
+	request.Params = params
+
+	var body UpdateSiteJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateSite(ctx, request.(UpdateSiteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateSite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateSiteResponseObject); ok {
+		if err := validResponse.VisitUpdateSiteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListStockBalances operation middleware
+func (sh *strictHandler) ListStockBalances(w http.ResponseWriter, r *http.Request, params ListStockBalancesParams) {
+	var request ListStockBalancesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListStockBalances(ctx, request.(ListStockBalancesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListStockBalances")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListStockBalancesResponseObject); ok {
+		if err := validResponse.VisitListStockBalancesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateStockPosting operation middleware
+func (sh *strictHandler) CreateStockPosting(w http.ResponseWriter, r *http.Request, params CreateStockPostingParams) {
+	var request CreateStockPostingRequestObject
+
+	request.Params = params
+
+	var body CreateStockPostingJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateStockPosting(ctx, request.(CreateStockPostingRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateStockPosting")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateStockPostingResponseObject); ok {
+		if err := validResponse.VisitCreateStockPostingResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetStockPosting operation middleware
+func (sh *strictHandler) GetStockPosting(w http.ResponseWriter, r *http.Request, postingId string, params GetStockPostingParams) {
+	var request GetStockPostingRequestObject
+
+	request.PostingId = postingId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetStockPosting(ctx, request.(GetStockPostingRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetStockPosting")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetStockPostingResponseObject); ok {
+		if err := validResponse.VisitGetStockPostingResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListWarehouseWorks operation middleware
+func (sh *strictHandler) ListWarehouseWorks(w http.ResponseWriter, r *http.Request, params ListWarehouseWorksParams) {
+	var request ListWarehouseWorksRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListWarehouseWorks(ctx, request.(ListWarehouseWorksRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListWarehouseWorks")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListWarehouseWorksResponseObject); ok {
+		if err := validResponse.VisitListWarehouseWorksResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateWarehouseWork operation middleware
+func (sh *strictHandler) CreateWarehouseWork(w http.ResponseWriter, r *http.Request, params CreateWarehouseWorkParams) {
+	var request CreateWarehouseWorkRequestObject
+
+	request.Params = params
+
+	var body CreateWarehouseWorkJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateWarehouseWork(ctx, request.(CreateWarehouseWorkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateWarehouseWork")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateWarehouseWorkResponseObject); ok {
+		if err := validResponse.VisitCreateWarehouseWorkResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetWarehouseWork operation middleware
+func (sh *strictHandler) GetWarehouseWork(w http.ResponseWriter, r *http.Request, workId WorkId, params GetWarehouseWorkParams) {
+	var request GetWarehouseWorkRequestObject
+
+	request.WorkId = workId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetWarehouseWork(ctx, request.(GetWarehouseWorkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWarehouseWork")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWarehouseWorkResponseObject); ok {
+		if err := validResponse.VisitGetWarehouseWorkResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AddWarehouseWorkLine operation middleware
+func (sh *strictHandler) AddWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, params AddWarehouseWorkLineParams) {
+	var request AddWarehouseWorkLineRequestObject
+
+	request.WorkId = workId
+	request.Params = params
+
+	var body AddWarehouseWorkLineJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AddWarehouseWorkLine(ctx, request.(AddWarehouseWorkLineRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AddWarehouseWorkLine")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AddWarehouseWorkLineResponseObject); ok {
+		if err := validResponse.VisitAddWarehouseWorkLineResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AllocateWarehouseWorkLine operation middleware
+func (sh *strictHandler) AllocateWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, workLineId WorkLineId, params AllocateWarehouseWorkLineParams) {
+	var request AllocateWarehouseWorkLineRequestObject
+
+	request.WorkId = workId
+	request.WorkLineId = workLineId
+	request.Params = params
+
+	var body AllocateWarehouseWorkLineJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AllocateWarehouseWorkLine(ctx, request.(AllocateWarehouseWorkLineRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AllocateWarehouseWorkLine")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AllocateWarehouseWorkLineResponseObject); ok {
+		if err := validResponse.VisitAllocateWarehouseWorkLineResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ConfirmWarehouseWorkLine operation middleware
+func (sh *strictHandler) ConfirmWarehouseWorkLine(w http.ResponseWriter, r *http.Request, workId WorkId, workLineId WorkLineId, params ConfirmWarehouseWorkLineParams) {
+	var request ConfirmWarehouseWorkLineRequestObject
+
+	request.WorkId = workId
+	request.WorkLineId = workLineId
+	request.Params = params
+
+	var body ConfirmWarehouseWorkLineJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ConfirmWarehouseWorkLine(ctx, request.(ConfirmWarehouseWorkLineRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ConfirmWarehouseWorkLine")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ConfirmWarehouseWorkLineResponseObject); ok {
+		if err := validResponse.VisitConfirmWarehouseWorkLineResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ReleaseWarehouseWork operation middleware
+func (sh *strictHandler) ReleaseWarehouseWork(w http.ResponseWriter, r *http.Request, workId WorkId, params ReleaseWarehouseWorkParams) {
+	var request ReleaseWarehouseWorkRequestObject
+
+	request.WorkId = workId
+	request.Params = params
+
+	var body ReleaseWarehouseWorkJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ReleaseWarehouseWork(ctx, request.(ReleaseWarehouseWorkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ReleaseWarehouseWork")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ReleaseWarehouseWorkResponseObject); ok {
+		if err := validResponse.VisitReleaseWarehouseWorkResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListWarehouses operation middleware
+func (sh *strictHandler) ListWarehouses(w http.ResponseWriter, r *http.Request, params ListWarehousesParams) {
+	var request ListWarehousesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListWarehouses(ctx, request.(ListWarehousesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListWarehouses")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListWarehousesResponseObject); ok {
+		if err := validResponse.VisitListWarehousesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateWarehouse operation middleware
+func (sh *strictHandler) CreateWarehouse(w http.ResponseWriter, r *http.Request, params CreateWarehouseParams) {
+	var request CreateWarehouseRequestObject
+
+	request.Params = params
+
+	var body CreateWarehouseJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateWarehouse(ctx, request.(CreateWarehouseRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateWarehouse")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateWarehouseResponseObject); ok {
+		if err := validResponse.VisitCreateWarehouseResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetWarehouse operation middleware
+func (sh *strictHandler) GetWarehouse(w http.ResponseWriter, r *http.Request, warehouseId string, params GetWarehouseParams) {
+	var request GetWarehouseRequestObject
+
+	request.WarehouseId = warehouseId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetWarehouse(ctx, request.(GetWarehouseRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWarehouse")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWarehouseResponseObject); ok {
+		if err := validResponse.VisitGetWarehouseResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateWarehouse operation middleware
+func (sh *strictHandler) UpdateWarehouse(w http.ResponseWriter, r *http.Request, warehouseId string, params UpdateWarehouseParams) {
+	var request UpdateWarehouseRequestObject
+
+	request.WarehouseId = warehouseId
+	request.Params = params
+
+	var body UpdateWarehouseJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateWarehouse(ctx, request.(UpdateWarehouseRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateWarehouse")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateWarehouseResponseObject); ok {
+		if err := validResponse.VisitUpdateWarehouseResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -2261,66 +17836,156 @@ func (sh *strictHandler) ListStep2Items(w http.ResponseWriter, r *http.Request, 
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7Fzbcts40n4VFP65+ylLVpI5aK48OWxpN5OkYifZ2tjrgsmWhAwJMAAoW+PSu2/hQBCkSElUFG9mKzcz",
-	"kSgQjT583fjQ8D2OeZZzBkxJPLnHOREkAwXCfDqLY8jVS8LmBZmD/iYBGQuaK8oZnuC3IHm6hASRPE9p",
-	"TPTXKOUxSeFXRBlVlKTpCn0iiAsEDEeY6mELIAkIHGFGMsATN83AzxNhAZ8LKiDBEyUKiLCMF5ARLQCw",
-	"IsOTj/gTwREGhq8irFa5fotUgrI5Xq8jfBZrSaaJHmBmzIlaVPOR8vG2iXKiFAg9+N8fyeDPK/2f0eCX",
-	"k+vB1f0o+vHR+gfcNvXTQkgu/MSfCxCraubYPg3nycjdS2BztcCTJ6fjtldOE8hyroDFq3/AatMK54rc",
-	"pIDevZs+QwIKCQmaaX0vQayQACVWiM+QWgCSJAPEcxDGUl3mCOYb6Am3aWnGRUYUnuCioEmrQl6X03Wa",
-	"gwe/+LK53pA5nNM/oUv9efk8fG0CM1KkCk+ejCJtDZppDzsd6U+UuU9+NsoUzEGY6d7C5wKkmiabNnnF",
-	"2UACk1TRJaCYCwGpDQ+aAFN0RkGgOTC9ckjQzcrYJ04pMNVll38O3ISDaVJbwW7FfODij1nKbzttcFv9",
-	"4OhBsdZvlDlnEgyq/EYStxD9KeZM6UVP7nGAIsNPUuvxPpj7BwEzPMH/N6wQa2ifyuFzIbh46yaxUzaR",
-	"ykyI5IopcqfhyCMdijlbgpDaODNCU0iwjmPOZimNH1DE906G2M0coRykpBmVisYaVf8IHnGBaBWm/gGO",
-	"nNcYRb/VsT84mykQmx762vyDpIgV2Q0IDRESYs4SiW5gxgVY6KBsjoj9p0GZYKYAw8o4GbXEiV7pCy5u",
-	"aJIAezh1XiwAkUItdLTFJsgKqY1NGOMK5SB01CC1oDJAxHWEX3H1ghcseThJy+CMkE1MUSWQNbSCDN0S",
-	"ibTgMyPbOsLnIJY0hneMLAlNtW0eULfa8wQRKyRBLLXzCJRADiwx3qijqBDwVZyxn99dcP47YSsX/fLh",
-	"8UYQBcZ2cBcDJJD0UMqr4+riHdPhwAX9Ex7Quc+qEDTZT6KMSqlRRZcod7nJM+sIvycpTcxvXlgMPpaE",
-	"1Yt3yvpbISkDKbVoMwppgpZ+sE8N61LprkLWD20Ba4UmSUKtM78ROo4VBYknM5JKiHAefHWPiRt2pmpZ",
-	"PCEKBopmsJlLI2xLhEZRtaMAiDDv+XupiIKw3C5FxWYNMRgTthffVfXwsVHabcpezhSFuqjeym8+Qayw",
-	"r+ifwczsKjjrrelq8duc5QLiBaMxSafGKSnLC/VCe4J5iwZiuesVVlIzKBB3bUrLqX3Bo6rMJ0KQlX6a",
-	"khtId737pd5a6fi9gDuFK11LXa1QbVOnGl/TOm242W44T4EYaRQRc1ChibVFU7jWi9R2gRRiBcm1XXSE",
-	"dRALuJYK8t12D3ZYdmF+wrpSu039/A7iQv8jKBV7GPywMNGLO9VGmiaNrdnp+GezHfCfW0bbFfb1lAsz",
-	"qu4gp6PRaNT0kYaK24Opkr+SZy8lyyJ9GB1rRaTQE/W0Pq2MfdU79SPx2r/YR90X46JfDY6wyxBHBMVQ",
-	"V3UldNu0iTz9bGrSXm+cPAy8gvC637rVDrbl9+VDWyiaZ5R1PqvUft+CgUuSFnCxymsWdUaL/PQRTiCm",
-	"GdEgVg6OjLu6/10br91p9lK1FSRW8we/7LbsVAPng9jTCLZZkL7XX5c1kWb95oQyqQx10ep8qMwiKCm0",
-	"TtA5SGk5QpJYLXMGr2d48vF+I9g2zblpw6tuJds1bNFmBQz9VApCcPGUJ9CWIuxkgRexIk3xlYOwg9IK",
-	"g1tHDfSb8ChYRctkYt/Wrc4LX0/0UeVdbtxjy/p2KMcUE71zgh5Uz7g/Pt5MDgdarEuDzcV64duU+rQQ",
-	"Aph6J0H01GlCZZ6S1SvD69VEHztKc5s+Cwniy9fs3hLVhGlb5jP7/H2JN99opvJ4GColLNH6QX6rKszu",
-	"9E1JSvZUBnPWbuNnzwb/Gg1+ue4maA9fn5l256L8lrtnecmTzjVVnPPp+Kf2NRmY3rOsq5967YUkDXPt",
-	"3N95BrWtFGmotRQ9sjqoyRe+qU3jJgMb4R5W3YeF45EVf/rjpuLtLqja1NVLmqnhVhdcgiNfkQFlx/YE",
-	"/M+viGdUKXe2JtxBzC1NwFJF2jJfApkVVGzavM3OtnyZgQAW942sg0sRRVXaxIlHe2SV5YH5vSuVLn0K",
-	"tRK1KegllepcQf4FW6FU6TS2v2s2nHuLX0a4YPRzAe65EgXotfJCQe8YkrEA6M9tSQX5NAnrQ/3NqWMR",
-	"xi2lYWD/HtmzYUM3bSB2te6t5qy9tZ8lgR3gs59I70GNpW62KFTL8fv9c0VUIR+EeQGfFdjK7bl6UPvh",
-	"fixN9darP30iqv3WXiK0s1StouzJWEf77YIiXOQJ6UVSHUzyVDO1OcpbHRsHY1hOBDD1tsKV/fReh4oW",
-	"bZvmgXqxMPw4qIrN4eTq/1vLhFyABKY8UV1aK7d9P7MiTS0wXCeUpHzeaptDcZLXmZ6Uzym7lpaS0OSO",
-	"O/651oexJgPPoXX+gxC34R8V5gVA6HoyakoqBW9zDkenGPZ/XghygIfE4djD9+Fxfb+6TSvh1nYdYd8E",
-	"04cPNtrbPzE3g2jn1t8ODNWxlZ4su2f2l6g88+8S6uc9CoZmZq3JHLVbtq7vut3CdXgVt7pdecxwGDVh",
-	"dvv7q6rGEezcZx1c20qfiPtgSnHTVhM/qbbObczct1pGeyVEDVNtdYI3rjW0hyMsiPydC2hn5b1T7OUd",
-	"lS+2HO8wuFNVQ2aXQVrUo1VQCtm1+PEBEeB7dcoO1SNsLh6N98CK6OjBd0TG9HvwbQu+qM1rtjrlfz8i",
-	"x18WkcFJ9q7Z6jxI227TvibaK65DDzuw3TVsZfqL0J8zzxnub+WAZ2wx81+UUK2ros1BWuq2QzqR+p5Y",
-	"9ekkojFn2+4J6OdhF7qAOZUKBCSIMnOWGzTb4WiHA3YFQQaseHlYWwCw4rVI7EbCH/z/FG3tcIyw4Dzc",
-	"6PZkwk53irlJJ65Lquygobe1lvxDt5G1vv1Kc6H+K4+oKylqEH6R981Nx9dLhbgQVK3OtVTWl2+ACBC6",
-	"w7P69KIEm79/uCj7U01omqeVpyyUym0PJmUz3kLM29tD6OzNVPecK0FiZah3c0+CM3NjKGjPDHz25JJd",
-	"sou6H5uOA4mKHCmOgM4XCpWqQ4m3i+zoUzi5ZM/NbRo/RioilES3VC0QQdq66BSlVKoTdG56HmzfvHtg",
-	"Orh5DkwicsnMl2Pza3S7AAFhCDob6D51dAMIDPcFiVlT1ShuOYMImU1ahAhL/PGFD2zpui+QxjxEUgEk",
-	"WQVTXbLNcD9BF7oh3iucge7uzkFkVEnzY9fwrTiSwBInn8aVS2bm4QIRcUOV6Q7/QJM5qFDBJ5dVxTOx",
-	"h1UvtD7f8Kfa1EFdNMGjk9OTkevSYiSneIIfma8sUWJccLg8HXqqTQ7vA9ptrZ+7noS6b72TWtEzBQIR",
-	"NB6NUXk9xUjvvlc0A16UFqpu55Q3CBJQWi0MLtntAtQCRKifkn0031mGz+kWWJJzyhRKONiWfgF5SmIz",
-	"xyVrXL5CLtgzYNb9BShBwemxxr/iv0HFMNZzXBffV/1kGHKT62jnzxs3A/cYUV2WWl81LgSNR6OjtXs3",
-	"ifWWNm9HQFW3LJCrvNcRfjzqzARe5GGtk94MerR7UHUFxox4vHuEv4myjvCTfaZouRJikLvIMiJW1X1N",
-	"RBgicsXiheCMF6bfnWQ3dF7oDw5IHFcfYUXm2oOqIwtp98w69Bx5OoybDGRr3L0FVQhmccQRT+ZSToR0",
-	"tvLgKh2uobkg+aIEOxnCnLxkRCLOADm4gARJRnK54ErHmQ9WlyHATmp7mKtwt/cpLpnbcGnM/l1Loify",
-	"4bngamAjGFFVJgj9NsMfI6eCjoBsZWj7xuY3G2ytq2uJuDKdxg01BDdhnl+QeUvHobsTF5SrGgQTSuaM",
-	"S0VjaWw1K1QhTFlQ1uHlCb2s3ZHZuJn4cBF/nAB+yYlNKTTLbNqt69QHgVETqbtoEMvOIFUg+9gb3lcl",
-	"5Xroom14T+IgqeZctkS3jjqndX3Np6xcEGcpZWCjspndskLq/JcRylDB4gVhc1MDCS7ltlRnjwShLIjO",
-	"4oPiKrgVu1fKe6D0uPvHjRvhNsbN+N94sjpaeHfcxFjXNyFl88LXApmOQ+CWq2Y2cfkDXhSkuNRsjcej",
-	"8ZHF8je/uuXxpaAJyTDt1s6lAyzUW+LqJk/9nmS9ZNGpjBcihj1gbrQbf4Kb2d9wLfR49MvuAf7+th4w",
-	"Hu8esHEB0QzcY6bmHdOjgb0DOUSCTVtZnWlfcvvIktcssf2DP8Tbhe5SQT44HXoeyhVtdagt2YvTqZvn",
-	"62LsV8VNxzzv8Uv/lyTW0WYMuhKjkCAGwKxdJBARL5CCO//3Gxp/fKL82PqnP8atzbadU0ub+22LWgeZ",
-	"V5IlpcU7xCrb3PAX/52Hr1pp1k4b20pMy7SYno3/Lbg7UuWo2SZLCBnXCZgp6YrFwFEOxJLxnlgy/o4l",
-	"dUq+CmB/Y2omeGbiNyAXO0K4fu2z+6+39Dy3/A583wjwjXcC3/g78G0FvrBU8v7hQy3Awi7sCw5ADFKF",
-	"Rx8fr7QHWOLX4ljdQs9gCSnPDYVrmN4FT+0hTSFSdxQiJ8MhyelJAssTuCN6B3NCmWGv2mFjrlmoXW+T",
-	"ar75tiu/xPLekKcD1pH/qlp98GVAAa6v1v8ZAA==",
+	"7H1pc9s4tuhfQfHNhztzKW9J90zcH7rcWbp8O51k4qTz6sW+KZg8ktChAAYA7ag9/u+vsJAEKe6Wtdj6",
+	"klgSF+Ds5+AsN17AZjGjQKXwjm+8GHM8AwlcfzoJAojla0wnCZ6A+iYEEXASS8Kod+y9B8GiKwgRjuOI",
+	"BFh9jSIW4Ah+QoQSSXAUzdGfGDGOgHq+R9RtU8AhcM/3KJ6Bd2xfM8re43scviWEQ+gdS56A74lgCjOs",
+	"FgA0mXnHn70/sed7QL0L35PzWD1FSE7oxLu99b2TQK3kNFQ36DfGWE7z9+H056YXxVhK4Orm//2MR39d",
+	"qH8ORs/2vowubg78H5/c/s2revXzhAvGsxd/S4DP8zcH5lf3PTP8/TXQiZx6xz8cHlU98gULkhlQWbuf",
+	"ML+gaUfOmw6P/uV7M0Kzz1XvPQ1hFjMJNJj/BvNF7D/HlFES4AhF7Bp4gAWgjx9PX1z9E3FIBIRorNB+",
+	"BXyOOEg+R2yM5BSQwDNALAauCWbvnJ5KgSSZgZB4FqMZnqNLQFiiGRMSjckVoBmhiQSBsKId9RwB/Aq4",
+	"vgthGqJZIuQ5vQQUgRBITjFFR0/RlCVcIBaFe+jl91iBBX2FuUCYA+LwJwQSQrVCivBYqsdN4ZwKydSF",
+	"HEQSSUQECiECCeEe+jQFqneggAxCoksWztEUCxREBKh8m+7pNPTPqZwSgQyt6+Uh+JbgSK1NoiscJbB3",
+	"XssSDuxHCvhNeB0zPsPSO/aShCgKcCn3YPQMj8YXN/+6HWV/P70d/TP78OR29Plfz/DlReGb9O/Doxoy",
+	"d3ZaQ5TMuaLP6hff9Q5P4Iz8BXVMFae/u48NYYyTSHrHPxz4ivLJTMmNw4MDTff2U/Y2QiVMgOvXvTe4",
+	"PQ0XKf4NoyMBVBCpaDJgnENkhB4JgUoyJsDRBKjaOYTocq6JxdBGHab/78i+cHQaFnbQDphPjH+thf+1",
+	"+XGZAkG97zWh0PhOe8Gy3zuO2HXje+0FSxfpt+qJImZUgNaJv+DQIkx9ChiVCrnHN56jA/f/FIpebpx3",
+	"/43D2Dv2/s9+rm/3za9i/yXnjL+3LzGvLOtZI27EnEr8XSnTTE+jgNEr4EIR4RiTCEJPaSFGxxEJVrjE",
+	"P+waAvtmH8UgBJkRIUmgbIKvzk+MI5ILuOwHz7fcoQH9XqmM0YmSy4uc+Fb/gSNEk9klcKMRAkZDgS5h",
+	"zLR4l3xO6ARh8ye+jMB9k0OOqTw4qJAHaqdWdSzqw9WA9sMUUEkfKK3EolBrLGxU0tHTkdJ2iEMc4Tm6",
+	"JjRk14oWXjF+ScIQ6GpXjBM5BSrVGyBEiVCkiillEsXAlWxDWj9makIt9Q2Tr1hCw9WtNBUtPjJGoZ8v",
+	"yJCphBm6xgKphY/12m597wz4FQngI8VXmESKslYIW0UIHPN5agIxjkKIgYaal5QMSDjcCyv145oPjP2O",
+	"6dzKLrF6aamUsMYdfA8AQgh7AOXNcmHxkSp2YJz8BSsk7pOcBbWNItCMCKFkorLLjVBT5PwHjkior3ll",
+	"NMiyVpg/uHWtvySCUGW6M47GBKIQXWU3Z4rtNgW69U7Vj8Z5NIvGYUgMMb/jio8lAeEdj3EkwPdi56sb",
+	"D9vbTmTB1gqxhJEkM1i0BHxvwcjvYKb5Hut5vZBYguvqpkv19B4C0Cisdnxz2+dzyQBfXHv6Jt+FRf5U",
+	"dqncIy/zpl/AWHv0jPaGdL75JmL5AMFUu5OnmigJjRP5SlGCfooSxKLtEWal+iZnubfaATg1D3iSu9iY",
+	"czxXv0b4EqK2Z79WYQ3Fvx/gu/RyWAtlaxGFUwuazPOw0LBvu2QsAqxXIzGfgHRRrDAawRe1SYUXiLRn",
+	"+sVs2vcUE3P4IiTE7Xh3ohtmY9kLi0CtR/XL7xAk6g/H0O2B8GFsojZ3qJB0Gvb2EdId9qWUD/quIoEc",
+	"HhwcHJRppATiambK15+vpxOQRRKtBsYKEBH0lHoKnmaNfcF7mt3p3WYPzrjuznIx243ne1ZDLFEourAq",
+	"AqEep2XJ0w+nWu31lpPDhJfDXjeNAREneHKT/mgMRf0bobW/5WC/qZCBOgD2YR4XMGqR5mev970QAjLD",
+	"SoilN/uaXO1/XzTVtqI9BW0uEvP3O1fWY/ZUCc6V4FMvbNEg/UN9ndpEKuI+wYQKqV2/SuJDqRZBYaJg",
+	"gs6U4aDj8zg0UGYU3o694883C8y2iM5FHF7UA9nsoQGauWDoB1LgnPHnLIQqFWFe5lARTaLIu7AibJBa",
+	"oXBtAxv9XrgUWUVSZWKeVg/OD5k90QeU32NNHg37awGONiZ66wR1U1Hj/vh0UTkMxFgdBMubzRZfCdQw",
+	"TL2R9OhFBTVXaQxFhMIb1i6b2TUF/g5zOR9E3jFnYRLIQfd+SzCVRM7b0P6OmXD5CyvIu9hSdvul/bnr",
+	"dd5fg8JPmMOUJQLSqPUq8ReCkITqO5Tqze+sFxldUR4x2faou1JFhCmF8N9DEXw3uhIs4QF0g9qSSMmA",
+	"tOLVdYhchFElEUbqKFzCkigR28fdBTEDqdmRgncXylVYKr3Br9hsJYTjmLMrOKVXQCXj8+csoXJ1fN66",
+	"sao1l1VL33WqLQKPFSGfEQltsiAsJA/01fBCJMC7vEaxWXdToEq9VrmIyvBJhGtHhRyPpWdXVmVDpV/k",
+	"t3AIgMTqJjElsQZ5q+lVyKiQxkuwiylBxa/CSAqPLvjXe+9HA3fkx0dlXixIljvbFmUEvsOTvgicYvE7",
+	"41DtGWccNIiVqtiIwneZ5yV1VKZp7DFdaxUobOhzrabWfdqhjXTwnAOWUIb/KrfeVxd0F+fLkKFVALWi",
+	"tF2C1gN8Xcre90TA4pJh2kWoVcH3OuWY+zGn3McvrrsetulFAw3UQPFXtVALamI2LVrgK6GhS4cTzpJY",
+	"62IWfK3U/iYjqPCiI5v01aiqMFdKoqOvVkJfM4KKyFh4kYWNXbndsp8CswlXcmPQZM6SxVu6cKrgNXGB",
+	"Vbmv8IxE8y6gLN+QwS5fQAfIvcPBVzyB5+aEe6AEmZIofOfaNzUk1XzNspRX+V1+eYGddJk2hjaGqAZy",
+	"MmdRyRNJhQe7pl8Yn2BK/tLMl8qRL9oSVJ8Slemg/wwSIdkMeIOHYe0r30so+ZaADWZKnsCCiC4wuFlg",
+	"Fzp1qX270dIIkK6AOM1ybAfy7OKGj3748V69GM2/5Zf++LTDfSyGno5Xq0Xvejh2YZYKWkG/7UIhNiL/",
+	"N2tO1OG4QRPlAvRMlbfYNRjf+Ue/MQNMSwj5Oj2nHajiLLO4O3EfXF5fB7ZSpvb2IzbjkRa4Zo5+T+Fz",
+	"plTEOyYkoZNVHwF1DwO4q0yjaYWcFg1J+7EiBSo2t5YP5FkM1IiUCg/Q9yTHVIyB53T5JU9HT0Ms6vov",
+	"zpU4/DMR0j6Bq/IggaNKPWt+BGH3deezAHeTTSE6g/gsqrHtPGJyXtiC49+cI8Nc/7wXxxTCQatkmQ5R",
+	"C4dmhwcwKreecA5UfhTAe+41JEJl7L8ZhtxEAL97EME+xS8spmqbqQOykJ/y8jsOJBJkQlXGibnKR4QG",
+	"URKq7JO/gLNibdro5//6+fjgP58PR8908dnFP/7+Xz8fn5/v6Q///fef/1aF4xdmgX+kWTIbml+VZfG4",
+	"WHETC/slKlXjwoYcPyiKJoNTCe90QrR4QlN7MtN0xGIfU7VLnTn+Li136rm3VGJWVX6djP7fwejZl/rS",
+	"r+FYtJKyHnXFdPhhbkxzNdvh0T+r96RTqDoK1GI1eCdDpISu1tzrrDarSlOWwJouPdNIzvrcJ1VBXGfH",
+	"6cWtFtzDhM6SAX/44yLgTYZynnBdFOenuu5pygTYwiikE6ZsJYZTm/ETYjMipS32tnXRo2sSginjUJi5",
+	"i2bKBeIizqvwXDwe6GuzmXyC9vToqmimPsUYfBzbHdHFHdYdnSvLvV+ed8XxRo8ER/U+z88gWGnP9wqb",
+	"p+BsO83IM7azLTfZ9hXQ60cjl1iAerx1Ss4UxdMA2srA/OzGruk7btpOutZB5KXv7p429IZRChNcyhyK",
+	"KgjDJeH+WWnNgbZFXezkqTYX8C9QUXb23yEHLCqezBQh59divwK9+ZIr6VCZSes7PB6UumTStsfAU4Lv",
+	"scjBKdiSyKhsgz3p4BhdDcxrrkshzqMaZkVVAHpNhDyTEN+hBCSSyhPrrg1KhkODzq86qPA9zpI0KtDj",
+	"NSLgAP1r+oSE+DQsVnxAfGirp46qD1tS/Pfwv0o4tK91lp3vuxGdhaf2wyTQATT7J+59U2mri22RitsZ",
+	"WL+59mP9qHfaxUbnBBS0zNITBNKb15uZlpHbKjPSXrPtTYfIbKhhaZbd0yhSW+eu6RSvmVw3ia0237HC",
+	"NK4JhNL8yqpoKHyPIxIQqcOi2nPGFLFL3dEjRDCLpeqKk+iAtRN4GBIwzYy6syxUd++BeMjiLHRuKwx7",
+	"NLJwqw+jSBUa9i8W5nkktNMSqmuyK5fSsT+D363mz/eSWFd0dnfVB5c052+qIu5iWtTjzocqwmK9Qq6E",
+	"l1XKu/zV1vs5ozgWU3Z36ugdwqASEwrhc/WkE8lm4p325NWRGyWyvZShgvr6qln9hH8PzQLpT6Gtm65e",
+	"UzUiuZz3RNpGJnn0fOEGJgPWJaJ0SAvUWFy3MFKEtFIZVBL1NQZXbC9LrS3Vf1gCjzlI00MqESB0twRr",
+	"9aJUASCh2AZdT4FD2sj4MoJFy+sfjuVVNLz+c/CP9JN70d8rDTLL4o86l24ZlWErycNr9pOWmZNXyPbd",
+	"XuJYRP5doq9tkO8KzzULzQJqVyo8y5nTm58yHZeX/IASr50t+Q3p2KVldELsRlB4vpx1UPlGgGClG38P",
+	"AePh4pH26otQl3q63Dd94v47ogyWZx1SSu96KF1NGBFgsa5M3EGHy+/Vgdzgg1PjCL/PDzO7hf2K55MV",
+	"wT7dZ76Y/bX/eZRnD+4fX/x3pZUfcxBAZXbglvqdsRlwMk6iyJxGfgkJjtikOgF+4OEsK+ZBR2xC6Bdh",
+	"+r95vndp0w6+qM7X2n6dQOX7Bx3zlrCfH7Q6p6+2fX8BSOnCq4jD9q7T/QYmCR9yjBm49w5vehYU87yb",
+	"oOKmhN/6XjYXok9SloZedyVUZqLWPmvmxj+65db42aCF7itKG6zXLepf/SMoxTX71ZgtwruIN3cfGYgr",
+	"yU6ns7cf9ehTnHLuO1XVKwijccSwJHQyihmhEv3P2ds3ttV6VT78koIMqnbjARZ1+Z7IiljuoodFWtoy",
+	"oCxMgXa9pqZG7irtzLO0t/Gw0hZdrNF9e4USj9YE8sGJZXnpQh/dmlxWJaT9kNcEVLZT2dAcNqepVRFV",
+	"jUSwZuLPaHHVHHA0gAOyASHpSLolZPY9OeqgM/2lM98S27TumK+J+fwqqmkkyvVz5NHdONJpn9/2tmIS",
+	"clWqp3mM35GvWfD1Fxzh/hnNWLwd9y4CWHsa/be+1QclAPeNVnzL0+GrANaGk3VTdr6SFaubvJx/W7oN",
+	"NLYXKCeSdA/R1OegVAdsmOjpYsdud4G+gcEG/q9OQ9n6Pgtpm+Tneblb26Um+qgy6nq1cMgRswhov0OD",
+	"h4wUquivqUZsgbx7j5ZSsPmtlOSeikWdXyuBUxwVsXRxh06tUdcu4xscK8+VxQuIJG73gt3gzEKOc9rm",
+	"1cWGP1h9mRVVEYtrow6cMep7H3VmZt/2izNC3W8Pdw0Za4svFtCWQlxuMLDvs61iDUB6tQBcA0i2uylg",
+	"HdCHNPrbFuC3brt/W7+2rT/GRn/NMH54HL3ZHf1qsNGn4942oaKhB18NJHo3V9secHRpt7YAlbpJuRvb",
+	"Gmic9dPpHjZwevDcVsUItrLZUBEUVR5CRusPt4PgUjvaF+uhh3cjzOC+3iBijv5VRhALqV89N98vGLgw",
+	"/aPfJB9uUtXCQsHkxT10dzRZH0sgT/OUxblA9QGlRRANGv1FGO2XeHOS3VeFk8BMb7lr7uZu1t1gr4H3",
+	"HKucB1IreazH5DzDDMsZ6OY8aWXz9qqo1y/wSQ7dVo7cEP2glrJaHVEUEasfR3jnQWbLI+KFOWEFqu42",
+	"jtBhz36wjIErg3t151bfhuOMOwc5a8NWtogSnpzTZhemLrDqEHfHLrqLBk5m2KzAFGnon1uRgNvfDelj",
+	"eJiclbp838oUvoDR32C+mGB7JpWLhdTviGRhQsRhQoQEDiEiVNf02rJdG8AddgYzA5q8HjZMH2jylofA",
+	"CzGkf7bFkDhjbsVCzz5qh63LXGxGd5s2Wht0a5o0fbd6AOcpLuRc+OcUUQSSX2oX52e0uUj4aqsQJFyH",
+	"91Rs1jTvBMyBnyRymn96lUrb//n0IS/FO7a/5pQylTL2btWDCR2zRWL9ABRTOdIR3RCdvDvVfX0yZxbN",
+	"sKJZFGKJfUTSmi1kJZNv+v0I/5xiGmqihu9E/4QCRgOI5SjvuotSKIq9c3pOPxRZQI/4FyiJkWQIyGQq",
+	"s+tRmKFUoDBRtI9scYW+i9DJ3jl9eQV8nt8jJOZSoGsipwgjRRjoEEVEyD10BhEEepHZD0pIIBYDFQif",
+	"U/3lkb7altg73GvRhwJM0aXaMASJhFDvKZVbPjJ1Iz7Sifo+wjS90ZEJAgm9EqSiAwhHHHA4d151Thcl",
+	"xR76MCVCQVdyncivE/Zj4DMiTasA3Y+JKygKoKFdnxJJ51S/R/Vt4pdEcszn6BMJJyBdAO+d59l+x95z",
+	"PINI0YWTC3jsHewd7R2kDXtxTLxj78ne4d6BLZLRVLt/dbif1uyMUkNF/2LH/he6I+kulOXOoqIYwKpL",
+	"uskv2T/RXY1eYzpJlHl867feYUO5p2GXi61B2+FKZZ2fkb/Au73Q1ocOjOrdHx0c2MqerGNRjt39P4VR",
+	"dUYo9Z2j+k5v+vbWL3F5eh1K8YBiAx7v6UGtSM5Wvf+R4kROGVfqw9z0pP2mV4xfkjAEE6QUyWyG+dwi",
+	"Gl2WF6RQLfFEIdlbJIM0R2pRfr03Qjp/0PE1JxIUl4DitFnMJNBgjr7CHM0SIRF8S3CEFhJx9rxSv66a",
+	"UambRpKn+R6V7jHkpu//hYXzpVFa89zY26K+TLu0Fsn+8N7IvorkX6hIXUYVhmoP2qn2Fxxmm1oRd6g7",
+	"nrXfocoII2LM46eHHbbyUidihGUC8b2nR0ftd+dnO69MF7giFxt6QBjpiCiyYU2lW9K4Zg77Zs6+9WtU",
+	"xf5NPm3jtlZv/Apy01n0RbaN1WqDTppgpWT+tP2ON0y+Ygkt09uvkBOUsemUuWOC18ugr309AUYtr6ee",
+	"0S3Rw+xrbRZSZjniCtCMcTDrXNQwle3UN13BDKD35aujxkb0nbTR8tiudqJRBfuVqGXT1VIvft1KPaYR",
+	"gnCGEWT7F2rnUCIVDJOIUcPCy5E02UHlyi3akzAsr/u12dZO4rQGCKthtyEWsDnBXpQ3J2EIoaHdnahZ",
+	"s6g5CUOENS5UbCa1nPtZyVkEbmQCb64YqfJeS4OlHrPvWgTFmvi2hI8Kjn2r50GZuCpKu9/svNflsqIC",
+	"MsJFIOvAt9L0efDbtPbJGTPDXj1D7t/YEWCNHuua2ZJQ7zjtZmSS65zBZUVm8B3C7nfod5+ebjsbPV/k",
+	"n63wcYskqR1drvvlWTUu9ElCOrZLDCXOfTvyrt4MPdEXKLuSzWKs7FHAwRTZPm5Il5toEzRzxgMcy0Qd",
+	"kNjDoXOaLnMPnSCRXApFhFSmvyNGEabz7JHqYRxkwqlATw+eoVRk+OfU0KS6RwGDBiQi5sxIT2/UD9hD",
+	"JzQ9QhnZ3WViNLk04x7PqT0OCslYF+NLlPEmOn2BcCSYuwb9UNANk3TurNmsnMI5FXgGyJFOo9+c5atj",
+	"GMbJhFAcIXPsb45VSva4WeZ2KemVyo97sOOrYL6myEG7GDspEfJ22AOPwJY3eLFoSaVJYMUzjmN18ppX",
+	"Sacib7i8XggaFCVJXU/VnTC5V2HS1sp2rd5FXUzgfWpPGOLdBQc2QaAYpOQjtrKxWtnAB2u56K/5KDO2",
+	"jCGWWlrN8qWQj1+bhfE6u2qXfdFpVmBd1kX6+2qTLXzvhy53nAG/IgF8pFnbrqo8DVOopJUaofaDm62e",
+	"EtvvOk2smKhRFY96zZx8x8caiSp3zFixlshwUOU26wWGKL9mF3m6q5xfFkNmKReZXLHJmSZAUMmNZcG/",
+	"f5M3immMUK2NUSvMwUJvm20ITzVxWIY8i7UNNqOWQ7a/guxHs4riZDBdJMtiv6EHS5kbo62q+zutOEbS",
+	"xEtmgdujrR6kG7MsOWGQOVC9yTaXZpdL3s5ost6RkQ/Oh5HD3Bf5yD0XuTanRTb7K7sU7810VWQ/Ma4c",
+	"FNnqm8jNMP7kFnkksk6wPzY/RC7DBXmQBLhxjodcm88hm92NXeL2A/E0eminTBCI/RtHKLiaqkQuQhUL",
+	"j6Wep3V0cITSJeoKXPu9JDNgSVplrPJGTB53WkYSKsabEQrn9HoKcgrcrfHFWqiAqbxO9LZsfTDQ0Ezu",
+	"ChkIZApS4ggHYLJXFhNXNG/ps+qxTqqRnICoSlr5FfIk895S0O18fuvfr9C8T32a7ePM9LCoMk0TXkow",
+	"sv0uHrymfQ+CRdrjQljMaTDljLJEaLKfXZJJoj7YYniTHOXwXQZZh/Vs29SRRV2zr5+PXpC7EvJ2Si6C",
+	"qy4CULzqgQUDFsirf2CgCJ9HHSMogmJN4YISPhoiB+Urd0GEjQsilIRPZ4stxlk7qAZtYa7ZaYkWfuJy",
+	"Xq8cuJw/OJ2Q0kV/VcBNK7dHrAGccRwrF/wK+o3yXl+wE/MbKOaVGOkr3fdvbCf/xpDxepiyImaXj27e",
+	"hrBxLTcZXD2u0HFX+mwJHj9gUtywAHJ/PbQCzkmDyFuhh3Zh5C5h5L6KyzQVH43xjESt/okzEWjnp7Sz",
+	"nQOuen/Fveih+S1l4hrgwLjgedyOTNWIu1U7NAVsNDk2xQt3Ds7mOTgFuTNYX+zflMbENXs+a+XmKrOz",
+	"uPht8YTa2LCI3EfmGfUk7DYP6fGQ7KZ5TIMV3go5LfOgtknh7TypTp7U3TSk01m/i1N16lz+APyqVHZ9",
+	"S4DPc+FlR0PUyKjWab91j7UDDSsf2j63uH6xzmThO4nVqqe747w22MjI6bLFg3XHy2yvGxsvbEboHDQR",
+	"YGr6sOopFhI4xdFIj7CIGPuaxJUioZNvm0N4599WzTJfj4/rYKXBz10kl52zuzmq/L0dXoNwFaL66fDM",
+	"0c0Jo5uzu0b2rvce3E1sl9PbzJfvavjx4bu9HQm8m7f7mGh2M73egWpwxeyWer/bpwZ3LnAXF3gRr2iG",
+	"49hMzW3Tnp3c3t0hYjc+bHO+HuTB4R0ODHeuVCDX60B1OB7c+UqbezDYO+Dpekhd/KKNsiy3ywdqUgSP",
+	"8rBvacd8D5UoN9PJWa9r0+E4b+fFPKCDvO4azXa23w8YHZNJYoRFbWn9e2fOQmDrrBMB3EczoEk+Z9yO",
+	"30YTjuNpOpNbuNO4xTnFQo99sdOtIUSC4lhMmTQj12w9vh1jDualQCXhkFf0X8KYcTinIRFxhOfq1OJ3",
+	"tRL1oqwCf8rkyBTpIyLTOebqaRGbEJo296+pubfzzp8X4LNS0XmfWrZydxXCwl6HghIYpoBDe+r78gOe",
+	"LFLMHwa7rlutzphCgieUCUkC07l/nMiEg3p8qCc56vEdGgKicGZYFva3W+cHMmy6RpDZzEyHL8I0YwIN",
+	"JlwkUYeRLUIcRiayJaX5TF+xi0E0MwRR9QvVAQj12wOLPghLE31DDwoUjzruoACwpqCDhn1DxMH8vgs3",
+	"bFy4QcuP7paZYs39G/VfS5RhLcxY4c2ZpW5JfKGOizSSHldkoSNdtoQVHiwVblhAobfmuX+eSUMJ26B5",
+	"dnGELnGEnqpKzUIaXeII06DNCVGX/pJeuRZxUUpOzcbOLltoVL2MXVOVXbrBebZb6LI5JFXnur0ATtRU",
+	"L0ujq/XiSol6OB8eZtgAhXZ1Y85mTmAgndfaYeKs4UB7g6ifLvuCcAjySbCW2lUMBuVDENNfY+AzYmJj",
+	"6A3jMxzlM5rPqQr2oVkidARQD6JVpBTqIOBIxzT4zIQ00p6YJq6nB7iSXPKdUzWAVnmlVmeiSxamI111",
+	"qGRMuJC2Y+FPanz0FNMJhOY6ItQ3VgDvndOTKEKCTGg+t1fHlWZmEC2SbKK7ee6hU2oym5HkmIoxcGF2",
+	"Y7Gyd07PWMID0BvS6zNz+zjkMyc5ICzs2xiN5uhyrlZMeDouTpAQzmkBGnZQpRnyO8U0jIBXNvy0jqbC",
+	"7DuDkcftcTuAWJfn7eKi6mCSCU1jiqBMmHvnh2+OcaOwo08cYk6uSAQTCH2EJZuRwApkF3E9xO3+jf2r",
+	"zU9fJytXnb6mq94Wl72F/fTvqW7botnzmDpKXxQ20UiFmTIeKRXVbHd/Sq/9pC/dnQI0UloBWnU2ZXaR",
+	"sRDWZ1Lq6P51YTWuuVhCvRvaL5/uWmtQPeH4mhPT1bxgrSFlrGk7Cb4lOLKntE578b0aO6awikdtyBQg",
+	"sSZLpoiNKoeJ47HUhLAzYZY8cjo7DwgNjAuM28S31WJ//0b912J6bDT3fdLrX6FEb5fmW2Q9aOWjh5Rr",
+	"f9dHOMrGzvrWr1aes7gDae3rR9eHFe5Jc5yEYWGlr82k9Y1WHT3JfflKpgpom6BlNPIqGO8kDG3USBPw",
+	"7vxg3frpJAxV4hGhgCRLldTdVJORH+ajogP1lSOmegqWk5xaUICpiciptWKJZqmTH7Ig0WN11GUVosW8",
+	"HR6wfOl2pUHH/UmjOjivSyQx/vUko7ymNBrsXLUTSWsWSZaKNGcTIRIIiwyuud+RVfrLJQssG8XvKqzs",
+	"5QPsoHP6HmJDhO7JgUAzPEeXdkYCjn6yRw2SSRylc8vgewCqSjnClEL47wRTSeR875w+Z7M4An2uA1fA",
+	"5wZsM3ZlM6s11CRDgbkOwj30EgdTazy6px5MDUXLA1b2vCQsRq4qDzTMZnYi935Fbh2Y1yhx32siqpS2",
+	"ZrGQeik7Wbv28ITBCMKpnDGiwcoBe3oJKolYiiLP28MUHEXzu4heDhFgAT2NwvfmLutJGLMwAJXjXJCh",
+	"i5agvXGr4pNrdzKrgLampDT16g8cU6ELR+olTYFAdmJm3WLGosOyK6MSE9N0TiL1g3Hi+lpxHc/Adudf",
+	"XQM37WdfD6se5tolkb5FMRlQdsdbCgrrDjo2OffORbvTrY0rlMmlS+cU5Jxx92+cjN5uh2KbkIxzP2nI",
+	"K1ESzQricdXS9CHdloKaR0CeG1ZaM0x1rYij0iKbrVFdu0qbLpU2Q3Rd2mZj/yb9Ux+omcYa+zfmD6v8",
+	"qkMoKiadptsTgeA7BIk0SezquEzHrB2YjX5LY9YcZphQlNA0CR8HnAmBOEhOoDKP/aV5+Ce71JNgUAuN",
+	"T9lOu8izEwuCbtc+BOPb7NjAWsdB1iLBFlZRF40xF+anDUjMaTDljLJEmKkiRwdHS16WQTSEDevB9hLT",
+	"fcNZE4o5C0AIk5TrtD15nR4SLvBYdqSDhMQyUTwidEVJh44mO6m+Yqn+9KjDOj8w9jum6YAesTxtYEUk",
+	"wojbPu6QNkrSlHgmIUZHiEiYFdK4UkXQqhuEhHh0uG8e0FyfCfHhqX3P/UroTRzkUuZg24soEcBHQA1e",
+	"BGAeTJGE79LzK+sw04/VQ1oODioN4ZpXC3PKOiaRBO62UXIoRZFIeoarMFCzLPOMUnVojKUErq7+3894",
+	"9NeF+udg9Gzvy+ji5sD/8cnt37xVV3lYCqxtw6OY4dAJPD4YYbnE4KaACAJDOhZemvdtVymHUAbKkqOO",
+	"suRoJ0tSqtXIcBjYoCgt+1X8azEVEVEnWUTKHMt2w3eCbyME31Gr4DvaCb5GweeaShl9ZKzmyMI62ace",
+	"CUHCiZxrSXUJmAM/SRQJf75QFGBqu40cK7cZuIKIxTotLY5wAFMWhcA930t45B17Uyljcby/j2OyF8LV",
+	"HnzHyv/ZI1S3uawWGxNdi9/yNCEni0+7yLZ4k7JC2jfw1s++ynfvfJk5L4Vv01CE81Vel+h8+UsiCAUh",
+	"XtgcvcIdpVPc24vb/z8A",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

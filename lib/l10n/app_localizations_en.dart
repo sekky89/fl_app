@@ -188,6 +188,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventorySubmitFailure => 'The inventory count could not be submitted.';
 
   @override
+  String get inventorySubmitExpired =>
+      'The submission result is unknown. Your earlier submission may have been applied. Refresh the inventory data and check the result before starting again.';
+
+  @override
+  String get inventorySubmitExpiredExit => 'Return to menu';
+
+  @override
   String get inventoryFinish => 'Finish inventory count';
 
   @override

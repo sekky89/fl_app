@@ -332,13 +332,13 @@ description = "Check the cf Worker build, OpenAPI contract, and D1 integration"
 dir = "{{config_root}}/backend"
 depends = ["backend:install"]
 env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
-run = ["bun run api:check", "bun run typecheck", "bun run test", "fnox -P dev exec -- ./node_modules/.bin/cf deploy --dry-run"]
+run = ["bun run api:check", "bun ../tools/checks/src/openapi/generate-hono-routes.ts .. --check", "bun ../tools/checks/src/openapi/generate-request-validators.ts .. --check", "bun run typecheck", "bun run test", "fnox -P dev exec -- ./node_modules/.bin/cf deploy --dry-run"]
 
 [tasks."backend:api:generate"]
 description = "Generate Worker contract types from OpenAPI"
 dir = "{{config_root}}/backend"
 depends = ["backend:install"]
-run = "bun run api:generate"
+run = ["bun run api:generate", "bun ../tools/checks/src/openapi/generate-hono-routes.ts ..", "bun ../tools/checks/src/openapi/generate-request-validators.ts .."]
 
 [tasks."backend:seed:local"]
 description = "Add neutral sample records to each local D1 database"

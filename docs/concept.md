@@ -458,7 +458,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## データモデルとコード生成
 
-- アプリおよびmock APIが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、UUIDの形式だけを理由に外部IDをv7へ限定しない。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
+- アプリおよびmock APIが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、一般の外部IDをUUIDの形式だけでv7へ限定しない。ただしWorker更新APIの`Idempotency-Key`は発行時刻で1日の再送期限を判定するため、正規化された小文字のUUIDv7を要求する。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
 
 - `freezed` と `freezed_annotation` を利用する。
 - JSON シリアライズには `json_serializable` を利用する。
@@ -477,10 +477,15 @@ Native Launch Screen（flutter_native_splash）
 
 ## バックエンドとDB契約
 
-- バックエンドはTypeScript製のCloudflare Workerとし、構造化データをD1、オブジェクトをR2へ保存する。既存のFlutterアプリはOpenAPIで定義したHTTP契約を介して接続する。
+- バックエンドはHonoをHTTP経路・middlewareに使うTypeScript製のCloudflare Workerとし、構造化データをD1、オブジェクトをR2へ保存する。既存のFlutterアプリはOpenAPIで定義したHTTP契約を介して接続する。OpenAPIからWorkerの経路一覧と契約型、Flutterのclientを生成し、生成差分を品質ゲートで拒否する。
+- WorkerのHTTP handlerは認証済み要求の構文検証と応答変換を担当し、複数の業務記録を一括確定する範囲はapplication use caseが決める。domain model／serviceはHTTPやDBへ依存しない規則を持ち、repositoryはDrizzle由来の型を使うKysely照会とD1の原子的な永続化を担当する。Flutterアプリ側のUseCase層を置かない方針とは境界を分ける。詳細はADR 0059に従う。
+- 在庫の正本は、確定後に更新・削除しない在庫異動と符号付き赤黒行とする。異動行の勘定区分で倉庫内ロケーション、外部、調整を区別し、期首と棚卸差異は異動種別で区別する。同じ荷姿の商品は符号付き数量を釣り合わせ、荷姿変換では確定時の親子商品ID・子数量倍率・親数量scaleを異動ヘッダーに保存して検証する。倉庫在庫はロケーション行から導出する。商品は荷姿ごとのIDを持ち、ロットは荷姿をまたぐ商品系列に属する。荷主、階層ロケーション、自組織・取引先と各事業所は別の業務マスタとして扱う。詳細は`docs/inventory_domain_design.md`とADR 0057に従う。
+- 入荷・出荷伝票は予定を表し、作業指示・作業実績とは分ける。初期APIは伝票の下書き・発行、作業の下書き・リリース、伝票明細から作業明細への割当、作業明細の部分実績確定を扱う。入荷・出荷作業は発行済み伝票の数量を全量割り当ててからリリースし、ロケーション移動は伝票なしで扱う。一つの作業明細の割当先は一つの伝票明細に限定する。実績と赤黒在庫異動は一つのDB処理で確定し、計画数量を超える実績を拒否する。詳細はADR 0058に従う。
+- 在庫更新APIではクライアントの操作IDを再送時に維持し、サーバーは同一キー・同一内容に確定済み結果を返す。別キーによる同一作業の二重確定も業務対象の一意性で防ぐ。マイナス在庫を禁じるキーでは、残数の条件付き判定、赤黒行、操作記録をDBで原子的に確定する。条件付き更新0行を成功と扱わず、D1 bindingでロールバック可能性を確認できない処理は公開しない。
+- 操作結果の冪等性記録はUUIDv7操作キーの発行時刻から1日を再送期限とし、毎時のWorkerで期限切れを削除する。期限切れキーは記録削除後も再実行せず410を返す。在庫異動などの業務事実と監査用操作IDは残す。詳細はADR 0060に従う。
 - `openapi/openapi.yaml`をHTTP request／responseのsource of truthとし、Worker側の契約型も同じ定義から生成する。DBの行型をそのまま公開API型とみなさず、境界で明示的に変換する。型生成に加え、実行時の入力検証と契約testを行う。
 - D1のスキーマはDrizzleのTypeScript定義をsource of truthとする。Drizzle KitでSQL migrationを生成し、内容をレビューしたうえでWranglerのD1 migration履歴を使って適用する。運用環境へスキーマを直接pushしない。
-- Workerの通常クエリはKyselyで記述する。Kyselyのtable／column型はDrizzle定義から`Kyselify`で導出し、同じ列定義を手書きで重複させない。D1 bindingへ接続するdialectは実装時に互換性と保守状態を検証して選び、transaction、batch、SQLite値変換の差異をadapter境界に閉じ込める。
+- Workerの通常クエリはKyselyで記述する。Kyselyのtable／column型はDrizzle定義から`Kyselify`で導出し、同じ列定義を手書きで重複させない。table名とDrizzleの実テーブル名の一致もTypeScriptの型制約で検査する。D1 bindingへ接続するdialectは実装時に互換性と保守状態を検証して選び、transaction、batch、SQLite値変換の差異をrepository境界に閉じ込める。
 - テナントごとにD1 databaseを分離する。単一WorkerへテナントごとのD1 bindingを宣言し、WorkerはAuth0のAPI向けaccess tokenを検証して、Auth0 Organizationsの`org_id`をサーバー管理の登録情報へ照合して接続先bindingを選ぶ。claimにCloudflareのdatabase IDやbinding名を指定させず、未登録／無効なテナントは接続しない。組織を指定したログインから発行されたaccess tokenを使い、`org_id`がないtokenは拒否する。新規テナント追加時はD1作成、migration、binding登録、Worker再デプロイを行う。
 - Auth0の設定は検証段階ではFreeプランと公式Auth0 Deploy CLIを使う。検証用Auth0テナントを共有し、このFlutterアプリには別のAuth0 Native Applicationと新しいバックエンド用APIを用意する。設定値はこのリポジトリと選択した`fnox` profileへ複製して独立管理し、他リポジトリの設定ファイルやsecretを参照しない。既存アプリのclient ID、API audience、Post Login Action／trigger設定は流用・上書きしない。リポジトリで管理する静的な設定の範囲を先に決め、適用前にdry-runの差分を確認する。Deploy CLIの資格情報は`fnox`で注入し、削除を許可しない。検証用の固定組織と接続設定をYAMLで管理し、利用者の所属は別途管理する。Freeプランの組織数などの上限内で検証し、`dev`／`stg`／`prod`を分離したAuth0環境の運用可否は本番化前に再評価する。
 - 検証用Auth0テナント内で新規作成するこのアプリのNative Application名は`fl-camel`とする。

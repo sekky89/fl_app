@@ -99,7 +99,7 @@ final class InventoryFlowStoreProvider
 }
 
 String _$inventoryFlowStoreHash() =>
-    r'7bd048259147af573c2a7512e73cb1b5bb0939f7';
+    r'a16562e8c28c7258b634ac198b71a7785d65dfa7';
 
 /// Owns in-memory counting data, cancellable reads, and explicit submission retries.
 
