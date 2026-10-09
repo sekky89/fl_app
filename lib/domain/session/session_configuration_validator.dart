@@ -1,4 +1,7 @@
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'session_configuration_validator.freezed.dart';
 
 /// Validation failures that prevent activating a session route snapshot.
 enum ConfigurationIssueCode {
@@ -52,15 +55,10 @@ enum ConfigurationIssueCode {
 }
 
 /// One invalid configuration contract and the subject that violated it.
-final class ConfigurationIssue {
+@freezed
+abstract class ConfigurationIssue with _$ConfigurationIssue {
   /// Identifies the violated contract and the offending configuration value.
-  const ConfigurationIssue(this.code, this.subject);
-
-  /// Optional stable adapter or server failure code.
-  final ConfigurationIssueCode code;
-
-  /// Identifier or value locating the invalid configuration entry.
-  final String subject;
+  const factory ConfigurationIssue(ConfigurationIssueCode code, String subject) = _ConfigurationIssue;
 }
 
 /// Checks the loaded menu and route graph before session activation.

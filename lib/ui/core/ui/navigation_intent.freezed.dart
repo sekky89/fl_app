@@ -322,7 +322,7 @@ $Res call({
 });
 
 
-
+$UiEffectIdCopyWith<$Res> get id;
 
 }
 /// @nodoc
@@ -344,7 +344,16 @@ as List<RouteParameter>,queryParameters: null == queryParameters ? _self.queryPa
 as List<RouteParameter>,
   ));
 }
-
+/// Create a copy of OpenRouteNavigationIntent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UiEffectIdCopyWith<$Res> get id {
+  
+  return $UiEffectIdCopyWith<$Res>(_self.id, (value) {
+    return _then(_self.copyWith(id: value));
+  });
+}
 }
 
 
@@ -538,7 +547,7 @@ $Res call({
 });
 
 
-
+@override $UiEffectIdCopyWith<$Res> get id;
 
 }
 /// @nodoc
@@ -561,7 +570,16 @@ as List<RouteParameter>,
   ));
 }
 
-
+/// Create a copy of OpenRouteNavigationIntent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UiEffectIdCopyWith<$Res> get id {
+  
+  return $UiEffectIdCopyWith<$Res>(_self.id, (value) {
+    return _then(_self.copyWith(id: value));
+  });
+}
 }
 
 /// @nodoc
@@ -607,7 +625,7 @@ $Res call({
 });
 
 
-
+$UiEffectIdCopyWith<$Res> get id;
 
 }
 /// @nodoc
@@ -626,7 +644,16 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,
   ));
 }
-
+/// Create a copy of BackNavigationIntent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UiEffectIdCopyWith<$Res> get id {
+  
+  return $UiEffectIdCopyWith<$Res>(_self.id, (value) {
+    return _then(_self.copyWith(id: value));
+  });
+}
 }
 
 
@@ -805,7 +832,7 @@ $Res call({
 });
 
 
-
+@override $UiEffectIdCopyWith<$Res> get id;
 
 }
 /// @nodoc
@@ -825,7 +852,16 @@ as UiEffectId,
   ));
 }
 
-
+/// Create a copy of BackNavigationIntent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UiEffectIdCopyWith<$Res> get id {
+  
+  return $UiEffectIdCopyWith<$Res>(_self.id, (value) {
+    return _then(_self.copyWith(id: value));
+  });
+}
 }
 
 /// @nodoc
@@ -871,7 +907,7 @@ $Res call({
 });
 
 
-
+$UiEffectIdCopyWith<$Res> get id;
 
 }
 /// @nodoc
@@ -890,7 +926,16 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UiEffectId,
   ));
 }
-
+/// Create a copy of ResetToSessionRootNavigationIntent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UiEffectIdCopyWith<$Res> get id {
+  
+  return $UiEffectIdCopyWith<$Res>(_self.id, (value) {
+    return _then(_self.copyWith(id: value));
+  });
+}
 }
 
 
@@ -1069,7 +1114,7 @@ $Res call({
 });
 
 
-
+@override $UiEffectIdCopyWith<$Res> get id;
 
 }
 /// @nodoc
@@ -1089,7 +1134,16 @@ as UiEffectId,
   ));
 }
 
-
+/// Create a copy of ResetToSessionRootNavigationIntent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UiEffectIdCopyWith<$Res> get id {
+  
+  return $UiEffectIdCopyWith<$Res>(_self.id, (value) {
+    return _then(_self.copyWith(id: value));
+  });
+}
 }
 
 // dart format on

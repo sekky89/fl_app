@@ -1,22 +1,18 @@
-import 'package:flutter/foundation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'semantic_id.freezed.dart';
 
 /// A stable, locale-independent identifier for accessibility and UI automation.
 ///
 /// Feature packages own their identifier catalogs. The design system only
 /// owns this value type so shared widgets can require a typed identifier.
-@immutable
-final class SemanticId {
+@Freezed(toStringOverride: false)
+abstract class SemanticId with _$SemanticId {
   /// Creates an identifier that must be non-empty.
-  const SemanticId(this.value) : assert(value != '', 'Semantic identifiers must be non-empty.');
+  @Assert("value != ''", 'Semantic identifiers must be non-empty.')
+  const factory SemanticId(String value) = _SemanticId;
 
-  /// The value supplied to `Semantics.identifier`, keys, and automation tools.
-  final String value;
-
-  @override
-  bool operator ==(Object other) => other is SemanticId && other.value == value;
-
-  @override
-  int get hashCode => value.hashCode;
+  const SemanticId._();
 
   @override
   String toString() => value;

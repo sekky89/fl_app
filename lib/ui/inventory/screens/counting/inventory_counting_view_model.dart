@@ -9,12 +9,10 @@ part 'inventory_counting_view_model.freezed.dart';
 part 'inventory_counting_view_model.g.dart';
 
 /// A screen-owned request to confirm leaving with unsaved counts.
-final class ConfirmDiscardCountingEffect implements UiEffect {
+@freezed
+abstract class ConfirmDiscardCountingEffect with _$ConfirmDiscardCountingEffect implements UiEffect {
   /// Requests a discard decision under the supplied one-shot identity.
-  const ConfirmDiscardCountingEffect(this.id);
-
-  @override
-  final UiEffectId id;
+  const factory ConfirmDiscardCountingEffect(UiEffectId id) = _ConfirmDiscardCountingEffect;
 }
 
 /// Counting projection and pending screen-owned confirmation dialog.

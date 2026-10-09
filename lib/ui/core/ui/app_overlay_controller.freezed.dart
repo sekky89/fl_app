@@ -13,6 +13,279 @@ part of 'app_overlay_controller.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
+mixin _$GlobalOverlayEffect {
+
+ String get id; GlobalOverlayKind get kind; GlobalOverlayPriority get priority; String? get sessionUserId;
+/// Create a copy of GlobalOverlayEffect
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GlobalOverlayEffectCopyWith<GlobalOverlayEffect> get copyWith => _$GlobalOverlayEffectCopyWithImpl<GlobalOverlayEffect>(this as GlobalOverlayEffect, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GlobalOverlayEffect;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GlobalOverlayEffect&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.priority, _this.priority) || other.priority == _this.priority)&&(identical(other.sessionUserId, _this.sessionUserId) || other.sessionUserId == _this.sessionUserId));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as GlobalOverlayEffect;
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.priority,_this.sessionUserId);
+}
+
+@override
+String toString() {
+  final _this = this as GlobalOverlayEffect;
+  return 'GlobalOverlayEffect(id: ${_this.id}, kind: ${_this.kind}, priority: ${_this.priority}, sessionUserId: ${_this.sessionUserId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GlobalOverlayEffectCopyWith<$Res>  {
+  factory $GlobalOverlayEffectCopyWith(GlobalOverlayEffect value, $Res Function(GlobalOverlayEffect) _then) = _$GlobalOverlayEffectCopyWithImpl;
+@useResult
+$Res call({
+ String id, GlobalOverlayKind kind, GlobalOverlayPriority priority, String? sessionUserId
+});
+
+
+
+
+}
+/// @nodoc
+class _$GlobalOverlayEffectCopyWithImpl<$Res>
+    implements $GlobalOverlayEffectCopyWith<$Res> {
+  _$GlobalOverlayEffectCopyWithImpl(this._self, this._then);
+
+  final GlobalOverlayEffect _self;
+  final $Res Function(GlobalOverlayEffect) _then;
+
+/// Create a copy of GlobalOverlayEffect
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? priority = null,Object? sessionUserId = freezed,}) {
+  return _then(GlobalOverlayEffect(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as GlobalOverlayKind,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
+as GlobalOverlayPriority,sessionUserId: freezed == sessionUserId ? _self.sessionUserId : sessionUserId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [GlobalOverlayEffect].
+extension GlobalOverlayEffectPatterns on GlobalOverlayEffect {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GlobalOverlayEffect value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GlobalOverlayEffect() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GlobalOverlayEffect value)  $default,){
+final _that = this;
+switch (_that) {
+case _GlobalOverlayEffect():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GlobalOverlayEffect value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GlobalOverlayEffect() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  GlobalOverlayKind kind,  GlobalOverlayPriority priority,  String? sessionUserId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GlobalOverlayEffect() when $default != null:
+return $default(_that.id,_that.kind,_that.priority,_that.sessionUserId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  GlobalOverlayKind kind,  GlobalOverlayPriority priority,  String? sessionUserId)  $default,) {final _that = this;
+switch (_that) {
+case _GlobalOverlayEffect():
+return $default(_that.id,_that.kind,_that.priority,_that.sessionUserId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  GlobalOverlayKind kind,  GlobalOverlayPriority priority,  String? sessionUserId)?  $default,) {final _that = this;
+switch (_that) {
+case _GlobalOverlayEffect() when $default != null:
+return $default(_that.id,_that.kind,_that.priority,_that.sessionUserId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _GlobalOverlayEffect implements GlobalOverlayEffect {
+  const _GlobalOverlayEffect({required this.id, required this.kind, required this.priority, this.sessionUserId}): assert(id != '', 'Global notification identities must not be empty.'),assert(sessionUserId == null || sessionUserId != '', 'Session owners must be null or nonempty.');
+  
+
+@override final  String id;
+@override final  GlobalOverlayKind kind;
+@override final  GlobalOverlayPriority priority;
+@override final  String? sessionUserId;
+
+/// Create a copy of GlobalOverlayEffect
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GlobalOverlayEffectCopyWith<_GlobalOverlayEffect> get copyWith => __$GlobalOverlayEffectCopyWithImpl<_GlobalOverlayEffect>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GlobalOverlayEffect&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.sessionUserId, sessionUserId) || other.sessionUserId == sessionUserId));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,kind,priority,sessionUserId);
+}
+
+@override
+String toString() {
+    return 'GlobalOverlayEffect(id: $id, kind: $kind, priority: $priority, sessionUserId: $sessionUserId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GlobalOverlayEffectCopyWith<$Res> implements $GlobalOverlayEffectCopyWith<$Res> {
+  factory _$GlobalOverlayEffectCopyWith(_GlobalOverlayEffect value, $Res Function(_GlobalOverlayEffect) _then) = __$GlobalOverlayEffectCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, GlobalOverlayKind kind, GlobalOverlayPriority priority, String? sessionUserId
+});
+
+
+
+
+}
+/// @nodoc
+class __$GlobalOverlayEffectCopyWithImpl<$Res>
+    implements _$GlobalOverlayEffectCopyWith<$Res> {
+  __$GlobalOverlayEffectCopyWithImpl(this._self, this._then);
+
+  final _GlobalOverlayEffect _self;
+  final $Res Function(_GlobalOverlayEffect) _then;
+
+/// Create a copy of GlobalOverlayEffect
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? priority = null,Object? sessionUserId = freezed,}) {
+  return _then(_GlobalOverlayEffect(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as GlobalOverlayKind,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
+as GlobalOverlayPriority,sessionUserId: freezed == sessionUserId ? _self.sessionUserId : sessionUserId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$AppOverlayState {
 
  GlobalOverlayEffect? get active; List<GlobalOverlayEffect> get queued; bool get isForeground;
@@ -55,7 +328,7 @@ $Res call({
 });
 
 
-
+$GlobalOverlayEffectCopyWith<$Res>? get active;
 
 }
 /// @nodoc
@@ -76,7 +349,19 @@ as List<GlobalOverlayEffect>,isForeground: null == isForeground ? _self.isForegr
 as bool,
   ));
 }
+/// Create a copy of AppOverlayState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GlobalOverlayEffectCopyWith<$Res>? get active {
+    if (_self.active == null) {
+    return null;
+  }
 
+  return $GlobalOverlayEffectCopyWith<$Res>(_self.active!, (value) {
+    return _then(_self.copyWith(active: value));
+  });
+}
 }
 
 
@@ -263,7 +548,7 @@ $Res call({
 });
 
 
-
+@override $GlobalOverlayEffectCopyWith<$Res>? get active;
 
 }
 /// @nodoc
@@ -285,7 +570,19 @@ as bool,
   ));
 }
 
+/// Create a copy of AppOverlayState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GlobalOverlayEffectCopyWith<$Res>? get active {
+    if (_self.active == null) {
+    return null;
+  }
 
+  return $GlobalOverlayEffectCopyWith<$Res>(_self.active!, (value) {
+    return _then(_self.copyWith(active: value));
+  });
+}
 }
 
 // dart format on

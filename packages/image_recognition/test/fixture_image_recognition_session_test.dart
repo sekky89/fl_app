@@ -44,6 +44,12 @@ void main() {
       () => result.values.add(const RecognitionValue(kind: RecognitionValueKind.text, text: 'x')),
       throwsUnsupportedError,
     );
+    final replacementValues = [const RecognitionValue(kind: RecognitionValueKind.text, text: 'replacement')];
+    final copied = result.copyWith(capturedAt: DateTime.parse('2026-07-21T12:00:00+09:00'), values: replacementValues);
+    replacementValues.clear();
+    expect(copied.capturedAt, DateTime.parse('2026-07-21T03:00:00Z'));
+    expect(copied.values, [const RecognitionValue(kind: RecognitionValueKind.text, text: 'replacement')]);
+    expect(copied.values.clear, throwsUnsupportedError);
     await subscription.cancel();
   });
 

@@ -1,19 +1,14 @@
 import 'package:flutter/widgets.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'ui_effect.freezed.dart';
 
 /// Value identity used to deduplicate one-shot effects within their owner.
-@immutable
-final class UiEffectId {
+@freezed
+abstract class UiEffectId with _$UiEffectId {
   /// Creates a nonempty effect identity.
-  const UiEffectId(this.value) : assert(value != '', 'Effect identities must not be empty.');
-
-  /// Nonempty identity value compared by equality.
-  final String value;
-
-  @override
-  bool operator ==(Object other) => other is UiEffectId && other.value == value;
-
-  @override
-  int get hashCode => value.hashCode;
+  @Assert("value != ''", 'Effect identities must not be empty.')
+  const factory UiEffectId(String value) = _UiEffectId;
 }
 
 /// Generates page- or flow-owned effect IDs without owning effect state.

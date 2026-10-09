@@ -1,5 +1,8 @@
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
+
+part 'navigation_stack_policy.freezed.dart';
 
 const _dynamicRouteNamePrefix = 'business:';
 
@@ -13,15 +16,11 @@ String? _dynamicRouteId(String? routeName) {
 }
 
 /// Named route and concrete location captured from the active Navigator stack.
-final class ActiveRouteLocation {
+@freezed
+abstract class ActiveRouteLocation with _$ActiveRouteLocation {
   /// Creates a snapshot of one active route match.
-  const ActiveRouteLocation({required this.routeName, required this.matchedLocation});
-
-  /// Router name distinguishing dynamic business routes from fixed routes.
-  final String routeName;
-
-  /// Concrete location matched by the router.
-  final String matchedLocation;
+  const factory ActiveRouteLocation({required String routeName, required String matchedLocation}) =
+      _ActiveRouteLocation;
 }
 
 /// Captures names and concrete locations from declarative, shell, and

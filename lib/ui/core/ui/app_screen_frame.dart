@@ -1,16 +1,14 @@
 import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'app_screen_frame.freezed.dart';
 
 /// Accessible loading feedback that blocks screen interactions.
-final class AppScreenLoading {
+@Freezed(copyWith: false)
+abstract class AppScreenLoading with _$AppScreenLoading {
   /// Creates the loading surface description.
-  const AppScreenLoading({required this.semanticId, this.semanticsLabel});
-
-  /// Localized spoken description of the loading operation.
-  final String? semanticsLabel;
-
-  /// Stable automation identity for this screen or feedback surface.
-  final ds.SemanticId semanticId;
+  const factory AppScreenLoading({required ds.SemanticId semanticId, String? semanticsLabel}) = _AppScreenLoading;
 }
 
 /// App-specific screen behavior composed from provider-free design primitives.

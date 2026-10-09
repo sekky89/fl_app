@@ -268,6 +268,24 @@ test("design-system accepts production-only dependencies without Widgetbook", ()
     expect(validateDesignSystemCatalog(root)).toEqual([]);
   }));
 
+test("design-system allows Freezed for immutable value models", () =>
+  withRoot((root) => {
+    createWorkspace(root);
+    createCatalog(root);
+    write(
+      root,
+      "packages/design_system/pubspec.yaml",
+      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  freezed_annotation: any\n" +
+        "dev_dependencies:\n  freezed: any\n",
+    );
+    write(
+      root,
+      "packages/design_system/lib/src/automation/value.dart",
+      "import 'package:freezed_annotation/freezed_annotation.dart';\n",
+    );
+    expect(validateDesignSystemCatalog(root)).toEqual([]);
+  }));
+
 test("design-system accepts Widgetbook in dev dependencies and colocated owner sources", () =>
   withRoot((root) => {
     createWorkspace(root);

@@ -35,8 +35,9 @@ export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string
   ["routing", new Set(["app", "domain", "l10n", "ui"])],
   ["ui", new Set(["app", "domain", "l10n", "routing"])],
 ]);
-const CATALOG_ALLOWED_DEPENDENCIES = new Set(["flutter"]);
-const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter"]);
+const CATALOG_REQUIRED_DEPENDENCIES = new Set(["flutter"]);
+const CATALOG_ALLOWED_DEPENDENCIES = new Set([...CATALOG_REQUIRED_DEPENDENCIES, "freezed_annotation"]);
+const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter", "freezed_annotation"]);
 const CATALOG_ALLOWED_COMPONENT_PACKAGE_IMPORTS = new Set([
   ...CATALOG_ALLOWED_PACKAGE_IMPORTS,
   "widgetbook",
@@ -55,6 +56,7 @@ const CATALOG_ALLOWED_DEV_DEPENDENCIES = new Set([
   "flutter_lints",
   "flutter_localizations",
   "flutter_test",
+  "freezed",
   "very_good_analysis",
   "widgetbook",
   "widgetbook_annotation",
@@ -359,7 +361,7 @@ export const validateDesignSystemCatalog = (root = REPOSITORY_ROOT): string[] =>
   if (pubspec.resolution !== "workspace") errors.push(`${DESIGN_SYSTEM}/pubspec.yaml: resolution must be workspace`);
   const dependencies = new Set(Object.keys(asRecord(pubspec.dependencies)));
   const unexpectedDependencies = sortedDifference(dependencies, CATALOG_ALLOWED_DEPENDENCIES);
-  const missingDependencies = sortedDifference(CATALOG_ALLOWED_DEPENDENCIES, dependencies);
+  const missingDependencies = sortedDifference(CATALOG_REQUIRED_DEPENDENCIES, dependencies);
   if (unexpectedDependencies.length > 0) {
     errors.push(
       `${DESIGN_SYSTEM}/pubspec.yaml: design-system dependencies must not include ${unexpectedDependencies.join(", ")}`,

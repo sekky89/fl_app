@@ -37,23 +37,17 @@ enum GlobalOverlayKind {
 }
 
 /// An application notification with a deduplication identity and optional session owner.
-final class GlobalOverlayEffect {
+@freezed
+abstract class GlobalOverlayEffect with _$GlobalOverlayEffect {
   /// Creates a notification with a nonempty identity and optional session owner.
-  const GlobalOverlayEffect({required this.id, required this.kind, required this.priority, this.sessionUserId})
-    : assert(id != '', 'Global notification identities must not be empty.'),
-      assert(sessionUserId == null || sessionUserId != '', 'Session owners must be null or nonempty.');
-
-  /// Identity used to acknowledge and deduplicate this notification.
-  final String id;
-
-  /// Condition that selects the localized global notification content.
-  final GlobalOverlayKind kind;
-
-  /// Relative ordering of this notification among pending notifications.
-  final GlobalOverlayPriority priority;
-
-  /// Null means the notification belongs to the App rather than one login.
-  final String? sessionUserId;
+  @Assert("id != ''", 'Global notification identities must not be empty.')
+  @Assert("sessionUserId == null || sessionUserId != ''", 'Session owners must be null or nonempty.')
+  const factory GlobalOverlayEffect({
+    required String id,
+    required GlobalOverlayKind kind,
+    required GlobalOverlayPriority priority,
+    String? sessionUserId,
+  }) = _GlobalOverlayEffect;
 }
 
 /// Immutable active notification, pending queue, and application visibility.

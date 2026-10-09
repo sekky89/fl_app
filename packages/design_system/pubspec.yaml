@@ -10,6 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  freezed_annotation: ^3.1.0
 
 dev_dependencies:
   # Keep aligned with the workspace root; 2.16.0 can stall after generation.
@@ -18,6 +19,7 @@ dev_dependencies:
     sdk: flutter
   flutter_test:
     sdk: flutter
+  freezed: ^4.0.1
   very_good_analysis: 10.3.0
   widgetbook: 3.25.0
   widgetbook_annotation: 3.11.0

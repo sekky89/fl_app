@@ -87,8 +87,8 @@ dir = "{{config_root}}"
 run = "flutter gen-l10n"
 
 [tasks."generate:dart"]
-description = "Generate application and Widgetbook annotation-driven Dart sources"
-run = "dart run tools/dart/check_dart_generation.dart . packages/design_system apps/widgetbook"
+description = "Generate annotation-driven Dart sources across the application and packages"
+run = "dart run tools/dart/check_dart_generation.dart . packages/design_system packages/image_recognition apps/widgetbook"
 
 [tasks."generate:dart:fixture"]
 description = "Generate the ignored app configuration from non-secret fixture values for host checks"
@@ -103,7 +103,7 @@ run = "dart run build_runner watch"
 
 [tasks."generate:dart:check"]
 description = "Regenerate Dart code and fail when committed generated outputs were stale"
-run = "dart run tools/dart/check_dart_generation.dart --check . packages/design_system apps/widgetbook"
+run = "dart run tools/dart/check_dart_generation.dart --check . packages/design_system packages/image_recognition apps/widgetbook"
 
 [tasks."l10n:validate"]
 description = "Validate ARB parity, placeholders, locale metadata, and generated Dart synchronization"

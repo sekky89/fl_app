@@ -59,12 +59,11 @@ enum AppLogEvent {
 }
 
 /// Non-empty correlation identifier for one application operation.
-final class LogOperationId {
+@freezed
+abstract class LogOperationId with _$LogOperationId {
   /// Creates an operation identifier, asserting it is non-empty.
-  const LogOperationId(this.value) : assert(value != '', 'Operation identifiers must not be empty.');
-
-  /// Correlation value for the owning operation.
-  final String value;
+  @Assert("value != ''", 'Operation identifiers must not be empty.')
+  const factory LogOperationId(String value) = _LogOperationId;
 }
 
 /// Immutable diagnostic metadata accompanying an application event.

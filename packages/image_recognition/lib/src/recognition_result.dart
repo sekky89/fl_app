@@ -1,6 +1,6 @@
-import 'dart:collection';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:meta/meta.dart';
+part 'recognition_result.freezed.dart';
 
 /// A category of value recognized from an image.
 enum RecognitionValueKind {
@@ -12,62 +12,37 @@ enum RecognitionValueKind {
 }
 
 /// One SDK-neutral value recognized from an image.
-@immutable
-final class RecognitionValue {
+@freezed
+abstract class RecognitionValue with _$RecognitionValue {
   /// Creates one recognized value with its SDK-neutral category.
-  const RecognitionValue({required this.kind, required this.text});
-
-  /// Category describing how the image value was recognized.
-  final RecognitionValueKind kind;
-
-  /// Recognized payload preserved as supplied by the adapter.
-  final String text;
-
-  @override
-  bool operator ==(Object other) => other is RecognitionValue && other.kind == kind && other.text == text;
-
-  @override
-  int get hashCode => Object.hash(kind, text);
-
-  @override
-  String toString() => 'RecognitionValue(kind: $kind, text: $text)';
+  const factory RecognitionValue({required RecognitionValueKind kind, required String text}) = _RecognitionValue;
 }
 
 /// Values produced together from one processed image or frame.
-@immutable
-final class RecognitionResult {
+@Freezed(map: FreezedMapOptions.none, when: FreezedWhenOptions.none, toStringOverride: false)
+abstract class RecognitionResult with _$RecognitionResult {
   /// Copies the values into an immutable snapshot and normalizes time to UTC.
-  RecognitionResult({required this.id, required DateTime capturedAt, required Iterable<RecognitionValue> values})
-    : capturedAt = capturedAt.toUtc(),
-      values = UnmodifiableListView(List<RecognitionValue>.of(values));
+  factory RecognitionResult({
+    required String id,
+    required DateTime capturedAt,
+    required Iterable<RecognitionValue> values,
+  }) => RecognitionResult._snapshot(id: id, capturedAt: capturedAt, values: List.of(values));
 
-  /// Adapter-provided identity of this recognition result.
-  final String id;
+  factory RecognitionResult._snapshot({
+    required String id,
+    required DateTime capturedAt,
+    required List<RecognitionValue> values,
+  }) = _RecognitionResult;
+
+  RecognitionResult._({required DateTime capturedAt, required List<RecognitionValue> values})
+    : capturedAt = capturedAt.toUtc(),
+      values = List.unmodifiable(values);
 
   /// Capture timestamp normalized to UTC.
   final DateTime capturedAt;
 
   /// Immutable ordered values recognized together from one image or frame.
   final List<RecognitionValue> values;
-
-  @override
-  bool operator ==(Object other) {
-    if (other is! RecognitionResult || other.id != id || other.capturedAt != capturedAt) {
-      return false;
-    }
-    if (other.values.length != values.length) {
-      return false;
-    }
-    for (var index = 0; index < values.length; index++) {
-      if (other.values[index] != values[index]) {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  @override
-  int get hashCode => Object.hash(id, capturedAt, Object.hashAll(values));
 
   @override
   String toString() => 'RecognitionResult(id: $id, capturedAt: $capturedAt, values: $values)';
