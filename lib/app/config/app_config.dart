@@ -1,3 +1,7 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'app_config.freezed.dart';
+
 /// Build environment selected by the flavor configuration.
 enum AppFlavor {
   /// Development environment.
@@ -19,16 +23,17 @@ enum AppFlavor {
 }
 
 /// Immutable environment values consumed by app composition and startup.
-final class AppConfig {
+@freezed
+abstract class AppConfig with _$AppConfig {
   /// Creates a configuration from already validated environment values.
-  const AppConfig({
-    required this.flavor,
-    required this.apiBaseUrl,
-    required this.auth0Domain,
-    required this.auth0ClientId,
-    this.auth0Audience = '',
-    this.auth0OrganizationId = '',
-  });
+  const factory AppConfig({
+    required AppFlavor flavor,
+    required Uri apiBaseUrl,
+    required String auth0Domain,
+    required String auth0ClientId,
+    @Default('') String auth0Audience,
+    @Default('') String auth0OrganizationId,
+  }) = _AppConfig;
 
   /// Validates build values and rejects missing values or a non-absolute API URL.
   factory AppConfig.fromBuildValues({
@@ -60,22 +65,4 @@ final class AppConfig {
       auth0OrganizationId: requiredString(auth0OrganizationId, 'auth0OrganizationId'),
     );
   }
-
-  /// Environment whose services this application instance uses.
-  final AppFlavor flavor;
-
-  /// Absolute base URL of the business API.
-  final Uri apiBaseUrl;
-
-  /// Auth0 tenant domain used for authentication.
-  final String auth0Domain;
-
-  /// Auth0 application identifier for the selected environment.
-  final String auth0ClientId;
-
-  /// API audience requested during organization login.
-  final String auth0Audience;
-
-  /// Organization ID requested during login.
-  final String auth0OrganizationId;
 }

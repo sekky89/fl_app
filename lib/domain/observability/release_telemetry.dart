@@ -1,4 +1,7 @@
 import 'package:fl_app/domain/observability/app_observability.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'release_telemetry.freezed.dart';
 
 /// Whether a recorded error terminates the owning execution.
 enum ReleaseTelemetrySeverity {
@@ -74,23 +77,18 @@ enum ReleaseTelemetryContextKey {
 /// It deliberately contains neither the original error/message nor a stack
 /// trace. Firebase transport and symbolication are connected only after their
 /// project configuration and data inspection are available.
-final class ReleaseTelemetryRecord {
+@freezed
+abstract class ReleaseTelemetryRecord with _$ReleaseTelemetryRecord {
   /// Captures normalized error metadata in an unmodifiable context map.
-  ReleaseTelemetryRecord({
-    required this.event,
-    required this.severity,
-    required this.reason,
-    Map<ReleaseTelemetryContextKey, String> context = const {},
-  }) : context = Map.unmodifiable(context);
+  factory ReleaseTelemetryRecord({
+    required AppLogEvent event,
+    required ReleaseTelemetrySeverity severity,
+    required ReleaseTelemetryReason reason,
+    @Default({}) Map<ReleaseTelemetryContextKey, String> context,
+  }) = _ReleaseTelemetryRecord;
 
-  /// Stable application event associated with the error.
-  final AppLogEvent event;
-
-  /// Fatal or non-fatal classification of the error.
-  final ReleaseTelemetrySeverity severity;
-
-  /// Normalized error category independent of the original payload.
-  final ReleaseTelemetryReason reason;
+  ReleaseTelemetryRecord._({required Map<ReleaseTelemetryContextKey, String> context})
+    : context = Map.unmodifiable(context);
 
   /// Unmodifiable allowlisted metadata for the release record.
   final Map<ReleaseTelemetryContextKey, String> context;
@@ -137,13 +135,14 @@ class ReleaseTelemetryNormalizer {
   ReleaseTelemetryRecord normalize({
     required AppLogEvent event,
     required ReleaseTelemetrySeverity severity,
-    AppLogContext context = const AppLogContext.empty(),
+    AppLogContext? context,
   }) {
+    final diagnosticContext = context ?? AppLogContext();
     final normalized = <ReleaseTelemetryContextKey, String>{
-      if (context.operationId case final id?) ReleaseTelemetryContextKey.operationId: _fingerprint(id.value),
+      if (diagnosticContext.operationId case final id?) ReleaseTelemetryContextKey.operationId: _fingerprint(id.value),
     };
 
-    for (final entry in context.attributes.entries) {
+    for (final entry in diagnosticContext.attributes.entries) {
       final key = _allowedAttributes[entry.key];
       if (key != null && entry.value.isNotEmpty) {
         normalized[key] = _fingerprint(entry.value);
@@ -198,27 +197,19 @@ class ReleaseTelemetryRecorder {
   static const _deduplicationCapacity = 128;
 
   /// Records a fatal error once without waiting for telemetry delivery.
-  void recordFatal(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) => _record(event, error, stackTrace, ReleaseTelemetrySeverity.fatal, context);
+  void recordFatal(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context}) =>
+      _record(event, error, stackTrace, ReleaseTelemetrySeverity.fatal, context);
 
   /// Records a non-fatal error once without waiting for telemetry delivery.
-  void recordNonFatal(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) => _record(event, error, stackTrace, ReleaseTelemetrySeverity.nonFatal, context);
+  void recordNonFatal(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context}) =>
+      _record(event, error, stackTrace, ReleaseTelemetrySeverity.nonFatal, context);
 
   void _record(
     AppLogEvent event,
     Object error,
     StackTrace _,
     ReleaseTelemetrySeverity severity,
-    AppLogContext context,
+    AppLogContext? context,
   ) {
     if (_recentErrors.any((recorded) => identical(recorded, error))) return;
     _recentErrors.add(error);

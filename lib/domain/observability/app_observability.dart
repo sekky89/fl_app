@@ -1,3 +1,7 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'app_observability.freezed.dart';
+
 /// Stable diagnostic event identifiers shared by application adapters.
 enum AppLogEvent {
   /// An unhandled Flutter framework error was observed.
@@ -64,17 +68,14 @@ final class LogOperationId {
 }
 
 /// Immutable diagnostic metadata accompanying an application event.
-final class AppLogContext {
+@freezed
+abstract class AppLogContext with _$AppLogContext {
   /// Copies caller metadata so later mutations cannot change this context.
-  AppLogContext({this.operationId, Map<String, String> attributes = const {}})
-    : attributes = Map.unmodifiable(attributes);
+  factory AppLogContext({LogOperationId? operationId, @Default({}) Map<String, String> attributes}) = _AppLogContext;
 
-  /// Creates diagnostic context without attributes or operation correlation.
-  const AppLogContext.empty() : operationId = null, attributes = const {};
+  AppLogContext._({required Map<String, String> attributes}) : attributes = Map.unmodifiable(attributes);
 
   /// Optional correlation identifier for the owning operation.
-  final LogOperationId? operationId;
-
   /// Unmodifiable diagnostic attributes supplied by the caller.
   final Map<String, String> attributes;
 }
@@ -82,19 +83,14 @@ final class AppLogContext {
 /// Application diagnostics boundary independent of logging backends.
 abstract interface class AppLogger {
   /// Records a development diagnostic event.
-  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()});
+  void debug(AppLogEvent event, {AppLogContext? context});
 
   /// Records an informational application event.
-  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()});
+  void info(AppLogEvent event, {AppLogContext? context});
 
   /// Records a recoverable application warning.
-  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()});
+  void warning(AppLogEvent event, {AppLogContext? context});
 
   /// Records a failure with its diagnostic error and stack trace.
-  void error(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  });
+  void error(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context});
 }

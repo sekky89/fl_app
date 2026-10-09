@@ -3,6 +3,33 @@ import 'package:fl_app/domain/observability/release_telemetry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('diagnostic contexts and release records keep a snapshot of caller maps', () {
+    final attributes = {'routeId': 'menu'};
+    final context = AppLogContext(attributes: attributes);
+    attributes['routeId'] = 'changed';
+    expect(context.attributes['routeId'], 'menu');
+    expect(() => context.attributes['new'] = 'value', throwsUnsupportedError);
+    final copiedAttributes = {'routeId': 'next'};
+    final copiedContext = context.copyWith(attributes: copiedAttributes);
+    copiedAttributes['routeId'] = 'changed';
+    expect(copiedContext.attributes['routeId'], 'next');
+
+    final fingerprints = {ReleaseTelemetryContextKey.routeId: 'h_12345678'};
+    final record = ReleaseTelemetryRecord(
+      event: AppLogEvent.navigationIntentRejected,
+      severity: ReleaseTelemetrySeverity.nonFatal,
+      reason: ReleaseTelemetryReason.navigationFailure,
+      context: fingerprints,
+    );
+    fingerprints[ReleaseTelemetryContextKey.routeId] = 'changed';
+    expect(record.context[ReleaseTelemetryContextKey.routeId], 'h_12345678');
+    expect(() => record.context[ReleaseTelemetryContextKey.flavor] = 'value', throwsUnsupportedError);
+    final copiedFingerprints = {ReleaseTelemetryContextKey.routeId: 'h_87654321'};
+    final copiedRecord = record.copyWith(context: copiedFingerprints);
+    copiedFingerprints[ReleaseTelemetryContextKey.routeId] = 'changed';
+    expect(copiedRecord.context[ReleaseTelemetryContextKey.routeId], 'h_87654321');
+  });
+
   test('normalizer emits only typed fingerprints and fixed classification', () {
     const normalizer = ReleaseTelemetryNormalizer();
     final record = normalizer.normalize(

@@ -131,21 +131,16 @@ final class _RecordingLogger implements AppLogger {
   AppLogContext? context;
 
   @override
-  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void debug(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void info(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void warning(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void error(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) {
+  void error(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context}) {
     this.event = event;
     this.context = context;
   }

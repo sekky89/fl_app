@@ -11,21 +11,16 @@ class NoopAppLogger implements AppLogger {
   const NoopAppLogger();
 
   @override
-  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void debug(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void error(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) {}
+  void error(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context}) {}
 
   @override
-  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void info(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void warning(AppLogEvent event, {AppLogContext? context}) {}
 }
 
 /// Logger forwarding errors through the normalized release telemetry recorder.
@@ -36,21 +31,17 @@ class ReleaseTelemetryAppLogger implements AppLogger {
   final ReleaseTelemetryRecorder _recorder;
 
   @override
-  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void debug(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void error(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) => _recorder.recordNonFatal(event, error, stackTrace, context: context);
+  void error(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context}) =>
+      _recorder.recordNonFatal(event, error, stackTrace, context: context);
 
   @override
-  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void info(AppLogEvent event, {AppLogContext? context}) {}
 
   @override
-  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) {}
+  void warning(AppLogEvent event, {AppLogContext? context}) {}
 }
 
 /// Development logger formatting application events and their diagnostic context.
@@ -61,32 +52,25 @@ class TalkerAppLogger implements AppLogger {
   final Talker _talker;
 
   @override
-  void debug(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) =>
-      _talker.debug(_message(event, context));
+  void debug(AppLogEvent event, {AppLogContext? context}) => _talker.debug(_message(event, context));
 
   @override
-  void error(
-    AppLogEvent event,
-    Object error,
-    StackTrace stackTrace, {
-    AppLogContext context = const AppLogContext.empty(),
-  }) {
+  void error(AppLogEvent event, Object error, StackTrace stackTrace, {AppLogContext? context}) {
     _talker.error(_message(event, context), error, stackTrace);
   }
 
   @override
-  void info(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) =>
-      _talker.info(_message(event, context));
+  void info(AppLogEvent event, {AppLogContext? context}) => _talker.info(_message(event, context));
 
   @override
-  void warning(AppLogEvent event, {AppLogContext context = const AppLogContext.empty()}) =>
-      _talker.warning(_message(event, context));
+  void warning(AppLogEvent event, {AppLogContext? context}) => _talker.warning(_message(event, context));
 
-  String _message(AppLogEvent event, AppLogContext context) {
+  String _message(AppLogEvent event, AppLogContext? context) {
+    final diagnosticContext = context ?? AppLogContext();
     final values = <String>[
       event.id,
-      if (context.operationId case final value?) 'operationId=${value.value}',
-      for (final entry in context.attributes.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+      if (diagnosticContext.operationId case final value?) 'operationId=${value.value}',
+      for (final entry in diagnosticContext.attributes.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
         '${entry.key}=${entry.value}',
     ];
     return values.join(' ');

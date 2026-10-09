@@ -328,7 +328,7 @@ $Res call({
 });
 
 
-
+$AppConfigCopyWith<$Res>? get appConfig;
 
 }
 /// @nodoc
@@ -347,7 +347,19 @@ appConfig: null == appConfig ? _self.appConfig! : appConfig // ignore: cast_null
 as AppConfig,
   ));
 }
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res>? get appConfig {
+    if (_self.appConfig == null) {
+    return null;
+  }
 
+  return $AppConfigCopyWith<$Res>(_self.appConfig!, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 
@@ -546,7 +558,7 @@ $Res call({
 });
 
 
-$StartupFailureCopyWith<$Res>? get failure;
+@override $AppConfigCopyWith<$Res>? get appConfig;$StartupFailureCopyWith<$Res>? get failure;
 
 }
 /// @nodoc
@@ -569,6 +581,18 @@ as StartupFailure?,
 }
 
 /// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res>? get appConfig {
+    if (_self.appConfig == null) {
+    return null;
+  }
+
+  return $AppConfigCopyWith<$Res>(_self.appConfig!, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}/// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -629,7 +653,7 @@ $Res call({
 });
 
 
-
+@override $AppConfigCopyWith<$Res> get appConfig;
 
 }
 /// @nodoc
@@ -650,7 +674,16 @@ as AuthenticationFailureKind?,
   ));
 }
 
-
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 /// @nodoc
@@ -698,7 +731,7 @@ $Res call({
 });
 
 
-
+@override $AppConfigCopyWith<$Res> get appConfig;
 
 }
 /// @nodoc
@@ -718,7 +751,16 @@ as AppConfig,
   ));
 }
 
-
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 /// @nodoc
@@ -767,7 +809,7 @@ $Res call({
 });
 
 
-$SessionConfigurationCopyWith<$Res> get configuration;
+@override $AppConfigCopyWith<$Res> get appConfig;$SessionConfigurationCopyWith<$Res> get configuration;
 
 }
 /// @nodoc
@@ -789,6 +831,15 @@ as SessionConfiguration,
 }
 
 /// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}/// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -853,7 +904,7 @@ $Res call({
 });
 
 
-
+@override $AppConfigCopyWith<$Res> get appConfig;
 
 }
 /// @nodoc
@@ -875,7 +926,16 @@ as List<ConfigurationIssue>,
   ));
 }
 
-
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 /// @nodoc
@@ -921,7 +981,7 @@ $Res call({
 });
 
 
-
+$AppConfigCopyWith<$Res>? get appConfig;
 
 }
 /// @nodoc
@@ -940,7 +1000,19 @@ appConfig: null == appConfig ? _self.appConfig! : appConfig // ignore: cast_null
 as AppConfig,
   ));
 }
+/// Create a copy of BootstrapState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res>? get appConfig {
+    if (_self.appConfig == null) {
+    return null;
+  }
 
+  return $AppConfigCopyWith<$Res>(_self.appConfig!, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 
@@ -1133,7 +1205,7 @@ $Res call({
 });
 
 
-$StartupFailureCopyWith<$Res>? get failure;
+@override $AppConfigCopyWith<$Res>? get appConfig;$StartupFailureCopyWith<$Res>? get failure;
 
 }
 /// @nodoc
@@ -1156,6 +1228,18 @@ as StartupFailure?,
 }
 
 /// Create a copy of BootstrapState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res>? get appConfig {
+    if (_self.appConfig == null) {
+    return null;
+  }
+
+  return $AppConfigCopyWith<$Res>(_self.appConfig!, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}/// Create a copy of BootstrapState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -1216,7 +1300,7 @@ $Res call({
 });
 
 
-
+@override $AppConfigCopyWith<$Res> get appConfig;
 
 }
 /// @nodoc
@@ -1237,7 +1321,16 @@ as AuthenticationFailureKind?,
   ));
 }
 
-
+/// Create a copy of BootstrapState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 /// @nodoc
@@ -1285,7 +1378,7 @@ $Res call({
 });
 
 
-
+@override $AppConfigCopyWith<$Res> get appConfig;
 
 }
 /// @nodoc
@@ -1305,7 +1398,16 @@ as AppConfig,
   ));
 }
 
-
+/// Create a copy of BootstrapState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 /// @nodoc
@@ -1353,7 +1455,7 @@ $Res call({
 });
 
 
-
+@override $AppConfigCopyWith<$Res> get appConfig;
 
 }
 /// @nodoc
@@ -1373,7 +1475,16 @@ as AppConfig,
   ));
 }
 
-
+/// Create a copy of BootstrapState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppConfigCopyWith<$Res> get appConfig {
+  
+  return $AppConfigCopyWith<$Res>(_self.appConfig, (value) {
+    return _then(_self.copyWith(appConfig: value));
+  });
+}
 }
 
 /// @nodoc
