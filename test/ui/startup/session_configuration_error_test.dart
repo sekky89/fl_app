@@ -19,7 +19,6 @@ void main() {
         overrides: [
           sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
           startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
-          splashDelayProvider.overrideWithValue(Duration.zero),
         ],
         child: const App(),
       ),
@@ -46,7 +45,6 @@ void main() {
             (ref, configuration) => _SequenceSessionRepository([_invalidConfiguration()]),
           ),
           startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
-          splashDelayProvider.overrideWithValue(Duration.zero),
         ],
         child: const App(),
       ),

@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/inventory/inventory_repository_providers.dart';
-import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/infrastructure/inventory/fake_inventory_repository.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
+import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,10 +19,7 @@ void main() {
   testWidgets('route pop disposes screen scope before flow scope', (tester) async {
     await pumpBusinessApp(
       tester,
-      overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
-        inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-      ],
+      overrides: [inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero))],
     );
 
     await loginBusinessApp(tester);
@@ -34,10 +31,9 @@ void main() {
     await openFirstInventoryItem(tester);
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryEdit.value), findsOneWidget);
     const shelfScreenId = WorkflowScreen.shelves;
-    const countingScreenId = WorkflowScreen.counting;
     final container = ProviderScope.containerOf(tester.element(find.byType(App)));
     expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isTrue);
-    expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isTrue);
+    expect(container.exists(inventoryCountingViewModelProvider), isTrue);
     expect(container.exists(inventoryFlowStoreProvider), isTrue);
 
     await tester.enterText(find.byType(TextFormField).first, '1');
@@ -51,7 +47,7 @@ void main() {
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value), findsOneWidget);
 
     await container.pump();
-    expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isFalse);
+    expect(container.exists(inventoryCountingViewModelProvider), isFalse);
     expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isTrue);
     expect(container.exists(inventoryFlowStoreProvider), isTrue);
     await tester.tap(find.byType(BackButton));
@@ -70,10 +66,7 @@ void main() {
   testWidgets('rapid flow exit and reentry starts a fresh flow during the exit transition', (tester) async {
     await pumpBusinessApp(
       tester,
-      overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
-        inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-      ],
+      overrides: [inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero))],
     );
     await loginBusinessApp(tester);
     await openFirstWorkflow(tester);
@@ -96,22 +89,18 @@ void main() {
     testWidgets('${teardown.name} bypasses a dirty screen dialog and disposes screen and flow scopes', (tester) async {
       await pumpBusinessApp(
         tester,
-        overrides: [
-          splashDelayProvider.overrideWithValue(Duration.zero),
-          inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
-        ],
+        overrides: [inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero))],
       );
       await loginBusinessApp(tester);
       await openFirstWorkflow(tester);
       await openFirstInventoryItem(tester);
       const shelfScreenId = WorkflowScreen.shelves;
-      const countingScreenId = WorkflowScreen.counting;
       await tester.enterText(find.byType(TextFormField).first, '1');
       await tester.pump();
 
       final container = ProviderScope.containerOf(tester.element(find.byType(App)));
       expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isTrue);
-      expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isTrue);
+      expect(container.exists(inventoryCountingViewModelProvider), isTrue);
       expect(container.exists(inventoryFlowStoreProvider), isTrue);
       final controller = container.read(bootstrapStoreProvider.notifier);
       switch (teardown) {
@@ -126,7 +115,7 @@ void main() {
       expect(find.bySemanticsIdentifier(FeedbackSemanticIds.dialog.value), findsNothing);
       await container.pump();
       expect(container.exists(workflowScreenControllerProvider(shelfScreenId)), isFalse);
-      expect(container.exists(workflowScreenControllerProvider(countingScreenId)), isFalse);
+      expect(container.exists(inventoryCountingViewModelProvider), isFalse);
       expect(container.exists(inventoryFlowStoreProvider), isFalse);
     });
   }

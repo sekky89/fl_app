@@ -297,7 +297,7 @@ $UiEffectIdCopyWith<$Res> get id {
 /// @nodoc
 mixin _$InventoryCountingViewModelState {
 
- InventoryCountingState get counting; ConfirmDiscardCountingEffect? get dialogEffect;
+ ConfirmDiscardCountingEffect? get dialogEffect; NavigationIntent? get navigationIntent;
 /// Create a copy of InventoryCountingViewModelState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +309,20 @@ $InventoryCountingViewModelStateCopyWith<InventoryCountingViewModelState> get co
 @override
 bool operator ==(Object other) {
   final _this = this as InventoryCountingViewModelState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryCountingViewModelState&&(identical(other.counting, _this.counting) || other.counting == _this.counting)&&(identical(other.dialogEffect, _this.dialogEffect) || other.dialogEffect == _this.dialogEffect));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InventoryCountingViewModelState&&(identical(other.dialogEffect, _this.dialogEffect) || other.dialogEffect == _this.dialogEffect)&&(identical(other.navigationIntent, _this.navigationIntent) || other.navigationIntent == _this.navigationIntent));
 }
 
 
 @override
 int get hashCode {
   final _this = this as InventoryCountingViewModelState;
-  return Object.hash(runtimeType,_this.counting,_this.dialogEffect);
+  return Object.hash(runtimeType,_this.dialogEffect,_this.navigationIntent);
 }
 
 @override
 String toString() {
   final _this = this as InventoryCountingViewModelState;
-  return 'InventoryCountingViewModelState(counting: ${_this.counting}, dialogEffect: ${_this.dialogEffect})';
+  return 'InventoryCountingViewModelState(dialogEffect: ${_this.dialogEffect}, navigationIntent: ${_this.navigationIntent})';
 }
 
 
@@ -333,11 +333,11 @@ abstract mixin class $InventoryCountingViewModelStateCopyWith<$Res>  {
   factory $InventoryCountingViewModelStateCopyWith(InventoryCountingViewModelState value, $Res Function(InventoryCountingViewModelState) _then) = _$InventoryCountingViewModelStateCopyWithImpl;
 @useResult
 $Res call({
- InventoryCountingState counting, ConfirmDiscardCountingEffect? dialogEffect
+ ConfirmDiscardCountingEffect? dialogEffect, NavigationIntent? navigationIntent
 });
 
 
-$InventoryCountingStateCopyWith<$Res> get counting;$ConfirmDiscardCountingEffectCopyWith<$Res>? get dialogEffect;
+$ConfirmDiscardCountingEffectCopyWith<$Res>? get dialogEffect;
 
 }
 /// @nodoc
@@ -350,23 +350,14 @@ class _$InventoryCountingViewModelStateCopyWithImpl<$Res>
 
 /// Create a copy of InventoryCountingViewModelState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? counting = null,Object? dialogEffect = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? dialogEffect = freezed,Object? navigationIntent = freezed,}) {
   return _then(InventoryCountingViewModelState(
-counting: null == counting ? _self.counting : counting // ignore: cast_nullable_to_non_nullable
-as InventoryCountingState,dialogEffect: freezed == dialogEffect ? _self.dialogEffect : dialogEffect // ignore: cast_nullable_to_non_nullable
-as ConfirmDiscardCountingEffect?,
+dialogEffect: freezed == dialogEffect ? _self.dialogEffect : dialogEffect // ignore: cast_nullable_to_non_nullable
+as ConfirmDiscardCountingEffect?,navigationIntent: freezed == navigationIntent ? _self.navigationIntent : navigationIntent // ignore: cast_nullable_to_non_nullable
+as NavigationIntent?,
   ));
 }
 /// Create a copy of InventoryCountingViewModelState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$InventoryCountingStateCopyWith<$Res> get counting {
-  
-  return $InventoryCountingStateCopyWith<$Res>(_self.counting, (value) {
-    return _then(_self.copyWith(counting: value));
-  });
-}/// Create a copy of InventoryCountingViewModelState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -460,10 +451,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InventoryCountingState counting,  ConfirmDiscardCountingEffect? dialogEffect)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ConfirmDiscardCountingEffect? dialogEffect,  NavigationIntent? navigationIntent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InventoryCountingViewModelState() when $default != null:
-return $default(_that.counting,_that.dialogEffect);case _:
+return $default(_that.dialogEffect,_that.navigationIntent);case _:
   return orElse();
 
 }
@@ -481,10 +472,10 @@ return $default(_that.counting,_that.dialogEffect);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InventoryCountingState counting,  ConfirmDiscardCountingEffect? dialogEffect)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ConfirmDiscardCountingEffect? dialogEffect,  NavigationIntent? navigationIntent)  $default,) {final _that = this;
 switch (_that) {
 case _InventoryCountingViewModelState():
-return $default(_that.counting,_that.dialogEffect);case _:
+return $default(_that.dialogEffect,_that.navigationIntent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -501,10 +492,10 @@ return $default(_that.counting,_that.dialogEffect);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InventoryCountingState counting,  ConfirmDiscardCountingEffect? dialogEffect)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ConfirmDiscardCountingEffect? dialogEffect,  NavigationIntent? navigationIntent)?  $default,) {final _that = this;
 switch (_that) {
 case _InventoryCountingViewModelState() when $default != null:
-return $default(_that.counting,_that.dialogEffect);case _:
+return $default(_that.dialogEffect,_that.navigationIntent);case _:
   return null;
 
 }
@@ -516,11 +507,11 @@ return $default(_that.counting,_that.dialogEffect);case _:
 
 
 class _InventoryCountingViewModelState implements InventoryCountingViewModelState {
-  const _InventoryCountingViewModelState({required this.counting, this.dialogEffect});
+  const _InventoryCountingViewModelState({this.dialogEffect, this.navigationIntent});
   
 
-@override final  InventoryCountingState counting;
 @override final  ConfirmDiscardCountingEffect? dialogEffect;
+@override final  NavigationIntent? navigationIntent;
 
 /// Create a copy of InventoryCountingViewModelState
 /// with the given fields replaced by the non-null parameter values.
@@ -532,18 +523,18 @@ _$InventoryCountingViewModelStateCopyWith<_InventoryCountingViewModelState> get 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryCountingViewModelState&&(identical(other.counting, counting) || other.counting == counting)&&(identical(other.dialogEffect, dialogEffect) || other.dialogEffect == dialogEffect));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InventoryCountingViewModelState&&(identical(other.dialogEffect, dialogEffect) || other.dialogEffect == dialogEffect)&&(identical(other.navigationIntent, navigationIntent) || other.navigationIntent == navigationIntent));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,counting,dialogEffect);
+    return Object.hash(runtimeType,dialogEffect,navigationIntent);
 }
 
 @override
 String toString() {
-    return 'InventoryCountingViewModelState(counting: $counting, dialogEffect: $dialogEffect)';
+    return 'InventoryCountingViewModelState(dialogEffect: $dialogEffect, navigationIntent: $navigationIntent)';
 }
 
 
@@ -554,11 +545,11 @@ abstract mixin class _$InventoryCountingViewModelStateCopyWith<$Res> implements 
   factory _$InventoryCountingViewModelStateCopyWith(_InventoryCountingViewModelState value, $Res Function(_InventoryCountingViewModelState) _then) = __$InventoryCountingViewModelStateCopyWithImpl;
 @override @useResult
 $Res call({
- InventoryCountingState counting, ConfirmDiscardCountingEffect? dialogEffect
+ ConfirmDiscardCountingEffect? dialogEffect, NavigationIntent? navigationIntent
 });
 
 
-@override $InventoryCountingStateCopyWith<$Res> get counting;@override $ConfirmDiscardCountingEffectCopyWith<$Res>? get dialogEffect;
+@override $ConfirmDiscardCountingEffectCopyWith<$Res>? get dialogEffect;
 
 }
 /// @nodoc
@@ -571,24 +562,15 @@ class __$InventoryCountingViewModelStateCopyWithImpl<$Res>
 
 /// Create a copy of InventoryCountingViewModelState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? counting = null,Object? dialogEffect = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? dialogEffect = freezed,Object? navigationIntent = freezed,}) {
   return _then(_InventoryCountingViewModelState(
-counting: null == counting ? _self.counting : counting // ignore: cast_nullable_to_non_nullable
-as InventoryCountingState,dialogEffect: freezed == dialogEffect ? _self.dialogEffect : dialogEffect // ignore: cast_nullable_to_non_nullable
-as ConfirmDiscardCountingEffect?,
+dialogEffect: freezed == dialogEffect ? _self.dialogEffect : dialogEffect // ignore: cast_nullable_to_non_nullable
+as ConfirmDiscardCountingEffect?,navigationIntent: freezed == navigationIntent ? _self.navigationIntent : navigationIntent // ignore: cast_nullable_to_non_nullable
+as NavigationIntent?,
   ));
 }
 
 /// Create a copy of InventoryCountingViewModelState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$InventoryCountingStateCopyWith<$Res> get counting {
-  
-  return $InventoryCountingStateCopyWith<$Res>(_self.counting, (value) {
-    return _then(_self.copyWith(counting: value));
-  });
-}/// Create a copy of InventoryCountingViewModelState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

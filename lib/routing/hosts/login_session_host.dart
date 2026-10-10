@@ -1,8 +1,8 @@
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
-import 'package:fl_app/app/session/login_session_navigation_view_model.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
-import 'package:fl_app/ui/menu/menu_screen.dart';
+import 'package:fl_app/ui/menu/screens/menu/menu_navigation_view_model.dart';
+import 'package:fl_app/ui/menu/screens/menu/menu_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,7 +14,7 @@ class LoginSessionHost extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final configuration = ref.watch(loginSessionConfigurationProvider);
-    final navigationProvider = loginSessionNavigationViewModelProvider;
+    final navigationProvider = menuNavigationViewModelProvider;
     final navigation = ref.watch(navigationProvider);
 
     return NavigationIntentExecutor(

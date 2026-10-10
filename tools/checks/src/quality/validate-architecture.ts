@@ -14,9 +14,8 @@ export const REQUIRED_FILES = new Set([
   "app/bootstrap.dart",
   "ui/core/automation/semantic_ids.dart",
 ]);
-export const REQUIRED_DIRECTORIES = new Set(["ui/core/ui", "ui/login", "ui/menu", "ui/splash"]);
+export const REQUIRED_DIRECTORIES = new Set(["ui/core/ui", "ui/login", "ui/menu", "ui/startup"]);
 export const REQUIRED_FIXED_ROUTE_TYPES = new Set([
-  "SplashRoute",
   "LoginRoute",
   "SessionLoadingRoute",
   "ConfigurationErrorRoute",

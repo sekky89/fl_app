@@ -52,7 +52,7 @@ final class InventoryCountingViewModelProvider
 }
 
 String _$inventoryCountingViewModelHash() =>
-    r'f0fdf07ae99267728b21fedeac8c575ec3c592d9';
+    r'b2d875e08c4fdfb713116203ef973051be632da9';
 
 /// Owns counting-screen actions and one-shot UI effects; the flow store owns count data.
 

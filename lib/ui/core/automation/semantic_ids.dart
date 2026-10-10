@@ -2,8 +2,8 @@ import 'package:design_system/design_system.dart' as ds;
 
 /// Identifiers that establish which screen is currently visible.
 abstract final class ScreenSemanticIds {
-  /// Startup screen root.
-  static const splash = ds.SemanticId('screen.splash');
+  /// Startup failure screen root.
+  static const startupFailure = ds.SemanticId('screen.startup-failure');
 
   /// Authentication screen root.
   static const login = ds.SemanticId('screen.login');
@@ -51,22 +51,16 @@ abstract final class LoginSemanticIds {
   static const configurationLogout = ds.SemanticId('session.configuration_error.logout');
 }
 
-/// Stable startup progress, failure, and recovery controls.
-abstract final class SplashSemanticIds {
-  /// Observable startup status.
-  static const status = ds.SemanticId('splash.status');
-
-  /// Startup loading indicator.
-  static const loading = ds.SemanticId('splash.loading');
-
+/// Stable startup failure and recovery controls.
+abstract final class StartupFailureSemanticIds {
   /// Startup failure feedback.
-  static const error = ds.SemanticId('splash.error');
+  static const error = ds.SemanticId('startup.failure');
 
   /// Startup retry action.
-  static const retry = ds.SemanticId('splash.retry');
+  static const retry = ds.SemanticId('startup.failure.retry');
 
   /// Startup authentication recovery action.
-  static const signOut = ds.SemanticId('splash.sign-out');
+  static const signOut = ds.SemanticId('startup.failure.sign-out');
 }
 
 /// Stable workflow menu controls and loading feedback.
@@ -207,23 +201,11 @@ abstract final class FeedbackSemanticIds {
   static const dialogCancel = ds.SemanticId('feedback.dialog.cancel');
 }
 
-/// Stable controls for application-wide blocking notifications.
-abstract final class OverlaySemanticIds {
-  /// Application-wide blocking notification root.
-  static const global = ds.SemanticId('overlay.global');
-
-  /// Primary global notification action.
-  static const primary = ds.SemanticId('overlay.global.primary');
-
-  /// Secondary global notification action.
-  static const secondary = ds.SemanticId('overlay.global.secondary');
-}
-
 /// Inventory of fixed application identifiers used to detect collisions.
 abstract final class SemanticIds {
   /// All fixed identifiers; dynamically indexed identifiers are supplied separately.
   static const all = <ds.SemanticId>[
-    ScreenSemanticIds.splash,
+    ScreenSemanticIds.startupFailure,
     ScreenSemanticIds.login,
     ScreenSemanticIds.menu,
     ScreenSemanticIds.inventoryList,
@@ -238,11 +220,9 @@ abstract final class SemanticIds {
     LoginSemanticIds.sessionLoading,
     LoginSemanticIds.error,
     LoginSemanticIds.configurationLogout,
-    SplashSemanticIds.status,
-    SplashSemanticIds.loading,
-    SplashSemanticIds.error,
-    SplashSemanticIds.retry,
-    SplashSemanticIds.signOut,
+    StartupFailureSemanticIds.error,
+    StartupFailureSemanticIds.retry,
+    StartupFailureSemanticIds.signOut,
     MenuSemanticIds.list,
     MenuSemanticIds.option,
     MenuSemanticIds.loading,
@@ -284,8 +264,5 @@ abstract final class SemanticIds {
     FeedbackSemanticIds.dialog,
     FeedbackSemanticIds.dialogConfirm,
     FeedbackSemanticIds.dialogCancel,
-    OverlaySemanticIds.global,
-    OverlaySemanticIds.primary,
-    OverlaySemanticIds.secondary,
   ];
 }

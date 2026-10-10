@@ -8,16 +8,6 @@ import 'package:go_router/go_router.dart';
 
 part 'fixed_routes.g.dart';
 
-/// Typed fixed route for the startup splash screen.
-@TypedGoRoute<SplashRoute>(path: '/splash', name: 'splash')
-final class SplashRoute extends GoRouteData with $SplashRoute {
-  /// Creates the fixed startup splash route.
-  const SplashRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) => const StartupSessionHost();
-}
-
 /// Typed fixed route for the unauthenticated login screen.
 @TypedGoRoute<LoginRoute>(path: '/login', name: 'login')
 final class LoginRoute extends GoRouteData with $LoginRoute {
@@ -35,7 +25,7 @@ final class SessionLoadingRoute extends GoRouteData with $SessionLoadingRoute {
   const SessionLoadingRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const SessionLoadingScreen();
+  Widget build(BuildContext context, GoRouterState state) => const StartupSessionHost();
 }
 
 /// Typed fixed route for the invalid session configuration screen.

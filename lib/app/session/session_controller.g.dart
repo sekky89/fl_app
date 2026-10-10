@@ -149,7 +149,7 @@ final class BootstrapStoreProvider
   }
 }
 
-String _$bootstrapStoreHash() => r'f861d6623b44afff396bb950fe3f418ea9918020';
+String _$bootstrapStoreHash() => r'e009d017c5719c2fceb89bdb96a176cfe491e639';
 
 /// App-lifetime owner of startup and authentication.
 

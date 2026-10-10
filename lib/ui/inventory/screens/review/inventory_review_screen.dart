@@ -9,8 +9,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_screen_flow_adapters.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
-import 'package:fl_app/ui/inventory/screens/review/inventory_review_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,8 +22,8 @@ class InventoryReviewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final provider = inventoryReviewViewModelProvider;
-    final state = ref.watch(provider);
+    final provider = inventoryReviewFlowPortProvider;
+    final state = ref.watch(provider).state;
     final operationExpired = state.submissionFailureKind == InventorySubmissionFailureKind.expiredOperation;
     const screenId = WorkflowScreen.review;
     ref.watch(workflowScreenControllerProvider(screenId));
@@ -33,13 +33,13 @@ class InventoryReviewScreen extends ConsumerWidget {
       canPop: state.phase != InventoryPhase.submitting && !operationExpired,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop && (state.phase == InventoryPhase.reviewing || state.phase == InventoryPhase.submitFailure)) {
-          ref.read(provider.notifier).returnToCounting();
+          ref.read(provider).returnToCounting();
         }
       },
       child: NavigationIntentExecutor(
         configuration: ref.watch(sessionViewProvider).configuration,
         intent: state.submissionNavigationIntent,
-        onConsumed: ref.read(provider.notifier).consumeSubmissionNavigation,
+        onConsumed: ref.read(provider).consumeSubmissionNavigation,
         logger: ref.watch(appLoggerProvider),
         child: NavigationIntentExecutor(
           configuration: ref.watch(sessionViewProvider).configuration,
@@ -57,7 +57,7 @@ class InventoryReviewScreen extends ConsumerWidget {
               onPressed: state.phase == InventoryPhase.submitting || operationExpired
                   ? null
                   : () {
-                      ref.read(provider.notifier).returnToCounting();
+                      ref.read(provider).returnToCounting();
                       ref.read(screenProvider.notifier).back();
                     },
               icon: const Icon(Icons.arrow_back),
@@ -73,12 +73,12 @@ class InventoryReviewScreen extends ConsumerWidget {
                         identifier: InventorySemanticIds.reviewSubmit.value,
                         label: l10n.inventorySubmit,
                         button: true,
-                        onTap: () => unawaited(ref.read(provider.notifier).submit()),
+                        onTap: () => unawaited(ref.read(provider).submit()),
                         excludeSemantics: true,
                         child: SizedBox(
                           width: double.infinity,
                           child: FilledButton(
-                            onPressed: () => unawaited(ref.read(provider.notifier).submit()),
+                            onPressed: () => unawaited(ref.read(provider).submit()),
                             child: Text(l10n.inventorySubmit),
                           ),
                         ),

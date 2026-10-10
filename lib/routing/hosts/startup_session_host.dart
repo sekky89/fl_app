@@ -1,13 +1,14 @@
 import 'dart:async';
 
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/ui/splash/splash_screen.dart';
+import 'package:fl_app/ui/login/login_screen.dart';
+import 'package:fl_app/ui/startup/startup_failure_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Route lifecycle host that starts bootstrap while Splash is mounted.
+/// Route lifecycle host that starts bootstrap while loading is mounted.
 class StartupSessionHost extends ConsumerStatefulWidget {
-  /// Creates a splash host that starts bootstrap on mounting.
+  /// Creates a loading host that starts bootstrap on mounting.
   const StartupSessionHost({super.key});
 
   @override
@@ -22,5 +23,11 @@ class _StartupSessionHostState extends ConsumerState<StartupSessionHost> {
   }
 
   @override
-  Widget build(BuildContext context) => const SplashScreen();
+  Widget build(BuildContext context) {
+    final session = ref.watch(sessionViewProvider);
+    return switch (session) {
+      SessionSplash(failure: final failure?) => StartupFailureScreen(failure: failure),
+      _ => const SessionLoadingScreen(),
+    };
+  }
 }

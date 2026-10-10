@@ -252,27 +252,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tabbedListSearchAdditionalDetails => '追加情報';
 
   @override
-  String get acknowledge => 'OK';
-
-  @override
-  String get globalAuthenticationExpiredTitle => 'セッションの有効期限が切れました';
-
-  @override
-  String get globalAuthenticationExpiredMessage => '続けるには再度ログインしてください。';
-
-  @override
-  String get globalMaintenanceTitle => 'メンテナンス中です';
-
-  @override
-  String get globalMaintenanceMessage => 'メンテナンスのため一時的にサービスを利用できません。';
-
-  @override
-  String get globalForceUpdateTitle => 'アップデートが必要です';
-
-  @override
-  String get globalForceUpdateMessage => '続けるには最新版をインストールしてください。';
-
-  @override
   String get globalServiceUnavailableTitle => 'サービスを利用できません';
 
   @override

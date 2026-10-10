@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'inventory_screen_flow_binding.dart';
+part of 'inventory_screen_flow_adapters.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,13 +8,13 @@ part of 'inventory_screen_flow_binding.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Selects the screen-facing implementation for this flow instance.
+/// Adapts the active flow to the shelf-selection screen contract.
 
 @ProviderFor(inventoryShelfSelectionFlowPort)
 final inventoryShelfSelectionFlowPortProvider =
     InventoryShelfSelectionFlowPortProvider._();
 
-/// Selects the screen-facing implementation for this flow instance.
+/// Adapts the active flow to the shelf-selection screen contract.
 
 final class InventoryShelfSelectionFlowPortProvider
     extends
@@ -24,7 +24,7 @@ final class InventoryShelfSelectionFlowPortProvider
           InventoryShelfSelectionFlowPort
         >
     with $Provider<InventoryShelfSelectionFlowPort> {
-  /// Selects the screen-facing implementation for this flow instance.
+  /// Adapts the active flow to the shelf-selection screen contract.
   InventoryShelfSelectionFlowPortProvider._()
     : super(
         from: null,
@@ -62,14 +62,14 @@ final class InventoryShelfSelectionFlowPortProvider
 }
 
 String _$inventoryShelfSelectionFlowPortHash() =>
-    r'20c9cebbf0e053622f9bb445f8de2842bcc1bdbf';
+    r'30a689afd98a127d1aaf47a6c946192c90f7b75b';
 
-/// Binds the counting ViewModel to the active flow implementation.
+/// Projects current count state and commands through the screen-facing contract.
 
 @ProviderFor(inventoryCountingFlowPort)
 final inventoryCountingFlowPortProvider = InventoryCountingFlowPortProvider._();
 
-/// Binds the counting ViewModel to the active flow implementation.
+/// Projects current count state and commands through the screen-facing contract.
 
 final class InventoryCountingFlowPortProvider
     extends
@@ -79,7 +79,7 @@ final class InventoryCountingFlowPortProvider
           InventoryCountingFlowPort
         >
     with $Provider<InventoryCountingFlowPort> {
-  /// Binds the counting ViewModel to the active flow implementation.
+  /// Projects current count state and commands through the screen-facing contract.
   InventoryCountingFlowPortProvider._()
     : super(
         from: null,
@@ -115,14 +115,14 @@ final class InventoryCountingFlowPortProvider
 }
 
 String _$inventoryCountingFlowPortHash() =>
-    r'3f3217305bdc61e86d13efa4f98ed6d5b4145958';
+    r'136e5c9731b2e6d4eee076e5e7c06f78c9501583';
 
-/// Binds the review ViewModel to the active flow implementation.
+/// Projects current review state and commands through the screen-facing contract.
 
 @ProviderFor(inventoryReviewFlowPort)
 final inventoryReviewFlowPortProvider = InventoryReviewFlowPortProvider._();
 
-/// Binds the review ViewModel to the active flow implementation.
+/// Projects current review state and commands through the screen-facing contract.
 
 final class InventoryReviewFlowPortProvider
     extends
@@ -132,7 +132,7 @@ final class InventoryReviewFlowPortProvider
           InventoryReviewFlowPort
         >
     with $Provider<InventoryReviewFlowPort> {
-  /// Binds the review ViewModel to the active flow implementation.
+  /// Projects current review state and commands through the screen-facing contract.
   InventoryReviewFlowPortProvider._()
     : super(
         from: null,
@@ -168,4 +168,4 @@ final class InventoryReviewFlowPortProvider
 }
 
 String _$inventoryReviewFlowPortHash() =>
-    r'65dd2f354e4868a02ebc1a3515e4d36820691b6c';
+    r'a72a05066e63bd2b2860a4484ef7b87d9fd9123a';

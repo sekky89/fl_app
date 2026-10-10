@@ -27,7 +27,6 @@ void main() {
         sessionRepositoryProvider.overrideWith(
           (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
         ),
-        splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
       ],
     );
@@ -87,7 +86,6 @@ void main() {
           sessionRepositoryProvider.overrideWith(
             (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
           ),
-          splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
           inventorySubmissionGatewayProvider.overrideWithValue(gateway),
           inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
@@ -141,7 +139,6 @@ void main() {
           sessionRepositoryProvider.overrideWith(
             (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
           ),
-          splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
           inventorySubmissionGatewayProvider.overrideWithValue(gateway),
           inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
@@ -204,7 +201,6 @@ void main() {
         sessionRepositoryProvider.overrideWith(
           (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
         ),
-        splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(
           FakeInventoryRepository(
             delay: Duration.zero,

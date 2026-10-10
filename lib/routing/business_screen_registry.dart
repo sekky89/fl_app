@@ -3,6 +3,7 @@ import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
 import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_screen.dart';
+import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_view_model.dart';
 import 'package:fl_app/ui/inventory/screens/review/inventory_review_screen.dart';
 import 'package:fl_app/ui/inventory/screens/shelf_selection/inventory_shelf_selection_screen.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +67,11 @@ class _ScreenScopeHost extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(workflowScreenControllerProvider(screen));
+    if (screen == WorkflowScreen.counting) {
+      ref.watch(inventoryCountingViewModelProvider);
+    } else {
+      ref.watch(workflowScreenControllerProvider(screen));
+    }
     return child;
   }
 }

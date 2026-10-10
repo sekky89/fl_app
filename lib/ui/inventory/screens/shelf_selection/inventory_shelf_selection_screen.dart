@@ -9,8 +9,8 @@ import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_screen_flow_adapters.dart';
 import 'package:fl_app/ui/inventory/model/inventory_screen_types.dart';
-import 'package:fl_app/ui/inventory/screens/shelf_selection/inventory_shelf_selection_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -35,7 +35,7 @@ class _InventoryShelfSelectionScreenState extends ConsumerState<InventoryShelfSe
     unawaited(
       Future<void>.microtask(() {
         if (mounted) {
-          unawaited(ref.read(inventoryShelfSelectionViewModelProvider.notifier).loadShelves());
+          unawaited(ref.read(inventoryShelfSelectionFlowPortProvider).loadShelves());
         }
       }),
     );
@@ -44,8 +44,8 @@ class _InventoryShelfSelectionScreenState extends ConsumerState<InventoryShelfSe
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final provider = inventoryShelfSelectionViewModelProvider;
-    final state = ref.watch(provider);
+    final provider = inventoryShelfSelectionFlowPortProvider;
+    final state = ref.watch(provider).state;
     const screenId = WorkflowScreen.shelves;
     ref.watch(workflowScreenControllerProvider(screenId));
 
@@ -57,7 +57,7 @@ class _InventoryShelfSelectionScreenState extends ConsumerState<InventoryShelfSe
             title: l10n.loadError,
             variant: ds.StateCardVariant.error,
             actionLabel: l10n.retry,
-            onAction: () => unawaited(ref.read(provider.notifier).loadShelves()),
+            onAction: () => unawaited(ref.read(provider).loadShelves()),
             semanticId: FeedbackSemanticIds.error,
             actionSemanticId: FeedbackSemanticIds.errorRetry,
           ),
@@ -152,9 +152,9 @@ class _InventoryShelfSelectionScreenState extends ConsumerState<InventoryShelfSe
   }
 
   Future<void> _selectShelf(String shelfId) async {
-    final provider = inventoryShelfSelectionViewModelProvider;
-    await ref.read(provider.notifier).selectShelf(shelfId);
-    if (!mounted || ref.read(provider).phase != InventoryPhase.counting) return;
+    final provider = inventoryShelfSelectionFlowPortProvider;
+    await ref.read(provider).selectShelf(shelfId);
+    if (!mounted || ref.read(provider).state.phase != InventoryPhase.counting) return;
     final configuration = ref.read(sessionViewProvider).configuration!;
     final workflow = configuration.workflows.singleWhere((value) => value.workflowId == widget.workflowId);
     const screenId = WorkflowScreen.shelves;

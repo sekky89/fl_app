@@ -207,15 +207,16 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
   - Service: API、ネイティブ SDK など外部システムとの接続
   - Storage: DB等の永続状態とtransactionの所有
 - 独立したUseCase層は置かない。Flow Storeがその業務のactionとRepository呼び出しを所有し、認証・sessionのactionは対応するApp／Login session Storeが所有する
-- 一つのScreen／意味のあるViewと、その表示状態・操作を担うprimary ViewModelを基本的に1対1で対応させる。再利用する局所componentまで一律にViewModelを作らず、複数の独立した状態責務がある大画面では責任境界を明示してsub-ViewModelへ分割する。
+- 画面固有のmutable stateや一度限りの効果があるScreenには、それらをまとめて所有するprimary ViewModelを一つ置く。Flow Storeの状態と操作をそのまま転送するだけのViewModelは作らない。再利用する局所componentにも一律にViewModelを作らない。
 - Repositoryは上位層へabstract interfaceを公開し、実装class、Storage、API client、SDK固有型を隠蔽する。Repository自体はruntime state、cache、購読中snapshotを持たず、各操作をService／Storageへ委譲して値またはstreamを返すstatelessな境界とする。View／ViewModel／StoreからService／Storageを直接更新しない。
 - infrastructure層のRepository実装は、生成API client／DTOやStorage rowをdomainのRepository契約modelへ変換するadapterとする。生成型をRepository interface、Store、ViewModelへ公開せず、domainからinfrastructure実装または生成packageへ依存させない。
 - メモリ上の業務状態とstale read dataは、要件を満たす最小寿命のScreen／Business flow／Login session ViewModelまたは明示的なStoreを唯一のsource of truthとする。永続状態のsource of truthはStorage／DBとし、Repositoryへ所有させない。
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
-- Screen ViewModel／Storeは画面固有の表示・入力操作を担当し、共有業務stateのactionはFlow Storeへ委譲する。同じView／ViewModelを複数のFlow Storeから再利用できるよう、ViewModelは具体的なFlow Store型ではなく、その画面に必要な最小限の型付きscreen-facing契約へ依存する。全画面共通の万能interfaceは作らない。Screen ViewModelからbusiness Repositoryを直接read／watchしない。Flow StoreはdomainのRepository契約を利用し、読み取りsnapshot、更新中状態、再試行を所有する。
+- 同じ寿命・業務責務のmutable stateは一つのStore／ViewModelへ集める。画面固有のNavigation IntentやDialog効果だけを別の画面状態ownerへ分散しない。Flow Storeの読み取り専用projectionは`ref.watch`で導出し、Screen ViewModelのmutable stateへコピーして同期しない。
+- Screen ViewModel／Storeは画面固有の表示・入力操作を担当し、共有業務stateのactionはFlow Storeへ委譲する。同じView／ViewModelを複数のFlow Storeから再利用できるよう、ViewModelは具体的なFlow Store型ではなく、その画面に必要な最小限の型付きscreen-facing契約へ依存する。画面固有のmutable stateがない場合、Viewはその読み取り専用projectionとactionを型付き契約から直接利用できる。契約を結線するproviderを不要な別providerで再公開しない。全画面共通の万能interfaceは作らない。Screen ViewModelからbusiness Repositoryを直接read／watchしない。Flow StoreはdomainのRepository契約を利用し、読み取りsnapshot、更新中状態、再試行を所有する。
 - App／Login session Storeはそれぞれの寿命で必要な認証・session actionを所有する。Storeから利用するRepository実装の選択と結線だけをcomposition providerが担当する。Storeを置くためだけに不要な中間層や委譲classを作らない。
 - Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
-- データ更新は、共有業務stateがある場合 `View → Screen ViewModel／Store → Flow Store → Repository → Service／Storage` を基本とする。認証・session actionは対応するApp／Login session StoreからRepositoryを利用する。結果は各所有者のstateへ反映し、Viewはそれを観測する。state owner同士は短い寿命から長い寿命への一方向依存とし、App／Login session StoreからFlow／Screen Storeへ依存させない。ViewからRepository／Service／Storageへの直接アクセス、ServiceからStore／ViewModel／UIへの直接通知を行わない。
+- データ更新は、画面固有stateがある場合 `View → Screen ViewModel／Store → Flow Store → Repository → Service／Storage`、ない場合は `View → 画面向けの型付き契約 → Flow Store → Repository → Service／Storage` を基本とする。認証・session actionは対応するApp／Login session StoreからRepositoryを利用する。結果は各所有者のstateへ反映し、Viewはそれを観測する。state owner同士は短い寿命から長い寿命への一方向依存とし、App／Login session StoreからFlow／Screen Storeへ依存させない。ViewからRepository／Service／Storageへの直接アクセス、ServiceからStore／ViewModel／UIへの直接通知を行わない。
 - Riverpod と `riverpod_generator` を利用する。production codeのprovider宣言はすべて`@riverpod`／`@Riverpod`から生成し、`Provider(...)`、`NotifierProvider(...)`等を手書きしない。
 - Riverpodの利用を、stateless objectを組み立てるDependency providerと、mutable stateを所有するViewModel／明示的なStore providerに区別する。Dependency providerはDIであって業務stateのsource of truthとみなさない。業務dataを返す`FutureProvider`／`StreamProvider`をRepositoryやViewModelの代替として増やさない。
 - ViewModel はgeneratorが生成する`_$ViewModel`を継承した`Notifier`／`AsyncNotifier`を基本とし、画面の状態を`freezed`で生成した不変なStateとして公開する。ViewModel／Controllerのproviderや公開Stateを手書きする例外は設けない。
@@ -317,9 +318,8 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - `ui/core` はdesign systemのprimitiveを組み合わせ、AppBar、SafeArea、キーボードdismiss、Screen loading、Semantics等の画面共通動作を担う `AppScreenFrame` を提供する。Screen loadingは本文を先にbuildしてマウントしたまま、その上に操作を遮るoverlayを表示し、データ到着後に同じ本文を更新する。Frameは`child`、任意のLoading表示と`onRefresh` callbackを受け取り、取得・送信失敗を解釈して本文を差し替えない。`onRefresh`指定時だけ本文の主となる縦ScrollViewでPull-to-refreshを有効にし、返されたFutureの完了まで局所indicatorを表示する。Screenは空表示も含めて縦ScrollViewを構成し、Frameは短い本文でも操作できる既定physicsを提供する。明示的なphysics指定はScreen側を優先する。再取得の業務処理・状態はViewModel／Store、失敗表示と再試行のcompositionはScreenが所有する。
 - feature固有のDialog／BottomSheet／Snackbarは、ViewModelが文言や `BuildContext` ではなく表示の意味を表す型付きの `UiEffect` を一度限りの副作用として公開し、Screen scopeのViewが`ref.listen`または既存のUiEffect listenerで受け取って文言を解決し表示する。選択結果はViewModelへ返す。ViewModelやRepositoryから`showDialog`等を直接呼び出さない。
 - Loadingはcomponent、screen、global blockingに分ける。すべてのHTTP通信をglobal loadingへ自動連動させず、ボタンや一覧の局所処理、画面全体の処理、起動／Session loading／強制更新等のアプリ全体処理をそれぞれ適切な階層で表示する。
-- `MaterialApp.router`付近にApp scopeの `AppOverlayHost` を配置し、認証期限切れ、メンテナンス、強制アップデート、サービス全体停止、致命的な初期化エラー、基盤の継続不能な異常など、アプリ横断で一貫した扱いが必要な通知を表示する。
+- アプリ横断通知は実際の通知発行元と操作要件が成立したときに導入する。現時点の起動失敗、認証期限切れ、業務エラーはそれぞれの所有画面とStoreで扱う。
 - 通信層とRepositoryは例外を共通のエラー型へ変換して上位層へ返し、UIを直接操作しない。画面の取得／送信失敗、validation、業務エラーは原則としてfeature側で扱い、認証期限切れやサービス全体停止等だけをglobal通知へ昇格する。
-- `AppOverlayHost` は通知の一意なeffect ID、重複排除、優先度、直列表示、background中の保留、logout時のユーザー固有通知破棄を管理し、複数のDialogやOverlayを同時表示しない。
 - 共通FrameとOverlayには安定したSemantics.identifierを付与し、表示、操作、重複抑止、優先度、route遷移中／background復帰時の挙動をwidget testおよびPatrolで検証する。
 
 ## Providerのスコープ設計
@@ -327,6 +327,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 ### 基本方針
 
 - アプリ起動時にroot `ProviderScope`を1つ構築し、App scopeとしてアプリ終了まで維持する。
+- 共有業務stateのownerは認証前のApp Store、認証後のsession取得・snapshotを扱うLogin session Store、各Business flowのFlow Storeを基本単位とする。同じ単位の業務状態を別Storeへ分割しない。platform localeやWidget／native resourceのlifecycle状態は業務stateと混同せず、それぞれの通知元と寿命に従う。
 - `ProviderContainer`を直接作るのは、unit test、Dart-only entrypoint、UIツリーから独立した処理など、状態コンテナを分離する明確な理由がある場合に限定する。
 - App、Login session、Business flow、Screenというscope名は業務上の論理的な寿命を表し、それぞれにmutable stateを保持するnested `ProviderScope`／`ProviderContainer`を必ず作ることを意味しない。
 - Login sessionとBusiness flowはそれぞれ同時に1つだけ存在する。短命stateは生成auto-dispose providerを基本とし、route subtreeのhostが必要な期間watchする。寿命を表すだけのUUIDやID keyed familyは作らない。同一screenも原則1つとし、共通のScreen ownerを分離する必要がある場合は安定した画面種別をkeyにする。
@@ -393,9 +394,9 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 ```text
 Native Launch Screen（flutter_native_splash）
 └── App scope
-    ├── Splash／Bootstrap
+    ├── Bootstrap／Session loading
+    ├── Startup failure recovery
     ├── Universal Login retry
-    ├── Session loading
     └── Login session scope
         └── Menu
             └── Business flow scope
@@ -403,25 +404,24 @@ Native Launch Screen（flutter_native_splash）
                 └── Child screen scope
 ```
 
-認証前と認証後は二つのstate ownerに分ける。App StoreはSplashでの環境設定、認証復元／Universal Login、必須SDK初期化と未認証状態を所有し、Login session Storeは認証成功後のsession設定取得、不変snapshot化、route契約の検証、current userとメニューを所有する。Routerは両者の状態から導出し、同じ意味のstatusを別の長寿命controllerへ複製しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗はSplashへ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。logout・認証期限切れ時はLogin session Storeと配下のFlow／Screen Storeを破棄し、App Storeは未認証状態へ戻す。進行中のsession取得結果で旧sessionを復活させない。
+認証前と認証後は二つのstate ownerに分ける。App Storeは起動時の環境設定、認証復元／Universal Login、必須SDK初期化と未認証状態を所有し、Login session Storeは認証成功後のsession設定取得、不変snapshot化、route契約の検証、current userとメニューを所有する。Routerは両者の状態から導出し、同じ意味のstatusを別の長寿命controllerへ複製しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗は起動失敗画面へ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。logout・認証期限切れ時はLogin session Storeと配下のFlow／Screen Storeを破棄し、App Storeは未認証状態へ戻す。進行中のsession取得結果で旧sessionを復活させない。
 
 - `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
 - `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
-- Native Launch Screenの直後にFlutterのSplash／Bootstrap画面を表示し、環境設定、認証セッション復元、最低限必要なSDKの初期化を非同期で行う。
-- OSによるプロセス終了後は、業務Navigator stack、Navigation Intent／UiEffect、App scopeのFilter条件、Screen scope、Business flowのTree scope、入力途中状態を復元しない。Flutterのstate restorationを業務画面の復元には使用せず、再起動時はSplashからbootstrapをやり直す。
+- Native Launch Screen終了後は既存のSession loading画面でbootstrap、認証セッション復元、最低限必要なSDKの初期化を非同期で行う。専用のFlutter Splash画面と表示時間のための待機は設けない。
+- OSによるプロセス終了後は、業務Navigator stack、Navigation Intent／UiEffect、App scopeのFilter条件、Screen scope、Business flowのTree scope、入力途中状態を復元しない。Flutterのstate restorationを業務画面の復元には使用せず、再起動時はSession loadingからbootstrapをやり直す。
 - Auth0 Credentials Managerに有効な認証セッションが残っている場合も、Session loadingでユーザー情報、メニュー定義、route graphを再取得し、以前の業務画面ではなく最初のMenuを表示する。
-- Native Launch ScreenとFlutter Splashの背景色、ロゴ位置を合わせ、切り替え時の白画面や視覚的なjumpを抑える。
 - `dev`、`stg`、`prod`ごとに `flutter_native_splash-<flavor>.yaml` を用意し、`dart run flutter_native_splash:create --all-flavors`で生成する。ロゴ、背景色、Android 12以降の設定を各flavorで明示する。
-- SplashでAuth0 Credentials Managerの有効な認証セッションを復元できればSession loadingへ進む。復元できなければAuth0 Universal Loginを直ちに開き、成功後にSession loadingへ進む。
+- 起動時にAuth0 Credentials Managerの有効な認証セッションを復元できれば、Session loadingでsession設定を取得する。復元できなければAuth0 Universal Loginを直ちに開き、成功後にSession loadingへ進む。
 - Universal Loginを利用者がキャンセルした場合または認証に失敗した場合は、固定のLogin画面を再試行導線として表示する。アプリ内にID／password入力フォームは持たない。
 - Universal Login成功後はSession loadingでユーザー情報、権限、メニュー定義などを取得し、Login session scopeを構築してからMenuを表示する。
-- Splash、Login、Session loadingから次画面への遷移はreplace／redirectとして扱い、システムbackで過去の起動画面へ戻らないようにする。
+- Login、Session loadingから次画面への遷移はreplace／redirectとして扱い、システムbackで過去の起動画面へ戻らないようにする。
 - 認証期限切れまたはlogout時はBusiness flowとLogin session scopeを破棄し、Loginへredirectする。
 - 認証期限切れ時は動的route graphを固定ルートだけの状態へ戻し、業務Navigator stack、未処理のNavigation Intent、Screen scope、Business flow scope、Login session scopeを破棄してLoginへ遷移する。App scopeは維持する。
 - 再ログイン後はSession loadingでメニューとroute graphを再取得し、期限切れ前の業務画面やroute parameterへ自動復帰しない。
 - Menuから業務画面へ入るroute subtreeは `ShellRoute`を基本とし、親にBusiness flow scopeを配置する。小画面へのpush中も親Shellを保持する。
 - BottomNavigationBarなど複数branchのNavigator stackを保持する要件がある場合のみ `StatefulShellRoute`を使用する。
-- 初期化失敗時は無限Splashにせず、再試行可能なエラー状態、オフライン継続可否、致命的エラーの終了導線を定義する。
+- 初期化失敗時はSession loadingから再試行可能な起動失敗画面へ切り替え、必要な認証解除と致命的エラーの表示を用意する。
 
 ### 動的な業務ルーティング
 

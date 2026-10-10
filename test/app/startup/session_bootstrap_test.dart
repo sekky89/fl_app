@@ -17,7 +17,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) {
           expect(configuration, same(_configuration));
@@ -42,7 +41,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async {
           calls.add('config');
           return _configuration;
@@ -71,7 +69,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
       ],
@@ -97,7 +94,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
         sessionRepositoryProvider.overrideWith(
           (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
@@ -119,7 +115,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
         sessionRepositoryProvider.overrideWith(
           (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
@@ -137,7 +132,6 @@ void main() {
   test('Universal Login cancellation leaves the Login retry route available', () async {
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupAuthenticationServiceProvider.overrideWith(
           (ref, configuration) => _FakeAuthenticationService(
             restoreResult: const AuthenticationSignedOut(),
@@ -159,10 +153,7 @@ void main() {
       signInError: const AuthenticationException(AuthenticationFailureKind.cancelled),
     );
     final container = ProviderContainer(
-      overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
-      ],
+      overrides: [startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication)],
     );
     addTearDown(container.dispose);
     final controller = container.read(bootstrapStoreProvider.notifier);
@@ -196,7 +187,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
       ],

@@ -20,6 +20,7 @@ flowchart TB
     Composition["app/composition<br/>stateless依存の結線"]
 
     View -->|"画面操作"| Screen
+    View -->|"画面固有stateがない場合"| Contract
     Screen -->|"共有業務操作・state"| Contract
     Flow -.->|"画面ごとに提供"| Contract
     Flow -->|"必要なsession context"| Session
@@ -35,7 +36,7 @@ flowchart TB
     Composition -.->|"生成・注入"| Service
 ```
 
-state owner同士の依存は、短い寿命から長い寿命へ向ける。画面固有の状態はScreen ViewModel／Store、複数画面にまたがる業務状態とactionはFlow Store、認証後に共有する状態とactionはLogin session Store、認証前も必要な状態とactionはApp Storeが所有する。Screen ViewModelは共有業務dataをRepositoryから直接取得せず、画面に必要な最小限の型付き契約を利用する。Flow scopeがその契約を満たすため、同じView／ViewModelを異なるFlow Storeで利用できる。全画面共通の万能interfaceは設けない。認証・sessionのactionは対応するApp／Login session Storeが直接Repository契約を利用する。独立したapplication UseCase層は設けない。
+state owner同士の依存は、短い寿命から長い寿命へ向ける。画面固有の状態はScreen ViewModel／Store、複数画面にまたがる業務状態とactionはFlow Store、認証後に共有する状態とactionはLogin session Store、認証前も必要な状態とactionはApp Storeが所有する。同じ寿命・業務責務のmutable stateを複数のownerへ分散しない。Screen ViewModelは共有業務dataをRepositoryから直接取得せず、画面に必要な最小限の型付き契約を利用する。画面固有stateがない場合はViewがその契約を直接利用する。Flow scopeがその契約を満たすため、同じView／ViewModelを異なるFlow Storeで利用できる。全画面共通の万能interfaceは設けない。認証・sessionのactionは対応するApp／Login session Storeが直接Repository契約を利用する。独立したapplication UseCase層は設けない。
 
 Repository実装はService／Storageを隠蔽し、domainのRepository契約へ型を変換する。Riverpodの結線は業務dataの流れではない。Repository／Serviceを生成するDependency providerは`app/composition/<responsibility>`へ置き、mutableなstate owner providerは各寿命の所有者へ近接させる。
 
@@ -49,7 +50,7 @@ Repository実装はService／Storageを隠蔽し、domainのRepository契約へ�
 | 認証前も共有 | `app/<responsibility>`のApp Store | bootstrap・認証と未認証状態を所有し、`keepAlive: true`の理由を明示する | root `ProviderScope`の破棄。logout時は維持して未認証状態へ戻す |
 | 再起動後も必要 | `infrastructure/<responsibility>`のStorage | Storage／DBを正本とする | Storage契約による |
 
-メモリ上のstale read dataは、要件を満たす最小寿命のStore／ViewModelだけがsource of truthとして持つ。Repositoryにはcacheしない。表示用のfilter、sort、集計は正本から導出し、独立したmutable copyにしない。未保存入力、楽観更新差分、処理開始時snapshotは、意味または寿命が異なる場合だけ別stateとして保持できる。
+メモリ上のstale read dataは、要件を満たす最小寿命のStore／ViewModelだけがsource of truthとして持つ。Repositoryにはcacheしない。画面向けprojection、filter、sort、集計は正本から導出し、独立したmutable copyにしない。未保存入力、楽観更新差分、処理開始時snapshotは、意味または寿命が異なる場合だけ別stateとして保持できる。
 
 logout／認証期限切れではLogin session Storeと配下のFlow／Screen Storeを破棄し、進行中のsession取得結果を無効化する。App Storeは認証前のownerとして生存し、未認証状態へ戻る。
 

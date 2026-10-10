@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'login_session_navigation_view_model.dart';
+part of 'menu_navigation_view_model.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,34 +8,32 @@ part of 'login_session_navigation_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns pending menu navigation effects for one mounted login session.
+/// Owns pending navigation effects while the menu screen is mounted.
 
-@ProviderFor(LoginSessionNavigationViewModel)
-final loginSessionNavigationViewModelProvider =
-    LoginSessionNavigationViewModelProvider._();
+@ProviderFor(MenuNavigationViewModel)
+final menuNavigationViewModelProvider = MenuNavigationViewModelProvider._();
 
-/// Owns pending menu navigation effects for one mounted login session.
-final class LoginSessionNavigationViewModelProvider
-    extends
-        $NotifierProvider<LoginSessionNavigationViewModel, NavigationIntent?> {
-  /// Owns pending menu navigation effects for one mounted login session.
-  LoginSessionNavigationViewModelProvider._()
+/// Owns pending navigation effects while the menu screen is mounted.
+final class MenuNavigationViewModelProvider
+    extends $NotifierProvider<MenuNavigationViewModel, NavigationIntent?> {
+  /// Owns pending navigation effects while the menu screen is mounted.
+  MenuNavigationViewModelProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'loginSessionNavigationViewModelProvider',
+        name: r'menuNavigationViewModelProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$loginSessionNavigationViewModelHash();
+  String debugGetCreateSourceHash() => _$menuNavigationViewModelHash();
 
   @$internal
   @override
-  LoginSessionNavigationViewModel create() => LoginSessionNavigationViewModel();
+  MenuNavigationViewModel create() => MenuNavigationViewModel();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(NavigationIntent? value) {
@@ -46,13 +44,12 @@ final class LoginSessionNavigationViewModelProvider
   }
 }
 
-String _$loginSessionNavigationViewModelHash() =>
-    r'd7200fbe01bca7e73a4a73fbae05ee73c75397cf';
+String _$menuNavigationViewModelHash() =>
+    r'8149684e596e1f7b1b774bb537d97e61c69f6d1c';
 
-/// Owns pending menu navigation effects for one mounted login session.
+/// Owns pending navigation effects while the menu screen is mounted.
 
-abstract class _$LoginSessionNavigationViewModel
-    extends $Notifier<NavigationIntent?> {
+abstract class _$MenuNavigationViewModel extends $Notifier<NavigationIntent?> {
   NavigationIntent? build();
   @$mustCallSuper
   @override

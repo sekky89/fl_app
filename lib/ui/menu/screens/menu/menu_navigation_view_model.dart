@@ -2,16 +2,16 @@ import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'login_session_navigation_view_model.g.dart';
+part 'menu_navigation_view_model.g.dart';
 
-/// Owns pending menu navigation effects for one mounted login session.
+/// Owns pending navigation effects while the menu screen is mounted.
 @riverpod
-final class LoginSessionNavigationViewModel extends _$LoginSessionNavigationViewModel {
+final class MenuNavigationViewModel extends _$MenuNavigationViewModel {
   UiEffectIdSequence? _effectIds;
 
   @override
   NavigationIntent? build() {
-    _effectIds ??= UiEffectIdSequence('login-session');
+    _effectIds ??= UiEffectIdSequence('menu');
     return null;
   }
 

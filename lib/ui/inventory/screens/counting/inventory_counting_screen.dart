@@ -8,11 +8,11 @@ import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_screen_flow_adapters.dart';
 import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_view_model.dart';
 import 'package:fl_app/ui/inventory/screens/counting/widgets/inventory_scan_sheet.dart';
 import 'package:flutter/material.dart';
@@ -39,8 +39,6 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   final _focusNodes = <String, FocusNode>{};
   final _scrollController = ScrollController();
 
-  WorkflowScreen get _screenId => WorkflowScreen.counting;
-
   @override
   void dispose() {
     _scrollController.dispose();
@@ -50,35 +48,32 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final screenId = _screenId;
-    final inventoryProvider = inventoryCountingViewModelProvider;
+    final inventoryProvider = inventoryCountingFlowPortProvider;
+    final screenProvider = inventoryCountingViewModelProvider;
     final summary = ref.watch(
       inventoryProvider.select(
-        (state) => (
-          phase: state.counting.phase,
-          lineCount: state.counting.lines.length,
-          isDirty: state.counting.isDirty,
-          quantityError: state.counting.quantityFields
+        (port) => (
+          phase: port.state.phase,
+          lineCount: port.state.lines.length,
+          isDirty: port.state.isDirty,
+          quantityError: port.state.quantityFields
               .map((field) => field.errorCode)
               .whereType<InventoryQuantityErrorCode>()
               .firstOrNull,
-          hasServerQuantityError: state.counting.submissionFieldErrors.any((error) => error.fieldId == 'quantity'),
+          hasServerQuantityError: port.state.submissionFieldErrors.any((error) => error.fieldId == 'quantity'),
         ),
       ),
     );
-    ref.listen(inventoryProvider.select((state) => state.counting.submissionFieldErrors), (previous, next) {
-      if (next.isNotEmpty) _focusFirstInvalidField(ref.read(inventoryProvider).counting);
+    ref.listen(inventoryProvider.select((port) => port.state.submissionFieldErrors), (previous, next) {
+      if (next.isNotEmpty) _focusFirstInvalidField(ref.read(inventoryProvider).state);
     });
-    ref.watch(workflowScreenControllerProvider(screenId));
-
-    final screenProvider = workflowScreenControllerProvider(screenId);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: ref.watch(screenProvider.select((value) => value.navigationIntent)),
       onConsumed: ref.read(screenProvider.notifier).consumeNavigation,
       logger: ref.watch(appLoggerProvider),
       child: UiEffectListener<ConfirmDiscardCountingEffect>(
-        effect: ref.watch(inventoryProvider.select((state) => state.dialogEffect)),
+        effect: ref.watch(screenProvider.select((state) => state.dialogEffect)),
         onEffect: (dialogContext, effect) async {
           final dialogL10n = AppLocalizations.of(dialogContext);
           final discard = await ds.showConfirmDialog(
@@ -93,14 +88,14 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
             isDestructive: true,
           );
           if (!dialogContext.mounted) return;
-          ref.read(inventoryProvider.notifier).resolveDiscardConfirmation(effect.id, discard: discard);
+          ref.read(inventoryCountingViewModelProvider.notifier).resolveDiscardConfirmation(effect.id, discard: discard);
         },
-        onConsumed: ref.read(inventoryProvider.notifier).consumeDialog,
+        onConsumed: ref.read(inventoryCountingViewModelProvider.notifier).consumeDialog,
         child: PopScope(
           canPop: !summary.isDirty,
           onPopInvokedWithResult: (didPop, _) {
             if (didPop) return;
-            ref.read(inventoryProvider.notifier).requestDiscardConfirmation();
+            ref.read(inventoryCountingViewModelProvider.notifier).requestDiscardConfirmation();
           },
           child: AppScreenFrame(
             semanticId: ScreenSemanticIds.inventoryEdit,
@@ -169,7 +164,8 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
                               title: l10n.loadError,
                               actionLabel: l10n.retry,
                               actionSemanticId: FeedbackSemanticIds.errorRetry,
-                              onAction: () => unawaited(ref.read(inventoryProvider.notifier).retryProducts()),
+                              onAction: () =>
+                                  unawaited(ref.read(inventoryCountingViewModelProvider.notifier).retryProducts()),
                             ),
                           ],
                           if (summary.quantityError != null || summary.hasServerQuantityError) ...[
@@ -189,18 +185,18 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
                       itemCount: summary.lineCount,
                       separatorBuilder: (_, _) => const SizedBox(height: ds.AppSpacing.small),
                       itemBuilder: (context, index) {
-                        final productId = ref.read(inventoryProvider).counting.lines[index].product.id;
+                        final productId = ref.read(inventoryProvider).state.lines[index].product.id;
                         return Consumer(
                           key: ValueKey(productId),
                           builder: (context, rowRef, _) {
                             final row = rowRef.watch(
                               inventoryProvider.select(
-                                (state) => (
-                                  line: state.counting.linesByProductId[productId],
-                                  field: state.counting.quantityFieldFor(productId),
+                                (port) => (
+                                  line: port.state.linesByProductId[productId],
+                                  field: port.state.quantityFieldFor(productId),
                                   showAllValidationErrors:
-                                      state.counting.validationIssues.isNotEmpty ||
-                                      state.counting.submissionFieldErrors.isNotEmpty,
+                                      port.state.validationIssues.isNotEmpty ||
+                                      port.state.submissionFieldErrors.isNotEmpty,
                                 ),
                               ),
                             );
@@ -211,8 +207,9 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
                               showAllValidationErrors: row.showAllValidationErrors,
                               onFieldMounted: _registerField,
                               onFieldUnmounted: _unregisterField,
-                              onChanged: (value) =>
-                                  rowRef.read(inventoryProvider.notifier).setQuantityInput(productId, value),
+                              onChanged: (value) => rowRef
+                                  .read(inventoryCountingViewModelProvider.notifier)
+                                  .setQuantityInput(productId, value),
                             );
                           },
                         );
@@ -239,8 +236,8 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   }
 
   Future<void> _openScanner(BuildContext context, WidgetRef ref) async {
-    final inventoryProvider = inventoryCountingViewModelProvider;
-    final state = ref.read(inventoryProvider).counting;
+    final inventoryProvider = inventoryCountingFlowPortProvider;
+    final state = ref.read(inventoryProvider).state;
     final line = state.lines.firstWhere(
       (candidate) => candidate.countedQuantity == null,
       orElse: () => state.lines.first,
@@ -254,19 +251,18 @@ class _InventoryCountingScreenState extends ConsumerState<InventoryCountingScree
   }
 
   void _review(BuildContext context, WidgetRef ref) {
-    final inventoryProvider = inventoryCountingViewModelProvider;
+    final inventoryProvider = inventoryCountingFlowPortProvider;
     _formKey.currentState?.validate();
-    if (ref.read(inventoryProvider.notifier).beginReview() != InventoryActionResult.accepted) {
-      _focusFirstInvalidField(ref.read(inventoryProvider).counting);
+    if (ref.read(inventoryCountingViewModelProvider.notifier).beginReview() != InventoryActionResult.accepted) {
+      _focusFirstInvalidField(ref.read(inventoryProvider).state);
       return;
     }
     final configuration = ref.read(sessionViewProvider).configuration!;
     final routeId = configuration.routes
         .singleWhere((route) => route.screenId == BusinessScreenIds.inventoryReview)
         .routeId;
-    const screenId = WorkflowScreen.counting;
     ref
-        .read(workflowScreenControllerProvider(screenId).notifier)
+        .read(inventoryCountingViewModelProvider.notifier)
         .openRoute(
           routeId: routeId,
           pathParameters: [RouteParameter(name: 'workflowId', value: widget.workflowId)],

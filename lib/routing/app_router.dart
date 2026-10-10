@@ -20,15 +20,17 @@ GoRouter router(Ref ref) {
   late final GoRouter router;
   router = GoRouter.routingConfig(
     routingConfig: routingConfig,
-    initialLocation: const SplashRoute().location,
+    initialLocation: const SessionLoadingRoute().location,
     observers: navigatorObservers,
     errorBuilder: (context, state) => Scaffold(body: Center(child: Text(state.error.toString()))),
   );
   ref.listen(sessionViewProvider, (previous, next) {
-    final sessionChanged = previous?.status != next.status;
-    routingConfig.value = _routingConfigFor(next);
-    if (sessionChanged) {
-      final destination = _fixedLocationFor(next);
+    final destination = _fixedLocationFor(next);
+    final previousDestination = previous == null ? null : _fixedLocationFor(previous);
+    if (previous?.status != next.status || previous?.configuration != next.configuration) {
+      routingConfig.value = _routingConfigFor(next);
+    }
+    if (previousDestination != destination) {
       // ValueNotifier updates synchronously, while GoRouter applies a new
       // RoutingConfig through its own notification cycle. Defer navigation so
       // the previous graph's redirect cannot send the new destination back to
@@ -69,7 +71,6 @@ RoutingConfig _routingConfigFor(SessionState session) {
 }
 
 final Set<String> _startupFixedLocations = {
-  const SplashRoute().location,
   const LoginRoute().location,
   const SessionLoadingRoute().location,
   const ConfigurationErrorRoute().location,
@@ -77,7 +78,7 @@ final Set<String> _startupFixedLocations = {
 };
 
 String _fixedLocationFor(SessionState session) => switch (session.status) {
-  SessionStatus.splash => const SplashRoute().location,
+  SessionStatus.splash => const SessionLoadingRoute().location,
   SessionStatus.unauthenticated => const LoginRoute().location,
   SessionStatus.loading => const SessionLoadingRoute().location,
   SessionStatus.ready => const MenuRoute().location,

@@ -1,7 +1,7 @@
-import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
+import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:fl_app/ui/inventory/flow/contracts/inventory_screen_flow_contracts.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_screen_flow_binding.dart';
+import 'package:fl_app/ui/inventory/flow/inventory_screen_flow_adapters.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -15,13 +15,13 @@ abstract class ConfirmDiscardCountingEffect with _$ConfirmDiscardCountingEffect 
   const factory ConfirmDiscardCountingEffect(UiEffectId id) = _ConfirmDiscardCountingEffect;
 }
 
-/// Counting projection and pending screen-owned confirmation dialog.
+/// Counting-screen navigation and confirmation dialog output.
 @freezed
 abstract class InventoryCountingViewModelState with _$InventoryCountingViewModelState {
-  /// Combines flow count data with a screen-owned discard dialog request.
+  /// Creates screen-owned effects without copying flow-owned count data.
   const factory InventoryCountingViewModelState({
-    required InventoryCountingState counting,
     ConfirmDiscardCountingEffect? dialogEffect,
+    NavigationIntent? navigationIntent,
   }) = _InventoryCountingViewModelState;
 }
 
@@ -33,11 +33,7 @@ final class InventoryCountingViewModel extends _$InventoryCountingViewModel {
   @override
   InventoryCountingViewModelState build() {
     _effectIds ??= UiEffectIdSequence('counting:dialog');
-    final flowPort = inventoryCountingFlowPortProvider;
-    ref.listen(flowPort, (_, next) {
-      state = state.copyWith(counting: next.state);
-    });
-    return InventoryCountingViewModelState(counting: ref.read(flowPort).state);
+    return const InventoryCountingViewModelState();
   }
 
   /// Retries product loading for the selected shelf after a read failure.
@@ -62,11 +58,30 @@ final class InventoryCountingViewModel extends _$InventoryCountingViewModel {
     state = state.copyWith(dialogEffect: null);
     if (!discard) return;
     ref.read(inventoryCountingFlowPortProvider).discardPendingChanges();
-    ref.read(workflowScreenControllerProvider(WorkflowScreen.counting).notifier).back();
+    back();
   }
 
   /// Clears only the matching pending confirmation effect.
   void consumeDialog(UiEffectId id) {
     if (state.dialogEffect?.id == id) state = state.copyWith(dialogEffect: null);
+  }
+
+  /// Emits a typed navigation request for the counting screen.
+  void openRoute({required String routeId, List<RouteParameter> pathParameters = const []}) {
+    state = state.copyWith(
+      navigationIntent: OpenRouteNavigationIntent(
+        id: _effectIds!.next(),
+        routeId: routeId,
+        pathParameters: pathParameters,
+      ),
+    );
+  }
+
+  /// Returns to the previous screen after a confirmed discard.
+  void back() => state = state.copyWith(navigationIntent: BackNavigationIntent(id: _effectIds!.next()));
+
+  /// Clears only the matching navigation request.
+  void consumeNavigation(UiEffectId id) {
+    if (state.navigationIntent?.id == id) state = state.copyWith(navigationIntent: null);
   }
 }

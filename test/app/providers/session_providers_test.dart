@@ -80,12 +80,8 @@ void main() {
     expect(() => snapshot.workflows.single.actions.clear(), throwsUnsupportedError);
   });
 
-  test('single login session invokes app cleanup and is disposed on logout', () async {
-    final terminatedUsers = <String>[];
-    final container = _container(
-      const FakeSessionRepository(delay: Duration.zero),
-      termination: (userId) async => terminatedUsers.add(userId),
-    );
+  test('single login session is disposed on logout', () async {
+    final container = _container(const FakeSessionRepository(delay: Duration.zero));
     addTearDown(container.dispose);
 
     final controller = container.read(bootstrapStoreProvider.notifier);
@@ -96,7 +92,6 @@ void main() {
     await controller.logout();
     await container.pump();
 
-    expect(terminatedUsers, ['fixture-user']);
     expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
     expect(() => container.read(loginSessionConfigurationProvider), throwsA(anything));
   });
@@ -118,13 +113,12 @@ void main() {
     expect(container.read(sessionViewProvider).configuration?.configurationVersion, 'new-session');
   });
 
-  test('login waits for delayed signout and starts a fresh session after cleanup', () async {
+  test('login waits for delayed signout and starts a fresh session', () async {
     final authentication = _DelayedSignOutAuthenticationService();
     final repository = _SequentialSessionRepository();
     repository.first.complete(fixtureSessionConfiguration);
     final container = ProviderContainer(
       overrides: [
-        splashDelayProvider.overrideWithValue(Duration.zero),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
         sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
       ],
@@ -161,12 +155,10 @@ void main() {
   });
 }
 
-ProviderContainer _container(SessionRepository repository, {SessionTermination? termination}) => ProviderContainer(
+ProviderContainer _container(SessionRepository repository) => ProviderContainer(
   overrides: [
-    splashDelayProvider.overrideWithValue(Duration.zero),
     startupAuthenticationServiceProvider.overrideWith((ref, configuration) => const _RestoredAuthenticationService()),
     sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
-    if (termination != null) sessionTerminationProvider.overrideWithValue(termination),
   ],
 );
 

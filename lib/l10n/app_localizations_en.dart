@@ -263,27 +263,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabbedListSearchAdditionalDetails => 'Additional details';
 
   @override
-  String get acknowledge => 'OK';
-
-  @override
-  String get globalAuthenticationExpiredTitle => 'Session expired';
-
-  @override
-  String get globalAuthenticationExpiredMessage => 'Sign in again to continue.';
-
-  @override
-  String get globalMaintenanceTitle => 'Maintenance in progress';
-
-  @override
-  String get globalMaintenanceMessage => 'The service is temporarily unavailable due to maintenance.';
-
-  @override
-  String get globalForceUpdateTitle => 'Update required';
-
-  @override
-  String get globalForceUpdateMessage => 'Install the latest version to continue.';
-
-  @override
   String get globalServiceUnavailableTitle => 'Service unavailable';
 
   @override

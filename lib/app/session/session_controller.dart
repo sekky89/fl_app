@@ -200,7 +200,6 @@ SessionConfiguration loginSessionConfiguration(Ref ref) {
 @Riverpod(keepAlive: true)
 final class BootstrapStore extends _$BootstrapStore {
   int _generation = 0;
-  bool _bootstrapAttempted = false;
   Future<void>? _bootstrapRun;
   Future<void>? _terminationRun;
 
@@ -242,12 +241,6 @@ final class BootstrapStore extends _$BootstrapStore {
   Future<void> _runBootstrap() async {
     if (state is! BootstrapSplash) return;
     final generation = ++_generation;
-    if (!_bootstrapAttempted) {
-      _bootstrapAttempted = true;
-      await Future<void>.delayed(ref.read(splashDelayProvider));
-      if (generation != _generation) return;
-    }
-
     AppConfig? configuration;
     var activeStep = StartupStep.environmentConfiguration;
 
@@ -354,13 +347,9 @@ final class BootstrapStore extends _$BootstrapStore {
     _generation++;
     final ending = state;
     if (ending case BootstrapAuthenticated(:final appConfig)) {
-      final current = ref.read(loginSessionStoreProvider);
       state = BootstrapState.unauthenticated(appConfig: appConfig);
       try {
         if (signOut) await _authenticationService(appConfig).signOut();
-        if (current case LoginSessionReady(:final configuration)) {
-          await ref.read(sessionTerminationProvider)(configuration.currentUser.userId);
-        }
       } finally {
         ref.invalidate(loginSessionStoreProvider);
       }

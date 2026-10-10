@@ -554,48 +554,6 @@ abstract class AppLocalizations {
   /// **'追加情報'**
   String get tabbedListSearchAdditionalDetails;
 
-  /// No description provided for @acknowledge.
-  ///
-  /// In ja, this message translates to:
-  /// **'OK'**
-  String get acknowledge;
-
-  /// No description provided for @globalAuthenticationExpiredTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'セッションの有効期限が切れました'**
-  String get globalAuthenticationExpiredTitle;
-
-  /// No description provided for @globalAuthenticationExpiredMessage.
-  ///
-  /// In ja, this message translates to:
-  /// **'続けるには再度ログインしてください。'**
-  String get globalAuthenticationExpiredMessage;
-
-  /// No description provided for @globalMaintenanceTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'メンテナンス中です'**
-  String get globalMaintenanceTitle;
-
-  /// No description provided for @globalMaintenanceMessage.
-  ///
-  /// In ja, this message translates to:
-  /// **'メンテナンスのため一時的にサービスを利用できません。'**
-  String get globalMaintenanceMessage;
-
-  /// No description provided for @globalForceUpdateTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'アップデートが必要です'**
-  String get globalForceUpdateTitle;
-
-  /// No description provided for @globalForceUpdateMessage.
-  ///
-  /// In ja, this message translates to:
-  /// **'続けるには最新版をインストールしてください。'**
-  String get globalForceUpdateMessage;
-
   /// No description provided for @globalServiceUnavailableTitle.
   ///
   /// In ja, this message translates to:
