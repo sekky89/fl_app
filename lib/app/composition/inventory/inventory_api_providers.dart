@@ -1,6 +1,6 @@
-import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/locale/app_locale_provider.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_client_factory.dart';
@@ -14,13 +14,15 @@ part 'inventory_api_providers.g.dart';
 /// Owns the generated API client for the active application configuration.
 @Riverpod(keepAlive: true)
 ApiClientConnection inventoryApiClient(Ref ref) {
-  final authenticationService = ref.watch(startupAuthenticationServiceProvider);
+  final configuration = ref.watch(sessionViewProvider.select((state) => state.appConfig));
+  if (configuration == null) throw StateError('AppConfig is unavailable before startup completes');
+  final authenticationService = ref.watch(startupAuthenticationServiceProvider(configuration));
 
   final client = ApiClientFactory(
     diagnostics: ref.watch(developmentDioDiagnosticsProvider),
     logger: ref.watch(appLoggerProvider),
     accessToken: authenticationService.accessToken,
-  ).create(ref.watch(appConfigProvider).apiBaseUrl.toString());
+  ).create(configuration.apiBaseUrl.toString());
   ref.onDispose(() => client.close(force: true));
   return client;
 }

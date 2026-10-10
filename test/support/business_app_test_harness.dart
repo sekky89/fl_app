@@ -19,8 +19,10 @@ Future<void> pumpBusinessApp(WidgetTester tester, {List<Override> overrides = co
         inventoryRemoteSubmissionServiceProvider.overrideWithValue(
           const FixtureInventorySubmissionService(FixtureSubmissionOutcome.success, delay: Duration.zero),
         ),
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
-        startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
         inventorySubmissionContextProvider.overrideWithValue(_submissionContext),
         ...overrides,
       ],

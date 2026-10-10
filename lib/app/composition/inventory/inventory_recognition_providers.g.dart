@@ -8,59 +8,6 @@ part of 'inventory_recognition_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-
-@ProviderFor(_fixtureInventoryRecognitionSession)
-final _fixtureInventoryRecognitionSessionProvider =
-    _FixtureInventoryRecognitionSessionProvider._();
-
-final class _FixtureInventoryRecognitionSessionProvider
-    extends
-        $FunctionalProvider<
-          FixtureImageRecognitionSession,
-          FixtureImageRecognitionSession,
-          FixtureImageRecognitionSession
-        >
-    with $Provider<FixtureImageRecognitionSession> {
-  _FixtureInventoryRecognitionSessionProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'_fixtureInventoryRecognitionSessionProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() =>
-      _$_fixtureInventoryRecognitionSessionHash();
-
-  @$internal
-  @override
-  $ProviderElement<FixtureImageRecognitionSession> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  FixtureImageRecognitionSession create(Ref ref) {
-    return _fixtureInventoryRecognitionSession(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(FixtureImageRecognitionSession value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<FixtureImageRecognitionSession>(
-        value,
-      ),
-    );
-  }
-}
-
-String _$_fixtureInventoryRecognitionSessionHash() =>
-    r'c27498b68a2f01c37702269a2c850df63cf570a8';
-
 /// SDK-neutral recognition session selected by the app composition root.
 
 @ProviderFor(inventoryRecognitionSession)
@@ -113,7 +60,7 @@ final class InventoryRecognitionSessionProvider
 }
 
 String _$inventoryRecognitionSessionHash() =>
-    r'a2f29cd7b598f3dad2ff6c45f44266e4d84a0b53';
+    r'453972cd6d6c36dceb2c02c423f4159a65f476cd';
 
 /// Adapts SDK-neutral recognition results to inventory business values.
 

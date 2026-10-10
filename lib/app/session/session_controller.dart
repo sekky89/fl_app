@@ -208,7 +208,7 @@ final class BootstrapStore extends _$BootstrapStore {
   BootstrapState build() => const BootstrapState.splash();
 
   AuthenticationService _authenticationService(AppConfig configuration) =>
-      ref.read(startupAuthenticationServiceResolverProvider)(configuration);
+      ref.read(startupAuthenticationServiceProvider(configuration));
 
   /// Runs startup once at a time, sharing completion with concurrent callers.
   Future<void> bootstrap() => _bootstrapRun ??= _runBootstrap().whenComplete(() => _bootstrapRun = null);
@@ -409,7 +409,7 @@ final class LoginSessionStore extends _$LoginSessionStore {
     try {
       final bootstrap = ref.read(bootstrapStoreProvider);
       if (bootstrap is! BootstrapAuthenticated) return;
-      final repository = ref.read(sessionRepositoryResolverProvider)(bootstrap.appConfig);
+      final repository = ref.read(sessionRepositoryProvider(bootstrap.appConfig));
       final configuration = (await repository.loadConfiguration()).immutableCopy();
       if (!ref.mounted || generation != _generation || !_isActive) return;
       final issues = SessionConfigurationValidator.validate(

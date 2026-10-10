@@ -17,8 +17,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          sessionRepositoryProvider.overrideWithValue(repository),
-          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
+          startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
           splashDelayProvider.overrideWithValue(Duration.zero),
         ],
         child: const App(),
@@ -42,8 +42,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          sessionRepositoryProvider.overrideWithValue(_SequenceSessionRepository([_invalidConfiguration()])),
-          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => _SequenceSessionRepository([_invalidConfiguration()]),
+          ),
+          startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
           splashDelayProvider.overrideWithValue(Duration.zero),
         ],
         child: const App(),

@@ -73,8 +73,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+          ),
           inventoryRepositoryProvider.overrideWithValue(
             FakeInventoryRepository.fromDataset(dataset, delay: Duration.zero),
           ),
@@ -121,8 +123,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+          ),
           inventoryRepositoryProvider.overrideWithValue(
             FakeInventoryRepository.fromDataset(dataset, delay: Duration.zero),
           ),

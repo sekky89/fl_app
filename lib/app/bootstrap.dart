@@ -3,7 +3,6 @@
 
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/auth/auth0_composition_providers.dart';
-import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
@@ -51,22 +50,8 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
       ],
       overrides: [
         startupConfigurationLoaderProvider.overrideWithValue(configLoader.load),
-        startupAuthenticationServiceResolverProvider.overrideWith(
-          (ref) =>
-              (configuration) => ref.read(
-                auth0AuthenticationServiceProvider(
-                  Auth0Configuration(
-                    domain: configuration.auth0Domain,
-                    clientId: configuration.auth0ClientId,
-                    audience: configuration.auth0Audience,
-                    organizationId: configuration.auth0OrganizationId,
-                  ),
-                ),
-              ),
-        ),
-        startupAuthenticationServiceProvider.overrideWith((ref) {
-          final configuration = ref.watch(appConfigProvider);
-          return ref.watch(
+        startupAuthenticationServiceProvider.overrideWith(
+          (ref, configuration) => ref.read(
             auth0AuthenticationServiceProvider(
               Auth0Configuration(
                 domain: configuration.auth0Domain,
@@ -75,13 +60,13 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
                 organizationId: configuration.auth0OrganizationId,
               ),
             ),
-          );
-        }),
-        sessionRepositoryResolverProvider.overrideWith(
-          (ref) => (configuration) => ApiSessionRepository(
+          ),
+        ),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => ApiSessionRepository(
             clientFactory: ApiClientFactory(
               logger: ref.read(appLoggerProvider),
-              accessToken: ref.read(startupAuthenticationServiceResolverProvider)(configuration).accessToken,
+              accessToken: ref.read(startupAuthenticationServiceProvider(configuration)).accessToken,
             ),
             baseUrl: configuration.apiBaseUrl.toString(),
             acceptLanguage: () => ref.read(appLocaleControllerProvider).acceptLanguage,

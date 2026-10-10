@@ -10,7 +10,11 @@ import 'package:patrol/patrol.dart';
 void main() {
   patrolTest('fake login reaches the workflow menu', ($) async {
     final container = ProviderContainer(
-      overrides: [sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero))],
+      overrides: [
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
+      ],
     );
     addTearDown(container.dispose);
     await $.pumpWidgetAndSettle(UncontrolledProviderScope(container: container, child: const App()));

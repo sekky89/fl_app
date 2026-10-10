@@ -19,7 +19,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+          ),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
         ],
         child: const App(),

@@ -6,16 +6,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'session_providers.g.dart';
 
-/// Supplies session snapshots through a stateless repository boundary.
-@Riverpod(keepAlive: true)
-SessionRepository sessionRepository(Ref ref) => const FakeSessionRepository();
-
-/// Resolves session access after the bootstrap configuration is loaded.
-typedef SessionRepositoryResolver = SessionRepository Function(AppConfig configuration);
-
-@Riverpod(keepAlive: true)
 /// Supplies a repository for the authenticated configuration.
-SessionRepositoryResolver sessionRepositoryResolver(Ref ref) => (_) => ref.read(sessionRepositoryProvider);
+@Riverpod(keepAlive: true)
+SessionRepository sessionRepository(Ref ref, AppConfig configuration) => const FakeSessionRepository();
 
 /// Minimum initial splash delay, overridable by deterministic tests.
 @Riverpod(keepAlive: true)

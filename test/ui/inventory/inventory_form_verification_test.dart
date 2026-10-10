@@ -23,8 +23,10 @@ void main() {
   testWidgets('non-numeric quantity remains visible, marks the form dirty, and is focused on review', (tester) async {
     final container = ProviderContainer(
       overrides: [
-        startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
         splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
       ],
@@ -81,8 +83,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+          ),
           splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
           inventorySubmissionGatewayProvider.overrideWithValue(gateway),
@@ -133,8 +137,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
-          sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+          startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+          ),
           splashDelayProvider.overrideWithValue(Duration.zero),
           inventoryRepositoryProvider.overrideWithValue(FakeInventoryRepository(delay: Duration.zero)),
           inventorySubmissionGatewayProvider.overrideWithValue(gateway),
@@ -194,8 +200,10 @@ void main() {
     final targetProduct = targetShelfProducts[73];
     final container = ProviderContainer(
       overrides: [
-        startupAuthenticationServiceProvider.overrideWithValue(FixtureAuthenticationService()),
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => FixtureAuthenticationService()),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
         splashDelayProvider.overrideWithValue(Duration.zero),
         inventoryRepositoryProvider.overrideWithValue(
           FakeInventoryRepository(

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:fl_app/app/composition/core/app_config_provider.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/config/app_config.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -20,12 +19,8 @@ void main() {
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
-        startupAuthenticationServiceResolverProvider.overrideWith((ref) => (configuration) {
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) {
           expect(configuration, same(_configuration));
-          return authentication;
-        }),
-        startupAuthenticationServiceProvider.overrideWith((ref) {
-          expect(ref.watch(appConfigProvider), same(_configuration));
           return authentication;
         }),
       ],
@@ -35,7 +30,7 @@ void main() {
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
     expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
-    expect(container.read(startupAuthenticationServiceProvider), same(authentication));
+    expect(container.read(startupAuthenticationServiceProvider(_configuration)), same(authentication));
   });
 
   test('runs bootstrap dependencies in order and publishes app configuration', () async {
@@ -52,9 +47,11 @@ void main() {
           calls.add('config');
           return _configuration;
         }),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
         startupRequiredSdkInitializerProvider.overrideWithValue(() async => calls.add('sdk')),
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -62,7 +59,7 @@ void main() {
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
 
     expect(calls, ['config', 'auth', 'sdk']);
-    expect(container.read(appConfigProvider), same(_configuration));
+    expect(container.read(sessionViewProvider).appConfig, same(_configuration));
     expect(container.read(sessionViewProvider), isA<SessionReady>());
     expect(authentication.signInCalls, 1);
   });
@@ -76,7 +73,7 @@ void main() {
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
       ],
     );
     addTearDown(container.dispose);
@@ -101,8 +98,10 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -121,8 +120,10 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
-        sessionRepositoryProvider.overrideWithValue(const FakeSessionRepository(delay: Duration.zero)),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
+        sessionRepositoryProvider.overrideWith(
+          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -137,8 +138,8 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWithValue(
-          _FakeAuthenticationService(
+        startupAuthenticationServiceProvider.overrideWith(
+          (ref, configuration) => _FakeAuthenticationService(
             restoreResult: const AuthenticationSignedOut(),
             signInError: const AuthenticationException(AuthenticationFailureKind.cancelled),
           ),
@@ -160,7 +161,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
       ],
     );
     addTearDown(container.dispose);
@@ -197,7 +198,7 @@ void main() {
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
         startupConfigurationLoaderProvider.overrideWithValue(() async => _configuration),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
       ],
     );
     addTearDown(container.dispose);

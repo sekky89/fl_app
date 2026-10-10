@@ -65,13 +65,13 @@ final class StartupConfigurationLoaderProvider
 String _$startupConfigurationLoaderHash() =>
     r'8ceba9d470cd2b9eb060fb7bc491a09907388870';
 
-/// Auth0 composition can replace this boundary without changing startup state.
+/// Selects the app-owned authentication service from the loaded configuration.
 
 @ProviderFor(startupAuthenticationService)
 final startupAuthenticationServiceProvider =
-    StartupAuthenticationServiceProvider._();
+    StartupAuthenticationServiceFamily._();
 
-/// Auth0 composition can replace this boundary without changing startup state.
+/// Selects the app-owned authentication service from the loaded configuration.
 
 final class StartupAuthenticationServiceProvider
     extends
@@ -81,20 +81,27 @@ final class StartupAuthenticationServiceProvider
           AuthenticationService
         >
     with $Provider<AuthenticationService> {
-  /// Auth0 composition can replace this boundary without changing startup state.
-  StartupAuthenticationServiceProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'startupAuthenticationServiceProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Selects the app-owned authentication service from the loaded configuration.
+  StartupAuthenticationServiceProvider._({
+    required StartupAuthenticationServiceFamily super.from,
+    required AppConfig super.argument,
+  }) : super(
+         retry: null,
+         name: r'startupAuthenticationServiceProvider',
+         isAutoDispose: false,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$startupAuthenticationServiceHash();
+
+  @override
+  String toString() {
+    return r'startupAuthenticationServiceProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -104,7 +111,8 @@ final class StartupAuthenticationServiceProvider
 
   @override
   AuthenticationService create(Ref ref) {
-    return startupAuthenticationService(ref);
+    final argument = this.argument as AppConfig;
+    return startupAuthenticationService(ref, argument);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -114,66 +122,46 @@ final class StartupAuthenticationServiceProvider
       providerOverride: $SyncValueProvider<AuthenticationService>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is StartupAuthenticationServiceProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$startupAuthenticationServiceHash() =>
-    r'4220febdefd5ae28dc75d784d457085dce10480a';
+    r'0ba293fa6bf2f676c3a96bfda34bcfb51dd80775';
 
-/// Keeps startup independent of providers derived from its own state.
+/// Selects the app-owned authentication service from the loaded configuration.
 
-@ProviderFor(startupAuthenticationServiceResolver)
-final startupAuthenticationServiceResolverProvider =
-    StartupAuthenticationServiceResolverProvider._();
-
-/// Keeps startup independent of providers derived from its own state.
-
-final class StartupAuthenticationServiceResolverProvider
-    extends
-        $FunctionalProvider<
-          StartupAuthenticationServiceResolver,
-          StartupAuthenticationServiceResolver,
-          StartupAuthenticationServiceResolver
-        >
-    with $Provider<StartupAuthenticationServiceResolver> {
-  /// Keeps startup independent of providers derived from its own state.
-  StartupAuthenticationServiceResolverProvider._()
+final class StartupAuthenticationServiceFamily extends $Family
+    with $FunctionalFamilyOverride<AuthenticationService, AppConfig> {
+  StartupAuthenticationServiceFamily._()
     : super(
-        from: null,
-        argument: null,
         retry: null,
-        name: r'startupAuthenticationServiceResolverProvider',
-        isAutoDispose: false,
+        name: r'startupAuthenticationServiceProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
+        isAutoDispose: false,
+      );
+
+  /// Selects the app-owned authentication service from the loaded configuration.
+
+  StartupAuthenticationServiceProvider call(AppConfig configuration) =>
+      StartupAuthenticationServiceProvider._(
+        argument: configuration,
+        from: this,
       );
 
   @override
-  String debugGetCreateSourceHash() =>
-      _$startupAuthenticationServiceResolverHash();
-
-  @$internal
-  @override
-  $ProviderElement<StartupAuthenticationServiceResolver> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  StartupAuthenticationServiceResolver create(Ref ref) {
-    return startupAuthenticationServiceResolver(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(StartupAuthenticationServiceResolver value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride:
-          $SyncValueProvider<StartupAuthenticationServiceResolver>(value),
-    );
-  }
+  String toString() => r'startupAuthenticationServiceProvider';
 }
-
-String _$startupAuthenticationServiceResolverHash() =>
-    r'3542fa84ab16968250d47780c6a2ff0a150f931a';
 
 /// Required native SDK initialization is supplied by bootstrap. Tests can
 /// inject deterministic completion and failure behavior.

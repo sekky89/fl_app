@@ -149,7 +149,7 @@ final class BootstrapStoreProvider
   }
 }
 
-String _$bootstrapStoreHash() => r'550fad5d5e3857f5c971e3311b83f53b3d2138ee';
+String _$bootstrapStoreHash() => r'f861d6623b44afff396bb950fe3f418ea9918020';
 
 /// App-lifetime owner of startup and authentication.
 
@@ -207,7 +207,7 @@ final class LoginSessionStoreProvider
   }
 }
 
-String _$loginSessionStoreHash() => r'a0c92d0652b70ac65edd2b143bfd1d54f62f5568';
+String _$loginSessionStoreHash() => r'16b678962646a5907784442667fe0f29ed605d87';
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 

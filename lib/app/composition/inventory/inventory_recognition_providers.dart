@@ -7,12 +7,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'inventory_recognition_providers.g.dart';
 
-@riverpod
-FixtureImageRecognitionSession _fixtureInventoryRecognitionSession(Ref ref) => FixtureImageRecognitionSession();
-
 /// SDK-neutral recognition session selected by the app composition root.
 @riverpod
-ImageRecognitionSession inventoryRecognitionSession(Ref ref) => ref.watch(_fixtureInventoryRecognitionSessionProvider);
+ImageRecognitionSession inventoryRecognitionSession(Ref ref) => FixtureImageRecognitionSession();
 
 /// Adapts SDK-neutral recognition results to inventory business values.
 @riverpod

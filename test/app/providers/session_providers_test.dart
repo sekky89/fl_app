@@ -125,8 +125,8 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         splashDelayProvider.overrideWithValue(Duration.zero),
-        startupAuthenticationServiceProvider.overrideWithValue(authentication),
-        sessionRepositoryProvider.overrideWithValue(repository),
+        startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
+        sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
       ],
     );
     addTearDown(container.dispose);
@@ -164,8 +164,8 @@ void main() {
 ProviderContainer _container(SessionRepository repository, {SessionTermination? termination}) => ProviderContainer(
   overrides: [
     splashDelayProvider.overrideWithValue(Duration.zero),
-    startupAuthenticationServiceProvider.overrideWithValue(const _RestoredAuthenticationService()),
-    sessionRepositoryProvider.overrideWithValue(repository),
+    startupAuthenticationServiceProvider.overrideWith((ref, configuration) => const _RestoredAuthenticationService()),
+    sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
     if (termination != null) sessionTerminationProvider.overrideWithValue(termination),
   ],
 );
