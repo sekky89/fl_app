@@ -5,7 +5,6 @@ fnox = "1.36.0"
 age = "1.3.2"
 java = "temurin-17.0.20+101"
 go = "1.27.1"
-jujutsu = "0.45.1"
 lefthook = "2.1.16"
 ruby = "4.0.7"
 bun = "1.4.2"
@@ -76,7 +75,7 @@ depends = ["architecture:lints:prepare", "generate:dart:fixture"]
 run = "dart analyze --fatal-infos"
 
 [tasks."change:impact"]
-description = "Report dependency impact and verification cost for paths or the current jj diff"
+description = "Report dependency impact and verification cost for paths or the current Git changes"
 dir = "{{config_root}}"
 raw_args = true
 run = "dart run tools/dart/change_impact.dart"
@@ -402,6 +401,6 @@ dir = "{{config_root}}/tools/checks"
 run = "bun run format"
 
 [tasks.push]
-description = "Run pre-push checks, then push with jj"
+description = "Run pre-push checks, then push with Git"
 raw_args = true
-run = ["lefthook run pre-push", "jj git push"]
+run = ["lefthook run pre-push", "git push"]

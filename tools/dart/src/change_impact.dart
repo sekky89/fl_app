@@ -269,7 +269,7 @@ String moduleForPath(String path) {
 
 bool _isExcludedPath(String path) {
   final segments = path.split('/');
-  return segments.any(const {'.dart_tool', '.git', '.jj', 'build', 'coverage'}.contains);
+  return segments.any(const {'.dart_tool', '.git', '.jj', '.pub-cache', 'build', 'coverage'}.contains);
 }
 
 bool _isTestFile(String path) =>

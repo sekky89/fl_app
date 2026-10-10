@@ -1,13 +1,13 @@
 ---
 name: review-flutter-change
-description: Review a concrete jj diff, working copy, revision, pull request, or Flutter code change in this repository for correctness, regressions, lifecycle errors, and missing tests. Use when semantic review is requested; do not duplicate formatter, analyzer, generated-code, or other mechanically reported findings.
+description: Review a concrete Git diff, working copy, revision, pull request, or Flutter code change in this repository for correctness, regressions, lifecycle errors, and missing tests. Use when semantic review is requested; do not duplicate formatter, analyzer, generated-code, or other mechanically reported findings.
 ---
 
 # Review Flutter Change
 
 ## Review procedure
 
-1. Read the request and inspect `jj status` and the requested `jj diff` or revision.
+1. Read the request and inspect `git status` and the requested `git diff` or revision.
 2. Use the summarized guidance in `AGENTS.md` first. If a finding depends on detailed policy, list the `docs/concept.md` headings and read only the bounded section that governs the changed behavior; start with at most three second-level sections.
 3. Trace changed public behavior through callers, consumers, disposal paths, errors, and tests. Do not review the diff in isolation when adjacent code determines correctness. PoC or deferred status does not waive a structural contract for code already present.
 4. Treat current analyzer and test output as evidence, not as the manual review result.

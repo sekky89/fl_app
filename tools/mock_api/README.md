@@ -19,7 +19,7 @@ OpenAPI変更後は生成物を更新し、差分を確認します。
 
 ```sh
 mise run api:mock:generate
-jj diff tools/mock_api/internal/api/api.gen.go
+git diff -- tools/mock_api/internal/api/api.gen.go
 ```
 
 ## Fixtureコントロール

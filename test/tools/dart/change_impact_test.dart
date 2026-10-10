@@ -71,6 +71,14 @@ void main() {
     expect(report.toPrettyJson(), contains('"unresolvedChangedDart": 1'));
   });
 
+  test('ignores locally cached package sources', () {
+    _write(fixture, '.pub-cache/hosted/example/lib/template.dart', r"import '${fileName ?? name}.dart';");
+
+    final report = ChangeImpactAnalyzer(fixture).analyze(['lib/domain/item.dart']);
+
+    expect(report.changedHandwrittenFiles, ['lib/domain/item.dart']);
+  });
+
   test('resolves imports across workspace packages', () {
     _write(fixture, 'packages/shared/pubspec.yaml', 'name: shared\n');
     _write(fixture, 'packages/shared/lib/shared.dart', 'class Shared {}\n');

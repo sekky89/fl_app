@@ -7,7 +7,7 @@ description: Implement or refactor Flutter and Dart code in this repository acco
 
 ## Establish the contract
 
-1. Inspect `jj status` and `jj diff` and preserve unrelated working-copy changes.
+1. Inspect `git status` and `git diff` and preserve unrelated working-copy changes.
 2. Use `AGENTS.md` for a localized change that does not create or alter an architecture decision. Otherwise, list the `docs/concept.md` headings and read up to three relevant second-level sections first; expand only when the implementation evidence requires it.
 3. Identify the affected ownership boundary, state lifetime, failure modes, platform differences, and observable test contract before editing. For device or measurement tooling, include an iOS/Android evidence matrix and distinguish release-device evidence from emulator, Simulator, host, and debug diagnostics.
 4. Read all of `docs/concept.md` only for an explicitly document-wide task. If the request changes a durable decision, update the affected section and an ADR together. Do not silently diverge from the concept.
@@ -48,6 +48,6 @@ Before declaring completion, check the change for:
 1. Run focused tests while iterating.
 2. Run the relevant repository `mise` quality task plus focused checks. Format only tracked or explicitly targeted Dart sources; never use an unbounded `dart format .` that reaches ignored build products or dependency checkouts.
    Run `mise run architecture:validate` whenever directories, packages, providers, or cross-layer imports changed.
-3. Inspect the final `jj diff` for generated files, unintended platform changes, and unrelated edits.
+3. Inspect the final `git diff` for generated files, unintended platform changes, and unrelated edits.
 4. Report completed behavior, checks run, and residual device, Store, signing, or performance verification.
 5. Do not commit or push unless the user explicitly requests it.

@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'src/change_impact.dart';
@@ -8,7 +7,7 @@ void main(List<String> arguments) {
   final root = _findRepositoryRoot(Directory.current);
   final changedPaths = options.changedPaths.isNotEmpty
       ? options.changedPaths
-      : _changedPathsFromJj(root, options.fromRevision);
+      : _changedPathsFromGit(root, options.fromRevision);
   final report = ChangeImpactAnalyzer(root).analyze(changedPaths);
   final output = options.format == 'json' ? report.toPrettyJson() : report.toMarkdown();
 
@@ -22,23 +21,26 @@ void main(List<String> arguments) {
   }
 }
 
-List<String> _changedPathsFromJj(Directory root, String revision) {
-  final result = Process.runSync('jj', [
-    'diff',
-    '--name-only',
-    '--from',
-    revision,
-    '--color',
-    'never',
-  ], workingDirectory: root.path);
+List<String> _changedPathsFromGit(Directory root, String revision) {
+  final result = Process.runSync('git', ['diff', '--name-only', '-z', revision, '--'], workingDirectory: root.path);
   if (result.exitCode != 0) {
     stderr.write(result.stderr);
-    throw ProcessException('jj', const ['diff'], 'Unable to read the changed paths.', result.exitCode);
+    throw ProcessException('git', const ['diff'], 'Unable to read the changed paths.', result.exitCode);
   }
-  return LineSplitter.split(
-    result.stdout as String,
-  ).map((line) => line.trim()).where((line) => line.isNotEmpty).toList();
+  final untracked = Process.runSync('git', [
+    'ls-files',
+    '--others',
+    '--exclude-standard',
+    '-z',
+  ], workingDirectory: root.path);
+  if (untracked.exitCode != 0) {
+    stderr.write(untracked.stderr);
+    throw ProcessException('git', const ['ls-files'], 'Unable to read untracked paths.', untracked.exitCode);
+  }
+  return {..._nulSeparatedPaths(result.stdout as String), ..._nulSeparatedPaths(untracked.stdout as String)}.toList();
 }
+
+List<String> _nulSeparatedPaths(String output) => output.split('\u0000').where((path) => path.isNotEmpty).toList();
 
 Directory _findRepositoryRoot(Directory start) {
   var current = start.absolute;
@@ -59,7 +61,7 @@ final class _Options {
 
   factory _Options.parse(List<String> arguments) {
     final changed = <String>[];
-    var from = '@-';
+    var from = 'HEAD';
     var format = 'markdown';
     String? output;
     for (var index = 0; index < arguments.length; index += 1) {

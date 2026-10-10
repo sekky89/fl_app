@@ -29,7 +29,7 @@
 - 開発者向け操作はOSにかかわらず`mise` taskを共通の入口とし、同じtask名、引数、flavor指定で実行できるようにする。OS固有処理が必要な場合はtask内部で吸収し、利用者へ異なる手順を要求しない。
 - `sh`、`bash`、`open`、`osascript`、`sed`等の特定OS／shell固有コマンドへ共通taskを依存させない。複数OSで必要な非自明な処理はDart製toolingを優先し、OS固有実装が避けられない場合だけ小さなadapterへ分離する。
 - source codeと設定ではOS固有の絶対path、path separator、shell展開、command quotingへ依存せず、Dart／Flutterのpath APIとリポジトリ相対pathを使用する。ファイル名の大文字／小文字、改行コード、実行権限の差もCIで問題化しない構成とする。
-- Flutter、Dart、Java、Ruby、jj、lefthook、fnox等の必要toolとversionは`mise`を中心に再現可能にする。ホストOSごとに導入方法や未対応toolが異なる場合も、代替手段と制約を開発手順へ明記する。
+- Flutter、Dart、Java、Ruby、lefthook、fnox等の必要toolとversionは`mise`を中心に再現可能にする。Gitで履歴と差分を管理する。ホストOSごとに導入方法や未対応toolが異なる場合も、代替手段と制約を開発手順へ明記する。
 - format、analyze、unit／widget test、コード生成差分、主要なtooling taskは少なくともmacOSとLinuxで継続的に検証する。Windowsを正式導入する時点で同じquality gateをWindows CIへ追加する。
 - native SDKやpluginを選定・更新する際は、対象アプリplatformだけでなく開発ホストOS上でのdependency解決、コード生成、testへの影響も確認し、iOS SDKが利用できないLinux／Windowsではstubによって共通開発を阻害しないようにする。
 

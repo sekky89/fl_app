@@ -1,4 +1,4 @@
 interface:
   display_name: "Flutter Change Review"
   short_description: "Flutter差分の意味的な不具合と回帰リスクをレビューする"
-  default_prompt: "Use $review-flutter-change to review the current jj diff for correctness and regressions."
+  default_prompt: "Use $review-flutter-change to review the current Git diff for correctness and regressions."

@@ -11,7 +11,7 @@
 
 ## Working contract
 
-- Use `jj status`, `jj diff`, `jj log`, `jj describe`, and `jj git push` for repository operations. Do not use Git commands as the normal interface.
+- Use Git for repository operations.
 - Preserve pre-existing working-copy changes and keep unrelated edits out of the requested change.
 - Separate user-stated requirements, repository facts, and illustrative inferences in both reasoning and durable documents. When an unspecified business assumption would shape names, APIs, routes, or persisted data, use neutral terms or confirm it before encoding it.
 - Do not create a commit, describe a revision, or push unless the user explicitly asks.
@@ -61,4 +61,4 @@
 
 - Report the user-visible outcome, changed files, verification performed, and any unverified platform or real-device risk.
 - If no relevant test exists, state the gap and decide whether adding one is part of the requested change; do not imply coverage from compilation alone.
-- Use `jj diff` for the final diff review and mention unrelated pre-existing changes separately.
+- Use `git diff` for the final diff review and mention unrelated pre-existing changes separately.
