@@ -153,7 +153,7 @@ export const mItemPackages = sqliteTable("m_item_packages", {
   // 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
   deletedAt: integer("deleted_at"),
   // 商品ID（m_items参照）
-  itemId: integer("item_id").notNull().references(() => mItems.id),
+  itemId: integer("item_id").notNull().references(() => mItems.id, { onDelete: "cascade" }),
   // 荷姿単位ID（m_quantity_units参照）
   packageUnitId: integer("package_unit_id").notNull().references(() => mQuantityUnits.id),
   // 1荷姿の内容数量（整数・重量換算なし）
@@ -181,7 +181,7 @@ export const mItemVariants = sqliteTable("m_item_variants", {
   // 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
   deletedAt: integer("deleted_at"),
   // 商品荷姿ID（m_item_packages参照）
-  itemPackageId: integer("item_package_id").notNull().references(() => mItemPackages.id),
+  itemPackageId: integer("item_package_id").notNull().references(() => mItemPackages.id, { onDelete: "cascade" }),
   // 産地（NULL可）
   origin: text("origin"),
   // 規格（NULL可）
@@ -288,7 +288,7 @@ export const tVouchers = sqliteTable("t_vouchers", {
   // ID（DB自動採番）
   id: integer("id").primaryKey({ autoIncrement: true }),
   // 取引ID（t_transactions参照）
-  transactionId: integer("transaction_id").notNull().references(() => tTransactions.id),
+  transactionId: integer("transaction_id").notNull().references(() => tTransactions.id, { onDelete: "cascade" }),
   // 伝票種別
   voucherType: text("voucher_type").notNull(),
   // 出荷予定日（YYYY-MM-DD・NULL可）
@@ -316,7 +316,7 @@ export const tVoucherDetails = sqliteTable("t_voucher_details", {
   // ID（DB自動採番）
   id: integer("id").primaryKey({ autoIncrement: true }),
   // 伝票ID（t_vouchers参照）
-  voucherId: integer("voucher_id").notNull().references(() => tVouchers.id),
+  voucherId: integer("voucher_id").notNull().references(() => tVouchers.id, { onDelete: "cascade" }),
   // 商品バリエーションID（m_item_variants参照）
   itemVariantId: integer("item_variant_id").notNull().references(() => mItemVariants.id),
   // 荷姿数量（0以上の整数）

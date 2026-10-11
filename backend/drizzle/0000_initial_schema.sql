@@ -72,7 +72,7 @@ CREATE TABLE `m_item_packages` (
 	`itf_code` text,
 	-- GTIN（先頭ゼロを保持）
 	`gtin` text,
-	FOREIGN KEY (`item_id`) REFERENCES `m_items`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`item_id`) REFERENCES `m_items`(`id`) ON UPDATE no action ON DELETE cascade,
 	FOREIGN KEY (`package_unit_id`) REFERENCES `m_quantity_units`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`content_unit_id`) REFERENCES `m_quantity_units`(`id`) ON UPDATE no action ON DELETE no action,
 	CONSTRAINT "m_item_packages_quantity_integer_check" CHECK(typeof("m_item_packages"."package_quantity") = 'integer')
@@ -94,7 +94,7 @@ CREATE TABLE `m_item_variants` (
 	`origin` text,
 	-- 規格（NULL可）
 	`specification` text,
-	FOREIGN KEY (`item_package_id`) REFERENCES `m_item_packages`(`id`) ON UPDATE no action ON DELETE no action
+	FOREIGN KEY (`item_package_id`) REFERENCES `m_item_packages`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
 -- 商品
@@ -437,7 +437,7 @@ CREATE TABLE `t_voucher_details` (
 	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
 	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
 	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
-	FOREIGN KEY (`voucher_id`) REFERENCES `t_vouchers`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`voucher_id`) REFERENCES `t_vouchers`(`id`) ON UPDATE no action ON DELETE cascade,
 	FOREIGN KEY (`item_variant_id`) REFERENCES `m_item_variants`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`logistics_stock_type_id`) REFERENCES `m_logistics_stock_types`(`id`) ON UPDATE no action ON DELETE no action,
 	CONSTRAINT "t_voucher_details_package_quantity_check" CHECK(typeof("t_voucher_details"."package_quantity") = 'integer' and "t_voucher_details"."package_quantity" >= 0),
@@ -472,7 +472,7 @@ CREATE TABLE `t_vouchers` (
 	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
 	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
 	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
-	FOREIGN KEY (`transaction_id`) REFERENCES `t_transactions`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`transaction_id`) REFERENCES `t_transactions`(`id`) ON UPDATE no action ON DELETE cascade,
 	FOREIGN KEY (`delivery_from_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`delivery_to_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`final_delivery_to_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action
