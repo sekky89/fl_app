@@ -7,6 +7,7 @@ Flutterを中心としたDart Pub workspaceです。
 - repository root: iOS／Androidを主対象とするFlutterアプリ兼Pub workspace root
 - `packages/design_system`: 共有デザインシステム
 - `packages/image_recognition`: 画像認識SDKとの境界
+- `backend`: Cloudflare Workers／D1のバックエンド（[起動と検証](backend/README.md)）
 
 依存関係はルートの`pubspec.yaml`と`pubspec.lock`で一元管理します。初回セットアップと依存更新はリポジトリルートで
 `mise run pub:get`を実行してください。
@@ -31,16 +32,14 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run architecture:validate`: layer許可依存グラフ、構造、生成規約、Analyzer Pluginのrule test／解析を一括検証
 - `mise run architecture:lints`: architecture lintのrule testとworkspace解析を実行
 - `mise run architecture:lints:test`: architecture lintのrule testだけを実行
-- `mise run api:mock:run`: HTTP性能・失敗系計測用のOpenAPI mock serverを起動
-- `mise run test:mock-api`: mock serverのfixture／middleware testを実行
-- `mise run test:mock-api-client`: strict mock serverを起動し、生成Dart clientとの実接続を検証
-- `mise run api:mock:generate`: OpenAPIからstrict server codeを再生成
-- `mise run api:mock:generate:check`: strict server codeがOpenAPIと同期していることを検証
+- `mise run backend:dev`: dev profileでローカルWorkerとD1を起動
+- `mise run backend:check`: WorkerのOpenAPI生成同期、型、認証・D1統合テスト、ビルドを検証
+- `mise run backend:api:generate`: OpenAPIからWorkerの契約型・経路・入力検証を再生成
 - `mise run flavor:validate`: flavor対応表とfnox／Android／iOS設定の整合性を検証
 - `mise run verify:poc`: analyze、全test、Web build、architecture／OpenAPI／Codex設定検証をまとめて実行
 - `mise run test:integration -- -d <device-id>`: 指定deviceで主要なintegration smokeを実行
 
-Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリポジトリ専用の`.pub-cache`へ自動導入して実行します。Goのmock APIテストは従来どおり`go test`を使用します。
+Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリポジトリ専用の`.pub-cache`へ自動導入して実行します。バックエンドの検証は`backend:check`で実行します。
 
 ## Dart／Flutter lint
 
@@ -83,7 +82,7 @@ repository全体の検査は既存ツールを継続します。ルールの詳�
 Very Good CLIの除外指定は、既に収集された生成コードのrecordをLCOVから削除する機能ではありません。
 LCOVを別のviewerで表示する場合は、そのviewerにも同じ除外設定が必要です。
 対象は各packageの`lib/`で、そこに配置された開発用catalog／fixtureも含みます。Widgetbookは開発専用のため別計測、
-api_clientは生成専用のため集計対象外、Goのmock APIと実機integration testはこの計測に含めません。
+api_clientは生成専用のため集計対象外、TypeScriptバックエンドと実機integration testはこの計測に含めません。
 Widgetbookの既存golden失敗は独立taskの失敗として扱います。
 
 `--collect-coverage-from=all`により未importのファイルも0%として含めます。ただしVery Good CLI 1.5.0は、そのファイルの

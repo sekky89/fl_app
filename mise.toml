@@ -4,7 +4,6 @@ flutter = { version = "3.47.6", checksum_expr = '"sha256:" + filter(fromJSON(bod
 fnox = "1.36.0"
 age = "1.3.2"
 java = "temurin-17.0.20+101"
-go = "1.27.1"
 lefthook = "2.1.16"
 ruby = "4.0.7"
 bun = "1.4.2"
@@ -124,7 +123,7 @@ run = [
   "mise run test:widgetbook",
   "mise run test:design-system",
   "mise run test:image-recognition",
-  "mise run test:mock-api",
+  "mise run backend:check",
 ]
 
 [tasks."install:very-good"]
@@ -252,7 +251,6 @@ run = [
   "mise run build:widgetbook:web",
   "mise run api:validate",
   "mise run api:client:generate:check",
-  "mise run api:mock:generate:check",
   "mise run generate:dart:check",
   "mise run l10n:validate",
   "mise run flavor:validate",
@@ -367,28 +365,6 @@ run = "dart run tools/dart/check_swagger_parser_generation.dart packages/api_cli
 [tasks."api:client:generate:check"]
 description = "Regenerate the API client and fail when committed generated outputs were stale"
 run = "dart run tools/dart/check_swagger_parser_generation.dart --check packages/api_client"
-
-[tasks."api:mock:generate"]
-description = "Regenerate the mock API from OpenAPI"
-dir = "{{config_root}}/tools/mock_api"
-run = "go generate ./..."
-
-[tasks."api:mock:generate:check"]
-description = "Verify the generated mock API server is current"
-dir = "{{config_root}}/tools/mock_api"
-run = "go run ./cmd/checkgenerated"
-
-[tasks."api:mock:run"]
-description = "Run the mock API (MOCK_API_ADDR defaults to :18082)"
-dir = "{{config_root}}/tools/mock_api"
-raw = true
-raw_args = true
-run = "go run ."
-
-[tasks."test:mock-api"]
-description = "Run mock API tests and verify generated server code compiles"
-dir = "{{config_root}}/tools/mock_api"
-run = "go test ./..."
 
 [tasks."tools:checks"]
 description = "Type-check, test, lint, and format-check the Bun TypeScript tooling project"

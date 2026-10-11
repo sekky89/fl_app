@@ -306,13 +306,7 @@ List<String> _recommendedTasks({
   }
   if (changed.any((path) => path.endsWith('.arb'))) tasks.add('mise run l10n:validate');
   if (changed.any((path) => path.startsWith('openapi/'))) {
-    tasks.addAll(const {
-      'mise run api:validate',
-      'mise run api:client:generate:check',
-      'mise run api:mock:generate:check',
-      'mise run test:mock-api',
-      'mise run test:mock-api-client',
-    });
+    tasks.addAll(const {'mise run api:validate', 'mise run api:client:generate:check', 'mise run backend:check'});
   }
   if (changed.any(isGeneratedPath)) {
     tasks.add('mise run generate:dart:check');

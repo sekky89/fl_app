@@ -16,8 +16,9 @@ mise run analyze
 
 Generated sources are not unit-tested directly. Reproducible generation,
 committed-output comparison, and workspace analysis verify this package. API
-semantics are tested by the application's data adapters and strict mock API
-integration; timeout and cancellation belong to `lib/infrastructure/api/runtime`.
+semantics are tested by the application's data adapters and the Cloudflare
+Worker's contract and D1 integration tests (`mise run backend:check`); timeout
+and cancellation belong to `lib/infrastructure/api/runtime`.
 
 ## Result
 

@@ -14,7 +14,7 @@ void main() {
     final service = _service((options, handler) {
       captured = options;
       _respond(handler, _response(options, 200, _successBody));
-    }, additionalHeaders: const {'X-Mock-Error': 'none'});
+    }, additionalHeaders: const {'X-Test-Header': 'test-value'});
 
     final receipt = await service.submit(_command());
     final body = _wireBody(captured);
@@ -22,7 +22,7 @@ void main() {
 
     expect(receipt.submissionId, _serverOperationId);
     expect(captured.headers['Idempotency-Key'], _idempotencyKey);
-    expect(captured.headers['X-Mock-Error'], 'none');
+    expect(captured.headers['X-Test-Header'], 'test-value');
     expect(targets, [
       {
         'itemId': 'product-1',

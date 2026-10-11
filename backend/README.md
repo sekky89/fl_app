@@ -10,7 +10,7 @@
 2. `mise run backend:dev` で 2 つのローカル D1 に migration と検証用レコードを適用し、`fnox` の dev profile から Auth0 設定と待受ポートを読み込み、`cf dev` で Worker を起動する。
 3. アプリは dev flavor の Auth0 組織でログインし、API 用 access token を付けて Worker に接続する。トークンがない場合は 401、未登録の組織は 403 を返す。
 
-既定のポート `18082` は mock API と共用するため、両方を同時には起動しない。ローカル D1 は `backend/.wrangler/` に保存する。`wrangler.jsonc` の database ID はローカル検証専用の架空値であり、そのまま Cloudflare へデプロイできない。
+既定のポートは `18082` で、dev profile の `API_BASE_URL` から解決する。ローカル D1 は `backend/.wrangler/` に保存する。`wrangler.jsonc` の database ID はローカル検証専用の架空値であり、そのまま Cloudflare へデプロイできない。
 
 ## 契約とスキーマ
 

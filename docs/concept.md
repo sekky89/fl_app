@@ -167,10 +167,10 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 │   ├── api_client/
 │   ├── design_system/
 │   └── image_recognition/
+├── backend/                  # Cloudflare Worker／D1
 ├── tools/
 │   ├── checks/
 │   ├── dart/
-│   ├── mock_api/
 │   └── openapi/
 ├── pubspec.yaml
 ├── mise.toml
@@ -186,7 +186,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、infrastructure実装、Storeへ依存させない。
 - `infrastructure`: data source、外部SDK adapterまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Service／adapterは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
 - `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
-- `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、Go製mock serverは`tools/mock_api`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
+- `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、infrastructure／domainは共有される型・責務単位とするハイブリッド構成を採用する。
 - 大規模化して独立した所有・テスト・再利用境界が必要になった業務領域だけをworkspace packageへ昇格する。
@@ -458,7 +458,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## データモデルとコード生成
 
-- アプリおよびmock APIが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、一般の外部IDをUUIDの形式だけでv7へ限定しない。ただしWorker更新APIの`Idempotency-Key`は発行時刻で1日の再送期限を判定するため、正規化された小文字のUUIDv7を要求する。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
+- アプリおよびWorkerが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、一般の外部IDをUUIDの形式だけでv7へ限定しない。ただしWorker更新APIの`Idempotency-Key`は発行時刻で1日の再送期限を判定するため、正規化された小文字のUUIDv7を要求する。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
 
 - `freezed` と `freezed_annotation` を利用する。
 - JSON シリアライズには `json_serializable` を利用する。
@@ -471,13 +471,14 @@ Native Launch Screen（flutter_native_splash）
 - constは不変Widget、token、fixtureの再生成抑制、code generationはState、provider、route、serializationの構造契約とboilerplate削減を担う。行数削減をruntime性能改善とみなさず、性能判断は計測する。
 - API クライアントは OpenAPI 定義から生成し、HTTP クライアントに Dio を利用する。
 - Flutter appは`swagger_parser`がFreezed／Retrofit向けに生成する`api_client`を利用する。比較で劣勢かつruntime未使用だったOpenAPI Generator版は、二重生成・依存・品質gateの保守費を避けるため削除し、rollback候補として保持しない。
-- API契約のsource of truthはOpenAPI 3.1.0とし、nullableは`type: [T, "null"]`または`anyOf`で表現する。契約を消費するclient／mock generatorは3.1対応版へ固定し、同じ契約からの生成差分をCIで検証する。
+- API契約のsource of truthはOpenAPI 3.1.0とし、nullableは`type: [T, "null"]`または`anyOf`で表現する。契約を消費するFlutter client／Worker generatorは3.1対応版へ固定し、同じ契約からの生成差分をCIで検証する。
 - 生成ツールのバージョンを固定する。
 - CI でコード生成を実行し、生成差分が残らないことを検証する。
 
 ## バックエンドとDB契約
 
 - バックエンドはHonoをHTTP経路・middlewareに使うTypeScript製のCloudflare Workerとし、構造化データをD1、オブジェクトをR2へ保存する。既存のFlutterアプリはOpenAPIで定義したHTTP契約を介して接続する。OpenAPIからWorkerの経路一覧と契約型、Flutterのclientを生成し、生成差分を品質ゲートで拒否する。
+- 開発・契約検証にも同じCloudflare Workerを使用し、Go製mock APIは維持しない。`mise run backend:dev`でローカルD1と接続し、`mise run backend:check`で生成同期、入力・応答契約、認証・組織分離、D1統合とWorkerビルドを検証する。Flutter adapterのunit testは引き続きadapter境界の振る舞いを確認する。
 - WorkerのHTTP handlerは認証済み要求の構文検証と応答変換を担当し、複数の業務記録を一括確定する範囲はapplication use caseが決める。domain model／serviceはHTTPやDBへ依存しない規則を持ち、repositoryはDrizzle由来の型を使うKysely照会とD1の原子的な永続化を担当する。Flutterアプリ側のUseCase層を置かない方針とは境界を分ける。詳細はADR 0059に従う。
 - 在庫の正本は、確定後に更新・削除しない在庫異動と符号付き赤黒行とする。異動行の勘定区分で倉庫内ロケーション、外部、調整を区別し、期首と棚卸差異は異動種別で区別する。同じ荷姿の商品は符号付き数量を釣り合わせ、荷姿変換では確定時の親子商品ID・子数量倍率・親数量scaleを異動ヘッダーに保存して検証する。倉庫在庫はロケーション行から導出する。商品は荷姿ごとのIDを持ち、ロットは荷姿をまたぐ商品系列に属する。荷主、階層ロケーション、自組織・取引先と各事業所は別の業務マスタとして扱う。詳細は`docs/inventory_domain_design.md`とADR 0057に従う。
 - 入荷・出荷伝票は予定を表し、作業指示・作業実績とは分ける。初期APIは伝票の下書き・発行、作業の下書き・リリース、伝票明細から作業明細への割当、作業明細の部分実績確定を扱う。入荷・出荷作業は発行済み伝票の数量を全量割り当ててからリリースし、ロケーション移動は伝票なしで扱う。一つの作業明細の割当先は一つの伝票明細に限定する。実績と赤黒在庫異動は一つのDB処理で確定し、計画数量を超える実績を拒否する。詳細はADR 0058に従う。
