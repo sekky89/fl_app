@@ -6,21 +6,16 @@ part of 'route_definition.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_RouteDefinition _$RouteDefinitionFromJson(Map<String, dynamic> json) =>
-    _RouteDefinition(
-      routeId: json['routeId'] as String,
-      screenId: json['screenId'] as String,
-      path: json['path'] as String,
-      presentation: RouteDefinitionPresentation.fromJson(
-        json['presentation'] as String,
-      ),
-      scope: RouteDefinitionScope.fromJson(json['scope'] as String),
-      parentRouteId: json['parentRouteId'] as String?,
-    );
+_RouteDefinition _$RouteDefinitionFromJson(Map<String, dynamic> json) => _RouteDefinition(
+  routeId: json['routeId'] as String,
+  screenId: json['screenId'] as String,
+  path: json['path'] as String,
+  presentation: RouteDefinitionPresentation.fromJson(json['presentation'] as String),
+  scope: RouteDefinitionScope.fromJson(json['scope'] as String),
+  parentRouteId: json['parentRouteId'] as String?,
+);
 
-Map<String, dynamic> _$RouteDefinitionToJson(
-  _RouteDefinition instance,
-) => <String, dynamic>{
+Map<String, dynamic> _$RouteDefinitionToJson(_RouteDefinition instance) => <String, dynamic>{
   'routeId': instance.routeId,
   'screenId': instance.screenId,
   'path': instance.path,

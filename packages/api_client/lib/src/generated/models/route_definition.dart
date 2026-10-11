@@ -21,6 +21,6 @@ abstract class RouteDefinition with _$RouteDefinition {
     required RouteDefinitionScope scope,
     TechnicalId? parentRouteId,
   }) = _RouteDefinition;
-  
+
   factory RouteDefinition.fromJson(Map<String, Object?> json) => _$RouteDefinitionFromJson(json);
 }

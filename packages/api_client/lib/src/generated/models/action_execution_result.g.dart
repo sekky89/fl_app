@@ -6,9 +6,7 @@ part of 'action_execution_result.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_ActionExecutionResult _$ActionExecutionResultFromJson(
-  Map<String, dynamic> json,
-) => _ActionExecutionResult(
+_ActionExecutionResult _$ActionExecutionResultFromJson(Map<String, dynamic> json) => _ActionExecutionResult(
   operationId: json['operationId'] as String,
   clientOperationId: json['clientOperationId'] as String,
   state: ActionExecutionResultState.fromJson(json['state'] as String),
@@ -18,9 +16,7 @@ _ActionExecutionResult _$ActionExecutionResultFromJson(
       .toList(),
 );
 
-Map<String, dynamic> _$ActionExecutionResultToJson(
-  _ActionExecutionResult instance,
-) => <String, dynamic>{
+Map<String, dynamic> _$ActionExecutionResultToJson(_ActionExecutionResult instance) => <String, dynamic>{
   'operationId': instance.operationId,
   'clientOperationId': instance.clientOperationId,
   'state': _$ActionExecutionResultStateEnumMap[instance.state]!,

@@ -14,8 +14,7 @@ part 'operations_client.g.dart';
 abstract class OperationsClient {
   factory OperationsClient(Dio dio, {String? baseUrl}) = _OperationsClient;
 
-  static const Map<String, dynamic> getOperationOpenapiExtras =
-      <String, dynamic>{
+  static const Map<String, dynamic> getOperationOpenapiExtras = <String, dynamic>{
     'openapi': <String, dynamic>{
       'tags': <String>["Operations"],
       'operationId': "getOperation",
@@ -37,8 +36,7 @@ abstract class OperationsClient {
     @Path('operationId') required String operationId,
     @Header('Accept-Language') required AcceptLanguage acceptLanguage,
     @Header('X-Request-Id') String? xRequestId,
-    @Extras() Map<String, dynamic>? extras =
-        OperationsClient.getOperationOpenapiExtras,
+    @Extras() Map<String, dynamic>? extras = OperationsClient.getOperationOpenapiExtras,
     @DioOptions() RequestOptions? options,
   });
 }

@@ -1,0 +1,711 @@
+-- コード区分（親区分を参照）
+CREATE TABLE `m_code_types` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 名称
+	`name` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 親コード区分ID（m_code_types参照・ルートはNULL）
+	`parent_code_type_id` integer,
+	FOREIGN KEY (`parent_code_type_id`) REFERENCES `m_code_types`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- コード
+CREATE TABLE `m_codes` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 名称
+	`name` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- コード区分ID（m_code_types参照）
+	`code_type_id` integer NOT NULL,
+	FOREIGN KEY (`code_type_id`) REFERENCES `m_code_types`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- 商品カテゴリ
+CREATE TABLE `m_item_categories` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer
+);
+--> statement-breakpoint
+-- 商品荷姿
+CREATE TABLE `m_item_packages` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 商品ID（m_items参照）
+	`item_id` integer NOT NULL,
+	-- 荷姿単位ID（m_quantity_units参照）
+	`package_unit_id` integer NOT NULL,
+	-- 1荷姿の内容数量（整数・重量換算なし）
+	`package_quantity` integer NOT NULL,
+	-- 内容数量単位ID（m_quantity_units参照）
+	`content_unit_id` integer NOT NULL,
+	-- JANコード（先頭ゼロを保持）
+	`jan_code` text,
+	-- ITFコード（先頭ゼロを保持）
+	`itf_code` text,
+	-- GTIN（先頭ゼロを保持）
+	`gtin` text,
+	FOREIGN KEY (`item_id`) REFERENCES `m_items`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`package_unit_id`) REFERENCES `m_quantity_units`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`content_unit_id`) REFERENCES `m_quantity_units`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "m_item_packages_quantity_integer_check" CHECK(typeof("m_item_packages"."package_quantity") = 'integer')
+);
+--> statement-breakpoint
+-- 商品バリエーション（荷姿に所属）
+CREATE TABLE `m_item_variants` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 商品荷姿ID（m_item_packages参照）
+	`item_package_id` integer NOT NULL,
+	-- 産地（NULL可）
+	`origin` text,
+	-- 規格（NULL可）
+	`specification` text,
+	FOREIGN KEY (`item_package_id`) REFERENCES `m_item_packages`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- 商品
+CREATE TABLE `m_items` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 商品カテゴリID（m_item_categories参照）
+	`item_category_id` integer NOT NULL,
+	-- 定貫・不定貫区分（fixed／variable）
+	`weight_type` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	FOREIGN KEY (`item_category_id`) REFERENCES `m_item_categories`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "m_items_weight_type_check" CHECK("m_items"."weight_type" in ('fixed', 'variable'))
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `m_items_code_unique` ON `m_items` (`code`);--> statement-breakpoint
+-- ロケーショングループ
+CREATE TABLE `m_location_groups` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer
+);
+--> statement-breakpoint
+-- ロケーション（親子階層・無名可）
+CREATE TABLE `m_locations` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 名称（無名の場合はNULL）
+	`name` text,
+	-- 親ロケーションID（m_locations参照・ルートはNULL）
+	`parent_location_id` integer,
+	FOREIGN KEY (`parent_location_id`) REFERENCES `m_locations`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- 物流在庫区分（TC1・TC2・DC）
+CREATE TABLE `m_logistics_stock_types` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 名称
+	`name` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `m_logistics_stock_types_code_unique` ON `m_logistics_stock_types` (`code`);--> statement-breakpoint
+-- 組織事業所
+CREATE TABLE `m_org_offices` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 名称
+	`name` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 組織ID（m_orgs参照）
+	`org_id` integer NOT NULL,
+	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- 組織
+CREATE TABLE `m_orgs` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 名称
+	`name` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer
+);
+--> statement-breakpoint
+-- 数量単位
+CREATE TABLE `m_quantity_units` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 名称
+	`name` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `m_quantity_units_code_unique` ON `m_quantity_units` (`code`);--> statement-breakpoint
+-- 在庫状態
+CREATE TABLE `m_stock_statuses` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer
+);
+--> statement-breakpoint
+-- ユーザーと組織の関連
+CREATE TABLE `m_user_org_relations` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 組織ID（m_orgs参照）
+	`org_id` integer NOT NULL,
+	-- ユーザーID（m_users参照）
+	`user_id` integer NOT NULL,
+	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`user_id`) REFERENCES `m_users`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- ユーザー
+CREATE TABLE `m_users` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 論理削除日時（UTC Unix epochミリ秒・NULLは未削除）
+	`deleted_at` integer,
+	-- 組織ID（m_orgs参照）
+	`org_id` integer NOT NULL,
+	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- 操作の冪等性と再送結果の保持
+CREATE TABLE `operation_records` (
+	-- 操作ID
+	`operation_id` text PRIMARY KEY NOT NULL,
+	-- 冪等性キー
+	`idempotency_key` text NOT NULL,
+	-- クライアント操作ID
+	`client_operation_id` text NOT NULL,
+	-- 要求内容の指紋
+	`request_fingerprint` text NOT NULL,
+	-- 確定結果JSON
+	`result_json` text NOT NULL,
+	-- 記録作成日時（UTC Unix epochミリ秒・挿入triggerで自動設定）
+	`created_at` integer DEFAULT 0 NOT NULL
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `operation_records_idempotency_key_unique` ON `operation_records` (`idempotency_key`);--> statement-breakpoint
+CREATE UNIQUE INDEX `operation_records_client_operation_id_unique` ON `operation_records` (`client_operation_id`);--> statement-breakpoint
+CREATE INDEX `operation_records_created_at_idx` ON `operation_records` (`created_at`);--> statement-breakpoint
+-- テナント接続の疎通確認レコード
+CREATE TABLE `probe_records` (
+	-- 疎通確認レコードID
+	`id` text PRIMARY KEY NOT NULL,
+	-- 疎通確認用表示ラベル
+	`label` text NOT NULL,
+	-- 疎通確認用有効フラグ
+	`enabled` integer NOT NULL,
+	-- 疎通確認用注記（NULL可）
+	`note` text
+);
+--> statement-breakpoint
+-- 組織事業所設定
+CREATE TABLE `s_org_offices` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 組織事業所ID（m_org_offices参照）
+	`org_office_id` integer NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 設定値（文字列）
+	`value` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`org_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- 組織設定
+CREATE TABLE `s_orgs` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 組織ID（m_orgs参照）
+	`org_id` integer NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 設定値（文字列）
+	`value` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- ユーザー設定
+CREATE TABLE `s_users` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- ユーザーID（m_users参照）
+	`user_id` integer NOT NULL,
+	-- コード
+	`code` text NOT NULL,
+	-- 設定値（文字列）
+	`value` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`user_id`) REFERENCES `m_users`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+-- ロット（無名可）
+CREATE TABLE `t_lots` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 名称（無名の場合はNULL）
+	`name` text,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL
+);
+--> statement-breakpoint
+-- 在庫残高（荷主・商品variant・ロケーション・ロット・在庫状態）
+CREATE TABLE `t_stock_balances` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 荷主組織ID（m_orgs参照・必須）
+	`owner_org_id` integer NOT NULL,
+	-- 商品バリエーションID（m_item_variants参照）
+	`item_variant_id` integer NOT NULL,
+	-- ロケーションID（m_locations参照・名称の有無によらず必須）
+	`location_id` integer NOT NULL,
+	-- ロットID（t_lots参照・名称の有無によらず必須）
+	`lot_id` integer NOT NULL,
+	-- 在庫状態ID（m_stock_statuses参照）
+	`stock_status_id` integer NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`owner_org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`item_variant_id`) REFERENCES `m_item_variants`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`location_id`) REFERENCES `m_locations`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`lot_id`) REFERENCES `t_lots`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`stock_status_id`) REFERENCES `m_stock_statuses`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_stock_balances_stock_key_unique` ON `t_stock_balances` (`owner_org_id`,`item_variant_id`,`location_id`,`lot_id`,`stock_status_id`);--> statement-breakpoint
+-- 在庫異動明細
+CREATE TABLE `t_stock_movement_details` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL
+);
+--> statement-breakpoint
+-- 在庫異動
+CREATE TABLE `t_stock_movements` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL
+);
+--> statement-breakpoint
+-- 取引（伝票番号を保持）
+CREATE TABLE `t_transactions` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 伝票番号（取引側で保持）
+	`voucher_number` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL
+);
+--> statement-breakpoint
+-- 伝票明細
+CREATE TABLE `t_voucher_details` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 伝票ID（t_vouchers参照）
+	`voucher_id` integer NOT NULL,
+	-- 商品バリエーションID（m_item_variants参照）
+	`item_variant_id` integer NOT NULL,
+	-- 荷姿数量（0以上の整数）
+	`package_quantity` integer NOT NULL,
+	-- バラ数量（0以上の整数）
+	`loose_quantity` integer NOT NULL,
+	-- 入数（1以上の整数）
+	`units_per_package` integer NOT NULL,
+	-- 単位重量（NUMERIC・単位と精度は未定・NULL可）
+	`unit_weight` numeric,
+	-- 取引行番号（1以上の整数）
+	`transaction_line_number` integer NOT NULL,
+	-- 物流在庫区分ID（m_logistics_stock_types参照・在庫状態とは独立）
+	`logistics_stock_type_id` integer NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`voucher_id`) REFERENCES `t_vouchers`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`item_variant_id`) REFERENCES `m_item_variants`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`logistics_stock_type_id`) REFERENCES `m_logistics_stock_types`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_voucher_details_package_quantity_check" CHECK(typeof("t_voucher_details"."package_quantity") = 'integer' and "t_voucher_details"."package_quantity" >= 0),
+	CONSTRAINT "t_voucher_details_loose_quantity_check" CHECK(typeof("t_voucher_details"."loose_quantity") = 'integer' and "t_voucher_details"."loose_quantity" >= 0),
+	CONSTRAINT "t_voucher_details_units_per_package_check" CHECK(typeof("t_voucher_details"."units_per_package") = 'integer' and "t_voucher_details"."units_per_package" >= 1),
+	CONSTRAINT "t_voucher_details_transaction_line_check" CHECK(typeof("t_voucher_details"."transaction_line_number") = 'integer' and "t_voucher_details"."transaction_line_number" >= 1)
+);
+--> statement-breakpoint
+-- 伝票（入荷・入庫・出庫・出荷などの予定）
+CREATE TABLE `t_vouchers` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 取引ID（t_transactions参照）
+	`transaction_id` integer NOT NULL,
+	-- 伝票種別
+	`voucher_type` text NOT NULL,
+	-- 出荷予定日（YYYY-MM-DD・NULL可）
+	`planned_shipment_date` text,
+	-- 入荷予定日（YYYY-MM-DD・NULL可）
+	`planned_receipt_date` text,
+	-- 作業予定日（YYYY-MM-DD・NULL可）
+	`planned_work_date` text,
+	-- 納品元事業所ID（m_org_offices参照・NULL可）
+	`delivery_from_office_id` integer,
+	-- 納品先事業所ID（m_org_offices参照・NULL可）
+	`delivery_to_office_id` integer,
+	-- 最終納品先事業所ID（m_org_offices参照・NULL可）
+	`final_delivery_to_office_id` integer,
+	-- 備考（NULL可）
+	`remarks` text,
+	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`transaction_id`) REFERENCES `t_transactions`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`delivery_from_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`delivery_to_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`final_delivery_to_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action
+);
+
+--> statement-breakpoint
+CREATE TRIGGER `m_orgs_updated_at` AFTER UPDATE ON `m_orgs`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_orgs` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_org_offices_updated_at` AFTER UPDATE ON `m_org_offices`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_org_offices` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_users_updated_at` AFTER UPDATE ON `m_users`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_users` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_user_org_relations_updated_at` AFTER UPDATE ON `m_user_org_relations`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_user_org_relations` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_code_types_updated_at` AFTER UPDATE ON `m_code_types`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_code_types` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_codes_updated_at` AFTER UPDATE ON `m_codes`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_codes` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_quantity_units_updated_at` AFTER UPDATE ON `m_quantity_units`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_quantity_units` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_items_updated_at` AFTER UPDATE ON `m_items`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_items` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_item_packages_updated_at` AFTER UPDATE ON `m_item_packages`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_item_packages` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_item_variants_updated_at` AFTER UPDATE ON `m_item_variants`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_item_variants` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_item_categories_updated_at` AFTER UPDATE ON `m_item_categories`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_item_categories` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_location_groups_updated_at` AFTER UPDATE ON `m_location_groups`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_location_groups` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_stock_statuses_updated_at` AFTER UPDATE ON `m_stock_statuses`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_stock_statuses` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_logistics_stock_types_updated_at` AFTER UPDATE ON `m_logistics_stock_types`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_logistics_stock_types` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `m_locations_updated_at` AFTER UPDATE ON `m_locations`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `m_locations` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_lots_updated_at` AFTER UPDATE ON `t_lots`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_lots` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_transactions_updated_at` AFTER UPDATE ON `t_transactions`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_transactions` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_vouchers_updated_at` AFTER UPDATE ON `t_vouchers`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_vouchers` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_voucher_details_updated_at` AFTER UPDATE ON `t_voucher_details`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_voucher_details` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_stock_movements_updated_at` AFTER UPDATE ON `t_stock_movements`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_stock_movements` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_stock_movement_details_updated_at` AFTER UPDATE ON `t_stock_movement_details`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_stock_movement_details` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `t_stock_balances_updated_at` AFTER UPDATE ON `t_stock_balances`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `t_stock_balances` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `s_orgs_updated_at` AFTER UPDATE ON `s_orgs`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `s_orgs` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `s_org_offices_updated_at` AFTER UPDATE ON `s_org_offices`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `s_org_offices` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `s_users_updated_at` AFTER UPDATE ON `s_users`
+WHEN NEW.updated_at = OLD.updated_at
+  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+  UPDATE `s_users` SET updated_at = cast(unixepoch('subsec') * 1000 as integer)
+  WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `operation_records_created_at_insert` AFTER INSERT ON `operation_records`
+WHEN NEW.created_at = 0 BEGIN
+  UPDATE `operation_records` SET `created_at` = CAST(strftime('%s', 'now') AS INTEGER) * 1000
+  WHERE `operation_id` = NEW.operation_id;
+END;

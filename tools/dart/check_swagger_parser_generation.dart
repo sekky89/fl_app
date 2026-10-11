@@ -16,8 +16,11 @@ Future<void> main(List<String> arguments) async {
 
   final generated = Directory.fromUri(package.absolute.uri.resolve('lib/src/generated/'));
   final before = _sources(generated);
+  // The parser overwrites current files but does not remove retired API outputs.
+  if (generated.existsSync()) generated.deleteSync(recursive: true);
   await _run(Platform.resolvedExecutable, const ['run', 'swagger_parser'], package.path);
   await _run(Platform.resolvedExecutable, const ['run', 'build_runner', 'build'], package.path);
+  await _run(Platform.resolvedExecutable, ['format', generated.path], package.path);
 
   if (!checkOnly) {
     stdout.writeln('swagger_parser generated sources updated.');

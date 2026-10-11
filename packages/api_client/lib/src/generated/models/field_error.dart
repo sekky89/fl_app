@@ -20,6 +20,6 @@ abstract class FieldError with _$FieldError {
     /// Item whose action input failed validation; omitted for request-wide fields
     String? targetItemId,
   }) = _FieldError;
-  
+
   factory FieldError.fromJson(Map<String, Object?> json) => _$FieldErrorFromJson(json);
 }

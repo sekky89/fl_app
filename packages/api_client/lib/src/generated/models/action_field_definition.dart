@@ -19,12 +19,11 @@ abstract class ActionFieldDefinition with _$ActionFieldDefinition {
     required ActionFieldDefinitionValueType valueType,
 
     /// The name has been replaced because it contains a keyword. Original name: `required`.
-    @JsonKey(name: 'required')
-    required bool requiredValue,
+    @JsonKey(name: 'required') required bool requiredValue,
     int? maxLength,
     num? minimum,
     num? maximum,
   }) = _ActionFieldDefinition;
-  
+
   factory ActionFieldDefinition.fromJson(Map<String, Object?> json) => _$ActionFieldDefinitionFromJson(json);
 }

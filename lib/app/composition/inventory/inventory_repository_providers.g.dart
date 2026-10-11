@@ -8,12 +8,12 @@ part of 'inventory_repository_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composes stateless inventory reads for the configured API and language.
+/// Composes inventory reads while the replacement API is pending.
 
 @ProviderFor(inventoryRepository)
 final inventoryRepositoryProvider = InventoryRepositoryProvider._();
 
-/// Composes stateless inventory reads for the configured API and language.
+/// Composes inventory reads while the replacement API is pending.
 
 final class InventoryRepositoryProvider
     extends
@@ -23,7 +23,7 @@ final class InventoryRepositoryProvider
           InventoryRepository
         >
     with $Provider<InventoryRepository> {
-  /// Composes stateless inventory reads for the configured API and language.
+  /// Composes inventory reads while the replacement API is pending.
   InventoryRepositoryProvider._()
     : super(
         from: null,
@@ -59,4 +59,4 @@ final class InventoryRepositoryProvider
 }
 
 String _$inventoryRepositoryHash() =>
-    r'85b3ffdd57dbf6ea5e28cb6d362acbefe5f6e0db';
+    r'78201281d97c12593a0b908244f37dd2d8e5d7e6';

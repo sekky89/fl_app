@@ -9,5 +9,7 @@ part of 'action_input.dart';
 _ActionInput _$ActionInputFromJson(Map<String, dynamic> json) =>
     _ActionInput(fieldId: json['fieldId'] as String, value: json['value']);
 
-Map<String, dynamic> _$ActionInputToJson(_ActionInput instance) =>
-    <String, dynamic>{'fieldId': instance.fieldId, 'value': instance.value};
+Map<String, dynamic> _$ActionInputToJson(_ActionInput instance) => <String, dynamic>{
+  'fieldId': instance.fieldId,
+  'value': instance.value,
+};

@@ -4,7 +4,7 @@ import app from "../src/index.ts";
 import type { WorkerEnv } from "../src/auth.ts";
 
 test("Hono answers a write preflight before authentication", async () => {
-  const request = new Request("http://localhost/v1/stock-postings", {
+  const request = new Request("http://localhost/v1/session/configuration", {
     method: "OPTIONS",
     headers: {
       Origin: "https://example.com",

@@ -5,17 +5,12 @@
 import 'package:dio/dio.dart';
 
 import 'clients/session_client.dart';
-import 'clients/workflows_client.dart';
 import 'clients/operations_client.dart';
-import 'clients/masters_client.dart';
-import 'clients/business_documents_client.dart';
-import 'clients/warehouse_works_client.dart';
-import 'clients/inventory_client.dart';
 
 /// Camel API `v0.2.0`.
 ///
-/// Tenant-scoped API for warehouse master data, inventory posting, counts,.
-/// and the existing concept-validation workflows.
+/// Tenant-scoped session and operation infrastructure API.
+/// Business API replacements are pending; initial business models are retained.
 ///
 /// The application loads up to eight workflow definitions during Session loading.
 /// Every workflow starts with a Step 1 list. Selecting a Step 1 item opens a.
@@ -26,11 +21,7 @@ import 'clients/inventory_client.dart';
 /// code or arbitrary Widget definitions.
 ///
 class ApiClient {
-  ApiClient(
-    Dio dio, {
-    String? baseUrl,
-  })  : _dio = dio,
-        _baseUrl = baseUrl;
+  ApiClient(Dio dio, {String? baseUrl}) : _dio = dio, _baseUrl = baseUrl;
 
   final Dio _dio;
   final String? _baseUrl;
@@ -38,24 +29,9 @@ class ApiClient {
   static String get version => '0.2.0';
 
   SessionClient? _session;
-  WorkflowsClient? _workflows;
   OperationsClient? _operations;
-  MastersClient? _masters;
-  BusinessDocumentsClient? _businessDocuments;
-  WarehouseWorksClient? _warehouseWorks;
-  InventoryClient? _inventory;
 
   SessionClient get session => _session ??= SessionClient(_dio, baseUrl: _baseUrl);
 
-  WorkflowsClient get workflows => _workflows ??= WorkflowsClient(_dio, baseUrl: _baseUrl);
-
   OperationsClient get operations => _operations ??= OperationsClient(_dio, baseUrl: _baseUrl);
-
-  MastersClient get masters => _masters ??= MastersClient(_dio, baseUrl: _baseUrl);
-
-  BusinessDocumentsClient get businessDocuments => _businessDocuments ??= BusinessDocumentsClient(_dio, baseUrl: _baseUrl);
-
-  WarehouseWorksClient get warehouseWorks => _warehouseWorks ??= WarehouseWorksClient(_dio, baseUrl: _baseUrl);
-
-  InventoryClient get inventory => _inventory ??= InventoryClient(_dio, baseUrl: _baseUrl);
 }

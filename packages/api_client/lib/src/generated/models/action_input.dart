@@ -17,6 +17,6 @@ abstract class ActionInput with _$ActionInput {
     /// Value validated against the ActionFieldDefinition selected during Session loading
     required dynamic value,
   }) = _ActionInput;
-  
+
   factory ActionInput.fromJson(Map<String, Object?> json) => _$ActionInputFromJson(json);
 }

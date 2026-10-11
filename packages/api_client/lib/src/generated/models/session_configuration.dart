@@ -21,6 +21,6 @@ abstract class SessionConfiguration with _$SessionConfiguration {
     required List<WorkflowDefinition> workflows,
     required List<RouteDefinition> routes,
   }) = _SessionConfiguration;
-  
+
   factory SessionConfiguration.fromJson(Map<String, Object?> json) => _$SessionConfigurationFromJson(json);
 }

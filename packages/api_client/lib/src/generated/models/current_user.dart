@@ -9,10 +9,7 @@ part 'current_user.g.dart';
 
 @Freezed()
 abstract class CurrentUser with _$CurrentUser {
-  const factory CurrentUser({
-    required String userId,
-    required String displayName,
-  }) = _CurrentUser;
-  
+  const factory CurrentUser({required String userId, required String displayName}) = _CurrentUser;
+
   factory CurrentUser.fromJson(Map<String, Object?> json) => _$CurrentUserFromJson(json);
 }

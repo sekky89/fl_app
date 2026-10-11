@@ -11,11 +11,8 @@ part 'step1_item_page.g.dart';
 
 @Freezed()
 abstract class Step1ItemPage with _$Step1ItemPage {
-  const factory Step1ItemPage({
-    required List<Step1Item> items,
-    required bool hasMore,
-    String? nextCursor,
-  }) = _Step1ItemPage;
-  
+  const factory Step1ItemPage({required List<Step1Item> items, required bool hasMore, String? nextCursor}) =
+      _Step1ItemPage;
+
   factory Step1ItemPage.fromJson(Map<String, Object?> json) => _$Step1ItemPageFromJson(json);
 }

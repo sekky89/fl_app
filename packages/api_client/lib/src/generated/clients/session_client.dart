@@ -14,8 +14,7 @@ part 'session_client.g.dart';
 abstract class SessionClient {
   factory SessionClient(Dio dio, {String? baseUrl}) = _SessionClient;
 
-  static const Map<String, dynamic> getSessionConfigurationOpenapiExtras =
-      <String, dynamic>{
+  static const Map<String, dynamic> getSessionConfigurationOpenapiExtras = <String, dynamic>{
     'openapi': <String, dynamic>{
       'tags': <String>["Session"],
       'operationId': "getSessionConfiguration",
@@ -36,8 +35,7 @@ abstract class SessionClient {
   Future<HttpResponse<SessionConfiguration>> getSessionConfiguration({
     @Header('Accept-Language') required AcceptLanguage acceptLanguage,
     @Header('X-Request-Id') String? xRequestId,
-    @Extras() Map<String, dynamic>? extras =
-        SessionClient.getSessionConfigurationOpenapiExtras,
+    @Extras() Map<String, dynamic>? extras = SessionClient.getSessionConfigurationOpenapiExtras,
     @DioOptions() RequestOptions? options,
   });
 }

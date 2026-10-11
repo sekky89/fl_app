@@ -24,13 +24,6 @@ ApiClientConnection inventoryApiClient(Ref ref) {
 String inventoryApiAcceptLanguage(Ref ref) =>
     ref.watch(appLocaleControllerProvider.select((locale) => locale.acceptLanguage));
 
-/// Composes remote inventory updates from the configured client and language.
+/// Composes unavailable updates while the replacement inventory API is pending.
 @Riverpod(keepAlive: true)
-InventoryRemoteSubmissionService inventoryRemoteSubmissionService(Ref ref) {
-  final client = ref.watch(inventoryApiClientProvider);
-  return ApiInventorySubmissionService(
-    api: client.workflows,
-    operationsApi: client.operations,
-    acceptLanguage: ref.watch(inventoryApiAcceptLanguageProvider),
-  );
-}
+InventoryRemoteSubmissionService inventoryRemoteSubmissionService(Ref ref) => const ApiInventorySubmissionService();

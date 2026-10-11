@@ -20,6 +20,6 @@ abstract class ListStepDefinition with _$ListStepDefinition {
     required LocalizedText title,
     List<TechnicalId>? filterIds,
   }) = _ListStepDefinition;
-  
+
   factory ListStepDefinition.fromJson(Map<String, Object?> json) => _$ListStepDefinitionFromJson(json);
 }

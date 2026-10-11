@@ -17,6 +17,6 @@ abstract class ErrorResponse with _$ErrorResponse {
     required List<ErrorParameter> parameters,
     required bool retryable,
   }) = _ErrorResponse;
-  
+
   factory ErrorResponse.fromJson(Map<String, Object?> json) => _$ErrorResponseFromJson(json);
 }

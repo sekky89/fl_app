@@ -2,23 +2,25 @@ import { D1Dialect } from "@notsplol/kysely-d1";
 import type { Kyselify } from "drizzle-orm/kysely";
 import { Kysely } from "kysely";
 import {
-  businessDocumentLines, businessDocuments, inventoryCountLines, inventoryCounts,
-  locations, lots, operationRecords, packageContents, parties, partyRoles,
-  partySites, probeRecords, productFamilies, productIdentifiers, products,
-  stockPostingLines, stockPostings, warehouseWorkLines, warehouseWorks,
-  warehouses, workAllocations, workResults,
+  mOrgs, mOrgOffices, mUsers, mUserOrgRelations, mCodeTypes, mCodes,
+  mQuantityUnits, mItems, mItemPackages, mItemVariants, mItemCategories, mLocations, mLocationGroups, mStockStatuses, mLogisticsStockTypes,
+  tLots, tTransactions, tVouchers, tVoucherDetails,
+  tStockMovements, tStockMovementDetails, tStockBalances,
+  sOrgs, sOrgOffices, sUsers, probeRecords, operationRecords,
 } from "./schema.ts";
 
 const tables = {
-  parties, party_roles: partyRoles, party_sites: partySites, warehouses, locations,
-  product_families: productFamilies, products, product_identifiers: productIdentifiers,
-  package_contents: packageContents, lots, business_documents: businessDocuments,
-  business_document_lines: businessDocumentLines, warehouse_works: warehouseWorks,
-  warehouse_work_lines: warehouseWorkLines, work_allocations: workAllocations,
-  work_results: workResults, inventory_counts: inventoryCounts,
-  inventory_count_lines: inventoryCountLines, stock_postings: stockPostings,
-  stock_posting_lines: stockPostingLines, probe_records: probeRecords,
-  operation_records: operationRecords,
+  m_orgs: mOrgs, m_org_offices: mOrgOffices, m_users: mUsers,
+  m_user_org_relations: mUserOrgRelations, m_code_types: mCodeTypes, m_codes: mCodes,
+  m_quantity_units: mQuantityUnits, m_items: mItems, m_item_packages: mItemPackages, m_item_variants: mItemVariants,
+  m_item_categories: mItemCategories,
+  m_locations: mLocations, m_location_groups: mLocationGroups, m_stock_statuses: mStockStatuses,
+  m_logistics_stock_types: mLogisticsStockTypes,
+  t_lots: tLots, t_transactions: tTransactions, t_vouchers: tVouchers, t_voucher_details: tVoucherDetails,
+  t_stock_movements: tStockMovements, t_stock_movement_details: tStockMovementDetails,
+  t_stock_balances: tStockBalances,
+  s_orgs: sOrgs, s_org_offices: sOrgOffices, s_users: sUsers,
+  probe_records: probeRecords, operation_records: operationRecords,
 } as const;
 
 // A table key must match the actual Drizzle SQL table name at compile time.

@@ -17,12 +17,11 @@ _Step1Item _$Step1ItemFromJson(Map<String, dynamic> json) => _Step1Item(
   subtitle: json['subtitle'] as String?,
 );
 
-Map<String, dynamic> _$Step1ItemToJson(_Step1Item instance) =>
-    <String, dynamic>{
-      'itemId': instance.itemId,
-      'version': instance.version,
-      'title': instance.title,
-      'status': instance.status,
-      'displayValues': instance.displayValues,
-      'subtitle': instance.subtitle,
-    };
+Map<String, dynamic> _$Step1ItemToJson(_Step1Item instance) => <String, dynamic>{
+  'itemId': instance.itemId,
+  'version': instance.version,
+  'title': instance.title,
+  'status': instance.status,
+  'displayValues': instance.displayValues,
+  'subtitle': instance.subtitle,
+};

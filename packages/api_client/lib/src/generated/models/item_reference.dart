@@ -9,11 +9,8 @@ part 'item_reference.g.dart';
 
 @Freezed()
 abstract class ItemReference with _$ItemReference {
-  const factory ItemReference({
-    required String itemId,
-    required String version,
-    required String title,
-  }) = _ItemReference;
-  
+  const factory ItemReference({required String itemId, required String version, required String title}) =
+      _ItemReference;
+
   factory ItemReference.fromJson(Map<String, Object?> json) => _$ItemReferenceFromJson(json);
 }

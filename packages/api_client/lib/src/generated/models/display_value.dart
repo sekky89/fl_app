@@ -12,11 +12,8 @@ part 'display_value.g.dart';
 
 @Freezed()
 abstract class DisplayValue with _$DisplayValue {
-  const factory DisplayValue({
-    required TechnicalId fieldId,
-    required LocalizedText label,
-    required String value,
-  }) = _DisplayValue;
-  
+  const factory DisplayValue({required TechnicalId fieldId, required LocalizedText label, required String value}) =
+      _DisplayValue;
+
   factory DisplayValue.fromJson(Map<String, Object?> json) => _$DisplayValueFromJson(json);
 }

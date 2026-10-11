@@ -21,6 +21,6 @@ abstract class Step2Item with _$Step2Item {
     required List<TechnicalId> availableActionIds,
     String? subtitle,
   }) = _Step2Item;
-  
+
   factory Step2Item.fromJson(Map<String, Object?> json) => _$Step2ItemFromJson(json);
 }

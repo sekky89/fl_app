@@ -4,7 +4,7 @@ import { createDatabase } from "../db/client.ts";
 const BATCH_SIZE = 500;
 const MAX_BATCHES = 20;
 
-/** Delete expired replay payloads. Posting audit IDs remain in stock_postings. */
+/** Delete expired replay payloads without affecting business records. */
 export async function cleanupExpiredOperationResults(
   binding: D1Database, upperBound: string, legacyCutoff: number,
 ): Promise<number> {

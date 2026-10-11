@@ -9,10 +9,7 @@ part 'localized_text.g.dart';
 
 @Freezed()
 abstract class LocalizedText with _$LocalizedText {
-  const factory LocalizedText({
-    required String ja,
-    required String en,
-  }) = _LocalizedText;
-  
+  const factory LocalizedText({required String ja, required String en}) = _LocalizedText;
+
   factory LocalizedText.fromJson(Map<String, Object?> json) => _$LocalizedTextFromJson(json);
 }

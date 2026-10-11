@@ -19,6 +19,6 @@ abstract class ActionExecutionResult with _$ActionExecutionResult {
     required DateTime completedAt,
     required List<ActionItemResult> itemResults,
   }) = _ActionExecutionResult;
-  
+
   factory ActionExecutionResult.fromJson(Map<String, Object?> json) => _$ActionExecutionResultFromJson(json);
 }

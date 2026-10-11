@@ -15,9 +15,6 @@ final class ApiClientConnection {
   /// API operations for the authenticated session snapshot.
   SessionClient get session => client.session;
 
-  /// API operations for workflow reads and actions.
-  WorkflowsClient get workflows => client.workflows;
-
   /// API operations for polling asynchronous action completion.
   OperationsClient get operations => client.operations;
 

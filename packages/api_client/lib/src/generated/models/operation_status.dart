@@ -21,6 +21,6 @@ abstract class OperationStatus with _$OperationStatus {
     ActionExecutionResult? result,
     ErrorResponse? error,
   }) = _OperationStatus;
-  
+
   factory OperationStatus.fromJson(Map<String, Object?> json) => _$OperationStatusFromJson(json);
 }

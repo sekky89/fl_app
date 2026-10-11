@@ -26,6 +26,6 @@ abstract class WorkflowDefinition with _$WorkflowDefinition {
     required ListStepDefinition step2,
     required List<ActionDefinition> actions,
   }) = _WorkflowDefinition;
-  
+
   factory WorkflowDefinition.fromJson(Map<String, Object?> json) => _$WorkflowDefinitionFromJson(json);
 }

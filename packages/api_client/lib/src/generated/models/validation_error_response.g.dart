@@ -6,9 +6,7 @@ part of 'validation_error_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_ValidationErrorResponse _$ValidationErrorResponseFromJson(
-  Map<String, dynamic> json,
-) => _ValidationErrorResponse(
+_ValidationErrorResponse _$ValidationErrorResponseFromJson(Map<String, dynamic> json) => _ValidationErrorResponse(
   errorId: json['errorId'] as String,
   code: json['code'] as String,
   parameters: (json['parameters'] as List<dynamic>)
@@ -20,9 +18,7 @@ _ValidationErrorResponse _$ValidationErrorResponseFromJson(
       .toList(),
 );
 
-Map<String, dynamic> _$ValidationErrorResponseToJson(
-  _ValidationErrorResponse instance,
-) => <String, dynamic>{
+Map<String, dynamic> _$ValidationErrorResponseToJson(_ValidationErrorResponse instance) => <String, dynamic>{
   'errorId': instance.errorId,
   'code': instance.code,
   'parameters': instance.parameters,

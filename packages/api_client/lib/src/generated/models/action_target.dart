@@ -16,6 +16,6 @@ abstract class ActionTarget with _$ActionTarget {
     required String expectedVersion,
     required List<ActionInput> inputs,
   }) = _ActionTarget;
-  
+
   factory ActionTarget.fromJson(Map<String, Object?> json) => _$ActionTargetFromJson(json);
 }
