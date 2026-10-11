@@ -1,9 +1,9 @@
 [tools]
-android-sdk = "23.0"
+"vfox:jdx/vfox-android-sdk" = "23.0"
 flutter = { version = "3.47.6", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json", platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } } }
-fnox = "1.36.0"
-age = "1.3.2"
-java = "temurin-17.0.20+101"
+fnox = { version = "1", workflow = "release.yml" }
+age = "1"
+java = "25"
 lefthook = "2.1.16"
 ruby = "4.0.7"
 bun = "1.4.2"
@@ -178,7 +178,7 @@ run = [
 ]
 
 [tasks."update:widgetbook-goldens"]
-description = "Regenerate and review representative Widgetbook Golden baselines for the current host OS"
+description = "Regenerate the representative Widgetbook Golden baselines intentionally"
 dir = "{{config_root}}/apps/widgetbook"
 depends = ["install:very-good"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
@@ -269,10 +269,7 @@ run = [
 [tasks."architecture:lints"]
 description = "Test architecture lint rules and analyze the workspace with official Analyzer Plugins"
 dir = "{{config_root}}"
-run = [
-  "mise run architecture:lints:test",
-  "mise run analyze",
-]
+run = ["mise run architecture:lints:test", "mise run analyze"]
 
 [tasks."architecture:lints:test"]
 description = "Run resolved-AST architecture lint regression tests"
@@ -329,13 +326,24 @@ description = "Check the cf Worker build, OpenAPI contract, and D1 integration"
 dir = "{{config_root}}/backend"
 depends = ["backend:install"]
 env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
-run = ["bun run api:check", "bun ../tools/checks/src/openapi/generate-hono-routes.ts .. --check", "bun ../tools/checks/src/openapi/generate-request-validators.ts .. --check", "bun run typecheck", "bun run test", "fnox -P dev exec -- ./node_modules/.bin/cf deploy --dry-run"]
+run = [
+  "bun run api:check",
+  "bun ../tools/checks/src/openapi/generate-hono-routes.ts .. --check",
+  "bun ../tools/checks/src/openapi/generate-request-validators.ts .. --check",
+  "bun run typecheck",
+  "bun run test",
+  "fnox -P dev exec -- ./node_modules/.bin/cf deploy --dry-run",
+]
 
 [tasks."backend:api:generate"]
 description = "Generate Worker contract types from OpenAPI"
 dir = "{{config_root}}/backend"
 depends = ["backend:install"]
-run = ["bun run api:generate", "bun ../tools/checks/src/openapi/generate-hono-routes.ts ..", "bun ../tools/checks/src/openapi/generate-request-validators.ts .."]
+run = [
+  "bun run api:generate",
+  "bun ../tools/checks/src/openapi/generate-hono-routes.ts ..",
+  "bun ../tools/checks/src/openapi/generate-request-validators.ts ..",
+]
 
 [tasks."backend:seed:local"]
 description = "Add neutral sample records to each local D1 database"
