@@ -377,11 +377,11 @@ extension SessionStatePatterns on SessionState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionSplash value)?  splash,TResult Function( SessionUnauthenticated value)?  unauthenticated,TResult Function( SessionLoading value)?  loading,TResult Function( SessionReady value)?  ready,TResult Function( SessionLoadError value)?  loadError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionBootstrap value)?  bootstrap,TResult Function( SessionUnauthenticated value)?  unauthenticated,TResult Function( SessionLoading value)?  loading,TResult Function( SessionReady value)?  ready,TResult Function( SessionLoadError value)?  loadError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case SessionSplash() when splash != null:
-return splash(_that);case SessionUnauthenticated() when unauthenticated != null:
+case SessionBootstrap() when bootstrap != null:
+return bootstrap(_that);case SessionUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that);case SessionLoading() when loading != null:
 return loading(_that);case SessionReady() when ready != null:
 return ready(_that);case SessionLoadError() when loadError != null:
@@ -403,11 +403,11 @@ return loadError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionSplash value)  splash,required TResult Function( SessionUnauthenticated value)  unauthenticated,required TResult Function( SessionLoading value)  loading,required TResult Function( SessionReady value)  ready,required TResult Function( SessionLoadError value)  loadError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionBootstrap value)  bootstrap,required TResult Function( SessionUnauthenticated value)  unauthenticated,required TResult Function( SessionLoading value)  loading,required TResult Function( SessionReady value)  ready,required TResult Function( SessionLoadError value)  loadError,}){
 final _that = this;
 switch (_that) {
-case SessionSplash():
-return splash(_that);case SessionUnauthenticated():
+case SessionBootstrap():
+return bootstrap(_that);case SessionUnauthenticated():
 return unauthenticated(_that);case SessionLoading():
 return loading(_that);case SessionReady():
 return ready(_that);case SessionLoadError():
@@ -425,11 +425,11 @@ return loadError(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionSplash value)?  splash,TResult? Function( SessionUnauthenticated value)?  unauthenticated,TResult? Function( SessionLoading value)?  loading,TResult? Function( SessionReady value)?  ready,TResult? Function( SessionLoadError value)?  loadError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionBootstrap value)?  bootstrap,TResult? Function( SessionUnauthenticated value)?  unauthenticated,TResult? Function( SessionLoading value)?  loading,TResult? Function( SessionReady value)?  ready,TResult? Function( SessionLoadError value)?  loadError,}){
 final _that = this;
 switch (_that) {
-case SessionSplash() when splash != null:
-return splash(_that);case SessionUnauthenticated() when unauthenticated != null:
+case SessionBootstrap() when bootstrap != null:
+return bootstrap(_that);case SessionUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that);case SessionLoading() when loading != null:
 return loading(_that);case SessionReady() when ready != null:
 return ready(_that);case SessionLoadError() when loadError != null:
@@ -450,10 +450,10 @@ return loadError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  splash,TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult Function( AppConfig appConfig)?  loading,TResult Function( AppConfig appConfig,  SessionConfiguration configuration)?  ready,TResult Function( AppConfig appConfig,  SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  bootstrap,TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult Function( AppConfig appConfig)?  loading,TResult Function( AppConfig appConfig,  SessionConfiguration configuration)?  ready,TResult Function( AppConfig appConfig,  SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case SessionSplash() when splash != null:
-return splash(_that.appConfig,_that.activeStep,_that.failure);case SessionUnauthenticated() when unauthenticated != null:
+case SessionBootstrap() when bootstrap != null:
+return bootstrap(_that.appConfig,_that.activeStep,_that.failure);case SessionUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that.appConfig,_that.authenticationFailure);case SessionLoading() when loading != null:
 return loading(_that.appConfig);case SessionReady() when ready != null:
 return ready(_that.appConfig,_that.configuration);case SessionLoadError() when loadError != null:
@@ -475,10 +475,10 @@ return loadError(_that.appConfig,_that.kind,_that.issues);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)  splash,required TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)  unauthenticated,required TResult Function( AppConfig appConfig)  loading,required TResult Function( AppConfig appConfig,  SessionConfiguration configuration)  ready,required TResult Function( AppConfig appConfig,  SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)  loadError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)  bootstrap,required TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)  unauthenticated,required TResult Function( AppConfig appConfig)  loading,required TResult Function( AppConfig appConfig,  SessionConfiguration configuration)  ready,required TResult Function( AppConfig appConfig,  SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)  loadError,}) {final _that = this;
 switch (_that) {
-case SessionSplash():
-return splash(_that.appConfig,_that.activeStep,_that.failure);case SessionUnauthenticated():
+case SessionBootstrap():
+return bootstrap(_that.appConfig,_that.activeStep,_that.failure);case SessionUnauthenticated():
 return unauthenticated(_that.appConfig,_that.authenticationFailure);case SessionLoading():
 return loading(_that.appConfig);case SessionReady():
 return ready(_that.appConfig,_that.configuration);case SessionLoadError():
@@ -496,10 +496,10 @@ return loadError(_that.appConfig,_that.kind,_that.issues);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  splash,TResult? Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult? Function( AppConfig appConfig)?  loading,TResult? Function( AppConfig appConfig,  SessionConfiguration configuration)?  ready,TResult? Function( AppConfig appConfig,  SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  bootstrap,TResult? Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult? Function( AppConfig appConfig)?  loading,TResult? Function( AppConfig appConfig,  SessionConfiguration configuration)?  ready,TResult? Function( AppConfig appConfig,  SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,}) {final _that = this;
 switch (_that) {
-case SessionSplash() when splash != null:
-return splash(_that.appConfig,_that.activeStep,_that.failure);case SessionUnauthenticated() when unauthenticated != null:
+case SessionBootstrap() when bootstrap != null:
+return bootstrap(_that.appConfig,_that.activeStep,_that.failure);case SessionUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that.appConfig,_that.authenticationFailure);case SessionLoading() when loading != null:
 return loading(_that.appConfig);case SessionReady() when ready != null:
 return ready(_that.appConfig,_that.configuration);case SessionLoadError() when loadError != null:
@@ -514,8 +514,8 @@ return loadError(_that.appConfig,_that.kind,_that.issues);case _:
 /// @nodoc
 
 
-class SessionSplash implements SessionState {
-  const SessionSplash({this.appConfig, this.activeStep, this.failure});
+class SessionBootstrap implements SessionState {
+  const SessionBootstrap({this.appConfig, this.activeStep, this.failure});
   
 
 @override final  AppConfig? appConfig;
@@ -526,13 +526,13 @@ class SessionSplash implements SessionState {
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$SessionSplashCopyWith<SessionSplash> get copyWith => _$SessionSplashCopyWithImpl<SessionSplash>(this, _$identity);
+$SessionBootstrapCopyWith<SessionBootstrap> get copyWith => _$SessionBootstrapCopyWithImpl<SessionBootstrap>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionSplash&&(identical(other.appConfig, appConfig) || other.appConfig == appConfig)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionBootstrap&&(identical(other.appConfig, appConfig) || other.appConfig == appConfig)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
@@ -543,15 +543,15 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'SessionState.splash(appConfig: $appConfig, activeStep: $activeStep, failure: $failure)';
+    return 'SessionState.bootstrap(appConfig: $appConfig, activeStep: $activeStep, failure: $failure)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $SessionSplashCopyWith<$Res> implements $SessionStateCopyWith<$Res> {
-  factory $SessionSplashCopyWith(SessionSplash value, $Res Function(SessionSplash) _then) = _$SessionSplashCopyWithImpl;
+abstract mixin class $SessionBootstrapCopyWith<$Res> implements $SessionStateCopyWith<$Res> {
+  factory $SessionBootstrapCopyWith(SessionBootstrap value, $Res Function(SessionBootstrap) _then) = _$SessionBootstrapCopyWithImpl;
 @override @useResult
 $Res call({
  AppConfig? appConfig, StartupStep? activeStep, StartupFailure? failure
@@ -562,17 +562,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$SessionSplashCopyWithImpl<$Res>
-    implements $SessionSplashCopyWith<$Res> {
-  _$SessionSplashCopyWithImpl(this._self, this._then);
+class _$SessionBootstrapCopyWithImpl<$Res>
+    implements $SessionBootstrapCopyWith<$Res> {
+  _$SessionBootstrapCopyWithImpl(this._self, this._then);
 
-  final SessionSplash _self;
-  final $Res Function(SessionSplash) _then;
+  final SessionBootstrap _self;
+  final $Res Function(SessionBootstrap) _then;
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? appConfig = freezed,Object? activeStep = freezed,Object? failure = freezed,}) {
-  return _then(SessionSplash(
+  return _then(SessionBootstrap(
 appConfig: freezed == appConfig ? _self.appConfig : appConfig // ignore: cast_nullable_to_non_nullable
 as AppConfig?,activeStep: freezed == activeStep ? _self.activeStep : activeStep // ignore: cast_nullable_to_non_nullable
 as StartupStep?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
@@ -1030,11 +1030,11 @@ extension BootstrapStatePatterns on BootstrapState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( BootstrapSplash value)?  splash,TResult Function( BootstrapUnauthenticated value)?  unauthenticated,TResult Function( BootstrapAuthenticating value)?  authenticating,TResult Function( BootstrapAuthenticated value)?  authenticated,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( BootstrapInProgress value)?  bootstrap,TResult Function( BootstrapUnauthenticated value)?  unauthenticated,TResult Function( BootstrapAuthenticating value)?  authenticating,TResult Function( BootstrapAuthenticated value)?  authenticated,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case BootstrapSplash() when splash != null:
-return splash(_that);case BootstrapUnauthenticated() when unauthenticated != null:
+case BootstrapInProgress() when bootstrap != null:
+return bootstrap(_that);case BootstrapUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that);case BootstrapAuthenticating() when authenticating != null:
 return authenticating(_that);case BootstrapAuthenticated() when authenticated != null:
 return authenticated(_that);case _:
@@ -1055,11 +1055,11 @@ return authenticated(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( BootstrapSplash value)  splash,required TResult Function( BootstrapUnauthenticated value)  unauthenticated,required TResult Function( BootstrapAuthenticating value)  authenticating,required TResult Function( BootstrapAuthenticated value)  authenticated,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( BootstrapInProgress value)  bootstrap,required TResult Function( BootstrapUnauthenticated value)  unauthenticated,required TResult Function( BootstrapAuthenticating value)  authenticating,required TResult Function( BootstrapAuthenticated value)  authenticated,}){
 final _that = this;
 switch (_that) {
-case BootstrapSplash():
-return splash(_that);case BootstrapUnauthenticated():
+case BootstrapInProgress():
+return bootstrap(_that);case BootstrapUnauthenticated():
 return unauthenticated(_that);case BootstrapAuthenticating():
 return authenticating(_that);case BootstrapAuthenticated():
 return authenticated(_that);}
@@ -1076,11 +1076,11 @@ return authenticated(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( BootstrapSplash value)?  splash,TResult? Function( BootstrapUnauthenticated value)?  unauthenticated,TResult? Function( BootstrapAuthenticating value)?  authenticating,TResult? Function( BootstrapAuthenticated value)?  authenticated,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( BootstrapInProgress value)?  bootstrap,TResult? Function( BootstrapUnauthenticated value)?  unauthenticated,TResult? Function( BootstrapAuthenticating value)?  authenticating,TResult? Function( BootstrapAuthenticated value)?  authenticated,}){
 final _that = this;
 switch (_that) {
-case BootstrapSplash() when splash != null:
-return splash(_that);case BootstrapUnauthenticated() when unauthenticated != null:
+case BootstrapInProgress() when bootstrap != null:
+return bootstrap(_that);case BootstrapUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that);case BootstrapAuthenticating() when authenticating != null:
 return authenticating(_that);case BootstrapAuthenticated() when authenticated != null:
 return authenticated(_that);case _:
@@ -1100,10 +1100,10 @@ return authenticated(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  splash,TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult Function( AppConfig appConfig)?  authenticating,TResult Function( AppConfig appConfig)?  authenticated,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  bootstrap,TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult Function( AppConfig appConfig)?  authenticating,TResult Function( AppConfig appConfig)?  authenticated,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case BootstrapSplash() when splash != null:
-return splash(_that.appConfig,_that.activeStep,_that.failure);case BootstrapUnauthenticated() when unauthenticated != null:
+case BootstrapInProgress() when bootstrap != null:
+return bootstrap(_that.appConfig,_that.activeStep,_that.failure);case BootstrapUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that.appConfig,_that.authenticationFailure);case BootstrapAuthenticating() when authenticating != null:
 return authenticating(_that.appConfig);case BootstrapAuthenticated() when authenticated != null:
 return authenticated(_that.appConfig);case _:
@@ -1124,10 +1124,10 @@ return authenticated(_that.appConfig);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)  splash,required TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)  unauthenticated,required TResult Function( AppConfig appConfig)  authenticating,required TResult Function( AppConfig appConfig)  authenticated,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)  bootstrap,required TResult Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)  unauthenticated,required TResult Function( AppConfig appConfig)  authenticating,required TResult Function( AppConfig appConfig)  authenticated,}) {final _that = this;
 switch (_that) {
-case BootstrapSplash():
-return splash(_that.appConfig,_that.activeStep,_that.failure);case BootstrapUnauthenticated():
+case BootstrapInProgress():
+return bootstrap(_that.appConfig,_that.activeStep,_that.failure);case BootstrapUnauthenticated():
 return unauthenticated(_that.appConfig,_that.authenticationFailure);case BootstrapAuthenticating():
 return authenticating(_that.appConfig);case BootstrapAuthenticated():
 return authenticated(_that.appConfig);}
@@ -1144,10 +1144,10 @@ return authenticated(_that.appConfig);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  splash,TResult? Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult? Function( AppConfig appConfig)?  authenticating,TResult? Function( AppConfig appConfig)?  authenticated,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( AppConfig? appConfig,  StartupStep? activeStep,  StartupFailure? failure)?  bootstrap,TResult? Function( AppConfig appConfig,  AuthenticationFailureKind? authenticationFailure)?  unauthenticated,TResult? Function( AppConfig appConfig)?  authenticating,TResult? Function( AppConfig appConfig)?  authenticated,}) {final _that = this;
 switch (_that) {
-case BootstrapSplash() when splash != null:
-return splash(_that.appConfig,_that.activeStep,_that.failure);case BootstrapUnauthenticated() when unauthenticated != null:
+case BootstrapInProgress() when bootstrap != null:
+return bootstrap(_that.appConfig,_that.activeStep,_that.failure);case BootstrapUnauthenticated() when unauthenticated != null:
 return unauthenticated(_that.appConfig,_that.authenticationFailure);case BootstrapAuthenticating() when authenticating != null:
 return authenticating(_that.appConfig);case BootstrapAuthenticated() when authenticated != null:
 return authenticated(_that.appConfig);case _:
@@ -1161,8 +1161,8 @@ return authenticated(_that.appConfig);case _:
 /// @nodoc
 
 
-class BootstrapSplash implements BootstrapState {
-  const BootstrapSplash({this.appConfig, this.activeStep, this.failure});
+class BootstrapInProgress implements BootstrapState {
+  const BootstrapInProgress({this.appConfig, this.activeStep, this.failure});
   
 
 @override final  AppConfig? appConfig;
@@ -1173,13 +1173,13 @@ class BootstrapSplash implements BootstrapState {
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$BootstrapSplashCopyWith<BootstrapSplash> get copyWith => _$BootstrapSplashCopyWithImpl<BootstrapSplash>(this, _$identity);
+$BootstrapInProgressCopyWith<BootstrapInProgress> get copyWith => _$BootstrapInProgressCopyWithImpl<BootstrapInProgress>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is BootstrapSplash&&(identical(other.appConfig, appConfig) || other.appConfig == appConfig)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BootstrapInProgress&&(identical(other.appConfig, appConfig) || other.appConfig == appConfig)&&(identical(other.activeStep, activeStep) || other.activeStep == activeStep)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
@@ -1190,15 +1190,15 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'BootstrapState.splash(appConfig: $appConfig, activeStep: $activeStep, failure: $failure)';
+    return 'BootstrapState.bootstrap(appConfig: $appConfig, activeStep: $activeStep, failure: $failure)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $BootstrapSplashCopyWith<$Res> implements $BootstrapStateCopyWith<$Res> {
-  factory $BootstrapSplashCopyWith(BootstrapSplash value, $Res Function(BootstrapSplash) _then) = _$BootstrapSplashCopyWithImpl;
+abstract mixin class $BootstrapInProgressCopyWith<$Res> implements $BootstrapStateCopyWith<$Res> {
+  factory $BootstrapInProgressCopyWith(BootstrapInProgress value, $Res Function(BootstrapInProgress) _then) = _$BootstrapInProgressCopyWithImpl;
 @override @useResult
 $Res call({
  AppConfig? appConfig, StartupStep? activeStep, StartupFailure? failure
@@ -1209,17 +1209,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$BootstrapSplashCopyWithImpl<$Res>
-    implements $BootstrapSplashCopyWith<$Res> {
-  _$BootstrapSplashCopyWithImpl(this._self, this._then);
+class _$BootstrapInProgressCopyWithImpl<$Res>
+    implements $BootstrapInProgressCopyWith<$Res> {
+  _$BootstrapInProgressCopyWithImpl(this._self, this._then);
 
-  final BootstrapSplash _self;
-  final $Res Function(BootstrapSplash) _then;
+  final BootstrapInProgress _self;
+  final $Res Function(BootstrapInProgress) _then;
 
 /// Create a copy of BootstrapState
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? appConfig = freezed,Object? activeStep = freezed,Object? failure = freezed,}) {
-  return _then(BootstrapSplash(
+  return _then(BootstrapInProgress(
 appConfig: freezed == appConfig ? _self.appConfig : appConfig // ignore: cast_nullable_to_non_nullable
 as AppConfig?,activeStep: freezed == activeStep ? _self.activeStep : activeStep // ignore: cast_nullable_to_non_nullable
 as StartupStep?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
@@ -1531,11 +1531,11 @@ extension LoginSessionStatePatterns on LoginSessionState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LoginSessionLoading value)?  loading,TResult Function( LoginSessionReady value)?  ready,TResult Function( LoginSessionLoadError value)?  loadError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LoginSessionInactive value)?  inactive,TResult Function( LoginSessionReady value)?  ready,TResult Function( LoginSessionLoadError value)?  loadError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case LoginSessionLoading() when loading != null:
-return loading(_that);case LoginSessionReady() when ready != null:
+case LoginSessionInactive() when inactive != null:
+return inactive(_that);case LoginSessionReady() when ready != null:
 return ready(_that);case LoginSessionLoadError() when loadError != null:
 return loadError(_that);case _:
   return orElse();
@@ -1555,11 +1555,11 @@ return loadError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LoginSessionLoading value)  loading,required TResult Function( LoginSessionReady value)  ready,required TResult Function( LoginSessionLoadError value)  loadError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LoginSessionInactive value)  inactive,required TResult Function( LoginSessionReady value)  ready,required TResult Function( LoginSessionLoadError value)  loadError,}){
 final _that = this;
 switch (_that) {
-case LoginSessionLoading():
-return loading(_that);case LoginSessionReady():
+case LoginSessionInactive():
+return inactive(_that);case LoginSessionReady():
 return ready(_that);case LoginSessionLoadError():
 return loadError(_that);}
 }
@@ -1575,11 +1575,11 @@ return loadError(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LoginSessionLoading value)?  loading,TResult? Function( LoginSessionReady value)?  ready,TResult? Function( LoginSessionLoadError value)?  loadError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LoginSessionInactive value)?  inactive,TResult? Function( LoginSessionReady value)?  ready,TResult? Function( LoginSessionLoadError value)?  loadError,}){
 final _that = this;
 switch (_that) {
-case LoginSessionLoading() when loading != null:
-return loading(_that);case LoginSessionReady() when ready != null:
+case LoginSessionInactive() when inactive != null:
+return inactive(_that);case LoginSessionReady() when ready != null:
 return ready(_that);case LoginSessionLoadError() when loadError != null:
 return loadError(_that);case _:
   return null;
@@ -1598,10 +1598,10 @@ return loadError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( SessionConfiguration configuration)?  ready,TResult Function( SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  inactive,TResult Function( SessionConfiguration configuration)?  ready,TResult Function( SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case LoginSessionLoading() when loading != null:
-return loading();case LoginSessionReady() when ready != null:
+case LoginSessionInactive() when inactive != null:
+return inactive();case LoginSessionReady() when ready != null:
 return ready(_that.configuration);case LoginSessionLoadError() when loadError != null:
 return loadError(_that.kind,_that.issues);case _:
   return orElse();
@@ -1621,10 +1621,10 @@ return loadError(_that.kind,_that.issues);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( SessionConfiguration configuration)  ready,required TResult Function( SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)  loadError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  inactive,required TResult Function( SessionConfiguration configuration)  ready,required TResult Function( SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)  loadError,}) {final _that = this;
 switch (_that) {
-case LoginSessionLoading():
-return loading();case LoginSessionReady():
+case LoginSessionInactive():
+return inactive();case LoginSessionReady():
 return ready(_that.configuration);case LoginSessionLoadError():
 return loadError(_that.kind,_that.issues);}
 }
@@ -1640,10 +1640,10 @@ return loadError(_that.kind,_that.issues);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( SessionConfiguration configuration)?  ready,TResult? Function( SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  inactive,TResult? Function( SessionConfiguration configuration)?  ready,TResult? Function( SessionLoadFailureKind kind,  List<ConfigurationIssue> issues)?  loadError,}) {final _that = this;
 switch (_that) {
-case LoginSessionLoading() when loading != null:
-return loading();case LoginSessionReady() when ready != null:
+case LoginSessionInactive() when inactive != null:
+return inactive();case LoginSessionReady() when ready != null:
 return ready(_that.configuration);case LoginSessionLoadError() when loadError != null:
 return loadError(_that.kind,_that.issues);case _:
   return null;
@@ -1656,8 +1656,8 @@ return loadError(_that.kind,_that.issues);case _:
 /// @nodoc
 
 
-class LoginSessionLoading implements LoginSessionState {
-  const LoginSessionLoading();
+class LoginSessionInactive implements LoginSessionState {
+  const LoginSessionInactive();
   
 
 
@@ -1667,7 +1667,7 @@ class LoginSessionLoading implements LoginSessionState {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginSessionLoading);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginSessionInactive);
 }
 
 
@@ -1676,7 +1676,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'LoginSessionState.loading()';
+    return 'LoginSessionState.inactive()';
 }
 
 

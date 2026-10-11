@@ -31,10 +31,20 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
       return auth0.loginWithPopup(audience: configuration.audience, scopes: configuration.scopes);
     }),
     signOutSdk: () => _runSdk(() => auth0.logout(returnToUrl: configuration.webReturnToUrl)),
+    // The Web SDK exposes logout as its cache-clearing operation.
+    clearCredentialsSdk: () => _runSdk(() => auth0.logout(returnToUrl: configuration.webReturnToUrl)),
     readCredentials: () => _runSdk(() async {
       await initialize();
       if (!await auth0.hasValidCredentials()) return null;
       return auth0.credentials(audience: configuration.audience, scopes: configuration.scopes, cacheMode: CacheMode.on);
+    }),
+    renewCredentials: () => _runSdk(() async {
+      await initialize();
+      return auth0.credentials(
+        audience: configuration.audience,
+        scopes: configuration.scopes,
+        cacheMode: CacheMode.off,
+      );
     }),
     logger: logger,
   );

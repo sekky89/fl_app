@@ -59,7 +59,7 @@ final class InventoryApiClientProvider
 }
 
 String _$inventoryApiClientHash() =>
-    r'40277b2e57310af01c5b5aa41ac7d88dfba1cd50';
+    r'911014e1dcdd9b7a4b93c6e830a2d87a3b39d71f';
 
 /// Keeps inventory HTTP requests aligned with the resolved application language.
 

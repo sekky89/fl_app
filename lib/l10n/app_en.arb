@@ -16,6 +16,7 @@
   },
   "menuDescription": "Choose a workflow to begin.",
   "logout": "Sign out",
+  "logoutFailed": "Could not sign out. Please try again.",
   "retry": "Try again",
   "configurationError": "Could not load the work configuration.",
   "stepOneCaption": "Step 1 of 2",

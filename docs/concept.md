@@ -345,7 +345,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - 画面を離れてもアプリプロセスの終了まで保持したいFilter条件などは、所有者とキーを明示したApp scopeの状態として保持できる。ただし、ユーザー固有の条件はLogin session scopeを優先し、App scopeへ置く場合もlogout／ユーザー切替時の初期化またはユーザーごとの分離を必須とする。
 - Filter条件は一律にApp scopeへ集約せず、Screen内だけならScreen scope、同一業務内ならBusiness flow scope、再ログインまで共有するならLogin session scope、未ログイン状態を含めアプリ全体で共有する場合だけApp scopeとする。
 - App scopeはメモリ上でアプリプロセス中に維持される寿命を表す。App scopeのFilter条件はShared PreferencesやDBへ永続化せず、プロセス終了・アプリ再起動時に初期値へ戻す。
-- Login session scopeは単一のLogin session Storeとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。認証前のApp Storeとは別の所有者とし、logout／認証期限切れ時に明示的にinvalidateする。App Storeは維持して未認証へ戻し、終了処理中の再認証を抑止する。旧Storeの非同期結果は破棄後に反映しない。
+- Login session scopeは単一のLogin session Storeとしてcurrent user、権限、メニュー、ユーザー依存のメモリstate等を保持する。認証前のApp Storeとは別の所有者とし、App Storeの認証状態への依存が変わった時点で前sessionのstateを無効化する。App Storeは維持して未認証へ戻し、終了処理中の再認証を抑止する。旧Storeの非同期結果は破棄後に反映しない。
 - Business flow scopeはメニューから業務へ入って業務Shellを離れるまでの単一の寿命とし、配下の小画面間に共有する入力途中データ、選択、スキャン結果、処理状態がある場合だけauto-dispose providerを作る。stateのない寿命を表すmarker providerは作らない。flow hostがstateをwatchし、通常のflow exit、logout／認証期限切れでhostを外して破棄する。route外所有のstateだけは終了確定後に明示的にinvalidateする。
 - Screen scopeは画面ごとのauto-dispose providerで、フォーム表示状態、ページ内検索条件、スクロール位置、選択状態等を保持する。同じScreen ownerを複数の画面種別で共有する場合だけ安定した型付き画面種別のfamilyを使用する。screenをpopして最後のlistenerが外れた時にdisposeする。再進入にUUIDは必要なく、前回のownerの破棄で状態を分離する。
 - Business flowのTree scopeとScreen scopeは対応するroute subtree／screenの寿命に結び付けるが、Navigatorがproviderを自動生成・破棄するとはみなさない。route hostのwatchとauto-dispose、必要な明示的終了処理によって関係を示す。
@@ -355,7 +355,7 @@ Materialの`FilledButton`、`OutlinedButton`、`TextButton`等はThemeで見た�
 - `@Riverpod(keepAlive: true)` はApp scope等、listener不在でも維持する根拠と明示的な破棄条件がある状態に限定する。Business flow／Screen stateを安易にkeepAliveにしない。
 - APIレスポンスをメモリ上でstale dataとして保持する場合は、所有するViewModel／Storeのscope、再取得契機、有効期限、破棄条件を明示する。Repository内部にはcacheしない。
 - Stream、Timer、Controller、subscription、cancel tokenなどは `ref.onDispose` で確実に解放・cancelする。
-- logout／認証期限切れ時はLogin session、Business flow、Screenのroute hostをtreeから外してauto-dispose providerを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。route外で保持するLogin session Storeは明示的にinvalidateし、tokenは認証Storage／SDKから明示的に消去する。
+- logout／認証期限切れ時はLogin session、Business flow、Screenのroute hostをtreeから外してauto-dispose providerを破棄し、別ユーザーへ前セッションの状態、cache、認可情報を引き継がない。Login session StoreはApp Storeの認証状態をwatchし、認証終了時に前sessionのsnapshotと進行中の取得結果を無効化する。認証期限切れ時はtokenを認証Storage／SDKから明示的に消去する。
 - Business flowの終了時はhostと配下のScreen hostをroute treeから外すことを通常の破棄経路とする。listenerが残る状態で先にinvalidateするとstateを再生成し得るため、route所有providerには二重の破棄責任を持たせない。route外に所有されるfeature stateだけをflow終了後に明示的にinvalidateする。
 
 ### Scopeとoverride
@@ -404,7 +404,7 @@ Native Launch Screen（flutter_native_splash）
                 └── Child screen scope
 ```
 
-認証前と認証後は二つのstate ownerに分ける。App Storeは起動時の環境設定、認証復元／Universal Login、必須SDK初期化と未認証状態を所有し、Login session Storeは認証成功後のsession設定取得、不変snapshot化、route契約の検証、current userとメニューを所有する。Routerは両者の状態から導出し、同じ意味のstatusを別の長寿命controllerへ複製しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗は起動失敗画面へ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。logout・認証期限切れ時はLogin session Storeと配下のFlow／Screen Storeを破棄し、App Storeは未認証状態へ戻す。進行中のsession取得結果で旧sessionを復活させない。
+認証前と認証後は二つのstate ownerに分ける。App Storeは起動時の環境設定、認証復元／Universal Login、必須SDK初期化と未認証状態を所有し、Login session Storeは認証成功後のsession設定取得、不変snapshot化、route契約の検証、current userとメニューを所有する。Login session StoreはApp Storeの認証状態を入力として非同期に構築し、App StoreからLogin session Storeのload／invalidateを直接呼ばない。Routerは両者の状態から導出し、同じ意味のstatusを別の長寿命controllerへ複製しない。認証キャンセルはLoginへ、認証失敗は再試行可能なLoginへ、環境設定・SDKの起動失敗は起動失敗画面へ、取得不能と不正なsession設定はそれぞれ区別してエラー画面へ遷移する。明示的なlogoutはSDKのlogout成功後に未認証へ遷移し、失敗時はsessionを維持して利用者へ通知する。認証期限切れ時はSDK内の認証情報を消去してLoginへ進む。進行中のsession取得結果で旧sessionを復活させない。
 
 - `flutter_native_splash`を使用し、Flutter Engineの初期化中に表示するiOS／Android／WebのNative Launch Screenを生成する。
 - `flutter_native_splash`は生成ツールとしてdev dependencyに置き、通常は最初のFlutter frameでNative Launch Screenを終了する。`preserve()`／`remove()`への実行時依存は使用しない。
@@ -500,6 +500,7 @@ Native Launch Screen（flutter_native_splash）
 - isolate へ切り替えるレスポンスサイズの閾値は設定可能にし、初期値は Dio 標準の 50 KiB とする。
 - isolate閾値を変更する場合は、機能要件と実機検証計画を別途定義し、恒常的なアプリ内計測器は追加しない。
 - タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を`lib/infrastructure/api/runtime`へ集約する。HTTP status／response bodyを業務errorへ変換する責務はinfrastructure adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。独立した再利用先が生じるまでは、アプリ専用通信基盤をpackageへ分割しない。
+- バックエンドの401は共通API clientで検出する。Auth0 SDKからAPI用access tokenを取得する際はSDKの期限前更新を利用し、それでも401になった場合はSDKに強制更新を1回要求する。バックエンドのauthorizerは業務handlerより前に401を返す契約のため、更新に成功した要求だけ同じ認証世代で1回再送できる。再送後も401、または更新不能と確定した場合だけAppの認証ownerへ通知して現在のLogin sessionを終了する。更新時の一時的な通信失敗ではsessionを維持する。旧認証世代の遅延401は新しいsessionへ作用させない。403はsessionを終了せず、各adapterが権限不足として扱う。API clientの結線は共通composition providerに集め、各Repository／業務Serviceへ認証終了処理を重複実装しない。
 - 更新系 API は一律に自動リトライせず、Store／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
 - retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
 - 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。

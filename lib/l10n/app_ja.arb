@@ -16,6 +16,7 @@
   },
   "menuDescription": "開始する業務を選択してください。",
   "logout": "ログアウト",
+  "logoutFailed": "ログアウトできませんでした。もう一度お試しください。",
   "retry": "再試行",
   "configurationError": "業務設定を読み込めませんでした。",
   "stepOneCaption": "ステップ 1 / 2",

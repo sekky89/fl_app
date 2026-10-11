@@ -33,4 +33,10 @@ final class _FakeAuthenticationService implements AuthenticationService {
 
   @override
   Future<String?> accessToken() async => 'fixture-token';
+
+  @override
+  Future<String?> refreshAccessToken() async => 'fixture-token';
+
+  @override
+  Future<void> clearCredentials() async {}
 }

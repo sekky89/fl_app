@@ -55,6 +55,7 @@ void main() {
     addTearDown(container.dispose);
 
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    await container.read(loginSessionStoreProvider.future);
 
     expect(calls, ['config', 'auth', 'sdk']);
     expect(container.read(sessionViewProvider).appConfig, same(_configuration));
@@ -79,7 +80,7 @@ void main() {
     await controller.bootstrap();
     expect(
       container.read(sessionViewProvider),
-      isA<SessionSplash>().having((state) => state.failure?.canSignOut, 'canSignOut', isTrue),
+      isA<SessionBootstrap>().having((state) => state.failure?.canSignOut, 'canSignOut', isTrue),
     );
 
     await controller.signOutAfterBootstrapFailure();
@@ -103,6 +104,7 @@ void main() {
     addTearDown(container.dispose);
 
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    await container.read(loginSessionStoreProvider.future);
 
     expect(container.read(sessionViewProvider), isA<SessionReady>());
     expect(authentication.signInCalls, 0);
@@ -124,6 +126,7 @@ void main() {
     addTearDown(container.dispose);
 
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    await container.read(loginSessionStoreProvider.future);
 
     expect(authentication.signInCalls, 1);
     expect(container.read(sessionViewProvider), isA<SessionReady>());
@@ -257,4 +260,10 @@ final class _FakeAuthenticationService implements AuthenticationService {
 
   @override
   Future<String?> accessToken() async => null;
+
+  @override
+  Future<String?> refreshAccessToken() async => null;
+
+  @override
+  Future<void> clearCredentials() async {}
 }

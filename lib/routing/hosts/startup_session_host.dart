@@ -26,7 +26,7 @@ class _StartupSessionHostState extends ConsumerState<StartupSessionHost> {
   Widget build(BuildContext context) {
     final session = ref.watch(sessionViewProvider);
     return switch (session) {
-      SessionSplash(failure: final failure?) => StartupFailureScreen(failure: failure),
+      SessionBootstrap(failure: final failure?) => StartupFailureScreen(failure: failure),
       _ => const SessionLoadingScreen(),
     };
   }

@@ -52,7 +52,7 @@ final class SessionViewProvider
   }
 }
 
-String _$sessionViewHash() => r'c01b6c55935b685d27e7237dd5b8c17b9ac39d11';
+String _$sessionViewHash() => r'5e55bb1c5c4ca855d6ae8cfc9d71d5070865b2bb';
 
 /// Captures the active validated snapshot for mounted session consumers.
 ///
@@ -111,7 +111,7 @@ final class LoginSessionConfigurationProvider
 }
 
 String _$loginSessionConfigurationHash() =>
-    r'9bfd6898cae51a9c22853ade01d65c8f8dffe6f4';
+    r'00de392179a391175a78b32b20c70ba0baef9987';
 
 /// App-lifetime owner of startup and authentication.
 
@@ -149,7 +149,7 @@ final class BootstrapStoreProvider
   }
 }
 
-String _$bootstrapStoreHash() => r'e009d017c5719c2fceb89bdb96a176cfe491e639';
+String _$bootstrapStoreHash() => r'de68731813e7743ea9c21d4b249a392870af4610';
 
 /// App-lifetime owner of startup and authentication.
 
@@ -178,7 +178,7 @@ final loginSessionStoreProvider = LoginSessionStoreProvider._();
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 final class LoginSessionStoreProvider
-    extends $NotifierProvider<LoginSessionStore, LoginSessionState> {
+    extends $AsyncNotifierProvider<LoginSessionStore, LoginSessionState> {
   /// Login-session owner of the validated immutable route/menu snapshot.
   LoginSessionStoreProvider._()
     : super(
@@ -197,31 +197,24 @@ final class LoginSessionStoreProvider
   @$internal
   @override
   LoginSessionStore create() => LoginSessionStore();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LoginSessionState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<LoginSessionState>(value),
-    );
-  }
 }
 
-String _$loginSessionStoreHash() => r'16b678962646a5907784442667fe0f29ed605d87';
+String _$loginSessionStoreHash() => r'2a911042ea7ccbb80b9a1098cbd86a743738524e';
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 
-abstract class _$LoginSessionStore extends $Notifier<LoginSessionState> {
-  LoginSessionState build();
+abstract class _$LoginSessionStore extends $AsyncNotifier<LoginSessionState> {
+  FutureOr<LoginSessionState> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<LoginSessionState, LoginSessionState>;
+    final ref =
+        this.ref as $Ref<AsyncValue<LoginSessionState>, LoginSessionState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<LoginSessionState, LoginSessionState>,
-              LoginSessionState,
+              AnyNotifier<AsyncValue<LoginSessionState>, LoginSessionState>,
+              AsyncValue<LoginSessionState>,
               Object?,
               Object?
             >;

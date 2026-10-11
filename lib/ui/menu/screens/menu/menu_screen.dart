@@ -30,7 +30,18 @@ class MenuScreen extends ConsumerWidget {
   final MenuOpenRoute onOpenRoute;
 
   /// View-owned asynchronous logout action.
-  final Future<void> Function(BuildContext context) onLogoutRequested;
+  final Future<bool> Function() onLogoutRequested;
+
+  Future<void> _logout(BuildContext context) async {
+    final completed = await onLogoutRequested();
+    if (!completed && context.mounted) {
+      ds.showSnackbar(
+        context: context,
+        semanticId: FeedbackSemanticIds.error,
+        message: AppLocalizations.of(context).logoutFailed,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,7 +54,7 @@ class MenuScreen extends ConsumerWidget {
           ds.IconButton(
             semanticId: MenuSemanticIds.logout,
             tooltip: l10n.logout,
-            onPressed: () => unawaited(onLogoutRequested(context)),
+            onPressed: () => unawaited(_logout(context)),
             icon: const Icon(Icons.logout),
           ),
         ],

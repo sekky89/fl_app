@@ -27,7 +27,7 @@ GoRouter router(Ref ref) {
   ref.listen(sessionViewProvider, (previous, next) {
     final destination = _fixedLocationFor(next);
     final previousDestination = previous == null ? null : _fixedLocationFor(previous);
-    if (previous?.status != next.status || previous?.configuration != next.configuration) {
+    if (previousDestination != destination || previous?.configuration != next.configuration) {
       routingConfig.value = _routingConfigFor(next);
     }
     if (previousDestination != destination) {
@@ -51,15 +51,15 @@ RoutingConfig _routingConfigFor(SessionState session) {
   return RoutingConfig(
     routes: <RouteBase>[
       ...$appRoutes,
-      if (session.status == SessionStatus.ready)
+      if (session case SessionReady(:final configuration))
         ShellRoute(
           builder: (context, state, child) => buildRegisteredBusinessFlowHost(child: child),
-          routes: [for (final definition in session.configuration!.routes) buildRegisteredBusinessRoute(definition)],
+          routes: [for (final definition in configuration.routes) buildRegisteredBusinessRoute(definition)],
         ),
     ],
     redirect: (context, state) {
       final requiredFixedLocation = _fixedLocationFor(session);
-      if (session.status != SessionStatus.ready) {
+      if (session is! SessionReady) {
         return state.uri.path == requiredFixedLocation ? null : requiredFixedLocation;
       }
       if (_startupFixedLocations.contains(state.uri.path) && state.uri.path != const MenuRoute().location) {
@@ -77,12 +77,12 @@ final Set<String> _startupFixedLocations = {
   const MenuRoute().location,
 };
 
-String _fixedLocationFor(SessionState session) => switch (session.status) {
-  SessionStatus.splash => const SessionLoadingRoute().location,
-  SessionStatus.unauthenticated => const LoginRoute().location,
-  SessionStatus.loading => const SessionLoadingRoute().location,
-  SessionStatus.ready => const MenuRoute().location,
-  SessionStatus.configurationError => const ConfigurationErrorRoute().location,
+String _fixedLocationFor(SessionState session) => switch (session) {
+  SessionBootstrap() => const SessionLoadingRoute().location,
+  SessionUnauthenticated() => const LoginRoute().location,
+  SessionLoading() => const SessionLoadingRoute().location,
+  SessionReady() => const MenuRoute().location,
+  SessionLoadError() => const ConfigurationErrorRoute().location,
 };
 
 /// Resolves a unique session route and its declared parameters to a location.

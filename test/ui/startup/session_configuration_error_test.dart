@@ -57,6 +57,33 @@ void main() {
 
     expect(find.bySemanticsIdentifier(ScreenSemanticIds.login.value), findsOneWidget);
   });
+
+  testWidgets('failed logout from configuration error keeps the retry screen', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('ja', 'JP')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionRepositoryProvider.overrideWith(
+            (ref, configuration) => _SequenceSessionRepository([_invalidConfiguration()]),
+          ),
+          startupAuthenticationServiceProvider.overrideWith(
+            (ref, configuration) => FixtureAuthenticationService(failSignOut: true),
+          ),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ValueKey<String>(LoginSemanticIds.submit.value)));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsIdentifier(LoginSemanticIds.configurationLogout.value));
+    await tester.pump();
+
+    expect(find.bySemanticsIdentifier(LoginSemanticIds.error.value), findsOneWidget);
+    expect(find.text('ログアウトできませんでした。もう一度お試しください。'), findsOneWidget);
+  });
 }
 
 SessionConfiguration _invalidConfiguration() => const SessionConfiguration(

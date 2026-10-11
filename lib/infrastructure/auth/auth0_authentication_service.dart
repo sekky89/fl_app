@@ -10,7 +10,9 @@ final class Auth0AuthenticationService implements AuthenticationService {
     required this.restoreCredentials,
     required this.signInCredentials,
     required this.signOutSdk,
+    required this.clearCredentialsSdk,
     required this.readCredentials,
+    required this.renewCredentials,
     this.clock = const Clock(),
     this.expiryLeeway = const Duration(seconds: 30),
     this.logger,
@@ -25,8 +27,14 @@ final class Auth0AuthenticationService implements AuthenticationService {
   /// SDK operation ending authentication.
   final Future<void> Function() signOutSdk;
 
+  /// SDK operation removing cached credentials after authentication rejection.
+  final Future<void> Function() clearCredentialsSdk;
+
   /// SDK operation reading current credentials without app-level token storage.
   final Future<Credentials?> Function() readCredentials;
+
+  /// SDK operation that replaces cached credentials even before token expiry.
+  final Future<Credentials> Function() renewCredentials;
 
   /// Time source used to evaluate credential expiry.
   final Clock clock;
@@ -38,6 +46,7 @@ final class Auth0AuthenticationService implements AuthenticationService {
   final AppLogger? logger;
 
   AuthenticationState _currentState = const AuthenticationSignedOut();
+  Future<String?>? _refreshRun;
 
   @override
   Future<AuthenticationState> restore() async {
@@ -84,11 +93,45 @@ final class Auth0AuthenticationService implements AuthenticationService {
   }
 
   @override
+  Future<void> clearCredentials() async {
+    try {
+      await clearCredentialsSdk();
+      _transition(const AuthenticationSignedOut());
+    } on AuthenticationException catch (error, stackTrace) {
+      _logAdapterFailure(error, stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
   Future<String?> accessToken() async {
     if (_currentState is! AuthenticationSignedIn) return null;
     try {
       final credentials = await readCredentials();
       if (credentials == null || !_isUsable(credentials)) {
+        _transition(const AuthenticationExpired());
+        return null;
+      }
+      _transition(_signedIn(credentials));
+      return credentials.accessToken;
+    } on AuthenticationException catch (error, stackTrace) {
+      if (error.kind == AuthenticationFailureKind.expired) {
+        _transition(const AuthenticationExpired());
+        return null;
+      }
+      _logAdapterFailure(error, stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String?> refreshAccessToken() => _refreshRun ??= _renewAccessToken().whenComplete(() => _refreshRun = null);
+
+  Future<String?> _renewAccessToken() async {
+    if (_currentState is! AuthenticationSignedIn) return null;
+    try {
+      final credentials = await renewCredentials();
+      if (!_isUsable(credentials)) {
         _transition(const AuthenticationExpired());
         return null;
       }

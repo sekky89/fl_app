@@ -42,6 +42,9 @@ const _submissionContext = InventorySubmissionContext(
 );
 
 final class FixtureAuthenticationService implements AuthenticationService {
+  FixtureAuthenticationService({this.failSignOut = false});
+
+  final bool failSignOut;
   int _signInCalls = 0;
 
   @override
@@ -56,10 +59,18 @@ final class FixtureAuthenticationService implements AuthenticationService {
   }
 
   @override
-  Future<void> signOut() async {}
+  Future<void> signOut() async {
+    if (failSignOut) throw const AuthenticationException(AuthenticationFailureKind.network);
+  }
 
   @override
   Future<String?> accessToken() async => null;
+
+  @override
+  Future<String?> refreshAccessToken() async => null;
+
+  @override
+  Future<void> clearCredentials() async {}
 }
 
 Future<void> loginBusinessApp(WidgetTester tester) async {

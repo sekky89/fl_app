@@ -120,6 +120,13 @@ class ConfigurationErrorScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final session = ref.watch(sessionViewProvider);
+    Future<void> logout() async {
+      final completed = await ref.read(bootstrapStoreProvider.notifier).logout();
+      if (!completed && context.mounted) {
+        ds.showSnackbar(context: context, semanticId: FeedbackSemanticIds.error, message: l10n.logoutFailed);
+      }
+    }
+
     return Scaffold(
       body: Center(
         child: Padding(
@@ -140,7 +147,7 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                   actionLabel: l10n.retry,
                   onAction: () {
                     if (ref.read(bootstrapStoreProvider) case BootstrapAuthenticated()) {
-                      unawaited(ref.read(loginSessionStoreProvider.notifier).retrySessionLoad());
+                      ref.read(loginSessionStoreProvider.notifier).retrySessionLoad();
                     }
                   },
                 ),
@@ -150,12 +157,9 @@ class ConfigurationErrorScreen extends ConsumerWidget {
                   identifier: LoginSemanticIds.configurationLogout.value,
                   label: l10n.logout,
                   button: true,
-                  onTap: ref.read(bootstrapStoreProvider.notifier).logout,
+                  onTap: () => unawaited(logout()),
                   excludeSemantics: true,
-                  child: OutlinedButton(
-                    onPressed: ref.read(bootstrapStoreProvider.notifier).logout,
-                    child: Text(l10n.logout),
-                  ),
+                  child: OutlinedButton(onPressed: () => unawaited(logout()), child: Text(l10n.logout)),
                 ),
               ],
             ),

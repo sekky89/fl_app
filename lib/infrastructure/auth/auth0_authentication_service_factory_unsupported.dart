@@ -11,7 +11,9 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
   restoreCredentials: _unavailable,
   signInCredentials: _unavailable,
   signOutSdk: _unavailable,
+  clearCredentialsSdk: _unavailable,
   readCredentials: _unavailable,
+  renewCredentials: _unavailable,
   logger: logger,
 );
 

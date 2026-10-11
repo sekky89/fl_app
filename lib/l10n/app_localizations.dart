@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'ログアウト'**
   String get logout;
 
+  /// No description provided for @logoutFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'ログアウトできませんでした。もう一度お試しください。'**
+  String get logoutFailed;
+
   /// No description provided for @retry.
   ///
   /// In ja, this message translates to:

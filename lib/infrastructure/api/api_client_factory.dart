@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
+import 'package:fl_app/infrastructure/api/runtime/backend_authentication_interceptor.dart';
 import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 
 /// Creates generated API clients for normal application traffic.
@@ -11,7 +12,14 @@ import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 /// development diagnostics may wrap that policy when explicitly composed.
 final class ApiClientFactory {
   /// Composes optional diagnostics, event logging, and per-request token reading.
-  const ApiClientFactory({this.diagnostics, this.logger, this.accessToken});
+  const ApiClientFactory({
+    this.diagnostics,
+    this.logger,
+    this.accessToken,
+    this.refreshAccessToken,
+    this.onUnauthorized,
+    this.currentAuthenticationGeneration,
+  });
 
   /// Optional detailed local-development transport diagnostics.
   final DevelopmentDioDiagnostics? diagnostics;
@@ -22,9 +30,30 @@ final class ApiClientFactory {
   /// Reads the current SDK-managed token immediately before a request.
   final Future<String?> Function()? accessToken;
 
+  /// Forces SDK-managed token renewal after a backend 401.
+  final Future<String?> Function()? refreshAccessToken;
+
+  /// Called when a backend response rejects the active login session.
+  final Future<void> Function()? onUnauthorized;
+
+  /// Distinguishes responses from earlier authentication attempts.
+  final int Function()? currentAuthenticationGeneration;
+
   /// Creates a connection whose transport lifecycle belongs to the caller.
   ApiClientConnection create(String baseUrl) {
     final dio = Dio(BaseOptions(baseUrl: baseUrl));
+    if (onUnauthorized case final callback?) {
+      dio.interceptors.add(
+        BackendAuthenticationInterceptor(
+          dio,
+          callback,
+          accessToken: accessToken,
+          refreshAccessToken: refreshAccessToken,
+          currentAuthenticationGeneration: currentAuthenticationGeneration,
+          logger: logger,
+        ),
+      );
+    }
     final tokenReader = accessToken;
     if (tokenReader != null) {
       dio.interceptors.add(BearerAuthorizationInterceptor(tokenReader));

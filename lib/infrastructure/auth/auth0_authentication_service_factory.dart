@@ -16,7 +16,9 @@ Auth0AuthenticationService createAuth0AuthenticationService(Auth0Configuration c
     restoreCredentials: _invalidConfiguration,
     signInCredentials: _invalidConfiguration,
     signOutSdk: _invalidConfiguration,
+    clearCredentialsSdk: _invalidConfiguration,
     readCredentials: _invalidConfiguration,
+    renewCredentials: _invalidConfiguration,
     logger: logger,
   );
 }

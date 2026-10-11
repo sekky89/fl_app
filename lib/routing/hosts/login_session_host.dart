@@ -25,7 +25,7 @@ class LoginSessionHost extends ConsumerWidget {
       child: MenuScreen(
         configuration: configuration,
         onOpenRoute: ref.read(navigationProvider.notifier).openRoute,
-        onLogoutRequested: (_) => ref.read(bootstrapStoreProvider.notifier).logout(),
+        onLogoutRequested: ref.read(bootstrapStoreProvider.notifier).logout,
       ),
     );
   }

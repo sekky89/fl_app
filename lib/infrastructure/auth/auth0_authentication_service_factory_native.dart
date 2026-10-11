@@ -17,7 +17,9 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
       restoreCredentials: _unavailable,
       signInCredentials: _unavailable,
       signOutSdk: _unavailable,
+      clearCredentialsSdk: _unavailable,
       readCredentials: _unavailable,
+      renewCredentials: _unavailable,
       logger: logger,
     );
   }
@@ -45,6 +47,9 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
       ),
     ),
     signOutSdk: () => _runSdk(() => auth0.webAuthentication().logout(useHTTPS: configuration.useHttpsCallback)),
+    clearCredentialsSdk: () => _runSdk(() async {
+      await auth0.credentialsManager.clearCredentials();
+    }),
     readCredentials: () => _runSdk(() async {
       final manager = auth0.credentialsManager;
       try {
@@ -54,6 +59,7 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
         rethrow;
       }
     }),
+    renewCredentials: () => _runSdk(auth0.credentialsManager.renewCredentials),
     logger: logger,
   );
 }
@@ -64,7 +70,8 @@ Future<T> _runSdk<T>(Future<T> Function() operation) async {
   try {
     return await operation();
   } on CredentialsManagerException catch (error) {
-    final kind = error.isNoRefreshTokenFound || (error.isTokenRenewFailed && !error.isRetryable)
+    final kind =
+        error.isSessionExpired || error.isNoRefreshTokenFound || (error.isTokenRenewFailed && !error.isRetryable)
         ? AuthenticationFailureKind.expired
         : error.isRetryable
         ? AuthenticationFailureKind.network

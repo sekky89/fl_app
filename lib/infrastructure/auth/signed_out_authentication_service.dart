@@ -18,4 +18,10 @@ final class SignedOutAuthenticationService implements AuthenticationService {
 
   @override
   Future<String?> accessToken() async => null;
+
+  @override
+  Future<String?> refreshAccessToken() async => null;
+
+  @override
+  Future<void> clearCredentials() async {}
 }

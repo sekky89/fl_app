@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
+import 'package:fl_app/app/composition/api/api_client_factory_provider.dart';
 import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
@@ -11,6 +14,70 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('backend 401 tears down the login session through the common API factory', () async {
+    final container = _container(const FakeSessionRepository(delay: Duration.zero));
+    addTearDown(container.dispose);
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    final configuration = container.read(sessionViewProvider).appConfig!;
+    final client = container.read(apiClientFactoryProvider(configuration)).create(configuration.apiBaseUrl.toString());
+    addTearDown(() => client.close(force: true));
+    client.dio.httpClientAdapter = const _StatusAdapter(401);
+
+    await expectLater(client.dio.get<Object>('/private'), throwsA(isA<DioException>()));
+
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
+    expect(() => container.read(loginSessionConfigurationProvider), throwsA(anything));
+  });
+
+  test('backend 403 does not end the login session', () async {
+    final container = _container(const FakeSessionRepository(delay: Duration.zero));
+    addTearDown(container.dispose);
+    await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    await container.read(loginSessionStoreProvider.future);
+    final configuration = container.read(sessionViewProvider).appConfig!;
+    final client = container.read(apiClientFactoryProvider(configuration)).create(configuration.apiBaseUrl.toString());
+    addTearDown(() => client.close(force: true));
+    client.dio.httpClientAdapter = const _StatusAdapter(403);
+
+    await expectLater(client.dio.get<Object>('/private'), throwsA(isA<DioException>()));
+
+    expect(container.read(sessionViewProvider), isA<SessionReady>());
+  });
+
+  test('failed explicit logout keeps the current session snapshot', () async {
+    final authentication = _TrackingAuthenticationService()..failSignOut = true;
+    final container = _containerWithAuthentication(authentication);
+    addTearDown(container.dispose);
+    final controller = container.read(bootstrapStoreProvider.notifier);
+    await controller.bootstrap();
+    await container.read(loginSessionStoreProvider.future);
+    final snapshot = container.read(sessionViewProvider).configuration;
+
+    expect(await controller.logout(), isFalse);
+    expect(container.read(sessionViewProvider).configuration, same(snapshot));
+    expect(authentication.clearCalls, 0);
+
+    authentication.failSignOut = false;
+    expect(await controller.logout(), isTrue);
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
+  });
+
+  test('backend authentication expiry clears SDK credentials and the session snapshot', () async {
+    final authentication = _TrackingAuthenticationService();
+    final container = _containerWithAuthentication(authentication);
+    addTearDown(container.dispose);
+    final controller = container.read(bootstrapStoreProvider.notifier);
+    await controller.bootstrap();
+    await container.read(loginSessionStoreProvider.future);
+
+    await controller.authenticationExpired();
+
+    expect(authentication.clearCalls, 1);
+    expect(authentication.signOutCalls, 0);
+    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
+    expect(() => container.read(loginSessionConfigurationProvider), throwsA(anything));
+  });
+
   test('logout invalidates an in-flight session load', () async {
     final repository = _CompletingSessionRepository();
     final container = _container(repository);
@@ -68,6 +135,7 @@ void main() {
     addTearDown(container.dispose);
 
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    await container.read(loginSessionStoreProvider.future);
     final snapshot = container.read(sessionViewProvider).configuration!;
     workflows.clear();
     routes.clear();
@@ -86,6 +154,7 @@ void main() {
 
     final controller = container.read(bootstrapStoreProvider.notifier);
     await controller.bootstrap();
+    await container.read(loginSessionStoreProvider.future);
     expect(container.read(sessionViewProvider), isA<SessionReady>());
     expect(container.read(loginSessionConfigurationProvider).currentUser.userId, 'fixture-user');
 
@@ -106,6 +175,7 @@ void main() {
 
     await controller.logout();
     await controller.authenticate();
+    await container.read(loginSessionStoreProvider.future);
     expect(container.read(sessionViewProvider).configuration?.configurationVersion, 'new-session');
 
     repository.first.complete(fixtureSessionConfiguration);
@@ -122,21 +192,24 @@ void main() {
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
         sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
       ],
-    );
+    )..listen(sessionViewProvider, (_, _) {});
     addTearDown(container.dispose);
     final controller = container.read(bootstrapStoreProvider.notifier);
     await controller.bootstrap();
+    await container.read(loginSessionStoreProvider.future);
 
     final logout = controller.logout();
     await authentication.signOutStarted.future;
     await controller.authenticate();
+    await container.read(loginSessionStoreProvider.future);
     expect(authentication.signInCalls, 0);
     expect(repository.calls, 1);
-    expect(container.read(sessionViewProvider), isA<SessionUnauthenticated>());
+    expect(container.read(sessionViewProvider), isA<SessionReady>());
 
     authentication.signOutFinished.complete();
     await logout;
     await controller.authenticate();
+    await container.read(loginSessionStoreProvider.future);
     expect(authentication.signInCalls, 1);
     expect(repository.calls, 2);
     expect(container.read(sessionViewProvider).configuration?.configurationVersion, 'new-session');
@@ -147,6 +220,7 @@ void main() {
     addTearDown(container.dispose);
 
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
+    await container.read(loginSessionStoreProvider.future);
 
     expect(
       container.read(sessionViewProvider),
@@ -155,12 +229,78 @@ void main() {
   });
 }
 
-ProviderContainer _container(SessionRepository repository) => ProviderContainer(
-  overrides: [
-    startupAuthenticationServiceProvider.overrideWith((ref, configuration) => const _RestoredAuthenticationService()),
-    sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
-  ],
-);
+final class _StatusAdapter implements HttpClientAdapter {
+  const _StatusAdapter(this.statusCode);
+
+  final int statusCode;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async => ResponseBody.fromString(
+    '{}',
+    statusCode,
+    headers: {
+      Headers.contentTypeHeader: ['application/json'],
+    },
+  );
+
+  @override
+  void close({bool force = false}) {}
+}
+
+ProviderContainer _container(SessionRepository repository) {
+  final container = ProviderContainer(
+    overrides: [
+      startupAuthenticationServiceProvider.overrideWith((ref, configuration) => const _RestoredAuthenticationService()),
+      sessionRepositoryProvider.overrideWith((ref, configuration) => repository),
+    ],
+  )..listen(sessionViewProvider, (_, _) {});
+  return container;
+}
+
+ProviderContainer _containerWithAuthentication(AuthenticationService authentication) {
+  final container = ProviderContainer(
+    overrides: [
+      startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
+      sessionRepositoryProvider.overrideWith((ref, configuration) => const FakeSessionRepository(delay: Duration.zero)),
+    ],
+  )..listen(sessionViewProvider, (_, _) {});
+  return container;
+}
+
+final class _TrackingAuthenticationService implements AuthenticationService {
+  bool failSignOut = false;
+  int clearCalls = 0;
+  int signOutCalls = 0;
+
+  @override
+  Future<AuthenticationState> restore() async =>
+      const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
+
+  @override
+  Future<AuthenticationSignedIn> signIn() async =>
+      const AuthenticationSignedIn(AuthenticatedUser(userId: 'fixture-user', displayName: 'Fixture User'));
+
+  @override
+  Future<void> signOut() async {
+    signOutCalls++;
+    if (failSignOut) throw const AuthenticationException(AuthenticationFailureKind.network);
+  }
+
+  @override
+  Future<void> clearCredentials() async {
+    clearCalls++;
+  }
+
+  @override
+  Future<String?> accessToken() async => null;
+
+  @override
+  Future<String?> refreshAccessToken() async => null;
+}
 
 final class _RestoredAuthenticationService implements AuthenticationService {
   const _RestoredAuthenticationService();
@@ -178,6 +318,12 @@ final class _RestoredAuthenticationService implements AuthenticationService {
 
   @override
   Future<String?> accessToken() async => null;
+
+  @override
+  Future<String?> refreshAccessToken() async => null;
+
+  @override
+  Future<void> clearCredentials() async {}
 }
 
 final class _CompletingSessionRepository implements SessionRepository {
@@ -252,4 +398,10 @@ final class _DelayedSignOutAuthenticationService implements AuthenticationServic
 
   @override
   Future<String?> accessToken() async => null;
+
+  @override
+  Future<String?> refreshAccessToken() async => null;
+
+  @override
+  Future<void> clearCredentials() async {}
 }

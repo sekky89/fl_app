@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auth0_flutter_platform_interface/auth0_flutter_platform_interface.dart' show Credentials, UserProfile;
 import 'package:clock/clock.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
@@ -17,7 +19,9 @@ void main() {
       restoreCredentials: sdk.restore,
       signInCredentials: sdk.signIn,
       signOutSdk: sdk.signOut,
+      clearCredentialsSdk: sdk.clearCredentials,
       readCredentials: sdk.read,
+      renewCredentials: sdk.renew,
       clock: Clock.fixed(now),
     );
   });
@@ -47,6 +51,31 @@ void main() {
     expect(sdk.readCalls, 2);
   });
 
+  test('forces SDK renewal after backend rejection', () async {
+    sdk.signedIn = _credentials(expiresAt: now.add(const Duration(hours: 1)));
+    await service.signIn();
+    sdk.current = _credentials(expiresAt: now.add(const Duration(hours: 1)), accessToken: 'fresh-token');
+
+    expect(await service.refreshAccessToken(), 'fresh-token');
+    expect(sdk.renewCalls, 1);
+  });
+
+  test('concurrent backend rejections share one SDK renewal', () async {
+    sdk.signedIn = _credentials(expiresAt: now.add(const Duration(hours: 1)));
+    await service.signIn();
+    final renewal = Completer<Credentials>();
+    sdk.renewFuture = renewal.future;
+
+    final first = service.refreshAccessToken();
+    final second = service.refreshAccessToken();
+    expect(sdk.renewCalls, 1);
+    renewal.complete(_credentials(expiresAt: now.add(const Duration(hours: 1)), accessToken: 'fresh-token'));
+
+    expect(await first, 'fresh-token');
+    expect(await second, 'fresh-token');
+    expect(sdk.renewCalls, 1);
+  });
+
   test('expired or empty token from SDK is not exposed', () async {
     sdk.signedIn = _credentials(expiresAt: now.add(const Duration(hours: 1)));
     await service.signIn();
@@ -72,6 +101,17 @@ void main() {
     expect(await service.accessToken(), 'access-token');
     sdk.signOutError = null;
     await service.signOut();
+    expect(await service.accessToken(), isNull);
+  });
+
+  test('authentication rejection clears SDK credentials without interactive logout', () async {
+    sdk.signedIn = _credentials(expiresAt: now.add(const Duration(hours: 1)));
+    await service.signIn();
+
+    await service.clearCredentials();
+
+    expect(sdk.clearCalls, 1);
+    expect(sdk.signOutCalls, 0);
     expect(await service.accessToken(), isNull);
   });
 
@@ -110,6 +150,16 @@ final class _FakeSdk {
   AuthenticationException? restoreError;
   AuthenticationException? signOutError;
   int readCalls = 0;
+  int renewCalls = 0;
+  int clearCalls = 0;
+  int signOutCalls = 0;
+
+  Future<Credentials>? renewFuture;
+
+  Future<Credentials> renew() async {
+    renewCalls++;
+    return renewFuture ?? current!;
+  }
 
   Future<Credentials?> restore() async {
     if (restoreError case final error?) throw error;
@@ -119,7 +169,13 @@ final class _FakeSdk {
   Future<Credentials> signIn() async => signedIn!;
 
   Future<void> signOut() async {
+    signOutCalls++;
     if (signOutError case final error?) throw error;
+  }
+
+  Future<void> clearCredentials() async {
+    clearCalls++;
+    current = null;
   }
 
   Future<Credentials?> read() async {

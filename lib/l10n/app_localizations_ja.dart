@@ -38,6 +38,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get logout => 'ログアウト';
 
   @override
+  String get logoutFailed => 'ログアウトできませんでした。もう一度お試しください。';
+
+  @override
   String get retry => '再試行';
 
   @override

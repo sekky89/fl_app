@@ -84,4 +84,10 @@ abstract interface class AuthenticationService {
 
   /// Reads the SDK-managed token without retaining it in app state.
   Future<String?> accessToken();
+
+  /// Forces one SDK-managed token renewal after a backend authentication rejection.
+  Future<String?> refreshAccessToken();
+
+  /// Removes SDK-stored credentials after backend authentication rejection.
+  Future<void> clearCredentials();
 }
