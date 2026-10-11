@@ -25,7 +25,9 @@
 
 ## 検証
 
-Linuxの基準画像を現在のFlutter SDKで生成し、通常のWidgetbook testとGolden安定性testを通す。macOSの既存画像は内容を変えずに移動したため、現在のFlutter SDKを用いたmacOSでの再検証は別途必要となる。
+Linuxの基準画像を現在のFlutter SDKで生成し、通常のWidgetbook testとGolden安定性testを通す。
+
+2026-10-11にmacOSの4枚も固定SDKのFlutter 3.47.6で更新し、`mise run test:golden-stability`の独立した2回の実行で全ケースの完全一致を確認した。通常のWidgetbook testも62件すべて成功した。更新前との差は26〜126画素（0.0079〜0.0383%）、RGBA各channelの最大差は5で、画像寸法は390×844のままである。この結果は実行したMacとSDKの組み合わせでの再現性を示す。
 
 ## 再評価条件
 
