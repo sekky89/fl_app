@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -6,6 +8,12 @@ import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_catalog/src/app.dart';
 
 void main() {
+  final goldenHost = switch (Platform.operatingSystem) {
+    'macos' => 'macos',
+    'linux' => 'linux',
+    final host => throw UnsupportedError('Widgetbook goldens have no baseline for $host.'),
+  };
+
   const cases = <_GoldenCase>[
     _GoldenCase(
       name: 'list_en_light_default',
@@ -64,7 +72,7 @@ void main() {
 
       await expectLater(
         find.byKey(_GoldenUseCaseHost.boundaryKey),
-        matchesGoldenFile('goldens/${goldenCase.name}.png'),
+        matchesGoldenFile('goldens/$goldenHost/${goldenCase.name}.png'),
       );
     });
   }

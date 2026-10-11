@@ -1,4 +1,4 @@
-# ADR 0065: Login sessionを認証状態から構築する
+# ADR 0066: Login sessionを認証状態から構築する
 
 - Status: Accepted
 - Date: 2026-10-11

@@ -692,6 +692,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## テストと品質
 
+- Widgetbookの代表Goldenは開発ホストOSごとに基準画像を分け、macOSとLinuxの双方で同じtest matrixを画素単位で比較する。基準画像がないOSでは明示的に失敗させる。更新taskは実行中のOSの画像だけを再生成し、Flutter更新時は各OSで差分を確認する。OS差を吸収するための一律の許容差やGoldenの黙示的なskipは設けない。
 - Store、ViewModel、Repository の unit test
 - 主要画面と状態遷移の widget test
 - API、認証、画像認識スタブの contract test

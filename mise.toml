@@ -178,7 +178,7 @@ run = [
 ]
 
 [tasks."update:widgetbook-goldens"]
-description = "Regenerate the representative Widgetbook Golden baselines intentionally"
+description = "Regenerate and review representative Widgetbook Golden baselines for the current host OS"
 dir = "{{config_root}}/apps/widgetbook"
 depends = ["install:very-good"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }

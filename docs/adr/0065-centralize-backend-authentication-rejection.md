@@ -1,4 +1,4 @@
-# ADR 0064: バックエンドの認証拒否を共通API clientで扱う
+# ADR 0065: バックエンドの認証拒否を共通API clientで扱う
 
 - Status: Accepted
 - Date: 2026-10-11
