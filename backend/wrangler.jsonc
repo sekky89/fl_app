@@ -2,7 +2,11 @@
   "name": "fl-app-backend-poc",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-04",
-  "triggers": { "crons": ["*/5 * * * *"] },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
   "d1_databases": [
     {
       "binding": "TENANT_A_DB",
@@ -16,5 +20,29 @@
       "database_id": "00000000-0000-4000-8000-000000000002",
       "migrations_dir": "drizzle"
     }
-  ]
+  ],
+  "r2_buckets": [
+    {
+      "binding": "VOUCHER_IMPORT_FILES",
+      "bucket_name": "fl-app-voucher-imports",
+      "preview_bucket_name": "fl-app-voucher-imports-preview"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "VOUCHER_IMPORT_QUEUE",
+        "queue": "fl-app-voucher-imports"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "fl-app-voucher-imports",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 5,
+        "dead_letter_queue": "fl-app-voucher-imports-dlq"
+      }
+    ]
+  }
 }

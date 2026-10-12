@@ -50,7 +50,10 @@ enum AppLogEvent {
   authenticationExpired('auth.session.expired'),
 
   /// A platform authentication adapter operation failed.
-  authenticationAdapterFailed('auth.native_adapter.failed');
+  authenticationAdapterFailed('auth.native_adapter.failed'),
+
+  /// A logistics action raised an unexpected adapter or programming failure.
+  logisticsOperationUnexpected('logistics.operation.unexpected');
 
   const AppLogEvent(this.id);
 

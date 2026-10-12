@@ -6,6 +6,7 @@ export interface AcceptedRequest {
   readonly id: number;
   readonly key: string;
   readonly fingerprint: string;
+  readonly ownerToken: string;
 }
 export type RequestAdmission = AcceptedRequest
   | Readonly<{ kind: "processing" }>

@@ -1,6 +1,7 @@
 import type { BusinessEntity, BusinessId } from "./business_identity.ts";
+import type { LogisticsWorkKind, Tc2SortingMethod } from "./logistics_flow.ts";
 
-// Attributes, associations and lifecycles are deferred; these are not DB rows.
+// Business-facing values; persistence metadata and DB value conversion remain outside domain.
 export interface Lot extends BusinessEntity<"lot"> {
   readonly name: string | null;
 }
@@ -31,19 +32,76 @@ export interface VoucherDetail extends BusinessEntity<"voucher_detail"> {
   readonly logisticsStockTypeId: BusinessId<"logistics_stock_type">;
 }
 
-export interface WorkOrder extends BusinessEntity<"work_order"> {}
-export interface WorkOrderDetail extends BusinessEntity<"work_order_detail"> {}
-export interface WorkResult extends BusinessEntity<"work_result"> {}
-export interface WorkAllocation extends BusinessEntity<"work_allocation"> {}
+/** One voucher detail's persisted logistics plan. */
+export interface WorkOrder extends BusinessEntity<"work_order"> {
+  readonly voucherDetailId: BusinessId<"voucher_detail">;
+  readonly upstreamWorkOrderId: BusinessId<"work_order"> | null;
+  readonly sortingMethod: Tc2SortingMethod | null;
+  readonly plannedQuantity: number;
+  readonly version: number;
+}
 
-export interface InventoryCount extends BusinessEntity<"inventory_count"> {}
-export interface InventoryCountDetail extends BusinessEntity<"inventory_count_detail"> {}
+/** A step in t_work_order_steps, rather than an independently allocated quantity. */
+export interface WorkOrderDetail extends BusinessEntity<"work_order_detail"> {
+  readonly workOrderId: BusinessId<"work_order">;
+  readonly kind: LogisticsWorkKind;
+  readonly sequence: number;
+}
 
-export interface StockReservation extends BusinessEntity<"stock_reservation"> {}
-export interface StockReservationDetail extends BusinessEntity<"stock_reservation_detail"> {}
+export interface WorkResult extends BusinessEntity<"work_result"> {
+  readonly workOrderId: BusinessId<"work_order">;
+  readonly workKind: LogisticsWorkKind;
+  readonly reservationId: BusinessId<"stock_reservation"> | null;
+  readonly quantity: number;
+  readonly sourceLocationId: BusinessId<"location"> | null;
+  readonly destinationLocationId: BusinessId<"location"> | null;
+  readonly ownerOrgId: BusinessId<"org">;
+  readonly lotId: BusinessId<"lot">;
+  readonly stockStatusId: BusinessId<"stock_status">;
+  readonly deliveryToOfficeId: BusinessId<"org_office"> | null;
+  readonly containerCode: string | null;
+  readonly operationKey: string;
+}
 
-export interface StockMovement extends BusinessEntity<"stock_movement"> {}
-export interface StockMovementDetail extends BusinessEntity<"stock_movement_detail"> {}
+
+/** One stock key's count baseline and explicit observed quantity. */
+export interface InventoryCount extends BusinessEntity<"inventory_count"> {
+  readonly stockBalanceId: BusinessId<"stock_balance">;
+  readonly baselineQuantity: number;
+  readonly baselineMovementId: BusinessId<"stock_movement_detail"> | 0;
+  readonly countedQuantity: number | null;
+  readonly version: number;
+  readonly approvedAt: Date | null;
+}
+
+
+export interface StockReservation extends BusinessEntity<"stock_reservation"> {
+  readonly voucherDetailId: BusinessId<"voucher_detail">;
+  readonly stockBalanceId: BusinessId<"stock_balance">;
+  readonly quantity: number;
+  readonly consumedQuantity: number;
+  readonly released: boolean;
+  readonly version: number;
+}
+
+/** Active stock allocation, transferred between locations under one reservation. */
+export interface StockReservationDetail extends BusinessEntity<"stock_reservation_detail"> {
+  readonly reservationId: BusinessId<"stock_reservation">;
+  readonly stockBalanceId: BusinessId<"stock_balance">;
+  readonly quantity: number;
+}
+
+export interface StockMovement extends BusinessEntity<"stock_movement"> {
+  readonly workResultId: BusinessId<"work_result"> | null;
+  readonly inventoryCountId: BusinessId<"inventory_count"> | null;
+  readonly operationKey: string | null;
+}
+
+export interface StockMovementDetail extends BusinessEntity<"stock_movement_detail"> {
+  readonly movementId: BusinessId<"stock_movement">;
+  readonly stockBalanceId: BusinessId<"stock_balance">;
+  readonly quantityDelta: number;
+}
 /** Names may be absent; every stock dimension still has a referenced identity. */
 export interface StockKey {
   readonly ownerOrgId: BusinessId<"org">;
@@ -53,4 +111,7 @@ export interface StockKey {
   readonly stockStatusId: BusinessId<"stock_status">;
 }
 
-export interface StockBalance extends BusinessEntity<"stock_balance">, StockKey {}
+export interface StockBalance extends BusinessEntity<"stock_balance">, StockKey {
+  readonly quantity: number;
+  readonly reservedQuantity: number;
+}

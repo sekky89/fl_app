@@ -32,7 +32,7 @@ abstract class VoucherImportsClient {
 
   /// Register a voucher CSV with one type and one selected mapping setting.
   ///
-  /// Issues a type-specific object key and snapshots the organization/office CSV mapping. File upload and business persistence are pending.
+  /// Issues a type-specific object key and snapshots the organization/office CSV mapping. Uploading the immutable CSV queues whole-file validation and atomic voucher persistence.
   ///
   /// [acceptLanguage] - Resolved application locale; initially ja or en.
   ///

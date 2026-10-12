@@ -6,7 +6,8 @@ import {
   mQuantityUnits, mItems, mItemPackages, mItemVariants, mItemCategories, mLocations, mLocationGroups, mStockStatuses, mLogisticsStockTypes,
   tLots, tTransactions, tVouchers, tVoucherDetails,
   tStockMovements, tStockMovementDetails, tStockBalances,
-  sOrgs, sOrgOffices, sUsers, probeRecords, operationRecords, apiRequestRecords, tVoucherImportJobs, sCsvImportSettings, sCsvImportMappings, sCsvImportMappingColumns,
+  tWorkOrders, tWorkOrderSteps, tWorkResults, tStockReservations, tStockReservationDetails, tInventoryCounts,
+  sOrgs, sOrgOffices, sUsers, apiRequestRecords, tVoucherImportJobs, sCsvImportSettings, sCsvImportMappings, sCsvImportMappingColumns,
 } from "./schema.ts";
 
 const tables = {
@@ -19,8 +20,10 @@ const tables = {
   t_lots: tLots, t_transactions: tTransactions, t_vouchers: tVouchers, t_voucher_details: tVoucherDetails,
   t_stock_movements: tStockMovements, t_stock_movement_details: tStockMovementDetails,
   t_stock_balances: tStockBalances,
+  t_work_orders: tWorkOrders, t_work_order_steps: tWorkOrderSteps, t_work_results: tWorkResults,
+  t_stock_reservations: tStockReservations, t_stock_reservation_details: tStockReservationDetails,
+  t_inventory_counts: tInventoryCounts,
   s_orgs: sOrgs, s_org_offices: sOrgOffices, s_users: sUsers,
-  probe_records: probeRecords, operation_records: operationRecords,
   api_request_records: apiRequestRecords, t_voucher_import_jobs: tVoucherImportJobs,
   s_csv_import_settings: sCsvImportSettings, s_csv_import_mappings: sCsvImportMappings, s_csv_import_mapping_columns: sCsvImportMappingColumns,
 } as const;

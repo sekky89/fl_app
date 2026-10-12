@@ -78,124 +78,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get workflowSummary => '棚を選択 → 商品をカウント → 確認して送信';
 
   @override
-  String get inventorySelectShelfTitle => '棚を選択';
-
-  @override
-  String get inventorySelectShelfDescription => '棚卸する棚を選択してください。';
-
-  @override
-  String inventoryShelfLocations(int count) {
-    return '$countロケーション';
-  }
-
-  @override
-  String get inventoryCountingTitle => '商品をカウント';
-
-  @override
-  String get inventoryCountingDescription => '商品をスキャンするか、実数量を入力してください。';
-
-  @override
-  String inventoryExpectedQuantity(int quantity, String unit) {
-    return '予定: $quantity $unit';
-  }
-
-  @override
-  String get inventoryCountedQuantity => '実数量';
-
-  @override
-  String get inventorySimulateScan => 'スキャンを再現';
-
-  @override
-  String get inventoryScanTitle => '商品をスキャン';
-
-  @override
-  String get inventoryScanFixtureDescription => 'Webプレビュー: 固定のスキャンイベントを再生して認識フローを確認できます。';
-
-  @override
-  String get inventoryScanViewport => 'スキャナープレビュー';
-
-  @override
-  String get inventoryScanReplayFixture => '次の固定イベントを再生';
-
-  @override
-  String get inventoryScanClose => 'スキャナーを閉じる';
-
-  @override
-  String get inventoryScanReady => 'スキャンできます';
-
-  @override
-  String get inventoryScanPermissionChecking => 'カメラ権限を確認しています…';
-
-  @override
-  String get inventoryScanPermissionDenied => 'スキャンにはカメラ権限が必要です。';
-
-  @override
-  String get inventoryScanPermissionSettings => 'カメラ権限がブロックされています。システム設定でカメラへのアクセスを許可してください。';
-
-  @override
-  String get inventoryScanAccepted => '読み取った商品を加算しました。';
-
-  @override
-  String get inventoryScanDuplicate => 'このスキャンイベントは処理済みです。';
-
-  @override
-  String get inventoryScanInvalid => 'スキャン結果を読み取れませんでした。';
-
-  @override
-  String get inventoryScanUnknown => 'この棚にない商品です。';
-
-  @override
-  String get inventoryScanFailure => 'スキャナーが中断されました。閉じて開き直してください。';
-
-  @override
-  String get inventoryReviewAction => '棚卸結果を確認';
-
-  @override
-  String get inventoryQuantityRequired => 'すべての商品の数量を入力してください。';
-
-  @override
-  String get inventoryQuantityInvalidFormat => '数量は整数で入力してください。';
-
-  @override
-  String get inventoryQuantityNegative => '数量は0以上で入力してください。';
-
-  @override
-  String get inventoryServerQuantityRejected => 'サーバーで数量を受け付けられませんでした。先頭の対象数量を確認して再送してください。';
-
-  @override
-  String get inventoryReviewTitle => '棚卸結果の確認';
-
-  @override
-  String get inventoryReviewDescription => '送信前に数量を確認してください。';
-
-  @override
-  String get inventorySubmit => '棚卸結果を送信';
-
-  @override
-  String get inventorySubmitting => '棚卸結果を送信しています';
-
-  @override
-  String get inventorySubmitSuccess => '棚卸結果を送信しました。';
-
-  @override
-  String get inventorySubmitFailure => '棚卸結果を送信できませんでした。';
-
-  @override
-  String get inventorySubmitExpired => '送信結果を確認できません。以前の送信が反映された可能性があります。棚卸データを更新して結果を確認してください。';
-
-  @override
-  String get inventorySubmitExpiredExit => 'メニューに戻る';
-
-  @override
-  String get inventoryFinish => '棚卸を終了';
-
-  @override
-  String get inventoryDiscardTitle => '入力内容を破棄しますか？';
-
-  @override
-  String get inventoryDiscardMessage => 'この棚に入力した数量は破棄されます。';
-
-  @override
   String get discard => '破棄';
 
   @override
@@ -203,56 +85,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backToEdit => '編集に戻る';
-
-  @override
-  String get tabbedListSearchTitle => '項目一覧';
-
-  @override
-  String get tabbedListSearchBack => '戻る';
-
-  @override
-  String get tabbedListSearchHint => '項目を検索';
-
-  @override
-  String get tabbedListSearchMoreFilters => 'その他の絞り込み';
-
-  @override
-  String get tabbedListSearchFilterAll => 'すべて';
-
-  @override
-  String get tabbedListSearchFilterActive => '有効';
-
-  @override
-  String get tabbedListSearchFilterArchived => 'アーカイブ';
-
-  @override
-  String get tabbedListSearchTabRecent => '最近';
-
-  @override
-  String get tabbedListSearchTabAssigned => '担当';
-
-  @override
-  String get tabbedListSearchTabAll => 'すべて';
-
-  @override
-  String get tabbedListSearchReset => '条件をリセット';
-
-  @override
-  String get tabbedListSearchApply => '検索条件を適用';
-
-  @override
-  String get tabbedListSearchProgress => '進捗';
-
-  @override
-  String tabbedListSearchItem(int number) {
-    return '項目 $number';
-  }
-
-  @override
-  String get tabbedListSearchSupportingDescription => '補足説明';
-
-  @override
-  String get tabbedListSearchAdditionalDetails => '追加情報';
 
   @override
   String get globalServiceUnavailableTitle => 'サービスを利用できません';
@@ -265,4 +97,344 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get globalFatalInitializationMessage => 'アプリを終了して再度お試しください。';
+
+  @override
+  String get logisticsRetryLoading => '読み込みを再試行';
+
+  @override
+  String get logisticsPartner => '取引先';
+
+  @override
+  String get logisticsOffice => '事業所';
+
+  @override
+  String get logisticsDeliveryDestination => '配送先';
+
+  @override
+  String get logisticsContainerSorting => '容器仕分';
+
+  @override
+  String get logisticsShowItems => '商品一覧を表示';
+
+  @override
+  String get logisticsNoItemsToDisplaySelectFilters => '条件を選択して商品一覧を表示してください。対象がない場合は一覧が空になります。';
+
+  @override
+  String get logisticsSearchItems => '商品検索';
+
+  @override
+  String get logisticsReturnToTheItemListAnd => '一覧へ戻って商品を選択してください。';
+
+  @override
+  String get logisticsPlanned => '予定';
+
+  @override
+  String get logisticsUpstreamReceivingWorkOrder => '対応する入荷作業指示';
+
+  @override
+  String get logisticsPrepareWork => '作業指示を準備';
+
+  @override
+  String get logisticsCopies => '印刷枚数';
+
+  @override
+  String get logisticsPrintLabel => 'ラベルを印刷';
+
+  @override
+  String get logisticsQuantityCompleted => '実績数量';
+
+  @override
+  String get logisticsStockOwner => '荷主';
+
+  @override
+  String get logisticsLot => 'ロット';
+
+  @override
+  String get logisticsCreateUnnamedLot => '無名ロットを新規作成';
+
+  @override
+  String get logisticsStockStatus => '在庫状態';
+
+  @override
+  String get logisticsSourceLocation => '移動元ロケーション';
+
+  @override
+  String get logisticsDestinationLocation => '移動先ロケーション';
+
+  @override
+  String get logisticsContainerIdentifier => '容器識別コード';
+
+  @override
+  String get logisticsLoadMatchingReservations => '対応する引当を表示';
+
+  @override
+  String get logisticsReservationWhenReserved => '引当（引当済みの場合に指定）';
+
+  @override
+  String get logisticsItemQuantityAndDeliveryDestinationChecked => '商品・数量・配送先を確認しました';
+
+  @override
+  String get logisticsShipmentCheckIsRequired => '出荷チェックが必要です。';
+
+  @override
+  String get logisticsConfirmResult => '実績を確定';
+
+  @override
+  String get logisticsRefreshStock => '在庫を更新';
+
+  @override
+  String get logisticsOnHandReservedAvailable => '現物 / 引当 / 引当可能';
+
+  @override
+  String get logisticsQuantity => '数量';
+
+  @override
+  String get logisticsLoadReservationTargets => '引当先を表示';
+
+  @override
+  String get logisticsVoucherDetail => '伝票明細';
+
+  @override
+  String get logisticsReserveStock => '在庫を引当';
+
+  @override
+  String get logisticsStartInventoryCount => '棚卸を開始';
+
+  @override
+  String get logisticsReservations => '引当';
+
+  @override
+  String get logisticsConsumed => '消化';
+
+  @override
+  String get logisticsReleased => '解除済み';
+
+  @override
+  String get logisticsRelease => '解除';
+
+  @override
+  String get logisticsNewReservedQuantity => '変更後の引当数量';
+
+  @override
+  String get logisticsChangeReservation => '引当数量を変更';
+
+  @override
+  String get logisticsInventoryCounts => '棚卸';
+
+  @override
+  String get logisticsStock => '在庫';
+
+  @override
+  String get logisticsBaselineCounted => '帳簿 / 計数';
+
+  @override
+  String get logisticsUncounted => '未計数';
+
+  @override
+  String get logisticsApproved => '承認済み';
+
+  @override
+  String get logisticsDifference => '差異';
+
+  @override
+  String get logisticsCountedQuantityZeroAllowed => '実地数量（ゼロ可）';
+
+  @override
+  String get logisticsSaveCount => '計数結果を保存';
+
+  @override
+  String get logisticsApproveDifferenceAndAdjustStock => '差異を承認して在庫調整';
+
+  @override
+  String get logisticsLoadCsvSettings => 'CSV設定を表示';
+
+  @override
+  String get logisticsNewSetting => '新規設定';
+
+  @override
+  String get logisticsSettingCode => '設定コード';
+
+  @override
+  String get logisticsSettingName => '設定名称';
+
+  @override
+  String get logisticsVoucherType => '伝票種別';
+
+  @override
+  String get logisticsReceipt => '入荷予定';
+
+  @override
+  String get logisticsShipment => '出荷予定';
+
+  @override
+  String get logisticsPutaway => '入庫';
+
+  @override
+  String get logisticsPicking => '出庫';
+
+  @override
+  String get logisticsSkipInitialRecords => '先頭読み飛ばしレコード数';
+
+  @override
+  String get logisticsColumnMappingOneBasedColumnNumber => '列割当（1始まりの列番号。使用しない項目は空欄）';
+
+  @override
+  String get logisticsSaveSetting => '設定を保存';
+
+  @override
+  String get logisticsSelectCsvFile => 'CSVファイルを選択';
+
+  @override
+  String get logisticsMaximum2MibAnd200Records => '最大2 MiB・200レコード。貼り付け内容はUTF-8で送信します。';
+
+  @override
+  String get logisticsFileEncoding => 'ファイルの文字コード';
+
+  @override
+  String get logisticsCsvFilename => 'CSVファイル名';
+
+  @override
+  String get logisticsCsvContent => 'CSV内容';
+
+  @override
+  String get logisticsUploadAndImportCsv => 'CSVを送信して取り込み';
+
+  @override
+  String get logisticsImport => '取込';
+
+  @override
+  String get logisticsImportFailedCheckTheCsvAnd => '取り込みに失敗しました。CSVと列割当を確認してください。';
+
+  @override
+  String get logisticsRefreshImportStatus => '取込状態を更新';
+
+  @override
+  String get logisticsCheckTheRequiredSelectionsAndQuantity => '必要な選択項目と数量を確認してください。';
+
+  @override
+  String get logisticsTheOperationFailedRetryOrReload => '処理に失敗しました。再試行するか、内容が変更された場合は再取得してください。';
+
+  @override
+  String get logisticsWorkOrderIsReady => '作業指示を準備しました。';
+
+  @override
+  String get logisticsCsvSubmittedCheckImportStatus => 'CSVを送信しました。取込状態を確認してください。';
+
+  @override
+  String get logisticsSavedSuccessfully => '保存しました。';
+
+  @override
+  String get logisticsReceiving => '入荷';
+
+  @override
+  String get logisticsLabeling => 'ラベル貼付';
+
+  @override
+  String get logisticsSorting => '仕分';
+
+  @override
+  String get logisticsShipping => '出荷';
+
+  @override
+  String get logisticsStockReservationsAndInventoryCounts => '在庫・引当・棚卸';
+
+  @override
+  String get logisticsCsvSettingsAndImports => 'CSV設定・取り込み';
+
+  @override
+  String get logisticsVoucherNumber => '伝票番号';
+
+  @override
+  String get logisticsPlannedShipmentDate => '出荷予定日';
+
+  @override
+  String get logisticsPlannedReceiptDate => '入荷予定日';
+
+  @override
+  String get logisticsPlannedWorkDate => '作業予定日';
+
+  @override
+  String get logisticsOriginOfficeId => '配送元事業所ID';
+
+  @override
+  String get logisticsDestinationOfficeId => '配送先事業所ID';
+
+  @override
+  String get logisticsFinalDestinationOfficeId => '最終配送先事業所ID';
+
+  @override
+  String get logisticsRemarks => '備考';
+
+  @override
+  String get logisticsItemVariantId => '商品バリエーションID';
+
+  @override
+  String get logisticsPackageQuantity => '荷姿数量';
+
+  @override
+  String get logisticsLooseQuantity => 'バラ数量';
+
+  @override
+  String get logisticsUnitsPerPackage => '入数';
+
+  @override
+  String get logisticsUnitWeight => '単位重量';
+
+  @override
+  String get logisticsTransactionLineNumber => '取引明細番号';
+
+  @override
+  String get logisticsLogisticsStockType => '物流在庫区分';
+
+  @override
+  String get logisticsTransactionImportKey => '取引取込キー';
+
+  @override
+  String get logisticsVoucherImportKey => '伝票取込キー';
+
+  @override
+  String get logisticsDetailImportKey => '明細取込キー';
+
+  @override
+  String get logisticsRefreshWorkProgress => '作業進捗を再取得';
+
+  @override
+  String get logisticsImportPendingUpload => 'ファイル送信待ち';
+
+  @override
+  String get logisticsImportQueued => '取り込み待ち';
+
+  @override
+  String get logisticsImportProcessing => '取り込み中';
+
+  @override
+  String get logisticsImportCompleted => '取り込み完了';
+
+  @override
+  String get logisticsImportFailed => '取り込み失敗';
+
+  @override
+  String get logisticsImportUnknown => '状態を再取得してください';
+
+  @override
+  String get logisticsErrorExecutionConflict => '作業順序、予定の残数量、対象在庫と引当を確認してください。作業進捗を再取得してから再試行してください。';
+
+  @override
+  String get logisticsErrorVersionConflict => '他の操作で内容が更新されました。最新の内容を再取得し、変更内容を確認してから保存してください。';
+
+  @override
+  String get logisticsErrorCountConflict => '棚卸の開始後に対象在庫が動きました。最新の在庫を再取得し、対象を選び直して新しい棚卸を開始してください。';
+
+  @override
+  String get logisticsErrorReservationTransferred => 'この引当は次の工程へ引き継がれています。数量を変更する場合は現在の引当を解除し、現在の在庫へ引き当て直してください。';
+
+  @override
+  String get logisticsErrorInProgress => '同じ操作を処理中です。しばらく待ってから、内容を変えずに再試行してください。';
+
+  @override
+  String get logisticsErrorExpiredOperation =>
+      'この操作の再送期限が過ぎました。先の処理が完了している可能性があります。作業進捗・在庫・取込状態を再取得して結果を確認してから、新しい操作を開始してください。';
+
+  @override
+  String get logisticsErrorUnexpected => '予期しない問題が発生しました。操作結果を再取得して確認し、問題が続く場合は管理者へ連絡してください。';
 }

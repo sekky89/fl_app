@@ -218,234 +218,6 @@ abstract class AppLocalizations {
   /// **'棚を選択 → 商品をカウント → 確認して送信'**
   String get workflowSummary;
 
-  /// No description provided for @inventorySelectShelfTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚を選択'**
-  String get inventorySelectShelfTitle;
-
-  /// No description provided for @inventorySelectShelfDescription.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸する棚を選択してください。'**
-  String get inventorySelectShelfDescription;
-
-  /// No description provided for @inventoryShelfLocations.
-  ///
-  /// In ja, this message translates to:
-  /// **'{count}ロケーション'**
-  String inventoryShelfLocations(int count);
-
-  /// No description provided for @inventoryCountingTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'商品をカウント'**
-  String get inventoryCountingTitle;
-
-  /// No description provided for @inventoryCountingDescription.
-  ///
-  /// In ja, this message translates to:
-  /// **'商品をスキャンするか、実数量を入力してください。'**
-  String get inventoryCountingDescription;
-
-  /// No description provided for @inventoryExpectedQuantity.
-  ///
-  /// In ja, this message translates to:
-  /// **'予定: {quantity} {unit}'**
-  String inventoryExpectedQuantity(int quantity, String unit);
-
-  /// No description provided for @inventoryCountedQuantity.
-  ///
-  /// In ja, this message translates to:
-  /// **'実数量'**
-  String get inventoryCountedQuantity;
-
-  /// No description provided for @inventorySimulateScan.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャンを再現'**
-  String get inventorySimulateScan;
-
-  /// No description provided for @inventoryScanTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'商品をスキャン'**
-  String get inventoryScanTitle;
-
-  /// No description provided for @inventoryScanFixtureDescription.
-  ///
-  /// In ja, this message translates to:
-  /// **'Webプレビュー: 固定のスキャンイベントを再生して認識フローを確認できます。'**
-  String get inventoryScanFixtureDescription;
-
-  /// No description provided for @inventoryScanViewport.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャナープレビュー'**
-  String get inventoryScanViewport;
-
-  /// No description provided for @inventoryScanReplayFixture.
-  ///
-  /// In ja, this message translates to:
-  /// **'次の固定イベントを再生'**
-  String get inventoryScanReplayFixture;
-
-  /// No description provided for @inventoryScanClose.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャナーを閉じる'**
-  String get inventoryScanClose;
-
-  /// No description provided for @inventoryScanReady.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャンできます'**
-  String get inventoryScanReady;
-
-  /// No description provided for @inventoryScanPermissionChecking.
-  ///
-  /// In ja, this message translates to:
-  /// **'カメラ権限を確認しています…'**
-  String get inventoryScanPermissionChecking;
-
-  /// No description provided for @inventoryScanPermissionDenied.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャンにはカメラ権限が必要です。'**
-  String get inventoryScanPermissionDenied;
-
-  /// No description provided for @inventoryScanPermissionSettings.
-  ///
-  /// In ja, this message translates to:
-  /// **'カメラ権限がブロックされています。システム設定でカメラへのアクセスを許可してください。'**
-  String get inventoryScanPermissionSettings;
-
-  /// No description provided for @inventoryScanAccepted.
-  ///
-  /// In ja, this message translates to:
-  /// **'読み取った商品を加算しました。'**
-  String get inventoryScanAccepted;
-
-  /// No description provided for @inventoryScanDuplicate.
-  ///
-  /// In ja, this message translates to:
-  /// **'このスキャンイベントは処理済みです。'**
-  String get inventoryScanDuplicate;
-
-  /// No description provided for @inventoryScanInvalid.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャン結果を読み取れませんでした。'**
-  String get inventoryScanInvalid;
-
-  /// No description provided for @inventoryScanUnknown.
-  ///
-  /// In ja, this message translates to:
-  /// **'この棚にない商品です。'**
-  String get inventoryScanUnknown;
-
-  /// No description provided for @inventoryScanFailure.
-  ///
-  /// In ja, this message translates to:
-  /// **'スキャナーが中断されました。閉じて開き直してください。'**
-  String get inventoryScanFailure;
-
-  /// No description provided for @inventoryReviewAction.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸結果を確認'**
-  String get inventoryReviewAction;
-
-  /// No description provided for @inventoryQuantityRequired.
-  ///
-  /// In ja, this message translates to:
-  /// **'すべての商品の数量を入力してください。'**
-  String get inventoryQuantityRequired;
-
-  /// No description provided for @inventoryQuantityInvalidFormat.
-  ///
-  /// In ja, this message translates to:
-  /// **'数量は整数で入力してください。'**
-  String get inventoryQuantityInvalidFormat;
-
-  /// No description provided for @inventoryQuantityNegative.
-  ///
-  /// In ja, this message translates to:
-  /// **'数量は0以上で入力してください。'**
-  String get inventoryQuantityNegative;
-
-  /// No description provided for @inventoryServerQuantityRejected.
-  ///
-  /// In ja, this message translates to:
-  /// **'サーバーで数量を受け付けられませんでした。先頭の対象数量を確認して再送してください。'**
-  String get inventoryServerQuantityRejected;
-
-  /// No description provided for @inventoryReviewTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸結果の確認'**
-  String get inventoryReviewTitle;
-
-  /// No description provided for @inventoryReviewDescription.
-  ///
-  /// In ja, this message translates to:
-  /// **'送信前に数量を確認してください。'**
-  String get inventoryReviewDescription;
-
-  /// No description provided for @inventorySubmit.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸結果を送信'**
-  String get inventorySubmit;
-
-  /// No description provided for @inventorySubmitting.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸結果を送信しています'**
-  String get inventorySubmitting;
-
-  /// No description provided for @inventorySubmitSuccess.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸結果を送信しました。'**
-  String get inventorySubmitSuccess;
-
-  /// No description provided for @inventorySubmitFailure.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸結果を送信できませんでした。'**
-  String get inventorySubmitFailure;
-
-  /// No description provided for @inventorySubmitExpired.
-  ///
-  /// In ja, this message translates to:
-  /// **'送信結果を確認できません。以前の送信が反映された可能性があります。棚卸データを更新して結果を確認してください。'**
-  String get inventorySubmitExpired;
-
-  /// No description provided for @inventorySubmitExpiredExit.
-  ///
-  /// In ja, this message translates to:
-  /// **'メニューに戻る'**
-  String get inventorySubmitExpiredExit;
-
-  /// No description provided for @inventoryFinish.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚卸を終了'**
-  String get inventoryFinish;
-
-  /// No description provided for @inventoryDiscardTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'入力内容を破棄しますか？'**
-  String get inventoryDiscardTitle;
-
-  /// No description provided for @inventoryDiscardMessage.
-  ///
-  /// In ja, this message translates to:
-  /// **'この棚に入力した数量は破棄されます。'**
-  String get inventoryDiscardMessage;
-
   /// No description provided for @discard.
   ///
   /// In ja, this message translates to:
@@ -463,102 +235,6 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'編集に戻る'**
   String get backToEdit;
-
-  /// No description provided for @tabbedListSearchTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'項目一覧'**
-  String get tabbedListSearchTitle;
-
-  /// No description provided for @tabbedListSearchBack.
-  ///
-  /// In ja, this message translates to:
-  /// **'戻る'**
-  String get tabbedListSearchBack;
-
-  /// No description provided for @tabbedListSearchHint.
-  ///
-  /// In ja, this message translates to:
-  /// **'項目を検索'**
-  String get tabbedListSearchHint;
-
-  /// No description provided for @tabbedListSearchMoreFilters.
-  ///
-  /// In ja, this message translates to:
-  /// **'その他の絞り込み'**
-  String get tabbedListSearchMoreFilters;
-
-  /// No description provided for @tabbedListSearchFilterAll.
-  ///
-  /// In ja, this message translates to:
-  /// **'すべて'**
-  String get tabbedListSearchFilterAll;
-
-  /// No description provided for @tabbedListSearchFilterActive.
-  ///
-  /// In ja, this message translates to:
-  /// **'有効'**
-  String get tabbedListSearchFilterActive;
-
-  /// No description provided for @tabbedListSearchFilterArchived.
-  ///
-  /// In ja, this message translates to:
-  /// **'アーカイブ'**
-  String get tabbedListSearchFilterArchived;
-
-  /// No description provided for @tabbedListSearchTabRecent.
-  ///
-  /// In ja, this message translates to:
-  /// **'最近'**
-  String get tabbedListSearchTabRecent;
-
-  /// No description provided for @tabbedListSearchTabAssigned.
-  ///
-  /// In ja, this message translates to:
-  /// **'担当'**
-  String get tabbedListSearchTabAssigned;
-
-  /// No description provided for @tabbedListSearchTabAll.
-  ///
-  /// In ja, this message translates to:
-  /// **'すべて'**
-  String get tabbedListSearchTabAll;
-
-  /// No description provided for @tabbedListSearchReset.
-  ///
-  /// In ja, this message translates to:
-  /// **'条件をリセット'**
-  String get tabbedListSearchReset;
-
-  /// No description provided for @tabbedListSearchApply.
-  ///
-  /// In ja, this message translates to:
-  /// **'検索条件を適用'**
-  String get tabbedListSearchApply;
-
-  /// No description provided for @tabbedListSearchProgress.
-  ///
-  /// In ja, this message translates to:
-  /// **'進捗'**
-  String get tabbedListSearchProgress;
-
-  /// No description provided for @tabbedListSearchItem.
-  ///
-  /// In ja, this message translates to:
-  /// **'項目 {number}'**
-  String tabbedListSearchItem(int number);
-
-  /// No description provided for @tabbedListSearchSupportingDescription.
-  ///
-  /// In ja, this message translates to:
-  /// **'補足説明'**
-  String get tabbedListSearchSupportingDescription;
-
-  /// No description provided for @tabbedListSearchAdditionalDetails.
-  ///
-  /// In ja, this message translates to:
-  /// **'追加情報'**
-  String get tabbedListSearchAdditionalDetails;
 
   /// No description provided for @globalServiceUnavailableTitle.
   ///
@@ -583,6 +259,684 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'アプリを終了して再度お試しください。'**
   String get globalFatalInitializationMessage;
+
+  /// No description provided for @logisticsRetryLoading.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み込みを再試行'**
+  String get logisticsRetryLoading;
+
+  /// No description provided for @logisticsPartner.
+  ///
+  /// In ja, this message translates to:
+  /// **'取引先'**
+  String get logisticsPartner;
+
+  /// No description provided for @logisticsOffice.
+  ///
+  /// In ja, this message translates to:
+  /// **'事業所'**
+  String get logisticsOffice;
+
+  /// No description provided for @logisticsDeliveryDestination.
+  ///
+  /// In ja, this message translates to:
+  /// **'配送先'**
+  String get logisticsDeliveryDestination;
+
+  /// No description provided for @logisticsContainerSorting.
+  ///
+  /// In ja, this message translates to:
+  /// **'容器仕分'**
+  String get logisticsContainerSorting;
+
+  /// No description provided for @logisticsShowItems.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品一覧を表示'**
+  String get logisticsShowItems;
+
+  /// No description provided for @logisticsNoItemsToDisplaySelectFilters.
+  ///
+  /// In ja, this message translates to:
+  /// **'条件を選択して商品一覧を表示してください。対象がない場合は一覧が空になります。'**
+  String get logisticsNoItemsToDisplaySelectFilters;
+
+  /// No description provided for @logisticsSearchItems.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品検索'**
+  String get logisticsSearchItems;
+
+  /// No description provided for @logisticsReturnToTheItemListAnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'一覧へ戻って商品を選択してください。'**
+  String get logisticsReturnToTheItemListAnd;
+
+  /// No description provided for @logisticsPlanned.
+  ///
+  /// In ja, this message translates to:
+  /// **'予定'**
+  String get logisticsPlanned;
+
+  /// No description provided for @logisticsUpstreamReceivingWorkOrder.
+  ///
+  /// In ja, this message translates to:
+  /// **'対応する入荷作業指示'**
+  String get logisticsUpstreamReceivingWorkOrder;
+
+  /// No description provided for @logisticsPrepareWork.
+  ///
+  /// In ja, this message translates to:
+  /// **'作業指示を準備'**
+  String get logisticsPrepareWork;
+
+  /// No description provided for @logisticsCopies.
+  ///
+  /// In ja, this message translates to:
+  /// **'印刷枚数'**
+  String get logisticsCopies;
+
+  /// No description provided for @logisticsPrintLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'ラベルを印刷'**
+  String get logisticsPrintLabel;
+
+  /// No description provided for @logisticsQuantityCompleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'実績数量'**
+  String get logisticsQuantityCompleted;
+
+  /// No description provided for @logisticsStockOwner.
+  ///
+  /// In ja, this message translates to:
+  /// **'荷主'**
+  String get logisticsStockOwner;
+
+  /// No description provided for @logisticsLot.
+  ///
+  /// In ja, this message translates to:
+  /// **'ロット'**
+  String get logisticsLot;
+
+  /// No description provided for @logisticsCreateUnnamedLot.
+  ///
+  /// In ja, this message translates to:
+  /// **'無名ロットを新規作成'**
+  String get logisticsCreateUnnamedLot;
+
+  /// No description provided for @logisticsStockStatus.
+  ///
+  /// In ja, this message translates to:
+  /// **'在庫状態'**
+  String get logisticsStockStatus;
+
+  /// No description provided for @logisticsSourceLocation.
+  ///
+  /// In ja, this message translates to:
+  /// **'移動元ロケーション'**
+  String get logisticsSourceLocation;
+
+  /// No description provided for @logisticsDestinationLocation.
+  ///
+  /// In ja, this message translates to:
+  /// **'移動先ロケーション'**
+  String get logisticsDestinationLocation;
+
+  /// No description provided for @logisticsContainerIdentifier.
+  ///
+  /// In ja, this message translates to:
+  /// **'容器識別コード'**
+  String get logisticsContainerIdentifier;
+
+  /// No description provided for @logisticsLoadMatchingReservations.
+  ///
+  /// In ja, this message translates to:
+  /// **'対応する引当を表示'**
+  String get logisticsLoadMatchingReservations;
+
+  /// No description provided for @logisticsReservationWhenReserved.
+  ///
+  /// In ja, this message translates to:
+  /// **'引当（引当済みの場合に指定）'**
+  String get logisticsReservationWhenReserved;
+
+  /// No description provided for @logisticsItemQuantityAndDeliveryDestinationChecked.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品・数量・配送先を確認しました'**
+  String get logisticsItemQuantityAndDeliveryDestinationChecked;
+
+  /// No description provided for @logisticsShipmentCheckIsRequired.
+  ///
+  /// In ja, this message translates to:
+  /// **'出荷チェックが必要です。'**
+  String get logisticsShipmentCheckIsRequired;
+
+  /// No description provided for @logisticsConfirmResult.
+  ///
+  /// In ja, this message translates to:
+  /// **'実績を確定'**
+  String get logisticsConfirmResult;
+
+  /// No description provided for @logisticsRefreshStock.
+  ///
+  /// In ja, this message translates to:
+  /// **'在庫を更新'**
+  String get logisticsRefreshStock;
+
+  /// No description provided for @logisticsOnHandReservedAvailable.
+  ///
+  /// In ja, this message translates to:
+  /// **'現物 / 引当 / 引当可能'**
+  String get logisticsOnHandReservedAvailable;
+
+  /// No description provided for @logisticsQuantity.
+  ///
+  /// In ja, this message translates to:
+  /// **'数量'**
+  String get logisticsQuantity;
+
+  /// No description provided for @logisticsLoadReservationTargets.
+  ///
+  /// In ja, this message translates to:
+  /// **'引当先を表示'**
+  String get logisticsLoadReservationTargets;
+
+  /// No description provided for @logisticsVoucherDetail.
+  ///
+  /// In ja, this message translates to:
+  /// **'伝票明細'**
+  String get logisticsVoucherDetail;
+
+  /// No description provided for @logisticsReserveStock.
+  ///
+  /// In ja, this message translates to:
+  /// **'在庫を引当'**
+  String get logisticsReserveStock;
+
+  /// No description provided for @logisticsStartInventoryCount.
+  ///
+  /// In ja, this message translates to:
+  /// **'棚卸を開始'**
+  String get logisticsStartInventoryCount;
+
+  /// No description provided for @logisticsReservations.
+  ///
+  /// In ja, this message translates to:
+  /// **'引当'**
+  String get logisticsReservations;
+
+  /// No description provided for @logisticsConsumed.
+  ///
+  /// In ja, this message translates to:
+  /// **'消化'**
+  String get logisticsConsumed;
+
+  /// No description provided for @logisticsReleased.
+  ///
+  /// In ja, this message translates to:
+  /// **'解除済み'**
+  String get logisticsReleased;
+
+  /// No description provided for @logisticsRelease.
+  ///
+  /// In ja, this message translates to:
+  /// **'解除'**
+  String get logisticsRelease;
+
+  /// No description provided for @logisticsNewReservedQuantity.
+  ///
+  /// In ja, this message translates to:
+  /// **'変更後の引当数量'**
+  String get logisticsNewReservedQuantity;
+
+  /// No description provided for @logisticsChangeReservation.
+  ///
+  /// In ja, this message translates to:
+  /// **'引当数量を変更'**
+  String get logisticsChangeReservation;
+
+  /// No description provided for @logisticsInventoryCounts.
+  ///
+  /// In ja, this message translates to:
+  /// **'棚卸'**
+  String get logisticsInventoryCounts;
+
+  /// No description provided for @logisticsStock.
+  ///
+  /// In ja, this message translates to:
+  /// **'在庫'**
+  String get logisticsStock;
+
+  /// No description provided for @logisticsBaselineCounted.
+  ///
+  /// In ja, this message translates to:
+  /// **'帳簿 / 計数'**
+  String get logisticsBaselineCounted;
+
+  /// No description provided for @logisticsUncounted.
+  ///
+  /// In ja, this message translates to:
+  /// **'未計数'**
+  String get logisticsUncounted;
+
+  /// No description provided for @logisticsApproved.
+  ///
+  /// In ja, this message translates to:
+  /// **'承認済み'**
+  String get logisticsApproved;
+
+  /// No description provided for @logisticsDifference.
+  ///
+  /// In ja, this message translates to:
+  /// **'差異'**
+  String get logisticsDifference;
+
+  /// No description provided for @logisticsCountedQuantityZeroAllowed.
+  ///
+  /// In ja, this message translates to:
+  /// **'実地数量（ゼロ可）'**
+  String get logisticsCountedQuantityZeroAllowed;
+
+  /// No description provided for @logisticsSaveCount.
+  ///
+  /// In ja, this message translates to:
+  /// **'計数結果を保存'**
+  String get logisticsSaveCount;
+
+  /// No description provided for @logisticsApproveDifferenceAndAdjustStock.
+  ///
+  /// In ja, this message translates to:
+  /// **'差異を承認して在庫調整'**
+  String get logisticsApproveDifferenceAndAdjustStock;
+
+  /// No description provided for @logisticsLoadCsvSettings.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSV設定を表示'**
+  String get logisticsLoadCsvSettings;
+
+  /// No description provided for @logisticsNewSetting.
+  ///
+  /// In ja, this message translates to:
+  /// **'新規設定'**
+  String get logisticsNewSetting;
+
+  /// No description provided for @logisticsSettingCode.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定コード'**
+  String get logisticsSettingCode;
+
+  /// No description provided for @logisticsSettingName.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定名称'**
+  String get logisticsSettingName;
+
+  /// No description provided for @logisticsVoucherType.
+  ///
+  /// In ja, this message translates to:
+  /// **'伝票種別'**
+  String get logisticsVoucherType;
+
+  /// No description provided for @logisticsReceipt.
+  ///
+  /// In ja, this message translates to:
+  /// **'入荷予定'**
+  String get logisticsReceipt;
+
+  /// No description provided for @logisticsShipment.
+  ///
+  /// In ja, this message translates to:
+  /// **'出荷予定'**
+  String get logisticsShipment;
+
+  /// No description provided for @logisticsPutaway.
+  ///
+  /// In ja, this message translates to:
+  /// **'入庫'**
+  String get logisticsPutaway;
+
+  /// No description provided for @logisticsPicking.
+  ///
+  /// In ja, this message translates to:
+  /// **'出庫'**
+  String get logisticsPicking;
+
+  /// No description provided for @logisticsSkipInitialRecords.
+  ///
+  /// In ja, this message translates to:
+  /// **'先頭読み飛ばしレコード数'**
+  String get logisticsSkipInitialRecords;
+
+  /// No description provided for @logisticsColumnMappingOneBasedColumnNumber.
+  ///
+  /// In ja, this message translates to:
+  /// **'列割当（1始まりの列番号。使用しない項目は空欄）'**
+  String get logisticsColumnMappingOneBasedColumnNumber;
+
+  /// No description provided for @logisticsSaveSetting.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定を保存'**
+  String get logisticsSaveSetting;
+
+  /// No description provided for @logisticsSelectCsvFile.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSVファイルを選択'**
+  String get logisticsSelectCsvFile;
+
+  /// No description provided for @logisticsMaximum2MibAnd200Records.
+  ///
+  /// In ja, this message translates to:
+  /// **'最大2 MiB・200レコード。貼り付け内容はUTF-8で送信します。'**
+  String get logisticsMaximum2MibAnd200Records;
+
+  /// No description provided for @logisticsFileEncoding.
+  ///
+  /// In ja, this message translates to:
+  /// **'ファイルの文字コード'**
+  String get logisticsFileEncoding;
+
+  /// No description provided for @logisticsCsvFilename.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSVファイル名'**
+  String get logisticsCsvFilename;
+
+  /// No description provided for @logisticsCsvContent.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSV内容'**
+  String get logisticsCsvContent;
+
+  /// No description provided for @logisticsUploadAndImportCsv.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSVを送信して取り込み'**
+  String get logisticsUploadAndImportCsv;
+
+  /// No description provided for @logisticsImport.
+  ///
+  /// In ja, this message translates to:
+  /// **'取込'**
+  String get logisticsImport;
+
+  /// No description provided for @logisticsImportFailedCheckTheCsvAnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込みに失敗しました。CSVと列割当を確認してください。'**
+  String get logisticsImportFailedCheckTheCsvAnd;
+
+  /// No description provided for @logisticsRefreshImportStatus.
+  ///
+  /// In ja, this message translates to:
+  /// **'取込状態を更新'**
+  String get logisticsRefreshImportStatus;
+
+  /// No description provided for @logisticsCheckTheRequiredSelectionsAndQuantity.
+  ///
+  /// In ja, this message translates to:
+  /// **'必要な選択項目と数量を確認してください。'**
+  String get logisticsCheckTheRequiredSelectionsAndQuantity;
+
+  /// No description provided for @logisticsTheOperationFailedRetryOrReload.
+  ///
+  /// In ja, this message translates to:
+  /// **'処理に失敗しました。再試行するか、内容が変更された場合は再取得してください。'**
+  String get logisticsTheOperationFailedRetryOrReload;
+
+  /// No description provided for @logisticsWorkOrderIsReady.
+  ///
+  /// In ja, this message translates to:
+  /// **'作業指示を準備しました。'**
+  String get logisticsWorkOrderIsReady;
+
+  /// No description provided for @logisticsCsvSubmittedCheckImportStatus.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSVを送信しました。取込状態を確認してください。'**
+  String get logisticsCsvSubmittedCheckImportStatus;
+
+  /// No description provided for @logisticsSavedSuccessfully.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存しました。'**
+  String get logisticsSavedSuccessfully;
+
+  /// No description provided for @logisticsReceiving.
+  ///
+  /// In ja, this message translates to:
+  /// **'入荷'**
+  String get logisticsReceiving;
+
+  /// No description provided for @logisticsLabeling.
+  ///
+  /// In ja, this message translates to:
+  /// **'ラベル貼付'**
+  String get logisticsLabeling;
+
+  /// No description provided for @logisticsSorting.
+  ///
+  /// In ja, this message translates to:
+  /// **'仕分'**
+  String get logisticsSorting;
+
+  /// No description provided for @logisticsShipping.
+  ///
+  /// In ja, this message translates to:
+  /// **'出荷'**
+  String get logisticsShipping;
+
+  /// No description provided for @logisticsStockReservationsAndInventoryCounts.
+  ///
+  /// In ja, this message translates to:
+  /// **'在庫・引当・棚卸'**
+  String get logisticsStockReservationsAndInventoryCounts;
+
+  /// No description provided for @logisticsCsvSettingsAndImports.
+  ///
+  /// In ja, this message translates to:
+  /// **'CSV設定・取り込み'**
+  String get logisticsCsvSettingsAndImports;
+
+  /// No description provided for @logisticsVoucherNumber.
+  ///
+  /// In ja, this message translates to:
+  /// **'伝票番号'**
+  String get logisticsVoucherNumber;
+
+  /// No description provided for @logisticsPlannedShipmentDate.
+  ///
+  /// In ja, this message translates to:
+  /// **'出荷予定日'**
+  String get logisticsPlannedShipmentDate;
+
+  /// No description provided for @logisticsPlannedReceiptDate.
+  ///
+  /// In ja, this message translates to:
+  /// **'入荷予定日'**
+  String get logisticsPlannedReceiptDate;
+
+  /// No description provided for @logisticsPlannedWorkDate.
+  ///
+  /// In ja, this message translates to:
+  /// **'作業予定日'**
+  String get logisticsPlannedWorkDate;
+
+  /// No description provided for @logisticsOriginOfficeId.
+  ///
+  /// In ja, this message translates to:
+  /// **'配送元事業所ID'**
+  String get logisticsOriginOfficeId;
+
+  /// No description provided for @logisticsDestinationOfficeId.
+  ///
+  /// In ja, this message translates to:
+  /// **'配送先事業所ID'**
+  String get logisticsDestinationOfficeId;
+
+  /// No description provided for @logisticsFinalDestinationOfficeId.
+  ///
+  /// In ja, this message translates to:
+  /// **'最終配送先事業所ID'**
+  String get logisticsFinalDestinationOfficeId;
+
+  /// No description provided for @logisticsRemarks.
+  ///
+  /// In ja, this message translates to:
+  /// **'備考'**
+  String get logisticsRemarks;
+
+  /// No description provided for @logisticsItemVariantId.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品バリエーションID'**
+  String get logisticsItemVariantId;
+
+  /// No description provided for @logisticsPackageQuantity.
+  ///
+  /// In ja, this message translates to:
+  /// **'荷姿数量'**
+  String get logisticsPackageQuantity;
+
+  /// No description provided for @logisticsLooseQuantity.
+  ///
+  /// In ja, this message translates to:
+  /// **'バラ数量'**
+  String get logisticsLooseQuantity;
+
+  /// No description provided for @logisticsUnitsPerPackage.
+  ///
+  /// In ja, this message translates to:
+  /// **'入数'**
+  String get logisticsUnitsPerPackage;
+
+  /// No description provided for @logisticsUnitWeight.
+  ///
+  /// In ja, this message translates to:
+  /// **'単位重量'**
+  String get logisticsUnitWeight;
+
+  /// No description provided for @logisticsTransactionLineNumber.
+  ///
+  /// In ja, this message translates to:
+  /// **'取引明細番号'**
+  String get logisticsTransactionLineNumber;
+
+  /// No description provided for @logisticsLogisticsStockType.
+  ///
+  /// In ja, this message translates to:
+  /// **'物流在庫区分'**
+  String get logisticsLogisticsStockType;
+
+  /// No description provided for @logisticsTransactionImportKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'取引取込キー'**
+  String get logisticsTransactionImportKey;
+
+  /// No description provided for @logisticsVoucherImportKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'伝票取込キー'**
+  String get logisticsVoucherImportKey;
+
+  /// No description provided for @logisticsDetailImportKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'明細取込キー'**
+  String get logisticsDetailImportKey;
+
+  /// No description provided for @logisticsRefreshWorkProgress.
+  ///
+  /// In ja, this message translates to:
+  /// **'作業進捗を再取得'**
+  String get logisticsRefreshWorkProgress;
+
+  /// No description provided for @logisticsImportPendingUpload.
+  ///
+  /// In ja, this message translates to:
+  /// **'ファイル送信待ち'**
+  String get logisticsImportPendingUpload;
+
+  /// No description provided for @logisticsImportQueued.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込み待ち'**
+  String get logisticsImportQueued;
+
+  /// No description provided for @logisticsImportProcessing.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込み中'**
+  String get logisticsImportProcessing;
+
+  /// No description provided for @logisticsImportCompleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込み完了'**
+  String get logisticsImportCompleted;
+
+  /// No description provided for @logisticsImportFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込み失敗'**
+  String get logisticsImportFailed;
+
+  /// No description provided for @logisticsImportUnknown.
+  ///
+  /// In ja, this message translates to:
+  /// **'状態を再取得してください'**
+  String get logisticsImportUnknown;
+
+  /// No description provided for @logisticsErrorExecutionConflict.
+  ///
+  /// In ja, this message translates to:
+  /// **'作業順序、予定の残数量、対象在庫と引当を確認してください。作業進捗を再取得してから再試行してください。'**
+  String get logisticsErrorExecutionConflict;
+
+  /// No description provided for @logisticsErrorVersionConflict.
+  ///
+  /// In ja, this message translates to:
+  /// **'他の操作で内容が更新されました。最新の内容を再取得し、変更内容を確認してから保存してください。'**
+  String get logisticsErrorVersionConflict;
+
+  /// No description provided for @logisticsErrorCountConflict.
+  ///
+  /// In ja, this message translates to:
+  /// **'棚卸の開始後に対象在庫が動きました。最新の在庫を再取得し、対象を選び直して新しい棚卸を開始してください。'**
+  String get logisticsErrorCountConflict;
+
+  /// No description provided for @logisticsErrorReservationTransferred.
+  ///
+  /// In ja, this message translates to:
+  /// **'この引当は次の工程へ引き継がれています。数量を変更する場合は現在の引当を解除し、現在の在庫へ引き当て直してください。'**
+  String get logisticsErrorReservationTransferred;
+
+  /// No description provided for @logisticsErrorInProgress.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ操作を処理中です。しばらく待ってから、内容を変えずに再試行してください。'**
+  String get logisticsErrorInProgress;
+
+  /// No description provided for @logisticsErrorExpiredOperation.
+  ///
+  /// In ja, this message translates to:
+  /// **'この操作の再送期限が過ぎました。先の処理が完了している可能性があります。作業進捗・在庫・取込状態を再取得して結果を確認してから、新しい操作を開始してください。'**
+  String get logisticsErrorExpiredOperation;
+
+  /// No description provided for @logisticsErrorUnexpected.
+  ///
+  /// In ja, this message translates to:
+  /// **'予期しない問題が発生しました。操作結果を再取得して確認し、問題が続く場合は管理者へ連絡してください。'**
+  String get logisticsErrorUnexpected;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

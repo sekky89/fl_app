@@ -52,13 +52,14 @@ List<WidgetbookNode> get appScreenCatalogDirectories => directories;
 
 /// Combines application screens and design primitives into separate catalog groups.
 List<WidgetbookNode> get aggregateCatalogDirectories => [
-  WidgetbookCategory(
-    name: 'App Screens',
-    children: appScreenCatalogDirectories
-        .where((node) => node.name == 'App Screens')
-        .expand((node) => node.children!)
-        .toList(),
-  ),
+  if (appScreenCatalogDirectories.isNotEmpty)
+    WidgetbookCategory(
+      name: 'App Screens',
+      children: appScreenCatalogDirectories
+          .where((node) => node.name == 'App Screens')
+          .expand((node) => node.children!)
+          .toList(),
+    ),
   WidgetbookCategory(name: 'Design System', children: designSystemCatalogDirectories),
 ];
 

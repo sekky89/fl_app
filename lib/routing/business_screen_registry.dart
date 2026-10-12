@@ -1,11 +1,11 @@
+import 'dart:async';
+
+import 'package:fl_app/domain/logistics/logistics_models.dart';
+import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
-import 'package:fl_app/ui/core/screen/workflow_screen_controller.dart';
-import 'package:fl_app/ui/inventory/flow/inventory_flow_store.dart';
-import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_screen.dart';
-import 'package:fl_app/ui/inventory/screens/counting/inventory_counting_view_model.dart';
-import 'package:fl_app/ui/inventory/screens/review/inventory_review_screen.dart';
-import 'package:fl_app/ui/inventory/screens/shelf_selection/inventory_shelf_selection_screen.dart';
+import 'package:fl_app/ui/logistics/flow/logistics_flow_store.dart';
+import 'package:fl_app/ui/logistics/screens/logistics_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,23 +16,13 @@ typedef BusinessScreenBuilder = Widget Function(BuildContext context, GoRouterSt
 /// The single registry of business screens that can be referenced by a loaded
 /// session configuration.
 final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map.unmodifiable({
-  for (final screen in WorkflowScreen.values) screen.screenId: _builderFor(screen),
+  BusinessScreenIds.logisticsHub: (BuildContext context, GoRouterState state) =>
+      LogisticsHubScreen(workflow: _logisticsWorkflow(state.pathParameters['workflowId'])),
+  BusinessScreenIds.logisticsWork: (BuildContext context, GoRouterState state) => LogisticsWorkScreen(
+    workflow: _logisticsWorkflow(state.pathParameters['workflowId']),
+    detailId: int.parse(state.pathParameters['step1ItemId']!),
+  ),
 });
-
-BusinessScreenBuilder _builderFor(WorkflowScreen screen) => switch (screen) {
-  WorkflowScreen.shelves => (context, state) => _ScreenScopeHost(
-    screen: screen,
-    child: InventoryShelfSelectionScreen(workflowId: state.pathParameters['workflowId']!),
-  ),
-  WorkflowScreen.counting => (context, state) => _ScreenScopeHost(
-    screen: screen,
-    child: InventoryCountingScreen(
-      workflowId: state.pathParameters['workflowId']!,
-      step1ItemId: state.pathParameters['step1ItemId']!,
-    ),
-  ),
-  WorkflowScreen.review => (context, state) => _ScreenScopeHost(screen: screen, child: const InventoryReviewScreen()),
-};
 
 /// Builds a route for a validated definition, rejecting unsupported screen IDs.
 GoRoute buildRegisteredBusinessRoute(RouteDefinition definition) {
@@ -43,35 +33,49 @@ GoRoute buildRegisteredBusinessRoute(RouteDefinition definition) {
   return GoRoute(path: definition.path, name: dynamicRouteName(definition.routeId), builder: builder);
 }
 
-/// Keeps the registered Inventory business-flow state alive for the complete
-/// route subtree, including pages that do not directly consume that state.
-Widget buildRegisteredBusinessFlowHost({required Widget child}) => _InventoryBusinessFlowHost(child: child);
+/// Keeps the selected logistics flow alive throughout its route subtree.
+Widget buildRegisteredBusinessFlowHost({required Widget child, String? workflowId}) =>
+    _LogisticsBusinessFlowHost(workflow: _logisticsWorkflow(workflowId), child: child);
 
-class _InventoryBusinessFlowHost extends ConsumerWidget {
-  const _InventoryBusinessFlowHost({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(inventoryFlowStoreProvider);
-    return child;
-  }
+LogisticsWorkflow _logisticsWorkflow(String? id) {
+  final workflow = LogisticsWorkflow.values.where((value) => value.name == id).firstOrNull;
+  if (workflow == null) throw StateError('Unsupported logistics workflow: $id');
+  return workflow;
 }
 
-class _ScreenScopeHost extends ConsumerWidget {
-  const _ScreenScopeHost({required this.screen, required this.child});
-
-  final WorkflowScreen screen;
+/// Activates one typed flow and retains it while its execution child is pushed.
+class _LogisticsBusinessFlowHost extends ConsumerStatefulWidget {
+  const _LogisticsBusinessFlowHost({required this.workflow, required this.child});
+  final LogisticsWorkflow workflow;
   final Widget child;
+  @override
+  ConsumerState<_LogisticsBusinessFlowHost> createState() => _LogisticsBusinessFlowHostState();
+}
+
+class _LogisticsBusinessFlowHostState extends ConsumerState<_LogisticsBusinessFlowHost> {
+  @override
+  void initState() {
+    super.initState();
+    _activate();
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (screen == WorkflowScreen.counting) {
-      ref.watch(inventoryCountingViewModelProvider);
-    } else {
-      ref.watch(workflowScreenControllerProvider(screen));
-    }
-    return child;
+  void didUpdateWidget(_LogisticsBusinessFlowHost oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.workflow != widget.workflow) _activate();
+  }
+
+  void _activate() {
+    unawaited(
+      Future<void>.microtask(() async {
+        if (mounted) await ref.read(logisticsFlowStoreProvider.notifier).activate(widget.workflow);
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(logisticsFlowStoreProvider);
+    return widget.child;
   }
 }

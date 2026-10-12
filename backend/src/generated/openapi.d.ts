@@ -4,6 +4,237 @@
  */
 
 export interface paths {
+    "/v1/lots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createLot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/logistics/masters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getLogisticsMasters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/logistics/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listLogisticsCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/logistics/work-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listWorkOrders"];
+        put?: never;
+        post: operations["createWorkOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/logistics/work-orders/{workOrderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWorkOrder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/logistics/work-orders/{workOrderId}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recordWorkResult"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listStockBalances"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stock-reservations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listStockReservations"];
+        put?: never;
+        post: operations["createStockReservation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stock-reservations/{reservationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateStockReservation"];
+        post?: never;
+        delete: operations["releaseStockReservation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inventory-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listInventoryCounts"];
+        put?: never;
+        post: operations["createInventoryCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inventory-counts/{inventoryCountId}/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["recordInventoryCount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inventory-counts/{inventoryCountId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["approveInventoryCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/csv-import-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List shared organization settings and optionally the selected office settings */
+        get: operations["listCsvImportSettings"];
+        put?: never;
+        /** Create an organization or office CSV mapping setting */
+        post: operations["createCsvImportSetting"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/csv-import-settings/{settingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a CSV setting and its type mappings */
+        get: operations["getCsvImportSetting"];
+        /**
+         * Atomically replace mappings using optimistic version control
+         * @description Organization and office scope cannot be changed by this operation. Existing import job snapshots remain unchanged.
+         */
+        put: operations["updateCsvImportSetting"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/voucher-imports/{voucherType}/jobs": {
         parameters: {
             query?: never;
@@ -15,7 +246,7 @@ export interface paths {
         put?: never;
         /**
          * Register a voucher CSV with one type and one selected mapping setting
-         * @description Issues a type-specific object key and snapshots the organization/office CSV mapping. File upload and business persistence are pending.
+         * @description Issues a type-specific object key and snapshots the organization/office CSV mapping. Uploading the immutable CSV queues whole-file validation and atomic voucher persistence.
          */
         post: operations["createVoucherImportJob"];
         delete?: never;
@@ -41,6 +272,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/voucher-import-jobs/{jobId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload immutable CSV contents and queue import
+         * @description Maximum 2 MiB. The whole-file voucher type comes from the job. Upload notifications are repaired by a persisted outbox sweep.
+         */
+        put: operations["uploadVoucherCsv"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/session/configuration": {
         parameters: {
             query?: never;
@@ -50,7 +301,7 @@ export interface paths {
         };
         /**
          * Load the immutable configuration snapshot for a login session
-         * @description Returns the current user, menu workflows, route graph, screens, and actions
+         * @description Returns the current user, menu workflows, route graph, and screens
          *     as one versioned snapshot. The client validates the entire response before
          *     displaying Menu and does not hot-update it during the login session.
          */
@@ -63,37 +314,299 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/operations/{operationId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Resolve an asynchronous or ambiguous action result
-         * @description Used after a 202 response or after a timeout where the client cannot determine
-         *     whether the server accepted the update. This endpoint does not replace the
-         *     Idempotency-Key requirement for retries.
-         */
-        get: operations["getOperation"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        StockReservationAllocation: {
+            /** Format: int64 */
+            stockBalanceId: number;
+            quantity: number;
+        };
+        LogisticsWorkOrderPage: {
+            items: components["schemas"]["LogisticsWorkOrder"][];
+            /** Format: int64 */
+            nextAfterId: number | null;
+        };
+        StockReservationPage: {
+            items: components["schemas"]["StockReservation"][];
+            /** Format: int64 */
+            nextAfterId: number | null;
+        };
+        InventoryCountPage: {
+            items: components["schemas"]["InventoryCount"][];
+            /** Format: int64 */
+            nextAfterId: number | null;
+        };
+        CreateLotRequest: {
+            name?: string | null;
+        };
+        LogisticsCandidate: {
+            /** Format: int64 */
+            voucherDetailId: number;
+            /** Format: int64 */
+            voucherId: number;
+            /** Format: int64 */
+            transactionId: number;
+            voucherNumber: string;
+            voucherType: string;
+            /** Format: int64 */
+            itemVariantId: number;
+            itemCode: string;
+            origin: string | null;
+            specification: string | null;
+            packageQuantity: number;
+            looseQuantity: number;
+            unitsPerPackage: number;
+            quantity: number;
+            /** @enum {string} */
+            logisticsStockTypeCode: "TC1" | "TC2" | "DC";
+            /** Format: int64 */
+            deliveryFromOfficeId: number | null;
+            /** Format: int64 */
+            deliveryToOfficeId: number | null;
+            /** Format: int64 */
+            finalDeliveryToOfficeId: number | null;
+            /** Format: int64 */
+            workOrderId: number | null;
+        };
+        LogisticsCandidatePage: {
+            items: components["schemas"]["LogisticsCandidate"][];
+            /** Format: int64 */
+            nextAfterId: number | null;
+        };
+        CreateWorkOrderRequest: {
+            /** Format: int64 */
+            upstreamWorkOrderId?: number | null;
+            /** Format: int64 */
+            voucherDetailId: number;
+            /** @enum {string} */
+            sortingMethod?: "labeling_and_sorting" | "container_sorting";
+        };
+        LogisticsWorkStep: {
+            /** @enum {string} */
+            workKind: "receiving" | "putaway" | "picking" | "labeling" | "sorting" | "container_sorting" | "shipping";
+            sequence: number;
+            completedQuantity: number;
+        };
+        LogisticsWorkOrder: {
+            /** Format: int64 */
+            upstreamWorkOrderId: number | null;
+            /** Format: int64 */
+            workOrderId: number;
+            /** Format: int64 */
+            voucherDetailId: number;
+            /** @enum {string|null} */
+            sortingMethod: "labeling_and_sorting" | "container_sorting" | null;
+            plannedQuantity: number;
+            version: number;
+            steps: components["schemas"]["LogisticsWorkStep"][];
+        };
+        RecordWorkResultRequest: {
+            /** @enum {string} */
+            workKind: "receiving" | "putaway" | "picking" | "labeling" | "sorting" | "container_sorting" | "shipping";
+            quantity: number;
+            /** Format: int64 */
+            ownerOrgId: number;
+            /** Format: int64 */
+            lotId: number;
+            /** Format: int64 */
+            stockStatusId: number;
+            /** Format: int64 */
+            sourceLocationId?: number | null;
+            /** Format: int64 */
+            destinationLocationId?: number | null;
+            /** Format: int64 */
+            deliveryToOfficeId?: number | null;
+            containerCode?: string | null;
+            /** Format: int64 */
+            reservationId?: number | null;
+        };
+        LogisticsWorkResult: {
+            /** Format: int64 */
+            workResultId: number;
+            /** Format: int64 */
+            workOrderId: number;
+            /** @enum {string} */
+            workKind: "receiving" | "putaway" | "picking" | "labeling" | "sorting" | "container_sorting" | "shipping";
+            quantity: number;
+        };
+        StockBalance: {
+            /** Format: int64 */
+            stockBalanceId: number;
+            /** Format: int64 */
+            ownerOrgId: number;
+            /** Format: int64 */
+            itemVariantId: number;
+            /** Format: int64 */
+            locationId: number;
+            /** Format: int64 */
+            lotId: number;
+            /** Format: int64 */
+            stockStatusId: number;
+            quantity: number;
+            reservedQuantity: number;
+            availableQuantity: number;
+        };
+        StockBalancePage: {
+            items: components["schemas"]["StockBalance"][];
+            /** Format: int64 */
+            nextAfterId: number | null;
+        };
+        CreateStockReservationRequest: {
+            /** Format: int64 */
+            voucherDetailId: number;
+            /** Format: int64 */
+            stockBalanceId: number;
+            quantity: number;
+        };
+        UpdateStockReservationRequest: {
+            expectedVersion: number;
+            quantity: number;
+        };
+        StockReservation: {
+            allocations: components["schemas"]["StockReservationAllocation"][];
+            /** Format: int64 */
+            reservationId: number;
+            /** Format: int64 */
+            voucherDetailId: number;
+            /** Format: int64 */
+            stockBalanceId: number;
+            quantity: number;
+            consumedQuantity: number;
+            released: boolean;
+            version: number;
+        };
+        CreateInventoryCountRequest: {
+            /** Format: int64 */
+            stockBalanceId: number;
+        };
+        RecordInventoryCountRequest: {
+            expectedVersion: number;
+            quantity: number;
+        };
+        ApproveInventoryCountRequest: {
+            expectedVersion: number;
+        };
+        InventoryCount: {
+            /** Format: int64 */
+            inventoryCountId: number;
+            /** Format: int64 */
+            stockBalanceId: number;
+            baselineQuantity: number;
+            countedQuantity: number | null;
+            version: number;
+            /** Format: date-time */
+            approvedAt: string | null;
+        };
+        LogisticsOrganization: {
+            /** Format: int64 */
+            id: number;
+            code: string;
+            name: string;
+        };
+        LogisticsOffice: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            orgId: number;
+            code: string;
+            name: string;
+        };
+        LogisticsItemVariant: {
+            /** Format: int64 */
+            id: number;
+            itemCode: string;
+            origin: string | null;
+            specification: string | null;
+            packageQuantity: number;
+        };
+        LogisticsNamedReference: {
+            /** Format: int64 */
+            id: number;
+            name: string | null;
+        };
+        LogisticsStockStatus: {
+            /** Format: int64 */
+            id: number;
+        };
+        LogisticsMasters: {
+            organizations: components["schemas"]["LogisticsOrganization"][];
+            offices: components["schemas"]["LogisticsOffice"][];
+            itemVariants: components["schemas"]["LogisticsItemVariant"][];
+            locations: components["schemas"]["LogisticsNamedReference"][];
+            lots: components["schemas"]["LogisticsNamedReference"][];
+            stockStatuses: components["schemas"]["LogisticsStockStatus"][];
+        };
+        CsvColumnMapping: {
+            columnNumber: number;
+            /** @enum {string} */
+            targetField: "transaction.voucherNumber" | "voucher.plannedShipmentDate" | "voucher.plannedReceiptDate" | "voucher.plannedWorkDate" | "voucher.deliveryFromOfficeId" | "voucher.deliveryToOfficeId" | "voucher.finalDeliveryToOfficeId" | "voucher.remarks" | "detail.itemVariantId" | "detail.packageQuantity" | "detail.looseQuantity" | "detail.unitsPerPackage" | "detail.unitWeight" | "detail.transactionLineNumber" | "detail.logisticsStockTypeCode" | "transaction.importKey" | "voucher.importKey" | "detail.importKey";
+        };
+        CsvTypeMapping: {
+            voucherType: string;
+            columns: components["schemas"]["CsvColumnMapping"][];
+        };
+        CreateCsvImportSettingRequest: {
+            /** Format: int64 */
+            orgId: number;
+            /** Format: int64 */
+            orgOfficeId?: number | null;
+            code: string;
+            name: string;
+            skipRecords: number;
+            mappings: components["schemas"]["CsvTypeMapping"][];
+        };
+        UpdateCsvImportSettingRequest: {
+            expectedVersion: number;
+            code: string;
+            name: string;
+            skipRecords: number;
+            mappings: components["schemas"]["CsvTypeMapping"][];
+        };
+        CsvImportSetting: {
+            /** Format: int64 */
+            settingId: number;
+            /** Format: int64 */
+            orgId: number;
+            /** Format: int64 */
+            orgOfficeId: number | null;
+            version: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            code: string;
+            name: string;
+            skipRecords: number;
+            mappings: components["schemas"]["CsvTypeMapping"][];
+        };
+        CsvImportSettingSummary: {
+            /** Format: int64 */
+            settingId: number;
+            /** Format: int64 */
+            orgId: number;
+            /** Format: int64 */
+            orgOfficeId: number | null;
+            code: string;
+            name: string;
+            version: number;
+        };
+        CsvImportSettingPage: {
+            items: components["schemas"]["CsvImportSettingSummary"][];
+            nextAfterId: number | null;
+        };
         CreateVoucherImportJobRequest: {
             /** Format: int64 */
             csvSettingId: number;
             fileName: string;
             sourceFormat?: string | null;
+        };
+        VoucherUploadAccepted: {
+            /** Format: int64 */
+            jobId: number;
+            /** @enum {string} */
+            state: "queued" | "processing" | "completed" | "failed";
         };
         VoucherImportJob: {
             /** Format: int64 */
@@ -104,6 +617,8 @@ export interface components {
             /** Format: int64 */
             csvSettingId: number | null;
             voucherType: string | null;
+            errorCode: string | null;
+            processedRecordCount: number;
             /** @enum {string} */
             state: "pending_upload" | "queued" | "processing" | "completed" | "failed";
             /** Format: date-time */
@@ -366,7 +881,6 @@ export interface components {
             rootRouteId: components["schemas"]["TechnicalId"];
             step1: components["schemas"]["ListStepDefinition"];
             step2: components["schemas"]["ListStepDefinition"];
-            actions: components["schemas"]["ActionDefinition"][];
         };
         ListStepDefinition: {
             /** @enum {string} */
@@ -375,25 +889,6 @@ export interface components {
             routeId: components["schemas"]["TechnicalId"];
             title: components["schemas"]["LocalizedText"];
             filterIds?: components["schemas"]["TechnicalId"][];
-        };
-        ActionDefinition: {
-            actionId: components["schemas"]["TechnicalId"];
-            label: components["schemas"]["LocalizedText"];
-            /** @enum {string} */
-            target: "single_item" | "selected_items" | "entire_step";
-            /** @default false */
-            requiresConfirmation: boolean;
-            inputFields: components["schemas"]["ActionFieldDefinition"][];
-        };
-        ActionFieldDefinition: {
-            fieldId: components["schemas"]["TechnicalId"];
-            label: components["schemas"]["LocalizedText"];
-            /** @enum {string} */
-            valueType: "string" | "integer" | "decimal" | "boolean" | "date" | "date_time";
-            required: boolean;
-            maxLength?: number;
-            minimum?: number;
-            maximum?: number;
         };
         RouteDefinition: {
             routeId: components["schemas"]["TechnicalId"];
@@ -404,100 +899,6 @@ export interface components {
             presentation: "page" | "fullscreen_dialog";
             /** @enum {string} */
             scope: "login_session" | "business_flow" | "page";
-        };
-        Step1ItemPage: {
-            items: components["schemas"]["Step1Item"][];
-            nextCursor?: string | null;
-            hasMore: boolean;
-        };
-        Step2ItemPage: {
-            step1Item: components["schemas"]["ItemReference"];
-            items: components["schemas"]["Step2Item"][];
-            nextCursor?: string | null;
-            hasMore: boolean;
-        };
-        Step1Item: {
-            itemId: string;
-            version: string;
-            title: string;
-            subtitle?: string | null;
-            status: components["schemas"]["TechnicalId"];
-            displayValues: components["schemas"]["DisplayValue"][];
-        };
-        Step2Item: {
-            itemId: string;
-            version: string;
-            title: string;
-            subtitle?: string | null;
-            status: components["schemas"]["TechnicalId"];
-            displayValues: components["schemas"]["DisplayValue"][];
-            availableActionIds: components["schemas"]["TechnicalId"][];
-        };
-        DisplayValue: {
-            fieldId: components["schemas"]["TechnicalId"];
-            label: components["schemas"]["LocalizedText"];
-            value: string;
-        };
-        ActionExecutionRequest: {
-            /** Format: uuid */
-            clientOperationId: string;
-            step1ItemId: string;
-            targets: components["schemas"]["ActionTarget"][];
-        };
-        ActionTarget: {
-            itemId: string;
-            expectedVersion: string;
-            inputs: components["schemas"]["ActionInput"][];
-        };
-        ActionInput: {
-            fieldId: components["schemas"]["TechnicalId"];
-            /** @description Value validated against the ActionFieldDefinition selected during Session loading */
-            value: string | number | boolean;
-        };
-        ActionAccepted: {
-            /** Format: uuid */
-            operationId: string;
-            /** Format: uuid */
-            clientOperationId: string;
-            /** @enum {string} */
-            state: "accepted" | "processing";
-            /** Format: date-time */
-            acceptedAt: string;
-        };
-        ActionExecutionResult: {
-            /** Format: uuid */
-            operationId: string;
-            /** Format: uuid */
-            clientOperationId: string;
-            /** @enum {string} */
-            state: "completed" | "failed";
-            /** Format: date-time */
-            completedAt: string;
-            itemResults: components["schemas"]["ActionItemResult"][];
-        };
-        OperationStatus: {
-            /** Format: uuid */
-            operationId: string;
-            /** Format: uuid */
-            clientOperationId: string;
-            /** @enum {string} */
-            state: "accepted" | "processing" | "completed" | "failed";
-            /** Format: date-time */
-            updatedAt: string;
-            result?: components["schemas"]["ActionExecutionResult"] | null;
-            error?: components["schemas"]["ErrorResponse"] | null;
-        };
-        ActionItemResult: {
-            itemId: string;
-            /** @enum {string} */
-            state: "completed" | "failed";
-            newVersion?: string | null;
-            errorCode?: string | null;
-        };
-        ItemReference: {
-            itemId: string;
-            version: string;
-            title: string;
         };
         LocalizedText: {
             ja: string;
@@ -625,7 +1026,6 @@ export interface components {
         AcceptLanguage: "ja" | "en";
         /** @description Non-sensitive correlation identifier generated by the client */
         RequestId: string;
-        OperationId: string;
         /**
          * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
          *     Its timestamp may be at most five minutes ahead of server time and must
@@ -641,6 +1041,803 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    createLot: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLotRequest"];
+            };
+        };
+        responses: {
+            /** @description Lot created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsNamedReference"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getLogisticsMasters: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsMasters"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listLogisticsCandidates: {
+        parameters: {
+            query: {
+                kind: "receiving" | "putaway" | "picking" | "labeling" | "sorting" | "container_sorting" | "shipping";
+                partnerOrgId?: number;
+                officeId?: number;
+                destinationOfficeId?: number;
+                afterId?: number;
+                limit?: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsCandidatePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listWorkOrders: {
+        parameters: {
+            query?: {
+                itemVariantId?: number;
+                voucherType?: "receipt" | "shipment" | "putaway" | "picking";
+                afterId?: number;
+                limit?: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paged records */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsWorkOrderPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    createWorkOrder: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateWorkOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsWorkOrder"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getWorkOrder: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path: {
+                workOrderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsWorkOrder"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    recordWorkResult: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                workOrderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordWorkResultRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogisticsWorkResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listStockBalances: {
+        parameters: {
+            query: {
+                ownerOrgId: number;
+                itemVariantId?: number;
+                locationId?: number;
+                afterId?: number;
+                limit?: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockBalancePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listStockReservations: {
+        parameters: {
+            query?: {
+                stockBalanceId?: number;
+                afterId?: number;
+                limit?: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paged records */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockReservationPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    createStockReservation: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStockReservationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockReservation"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    updateStockReservation: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                reservationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStockReservationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockReservation"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    releaseStockReservation: {
+        parameters: {
+            query: {
+                expectedVersion: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                reservationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockReservation"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listInventoryCounts: {
+        parameters: {
+            query?: {
+                stockBalanceId?: number;
+                afterId?: number;
+                limit?: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paged records */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryCountPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    createInventoryCount: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateInventoryCountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryCount"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    recordInventoryCount: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                inventoryCountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordInventoryCountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryCount"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    approveInventoryCount: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                inventoryCountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveInventoryCountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful business operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryCount"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listCsvImportSettings: {
+        parameters: {
+            query: {
+                orgId: number;
+                orgOfficeId?: number;
+                afterId?: number;
+                limit?: number;
+            };
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Setting candidates without automatic inheritance */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportSettingPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    createCsvImportSetting: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCsvImportSettingRequest"];
+            };
+        };
+        responses: {
+            /** @description Created setting */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportSetting"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getCsvImportSetting: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path: {
+                settingId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Setting */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportSetting"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    updateCsvImportSetting: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path: {
+                settingId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCsvImportSettingRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated setting */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportSetting"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
     createVoucherImportJob: {
         parameters: {
             query?: never;
@@ -719,6 +1916,71 @@ export interface operations {
             503: components["responses"]["ServiceUnavailable"];
         };
     };
+    uploadVoucherCsv: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Csv-Encoding"?: "utf-8" | "shift_jis";
+                /** @description Resolved application locale; initially ja or en */
+                "Accept-Language": components["parameters"]["AcceptLanguage"];
+                /**
+                 * @description Canonical lowercase UUIDv7 reused for every retry of the same operation.
+                 *     Its timestamp may be at most five minutes ahead of server time and must
+                 *     be less than one hour old. Expired keys are rejected even after the
+                 *     stored result is deleted. When the request body has clientOperationId,
+                 *     this header must equal that value.
+                 */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description Non-sensitive correlation identifier generated by the client */
+                "X-Request-Id"?: components["parameters"]["RequestId"];
+            };
+            path: {
+                jobId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "text/csv": string;
+            };
+        };
+        responses: {
+            /** @description Upload accepted for import */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoucherUploadAccepted"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["ExpiredIdempotencyKey"];
+            /** @description CSV exceeds maximum upload size */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported CSV media type or encoding */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
     getSessionConfiguration: {
         parameters: {
             query?: never;
@@ -746,37 +2008,6 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
-            503: components["responses"]["ServiceUnavailable"];
-        };
-    };
-    getOperation: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Resolved application locale; initially ja or en */
-                "Accept-Language": components["parameters"]["AcceptLanguage"];
-                /** @description Non-sensitive correlation identifier generated by the client */
-                "X-Request-Id"?: components["parameters"]["RequestId"];
-            };
-            path: {
-                operationId: components["parameters"]["OperationId"];
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Current operation status */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OperationStatus"];
-                };
-            };
-            401: components["responses"]["Unauthorized"];
-            403: components["responses"]["Forbidden"];
-            404: components["responses"]["NotFound"];
             503: components["responses"]["ServiceUnavailable"];
         };
     };

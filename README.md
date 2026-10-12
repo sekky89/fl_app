@@ -37,7 +37,6 @@ Flutterを中心としたDart Pub workspaceです。
 - `mise run backend:api:generate`: OpenAPIからWorkerの契約型・経路・入力検証を再生成
 - `mise run flavor:validate`: flavor対応表とfnox／Android／iOS設定の整合性を検証
 - `mise run verify:poc`: analyze、全test、Web build、architecture／OpenAPI／Codex設定検証をまとめて実行
-- `mise run test:integration -- -d <device-id>`: 指定deviceで主要なintegration smokeを実行
 
 Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリポジトリ専用の`.pub-cache`へ自動導入して実行します。バックエンドの検証は`backend:check`で実行します。
 
@@ -116,8 +115,4 @@ dart pub global activate marionette_mcp
 
 アプリをdebug起動し、Flutterが出力するVM service URIへMarionette MCPを接続します。Marionetteによる探索結果のうち継続保証する重要flowは、widget／integration／Patrol testへ変換します。
 
-Patrolの最小smokeは`patrol_test/app_smoke_test.dart`に置いています。native runner設定と`patrol_cli`の導入後、リポジトリルートから次のように実行します。
-
-```sh
-patrol test -t patrol_test/app_smoke_test.dart
-```
+旧デモのintegration／Patrol smokeは廃止しています。物流フローのnativeシナリオとrunner設定は、実機検証を整備する段階で追加します。

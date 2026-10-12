@@ -5,9 +5,10 @@ import 'package:fl_app/app/config/app_config.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/fixture_session_repository.dart';
 
 void main() {
   test('startup resolves authentication from loaded configuration without a provider cycle', () async {
@@ -47,9 +48,7 @@ void main() {
         }),
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
         startupRequiredSdkInitializerProvider.overrideWithValue(() async => calls.add('sdk')),
-        sessionRepositoryProvider.overrideWith(
-          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
-        ),
+        sessionRepositoryProvider.overrideWith((ref, configuration) => const FixtureSessionRepository()),
       ],
     );
     addTearDown(container.dispose);
@@ -96,9 +95,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
-        sessionRepositoryProvider.overrideWith(
-          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
-        ),
+        sessionRepositoryProvider.overrideWith((ref, configuration) => const FixtureSessionRepository()),
       ],
     );
     addTearDown(container.dispose);
@@ -118,9 +115,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
-        sessionRepositoryProvider.overrideWith(
-          (ref, configuration) => const FakeSessionRepository(delay: Duration.zero),
-        ),
+        sessionRepositoryProvider.overrideWith((ref, configuration) => const FixtureSessionRepository()),
       ],
     );
     addTearDown(container.dispose);

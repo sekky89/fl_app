@@ -85,128 +85,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workflowSummary => 'Select shelf → Count items → Review and submit';
 
   @override
-  String get inventorySelectShelfTitle => 'Select a shelf';
-
-  @override
-  String get inventorySelectShelfDescription => 'Choose the shelf you want to count.';
-
-  @override
-  String inventoryShelfLocations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count locations', one: '1 location');
-    return '$_temp0';
-  }
-
-  @override
-  String get inventoryCountingTitle => 'Count items';
-
-  @override
-  String get inventoryCountingDescription => 'Scan an item or enter the counted quantity.';
-
-  @override
-  String inventoryExpectedQuantity(int quantity, String unit) {
-    return 'Expected: $quantity $unit';
-  }
-
-  @override
-  String get inventoryCountedQuantity => 'Counted quantity';
-
-  @override
-  String get inventorySimulateScan => 'Simulate scan';
-
-  @override
-  String get inventoryScanTitle => 'Scan an item';
-
-  @override
-  String get inventoryScanFixtureDescription =>
-      'Web preview: replay deterministic scan events to verify the recognition flow.';
-
-  @override
-  String get inventoryScanViewport => 'Scanner preview';
-
-  @override
-  String get inventoryScanReplayFixture => 'Replay next fixture event';
-
-  @override
-  String get inventoryScanClose => 'Close scanner';
-
-  @override
-  String get inventoryScanReady => 'Scanner ready';
-
-  @override
-  String get inventoryScanPermissionChecking => 'Checking camera permission…';
-
-  @override
-  String get inventoryScanPermissionDenied => 'Camera permission is required to scan items.';
-
-  @override
-  String get inventoryScanPermissionSettings => 'Camera permission is blocked. Allow camera access in system settings.';
-
-  @override
-  String get inventoryScanAccepted => 'The scanned item was added.';
-
-  @override
-  String get inventoryScanDuplicate => 'This scan event was already processed.';
-
-  @override
-  String get inventoryScanInvalid => 'The scan result could not be read.';
-
-  @override
-  String get inventoryScanUnknown => 'The scanned item is not on this shelf.';
-
-  @override
-  String get inventoryScanFailure => 'The scanner was interrupted. Close and reopen it to retry.';
-
-  @override
-  String get inventoryReviewAction => 'Review count';
-
-  @override
-  String get inventoryQuantityRequired => 'Enter a quantity for every item.';
-
-  @override
-  String get inventoryQuantityInvalidFormat => 'Enter the quantity as a whole number.';
-
-  @override
-  String get inventoryQuantityNegative => 'Quantity cannot be negative.';
-
-  @override
-  String get inventoryServerQuantityRejected =>
-      'The server rejected a quantity. Review the first quantity and submit again.';
-
-  @override
-  String get inventoryReviewTitle => 'Review inventory count';
-
-  @override
-  String get inventoryReviewDescription => 'Confirm the quantities before submitting.';
-
-  @override
-  String get inventorySubmit => 'Submit count';
-
-  @override
-  String get inventorySubmitting => 'Submitting inventory count';
-
-  @override
-  String get inventorySubmitSuccess => 'Inventory count submitted.';
-
-  @override
-  String get inventorySubmitFailure => 'The inventory count could not be submitted.';
-
-  @override
-  String get inventorySubmitExpired =>
-      'The submission result is unknown. Your earlier submission may have been applied. Refresh the inventory data and check the result before starting again.';
-
-  @override
-  String get inventorySubmitExpiredExit => 'Return to menu';
-
-  @override
-  String get inventoryFinish => 'Finish inventory count';
-
-  @override
-  String get inventoryDiscardTitle => 'Discard your changes?';
-
-  @override
-  String get inventoryDiscardMessage => 'The quantities entered for this shelf will be discarded.';
-
-  @override
   String get discard => 'Discard';
 
   @override
@@ -214,56 +92,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToEdit => 'Back to edit';
-
-  @override
-  String get tabbedListSearchTitle => 'Items';
-
-  @override
-  String get tabbedListSearchBack => 'Back';
-
-  @override
-  String get tabbedListSearchHint => 'Search items';
-
-  @override
-  String get tabbedListSearchMoreFilters => 'More filters';
-
-  @override
-  String get tabbedListSearchFilterAll => 'All';
-
-  @override
-  String get tabbedListSearchFilterActive => 'Active';
-
-  @override
-  String get tabbedListSearchFilterArchived => 'Archived';
-
-  @override
-  String get tabbedListSearchTabRecent => 'Recent';
-
-  @override
-  String get tabbedListSearchTabAssigned => 'Assigned';
-
-  @override
-  String get tabbedListSearchTabAll => 'All';
-
-  @override
-  String get tabbedListSearchReset => 'Reset filters';
-
-  @override
-  String get tabbedListSearchApply => 'Apply filters';
-
-  @override
-  String get tabbedListSearchProgress => 'Progress';
-
-  @override
-  String tabbedListSearchItem(int number) {
-    return 'Item $number';
-  }
-
-  @override
-  String get tabbedListSearchSupportingDescription => 'Supporting description';
-
-  @override
-  String get tabbedListSearchAdditionalDetails => 'Additional details';
 
   @override
   String get globalServiceUnavailableTitle => 'Service unavailable';
@@ -276,4 +104,352 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get globalFatalInitializationMessage => 'Close the app and try again.';
+
+  @override
+  String get logisticsRetryLoading => 'Retry loading';
+
+  @override
+  String get logisticsPartner => 'Partner';
+
+  @override
+  String get logisticsOffice => 'Office';
+
+  @override
+  String get logisticsDeliveryDestination => 'Delivery destination';
+
+  @override
+  String get logisticsContainerSorting => 'Container sorting';
+
+  @override
+  String get logisticsShowItems => 'Show items';
+
+  @override
+  String get logisticsNoItemsToDisplaySelectFilters => 'No items to display. Select filters and load.';
+
+  @override
+  String get logisticsSearchItems => 'Search items';
+
+  @override
+  String get logisticsReturnToTheItemListAnd => 'Return to the item list and select an item.';
+
+  @override
+  String get logisticsPlanned => 'Planned';
+
+  @override
+  String get logisticsUpstreamReceivingWorkOrder => 'Upstream receiving work order';
+
+  @override
+  String get logisticsPrepareWork => 'Prepare work';
+
+  @override
+  String get logisticsCopies => 'Copies';
+
+  @override
+  String get logisticsPrintLabel => 'Print label';
+
+  @override
+  String get logisticsQuantityCompleted => 'Quantity completed';
+
+  @override
+  String get logisticsStockOwner => 'Stock owner';
+
+  @override
+  String get logisticsLot => 'Lot';
+
+  @override
+  String get logisticsCreateUnnamedLot => 'Create unnamed lot';
+
+  @override
+  String get logisticsStockStatus => 'Stock status';
+
+  @override
+  String get logisticsSourceLocation => 'Source location';
+
+  @override
+  String get logisticsDestinationLocation => 'Destination location';
+
+  @override
+  String get logisticsContainerIdentifier => 'Container identifier';
+
+  @override
+  String get logisticsLoadMatchingReservations => 'Load matching reservations';
+
+  @override
+  String get logisticsReservationWhenReserved => 'Reservation (when reserved)';
+
+  @override
+  String get logisticsItemQuantityAndDeliveryDestinationChecked => 'Item, quantity and delivery destination checked';
+
+  @override
+  String get logisticsShipmentCheckIsRequired => 'Shipment check is required.';
+
+  @override
+  String get logisticsConfirmResult => 'Confirm result';
+
+  @override
+  String get logisticsRefreshStock => 'Refresh stock';
+
+  @override
+  String get logisticsOnHandReservedAvailable => 'On hand / reserved / available';
+
+  @override
+  String get logisticsQuantity => 'Quantity';
+
+  @override
+  String get logisticsLoadReservationTargets => 'Load reservation targets';
+
+  @override
+  String get logisticsVoucherDetail => 'Voucher detail';
+
+  @override
+  String get logisticsReserveStock => 'Reserve stock';
+
+  @override
+  String get logisticsStartInventoryCount => 'Start inventory count';
+
+  @override
+  String get logisticsReservations => 'Reservations';
+
+  @override
+  String get logisticsConsumed => 'Consumed';
+
+  @override
+  String get logisticsReleased => 'Released';
+
+  @override
+  String get logisticsRelease => 'Release';
+
+  @override
+  String get logisticsNewReservedQuantity => 'New reserved quantity';
+
+  @override
+  String get logisticsChangeReservation => 'Change reservation';
+
+  @override
+  String get logisticsInventoryCounts => 'Inventory counts';
+
+  @override
+  String get logisticsStock => 'Stock';
+
+  @override
+  String get logisticsBaselineCounted => 'Baseline / counted';
+
+  @override
+  String get logisticsUncounted => 'Uncounted';
+
+  @override
+  String get logisticsApproved => 'Approved';
+
+  @override
+  String get logisticsDifference => 'Difference';
+
+  @override
+  String get logisticsCountedQuantityZeroAllowed => 'Counted quantity (zero allowed)';
+
+  @override
+  String get logisticsSaveCount => 'Save count';
+
+  @override
+  String get logisticsApproveDifferenceAndAdjustStock => 'Approve difference and adjust stock';
+
+  @override
+  String get logisticsLoadCsvSettings => 'Load CSV settings';
+
+  @override
+  String get logisticsNewSetting => 'New setting';
+
+  @override
+  String get logisticsSettingCode => 'Setting code';
+
+  @override
+  String get logisticsSettingName => 'Setting name';
+
+  @override
+  String get logisticsVoucherType => 'Voucher type';
+
+  @override
+  String get logisticsReceipt => 'Receipt';
+
+  @override
+  String get logisticsShipment => 'Shipment';
+
+  @override
+  String get logisticsPutaway => 'Putaway';
+
+  @override
+  String get logisticsPicking => 'Picking';
+
+  @override
+  String get logisticsSkipInitialRecords => 'Skip initial records';
+
+  @override
+  String get logisticsColumnMappingOneBasedColumnNumber =>
+      'Column mapping (one-based column number; leave unused fields blank)';
+
+  @override
+  String get logisticsSaveSetting => 'Save setting';
+
+  @override
+  String get logisticsSelectCsvFile => 'Select CSV file';
+
+  @override
+  String get logisticsMaximum2MibAnd200Records => 'Maximum 2 MiB and 200 records. Pasted content uses UTF-8.';
+
+  @override
+  String get logisticsFileEncoding => 'File encoding';
+
+  @override
+  String get logisticsCsvFilename => 'CSV filename';
+
+  @override
+  String get logisticsCsvContent => 'CSV content';
+
+  @override
+  String get logisticsUploadAndImportCsv => 'Upload and import CSV';
+
+  @override
+  String get logisticsImport => 'Import';
+
+  @override
+  String get logisticsImportFailedCheckTheCsvAnd => 'Import failed. Check the CSV and mapping.';
+
+  @override
+  String get logisticsRefreshImportStatus => 'Refresh import status';
+
+  @override
+  String get logisticsCheckTheRequiredSelectionsAndQuantity => 'Check the required selections and quantity.';
+
+  @override
+  String get logisticsTheOperationFailedRetryOrReload =>
+      'The operation failed. Retry, or reload when the data has changed.';
+
+  @override
+  String get logisticsWorkOrderIsReady => 'Work order is ready.';
+
+  @override
+  String get logisticsCsvSubmittedCheckImportStatus => 'CSV submitted. Check import status.';
+
+  @override
+  String get logisticsSavedSuccessfully => 'Saved successfully.';
+
+  @override
+  String get logisticsReceiving => 'Receiving';
+
+  @override
+  String get logisticsLabeling => 'Labeling';
+
+  @override
+  String get logisticsSorting => 'Sorting';
+
+  @override
+  String get logisticsShipping => 'Shipping';
+
+  @override
+  String get logisticsStockReservationsAndInventoryCounts => 'Stock, reservations and inventory counts';
+
+  @override
+  String get logisticsCsvSettingsAndImports => 'CSV settings and imports';
+
+  @override
+  String get logisticsVoucherNumber => 'Voucher number';
+
+  @override
+  String get logisticsPlannedShipmentDate => 'Planned shipment date';
+
+  @override
+  String get logisticsPlannedReceiptDate => 'Planned receipt date';
+
+  @override
+  String get logisticsPlannedWorkDate => 'Planned work date';
+
+  @override
+  String get logisticsOriginOfficeId => 'Origin office ID';
+
+  @override
+  String get logisticsDestinationOfficeId => 'Destination office ID';
+
+  @override
+  String get logisticsFinalDestinationOfficeId => 'Final destination office ID';
+
+  @override
+  String get logisticsRemarks => 'Remarks';
+
+  @override
+  String get logisticsItemVariantId => 'Item variant ID';
+
+  @override
+  String get logisticsPackageQuantity => 'Package quantity';
+
+  @override
+  String get logisticsLooseQuantity => 'Loose quantity';
+
+  @override
+  String get logisticsUnitsPerPackage => 'Units per package';
+
+  @override
+  String get logisticsUnitWeight => 'Unit weight';
+
+  @override
+  String get logisticsTransactionLineNumber => 'Transaction line number';
+
+  @override
+  String get logisticsLogisticsStockType => 'Logistics stock type';
+
+  @override
+  String get logisticsTransactionImportKey => 'Transaction import key';
+
+  @override
+  String get logisticsVoucherImportKey => 'Voucher import key';
+
+  @override
+  String get logisticsDetailImportKey => 'Detail import key';
+
+  @override
+  String get logisticsRefreshWorkProgress => 'Refresh work progress';
+
+  @override
+  String get logisticsImportPendingUpload => 'Waiting for file';
+
+  @override
+  String get logisticsImportQueued => 'Queued';
+
+  @override
+  String get logisticsImportProcessing => 'Importing';
+
+  @override
+  String get logisticsImportCompleted => 'Completed';
+
+  @override
+  String get logisticsImportFailed => 'Failed';
+
+  @override
+  String get logisticsImportUnknown => 'Refresh status';
+
+  @override
+  String get logisticsErrorExecutionConflict =>
+      'Check the required prior work, remaining planned quantity, stock and reservation. Refresh work progress before retrying.';
+
+  @override
+  String get logisticsErrorVersionConflict =>
+      'Another operation changed this record. Reload it and review your changes before saving.';
+
+  @override
+  String get logisticsErrorCountConflict =>
+      'Stock moved after this count began. Reload the stock, select it again and start a new inventory count.';
+
+  @override
+  String get logisticsErrorReservationTransferred =>
+      'This reservation has moved to the next work step. To change its quantity, release it and reserve the current stock again.';
+
+  @override
+  String get logisticsErrorInProgress =>
+      'The same operation is still processing. Wait, then retry without changing its contents.';
+
+  @override
+  String get logisticsErrorExpiredOperation =>
+      'The retry period for this operation has expired. It may already have completed. Refresh the work, stock or import status and verify the result before starting a new operation.';
+
+  @override
+  String get logisticsErrorUnexpected =>
+      'An unexpected problem occurred. Reload and verify the operation result. Contact your administrator if the problem continues.';
 }

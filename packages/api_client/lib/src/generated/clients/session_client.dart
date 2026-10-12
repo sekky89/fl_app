@@ -24,7 +24,7 @@ abstract class SessionClient {
 
   /// Load the immutable configuration snapshot for a login session.
   ///
-  /// Returns the current user, menu workflows, route graph, screens, and actions.
+  /// Returns the current user, menu workflows, route graph, and screens.
   /// as one versioned snapshot. The client validates the entire response before.
   /// displaying Menu and does not hot-update it during the login session.
   ///

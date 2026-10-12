@@ -3,13 +3,13 @@ import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/business_app_test_harness.dart';
+import '../../support/fixture_session_repository.dart';
 
 void main() {
   testWidgets('invalid route configuration blocks menu and offers retry', (tester) async {
@@ -110,10 +110,4 @@ final class _SequenceSessionRepository implements SessionRepository {
 
   @override
   Future<SessionConfiguration> loadConfiguration() async => configurations[loadCount++];
-
-  @override
-  Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];
-
-  @override
-  Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
 }

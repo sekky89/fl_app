@@ -27,7 +27,7 @@ const check = process.argv.includes("--check");
 if (!root) throw new Error("Usage: generate-request-validators <repository-root> [--check]");
 const contract = YAML.parse(readFileSync(resolve(root, "openapi/openapi.yaml"), "utf8")) as Contract;
 const components = contract.components?.schemas ?? {};
-const methods = new Set(["post", "put", "patch"]);
+const methods = new Set(["post", "put", "patch", "delete"]);
 const validators: Record<string, string> = {};
 const requestNames: string[] = [];
 const responseNames: Array<{ key: string; name: string }> = [];
@@ -102,7 +102,12 @@ for (const [path, operations] of Object.entries(contract.paths)) {
     const body = requestBody(operation.requestBody);
     if (!body) continue;
     const schema = body.content?.["application/json"]?.schema;
-    if (!schema) throw new Error(`JSON request schema missing: ${method.toUpperCase()} ${path}`);
+    if (!schema) {
+      // Binary CSV is bounded and validated at the streaming upload boundary.
+      const csv = body.content?.["text/csv"]?.schema as { type?: string; format?: string } | undefined;
+      if (csv?.type === "string" && csv.format === "binary") continue;
+      throw new Error(`JSON request schema missing: ${method.toUpperCase()} ${path}`);
+    }
     if (!operation.operationId || !/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(operation.operationId)) {
       throw new Error(`Invalid operationId: ${method.toUpperCase()} ${path}`);
     }

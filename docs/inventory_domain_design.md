@@ -1,8 +1,10 @@
 # 在庫・伝票・マスタのドメイン設計
 
-- Status: Accepted (ADR 0057)
+- Status: Historical (旧モデル、現行実装はADR 0068・0078・0080)
 - Date: 2026-10-04
 - Scope: 業務概念、永続データ、バックエンドの責務境界。
+
+この文書は廃止済みの旧商品系列・赤黒勘定モデルの履歴資料であり、現行API・DBの設計根拠には使わない。現行モデルと責務は`docs/business_domain_contracts.md`を参照する。
 
 ## 根拠と前提
 

@@ -5,8 +5,8 @@ export type BusinessEntityKind =
   | "code_type" | "code" | "quantity_unit" | "item" | "item_package" | "item_variant" | "item_category"
   | "location" | "location_group" | "stock_status" | "logistics_stock_type"
   | "lot" | "transaction" | "voucher" | "voucher_detail"
-  | "work_order" | "work_order_detail" | "work_result" | "work_allocation"
-  | "inventory_count" | "inventory_count_detail"
+  | "work_order" | "work_order_detail" | "work_result"
+  | "inventory_count"
   | "stock_reservation" | "stock_reservation_detail"
   | "stock_movement" | "stock_movement_detail" | "stock_balance";
 

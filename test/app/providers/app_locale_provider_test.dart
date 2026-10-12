@@ -1,4 +1,3 @@
-import 'package:fl_app/app/composition/inventory/inventory_api_providers.dart';
 import 'package:fl_app/app/locale/app_locale_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,7 +25,9 @@ void main() {
               final locale = ref.watch(appLocaleControllerProvider);
               return Directionality(
                 textDirection: TextDirection.ltr,
-                child: Text('${locale.locale.toLanguageTag()}:${ref.watch(inventoryApiAcceptLanguageProvider)}'),
+                child: Text(
+                  '${locale.locale.toLanguageTag()}:${ref.watch(appLocaleControllerProvider).acceptLanguage}',
+                ),
               );
             },
           ),

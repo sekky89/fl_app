@@ -6,6 +6,8 @@ import {
 } from "jose";
 
 export interface WorkerEnv {
+  VOUCHER_IMPORT_FILES: R2Bucket;
+  VOUCHER_IMPORT_QUEUE: Queue;
   TENANT_A_DB: D1Database;
   TENANT_B_DB: D1Database;
   AUTH0_DOMAIN: string;

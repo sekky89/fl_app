@@ -114,11 +114,11 @@ test("import boundaries reject layer, cross-feature, and production Widgetbook i
     const appLib = createAppStructure(root);
     write(
       appLib,
-      "infrastructure/inventory/repository.dart",
+      "infrastructure/sample/repository.dart",
       "import 'package:fl_app/app/providers/repository.dart';\n",
     );
     write(appLib, "app/session/controller.dart", "import 'package:fl_app/routing/business_screen_registry.dart';\n");
-    write(appLib, "ui/inventory/page.dart", "import 'package:fl_app/ui/workflow/page.dart';\n");
+    write(appLib, "ui/sample/page.dart", "import 'package:fl_app/ui/workflow/page.dart';\n");
     write(appLib, "ui/menu/page.dart", "import 'package:fl_app/infrastructure/session/repository.dart';\n");
     write(
       appLib,
@@ -149,16 +149,16 @@ test("import boundaries resolve relative directives and ignore relative-looking 
       appLib,
       "domain/value.dart",
       [
-        "import '../infrastructure/inventory/repository.dart';",
+        "import '../infrastructure/sample/repository.dart';",
         `const ignored = "import '../ui/menu/page.dart';";`,
         "// import '../ui/menu/page.dart';",
       ].join("\n"),
     );
-    write(appLib, "ui/inventory/page.dart", "import '../../infrastructure/inventory/repository.dart';\n");
+    write(appLib, "ui/sample/page.dart", "import '../../infrastructure/sample/repository.dart';\n");
 
     expect(validateImportBoundaries(appLib)).toEqual([
-      "domain/value.dart: dependency graph forbids domain -> infrastructure (infrastructure/inventory/repository.dart)",
-      "ui/inventory/page.dart: dependency graph forbids ui -> infrastructure (infrastructure/inventory/repository.dart)",
+      "domain/value.dart: dependency graph forbids domain -> infrastructure (infrastructure/sample/repository.dart)",
+      "ui/sample/page.dart: dependency graph forbids ui -> infrastructure (infrastructure/sample/repository.dart)",
     ]);
   }));
 
@@ -365,14 +365,14 @@ test("UI primitive validator allows Material buttons and rejects raw feedback an
     const appLib = createAppStructure(root);
     write(
       appLib,
-      "ui/inventory/valid.dart",
+      "ui/sample/valid.dart",
       "ds.IconButton(onPressed: null, icon: icon);\nFilledButton(onPressed: null, child: text);\nFilledButton.tonal(onPressed: null, child: text);\nOutlinedButton(onPressed: null, child: text);\nTextButton(onPressed: null, child: text);\n",
     );
     expect(validateUiPrimitives(appLib)).toEqual([]);
 
     write(
       appLib,
-      "ui/inventory/invalid.dart",
+      "ui/sample/invalid.dart",
       "IconButton(onPressed: null, icon: icon);\nshowDialog<bool>(context: context);\ncontext.push('/unsafe');\n",
     );
     const errors = validateUiPrimitives(appLib);
@@ -385,32 +385,32 @@ test("automation identifiers must come from the typed catalog", () =>
     const appLib = createAppStructure(root);
     write(
       appLib,
-      "ui/inventory/page.dart",
-      "const id = SemanticId('inventory.runtime');\nfinal widget = Semantics(identifier: 'inventory.raw');\n",
+      "ui/sample/page.dart",
+      "const id = SemanticId('sample.runtime');\nfinal widget = Semantics(identifier: 'sample.raw');\n",
     );
     expect(validateSemanticIds(appLib)).toHaveLength(2);
 
-    write(appLib, "ui/inventory/page.dart", "Semantics(identifier: InventorySemanticIds.action.value);\n");
-    write(appLib, "ui/core/automation/semantic_ids.dart", "const action = SemanticId('inventory.action');\n");
+    write(appLib, "ui/sample/page.dart", "Semantics(identifier: SampleSemanticIds.action.value);\n");
+    write(appLib, "ui/core/automation/semantic_ids.dart", "const action = SemanticId('sample.action');\n");
     expect(validateSemanticIds(appLib)).toEqual([]);
   }));
 
 test("UI state owners expose Screen or Business flow lifetime in their path", () =>
   withRoot((root) => {
     const annotation = "@riverpod\n";
-    const owner = "final class InventoryViewModel extends _$InventoryViewModel {";
+    const owner = "final class SampleViewModel extends _$SampleViewModel {";
     const close = "}\n";
     const screenSource = `${annotation}${owner}\n  Object build() => Object();\n${close}`;
-    const flowSource = `${annotation}final class InventoryFlowStore extends _$InventoryFlowStore {\n  Object build() => Object();\n${close}`;
+    const flowSource = `${annotation}final class SampleFlowStore extends _$SampleFlowStore {\n  Object build() => Object();\n${close}`;
     const invalidFlowSource = `${annotation}${owner}\n  Object build(String flowId) => Object();\n${close}`;
     const appLib = createAppStructure(root);
 
-    write(appLib, "ui/inventory/screens/counting/inventory_screen_controller.dart", screenSource);
-    write(appLib, "ui/inventory/flow/inventory_flow_view_model.dart", flowSource);
+    write(appLib, "ui/sample/screens/counting/sample_screen_controller.dart", screenSource);
+    write(appLib, "ui/sample/flow/sample_flow_view_model.dart", flowSource);
     expect(validateStateOwnerPlacement(appLib)).toEqual([]);
 
-    write(appLib, "ui/inventory/view_models/legacy_view_model.dart", screenSource);
-    write(appLib, "ui/inventory/flow/invalid_flow_view_model.dart", invalidFlowSource);
+    write(appLib, "ui/sample/view_models/legacy_view_model.dart", screenSource);
+    write(appLib, "ui/sample/flow/invalid_flow_view_model.dart", invalidFlowSource);
     expect(validateStateOwnerPlacement(appLib)).toEqual(
       expect.arrayContaining([
         expect.stringContaining("must use a parameterless build"),
@@ -422,8 +422,8 @@ test("UI state owners expose Screen or Business flow lifetime in their path", ()
 test("flow owners auto-dispose while unrelated dependency providers may stay alive", () =>
   withRoot((root) => {
     const appLib = createAppStructure(root);
-    const source = "final class InventoryFlowStore extends _$InventoryFlowStore { Object build() => Object(); }\n";
-    const path = "ui/inventory/flow/inventory_flow_store.dart";
+    const source = "final class SampleFlowStore extends _$SampleFlowStore { Object build() => Object(); }\n";
+    const path = "ui/sample/flow/sample_flow_store.dart";
     write(appLib, path, `@Riverpod(keepAlive: true)\n${source}`);
     expect(validateStateOwnerPlacement(appLib)).toEqual([expect.stringContaining("must auto-dispose")]);
     write(
@@ -440,8 +440,8 @@ test("code generation validator rejects handwritten providers, states, and missi
     createFixedRouting(appLib);
     write(
       appLib,
-      "ui/inventory/view_models/inventory_view_model.dart",
-      "final inventoryProvider = NotifierProvider(InventoryViewModel.new);\nclass InventoryViewModel {}\nclass InventoryState {}\n",
+      "ui/sample/view_models/sample_view_model.dart",
+      "final sampleProvider = NotifierProvider(SampleViewModel.new);\nclass SampleViewModel {}\nclass SampleState {}\n",
     );
     const handwrittenErrors = validateCodeGeneration(appLib);
     expect(handwrittenErrors).toEqual(
@@ -454,8 +454,8 @@ test("code generation validator rejects handwritten providers, states, and missi
 
     write(
       appLib,
-      "ui/inventory/view_models/inventory_view_model.dart",
-      "part 'inventory_view_model.g.dart';\npart 'inventory_view_model.freezed.dart';\n@freezed\nclass InventoryState {}\n@riverpod\nclass InventoryViewModel extends _$InventoryViewModel {}\n",
+      "ui/sample/view_models/sample_view_model.dart",
+      "part 'sample_view_model.g.dart';\npart 'sample_view_model.freezed.dart';\n@freezed\nclass SampleState {}\n@riverpod\nclass SampleViewModel extends _$SampleViewModel {}\n",
     );
     const generatedErrors = validateCodeGeneration(appLib);
     expect(generatedErrors).toEqual(

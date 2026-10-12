@@ -40,6 +40,16 @@ Idempotency-Keyはモバイル発行の正規形UUIDv7。発行から1時間で�
 
 ## 伝票取り込みジョブAPI
 
-POST /v1/voucher-imports/{voucherType}/jobsはfileName・csvSettingIdと任意のsourceFormatを受け、アップロード待ちジョブを登録する。GET /v1/voucher-import-jobs/{jobId}でテナント内の詳細を読む。同一Idempotency-Keyでの再送は同じ201応答となる。ファイルのR2転送、Queue通知・consumer、CSV/XML等の形式処理は未接続。
+POST /v1/voucher-imports/{voucherType}/jobsはfileName・csvSettingIdと任意のsourceFormatを受け、アップロード待ちジョブを登録する。GET /v1/voucher-import-jobs/{jobId}で状態・エラーコード・件数を読む。同一Idempotency-Keyでの再送は同じ201応答となる。PUT /v1/voucher-import-jobs/{jobId}/fileで不変CSVをR2へ保存し、Queue consumerが変換・検証・伝票保存を行う。UTF-8／Shift_JIS、2MiB、200レコードまで対応する。XMLは未対応。
 
-CSV列マッピングはs_csv_import_settings → s_csv_import_mappings → s_csv_import_mapping_columnsに保存する。組織・任意の事業所に所属し、列番号は1始まり。ジョブ登録時に設定snapshotとファイル全体の種類を保存する。CSVには種類列を要求しない。設定登録・編集APIとR2イベントconsumerは未接続。
+CSV列マッピングはs_csv_import_settings → s_csv_import_mappings → s_csv_import_mapping_columnsに保存する。組織・任意の事業所に所属し、列番号は1始まり。ジョブ登録時に設定snapshotとファイル全体の種類を保存する。CSVには種類列を要求しない。設定APIはPOST/GET /v1/csv-import-settings、GET/PUT /v1/csv-import-settings/{settingId}。PUTはexpectedVersionによる楽観ロックと全置換を行い、設定・子列・確定応答をatomic保存する。所属は変更しない。R2 ObjectCreated通知とAPI通知を処理し、5分scheduled sweepが通知欠落や期限切れ処理を修復する。
+
+## 物流実行API
+
+/logistics/candidatesで業務・取引先・事業所・納品先を絞る。/logistics/work-ordersで伝票明細の計画を作り、/logistics/work-orders/{id}/resultsで部分実績を記録する。工程数量・前工程・荷主／ロット／状態／移動先を検証し、実績・異動・残高・引当消化・冪等応答をatomic保存する。TC2出荷は入荷側指示と納品先別仕分実績へ明示連結する。
+
+/stocks、/stock-reservations、/inventory-countsで残高照会・引当登録変更解除・棚卸計数承認を提供する。棚卸開始後の異動は、基準数量へ戻る往復異動でも承認を拒否する。GET /logistics/mastersで表示選択肢を取得し、POST /lotsで名前あり／なしのロットを作れる。
+
+## 環境準備
+
+wrangler.jsoncにR2 bucket・Queue producer/consumer・DLQを宣言した。リモート環境ではこれらと実D1を作成し、fnox profileのAuth0組織登録・bindingを整合させてからデプロイする。外部からR2へ直接置く場合はbucketのObjectCreated通知先として同じQueueとvoucher-imports/ prefixを設定する。APIアップロードは通知設定がなくてもQueueへ送信する。ローカルD1/R2での確認はリモート環境の作成・デプロイを意味しない。

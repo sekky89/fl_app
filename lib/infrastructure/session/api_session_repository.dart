@@ -2,7 +2,6 @@ import 'package:api_client/api_client.dart' as api;
 import 'package:fl_app/domain/session/session_configuration.dart' as domain;
 import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/infrastructure/api/api_client_factory.dart';
-import 'package:fl_app/infrastructure/api/api_runtime.dart';
 
 /// Reads the login-session snapshot from the generated OpenAPI client.
 final class ApiSessionRepository implements SessionRepository {
@@ -40,20 +39,6 @@ final class ApiSessionRepository implements SessionRepository {
                 rootRouteId: workflow.rootRouteId,
                 step1: _step(workflow.step1),
                 step2: _step(workflow.step2),
-                actions: workflow.actions
-                    .map(
-                      (action) => domain.WorkflowActionDefinition(
-                        actionId: action.actionId,
-                        label: _localized(action.label),
-                        target: switch (action.target) {
-                          api.ActionDefinitionTarget.singleItem => domain.ActionTarget.singleItem,
-                          api.ActionDefinitionTarget.selectedItems => domain.ActionTarget.selectedItems,
-                          api.ActionDefinitionTarget.entireStep => domain.ActionTarget.entireStep,
-                          api.ActionDefinitionTarget.$unknown => throw const FormatException('Unknown action target'),
-                        },
-                      ),
-                    )
-                    .toList(growable: false),
               ),
             )
             .toList(growable: false),
@@ -83,14 +68,6 @@ final class ApiSessionRepository implements SessionRepository {
       connection.close(force: true);
     }
   }
-
-  @override
-  Future<List<domain.Step1Item>> loadStep1Items(String workflowId) async =>
-      throw const ApiTransportException(ApiTransportFailureKind.httpResponse, statusCode: 503);
-
-  @override
-  Future<List<domain.Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async =>
-      throw const ApiTransportException(ApiTransportFailureKind.httpResponse, statusCode: 503);
 }
 
 domain.LocalizedText _localized(api.LocalizedText source) => domain.LocalizedText(ja: source.ja, en: source.en);

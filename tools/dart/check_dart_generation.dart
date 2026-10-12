@@ -53,6 +53,25 @@ Future<void> main(List<String> arguments) async {
     if (exitCode != 0) exit(exitCode);
   }
 
+  final generatedPaths = <String>[];
+  for (final file in _generatedFiles(packages)) {
+    final source = file.readAsStringSync();
+    if (before[file.path.replaceAll(r'\', '/')] == source) continue;
+    // Freezed disables dart format; normalize whitespace in changed outputs too.
+    final normalized = source.replaceAll(RegExp(r'[ \t]+$', multiLine: true), '');
+    if (normalized != source) file.writeAsStringSync(normalized);
+    generatedPaths.add(file.path);
+  }
+  if (generatedPaths.isNotEmpty) {
+    final formatter = await Process.start(
+      Platform.resolvedExecutable,
+      ['format', ...generatedPaths],
+      mode: ProcessStartMode.inheritStdio,
+    );
+    final formatExitCode = await formatter.exitCode;
+    if (formatExitCode != 0) exit(formatExitCode);
+  }
+
   if (!checkOnly) {
     stdout.writeln('Dart generated sources updated.');
     return;

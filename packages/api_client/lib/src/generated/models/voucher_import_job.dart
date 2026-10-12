@@ -18,6 +18,8 @@ abstract class VoucherImportJob with _$VoucherImportJob {
     required String objectKey,
     required int? csvSettingId,
     required String? voucherType,
+    required String? errorCode,
+    required int processedRecordCount,
     required VoucherImportJobState state,
     required DateTime createdAt,
     required DateTime updatedAt,

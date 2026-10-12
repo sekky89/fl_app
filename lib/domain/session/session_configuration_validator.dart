@@ -32,6 +32,9 @@ enum ConfigurationIssueCode {
   /// A route references a screen not implemented by the application.
   unknownScreen,
 
+  /// A registered screen does not implement this workflow identity.
+  unsupportedWorkflowId,
+
   /// A route references a parent absent from the snapshot.
   missingParent,
 
@@ -70,6 +73,7 @@ abstract final class SessionConfigurationValidator {
   static List<ConfigurationIssue> validate(
     SessionConfiguration configuration, {
     required Set<String> supportedScreenIds,
+    Map<String, Set<String>> supportedWorkflowIdsByScreenId = const {},
   }) {
     final issues = <ConfigurationIssue>[];
     if (configuration.schemaVersion != supportedSchemaVersion) {
@@ -115,8 +119,12 @@ abstract final class SessionConfigurationValidator {
       _validateLocalizedText(workflow.menuLabel, 'workflow:${workflow.workflowId}:menuLabel', issues);
       _validateLocalizedText(workflow.step1.title, 'workflow:${workflow.workflowId}:step1:title', issues);
       _validateLocalizedText(workflow.step2.title, 'workflow:${workflow.workflowId}:step2:title', issues);
-      for (final action in workflow.actions) {
-        _validateLocalizedText(action.label, 'action:${action.actionId}:label', issues);
+      for (final step in [workflow.step1, workflow.step2]) {
+        final supported = supportedWorkflowIdsByScreenId[step.screenId];
+        if (supported != null && !supported.contains(workflow.workflowId)) {
+          issues.add(ConfigurationIssue(ConfigurationIssueCode.unsupportedWorkflowId, workflow.workflowId));
+          break;
+        }
       }
       if (workflow.menuOrder < 0 || workflow.menuOrder > 7) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidMenuOrder, workflow.workflowId));

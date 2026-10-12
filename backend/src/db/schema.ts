@@ -265,13 +265,15 @@ export const mLocations = sqliteTable("m_locations", {
 export const tLots = sqliteTable("t_lots", {
   // ID（DB自動採番）
   id: integer("id").primaryKey({ autoIncrement: true }),
+  // API作成時の操作キー（旧レコードはNULL）
+  operationKey: text("operation_key"),
   // 名称（無名の場合はNULL）
   name: text("name"),
   // 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
-});
+}, (t) => [uniqueIndex("t_lots_operation_key_unique").on(t.operationKey)]);
 
 // 取引（伝票番号を保持）
 export const tTransactions = sqliteTable("t_transactions", {
@@ -279,11 +281,15 @@ export const tTransactions = sqliteTable("t_transactions", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   // 伝票番号（取引側で保持）
   voucherNumber: text("voucher_number").notNull(),
+  // 取り込み元ジョブ（手動作成はNULL）
+  importJobId: integer("import_job_id").references(() => tVoucherImportJobs.id),
+  // ファイル内の取引識別子
+  importKey: text("import_key"),
   // 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
-});
+}, (t) => [uniqueIndex("t_transactions_import_unique").on(t.importJobId, t.importKey)]);
 
 // 伝票（入荷・入庫・出庫・出荷などの予定）
 export const tVouchers = sqliteTable("t_vouchers", {
@@ -307,11 +313,13 @@ export const tVouchers = sqliteTable("t_vouchers", {
   finalDeliveryToOfficeId: integer("final_delivery_to_office_id").references(() => mOrgOffices.id),
   // 備考（NULL可）
   remarks: text("remarks"),
+  // 取り込み内の伝票識別子
+  importKey: text("import_key"),
   // 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
-});
+}, (t) => [uniqueIndex("t_vouchers_import_unique").on(t.transactionId, t.importKey)]);
 
 // 伝票明細
 export const tVoucherDetails = sqliteTable("t_voucher_details", {
@@ -333,39 +341,198 @@ export const tVoucherDetails = sqliteTable("t_voucher_details", {
   transactionLineNumber: integer("transaction_line_number").notNull(),
   // 物流在庫区分ID（m_logistics_stock_types参照・在庫状態とは独立）
   logisticsStockTypeId: integer("logistics_stock_type_id").notNull().references(() => mLogisticsStockTypes.id),
+  // 取り込み内の明細識別子
+  importKey: text("import_key"),
   // 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
 }, (t) => [
+  uniqueIndex("t_voucher_details_import_unique").on(t.voucherId, t.importKey),
   check("t_voucher_details_package_quantity_check", sql`typeof(${t.packageQuantity}) = 'integer' and ${t.packageQuantity} >= 0`),
   check("t_voucher_details_loose_quantity_check", sql`typeof(${t.looseQuantity}) = 'integer' and ${t.looseQuantity} >= 0`),
   check("t_voucher_details_units_per_package_check", sql`typeof(${t.unitsPerPackage}) = 'integer' and ${t.unitsPerPackage} >= 1`),
   check("t_voucher_details_transaction_line_check", sql`typeof(${t.transactionLineNumber}) = 'integer' and ${t.transactionLineNumber} >= 1`),
 ]);
 
+// 作業指示（伝票明細ごとの物流工程）
+export const tWorkOrders = sqliteTable("t_work_orders", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  voucherDetailId: integer("voucher_detail_id").notNull().references(() => tVoucherDetails.id),
+  // 出荷指示が引き継ぐ入荷側の作業指示（独立指示はNULL）
+  upstreamWorkOrderId: integer("upstream_work_order_id"),
+  sortingMethod: text("sorting_method"),
+  plannedQuantity: integer("planned_quantity").notNull(),
+  version: integer("version").notNull().default(1),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  foreignKey({ columns: [t.upstreamWorkOrderId], foreignColumns: [t.id] }),
+  index("t_work_orders_upstream_idx").on(t.upstreamWorkOrderId),
+  check("t_work_orders_not_self_upstream_check", sql`${t.upstreamWorkOrderId} is null or ${t.upstreamWorkOrderId} <> ${t.id}`),
+  uniqueIndex("t_work_orders_voucher_detail_unique").on(t.voucherDetailId),
+  check("t_work_orders_sorting_method_check", sql`${t.sortingMethod} is null or ${t.sortingMethod} in ('labeling_and_sorting', 'container_sorting')`),
+  check("t_work_orders_quantity_check", sql`typeof(${t.plannedQuantity}) = 'integer' and ${t.plannedQuantity} > 0 and ${t.plannedQuantity} <= 9007199254740991`),
+  check("t_work_orders_version_check", sql`typeof(${t.version}) = 'integer' and ${t.version} >= 1 and ${t.version} <= 9007199254740991`),
+]);
+
+// 作業指示内の工程順序
+export const tWorkOrderSteps = sqliteTable("t_work_order_steps", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  workOrderId: integer("work_order_id").notNull().references(() => tWorkOrders.id),
+  kind: text("kind").notNull(),
+  sequence: integer("sequence").notNull(),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  uniqueIndex("t_work_order_steps_sequence_unique").on(t.workOrderId, t.sequence),
+  uniqueIndex("t_work_order_steps_kind_unique").on(t.workOrderId, t.kind),
+  check("t_work_order_steps_kind_check", sql`${t.kind} in ('receiving', 'putaway', 'picking', 'labeling', 'sorting', 'container_sorting', 'shipping')`),
+  check("t_work_order_steps_sequence_check", sql`typeof(${t.sequence}) = 'integer' and ${t.sequence} > 0 and ${t.sequence} <= 9007199254740991`),
+]);
+
+// 作業実績（部分数量と確定時の在庫区分）
+export const tWorkResults = sqliteTable("t_work_results", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  workOrderId: integer("work_order_id").notNull().references(() => tWorkOrders.id),
+  // 実績が引き継ぐ在庫引当（引当なしはNULL）
+  reservationId: integer("reservation_id"),
+  workKind: text("work_kind").notNull(),
+  quantity: integer("quantity").notNull(),
+  sourceLocationId: integer("source_location_id").references(() => mLocations.id),
+  destinationLocationId: integer("destination_location_id").references(() => mLocations.id),
+  ownerOrgId: integer("owner_org_id").notNull().references(() => mOrgs.id),
+  lotId: integer("lot_id").notNull().references(() => tLots.id),
+  stockStatusId: integer("stock_status_id").notNull().references(() => mStockStatuses.id),
+  deliveryToOfficeId: integer("delivery_to_office_id").references(() => mOrgOffices.id),
+  containerCode: text("container_code"),
+  operationKey: text("operation_key").notNull(),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  foreignKey({ columns: [t.reservationId], foreignColumns: [tStockReservations.id] }),
+  index("t_work_results_reservation_idx").on(t.reservationId),
+  uniqueIndex("t_work_results_operation_key_unique").on(t.operationKey),
+  index("t_work_results_order_kind_idx").on(t.workOrderId, t.workKind),
+  foreignKey({ columns: [t.workOrderId, t.workKind], foreignColumns: [tWorkOrderSteps.workOrderId, tWorkOrderSteps.kind] }),
+  check("t_work_results_quantity_check", sql`typeof(${t.quantity}) = 'integer' and ${t.quantity} > 0 and ${t.quantity} <= 9007199254740991`),
+]);
+
+// 在庫引当（伝票明細と在庫残高を対応付ける）
+export const tStockReservations = sqliteTable("t_stock_reservations", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  voucherDetailId: integer("voucher_detail_id").notNull().references(() => tVoucherDetails.id),
+  stockBalanceId: integer("stock_balance_id").notNull(),
+  quantity: integer("quantity").notNull(),
+  consumedQuantity: integer("consumed_quantity").notNull().default(0),
+  released: integer("released").notNull().default(0),
+  version: integer("version").notNull().default(1),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  foreignKey({ columns: [t.stockBalanceId], foreignColumns: [tStockBalances.id] }),
+  index("t_stock_reservations_voucher_detail_idx").on(t.voucherDetailId),
+  index("t_stock_reservations_balance_idx").on(t.stockBalanceId),
+  check("t_stock_reservations_quantity_check", sql`typeof(${t.quantity}) = 'integer' and ${t.quantity} > 0 and ${t.quantity} <= 9007199254740991`),
+  check("t_stock_reservations_consumed_check", sql`typeof(${t.consumedQuantity}) = 'integer' and ${t.consumedQuantity} >= 0 and ${t.consumedQuantity} <= ${t.quantity}`),
+  check("t_stock_reservations_released_check", sql`${t.released} in (0, 1)`),
+  check("t_stock_reservations_version_check", sql`typeof(${t.version}) = 'integer' and ${t.version} >= 1 and ${t.version} <= 9007199254740991`),
+]);
+
+// 在庫引当の工程間配置（同じ引当IDの数量を移動先へ引き継ぐ）
+export const tStockReservationDetails = sqliteTable("t_stock_reservation_details", {
+  // ID（DB自動採番）
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // 親の在庫引当ID
+  reservationId: integer("reservation_id").notNull().references(() => tStockReservations.id),
+  // 引当を保持する在庫残高ID
+  stockBalanceId: integer("stock_balance_id").notNull(),
+  // この在庫残高に残る引当数量（工程間で加減算）
+  quantity: integer("quantity").notNull().default(0),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  foreignKey({ columns: [t.stockBalanceId], foreignColumns: [tStockBalances.id] }),
+  uniqueIndex("t_stock_reservation_details_balance_unique").on(t.reservationId, t.stockBalanceId),
+  index("t_stock_reservation_details_balance_idx").on(t.stockBalanceId),
+  check("t_stock_reservation_details_quantity_check", sql`typeof(${t.quantity}) = 'integer' and ${t.quantity} >= 0 and ${t.quantity} <= 9007199254740991`),
+]);
+
+// 棚卸（在庫キーごとの基準数量・明示計数・承認）
+export const tInventoryCounts = sqliteTable("t_inventory_counts", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  stockBalanceId: integer("stock_balance_id").notNull(),
+  baselineQuantity: integer("baseline_quantity").notNull(),
+  // 開始時点の在庫異動明細ID（異動なしは0）
+  baselineMovementId: integer("baseline_movement_id").notNull().default(0),
+  countedQuantity: integer("counted_quantity"),
+  version: integer("version").notNull().default(1),
+  approvedAt: integer("approved_at"),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  foreignKey({ columns: [t.stockBalanceId], foreignColumns: [tStockBalances.id] }),
+  index("t_inventory_counts_balance_idx").on(t.stockBalanceId),
+  check("t_inventory_counts_movement_check", sql`typeof(${t.baselineMovementId}) = 'integer' and ${t.baselineMovementId} >= 0 and ${t.baselineMovementId} <= 9007199254740991`),
+  check("t_inventory_counts_baseline_check", sql`typeof(${t.baselineQuantity}) = 'integer' and ${t.baselineQuantity} >= 0 and ${t.baselineQuantity} <= 9007199254740991`),
+  check("t_inventory_counts_counted_check", sql`${t.countedQuantity} is null or (typeof(${t.countedQuantity}) = 'integer' and ${t.countedQuantity} >= 0 and ${t.countedQuantity} <= 9007199254740991)`),
+  check("t_inventory_counts_approval_check", sql`${t.approvedAt} is null or (${t.countedQuantity} is not null and typeof(${t.approvedAt}) = 'integer')`),
+  check("t_inventory_counts_version_check", sql`typeof(${t.version}) = 'integer' and ${t.version} >= 1 and ${t.version} <= 9007199254740991`),
+]);
+
 // 在庫異動
 export const tStockMovements = sqliteTable("t_stock_movements", {
+  workResultId: integer("work_result_id").references(() => tWorkResults.id),
+  inventoryCountId: integer("inventory_count_id").references(() => tInventoryCounts.id),
+  operationKey: text("operation_key"),
   // ID（DB自動採番）
   id: integer("id").primaryKey({ autoIncrement: true }),
   // 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
-});
+}, (t) => [
+  uniqueIndex("t_stock_movements_work_result_unique").on(t.workResultId),
+  uniqueIndex("t_stock_movements_inventory_count_unique").on(t.inventoryCountId),
+  uniqueIndex("t_stock_movements_operation_key_unique").on(t.operationKey),
+  check("t_stock_movements_source_check", sql`${t.workResultId} is null or ${t.inventoryCountId} is null`),
+]);
 
 // 在庫異動明細
 export const tStockMovementDetails = sqliteTable("t_stock_movement_details", {
+  movementId: integer("movement_id").notNull().references(() => tStockMovements.id),
+  stockBalanceId: integer("stock_balance_id").notNull(),
+  quantityDelta: integer("quantity_delta").notNull(),
   // ID（DB自動採番）
   id: integer("id").primaryKey({ autoIncrement: true }),
   // 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
-});
+}, (t) => [
+  foreignKey({ columns: [t.stockBalanceId], foreignColumns: [tStockBalances.id] }),
+  index("t_stock_movement_details_movement_idx").on(t.movementId),
+  index("t_stock_movement_details_balance_idx").on(t.stockBalanceId),
+  check("t_stock_movement_details_quantity_check", sql`typeof(${t.quantityDelta}) = 'integer' and ${t.quantityDelta} <> 0 and ${t.quantityDelta} between -9007199254740991 and 9007199254740991`),
+]);
 
 // 在庫残高（荷主・商品variant・ロケーション・ロット・在庫状態）
 export const tStockBalances = sqliteTable("t_stock_balances", {
+  // 基準取扱単位の現在数量と未消化引当数量
+  quantity: integer("quantity").notNull().default(0),
+  reservedQuantity: integer("reserved_quantity").notNull().default(0),
   // ID（DB自動採番）
   id: integer("id").primaryKey({ autoIncrement: true }),
   // 荷主組織ID（m_orgs参照・必須）
@@ -383,6 +550,8 @@ export const tStockBalances = sqliteTable("t_stock_balances", {
   // 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
 }, (t) => [
+  check("t_stock_balances_quantity_check", sql`typeof(${t.quantity}) = 'integer' and ${t.quantity} >= 0 and ${t.quantity} <= 9007199254740991`),
+  check("t_stock_balances_reserved_check", sql`typeof(${t.reservedQuantity}) = 'integer' and ${t.reservedQuantity} >= 0 and ${t.reservedQuantity} <= ${t.quantity}`),
   uniqueIndex("t_stock_balances_stock_key_unique").on(
     t.ownerOrgId, t.itemVariantId, t.locationId, t.lotId, t.stockStatusId,
   ),
@@ -436,36 +605,6 @@ export const sUsers = sqliteTable("s_users", {
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
 });
 
-// テナント接続の疎通確認レコード
-export const probeRecords = sqliteTable("probe_records", {
-  // 疎通確認レコードID
-  id: text("id").primaryKey(),
-  // 疎通確認用表示ラベル
-  label: text("label").notNull(),
-  // 疎通確認用有効フラグ
-  enabled: integer("enabled").notNull(),
-  // 疎通確認用注記（NULL可）
-  note: text("note"),
-});
-
-// A completed action is retained so retries with the same key return one result.
-// 操作の冪等性と再送結果の保持
-export const operationRecords = sqliteTable("operation_records", {
-  // 操作ID
-  operationId: text("operation_id").primaryKey(),
-  // 冪等性キー
-  idempotencyKey: text("idempotency_key").notNull().unique(),
-  // クライアント操作ID
-  clientOperationId: text("client_operation_id").notNull().unique(),
-  // 要求内容の指紋
-  requestFingerprint: text("request_fingerprint").notNull(),
-  // 確定結果JSON
-  resultJson: text("result_json").notNull(),
-  // Insert trigger stamps this for every repository without duplicating clock logic.
-  // 記録作成日時（UTC Unix epochミリ秒・挿入triggerで自動設定）
-  createdAt: integer("created_at").notNull().default(0),
-}, (t) => [index("operation_records_created_at_idx").on(t.createdAt)]);
-
 // API受付の冪等性記録（業務履歴とは独立して期限切れ清掃）
 export const apiRequestRecords = sqliteTable("api_request_records", {
   // ID（DB自動採番）
@@ -476,6 +615,10 @@ export const apiRequestRecords = sqliteTable("api_request_records", {
   requestFingerprint: text("request_fingerprint").notNull(),
   // 受付状態
   state: text("state", { enum: ["processing", "completed"] }).notNull(),
+  // 処理所有者（旧受付は空文字から再取得可）
+  ownerToken: text("owner_token").notNull().default(""),
+  // 所有権を再取得可能になる日時
+  leaseExpiresAt: integer("lease_expires_at").notNull().default(0),
   // 保存済みHTTPステータス
   responseStatus: integer("response_status"),
   // 保存済みJSON応答
@@ -509,6 +652,18 @@ export const tVoucherImportJobs = sqliteTable("t_voucher_import_jobs", {
   objectKey: text("object_key").notNull().unique(),
   // ジョブ状態
   state: text("state", { enum: ["pending_upload", "queued", "processing", "completed", "failed"] }).notNull(),
+  // 取り込み処理の所有者
+  ownerToken: text("owner_token"),
+  // 取り込み処理の再取得期限
+  leaseExpiresAt: integer("lease_expires_at"),
+  // アップロード内容のSHA-256
+  contentSha256: text("content_sha256"),
+  // CSVの文字コード
+  encoding: text("encoding", { enum: ["utf-8", "shift_jis"] }).notNull().default("utf-8"),
+  // 拒否理由（正常時NULL）
+  errorCode: text("error_code"),
+  // 保存した明細件数
+  processedRecordCount: integer("processed_record_count").notNull().default(0),
   // 作成日時（UTC Unix epochミリ秒・自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・自動設定）
@@ -529,11 +684,17 @@ export const sCsvImportSettings = sqliteTable("s_csv_import_settings", {
   name: text("name").notNull(),
   // 先頭から読み飛ばすCSVレコード数
   skipRecords: integer("skip_records").notNull().default(0),
+  // 楽観ロック用の版番号
+  version: integer("version").notNull().default(1),
+  // 現在の版を作成した操作キー（旧設定はNULL）
+  lastOperationKey: text("last_operation_key"),
   // 作成日時（UTC Unix epochミリ秒・自動設定）
   createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
   // 更新日時（UTC Unix epochミリ秒・自動設定）
   updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
 }, (t) => [
+  uniqueIndex("s_csv_import_settings_operation_key_unique").on(t.lastOperationKey),
+  check("s_csv_import_settings_version_check", sql`typeof(${t.version}) = 'integer' and ${t.version} >= 1 and ${t.version} <= 9007199254740991`),
   foreignKey({ columns: [t.orgId, t.orgOfficeId], foreignColumns: [mOrgOffices.orgId, mOrgOffices.id] }),
   uniqueIndex("s_csv_import_settings_org_code_unique").on(t.orgId, t.code).where(sql`${t.orgOfficeId} is null`),
   uniqueIndex("s_csv_import_settings_office_code_unique").on(t.orgId, t.orgOfficeId, t.code).where(sql`${t.orgOfficeId} is not null`),

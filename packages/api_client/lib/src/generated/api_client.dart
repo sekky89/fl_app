@@ -4,22 +4,19 @@
 
 import 'package:dio/dio.dart';
 
+import 'clients/lots_client.dart';
+import 'clients/logistics_client.dart';
+import 'clients/csv_import_settings_client.dart';
 import 'clients/voucher_imports_client.dart';
+import 'clients/voucher_uploads_client.dart';
 import 'clients/session_client.dart';
-import 'clients/operations_client.dart';
 
 /// Camel API `v0.2.0`.
 ///
-/// Tenant-scoped session and operation infrastructure API.
-/// Business API replacements are pending; initial business models are retained.
-///
-/// The application loads up to eight workflow definitions during Session loading.
-/// Every workflow starts with a Step 1 list. Selecting a Step 1 item opens a.
-/// Step 2 list where registered actions can be executed.
-///
-/// Workflow, screen, route, and action identifiers select code already registered.
-/// in the application. This contract never permits the server to send executable.
-/// code or arbitrary Widget definitions.
+/// Tenant-scoped session configuration, logistics execution, inventory, and CSV import API.
+/// The application validates an immutable menu and route snapshot before displaying Menu.
+/// Workflow, screen, and route identifiers select code registered in the application;.
+/// executable code and arbitrary Widget definitions are never supplied by the server.
 ///
 class ApiClient {
   ApiClient(Dio dio, {String? baseUrl}) : _dio = dio, _baseUrl = baseUrl;
@@ -29,13 +26,23 @@ class ApiClient {
 
   static String get version => '0.2.0';
 
+  LotsClient? _lots;
+  LogisticsClient? _logistics;
+  CsvImportSettingsClient? _csvImportSettings;
   VoucherImportsClient? _voucherImports;
+  VoucherUploadsClient? _voucherUploads;
   SessionClient? _session;
-  OperationsClient? _operations;
+
+  LotsClient get lots => _lots ??= LotsClient(_dio, baseUrl: _baseUrl);
+
+  LogisticsClient get logistics => _logistics ??= LogisticsClient(_dio, baseUrl: _baseUrl);
+
+  CsvImportSettingsClient get csvImportSettings =>
+      _csvImportSettings ??= CsvImportSettingsClient(_dio, baseUrl: _baseUrl);
 
   VoucherImportsClient get voucherImports => _voucherImports ??= VoucherImportsClient(_dio, baseUrl: _baseUrl);
 
-  SessionClient get session => _session ??= SessionClient(_dio, baseUrl: _baseUrl);
+  VoucherUploadsClient get voucherUploads => _voucherUploads ??= VoucherUploadsClient(_dio, baseUrl: _baseUrl);
 
-  OperationsClient get operations => _operations ??= OperationsClient(_dio, baseUrl: _baseUrl);
+  SessionClient get session => _session ??= SessionClient(_dio, baseUrl: _baseUrl);
 }

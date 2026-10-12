@@ -1,11 +1,12 @@
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/fixture_session_repository.dart';
+
 void main() {
   const activeStep2 = ActiveRouteLocation(
-    routeName: 'business:inventory-step2',
-    matchedLocation: '/workflows/inventory/step-2/shelf-a',
+    routeName: 'business:fixture-work',
+    matchedLocation: '/workflows/receiving/step-2/shelf-a',
   );
 
   test('dynamic route names cannot collide with fixed or debug route names', () {
@@ -18,10 +19,10 @@ void main() {
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
-        targetRouteId: 'inventory-step2',
+        targetRouteId: 'fixture-work',
         activeRoutes: const [activeStep2],
       ),
-      'workflow_step2',
+      'logistics_work',
     );
   });
 
@@ -29,10 +30,10 @@ void main() {
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
-        targetRouteId: 'inventory-step2',
+        targetRouteId: 'fixture-work',
         activeRoutes: const [activeStep2],
       ),
-      'workflow_step2',
+      'logistics_work',
     );
   });
 
@@ -40,33 +41,33 @@ void main() {
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
-        targetRouteId: 'inventory-step2',
+        targetRouteId: 'fixture-work',
         activeRoutes: const [activeStep2],
       ),
-      'workflow_step2',
+      'logistics_work',
     );
   });
 
   test('business-flow root is singleton', () {
     const active = ActiveRouteLocation(
-      routeName: 'business:inventory-step1',
-      matchedLocation: '/workflows/inventory/step-1',
+      routeName: 'business:fixture-root',
+      matchedLocation: '/workflows/receiving/step-1',
     );
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
-        targetRouteId: 'inventory-step1',
+        targetRouteId: 'fixture-root',
         activeRoutes: const [active],
       ),
-      'workflow_step1',
+      'logistics_hub',
     );
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
-        targetRouteId: 'inventory-step1',
+        targetRouteId: 'fixture-root',
         activeRoutes: const [active],
       ),
-      'workflow_step1',
+      'logistics_hub',
     );
   });
 
@@ -74,8 +75,8 @@ void main() {
     expect(
       duplicateScreenId(
         configuration: fixtureSessionConfiguration,
-        targetRouteId: 'inventory-step2',
-        activeRoutes: const [ActiveRouteLocation(routeName: 'inventory-step2', matchedLocation: '/unrelated')],
+        targetRouteId: 'fixture-work',
+        activeRoutes: const [ActiveRouteLocation(routeName: 'fixture-work', matchedLocation: '/unrelated')],
       ),
       isNull,
     );

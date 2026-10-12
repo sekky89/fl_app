@@ -19,6 +19,9 @@ Future<void> main(List<String> arguments) async {
   // The parser overwrites current files but does not remove retired API outputs.
   if (generated.existsSync()) generated.deleteSync(recursive: true);
   await _run(Platform.resolvedExecutable, const ['run', 'swagger_parser'], package.path);
+  if (!generated.existsSync() || _sources(generated).isEmpty) {
+    throw StateError('swagger_parser did not produce generated sources.');
+  }
   await _run(Platform.resolvedExecutable, const ['run', 'build_runner', 'build'], package.path);
   await _run(Platform.resolvedExecutable, ['format', generated.path], package.path);
 

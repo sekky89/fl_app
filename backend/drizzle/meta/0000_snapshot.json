@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "d14a5d23-31e1-44f8-b4a6-fd3a48f29aed",
+  "id": "149d305b-d6bd-4489-add4-28dd60f4a596",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "api_request_records": {
@@ -34,6 +34,22 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "owner_token": {
+          "name": "owner_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "lease_expires_at": {
+          "name": "lease_expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         },
         "response_status": {
           "name": "response_status",
@@ -1130,119 +1146,6 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "operation_records": {
-      "name": "operation_records",
-      "columns": {
-        "operation_id": {
-          "name": "operation_id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "idempotency_key": {
-          "name": "idempotency_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "client_operation_id": {
-          "name": "client_operation_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "request_fingerprint": {
-          "name": "request_fingerprint",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "result_json": {
-          "name": "result_json",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
-        }
-      },
-      "indexes": {
-        "operation_records_idempotency_key_unique": {
-          "name": "operation_records_idempotency_key_unique",
-          "columns": [
-            "idempotency_key"
-          ],
-          "isUnique": true
-        },
-        "operation_records_client_operation_id_unique": {
-          "name": "operation_records_client_operation_id_unique",
-          "columns": [
-            "client_operation_id"
-          ],
-          "isUnique": true
-        },
-        "operation_records_created_at_idx": {
-          "name": "operation_records_created_at_idx",
-          "columns": [
-            "created_at"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
-    "probe_records": {
-      "name": "probe_records",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "label": {
-          "name": "label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "enabled": {
-          "name": "enabled",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "note": {
-          "name": "note",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
     "s_csv_import_mapping_columns": {
       "name": "s_csv_import_mapping_columns",
       "columns": {
@@ -1445,6 +1348,21 @@
           "autoincrement": false,
           "default": 0
         },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "last_operation_key": {
+          "name": "last_operation_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -1463,6 +1381,13 @@
         }
       },
       "indexes": {
+        "s_csv_import_settings_operation_key_unique": {
+          "name": "s_csv_import_settings_operation_key_unique",
+          "columns": [
+            "last_operation_key"
+          ],
+          "isUnique": true
+        },
         "s_csv_import_settings_org_code_unique": {
           "name": "s_csv_import_settings_org_code_unique",
           "columns": [
@@ -1516,6 +1441,10 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {
+        "s_csv_import_settings_version_check": {
+          "name": "s_csv_import_settings_version_check",
+          "value": "typeof(\"s_csv_import_settings\".\"version\") = 'integer' and \"s_csv_import_settings\".\"version\" >= 1 and \"s_csv_import_settings\".\"version\" <= 9007199254740991"
+        },
         "s_csv_import_settings_skip_records_check": {
           "name": "s_csv_import_settings_skip_records_check",
           "value": "typeof(\"s_csv_import_settings\".\"skip_records\") = 'integer' and \"s_csv_import_settings\".\"skip_records\" >= 0"
@@ -1726,6 +1655,126 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
+    "t_inventory_counts": {
+      "name": "t_inventory_counts",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "stock_balance_id": {
+          "name": "stock_balance_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "baseline_quantity": {
+          "name": "baseline_quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "baseline_movement_id": {
+          "name": "baseline_movement_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "counted_quantity": {
+          "name": "counted_quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "approved_at": {
+          "name": "approved_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_inventory_counts_balance_idx": {
+          "name": "t_inventory_counts_balance_idx",
+          "columns": [
+            "stock_balance_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "t_inventory_counts_stock_balance_id_t_stock_balances_id_fk": {
+          "name": "t_inventory_counts_stock_balance_id_t_stock_balances_id_fk",
+          "tableFrom": "t_inventory_counts",
+          "tableTo": "t_stock_balances",
+          "columnsFrom": [
+            "stock_balance_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_inventory_counts_movement_check": {
+          "name": "t_inventory_counts_movement_check",
+          "value": "typeof(\"t_inventory_counts\".\"baseline_movement_id\") = 'integer' and \"t_inventory_counts\".\"baseline_movement_id\" >= 0 and \"t_inventory_counts\".\"baseline_movement_id\" <= 9007199254740991"
+        },
+        "t_inventory_counts_baseline_check": {
+          "name": "t_inventory_counts_baseline_check",
+          "value": "typeof(\"t_inventory_counts\".\"baseline_quantity\") = 'integer' and \"t_inventory_counts\".\"baseline_quantity\" >= 0 and \"t_inventory_counts\".\"baseline_quantity\" <= 9007199254740991"
+        },
+        "t_inventory_counts_counted_check": {
+          "name": "t_inventory_counts_counted_check",
+          "value": "\"t_inventory_counts\".\"counted_quantity\" is null or (typeof(\"t_inventory_counts\".\"counted_quantity\") = 'integer' and \"t_inventory_counts\".\"counted_quantity\" >= 0 and \"t_inventory_counts\".\"counted_quantity\" <= 9007199254740991)"
+        },
+        "t_inventory_counts_approval_check": {
+          "name": "t_inventory_counts_approval_check",
+          "value": "\"t_inventory_counts\".\"approved_at\" is null or (\"t_inventory_counts\".\"counted_quantity\" is not null and typeof(\"t_inventory_counts\".\"approved_at\") = 'integer')"
+        },
+        "t_inventory_counts_version_check": {
+          "name": "t_inventory_counts_version_check",
+          "value": "typeof(\"t_inventory_counts\".\"version\") = 'integer' and \"t_inventory_counts\".\"version\" >= 1 and \"t_inventory_counts\".\"version\" <= 9007199254740991"
+        }
+      }
+    },
     "t_lots": {
       "name": "t_lots",
       "columns": {
@@ -1735,6 +1784,13 @@
           "primaryKey": true,
           "notNull": true,
           "autoincrement": true
+        },
+        "operation_key": {
+          "name": "operation_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         },
         "name": {
           "name": "name",
@@ -1760,7 +1816,15 @@
           "default": "(cast(unixepoch('subsec') * 1000 as integer))"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "t_lots_operation_key_unique": {
+          "name": "t_lots_operation_key_unique",
+          "columns": [
+            "operation_key"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -1769,6 +1833,22 @@
     "t_stock_balances": {
       "name": "t_stock_balances",
       "columns": {
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "reserved_quantity": {
+          "name": "reserved_quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
         "id": {
           "name": "id",
           "type": "integer",
@@ -1910,11 +1990,41 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "t_stock_balances_quantity_check": {
+          "name": "t_stock_balances_quantity_check",
+          "value": "typeof(\"t_stock_balances\".\"quantity\") = 'integer' and \"t_stock_balances\".\"quantity\" >= 0 and \"t_stock_balances\".\"quantity\" <= 9007199254740991"
+        },
+        "t_stock_balances_reserved_check": {
+          "name": "t_stock_balances_reserved_check",
+          "value": "typeof(\"t_stock_balances\".\"reserved_quantity\") = 'integer' and \"t_stock_balances\".\"reserved_quantity\" >= 0 and \"t_stock_balances\".\"reserved_quantity\" <= \"t_stock_balances\".\"quantity\""
+        }
+      }
     },
     "t_stock_movement_details": {
       "name": "t_stock_movement_details",
       "columns": {
+        "movement_id": {
+          "name": "movement_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "stock_balance_id": {
+          "name": "stock_balance_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity_delta": {
+          "name": "quantity_delta",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
         "id": {
           "name": "id",
           "type": "integer",
@@ -1939,14 +2049,169 @@
           "default": "(cast(unixepoch('subsec') * 1000 as integer))"
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "t_stock_movement_details_movement_idx": {
+          "name": "t_stock_movement_details_movement_idx",
+          "columns": [
+            "movement_id"
+          ],
+          "isUnique": false
+        },
+        "t_stock_movement_details_balance_idx": {
+          "name": "t_stock_movement_details_balance_idx",
+          "columns": [
+            "stock_balance_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "t_stock_movement_details_movement_id_t_stock_movements_id_fk": {
+          "name": "t_stock_movement_details_movement_id_t_stock_movements_id_fk",
+          "tableFrom": "t_stock_movement_details",
+          "tableTo": "t_stock_movements",
+          "columnsFrom": [
+            "movement_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_stock_movement_details_stock_balance_id_t_stock_balances_id_fk": {
+          "name": "t_stock_movement_details_stock_balance_id_t_stock_balances_id_fk",
+          "tableFrom": "t_stock_movement_details",
+          "tableTo": "t_stock_balances",
+          "columnsFrom": [
+            "stock_balance_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "t_stock_movement_details_quantity_check": {
+          "name": "t_stock_movement_details_quantity_check",
+          "value": "typeof(\"t_stock_movement_details\".\"quantity_delta\") = 'integer' and \"t_stock_movement_details\".\"quantity_delta\" <> 0 and \"t_stock_movement_details\".\"quantity_delta\" between -9007199254740991 and 9007199254740991"
+        }
+      }
     },
     "t_stock_movements": {
       "name": "t_stock_movements",
+      "columns": {
+        "work_result_id": {
+          "name": "work_result_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "inventory_count_id": {
+          "name": "inventory_count_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "operation_key": {
+          "name": "operation_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_stock_movements_work_result_unique": {
+          "name": "t_stock_movements_work_result_unique",
+          "columns": [
+            "work_result_id"
+          ],
+          "isUnique": true
+        },
+        "t_stock_movements_inventory_count_unique": {
+          "name": "t_stock_movements_inventory_count_unique",
+          "columns": [
+            "inventory_count_id"
+          ],
+          "isUnique": true
+        },
+        "t_stock_movements_operation_key_unique": {
+          "name": "t_stock_movements_operation_key_unique",
+          "columns": [
+            "operation_key"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "t_stock_movements_work_result_id_t_work_results_id_fk": {
+          "name": "t_stock_movements_work_result_id_t_work_results_id_fk",
+          "tableFrom": "t_stock_movements",
+          "tableTo": "t_work_results",
+          "columnsFrom": [
+            "work_result_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_stock_movements_inventory_count_id_t_inventory_counts_id_fk": {
+          "name": "t_stock_movements_inventory_count_id_t_inventory_counts_id_fk",
+          "tableFrom": "t_stock_movements",
+          "tableTo": "t_inventory_counts",
+          "columnsFrom": [
+            "inventory_count_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_stock_movements_source_check": {
+          "name": "t_stock_movements_source_check",
+          "value": "\"t_stock_movements\".\"work_result_id\" is null or \"t_stock_movements\".\"inventory_count_id\" is null"
+        }
+      }
+    },
+    "t_stock_reservation_details": {
+      "name": "t_stock_reservation_details",
       "columns": {
         "id": {
           "name": "id",
@@ -1955,6 +2220,28 @@
           "notNull": true,
           "autoincrement": true
         },
+        "reservation_id": {
+          "name": "reservation_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "stock_balance_id": {
+          "name": "stock_balance_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -1972,11 +2259,196 @@
           "default": "(cast(unixepoch('subsec') * 1000 as integer))"
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "t_stock_reservation_details_balance_unique": {
+          "name": "t_stock_reservation_details_balance_unique",
+          "columns": [
+            "reservation_id",
+            "stock_balance_id"
+          ],
+          "isUnique": true
+        },
+        "t_stock_reservation_details_balance_idx": {
+          "name": "t_stock_reservation_details_balance_idx",
+          "columns": [
+            "stock_balance_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "t_stock_reservation_details_reservation_id_t_stock_reservations_id_fk": {
+          "name": "t_stock_reservation_details_reservation_id_t_stock_reservations_id_fk",
+          "tableFrom": "t_stock_reservation_details",
+          "tableTo": "t_stock_reservations",
+          "columnsFrom": [
+            "reservation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_stock_reservation_details_stock_balance_id_t_stock_balances_id_fk": {
+          "name": "t_stock_reservation_details_stock_balance_id_t_stock_balances_id_fk",
+          "tableFrom": "t_stock_reservation_details",
+          "tableTo": "t_stock_balances",
+          "columnsFrom": [
+            "stock_balance_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "t_stock_reservation_details_quantity_check": {
+          "name": "t_stock_reservation_details_quantity_check",
+          "value": "typeof(\"t_stock_reservation_details\".\"quantity\") = 'integer' and \"t_stock_reservation_details\".\"quantity\" >= 0 and \"t_stock_reservation_details\".\"quantity\" <= 9007199254740991"
+        }
+      }
+    },
+    "t_stock_reservations": {
+      "name": "t_stock_reservations",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "voucher_detail_id": {
+          "name": "voucher_detail_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "stock_balance_id": {
+          "name": "stock_balance_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "consumed_quantity": {
+          "name": "consumed_quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "released": {
+          "name": "released",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_stock_reservations_voucher_detail_idx": {
+          "name": "t_stock_reservations_voucher_detail_idx",
+          "columns": [
+            "voucher_detail_id"
+          ],
+          "isUnique": false
+        },
+        "t_stock_reservations_balance_idx": {
+          "name": "t_stock_reservations_balance_idx",
+          "columns": [
+            "stock_balance_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "t_stock_reservations_voucher_detail_id_t_voucher_details_id_fk": {
+          "name": "t_stock_reservations_voucher_detail_id_t_voucher_details_id_fk",
+          "tableFrom": "t_stock_reservations",
+          "tableTo": "t_voucher_details",
+          "columnsFrom": [
+            "voucher_detail_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_stock_reservations_stock_balance_id_t_stock_balances_id_fk": {
+          "name": "t_stock_reservations_stock_balance_id_t_stock_balances_id_fk",
+          "tableFrom": "t_stock_reservations",
+          "tableTo": "t_stock_balances",
+          "columnsFrom": [
+            "stock_balance_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_stock_reservations_quantity_check": {
+          "name": "t_stock_reservations_quantity_check",
+          "value": "typeof(\"t_stock_reservations\".\"quantity\") = 'integer' and \"t_stock_reservations\".\"quantity\" > 0 and \"t_stock_reservations\".\"quantity\" <= 9007199254740991"
+        },
+        "t_stock_reservations_consumed_check": {
+          "name": "t_stock_reservations_consumed_check",
+          "value": "typeof(\"t_stock_reservations\".\"consumed_quantity\") = 'integer' and \"t_stock_reservations\".\"consumed_quantity\" >= 0 and \"t_stock_reservations\".\"consumed_quantity\" <= \"t_stock_reservations\".\"quantity\""
+        },
+        "t_stock_reservations_released_check": {
+          "name": "t_stock_reservations_released_check",
+          "value": "\"t_stock_reservations\".\"released\" in (0, 1)"
+        },
+        "t_stock_reservations_version_check": {
+          "name": "t_stock_reservations_version_check",
+          "value": "typeof(\"t_stock_reservations\".\"version\") = 'integer' and \"t_stock_reservations\".\"version\" >= 1 and \"t_stock_reservations\".\"version\" <= 9007199254740991"
+        }
+      }
     },
     "t_transactions": {
       "name": "t_transactions",
@@ -1993,6 +2465,20 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "import_job_id": {
+          "name": "import_job_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "import_key": {
+          "name": "import_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "created_at": {
@@ -2012,8 +2498,31 @@
           "default": "(cast(unixepoch('subsec') * 1000 as integer))"
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "t_transactions_import_unique": {
+          "name": "t_transactions_import_unique",
+          "columns": [
+            "import_job_id",
+            "import_key"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "t_transactions_import_job_id_t_voucher_import_jobs_id_fk": {
+          "name": "t_transactions_import_job_id_t_voucher_import_jobs_id_fk",
+          "tableFrom": "t_transactions",
+          "tableTo": "t_voucher_import_jobs",
+          "columnsFrom": [
+            "import_job_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
@@ -2084,6 +2593,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "import_key": {
+          "name": "import_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -2101,7 +2617,16 @@
           "default": "(cast(unixepoch('subsec') * 1000 as integer))"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "t_voucher_details_import_unique": {
+          "name": "t_voucher_details_import_unique",
+          "columns": [
+            "voucher_id",
+            "import_key"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {
         "t_voucher_details_voucher_id_t_vouchers_id_fk": {
           "name": "t_voucher_details_voucher_id_t_vouchers_id_fk",
@@ -2229,6 +2754,50 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "owner_token": {
+          "name": "owner_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "lease_expires_at": {
+          "name": "lease_expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "content_sha256": {
+          "name": "content_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "encoding": {
+          "name": "encoding",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'utf-8'"
+        },
+        "error_code": {
+          "name": "error_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "processed_record_count": {
+          "name": "processed_record_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         },
         "created_at": {
           "name": "created_at",
@@ -2360,6 +2929,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "import_key": {
+          "name": "import_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -2377,7 +2953,16 @@
           "default": "(cast(unixepoch('subsec') * 1000 as integer))"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "t_vouchers_import_unique": {
+          "name": "t_vouchers_import_unique",
+          "columns": [
+            "transaction_id",
+            "import_key"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {
         "t_vouchers_transaction_id_t_transactions_id_fk": {
           "name": "t_vouchers_transaction_id_t_transactions_id_fk",
@@ -2435,6 +3020,493 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
+    },
+    "t_work_order_steps": {
+      "name": "t_work_order_steps",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "work_order_id": {
+          "name": "work_order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sequence": {
+          "name": "sequence",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_work_order_steps_sequence_unique": {
+          "name": "t_work_order_steps_sequence_unique",
+          "columns": [
+            "work_order_id",
+            "sequence"
+          ],
+          "isUnique": true
+        },
+        "t_work_order_steps_kind_unique": {
+          "name": "t_work_order_steps_kind_unique",
+          "columns": [
+            "work_order_id",
+            "kind"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "t_work_order_steps_work_order_id_t_work_orders_id_fk": {
+          "name": "t_work_order_steps_work_order_id_t_work_orders_id_fk",
+          "tableFrom": "t_work_order_steps",
+          "tableTo": "t_work_orders",
+          "columnsFrom": [
+            "work_order_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_work_order_steps_kind_check": {
+          "name": "t_work_order_steps_kind_check",
+          "value": "\"t_work_order_steps\".\"kind\" in ('receiving', 'putaway', 'picking', 'labeling', 'sorting', 'container_sorting', 'shipping')"
+        },
+        "t_work_order_steps_sequence_check": {
+          "name": "t_work_order_steps_sequence_check",
+          "value": "typeof(\"t_work_order_steps\".\"sequence\") = 'integer' and \"t_work_order_steps\".\"sequence\" > 0 and \"t_work_order_steps\".\"sequence\" <= 9007199254740991"
+        }
+      }
+    },
+    "t_work_orders": {
+      "name": "t_work_orders",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "voucher_detail_id": {
+          "name": "voucher_detail_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "upstream_work_order_id": {
+          "name": "upstream_work_order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sorting_method": {
+          "name": "sorting_method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "planned_quantity": {
+          "name": "planned_quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_work_orders_upstream_idx": {
+          "name": "t_work_orders_upstream_idx",
+          "columns": [
+            "upstream_work_order_id"
+          ],
+          "isUnique": false
+        },
+        "t_work_orders_voucher_detail_unique": {
+          "name": "t_work_orders_voucher_detail_unique",
+          "columns": [
+            "voucher_detail_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "t_work_orders_voucher_detail_id_t_voucher_details_id_fk": {
+          "name": "t_work_orders_voucher_detail_id_t_voucher_details_id_fk",
+          "tableFrom": "t_work_orders",
+          "tableTo": "t_voucher_details",
+          "columnsFrom": [
+            "voucher_detail_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_orders_upstream_work_order_id_t_work_orders_id_fk": {
+          "name": "t_work_orders_upstream_work_order_id_t_work_orders_id_fk",
+          "tableFrom": "t_work_orders",
+          "tableTo": "t_work_orders",
+          "columnsFrom": [
+            "upstream_work_order_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_work_orders_not_self_upstream_check": {
+          "name": "t_work_orders_not_self_upstream_check",
+          "value": "\"t_work_orders\".\"upstream_work_order_id\" is null or \"t_work_orders\".\"upstream_work_order_id\" <> \"t_work_orders\".\"id\""
+        },
+        "t_work_orders_sorting_method_check": {
+          "name": "t_work_orders_sorting_method_check",
+          "value": "\"t_work_orders\".\"sorting_method\" is null or \"t_work_orders\".\"sorting_method\" in ('labeling_and_sorting', 'container_sorting')"
+        },
+        "t_work_orders_quantity_check": {
+          "name": "t_work_orders_quantity_check",
+          "value": "typeof(\"t_work_orders\".\"planned_quantity\") = 'integer' and \"t_work_orders\".\"planned_quantity\" > 0 and \"t_work_orders\".\"planned_quantity\" <= 9007199254740991"
+        },
+        "t_work_orders_version_check": {
+          "name": "t_work_orders_version_check",
+          "value": "typeof(\"t_work_orders\".\"version\") = 'integer' and \"t_work_orders\".\"version\" >= 1 and \"t_work_orders\".\"version\" <= 9007199254740991"
+        }
+      }
+    },
+    "t_work_results": {
+      "name": "t_work_results",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "work_order_id": {
+          "name": "work_order_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reservation_id": {
+          "name": "reservation_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "work_kind": {
+          "name": "work_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source_location_id": {
+          "name": "source_location_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "destination_location_id": {
+          "name": "destination_location_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "owner_org_id": {
+          "name": "owner_org_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lot_id": {
+          "name": "lot_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "stock_status_id": {
+          "name": "stock_status_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "delivery_to_office_id": {
+          "name": "delivery_to_office_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "container_code": {
+          "name": "container_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "operation_key": {
+          "name": "operation_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_work_results_reservation_idx": {
+          "name": "t_work_results_reservation_idx",
+          "columns": [
+            "reservation_id"
+          ],
+          "isUnique": false
+        },
+        "t_work_results_operation_key_unique": {
+          "name": "t_work_results_operation_key_unique",
+          "columns": [
+            "operation_key"
+          ],
+          "isUnique": true
+        },
+        "t_work_results_order_kind_idx": {
+          "name": "t_work_results_order_kind_idx",
+          "columns": [
+            "work_order_id",
+            "work_kind"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "t_work_results_work_order_id_t_work_orders_id_fk": {
+          "name": "t_work_results_work_order_id_t_work_orders_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "t_work_orders",
+          "columnsFrom": [
+            "work_order_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_source_location_id_m_locations_id_fk": {
+          "name": "t_work_results_source_location_id_m_locations_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "m_locations",
+          "columnsFrom": [
+            "source_location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_destination_location_id_m_locations_id_fk": {
+          "name": "t_work_results_destination_location_id_m_locations_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "m_locations",
+          "columnsFrom": [
+            "destination_location_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_owner_org_id_m_orgs_id_fk": {
+          "name": "t_work_results_owner_org_id_m_orgs_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "m_orgs",
+          "columnsFrom": [
+            "owner_org_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_lot_id_t_lots_id_fk": {
+          "name": "t_work_results_lot_id_t_lots_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "t_lots",
+          "columnsFrom": [
+            "lot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_stock_status_id_m_stock_statuses_id_fk": {
+          "name": "t_work_results_stock_status_id_m_stock_statuses_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "m_stock_statuses",
+          "columnsFrom": [
+            "stock_status_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_delivery_to_office_id_m_org_offices_id_fk": {
+          "name": "t_work_results_delivery_to_office_id_m_org_offices_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "m_org_offices",
+          "columnsFrom": [
+            "delivery_to_office_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_reservation_id_t_stock_reservations_id_fk": {
+          "name": "t_work_results_reservation_id_t_stock_reservations_id_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "t_stock_reservations",
+          "columnsFrom": [
+            "reservation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "t_work_results_work_order_id_work_kind_t_work_order_steps_work_order_id_kind_fk": {
+          "name": "t_work_results_work_order_id_work_kind_t_work_order_steps_work_order_id_kind_fk",
+          "tableFrom": "t_work_results",
+          "tableTo": "t_work_order_steps",
+          "columnsFrom": [
+            "work_order_id",
+            "work_kind"
+          ],
+          "columnsTo": [
+            "work_order_id",
+            "kind"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_work_results_quantity_check": {
+          "name": "t_work_results_quantity_check",
+          "value": "typeof(\"t_work_results\".\"quantity\") = 'integer' and \"t_work_results\".\"quantity\" > 0 and \"t_work_results\".\"quantity\" <= 9007199254740991"
+        }
+      }
     }
   },
   "views": {},

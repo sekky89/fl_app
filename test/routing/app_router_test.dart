@@ -1,21 +1,22 @@
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../support/fixture_session_repository.dart';
+
 void main() {
   test('business screen registry is the complete supported screen source', () {
-    expect(businessScreenRegistry.keys.toSet(), WorkflowScreen.values.map((screen) => screen.screenId).toSet());
+    expect(businessScreenRegistry.keys.toSet(), {BusinessScreenIds.logisticsHub, BusinessScreenIds.logisticsWork});
   });
 
   test('resolves a validated route definition instead of a hard-coded path', () {
     final routes = [
       const RouteDefinition(
-        routeId: 'inventory-step1',
-        screenId: 'workflow_step1',
+        routeId: 'fixture-root',
+        screenId: 'logistics_hub',
         path: '/custom/:workflowId/start',
         presentation: RoutePresentation.page,
         scope: RouteScope.businessFlow,
@@ -33,8 +34,8 @@ void main() {
     addTearDown(router.dispose);
 
     expect(
-      resolveRouteLocation(router, configuration, 'inventory-step1', {'workflowId': 'inventory'}),
-      '/custom/inventory/start',
+      resolveRouteLocation(router, configuration, 'fixture-root', {'workflowId': 'receiving'}),
+      '/custom/receiving/start',
     );
   });
 
@@ -42,11 +43,11 @@ void main() {
     final router = _routerFor(fixtureSessionConfiguration);
     addTearDown(router.dispose);
     expect(
-      resolveRouteLocation(router, fixtureSessionConfiguration, 'inventory-step1', {'workflowId': 'inventory count'}),
-      '/workflows/inventory%20count/step-1',
+      resolveRouteLocation(router, fixtureSessionConfiguration, 'fixture-root', {'workflowId': 'receiving flow'}),
+      '/workflows/receiving%20flow/step-1',
     );
     expect(
-      () => resolveRouteLocation(router, fixtureSessionConfiguration, 'inventory-step1', const {}),
+      () => resolveRouteLocation(router, fixtureSessionConfiguration, 'fixture-root', const {}),
       throwsA(anyOf(isA<GoException>(), isA<AssertionError>())),
     );
   });
@@ -58,11 +59,11 @@ void main() {
       resolveRouteLocation(
         router,
         fixtureSessionConfiguration,
-        'inventory-step1',
-        {'workflowId': 'inventory'},
+        'fixture-root',
+        {'workflowId': 'receiving'},
         queryParameters: {'filter': 'open items', 'cursor': 'a/b'},
       ),
-      '/workflows/inventory/step-1?filter=open+items&cursor=a%2Fb',
+      '/workflows/receiving/step-1?filter=open+items&cursor=a%2Fb',
     );
   });
 
@@ -70,7 +71,7 @@ void main() {
     final configuration = _configurationWithRoute(
       const RouteDefinition(
         routeId: 'prefix-route',
-        screenId: 'workflow_step1',
+        screenId: 'logistics_hub',
         path: '/prefix/:id/:idLong',
         presentation: RoutePresentation.page,
         scope: RouteScope.page,

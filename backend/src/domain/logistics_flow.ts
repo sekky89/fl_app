@@ -13,9 +13,9 @@ export interface LogisticsFlowPlan {
 }
 
 interface DetailLogisticsInput {
-  readonly detail: VoucherDetail;
+  readonly detail: Pick<VoucherDetail, "id" | "logisticsStockTypeId">;
   /** Authoritative master resolved by the caller, rather than a numeric code ID. */
-  readonly logisticsStockType: LogisticsStockType;
+  readonly logisticsStockType: Pick<LogisticsStockType, "id" | "code">;
 }
 
 export interface DcReceiptFlowInput extends DetailLogisticsInput {}

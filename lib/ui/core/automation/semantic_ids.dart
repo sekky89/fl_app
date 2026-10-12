@@ -10,24 +10,6 @@ abstract final class ScreenSemanticIds {
 
   /// Workflow menu screen root.
   static const menu = ds.SemanticId('screen.menu');
-
-  /// Shelf-selection screen root.
-  static const inventoryList = ds.SemanticId('screen.inventory.list');
-
-  /// Recognition screen root.
-  static const inventoryScan = ds.SemanticId('screen.inventory.scan');
-
-  /// Quantity-editing screen root.
-  static const inventoryEdit = ds.SemanticId('screen.inventory.edit');
-
-  /// Count review screen root.
-  static const inventoryReview = ds.SemanticId('screen.inventory.review');
-
-  /// Submission feedback screen root.
-  static const inventorySubmit = ds.SemanticId('screen.inventory.submit');
-
-  /// Tabbed search screen root.
-  static const tabbedListSearch = ds.SemanticId('screen.tabbed-list-search');
 }
 
 /// Stable controls and observable states for authentication and session loading.
@@ -81,105 +63,6 @@ abstract final class MenuSemanticIds {
   static const logout = ds.SemanticId('menu.logout');
 }
 
-/// Stable search controls and indexed list progress markers.
-abstract final class TabbedListSearchSemanticIds {
-  /// Search screen back action.
-  static const back = ds.SemanticId('tabbed-list-search.back');
-
-  /// Search text input.
-  static const search = ds.SemanticId('tabbed-list-search.search');
-
-  /// Additional filter control.
-  static const moreFilters = ds.SemanticId('tabbed-list-search.more-filters');
-
-  /// Draft and applied filter reset action.
-  static const reset = ds.SemanticId('tabbed-list-search.reset');
-
-  /// Explicit filter application action.
-  static const apply = ds.SemanticId('tabbed-list-search.apply');
-
-  /// Row progress identity scoped by its current list index.
-  static ds.SemanticId progress(int index) => ds.SemanticId('tabbed-list-search.progress.$index');
-}
-
-/// Stable counting, recognition, review, and submission controls.
-abstract final class InventorySemanticIds {
-  /// Shelf-choice list.
-  static const list = ds.SemanticId('inventory.list');
-
-  /// Individual shelf-choice row.
-  static const listItem = ds.SemanticId('inventory.list.item');
-
-  /// Inventory flow back action.
-  static const flowBack = ds.SemanticId('inventory.flow.back');
-
-  /// Open recognition surface action.
-  static const scanOpen = ds.SemanticId('inventory.scan.open');
-
-  /// Recognition bottom-sheet root.
-  static const scanSheet = ds.SemanticId('inventory.scan.sheet');
-
-  /// Camera or fixture recognition viewport.
-  static const scanViewport = ds.SemanticId('inventory.scan.viewport');
-
-  /// Observable recognition result.
-  static const scanResult = ds.SemanticId('inventory.scan.result');
-
-  /// Accepted-scan confirmation action.
-  static const scanConfirm = ds.SemanticId('inventory.scan.confirm');
-
-  /// Scan cancellation action.
-  static const scanCancel = ds.SemanticId('inventory.scan.cancel');
-
-  /// Recognition sheet dismissal action.
-  static const scanDismiss = ds.SemanticId('inventory.scan.dismiss');
-
-  /// Recognition permission or startup progress.
-  static const scanLoading = ds.SemanticId('inventory.scan.loading');
-
-  /// Recognition failure feedback.
-  static const scanError = ds.SemanticId('inventory.scan.error');
-
-  /// Quantity input form container.
-  static const editForm = ds.SemanticId('inventory.edit.form');
-
-  /// Individual quantity text input.
-  static const editValue = ds.SemanticId('inventory.edit.value');
-
-  /// Quantity confirmation action.
-  static const editConfirm = ds.SemanticId('inventory.edit.confirm');
-
-  /// Quantity cancellation action.
-  static const editCancel = ds.SemanticId('inventory.edit.cancel');
-
-  /// Quantity validation feedback.
-  static const editError = ds.SemanticId('inventory.edit.error');
-
-  /// Reviewed count content.
-  static const reviewContent = ds.SemanticId('inventory.review.content');
-
-  /// Return-to-counting action.
-  static const reviewBack = ds.SemanticId('inventory.review.back');
-
-  /// Count submission action.
-  static const reviewSubmit = ds.SemanticId('inventory.review.submit');
-
-  /// Submission progress feedback.
-  static const submitLoading = ds.SemanticId('inventory.submit.loading');
-
-  /// Confirmed submission feedback.
-  static const submitSuccess = ds.SemanticId('inventory.submit.success');
-
-  /// Submission failure feedback.
-  static const submitError = ds.SemanticId('inventory.submit.error');
-
-  /// Expired operation exit action.
-  static const submitExpiredExit = ds.SemanticId('inventory.submit.expired.exit');
-
-  /// Completed-flow exit action.
-  static const submitFinish = ds.SemanticId('inventory.submit.finish');
-}
-
 /// Stable identifiers for shared loading, errors, and confirmation dialogs.
 abstract final class FeedbackSemanticIds {
   /// Shared loading feedback.
@@ -202,18 +85,164 @@ abstract final class FeedbackSemanticIds {
 }
 
 /// Inventory of fixed application identifiers used to detect collisions.
+
+/// Stable logistics controls and observable operation states.
+abstract final class LogisticsSemanticIds {
+  /// Logistics approve count observable control.
+  static const approveCount = ds.SemanticId('logistics.approve_count');
+
+  /// Logistics change reservation observable control.
+  static const changeReservation = ds.SemanticId('logistics.change_reservation');
+
+  /// Logistics confirm work observable control.
+  static const confirmWork = ds.SemanticId('logistics.confirm_work');
+
+  /// Logistics container observable control.
+  static const container = ds.SemanticId('logistics.container');
+
+  /// Logistics count quantity observable control.
+  static const countQuantity = ds.SemanticId('logistics.count_quantity');
+
+  /// Logistics create lot observable control.
+  static const createLot = ds.SemanticId('logistics.create_lot');
+
+  /// Logistics csv code observable control.
+  static const csvCode = ds.SemanticId('logistics.csv_code');
+
+  /// Logistics csv content observable control.
+  static const csvContent = ds.SemanticId('logistics.csv_content');
+
+  /// Logistics csv file name observable control.
+  static const csvFileName = ds.SemanticId('logistics.csv_file_name');
+
+  /// Logistics csv mapping observable control.
+  static const csvMapping = ds.SemanticId('logistics.csv_mapping');
+
+  /// Logistics csv name observable control.
+  static const csvName = ds.SemanticId('logistics.csv_name');
+
+  /// Logistics delivery observable control.
+  static const delivery = ds.SemanticId('logistics.delivery');
+
+  /// Logistics destination observable control.
+  static const destination = ds.SemanticId('logistics.destination');
+
+  /// Logistics destination location observable control.
+  static const destinationLocation = ds.SemanticId('logistics.destination_location');
+
+  /// Logistics import csv observable control.
+  static const importCsv = ds.SemanticId('logistics.import_csv');
+
+  /// Logistics item search observable control.
+  static const itemSearch = ds.SemanticId('logistics.item_search');
+
+  /// Logistics load csv settings observable control.
+  static const loadCsvSettings = ds.SemanticId('logistics.load_csv_settings');
+
+  /// Logistics load items observable control.
+  static const loadItems = ds.SemanticId('logistics.load_items');
+
+  /// Logistics lot observable control.
+  static const lot = ds.SemanticId('logistics.lot');
+
+  /// Logistics office observable control.
+  static const office = ds.SemanticId('logistics.office');
+
+  /// Logistics owner observable control.
+  static const owner = ds.SemanticId('logistics.owner');
+
+  /// Logistics partner observable control.
+  static const partner = ds.SemanticId('logistics.partner');
+
+  /// Logistics prepare work observable control.
+  static const prepareWork = ds.SemanticId('logistics.prepare_work');
+
+  /// Logistics print copies observable control.
+  static const printCopies = ds.SemanticId('logistics.print_copies');
+
+  /// Logistics print label observable control.
+  static const printLabel = ds.SemanticId('logistics.print_label');
+
+  /// Logistics record count observable control.
+  static const recordCount = ds.SemanticId('logistics.record_count');
+
+  /// Logistics refresh import observable control.
+  static const refreshImport = ds.SemanticId('logistics.refresh_import');
+
+  /// Logistics refresh stock observable control.
+  static const refreshStock = ds.SemanticId('logistics.refresh_stock');
+
+  /// Logistics reservation quantity observable control.
+  static const reservationQuantity = ds.SemanticId('logistics.reservation_quantity');
+
+  /// Logistics reservation targets observable control.
+  static const reservationTargets = ds.SemanticId('logistics.reservation_targets');
+
+  /// Logistics reserve stock observable control.
+  static const reserveStock = ds.SemanticId('logistics.reserve_stock');
+
+  /// Logistics save csv setting observable control.
+  static const saveCsvSetting = ds.SemanticId('logistics.save_csv_setting');
+
+  /// Logistics select csv file observable control.
+  static const selectCsvFile = ds.SemanticId('logistics.select_csv_file');
+
+  /// Logistics skip records observable control.
+  static const skipRecords = ds.SemanticId('logistics.skip_records');
+
+  /// Logistics source location observable control.
+  static const sourceLocation = ds.SemanticId('logistics.source_location');
+
+  /// Logistics start count observable control.
+  static const startCount = ds.SemanticId('logistics.start_count');
+
+  /// Logistics stock owner observable control.
+  static const stockOwner = ds.SemanticId('logistics.stock_owner');
+
+  /// Logistics stock quantity observable control.
+  static const stockQuantity = ds.SemanticId('logistics.stock_quantity');
+
+  /// Logistics stock status observable control.
+  static const stockStatus = ds.SemanticId('logistics.stock_status');
+
+  /// Logistics voucher type observable control.
+  static const voucherType = ds.SemanticId('logistics.voucher_type');
+
+  /// Logistics work quantity observable control.
+  static const workQuantity = ds.SemanticId('logistics.work_quantity');
+
+  /// Logistics screen observable control.
+  static const screen = ds.SemanticId('logistics.screen');
+
+  /// Logistics error observable control.
+  static const error = ds.SemanticId('logistics.error');
+
+  /// Logistics success observable control.
+  static const success = ds.SemanticId('logistics.success');
+
+  /// Logistics candidate observable control.
+  static const candidate = ds.SemanticId('logistics.candidate');
+
+  /// Logistics stock observable control.
+  static const stock = ds.SemanticId('logistics.stock');
+
+  /// Stable row identity without embedding quantity, labels or personal data.
+  static ds.SemanticId stockRow(int stockBalanceId) {
+    assert(stockBalanceId > 0, 'Stock row identity must be positive');
+    return ds.SemanticId('logistics.stock.row.$stockBalanceId');
+  }
+
+  /// Logistics importStatus observable control.
+  static const importStatus = ds.SemanticId('logistics.importStatus');
+}
+
+/// Catalog of application automation identifiers.
 abstract final class SemanticIds {
   /// All fixed identifiers; dynamically indexed identifiers are supplied separately.
   static const all = <ds.SemanticId>[
     ScreenSemanticIds.startupFailure,
     ScreenSemanticIds.login,
     ScreenSemanticIds.menu,
-    ScreenSemanticIds.inventoryList,
-    ScreenSemanticIds.inventoryScan,
-    ScreenSemanticIds.inventoryEdit,
-    ScreenSemanticIds.inventoryReview,
-    ScreenSemanticIds.inventorySubmit,
-    ScreenSemanticIds.tabbedListSearch,
     LoginSemanticIds.form,
     LoginSemanticIds.submit,
     LoginSemanticIds.loading,
@@ -228,41 +257,58 @@ abstract final class SemanticIds {
     MenuSemanticIds.loading,
     MenuSemanticIds.error,
     MenuSemanticIds.logout,
-    TabbedListSearchSemanticIds.back,
-    TabbedListSearchSemanticIds.search,
-    TabbedListSearchSemanticIds.moreFilters,
-    TabbedListSearchSemanticIds.reset,
-    TabbedListSearchSemanticIds.apply,
-    InventorySemanticIds.list,
-    InventorySemanticIds.listItem,
-    InventorySemanticIds.flowBack,
-    InventorySemanticIds.scanOpen,
-    InventorySemanticIds.scanSheet,
-    InventorySemanticIds.scanViewport,
-    InventorySemanticIds.scanResult,
-    InventorySemanticIds.scanConfirm,
-    InventorySemanticIds.scanCancel,
-    InventorySemanticIds.scanDismiss,
-    InventorySemanticIds.scanLoading,
-    InventorySemanticIds.scanError,
-    InventorySemanticIds.editForm,
-    InventorySemanticIds.editValue,
-    InventorySemanticIds.editConfirm,
-    InventorySemanticIds.editCancel,
-    InventorySemanticIds.editError,
-    InventorySemanticIds.reviewContent,
-    InventorySemanticIds.reviewBack,
-    InventorySemanticIds.reviewSubmit,
-    InventorySemanticIds.submitLoading,
-    InventorySemanticIds.submitSuccess,
-    InventorySemanticIds.submitError,
-    InventorySemanticIds.submitExpiredExit,
-    InventorySemanticIds.submitFinish,
     FeedbackSemanticIds.loading,
     FeedbackSemanticIds.error,
     FeedbackSemanticIds.errorRetry,
     FeedbackSemanticIds.dialog,
     FeedbackSemanticIds.dialogConfirm,
     FeedbackSemanticIds.dialogCancel,
+    LogisticsSemanticIds.approveCount,
+    LogisticsSemanticIds.changeReservation,
+    LogisticsSemanticIds.confirmWork,
+    LogisticsSemanticIds.container,
+    LogisticsSemanticIds.countQuantity,
+    LogisticsSemanticIds.createLot,
+    LogisticsSemanticIds.csvCode,
+    LogisticsSemanticIds.csvContent,
+    LogisticsSemanticIds.csvFileName,
+    LogisticsSemanticIds.csvMapping,
+    LogisticsSemanticIds.csvName,
+    LogisticsSemanticIds.delivery,
+    LogisticsSemanticIds.destination,
+    LogisticsSemanticIds.destinationLocation,
+    LogisticsSemanticIds.importCsv,
+    LogisticsSemanticIds.itemSearch,
+    LogisticsSemanticIds.loadCsvSettings,
+    LogisticsSemanticIds.loadItems,
+    LogisticsSemanticIds.lot,
+    LogisticsSemanticIds.office,
+    LogisticsSemanticIds.owner,
+    LogisticsSemanticIds.partner,
+    LogisticsSemanticIds.prepareWork,
+    LogisticsSemanticIds.printCopies,
+    LogisticsSemanticIds.printLabel,
+    LogisticsSemanticIds.recordCount,
+    LogisticsSemanticIds.refreshImport,
+    LogisticsSemanticIds.refreshStock,
+    LogisticsSemanticIds.reservationQuantity,
+    LogisticsSemanticIds.reservationTargets,
+    LogisticsSemanticIds.reserveStock,
+    LogisticsSemanticIds.saveCsvSetting,
+    LogisticsSemanticIds.selectCsvFile,
+    LogisticsSemanticIds.skipRecords,
+    LogisticsSemanticIds.sourceLocation,
+    LogisticsSemanticIds.startCount,
+    LogisticsSemanticIds.stockOwner,
+    LogisticsSemanticIds.stockQuantity,
+    LogisticsSemanticIds.stockStatus,
+    LogisticsSemanticIds.voucherType,
+    LogisticsSemanticIds.workQuantity,
+    LogisticsSemanticIds.screen,
+    LogisticsSemanticIds.error,
+    LogisticsSemanticIds.success,
+    LogisticsSemanticIds.candidate,
+    LogisticsSemanticIds.stock,
+    LogisticsSemanticIds.importStatus,
   ];
 }

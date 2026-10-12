@@ -18,14 +18,3 @@ export function idempotencyKeyError(key: string | null, now = Date.now()): strin
   if (issuedAt <= now - IDEMPOTENCY_WINDOW_MS) return "request.expired_idempotency_key";
   return null;
 }
-
-export function expiredOperation(key: string, createdAt: number, now = Date.now()): boolean {
-  const issuedAt = issuedAtFromKey(key);
-  return (issuedAt ?? createdAt) <= now - IDEMPOTENCY_WINDOW_MS;
-}
-
-// All valid UUIDv7 keys issued at or before this millisecond sort <= this key.
-export function expiredKeyUpperBound(now = Date.now()): string {
-  const time = (now - IDEMPOTENCY_WINDOW_MS).toString(16).padStart(12, "0");
-  return `${time.slice(0, 8)}-${time.slice(8)}-7fff-bfff-ffffffffffff`;
-}

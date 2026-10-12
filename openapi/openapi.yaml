@@ -3,16 +3,11 @@ info:
   title: Camel API
   version: 0.2.0
   description: |
-    Tenant-scoped session and operation infrastructure API.
-    Business API replacements are pending; initial business models are retained.
+    Tenant-scoped session configuration, logistics execution, inventory, and CSV import API.
+    The application validates an immutable menu and route snapshot before displaying Menu.
+    Workflow, screen, and route identifiers select code registered in the application;
+    executable code and arbitrary Widget definitions are never supplied by the server.
 
-    The application loads up to eight workflow definitions during Session loading.
-    Every workflow starts with a Step 1 list. Selecting a Step 1 item opens a
-    Step 2 list where registered actions can be executed.
-
-    Workflow, screen, route, and action identifiers select code already registered
-    in the application. This contract never permits the server to send executable
-    code or arbitrary Widget definitions.
 servers:
   - url: https://api.dev.example.invalid
     description: Development placeholder
@@ -21,17 +16,807 @@ servers:
 security:
   - bearerAuth: []
 tags:
+  - name: Lots
+  - name: Logistics
   - name: Session
-  - name: Operations
+  - name: VoucherUploads
   - name: VoucherImports
+  - name: CsvImportSettings
 
 paths:
+  /v1/lots:
+    post:
+      tags: [Lots]
+      operationId: createLot
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateLotRequest' }
+      responses:
+        '201':
+          description: Lot created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LogisticsNamedReference' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/ExpiredIdempotencyKey'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/logistics/masters:
+    get:
+      tags:
+        - Logistics
+      operationId: getLogisticsMasters
+      parameters:
+        - &a2
+          $ref: "#/components/parameters/AcceptLanguage"
+        - &a3
+          $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogisticsMasters"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/logistics/candidates:
+    get:
+      tags:
+        - Logistics
+      operationId: listLogisticsCandidates
+      parameters:
+        - name: kind
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - receiving
+              - putaway
+              - picking
+              - labeling
+              - sorting
+              - container_sorting
+              - shipping
+        - name: partnerOrgId
+          in: query
+          required: false
+          schema: &a1
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 9007199254740991
+        - name: officeId
+          in: query
+          required: false
+          schema: *a1
+        - name: destinationOfficeId
+          in: query
+          required: false
+          schema: *a1
+        - name: afterId
+          in: query
+          required: false
+          schema: &a5
+            type: integer
+            minimum: 0
+            maximum: 9007199254740991
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - *a2
+        - *a3
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogisticsCandidatePage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/logistics/work-orders:
+    get:
+      tags:
+        - Logistics
+      operationId: listWorkOrders
+      parameters:
+        - name: itemVariantId
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 9007199254740991
+        - name: voucherType
+          in: query
+          schema:
+            type: string
+            enum:
+              - receipt
+              - shipment
+              - putaway
+              - picking
+        - name: afterId
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 9007199254740991
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - $ref: "#/components/parameters/AcceptLanguage"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: Paged records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogisticsWorkOrderPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+    post:
+      tags:
+        - Logistics
+      operationId: createWorkOrder
+      parameters:
+        - *a2
+        - *a3
+        - &a4
+          $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkOrderRequest"
+      responses:
+        "201":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogisticsWorkOrder"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/logistics/work-orders/{workOrderId}:
+    get:
+      tags:
+        - Logistics
+      operationId: getWorkOrder
+      parameters:
+        - name: workOrderId
+          in: path
+          required: true
+          schema: *a1
+        - *a2
+        - *a3
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogisticsWorkOrder"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/logistics/work-orders/{workOrderId}/results:
+    post:
+      tags:
+        - Logistics
+      operationId: recordWorkResult
+      parameters:
+        - name: workOrderId
+          in: path
+          required: true
+          schema: *a1
+        - *a2
+        - *a3
+        - *a4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecordWorkResultRequest"
+      responses:
+        "201":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogisticsWorkResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/stocks:
+    get:
+      tags:
+        - Logistics
+      operationId: listStockBalances
+      parameters:
+        - name: ownerOrgId
+          in: query
+          required: true
+          schema: *a1
+        - name: itemVariantId
+          in: query
+          required: false
+          schema: *a1
+        - name: locationId
+          in: query
+          required: false
+          schema: *a1
+        - name: afterId
+          in: query
+          required: false
+          schema: *a5
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - *a2
+        - *a3
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockBalancePage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/stock-reservations:
+    get:
+      tags:
+        - Logistics
+      operationId: listStockReservations
+      parameters:
+        - name: stockBalanceId
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 9007199254740991
+        - name: afterId
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 9007199254740991
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - $ref: "#/components/parameters/AcceptLanguage"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: Paged records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockReservationPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+    post:
+      tags:
+        - Logistics
+      operationId: createStockReservation
+      parameters:
+        - *a2
+        - *a3
+        - *a4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStockReservationRequest"
+      responses:
+        "201":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockReservation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/stock-reservations/{reservationId}:
+    put:
+      tags:
+        - Logistics
+      operationId: updateStockReservation
+      parameters:
+        - name: reservationId
+          in: path
+          required: true
+          schema: *a1
+        - *a2
+        - *a3
+        - *a4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStockReservationRequest"
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockReservation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+    delete:
+      tags:
+        - Logistics
+      operationId: releaseStockReservation
+      parameters:
+        - name: expectedVersion
+          in: query
+          required: true
+          schema: { type: integer, minimum: 1, maximum: 9007199254740991 }
+        - name: reservationId
+          in: path
+          required: true
+          schema: *a1
+        - *a2
+        - *a3
+        - *a4
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockReservation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/inventory-counts:
+    get:
+      tags:
+        - Logistics
+      operationId: listInventoryCounts
+      parameters:
+        - name: stockBalanceId
+          in: query
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 9007199254740991
+        - name: afterId
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 9007199254740991
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - $ref: "#/components/parameters/AcceptLanguage"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: Paged records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryCountPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+    post:
+      tags:
+        - Logistics
+      operationId: createInventoryCount
+      parameters:
+        - *a2
+        - *a3
+        - *a4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInventoryCountRequest"
+      responses:
+        "201":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryCount"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/inventory-counts/{inventoryCountId}/count:
+    put:
+      tags:
+        - Logistics
+      operationId: recordInventoryCount
+      parameters:
+        - name: inventoryCountId
+          in: path
+          required: true
+          schema: *a1
+        - *a2
+        - *a3
+        - *a4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecordInventoryCountRequest"
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryCount"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/inventory-counts/{inventoryCountId}/approve:
+    post:
+      tags:
+        - Logistics
+      operationId: approveInventoryCount
+      parameters:
+        - name: inventoryCountId
+          in: path
+          required: true
+          schema: *a1
+        - *a2
+        - *a3
+        - *a4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApproveInventoryCountRequest"
+      responses:
+        "200":
+          description: Successful business operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryCount"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/ExpiredIdempotencyKey"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /v1/csv-import-settings:
+    post:
+      tags: [CsvImportSettings]
+      operationId: createCsvImportSetting
+      summary: Create an organization or office CSV mapping setting
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateCsvImportSettingRequest' }
+      responses:
+        '201':
+          description: Created setting
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsvImportSetting' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/ExpiredIdempotencyKey'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    get:
+      tags: [CsvImportSettings]
+      operationId: listCsvImportSettings
+      summary: List shared organization settings and optionally the selected office settings
+      parameters:
+        - name: orgId
+          in: query
+          required: true
+          schema: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        - name: orgOfficeId
+          in: query
+          schema: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        - name: afterId
+          in: query
+          schema: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Setting candidates without automatic inheritance
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsvImportSettingPage' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/csv-import-settings/{settingId}:
+    get:
+      tags: [CsvImportSettings]
+      operationId: getCsvImportSetting
+      summary: Read a CSV setting and its type mappings
+      parameters:
+        - name: settingId
+          in: path
+          required: true
+          schema: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Setting
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsvImportSetting' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    put:
+      tags: [CsvImportSettings]
+      operationId: updateCsvImportSetting
+      summary: Atomically replace mappings using optimistic version control
+      description: Organization and office scope cannot be changed by this operation. Existing import job snapshots remain unchanged.
+      parameters:
+        - name: settingId
+          in: path
+          required: true
+          schema: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateCsvImportSettingRequest' }
+      responses:
+        '200':
+          description: Updated setting
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsvImportSetting' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/ExpiredIdempotencyKey'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
   /v1/voucher-imports/{voucherType}/jobs:
     post:
       tags: [VoucherImports]
       operationId: createVoucherImportJob
       summary: Register a voucher CSV with one type and one selected mapping setting
-      description: Issues a type-specific object key and snapshots the organization/office CSV mapping. File upload and business persistence are pending.
+      description: Issues a type-specific object key and snapshots the organization/office CSV mapping. Uploading the immutable CSV queues whole-file validation and atomic voucher persistence.
       parameters:
         - name: voucherType
           in: path
@@ -97,13 +882,66 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /v1/voucher-import-jobs/{jobId}/file:
+    put:
+      tags: [VoucherUploads]
+      operationId: uploadVoucherCsv
+      summary: Upload immutable CSV contents and queue import
+      description: Maximum 2 MiB. The whole-file voucher type comes from the job. Upload notifications are repaired by a persisted outbox sweep.
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        - name: X-Csv-Encoding
+          in: header
+          schema: { type: string, enum: [utf-8, shift_jis], default: utf-8 }
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          text/csv:
+            schema: { type: string, format: binary }
+      responses:
+        '202':
+          description: Upload accepted for import
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VoucherUploadAccepted' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/ExpiredIdempotencyKey'
+        '413':
+          description: CSV exceeds maximum upload size
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '415':
+          description: Unsupported CSV media type or encoding
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
   /v1/session/configuration:
     get:
       tags: [Session]
       operationId: getSessionConfiguration
       summary: Load the immutable configuration snapshot for a login session
       description: |
-        Returns the current user, menu workflows, route graph, screens, and actions
+        Returns the current user, menu workflows, route graph, and screens
         as one versioned snapshot. The client validates the entire response before
         displaying Menu and does not hot-update it during the login session.
       parameters:
@@ -125,35 +963,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '503':
-          $ref: '#/components/responses/ServiceUnavailable'
-
-  /v1/operations/{operationId}:
-    get:
-      tags: [Operations]
-      operationId: getOperation
-      summary: Resolve an asynchronous or ambiguous action result
-      description: |
-        Used after a 202 response or after a timeout where the client cannot determine
-        whether the server accepted the update. This endpoint does not replace the
-        Idempotency-Key requirement for retries.
-      parameters:
-        - $ref: '#/components/parameters/OperationId'
-        - $ref: '#/components/parameters/AcceptLanguage'
-        - $ref: '#/components/parameters/RequestId'
-      responses:
-        '200':
-          description: Current operation status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/OperationStatus'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
@@ -182,13 +991,6 @@ components:
       schema:
         type: string
         format: uuid
-    OperationId:
-      name: operationId
-      in: path
-      required: true
-      schema:
-        type: string
-        format: uuid
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -197,8 +999,7 @@ components:
         Canonical lowercase UUIDv7 reused for every retry of the same operation.
         Its timestamp may be at most five minutes ahead of server time and must
         be less than one hour old. Expired keys are rejected even after the
-        stored result is deleted. When the request body has clientOperationId,
-        this header must equal that value.
+        stored result is deleted.
       schema:
         type: string
         format: uuid
@@ -279,6 +1080,562 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
 
   schemas:
+    StockReservationAllocation:
+      type: object
+      additionalProperties: false
+      required: [stockBalanceId, quantity]
+      properties:
+        stockBalanceId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        quantity: { type: integer, minimum: 0, maximum: 9007199254740991 }
+    LogisticsWorkOrderPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - nextAfterId
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsWorkOrder"
+        nextAfterId: &a1
+          type:
+            - integer
+            - "null"
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+    StockReservationPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - nextAfterId
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/StockReservation"
+        nextAfterId: *a1
+    InventoryCountPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - nextAfterId
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InventoryCount"
+        nextAfterId: *a1
+    CreateLotRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name: { type: [string, 'null'], maxLength: 200 }
+    LogisticsCandidate:
+      type: object
+      additionalProperties: false
+      required:
+        - voucherDetailId
+        - voucherId
+        - transactionId
+        - voucherNumber
+        - voucherType
+        - itemVariantId
+        - itemCode
+        - origin
+        - specification
+        - packageQuantity
+        - looseQuantity
+        - unitsPerPackage
+        - quantity
+        - logisticsStockTypeCode
+        - deliveryFromOfficeId
+        - deliveryToOfficeId
+        - finalDeliveryToOfficeId
+        - workOrderId
+      properties:
+        voucherDetailId: &a1
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        voucherId: *a1
+        transactionId: *a1
+        voucherNumber:
+          type: string
+        voucherType:
+          type: string
+        itemVariantId: *a1
+        itemCode:
+          type: string
+        origin: &a2
+          type:
+            - string
+            - "null"
+        specification: *a2
+        packageQuantity: &a3
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        looseQuantity: *a3
+        unitsPerPackage: &a5
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        quantity: *a3
+        logisticsStockTypeCode:
+          type: string
+          enum:
+            - TC1
+            - TC2
+            - DC
+        deliveryFromOfficeId: &a4
+          type:
+            - integer
+            - "null"
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        deliveryToOfficeId: *a4
+        finalDeliveryToOfficeId: *a4
+        workOrderId: *a4
+    LogisticsCandidatePage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - nextAfterId
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsCandidate"
+        nextAfterId: *a4
+    CreateWorkOrderRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - voucherDetailId
+      properties:
+        upstreamWorkOrderId:
+          type:
+            - integer
+            - "null"
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        voucherDetailId: *a1
+        sortingMethod:
+          type: string
+          enum:
+            - labeling_and_sorting
+            - container_sorting
+    LogisticsWorkStep:
+      type: object
+      additionalProperties: false
+      required:
+        - workKind
+        - sequence
+        - completedQuantity
+      properties:
+        workKind:
+          type: string
+          enum: &a6
+            - receiving
+            - putaway
+            - picking
+            - labeling
+            - sorting
+            - container_sorting
+            - shipping
+        sequence: *a5
+        completedQuantity: *a3
+    LogisticsWorkOrder:
+      type: object
+      additionalProperties: false
+      required:
+        - upstreamWorkOrderId
+        - workOrderId
+        - voucherDetailId
+        - sortingMethod
+        - plannedQuantity
+        - version
+        - steps
+      properties:
+        upstreamWorkOrderId:
+          type:
+            - integer
+            - "null"
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        workOrderId: *a1
+        voucherDetailId: *a1
+        sortingMethod:
+          type:
+            - string
+            - "null"
+          enum:
+            - labeling_and_sorting
+            - container_sorting
+            - null
+        plannedQuantity: *a3
+        version: *a5
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsWorkStep"
+    RecordWorkResultRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - workKind
+        - quantity
+        - ownerOrgId
+        - lotId
+        - stockStatusId
+      properties:
+        workKind:
+          type: string
+          enum: *a6
+        quantity: *a5
+        ownerOrgId: *a1
+        lotId: *a1
+        stockStatusId: *a1
+        sourceLocationId: *a4
+        destinationLocationId: *a4
+        deliveryToOfficeId: *a4
+        containerCode: *a2
+        reservationId: *a4
+    LogisticsWorkResult:
+      type: object
+      additionalProperties: false
+      required:
+        - workResultId
+        - workOrderId
+        - workKind
+        - quantity
+      properties:
+        workResultId: *a1
+        workOrderId: *a1
+        workKind:
+          type: string
+          enum: *a6
+        quantity: *a5
+    StockBalance:
+      type: object
+      additionalProperties: false
+      required:
+        - stockBalanceId
+        - ownerOrgId
+        - itemVariantId
+        - locationId
+        - lotId
+        - stockStatusId
+        - quantity
+        - reservedQuantity
+        - availableQuantity
+      properties:
+        stockBalanceId: *a1
+        ownerOrgId: *a1
+        itemVariantId: *a1
+        locationId: *a1
+        lotId: *a1
+        stockStatusId: *a1
+        quantity: *a3
+        reservedQuantity: *a3
+        availableQuantity: *a3
+    StockBalancePage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - nextAfterId
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/StockBalance"
+        nextAfterId: *a4
+    CreateStockReservationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - voucherDetailId
+        - stockBalanceId
+        - quantity
+      properties:
+        voucherDetailId: *a1
+        stockBalanceId: *a1
+        quantity: *a5
+    UpdateStockReservationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedVersion
+        - quantity
+      properties:
+        expectedVersion: *a5
+        quantity: *a5
+    StockReservation:
+      type: object
+      additionalProperties: false
+      required:
+        - allocations
+        - reservationId
+        - voucherDetailId
+        - stockBalanceId
+        - quantity
+        - consumedQuantity
+        - released
+        - version
+      properties:
+        allocations:
+          type: array
+          items: { $ref: '#/components/schemas/StockReservationAllocation' }
+        reservationId: *a1
+        voucherDetailId: *a1
+        stockBalanceId: *a1
+        quantity: *a5
+        consumedQuantity: *a3
+        released:
+          type: boolean
+        version: *a5
+    CreateInventoryCountRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - stockBalanceId
+      properties:
+        stockBalanceId: *a1
+    RecordInventoryCountRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedVersion
+        - quantity
+      properties:
+        expectedVersion: *a5
+        quantity: *a3
+    ApproveInventoryCountRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedVersion
+      properties:
+        expectedVersion: *a5
+    InventoryCount:
+      type: object
+      additionalProperties: false
+      required:
+        - inventoryCountId
+        - stockBalanceId
+        - baselineQuantity
+        - countedQuantity
+        - version
+        - approvedAt
+      properties:
+        inventoryCountId: *a1
+        stockBalanceId: *a1
+        baselineQuantity: *a3
+        countedQuantity:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+          maximum: 9007199254740991
+        version: *a5
+        approvedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+    LogisticsOrganization:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - code
+        - name
+      properties:
+        id: *a1
+        code:
+          type: string
+        name:
+          type: string
+    LogisticsOffice:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - orgId
+        - code
+        - name
+      properties:
+        id: *a1
+        orgId: *a1
+        code:
+          type: string
+        name:
+          type: string
+    LogisticsItemVariant:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - itemCode
+        - origin
+        - specification
+        - packageQuantity
+      properties:
+        id: *a1
+        itemCode:
+          type: string
+        origin: *a2
+        specification: *a2
+        packageQuantity: *a5
+    LogisticsNamedReference:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+      properties:
+        id: *a1
+        name: *a2
+    LogisticsStockStatus:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+      properties:
+        id: *a1
+    LogisticsMasters:
+      type: object
+      additionalProperties: false
+      required:
+        - organizations
+        - offices
+        - itemVariants
+        - locations
+        - lots
+        - stockStatuses
+      properties:
+        organizations:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsOrganization"
+        offices:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsOffice"
+        itemVariants:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsItemVariant"
+        locations:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsNamedReference"
+        lots:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsNamedReference"
+        stockStatuses:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogisticsStockStatus"
+    CsvColumnMapping:
+      type: object
+      additionalProperties: false
+      required: [columnNumber, targetField]
+      properties:
+        columnNumber: { type: integer, minimum: 1, maximum: 9007199254740991 }
+        targetField:
+          type: string
+          enum: [transaction.voucherNumber, voucher.plannedShipmentDate, voucher.plannedReceiptDate, voucher.plannedWorkDate, voucher.deliveryFromOfficeId, voucher.deliveryToOfficeId, voucher.finalDeliveryToOfficeId, voucher.remarks, detail.itemVariantId, detail.packageQuantity, detail.looseQuantity, detail.unitsPerPackage, detail.unitWeight, detail.transactionLineNumber, detail.logisticsStockTypeCode, transaction.importKey, voucher.importKey, detail.importKey]
+    CsvTypeMapping:
+      type: object
+      additionalProperties: false
+      required: [voucherType, columns]
+      properties:
+        voucherType: { type: string, minLength: 1, maxLength: 128 }
+        columns:
+          type: array
+          minItems: 1
+          maxItems: 18
+          items: { $ref: '#/components/schemas/CsvColumnMapping' }
+    CreateCsvImportSettingRequest:
+      type: object
+      additionalProperties: false
+      required: [orgId, code, name, skipRecords, mappings]
+      properties:
+        orgId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        orgOfficeId: { type: [integer, 'null'], format: int64, minimum: 1, maximum: 9007199254740991 }
+        code: { type: string, minLength: 1, maxLength: 64 }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        skipRecords: { type: integer, minimum: 0, maximum: 9007199254740991 }
+        mappings:
+          type: array
+          minItems: 1
+          maxItems: 32
+          items: { $ref: '#/components/schemas/CsvTypeMapping' }
+    UpdateCsvImportSettingRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedVersion, code, name, skipRecords, mappings]
+      properties:
+        expectedVersion: { type: integer, minimum: 1, maximum: 9007199254740990 }
+        code: { type: string, minLength: 1, maxLength: 64 }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        skipRecords: { type: integer, minimum: 0, maximum: 9007199254740991 }
+        mappings:
+          type: array
+          minItems: 1
+          maxItems: 32
+          items: { $ref: '#/components/schemas/CsvTypeMapping' }
+    CsvImportSetting:
+      type: object
+      additionalProperties: false
+      required: [settingId, orgId, orgOfficeId, version, code, name, skipRecords, mappings, createdAt, updatedAt]
+      properties:
+        settingId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        orgId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        orgOfficeId: { type: [integer, 'null'], format: int64, minimum: 1, maximum: 9007199254740991 }
+        version: { type: integer, minimum: 1, maximum: 9007199254740991 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        code: { type: string, minLength: 1, maxLength: 64 }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        skipRecords: { type: integer, minimum: 0, maximum: 9007199254740991 }
+        mappings:
+          type: array
+          minItems: 1
+          maxItems: 32
+          items: { $ref: '#/components/schemas/CsvTypeMapping' }
+    CsvImportSettingSummary:
+      type: object
+      additionalProperties: false
+      required: [settingId, orgId, orgOfficeId, code, name, version]
+      properties:
+        settingId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        orgId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        orgOfficeId: { type: [integer, 'null'], format: int64, minimum: 1, maximum: 9007199254740991 }
+        code: { type: string }
+        name: { type: string }
+        version: { type: integer, minimum: 1, maximum: 9007199254740991 }
+    CsvImportSettingPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextAfterId]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/CsvImportSettingSummary' }
+        nextAfterId: { type: [integer, 'null'], minimum: 0, maximum: 9007199254740991 }
     CreateVoucherImportJobRequest:
       type: object
       additionalProperties: false
@@ -287,10 +1644,17 @@ components:
         csvSettingId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
         fileName: { type: string, minLength: 1, maxLength: 255 }
         sourceFormat: { type: [string, 'null'], pattern: '^csv$' }
+    VoucherUploadAccepted:
+      type: object
+      additionalProperties: false
+      required: [jobId, state]
+      properties:
+        jobId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        state: { type: string, enum: [queued, processing, completed, failed] }
     VoucherImportJob:
       type: object
       additionalProperties: false
-      required: [jobId, fileName, sourceFormat, objectKey, state, csvSettingId, voucherType, createdAt, updatedAt]
+      required: [jobId, fileName, sourceFormat, objectKey, state, csvSettingId, voucherType, errorCode, processedRecordCount, createdAt, updatedAt]
       properties:
         jobId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
         fileName: { type: string }
@@ -298,6 +1662,8 @@ components:
         objectKey: { type: string }
         csvSettingId: { type: [integer, 'null'], format: int64, minimum: 1, maximum: 9007199254740991 }
         voucherType: { type: [string, 'null'] }
+        errorCode: { type: [string, 'null'] }
+        processedRecordCount: { type: integer, minimum: 0 }
         state: { type: string, enum: [pending_upload, queued, processing, completed, failed] }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
@@ -601,7 +1967,6 @@ components:
         - rootRouteId
         - step1
         - step2
-        - actions
       properties:
         workflowId:
           $ref: '#/components/schemas/TechnicalId'
@@ -621,11 +1986,6 @@ components:
           $ref: '#/components/schemas/ListStepDefinition'
         step2:
           $ref: '#/components/schemas/ListStepDefinition'
-        actions:
-          type: array
-          maxItems: 32
-          items:
-            $ref: '#/components/schemas/ActionDefinition'
 
     ListStepDefinition:
       type: object
@@ -647,49 +2007,6 @@ components:
           uniqueItems: true
           items:
             $ref: '#/components/schemas/TechnicalId'
-
-    ActionDefinition:
-      type: object
-      additionalProperties: false
-      required: [actionId, label, target, inputFields]
-      properties:
-        actionId:
-          $ref: '#/components/schemas/TechnicalId'
-        label:
-          $ref: '#/components/schemas/LocalizedText'
-        target:
-          type: string
-          enum: [single_item, selected_items, entire_step]
-        requiresConfirmation:
-          type: boolean
-          default: false
-        inputFields:
-          type: array
-          maxItems: 32
-          items:
-            $ref: '#/components/schemas/ActionFieldDefinition'
-
-    ActionFieldDefinition:
-      type: object
-      additionalProperties: false
-      required: [fieldId, label, valueType, required]
-      properties:
-        fieldId:
-          $ref: '#/components/schemas/TechnicalId'
-        label:
-          $ref: '#/components/schemas/LocalizedText'
-        valueType:
-          type: string
-          enum: [string, integer, decimal, boolean, date, date_time]
-        required:
-          type: boolean
-        maxLength:
-          type: integer
-          minimum: 1
-        minimum:
-          type: number
-        maximum:
-          type: number
 
     RouteDefinition:
       type: object
@@ -713,267 +2030,6 @@ components:
         scope:
           type: string
           enum: [login_session, business_flow, page]
-
-    Step1ItemPage:
-      type: object
-      additionalProperties: false
-      required: [items, hasMore]
-      properties:
-        items:
-          type: array
-          items:
-            $ref: '#/components/schemas/Step1Item'
-        nextCursor:
-          type: [string, 'null']
-        hasMore:
-          type: boolean
-
-    Step2ItemPage:
-      type: object
-      additionalProperties: false
-      required: [step1Item, items, hasMore]
-      properties:
-        step1Item:
-          $ref: '#/components/schemas/ItemReference'
-        items:
-          type: array
-          items:
-            $ref: '#/components/schemas/Step2Item'
-        nextCursor:
-          type: [string, 'null']
-        hasMore:
-          type: boolean
-
-    Step1Item:
-      type: object
-      additionalProperties: false
-      required: [itemId, version, title, status, displayValues]
-      properties:
-        itemId:
-          type: string
-          minLength: 1
-          maxLength: 128
-        version:
-          type: string
-          minLength: 1
-          maxLength: 128
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        subtitle:
-          type: [string, 'null']
-          maxLength: 500
-        status:
-          $ref: '#/components/schemas/TechnicalId'
-        displayValues:
-          type: array
-          maxItems: 32
-          items:
-            $ref: '#/components/schemas/DisplayValue'
-
-    Step2Item:
-      type: object
-      additionalProperties: false
-      required: [itemId, version, title, status, displayValues, availableActionIds]
-      properties:
-        itemId:
-          type: string
-          minLength: 1
-          maxLength: 128
-        version:
-          type: string
-          minLength: 1
-          maxLength: 128
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        subtitle:
-          type: [string, 'null']
-          maxLength: 500
-        status:
-          $ref: '#/components/schemas/TechnicalId'
-        displayValues:
-          type: array
-          maxItems: 64
-          items:
-            $ref: '#/components/schemas/DisplayValue'
-        availableActionIds:
-          type: array
-          maxItems: 32
-          uniqueItems: true
-          items:
-            $ref: '#/components/schemas/TechnicalId'
-
-    DisplayValue:
-      type: object
-      additionalProperties: false
-      required: [fieldId, label, value]
-      properties:
-        fieldId:
-          $ref: '#/components/schemas/TechnicalId'
-        label:
-          $ref: '#/components/schemas/LocalizedText'
-        value:
-          type: string
-          maxLength: 1000
-
-    ActionExecutionRequest:
-      type: object
-      additionalProperties: false
-      required:
-        - clientOperationId
-        - step1ItemId
-        - targets
-      properties:
-        clientOperationId:
-          type: string
-          format: uuid
-        step1ItemId:
-          type: string
-          minLength: 1
-          maxLength: 128
-        targets:
-          type: array
-          maxItems: 10000
-          items:
-            $ref: '#/components/schemas/ActionTarget'
-    ActionTarget:
-      type: object
-      additionalProperties: false
-      required: [itemId, expectedVersion, inputs]
-      properties:
-        itemId:
-          type: string
-          minLength: 1
-          maxLength: 128
-        expectedVersion:
-          type: string
-          minLength: 1
-          maxLength: 128
-        inputs:
-          type: array
-          maxItems: 64
-          items:
-            $ref: '#/components/schemas/ActionInput'
-
-    ActionInput:
-      type: object
-      additionalProperties: false
-      required: [fieldId, value]
-      properties:
-        fieldId:
-          $ref: '#/components/schemas/TechnicalId'
-        value:
-          description: Value validated against the ActionFieldDefinition selected during Session loading
-          oneOf:
-            - type: string
-            - type: number
-            - type: boolean
-
-    ActionAccepted:
-      type: object
-      additionalProperties: false
-      required: [operationId, clientOperationId, state, acceptedAt]
-      properties:
-        operationId:
-          type: string
-          format: uuid
-        clientOperationId:
-          type: string
-          format: uuid
-        state:
-          type: string
-          enum: [accepted, processing]
-        acceptedAt:
-          type: string
-          format: date-time
-
-    ActionExecutionResult:
-      type: object
-      additionalProperties: false
-      required: [operationId, clientOperationId, state, completedAt, itemResults]
-      properties:
-        operationId:
-          type: string
-          format: uuid
-        clientOperationId:
-          type: string
-          format: uuid
-        state:
-          type: string
-          enum: [completed, failed]
-        completedAt:
-          type: string
-          format: date-time
-        itemResults:
-          type: array
-          items:
-            $ref: '#/components/schemas/ActionItemResult'
-
-    OperationStatus:
-      type: object
-      additionalProperties: false
-      required: [operationId, clientOperationId, state, updatedAt]
-      properties:
-        operationId:
-          type: string
-          format: uuid
-        clientOperationId:
-          type: string
-          format: uuid
-        state:
-          type: string
-          enum: [accepted, processing, completed, failed]
-        updatedAt:
-          type: string
-          format: date-time
-        result:
-          anyOf:
-            - $ref: '#/components/schemas/ActionExecutionResult'
-            - type: 'null'
-        error:
-          anyOf:
-            - $ref: '#/components/schemas/ErrorResponse'
-            - type: 'null'
-
-    ActionItemResult:
-      type: object
-      additionalProperties: false
-      required: [itemId, state]
-      properties:
-        itemId:
-          type: string
-          minLength: 1
-          maxLength: 128
-        state:
-          type: string
-          enum: [completed, failed]
-        newVersion:
-          type: [string, 'null']
-          maxLength: 128
-        errorCode:
-          type: [string, 'null']
-          maxLength: 128
-
-    ItemReference:
-      type: object
-      additionalProperties: false
-      required: [itemId, version, title]
-      properties:
-        itemId:
-          type: string
-          minLength: 1
-          maxLength: 128
-        version:
-          type: string
-          minLength: 1
-          maxLength: 128
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
 
     LocalizedText:
       type: object

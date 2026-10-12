@@ -16,7 +16,7 @@
 
 ## リポジトリの現状
 
-WorkAllocationService、WorkExecutionService、StockMovementService、StockReservationService等の同期的なドメイン抽象がある。WorkOrder・WorkResult・StockBalance等はidentity中心で、業務属性・実装・API接続は未定義。HTTPはセッション・操作記録の基盤のみであり、以下の業務APIのうち、取り込みジョブの登録・詳細照会を実装した。その他は未実装。
+CSV設定、アップロード、通知・lease復旧、CSV変換、取引・伝票・明細のatomic保存、作業計画・部分実績・在庫異動・引当・棚卸のAPIとFlutter画面を接続している。HTTPと画面の詳細はOpenAPI、ADR 0076〜0079を正本とする。取り込みによって実作業を自動確定しない。
 
 ## 提案するサービスの責務
 
@@ -33,7 +33,7 @@ WorkAllocationService、WorkExecutionService、StockMovementService、StockReser
 
 ## 提案するAPIの形
 
-業務別の操作として設計し、ドメインサービスの入力・計画をそのままHTTPへ公開しない。以下は操作案であり、OpenAPIの確定契約ではない。
+業務別の操作として設計し、ドメインサービスの入力・計画をそのままHTTPへ公開しない。以下の責務をOpenAPIで具体化した。
 
 - 各業務の候補取得：取引先・事業所・商品・納品先・検品対象を、選択済み条件と業務によって絞る。
 - 実績登録：入荷、入庫、出庫、仕分、出荷検品それぞれの操作を定義し、明細、数量、必要な参照を送る。
@@ -65,7 +65,7 @@ WorkAllocationService、WorkExecutionService、StockMovementService、StockReser
 - 作業・在庫の数量属性、部分実績・過不足・取消の規則。
 - 同じ伝票の再送・訂正・取消、ファイル全体／取引単位等の確定単位。
 
-まずファイル形式と取り込みの確定単位を決め、取り込みジョブ・伝票検証・物流フロー計画の骨格から着手する案とする。R2／Queueの接続設定やリモート環境の変更は未実施。
+まずファイル形式と取り込みの確定単位を決め、取り込みジョブ・伝票検証・物流フロー計画の骨格から着手する案とする。R2／Queueのbindingとconsumerは接続済み。リモート環境の作成・デプロイは未実施。
 
 ## モバイルのエラー処理
 
@@ -77,13 +77,13 @@ POST /v1/voucher-imports/{voucherType}/jobsはfileName・csvSettingIdと任意�
 
 受付記録の一意性で同時要求の所有権を取得し、ジョブと201応答をatomicに保存する。同じ要求は同じ応答、異なる要求は409、処理中はretryableな409、期限切れは410。受付失敗・書込み失敗を成功扱いにせず、結果不明時に無条件で再実行しない。
 
-この段階はR2への実アップロード、イベント通知・Queue consumer、形式変換、伝票・作業の永続化、UIの結線を含まない。
+初期段階の後、ADR 0077〜0079でR2アップロード、Queue consumer、形式変換、伝票保存、作業実績、UI接続を追加した。
 
 ## CSV読み取りの着手
 
 ユーザー指定により初期形式はCSVとする。列は組織・事業所の設定で番号指定する。文字コードは未確定。csv-parseのWorker向けbrowser/esm/syncを使い、デコード済み文字列から引用符・カンマ・複数行セル・BOMを処理する。数値へ自動変換せず先頭ゼロを保持し、列数不一致や不正な引用符は位置付きの型付きエラーとして返す。レコードサイズ上限は呼び出し側が指定する。
 
-先頭読み飛ばし数と列番号から業務項目への割当を設定に持つ。マスタ照合・型変換・バイト列の文字コード変換は未実装。R2／Queue consumerへはまだ接続しない。
+先頭読み飛ばし数と列番号から業務項目への割当を設定に持つ。マスタ照合・型変換・UTF-8／Shift_JISデコードを実装し、R2／Queue consumerへ接続した。
 
 ## 組織・事業所別の列マッピング
 
@@ -96,3 +96,7 @@ s_csv_import_mappingsはsetting_id・voucher_typeを持ち、設定内の種類�
 ジョブに選択時点の設定・所属・全マッピングをJSONで保存する。処理では現在の設定を再読込せずsnapshotを使い、期待するオブジェクトキーと一致したファイルにだけ適用する。列不足・未設定種類は全件拒否し、部分結果を返さない。値はraw文字列／NULLであり、取引・伝票への永続化は後続処理。
 
 設定登録・編集API、R2転送・イベント通知・Queue consumer、マスタ照合・数値変換と伝票保存はまだ接続していない。
+
+## CSV設定の管理API
+
+POST/GET /v1/csv-import-settings、GET/PUT /v1/csv-import-settings/{settingId}で登録・候補一覧・詳細・編集を行う。組織と事業所の所属は作成後固定。編集はexpectedVersionを要求し、設定と全マッピングおよび冪等応答をatomicに確定する。既存ジョブは受付時のsnapshotを維持する。失敗時は未確定の受付だけを解放し、同じキーで再送できる。DB障害で解放も失敗する場合は安全のため処理中を維持する。詳細はADR 0076。

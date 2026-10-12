@@ -53,7 +53,8 @@ RoutingConfig _routingConfigFor(SessionState session) {
       ...$appRoutes,
       if (session case SessionReady(:final configuration))
         ShellRoute(
-          builder: (context, state, child) => buildRegisteredBusinessFlowHost(child: child),
+          builder: (context, state, child) =>
+              buildRegisteredBusinessFlowHost(child: child, workflowId: state.pathParameters['workflowId']),
           routes: [for (final definition in configuration.routes) buildRegisteredBusinessRoute(definition)],
         ),
     ],

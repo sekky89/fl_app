@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:fl_app/domain/observability/app_observability.dart';
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
@@ -9,6 +8,8 @@ import 'package:fl_app/ui/core/ui/ui_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+import '../support/fixture_session_repository.dart';
 
 void main() {
   testWidgets('invalid route intent is logged, consumed, and keeps the current screen', (tester) async {
@@ -37,23 +38,23 @@ void main() {
     final consumed = <UiEffectId>[];
     late final GoRouter router;
     router = GoRouter(
-      initialLocation: '/workflows/inventory/step-2/shelf-a',
+      initialLocation: '/workflows/receiving/step-2/shelf-a',
       routes: [
         GoRoute(
           path: '/workflows/:workflowId/step-2/:step1ItemId',
-          name: dynamicRouteName('inventory-step2'),
+          name: dynamicRouteName('fixture-work'),
           builder: (context, state) => const Text('step 2'),
         ),
         GoRoute(
           path: '/review',
-          name: dynamicRouteName('inventory-review'),
+          name: dynamicRouteName('fixture-review'),
           builder: (context, state) => NavigationIntentExecutor(
             configuration: fixtureSessionConfiguration,
             intent: OpenRouteNavigationIntent(
               id: const UiEffectId('duplicate-effect'),
-              routeId: 'inventory-step2',
+              routeId: 'fixture-work',
               pathParameters: const [
-                RouteParameter(name: 'workflowId', value: 'inventory'),
+                RouteParameter(name: 'workflowId', value: 'receiving'),
                 RouteParameter(name: 'step1ItemId', value: 'shelf-a'),
               ],
             ),

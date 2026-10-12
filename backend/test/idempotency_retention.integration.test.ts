@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createTestHarness } from "wrangler";
 import { createDatabase } from "../src/db/client.ts";
-import { expiredKeyUpperBound, IDEMPOTENCY_WINDOW_MS } from "../src/application/idempotency_window.ts";
-import { cleanupExpiredOperationResults } from "../src/infrastructure/operation_retention_repository.ts";
+import { IDEMPOTENCY_WINDOW_MS } from "../src/application/idempotency_window.ts";
+import { cleanupExpiredApiRequests } from "../src/infrastructure/request_admission_repository.ts";
 import { operationIdAt } from "./support/operation_id.ts";
 
 const harness = createTestHarness({ workers: [{ configPath: "./wrangler.jsonc" }] });
@@ -17,25 +17,19 @@ before(async () => {
 });
 after(async () => { await harness.close(); });
 
-test("scheduled cleanup deletes expired operation results and retains active results", async () => {
+test("scheduled cleanup removes expired admission records and retains active results", async () => {
   const db = createDatabase(binding);
   const now = Date.now();
   const oldKey = operationIdAt(now - IDEMPOTENCY_WINDOW_MS - 1);
   const newKey = operationIdAt(now - IDEMPOTENCY_WINDOW_MS + 10_000);
-  const oldOperation = crypto.randomUUID();
-  const newOperation = crypto.randomUUID();
-  const legacyOperation = crypto.randomUUID();
-  const legacyKey = crypto.randomUUID();
-  const records = [
-    { operation_id: oldOperation, idempotency_key: oldKey, client_operation_id: oldKey, request_fingerprint: "old", result_json: "{}" },
-    { operation_id: newOperation, idempotency_key: newKey, client_operation_id: newKey, request_fingerprint: "new", result_json: "{}" },
-    { operation_id: legacyOperation, idempotency_key: legacyKey, client_operation_id: legacyKey, request_fingerprint: "legacy", result_json: "{}", created_at: now - IDEMPOTENCY_WINDOW_MS - 1 },
-  ];
-  for (const record of records) await db.insertInto("operation_records").values(record).execute();
-  const deleted = await cleanupExpiredOperationResults(binding, expiredKeyUpperBound(now), now - IDEMPOTENCY_WINDOW_MS);
-  assert.equal(deleted, 2);
-  assert.equal(await db.selectFrom("operation_records").select("operation_id").where("operation_id", "=", oldOperation).executeTakeFirst(), undefined);
-  assert.equal(await db.selectFrom("operation_records").select("operation_id").where("operation_id", "=", legacyOperation).executeTakeFirst(), undefined);
-  assert.ok(await db.selectFrom("operation_records").select("operation_id").where("operation_id", "=", newOperation).executeTakeFirst());
+  await db.insertInto("api_request_records").values([
+    { idempotency_key: oldKey, request_fingerprint: "old", state: "completed", response_status: 201,
+      response_body_json: "{}", expires_at: now - 1, owner_token: "old-owner", lease_expires_at: now - 1 },
+    { idempotency_key: newKey, request_fingerprint: "new", state: "completed", response_status: 201,
+      response_body_json: "{}", expires_at: now + 10_000, owner_token: "new-owner", lease_expires_at: now + 10_000 },
+  ]).execute();
+  assert.equal(await cleanupExpiredApiRequests(db, now), 1);
+  assert.equal(await db.selectFrom("api_request_records").select("id").where("idempotency_key", "=", oldKey).executeTakeFirst(), undefined);
+  assert.ok(await db.selectFrom("api_request_records").select("id").where("idempotency_key", "=", newKey).executeTakeFirst());
   await db.destroy();
 });

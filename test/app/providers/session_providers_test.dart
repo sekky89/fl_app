@@ -9,13 +9,14 @@ import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fixture_session_repository.dart';
+
 void main() {
   test('backend 401 tears down the login session through the common API factory', () async {
-    final container = _container(const FakeSessionRepository(delay: Duration.zero));
+    final container = _container(const FixtureSessionRepository());
     addTearDown(container.dispose);
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
     final configuration = container.read(sessionViewProvider).appConfig!;
@@ -30,7 +31,7 @@ void main() {
   });
 
   test('backend 403 does not end the login session', () async {
-    final container = _container(const FakeSessionRepository(delay: Duration.zero));
+    final container = _container(const FixtureSessionRepository());
     addTearDown(container.dispose);
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
     await container.read(loginSessionStoreProvider.future);
@@ -113,7 +114,6 @@ void main() {
   test('login captures an immutable configuration snapshot', () async {
     final workflows = <WorkflowDefinition>[...fixtureSessionConfiguration.workflows];
     final routes = <RouteDefinition>[...fixtureSessionConfiguration.routes];
-    final actions = <WorkflowActionDefinition>[...workflows.single.actions];
     workflows[0] = WorkflowDefinition(
       workflowId: workflows.single.workflowId,
       menuOrder: workflows.single.menuOrder,
@@ -122,7 +122,6 @@ void main() {
       rootRouteId: workflows.single.rootRouteId,
       step1: workflows.single.step1,
       step2: workflows.single.step2,
-      actions: actions,
     );
     final configuration = SessionConfiguration(
       schemaVersion: 1,
@@ -131,7 +130,7 @@ void main() {
       workflows: workflows,
       routes: routes,
     );
-    final container = _container(FakeSessionRepository(delay: Duration.zero, configuration: configuration));
+    final container = _container(FixtureSessionRepository(configuration: configuration));
     addTearDown(container.dispose);
 
     await container.read(bootstrapStoreProvider.notifier).bootstrap();
@@ -139,17 +138,15 @@ void main() {
     final snapshot = container.read(sessionViewProvider).configuration!;
     workflows.clear();
     routes.clear();
-    actions.clear();
 
     expect(snapshot.workflows, hasLength(1));
-    expect(snapshot.routes, hasLength(3));
-    expect(snapshot.workflows.single.actions, hasLength(1));
+    expect(snapshot.routes, hasLength(2));
     expect(() => snapshot.routes.clear(), throwsUnsupportedError);
-    expect(() => snapshot.workflows.single.actions.clear(), throwsUnsupportedError);
+    expect(() => snapshot.workflows.clear(), throwsUnsupportedError);
   });
 
   test('single login session is disposed on logout', () async {
-    final container = _container(const FakeSessionRepository(delay: Duration.zero));
+    final container = _container(const FixtureSessionRepository());
     addTearDown(container.dispose);
 
     final controller = container.read(bootstrapStoreProvider.notifier);
@@ -265,7 +262,7 @@ ProviderContainer _containerWithAuthentication(AuthenticationService authenticat
   final container = ProviderContainer(
     overrides: [
       startupAuthenticationServiceProvider.overrideWith((ref, configuration) => authentication),
-      sessionRepositoryProvider.overrideWith((ref, configuration) => const FakeSessionRepository(delay: Duration.zero)),
+      sessionRepositoryProvider.overrideWith((ref, configuration) => const FixtureSessionRepository()),
     ],
   )..listen(sessionViewProvider, (_, _) {});
   return container;
@@ -335,23 +332,11 @@ final class _CompletingSessionRepository implements SessionRepository {
     started.complete();
     return configuration.future;
   }
-
-  @override
-  Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];
-
-  @override
-  Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
 }
 
 final class _FailingSessionRepository implements SessionRepository {
   @override
   Future<SessionConfiguration> loadConfiguration() async => throw StateError('offline');
-
-  @override
-  Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];
-
-  @override
-  Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
 }
 
 final class _SequentialSessionRepository implements SessionRepository {
@@ -367,12 +352,6 @@ final class _SequentialSessionRepository implements SessionRepository {
     }
     return Future.value(fixtureSessionConfiguration.copyWith(configurationVersion: 'new-session'));
   }
-
-  @override
-  Future<List<Step1Item>> loadStep1Items(String workflowId) async => const [];
-
-  @override
-  Future<List<Step2Item>> loadStep2Items(String workflowId, String step1ItemId) async => const [];
 }
 
 final class _DelayedSignOutAuthenticationService implements AuthenticationService {

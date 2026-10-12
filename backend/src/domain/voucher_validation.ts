@@ -13,6 +13,10 @@ export interface VoucherValidationInput {
 }
 
 export type VoucherValidationIssue =
+  | "receipt_source_required"
+  | "receipt_destination_required"
+  | "shipment_source_required"
+  | "shipment_destination_required"
   | "receipt_destination_not_own_office"
   | "shipment_source_not_own_office"
   | "independent_work_source_required"
@@ -28,19 +32,8 @@ export type VoucherValidationDecision =
 /** Pure validation of agreed office rules; final destination remains optional. */
 export class VoucherValidationService {
   validate(input: VoucherValidationInput): VoucherValidationDecision {
-    const { voucher, operation, ownOfficeId, accompaniesReceiptOrShipment } = input;
-    const issues: VoucherValidationIssue[] = [];
-    // Requiredness for receipt/shipment is deferred; validate a supplied office.
-    if (operation === "receipt" && voucher.deliveryToOfficeId !== null && voucher.deliveryToOfficeId !== ownOfficeId) {
-      issues.push("receipt_destination_not_own_office");
-    }
-    if (operation === "shipment" && voucher.deliveryFromOfficeId !== null && voucher.deliveryFromOfficeId !== ownOfficeId) {
-      issues.push("shipment_source_not_own_office");
-    }
-    if ((operation === "putaway" || operation === "picking") && !accompaniesReceiptOrShipment) {
-      if (voucher.deliveryFromOfficeId === null) issues.push("independent_work_source_required");
-      if (voucher.deliveryToOfficeId === null) issues.push("independent_work_destination_required");
-    }
+    const { voucher } = input;
+    const issues = validateVoucherOffices(input);
     const [first, ...rest] = issues;
     if (first !== undefined) {
       return {
@@ -50,4 +43,34 @@ export class VoucherValidationService {
     }
     return { kind: "accepted", plan: { voucher } };
   }
+}
+
+/** Draft imports share office rules before a voucher has a database identity. */
+export function validateVoucherOffices(input: {
+  readonly voucher: Pick<Voucher, "deliveryFromOfficeId" | "deliveryToOfficeId">;
+  readonly operation: VoucherOperation;
+  readonly ownOfficeId: BusinessId<"org_office"> | null;
+  readonly accompaniesReceiptOrShipment: boolean;
+}): readonly VoucherValidationIssue[] {
+  const { voucher, operation, ownOfficeId, accompaniesReceiptOrShipment } = input;
+  const issues: VoucherValidationIssue[] = [];
+  if (operation === "receipt") {
+    if (voucher.deliveryFromOfficeId === null) issues.push("receipt_source_required");
+    if (voucher.deliveryToOfficeId === null) issues.push("receipt_destination_required");
+  }
+  if (operation === "shipment") {
+    if (voucher.deliveryFromOfficeId === null) issues.push("shipment_source_required");
+    if (voucher.deliveryToOfficeId === null) issues.push("shipment_destination_required");
+  }
+  if (operation === "receipt" && voucher.deliveryToOfficeId !== null && voucher.deliveryToOfficeId !== ownOfficeId) {
+    issues.push("receipt_destination_not_own_office");
+  }
+  if (operation === "shipment" && voucher.deliveryFromOfficeId !== null && voucher.deliveryFromOfficeId !== ownOfficeId) {
+    issues.push("shipment_source_not_own_office");
+  }
+  if ((operation === "putaway" || operation === "picking") && !accompaniesReceiptOrShipment) {
+    if (voucher.deliveryFromOfficeId === null) issues.push("independent_work_source_required");
+    if (voucher.deliveryToOfficeId === null) issues.push("independent_work_destination_required");
+  }
+  return issues;
 }

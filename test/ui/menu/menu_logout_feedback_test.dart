@@ -1,9 +1,10 @@
-import 'package:fl_app/infrastructure/session/fake_session_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/menu/screens/menu/menu_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/fixture_session_repository.dart';
 
 void main() {
   testWidgets('failed logout keeps the menu and shows a retryable message', (tester) async {

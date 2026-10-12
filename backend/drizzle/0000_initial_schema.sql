@@ -261,37 +261,11 @@ CREATE TABLE `m_users` (
 	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
--- 操作の冪等性と再送結果の保持
-CREATE TABLE `operation_records` (
-	-- 操作ID
-	`operation_id` text PRIMARY KEY NOT NULL,
-	-- 冪等性キー
-	`idempotency_key` text NOT NULL,
-	-- クライアント操作ID
-	`client_operation_id` text NOT NULL,
-	-- 要求内容の指紋
-	`request_fingerprint` text NOT NULL,
-	-- 確定結果JSON
-	`result_json` text NOT NULL,
-	-- 記録作成日時（UTC Unix epochミリ秒・挿入triggerで自動設定）
-	`created_at` integer DEFAULT 0 NOT NULL
-);
---> statement-breakpoint
-CREATE UNIQUE INDEX `operation_records_idempotency_key_unique` ON `operation_records` (`idempotency_key`);--> statement-breakpoint
-CREATE UNIQUE INDEX `operation_records_client_operation_id_unique` ON `operation_records` (`client_operation_id`);--> statement-breakpoint
-CREATE INDEX `operation_records_created_at_idx` ON `operation_records` (`created_at`);--> statement-breakpoint
--- テナント接続の疎通確認レコード
-CREATE TABLE `probe_records` (
-	-- 疎通確認レコードID
-	`id` text PRIMARY KEY NOT NULL,
-	-- 疎通確認用表示ラベル
-	`label` text NOT NULL,
-	-- 疎通確認用有効フラグ
-	`enabled` integer NOT NULL,
-	-- 疎通確認用注記（NULL可）
-	`note` text
-);
---> statement-breakpoint
+
+
+
+
+
 -- 組織事業所設定
 CREATE TABLE `s_org_offices` (
 	-- ID（DB自動採番）
@@ -357,6 +331,8 @@ CREATE TABLE `t_lots` (
 --> statement-breakpoint
 -- 在庫残高（荷主・商品variant・ロケーション・ロット・在庫状態）
 CREATE TABLE `t_stock_balances` (
+	`quantity` integer DEFAULT 0 NOT NULL,
+	`reserved_quantity` integer DEFAULT 0 NOT NULL,
 	-- ID（DB自動採番）
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	-- 荷主組織ID（m_orgs参照・必須）
@@ -377,28 +353,42 @@ CREATE TABLE `t_stock_balances` (
 	FOREIGN KEY (`item_variant_id`) REFERENCES `m_item_variants`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`location_id`) REFERENCES `m_locations`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`lot_id`) REFERENCES `t_lots`(`id`) ON UPDATE no action ON DELETE no action,
-	FOREIGN KEY (`stock_status_id`) REFERENCES `m_stock_statuses`(`id`) ON UPDATE no action ON DELETE no action
+	FOREIGN KEY (`stock_status_id`) REFERENCES `m_stock_statuses`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_stock_balances_quantity_check" CHECK(typeof("t_stock_balances"."quantity") = 'integer' and "t_stock_balances"."quantity" >= 0 and "t_stock_balances"."quantity" <= 9007199254740991),
+	CONSTRAINT "t_stock_balances_reserved_check" CHECK(typeof("t_stock_balances"."reserved_quantity") = 'integer' and "t_stock_balances"."reserved_quantity" >= 0 and "t_stock_balances"."reserved_quantity" <= "t_stock_balances"."quantity")
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `t_stock_balances_stock_key_unique` ON `t_stock_balances` (`owner_org_id`,`item_variant_id`,`location_id`,`lot_id`,`stock_status_id`);--> statement-breakpoint
+
 -- 在庫異動明細
 CREATE TABLE `t_stock_movement_details` (
+	`movement_id` integer NOT NULL,
+	`stock_balance_id` integer NOT NULL,
+	`quantity_delta` integer NOT NULL,
 	-- ID（DB自動採番）
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
 	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
 	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
-	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`movement_id`) REFERENCES `t_stock_movements`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`stock_balance_id`) REFERENCES `t_stock_balances`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_stock_movement_details_quantity_check" CHECK(typeof("t_stock_movement_details"."quantity_delta") = 'integer' and "t_stock_movement_details"."quantity_delta" <> 0 and "t_stock_movement_details"."quantity_delta" between -9007199254740991 and 9007199254740991)
 );
 --> statement-breakpoint
 -- 在庫異動
 CREATE TABLE `t_stock_movements` (
+	`work_result_id` integer,
+	`inventory_count_id` integer,
+	`operation_key` text,
 	-- ID（DB自動採番）
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	-- 作成日時（UTC Unix epochミリ秒・作成時に自動設定）
 	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
 	-- 更新日時（UTC Unix epochミリ秒・作成時と更新時に自動設定）
-	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`work_result_id`) REFERENCES `t_work_results`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`inventory_count_id`) REFERENCES `t_inventory_counts`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_stock_movements_source_check" CHECK("t_stock_movements"."work_result_id" is null or "t_stock_movements"."inventory_count_id" is null)
 );
 --> statement-breakpoint
 -- 取引（伝票番号を保持）
@@ -704,13 +694,7 @@ BEGIN
 END;
 
 --> statement-breakpoint
-CREATE TRIGGER `operation_records_created_at_insert` AFTER INSERT ON `operation_records`
-WHEN NEW.created_at = 0 BEGIN
-  UPDATE `operation_records` SET `created_at` = CAST(strftime('%s', 'now') AS INTEGER) * 1000
-  WHERE `operation_id` = NEW.operation_id;
-END;
 
---> statement-breakpoint
 -- API受付の冪等性記録
 CREATE TABLE `api_request_records` (
 	-- ID（DB自動採番）
@@ -816,17 +800,23 @@ CREATE TABLE `s_csv_import_settings` (
 	`name` text NOT NULL,
 	-- 先頭から読み飛ばすCSVレコード数
 	`skip_records` integer DEFAULT 0 NOT NULL,
+	-- 楽観ロック用の版番号
+	`version` integer DEFAULT 1 NOT NULL,
+	-- 最後に更新を確定した冪等キー
+	`last_operation_key` text,
 	-- 作成日時（UTC Unix epochミリ秒・自動設定）
 	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
 	-- 更新日時（UTC Unix epochミリ秒・自動設定）
 	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
 	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`org_id`,`org_office_id`) REFERENCES `m_org_offices`(`org_id`,`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "s_csv_import_settings_version_check" CHECK(typeof("s_csv_import_settings"."version") = 'integer' and "s_csv_import_settings"."version" >= 1 and "s_csv_import_settings"."version" <= 9007199254740991),
 	CONSTRAINT "s_csv_import_settings_skip_records_check" CHECK(typeof("s_csv_import_settings"."skip_records") = 'integer' and "s_csv_import_settings"."skip_records" >= 0)
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `s_csv_import_settings_org_code_unique` ON `s_csv_import_settings` (`org_id`,`code`) WHERE "s_csv_import_settings"."org_office_id" is null;--> statement-breakpoint
 CREATE UNIQUE INDEX `s_csv_import_settings_office_code_unique` ON `s_csv_import_settings` (`org_id`,`org_office_id`,`code`) WHERE "s_csv_import_settings"."org_office_id" is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX `s_csv_import_settings_operation_key_unique` ON `s_csv_import_settings` (`last_operation_key`);--> statement-breakpoint
 ALTER TABLE `t_voucher_import_jobs` ADD `csv_setting_id` integer REFERENCES s_csv_import_settings(id);--> statement-breakpoint
 ALTER TABLE `t_voucher_import_jobs` ADD `voucher_type` text;--> statement-breakpoint
 ALTER TABLE `t_voucher_import_jobs` ADD `csv_mapping_snapshot_json` text;--> statement-breakpoint
@@ -853,4 +843,281 @@ WHEN NEW.updated_at = OLD.updated_at
  AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
 BEGIN
  UPDATE `s_csv_import_mapping_columns` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_stock_balances_stock_key_unique` ON `t_stock_balances` (`owner_org_id`,`item_variant_id`,`location_id`,`lot_id`,`stock_status_id`);
+
+--> statement-breakpoint
+CREATE INDEX `t_stock_movement_details_movement_idx` ON `t_stock_movement_details` (`movement_id`);
+--> statement-breakpoint
+CREATE INDEX `t_stock_movement_details_balance_idx` ON `t_stock_movement_details` (`stock_balance_id`);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_stock_movements_work_result_unique` ON `t_stock_movements` (`work_result_id`);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_stock_movements_inventory_count_unique` ON `t_stock_movements` (`inventory_count_id`);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_stock_movements_operation_key_unique` ON `t_stock_movements` (`operation_key`);
+
+--> statement-breakpoint
+-- 棚卸（在庫キーごとの基準数量・明示計数・承認）
+CREATE TABLE `t_inventory_counts` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`stock_balance_id` integer NOT NULL,
+	`baseline_quantity` integer NOT NULL,
+	`baseline_movement_id` integer DEFAULT 0 NOT NULL,
+	`counted_quantity` integer,
+	`version` integer DEFAULT 1 NOT NULL,
+	`approved_at` integer,
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`stock_balance_id`) REFERENCES `t_stock_balances`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_inventory_counts_movement_check" CHECK(typeof("t_inventory_counts"."baseline_movement_id") = 'integer' and "t_inventory_counts"."baseline_movement_id" >= 0 and "t_inventory_counts"."baseline_movement_id" <= 9007199254740991),
+	CONSTRAINT "t_inventory_counts_baseline_check" CHECK(typeof("t_inventory_counts"."baseline_quantity") = 'integer' and "t_inventory_counts"."baseline_quantity" >= 0 and "t_inventory_counts"."baseline_quantity" <= 9007199254740991),
+	CONSTRAINT "t_inventory_counts_counted_check" CHECK("t_inventory_counts"."counted_quantity" is null or (typeof("t_inventory_counts"."counted_quantity") = 'integer' and "t_inventory_counts"."counted_quantity" >= 0 and "t_inventory_counts"."counted_quantity" <= 9007199254740991)),
+	CONSTRAINT "t_inventory_counts_approval_check" CHECK("t_inventory_counts"."approved_at" is null or ("t_inventory_counts"."counted_quantity" is not null and typeof("t_inventory_counts"."approved_at") = 'integer')),
+	CONSTRAINT "t_inventory_counts_version_check" CHECK(typeof("t_inventory_counts"."version") = 'integer' and "t_inventory_counts"."version" >= 1 and "t_inventory_counts"."version" <= 9007199254740991)
+);
+
+--> statement-breakpoint
+CREATE INDEX `t_inventory_counts_balance_idx` ON `t_inventory_counts` (`stock_balance_id`);
+
+--> statement-breakpoint
+CREATE TRIGGER `t_inventory_counts_updated_at` AFTER UPDATE ON `t_inventory_counts`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_inventory_counts` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+-- 在庫引当（伝票明細と在庫残高の対応）
+CREATE TABLE `t_stock_reservations` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`voucher_detail_id` integer NOT NULL,
+	`stock_balance_id` integer NOT NULL,
+	`quantity` integer NOT NULL,
+	`consumed_quantity` integer DEFAULT 0 NOT NULL,
+	`released` integer DEFAULT 0 NOT NULL,
+	`version` integer DEFAULT 1 NOT NULL,
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`voucher_detail_id`) REFERENCES `t_voucher_details`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`stock_balance_id`) REFERENCES `t_stock_balances`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_stock_reservations_quantity_check" CHECK(typeof("t_stock_reservations"."quantity") = 'integer' and "t_stock_reservations"."quantity" > 0 and "t_stock_reservations"."quantity" <= 9007199254740991),
+	CONSTRAINT "t_stock_reservations_consumed_check" CHECK(typeof("t_stock_reservations"."consumed_quantity") = 'integer' and "t_stock_reservations"."consumed_quantity" >= 0 and "t_stock_reservations"."consumed_quantity" <= "t_stock_reservations"."quantity"),
+	CONSTRAINT "t_stock_reservations_released_check" CHECK("t_stock_reservations"."released" in (0, 1)),
+	CONSTRAINT "t_stock_reservations_version_check" CHECK(typeof("t_stock_reservations"."version") = 'integer' and "t_stock_reservations"."version" >= 1 and "t_stock_reservations"."version" <= 9007199254740991)
+);
+
+--> statement-breakpoint
+CREATE INDEX `t_stock_reservations_voucher_detail_idx` ON `t_stock_reservations` (`voucher_detail_id`);
+
+--> statement-breakpoint
+CREATE INDEX `t_stock_reservations_balance_idx` ON `t_stock_reservations` (`stock_balance_id`);
+
+--> statement-breakpoint
+CREATE TRIGGER `t_stock_reservations_updated_at` AFTER UPDATE ON `t_stock_reservations`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_stock_reservations` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+-- 作業指示内の工程順序
+CREATE TABLE `t_work_order_steps` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`work_order_id` integer NOT NULL,
+	`kind` text NOT NULL,
+	`sequence` integer NOT NULL,
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`work_order_id`) REFERENCES `t_work_orders`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_work_order_steps_kind_check" CHECK("t_work_order_steps"."kind" in ('receiving', 'putaway', 'picking', 'labeling', 'sorting', 'container_sorting', 'shipping')),
+	CONSTRAINT "t_work_order_steps_sequence_check" CHECK(typeof("t_work_order_steps"."sequence") = 'integer' and "t_work_order_steps"."sequence" > 0 and "t_work_order_steps"."sequence" <= 9007199254740991)
+);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_work_order_steps_sequence_unique` ON `t_work_order_steps` (`work_order_id`,`sequence`);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_work_order_steps_kind_unique` ON `t_work_order_steps` (`work_order_id`,`kind`);
+
+--> statement-breakpoint
+CREATE TRIGGER `t_work_order_steps_updated_at` AFTER UPDATE ON `t_work_order_steps`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_work_order_steps` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+-- 作業指示（伝票明細ごとの物流工程）
+CREATE TABLE `t_work_orders` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`voucher_detail_id` integer NOT NULL,
+	`upstream_work_order_id` integer,
+	`sorting_method` text,
+	`planned_quantity` integer NOT NULL,
+	`version` integer DEFAULT 1 NOT NULL,
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`voucher_detail_id`) REFERENCES `t_voucher_details`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`upstream_work_order_id`) REFERENCES `t_work_orders`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_work_orders_not_self_upstream_check" CHECK("t_work_orders"."upstream_work_order_id" is null or "t_work_orders"."upstream_work_order_id" <> "t_work_orders"."id"),
+	CONSTRAINT "t_work_orders_sorting_method_check" CHECK("t_work_orders"."sorting_method" is null or "t_work_orders"."sorting_method" in ('labeling_and_sorting', 'container_sorting')),
+	CONSTRAINT "t_work_orders_quantity_check" CHECK(typeof("t_work_orders"."planned_quantity") = 'integer' and "t_work_orders"."planned_quantity" > 0 and "t_work_orders"."planned_quantity" <= 9007199254740991),
+	CONSTRAINT "t_work_orders_version_check" CHECK(typeof("t_work_orders"."version") = 'integer' and "t_work_orders"."version" >= 1 and "t_work_orders"."version" <= 9007199254740991)
+);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_work_orders_voucher_detail_unique` ON `t_work_orders` (`voucher_detail_id`);
+
+--> statement-breakpoint
+CREATE TRIGGER `t_work_orders_updated_at` AFTER UPDATE ON `t_work_orders`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_work_orders` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+-- 作業実績（部分数量と在庫区分）
+CREATE TABLE `t_work_results` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`work_order_id` integer NOT NULL,
+	`work_kind` text NOT NULL,
+	`quantity` integer NOT NULL,
+	`source_location_id` integer,
+	`destination_location_id` integer,
+	`owner_org_id` integer NOT NULL,
+	`lot_id` integer NOT NULL,
+	`stock_status_id` integer NOT NULL,
+	`delivery_to_office_id` integer,
+	`container_code` text,
+	`operation_key` text NOT NULL,
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`work_order_id`) REFERENCES `t_work_orders`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`source_location_id`) REFERENCES `m_locations`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`destination_location_id`) REFERENCES `m_locations`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`owner_org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`lot_id`) REFERENCES `t_lots`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`stock_status_id`) REFERENCES `m_stock_statuses`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`delivery_to_office_id`) REFERENCES `m_org_offices`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`work_order_id`,`work_kind`) REFERENCES `t_work_order_steps`(`work_order_id`,`kind`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_work_results_quantity_check" CHECK(typeof("t_work_results"."quantity") = 'integer' and "t_work_results"."quantity" > 0 and "t_work_results"."quantity" <= 9007199254740991)
+);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_work_results_operation_key_unique` ON `t_work_results` (`operation_key`);
+
+--> statement-breakpoint
+CREATE INDEX `t_work_results_order_kind_idx` ON `t_work_results` (`work_order_id`,`work_kind`);
+
+--> statement-breakpoint
+CREATE TRIGGER `t_work_results_updated_at` AFTER UPDATE ON `t_work_results`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_work_results` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+ALTER TABLE `api_request_records` ADD `owner_token` text DEFAULT '' NOT NULL;
+
+--> statement-breakpoint
+ALTER TABLE `api_request_records` ADD `lease_expires_at` integer DEFAULT 0 NOT NULL;
+
+--> statement-breakpoint
+ALTER TABLE `t_transactions` ADD `import_job_id` integer REFERENCES t_voucher_import_jobs(id);
+
+--> statement-breakpoint
+ALTER TABLE `t_transactions` ADD `import_key` text;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_details` ADD `import_key` text;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `owner_token` text;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `lease_expires_at` integer;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `content_sha256` text;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `encoding` text DEFAULT 'utf-8' NOT NULL;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `error_code` text;
+
+--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `processed_record_count` integer DEFAULT 0 NOT NULL;
+
+--> statement-breakpoint
+ALTER TABLE `t_vouchers` ADD `import_key` text;
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_transactions_import_unique` ON `t_transactions` (`import_job_id`,`import_key`);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_voucher_details_import_unique` ON `t_voucher_details` (`voucher_id`,`import_key`);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_vouchers_import_unique` ON `t_vouchers` (`transaction_id`,`import_key`);
+
+--> statement-breakpoint
+ALTER TABLE `t_lots` ADD `operation_key` text;
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_lots_operation_key_unique` ON `t_lots` (`operation_key`);
+
+--> statement-breakpoint
+CREATE INDEX `t_work_orders_upstream_idx` ON `t_work_orders` (`upstream_work_order_id`);
+
+--> statement-breakpoint
+-- 在庫引当の工程間配置（同じ引当IDで保持）
+CREATE TABLE `t_stock_reservation_details` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 親の在庫引当ID
+	`reservation_id` integer NOT NULL,
+	-- 引当を保持する在庫残高ID
+	`stock_balance_id` integer NOT NULL,
+	-- この在庫残高に残る引当数量（工程間で加減算）
+	`quantity` integer DEFAULT 0 NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`reservation_id`) REFERENCES `t_stock_reservations`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`stock_balance_id`) REFERENCES `t_stock_balances`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "t_stock_reservation_details_quantity_check" CHECK(typeof("t_stock_reservation_details"."quantity") = 'integer' and "t_stock_reservation_details"."quantity" >= 0 and "t_stock_reservation_details"."quantity" <= 9007199254740991)
+);
+
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_stock_reservation_details_balance_unique` ON `t_stock_reservation_details` (`reservation_id`,`stock_balance_id`);
+
+--> statement-breakpoint
+CREATE INDEX `t_stock_reservation_details_balance_idx` ON `t_stock_reservation_details` (`stock_balance_id`);
+
+--> statement-breakpoint
+
+
+--> statement-breakpoint
+-- 実績が引き継ぐ在庫引当（引当なしはNULL）
+ALTER TABLE `t_work_results` ADD `reservation_id` integer REFERENCES t_stock_reservations(id);
+
+--> statement-breakpoint
+CREATE INDEX `t_work_results_reservation_idx` ON `t_work_results` (`reservation_id`);
+
+--> statement-breakpoint
+CREATE TRIGGER `t_stock_reservation_details_updated_at` AFTER UPDATE ON `t_stock_reservation_details`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_stock_reservation_details` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
 END;

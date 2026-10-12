@@ -4,10 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const backendDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const wranglerPath = join(backendDir, "node_modules", "wrangler", "bin", "wrangler.js");
-const examples = [
-  ["TENANT_A_DB", "record-a", "Tenant A record"],
-  ["TENANT_B_DB", "record-b", "Tenant B record"],
-] as const;
+const bindings = ["TENANT_A_DB", "TENANT_B_DB"] as const;
 
 type SeedRow = Readonly<Record<string, string | number | null>> & { readonly id: number };
 type MasterSeed = { readonly table: string; readonly rows: readonly SeedRow[] };
@@ -98,14 +95,13 @@ function verify(binding: string, complete: boolean): void {
 }
 
 // Check both databases before writing either one.
-for (const [binding] of examples) verify(binding, false);
+for (const binding of bindings) verify(binding, false);
 
-for (const [binding, id, label] of examples) {
+for (const binding of bindings) {
   const statements = masters.flatMap(({ table, rows }) => rows.map((row) => {
     const values = { ...row, deleted_at: null };
     return `INSERT INTO ${table} (${Object.keys(values).join(", ")}) SELECT ${Object.values(values).map(literal).join(", ")} WHERE NOT EXISTS (SELECT 1 FROM ${table} WHERE id = ${row.id})`;
   }));
-  statements.push(`INSERT OR IGNORE INTO probe_records (id, label, enabled, note) VALUES (${literal(id)}, ${literal(label)}, 1, NULL)`);
   execute(binding, statements.join("; "));
   verify(binding, true);
   console.log(`${binding}: verified ${masters.length} master tables; transaction tables were not seeded`);

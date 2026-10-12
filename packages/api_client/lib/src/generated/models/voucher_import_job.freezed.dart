@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VoucherImportJob {
 
- int get jobId; String get fileName; String? get sourceFormat; String get objectKey; int? get csvSettingId; String? get voucherType; VoucherImportJobState get state; DateTime get createdAt; DateTime get updatedAt;
+ int get jobId; String get fileName; String? get sourceFormat; String get objectKey; int? get csvSettingId; String? get voucherType; String? get errorCode; int get processedRecordCount; VoucherImportJobState get state; DateTime get createdAt; DateTime get updatedAt;
 /// Create a copy of VoucherImportJob
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $VoucherImportJobCopyWith<VoucherImportJob> get copyWith => _$VoucherImportJobCo
 @override
 bool operator ==(Object other) {
   final _this = this as VoucherImportJob;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoucherImportJob&&(identical(other.jobId, _this.jobId) || other.jobId == _this.jobId)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.sourceFormat, _this.sourceFormat) || other.sourceFormat == _this.sourceFormat)&&(identical(other.objectKey, _this.objectKey) || other.objectKey == _this.objectKey)&&(identical(other.csvSettingId, _this.csvSettingId) || other.csvSettingId == _this.csvSettingId)&&(identical(other.voucherType, _this.voucherType) || other.voucherType == _this.voucherType)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoucherImportJob&&(identical(other.jobId, _this.jobId) || other.jobId == _this.jobId)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.sourceFormat, _this.sourceFormat) || other.sourceFormat == _this.sourceFormat)&&(identical(other.objectKey, _this.objectKey) || other.objectKey == _this.objectKey)&&(identical(other.csvSettingId, _this.csvSettingId) || other.csvSettingId == _this.csvSettingId)&&(identical(other.voucherType, _this.voucherType) || other.voucherType == _this.voucherType)&&(identical(other.errorCode, _this.errorCode) || other.errorCode == _this.errorCode)&&(identical(other.processedRecordCount, _this.processedRecordCount) || other.processedRecordCount == _this.processedRecordCount)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as VoucherImportJob;
-  return Object.hash(runtimeType,_this.jobId,_this.fileName,_this.sourceFormat,_this.objectKey,_this.csvSettingId,_this.voucherType,_this.state,_this.createdAt,_this.updatedAt);
+  return Object.hash(runtimeType,_this.jobId,_this.fileName,_this.sourceFormat,_this.objectKey,_this.csvSettingId,_this.voucherType,_this.errorCode,_this.processedRecordCount,_this.state,_this.createdAt,_this.updatedAt);
 }
 
 @override
 String toString() {
   final _this = this as VoucherImportJob;
-  return 'VoucherImportJob(jobId: ${_this.jobId}, fileName: ${_this.fileName}, sourceFormat: ${_this.sourceFormat}, objectKey: ${_this.objectKey}, csvSettingId: ${_this.csvSettingId}, voucherType: ${_this.voucherType}, state: ${_this.state}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  return 'VoucherImportJob(jobId: ${_this.jobId}, fileName: ${_this.fileName}, sourceFormat: ${_this.sourceFormat}, objectKey: ${_this.objectKey}, csvSettingId: ${_this.csvSettingId}, voucherType: ${_this.voucherType}, errorCode: ${_this.errorCode}, processedRecordCount: ${_this.processedRecordCount}, state: ${_this.state}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $VoucherImportJobCopyWith<$Res>  {
   factory $VoucherImportJobCopyWith(VoucherImportJob value, $Res Function(VoucherImportJob) _then) = _$VoucherImportJobCopyWithImpl;
 @useResult
 $Res call({
- int jobId, String fileName, String? sourceFormat, String objectKey, int? csvSettingId, String? voucherType, VoucherImportJobState state, DateTime createdAt, DateTime updatedAt
+ int jobId, String fileName, String? sourceFormat, String objectKey, int? csvSettingId, String? voucherType, String? errorCode, int processedRecordCount, VoucherImportJobState state, DateTime createdAt, DateTime updatedAt
 });
 
 
@@ -71,7 +71,7 @@ class _$VoucherImportJobCopyWithImpl<$Res>
 
 /// Create a copy of VoucherImportJob
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? jobId = null,Object? fileName = null,Object? sourceFormat = freezed,Object? objectKey = null,Object? csvSettingId = freezed,Object? voucherType = freezed,Object? state = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? jobId = null,Object? fileName = null,Object? sourceFormat = freezed,Object? objectKey = null,Object? csvSettingId = freezed,Object? voucherType = freezed,Object? errorCode = freezed,Object? processedRecordCount = null,Object? state = null,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(VoucherImportJob(
 jobId: null == jobId ? _self.jobId : jobId // ignore: cast_nullable_to_non_nullable
 as int,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,9 @@ as String,sourceFormat: freezed == sourceFormat ? _self.sourceFormat : sourceFor
 as String?,objectKey: null == objectKey ? _self.objectKey : objectKey // ignore: cast_nullable_to_non_nullable
 as String,csvSettingId: freezed == csvSettingId ? _self.csvSettingId : csvSettingId // ignore: cast_nullable_to_non_nullable
 as int?,voucherType: freezed == voucherType ? _self.voucherType : voucherType // ignore: cast_nullable_to_non_nullable
-as String?,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as String?,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,processedRecordCount: null == processedRecordCount ? _self.processedRecordCount : processedRecordCount // ignore: cast_nullable_to_non_nullable
+as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as VoucherImportJobState,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
@@ -167,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  String? errorCode,  int processedRecordCount,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VoucherImportJob() when $default != null:
-return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.state,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.errorCode,_that.processedRecordCount,_that.state,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -188,10 +190,10 @@ return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  String? errorCode,  int processedRecordCount,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _VoucherImportJob():
-return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.state,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.errorCode,_that.processedRecordCount,_that.state,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +210,10 @@ return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  String? errorCode,  int processedRecordCount,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _VoucherImportJob() when $default != null:
-return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.state,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.errorCode,_that.processedRecordCount,_that.state,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -223,7 +225,7 @@ return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_t
 @JsonSerializable()
 
 class _VoucherImportJob implements VoucherImportJob {
-  const _VoucherImportJob({required this.jobId, required this.fileName, required this.sourceFormat, required this.objectKey, required this.csvSettingId, required this.voucherType, required this.state, required this.createdAt, required this.updatedAt});
+  const _VoucherImportJob({required this.jobId, required this.fileName, required this.sourceFormat, required this.objectKey, required this.csvSettingId, required this.voucherType, required this.errorCode, required this.processedRecordCount, required this.state, required this.createdAt, required this.updatedAt});
   factory _VoucherImportJob.fromJson(Map<String, dynamic> json) => _$VoucherImportJobFromJson(json);
 
 @override final  int jobId;
@@ -232,6 +234,8 @@ class _VoucherImportJob implements VoucherImportJob {
 @override final  String objectKey;
 @override final  int? csvSettingId;
 @override final  String? voucherType;
+@override final  String? errorCode;
+@override final  int processedRecordCount;
 @override final  VoucherImportJobState state;
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
@@ -249,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoucherImportJob&&(identical(other.jobId, jobId) || other.jobId == jobId)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.sourceFormat, sourceFormat) || other.sourceFormat == sourceFormat)&&(identical(other.objectKey, objectKey) || other.objectKey == objectKey)&&(identical(other.csvSettingId, csvSettingId) || other.csvSettingId == csvSettingId)&&(identical(other.voucherType, voucherType) || other.voucherType == voucherType)&&(identical(other.state, state) || other.state == state)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoucherImportJob&&(identical(other.jobId, jobId) || other.jobId == jobId)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.sourceFormat, sourceFormat) || other.sourceFormat == sourceFormat)&&(identical(other.objectKey, objectKey) || other.objectKey == objectKey)&&(identical(other.csvSettingId, csvSettingId) || other.csvSettingId == csvSettingId)&&(identical(other.voucherType, voucherType) || other.voucherType == voucherType)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode)&&(identical(other.processedRecordCount, processedRecordCount) || other.processedRecordCount == processedRecordCount)&&(identical(other.state, state) || other.state == state)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,jobId,fileName,sourceFormat,objectKey,csvSettingId,voucherType,state,createdAt,updatedAt);
+    return Object.hash(runtimeType,jobId,fileName,sourceFormat,objectKey,csvSettingId,voucherType,errorCode,processedRecordCount,state,createdAt,updatedAt);
 }
 
 @override
 String toString() {
-    return 'VoucherImportJob(jobId: $jobId, fileName: $fileName, sourceFormat: $sourceFormat, objectKey: $objectKey, csvSettingId: $csvSettingId, voucherType: $voucherType, state: $state, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'VoucherImportJob(jobId: $jobId, fileName: $fileName, sourceFormat: $sourceFormat, objectKey: $objectKey, csvSettingId: $csvSettingId, voucherType: $voucherType, errorCode: $errorCode, processedRecordCount: $processedRecordCount, state: $state, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -271,7 +275,7 @@ abstract mixin class _$VoucherImportJobCopyWith<$Res> implements $VoucherImportJ
   factory _$VoucherImportJobCopyWith(_VoucherImportJob value, $Res Function(_VoucherImportJob) _then) = __$VoucherImportJobCopyWithImpl;
 @override @useResult
 $Res call({
- int jobId, String fileName, String? sourceFormat, String objectKey, int? csvSettingId, String? voucherType, VoucherImportJobState state, DateTime createdAt, DateTime updatedAt
+ int jobId, String fileName, String? sourceFormat, String objectKey, int? csvSettingId, String? voucherType, String? errorCode, int processedRecordCount, VoucherImportJobState state, DateTime createdAt, DateTime updatedAt
 });
 
 
@@ -288,7 +292,7 @@ class __$VoucherImportJobCopyWithImpl<$Res>
 
 /// Create a copy of VoucherImportJob
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? jobId = null,Object? fileName = null,Object? sourceFormat = freezed,Object? objectKey = null,Object? csvSettingId = freezed,Object? voucherType = freezed,Object? state = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? jobId = null,Object? fileName = null,Object? sourceFormat = freezed,Object? objectKey = null,Object? csvSettingId = freezed,Object? voucherType = freezed,Object? errorCode = freezed,Object? processedRecordCount = null,Object? state = null,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_VoucherImportJob(
 jobId: null == jobId ? _self.jobId : jobId // ignore: cast_nullable_to_non_nullable
 as int,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
@@ -296,7 +300,9 @@ as String,sourceFormat: freezed == sourceFormat ? _self.sourceFormat : sourceFor
 as String?,objectKey: null == objectKey ? _self.objectKey : objectKey // ignore: cast_nullable_to_non_nullable
 as String,csvSettingId: freezed == csvSettingId ? _self.csvSettingId : csvSettingId // ignore: cast_nullable_to_non_nullable
 as int?,voucherType: freezed == voucherType ? _self.voucherType : voucherType // ignore: cast_nullable_to_non_nullable
-as String?,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as String?,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,processedRecordCount: null == processedRecordCount ? _self.processedRecordCount : processedRecordCount // ignore: cast_nullable_to_non_nullable
+as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as VoucherImportJobState,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,

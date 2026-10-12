@@ -8,10 +8,4 @@ void main() {
     expect(values, everyElement(isNotEmpty));
     expect(values.toSet(), hasLength(values.length));
   });
-
-  test('feature catalogs remain application-owned stable contracts', () {
-    expect(ScreenSemanticIds.menu.value, 'screen.menu');
-    expect(InventorySemanticIds.listItem.value, 'inventory.list.item');
-    expect(ScreenSemanticIds.tabbedListSearch.value, 'screen.tabbed-list-search');
-  });
 }

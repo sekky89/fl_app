@@ -234,14 +234,6 @@ depends = ["install:very-good"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 run = "dart pub global run very_good_cli:very_good test --coverage --report-on=lib --collect-coverage-from=all --show-uncovered --exclude-coverage '{**/generated/**,**/*.g.dart,**/*.freezed.dart,**/*.gen.dart,**/*.drift.dart,**/*.mocks.dart,**/*.gr.dart,**/l10n/app_localizations*.dart}' -- --coverage-package='^widgetbook_catalog$'"
 
-[tasks."test:integration"]
-description = "Run the Flutter integration smoke flow on a supported mobile device (pass -d <device>)"
-dir = "{{config_root}}"
-depends = ["install:very-good"]
-env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
-raw_args = true
-run = "dart pub global run very_good_cli:very_good test integration_test/app_smoke_test.dart --"
-
 [tasks."verify:poc"]
 description = "Run the host-independent PoC verification gate"
 run = [

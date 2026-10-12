@@ -32,33 +32,10 @@ abstract class ListStepDefinition with _$ListStepDefinition {
   }) = _ListStepDefinition;
 }
 
-/// Selection scope to which a configured workflow action applies.
-enum ActionTarget {
-  /// The action applies to one item.
-  singleItem,
-
-  /// The action applies to the selected items.
-  selectedItems,
-
-  /// The action applies to every item in the step.
-  entireStep,
-}
-
-/// Action identifier, localized label, and target selection contract.
-@freezed
-abstract class WorkflowActionDefinition with _$WorkflowActionDefinition {
-  /// Declares an action and its target-selection semantics.
-  const factory WorkflowActionDefinition({
-    required String actionId,
-    required LocalizedText label,
-    required ActionTarget target,
-  }) = _WorkflowActionDefinition;
-}
-
 /// Immutable menu entry and the configured two-step business workflow.
 @freezed
 abstract class WorkflowDefinition with _$WorkflowDefinition {
-  /// Declares a menu workflow, its list steps, and available actions.
+  /// Declares a menu workflow and its configured screens.
   const factory WorkflowDefinition({
     required String workflowId,
     required int menuOrder,
@@ -67,7 +44,6 @@ abstract class WorkflowDefinition with _$WorkflowDefinition {
     required String rootRouteId,
     required ListStepDefinition step1,
     required ListStepDefinition step2,
-    required List<WorkflowActionDefinition> actions,
   }) = _WorkflowDefinition;
 }
 
@@ -125,35 +101,7 @@ abstract class SessionConfiguration with _$SessionConfiguration {
     schemaVersion: schemaVersion,
     configurationVersion: configurationVersion,
     currentUser: currentUser,
-    workflows: List.unmodifiable(
-      workflows.map((workflow) => workflow.copyWith(actions: List.unmodifiable(workflow.actions))),
-    ),
+    workflows: List.unmodifiable(workflows),
     routes: List.unmodifiable(routes),
   );
-}
-
-/// Display data for one item in the first workflow list.
-@freezed
-abstract class Step1Item with _$Step1Item {
-  /// Creates display metadata for a first-step item.
-  const factory Step1Item({
-    required String itemId,
-    required String title,
-    required String subtitle,
-    required String status,
-  }) = _Step1Item;
-}
-
-/// Display and quantity data for one item in the second workflow list.
-@freezed
-abstract class Step2Item with _$Step2Item {
-  /// Creates display and quantity metadata for a second-step item.
-  const factory Step2Item({
-    required String itemId,
-    required String title,
-    required String subtitle,
-    required num quantity,
-    required String unit,
-    required String status,
-  }) = _Step2Item;
 }

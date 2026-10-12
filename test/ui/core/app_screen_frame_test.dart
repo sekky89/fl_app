@@ -16,7 +16,7 @@ void main() {
           MaterialApp(
             theme: ThemeData(platform: platform),
             home: AppScreenFrame(
-              semanticId: ScreenSemanticIds.inventoryList,
+              semanticId: LogisticsSemanticIds.screen,
               title: const Text('Fixture'),
               onRefresh: () {
                 calls++;
@@ -53,7 +53,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: AppScreenFrame(
-          semanticId: ScreenSemanticIds.inventoryList,
+          semanticId: LogisticsSemanticIds.screen,
           title: const Text('Fixture'),
           child: ListView(children: const [Text('Content')]),
         ),
@@ -75,7 +75,7 @@ void main() {
           builder: (_, update) {
             setState = update;
             return AppScreenFrame(
-              semanticId: ScreenSemanticIds.inventoryList,
+              semanticId: LogisticsSemanticIds.screen,
               title: const Text('Fixture'),
               loading: isLoading ? const AppScreenLoading(semanticId: FeedbackSemanticIds.loading) : null,
               onRefresh: () async {
@@ -103,7 +103,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: AppScreenFrame(
-          semanticId: ScreenSemanticIds.inventoryList,
+          semanticId: LogisticsSemanticIds.screen,
           title: const Text('Fixture'),
           child: Center(
             child: ElevatedButton(onPressed: () {}, child: const Text('Child action')),
@@ -112,7 +112,7 @@ void main() {
       ),
     );
 
-    final screenSemantics = tester.getSemantics(find.bySemanticsIdentifier(ScreenSemanticIds.inventoryList.value));
+    final screenSemantics = tester.getSemantics(find.bySemanticsIdentifier(LogisticsSemanticIds.screen.value));
     expect(screenSemantics.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
     expect(tester.getSemantics(find.byType(ElevatedButton)).getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
   });
@@ -130,7 +130,7 @@ void main() {
           builder: (context, update) {
             setState = update;
             return AppScreenFrame(
-              semanticId: ScreenSemanticIds.inventoryList,
+              semanticId: LogisticsSemanticIds.screen,
               title: const Text('Fixture'),
               loading: loading,
               bottomNavigationBar: TextButton(onPressed: () => actions++, child: const Text('Bottom action')),

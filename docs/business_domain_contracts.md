@@ -2,13 +2,13 @@
 
 ## 対象と実装段階
 
-ユーザーが指定した「全テーブルにid、属性は後から追加」の方針に従い、新モデルのidentityと合意済みのマスタ参照を先に定義する。作業・棚卸・在庫引当も会話で合意した業務概念として型を追加するが、この変更ではテーブルやHTTP操作を追加しない。
+当初は「全テーブルにid、属性は後から追加」の方針で抽象を定義した。現在はADR 0077〜0079に従い、CSV取り込み、作業計画・部分実績、在庫異動・引当・棚卸のモデル・DB・HTTP操作・画面を接続している。
 
 抽象の配置先はバックエンドの`backend/src/domain`。DB行型・OpenAPI生成型から独立した、readonlyのTypeScript interfaceとする。IDはDBが自動採番するテナントDB内の数値を業務モデルごとに区別する型であり、domainでは採番や受信IDの検証を行わない。
 
 日時属性の型はJavaScript標準のDateとし、日時操作にはdate-fnsを使用する。DB行ではUTC Unix epochミリ秒のnumberを保持し、repositoryがnew Date(ms)／date.getTime()で変換する。モデルにdate-fns固有型を持ち込まない。Dateの変更可能性はreadonlyでは防げないため、受渡し時のコピーと入力を変更しない操作を実装時に保証する。属性追加とライブラリ依存の導入は実際の利用箇所を実装する際に行う。
 
-現時点のモデルには在庫キーと在庫状態の参照を持つが、数量、具体的な状態値・遷移、換算率、基準時点がない。サービスの入出力は初期の契約骨格であり、この型だけで業務計算や妥当性判定が可能になったことを意味しない。属性設計後に入力の充足性と結果の表現を再確認する。
+具体的な数量・工程・基準異動明細をモデルに保持する。logistics_execution.tsで業務計画と入力妥当性を判断し、applicationとrepositoryが取得・条件付き更新・atomic確定を行う。実装と一致しないbusiness_services.tsと独立割当・棚卸明細の初期抽象はADR 0080により削除した。重量換算や実績訂正は含まない。
 
 ## モデル
 
@@ -24,14 +24,14 @@
 | 在庫状態 | StockStatus | 属性は後続設計 |
 | ロット | Lot | Lot.name（null可）、所属は後続設計 |
 | 予定 | Transaction、Voucher、VoucherDetail | Transaction.voucherNumber、Voucher.transactionId、伝票種別・予定日・事業所参照・備考 |
-| 作業 | WorkOrder、WorkOrderDetail、WorkResult、WorkAllocation | 後続設計 |
-| 棚卸 | InventoryCount、InventoryCountDetail | 後続設計 |
-| 在庫引当 | StockReservation、StockReservationDetail | 後続設計 |
-| 在庫 | StockMovement、StockMovementDetail、StockBalance、StockKey | StockBalanceの必須StockKey、異動の参照は後続設計 |
+| 作業 | WorkOrder、WorkOrderDetail、WorkResult | 伝票明細、工程順、予定数量、部分実績、入荷側作業指示、版 |
+| 棚卸 | InventoryCount | 在庫残高、基準数量・異動明細、計数数量、版、承認日時 |
+| 在庫引当 | StockReservation、StockReservationDetail | 伝票明細、総数量・消化数量、在庫残高別の割当、版、解除 |
+| 在庫 | StockMovement、StockMovementDetail、StockBalance、StockKey | 必須StockKey、数量・引当数量、異動原因・符号付き数量 |
 
 商品はItem → ItemPackage → ItemVariantの階層とする。バリエーションにコードは設けず、origin（産地）・specification（規格）をNULL可の文字列で直接保持する。専用マスタへ正規化せず、商品マスタの詳細設計はいったん区切る。新モデルの在庫・伝票明細の商品識別はvariant単位とする方針で、参照属性と荷姿変換時のvariant対応は後続設計で定義する。
 
-すべてのモデルに型付き`id`を持たせる。WorkAllocationは伝票明細と作業指示明細の割当を表すドメイン概念であり、永続化の形は未定義。既存の在庫モデルと同名の概念があっても、旧DB行やAPI DTOを暗黙に代入しない。
+すべてのモデルに型付き`id`を持たせる。現行の予定と作業の対応はWorkOrder.voucherDetailIdで明示し、独立したWorkAllocationを定義しない。既存の在庫モデルと同名の概念があっても、旧DB行やAPI DTOを暗黙に代入しない。
 
 StockKeyはownerOrgId、itemVariantId、locationId、lotId、stockStatusIdの必須参照からなる。荷主はOrg、在庫状態はStockStatusを参照する。Location／LotのnameがnullでもIDは存在する。同じStockKeyの残高は一つとする。ロットの所属整合性、無名レコードの共有範囲、異動・引当へのキー配置は後続設計で決める。
 
@@ -51,18 +51,9 @@ VoucherDetailにはvoucherId・itemVariantId・logisticsStockTypeIdの必須参�
 
 ## サービス
 
-| Interface | 操作 | 入力と出力の境界 |
-| --- | --- | --- |
-| WorkAllocationService | plan | 伝票明細・指示明細・既存割当・割当案 → 作業割当案 |
-| WorkExecutionService | plan | 指示・割当・既存実績・今回の実績案 → 実績と指示の更新案 |
-| StockMovementService | plan | 指示・実績・異動案 → 在庫異動案 |
-| PackageConversionService | plan | 変換元・変換先の荷姿と異動案 → 荷姿変換案 |
-| InventoryCountService | plan | 棚卸・基準在庫・現在在庫・後続異動・調整案 → 棚卸調整案 |
-| StockReservationService | reserve/change/release/consume | 対象予定・在庫・既存引当・変更案・実績 → 引当更新案 |
+現行の純粋な規則はLogisticsFlowService（DC・TC1・TC2の工程）、VoucherValidationService（伝票事業所条件）、VoucherImportService（受付入力）、VoucherCsvMappingService（列割当）、CSV変換、planLogisticsWorkとvalidateLogisticsResultに分ける。いずれもHTTP、DB、repositoryを呼ばない。実行時の取得・保存・時刻取得はapplicationとrepositoryが持つ。
 
-同期処理として定義し、HTTP、DB、repository、clock、ID generatorを呼ばない。新規記録の案はBusinessDraftでIDを持たず、repositoryがDB登録時に採番結果を取得する。既存記録の変更・解除・消化の案は現在のIDを保持する。新規の在庫引当にはStockReservationDraftPlan、登録済みの引当にはStockReservationPlanを使う。異動・引当消化の判断では保存前の実績案も受け取れるようにし、ID取得のために実績だけを先に確定しない。親子の新規記録を原子的に保存する際の採番結果の受渡しは、関連属性とrepositoryを実装する時に定義する。配列もreadonlyとして、入力snapshotを変更しない契約とする。入力collectionの防御的コピーや実行時のimmutable化は実装時に確認する。
-
-結果は`DomainDecision`のaccepted/rejectedで区別する。acceptedは純粋な判断結果であり、業務の確定・DBへの保存成功ではない。rejectedは型付きの対象参照を一つ以上持つ。業務エラーの理由・分類は属性と条件が決まってから追加し、現段階では任意文字列やunknownのpayloadで代用しない。
+WorkOrder、工程、WorkResult、StockReservation／Detail、InventoryCount、StockMovement／Detail、StockBalanceは実装済みの属性と参照を持つ。型が存在するだけで未実装の荷姿変換や独立した作業割当を保証したことにはしない。旧business_services.tsの未使用Input/Plan群は現行の入出力と一致しないため削除した（ADR 0080）。
 
 ## APIとの境界
 
@@ -83,16 +74,16 @@ APIのrequest/responseは業務操作と利用側の目的に合わせて設計�
 ## 後続設計で満たす契約
 
 - 作業割当と在庫引当を分ける。指示の割当だけで在庫を確保したことにしない。
-- 引当は現物在庫を増減させない。出庫・出荷が同じ荷物を扱う場合は、工程間で論理的な引当identityを維持し、二重引当や出荷待ち在庫の早期解放を防ぐ。consumeを呼ぶ工程と変更後の状態は、属性設計で確定する。
-- 実績と在庫異動は一括確定する。仕分で分類だけを変更した場合の実績から、在庫増減を生成しない。StockMovementServiceの入力でその区別を表せるようにする。
-- 棚卸は未計数とゼロ計数を区別する。基準在庫のidentity・cutoffと、その後の異動を照合できる型を追加する。時点を比較できない差異は承認しない。入出庫停止か異動照合かの業務方針は未決定。
-- 荷姿変換は確定時の換算関係を在庫異動に保存し、後のマスタ変更で履歴を再解釈しない。PackageConversionPlanにそのsnapshotを追加するまでは計上処理に使用しない。
-- 予定超過、マイナス在庫、部分引当、在庫の選定順、取消・訂正の詳細は未確定。現在のinterfaceはこれらの規則を実装していない。
+- 引当は現物在庫を増減させない。出庫では同じ引当identityの在庫残高別割当を出荷待ちロケーションへ移す。部分出庫にも対応し、出荷時だけ消化する。移送後の数量変更は競合として拒否し、解除・再引当を明示する。解除では全割当の未消化分を解放する。
+- 実績と在庫異動は一括確定する。仕分で分類だけを変更した場合の実績から、在庫増減を生成しない。現行ではlabelingの実績に数量異動を伴わせず、物理移動を伴う仕分は元先の符号付き異動を一括保存する。
+- 棚卸は未計数とゼロ計数を区別する。基準数量と開始時点の最新異動明細IDを保持し、以後に異動があれば承認を拒否する。数量が往復して元へ戻った場合も拒否する。
+- 荷姿変換は確定時の換算関係を在庫異動に保存し、後のマスタ変更で履歴を再解釈しない。この処理は未実装であり、具体的な変換APIの要件が固まるまで初期Plan型を保持しない。
+- 予定超過、マイナス在庫、部分引当、在庫の選定順、取消・訂正の詳細は未確定。現在の物流操作は過剰実績・負在庫・過剰引当を拒否する。選定順・取消・訂正の規則は未実装と区別する。
 - 残高は異動から再構築できる集計とする。残数・過剰引当・二重確定・snapshotの競合はDBで最終保証する。
 
 ## 既存経路との関係
 
-旧マスタ・伝票・作業・在庫・棚卸・workflow業務APIと旧テーブルは、新APIの実装を待たず廃止する（ADR 0070）。認証・セッション設定・操作記録は保持する。新interfaceは未接続の抽象であり、今後、業務操作ごとのAPIとadapterを定義する。Flutterの旧業務adapterは既存の型付きエラーで利用不可を返す。
+旧業務APIと旧テーブルは廃止し、認証・セッション設定・現行api_request_recordsは保持する（ADR 0080）。新しい物流・在庫・CSV操作はOpenAPIとFlutterの物流adapterで接続した。旧fixture向けadapter、probe_records、operation_records、汎用操作照会APIは保持しない。
 
 設定ドメインはOrgSetting・OrgOfficeSetting・UserSettingを定義し、対応するマスタの必須参照とcode・valueを持つ。値は現段階では文字列で保持する。継承・優先順位や操作は未定義である。
 
@@ -100,7 +91,7 @@ m_・t_・s_のcreated_at・updated_atはDBのDEFAULTで作成時に自動設定
 
 ## 検証範囲
 
-テストはユーザーの方針に従って保留する。バックエンドの型検査、構造検証、差分確認を行う。型が成立しても業務動作の検証にはならず、サービス実装・新業務API接続は未実施。ローカルD1にはマイグレーションとマスタseedを適用し、リモート環境には適用しない。
+テストはユーザーの方針に従って保留する。バックエンドの型検査、構造検証、差分確認を行う。型が成立しても業務動作の検証にはならず、生成型と実装済み経路は接続済みであり、テストスイートと実機検証は完了扱いしない。ローカルD1にはマイグレーションとマスタseedを適用し、リモート環境には適用しない。
 
 ## 更新確定・冪等性・競合制御
 
@@ -110,7 +101,7 @@ m_・t_・s_のcreated_at・updated_atはDBのDEFAULTで作成時に自動設定
 
 在庫の加算可能な差分はDBの加算式で更新し、全更新へのversion一致は要求しない。非負・引当可能残数等を保証する条件はDBの同じ原子的処理内で検査し、0行更新を成功にしない。所属・設定・状態の変更等、読取状態に依存する競合が必要な箇所に楽観ロックを使う。R2・Queue・印刷との処理はDBのatomic境界外とする。
 
-取り込みジョブ登録APIはapi_request_recordsを受付claimに使い、ジョブ作成と201応答保存をD1 batchでatomicに確定する。DC・TC1・TC2の計画と伝票事業所の検証は純粋なサービスとして実装済みだが、実作業・在庫更新APIへの接続はこれから行う（ADR 0074）。
+取り込みジョブ登録APIはapi_request_recordsを受付claimに使い、ジョブ作成と201応答保存をD1 batchでatomicに確定する。DC・TC1・TC2の計画と伝票事業所の検証は純粋なサービスとして実装済みだが、実作業・在庫更新APIはADR 0078で接続した。
 
 ## 実装済みの最初のサービス
 

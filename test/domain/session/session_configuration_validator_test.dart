@@ -3,7 +3,7 @@ import 'package:fl_app/domain/session/session_configuration_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const supportedScreenIds = {'workflow_step1', 'workflow_step2', 'inventory_review'};
+  const supportedScreenIds = {'logistics_hub', 'logistics_work', 'sample_review'};
 
   test('accepts a supported two-step workflow', () {
     expect(SessionConfigurationValidator.validate(_configuration(), supportedScreenIds: supportedScreenIds), isEmpty);
@@ -53,7 +53,7 @@ void main() {
       routes: const [
         RouteDefinition(
           routeId: 'step1',
-          screenId: 'workflow_step1',
+          screenId: 'logistics_hub',
           path: '/step1',
           parentRouteId: 'step2',
           presentation: RoutePresentation.page,
@@ -61,7 +61,7 @@ void main() {
         ),
         RouteDefinition(
           routeId: 'step2',
-          screenId: 'workflow_step2',
+          screenId: 'logistics_work',
           path: '/step2',
           parentRouteId: 'step1',
           presentation: RoutePresentation.page,
@@ -89,7 +89,7 @@ void main() {
         ...base.routes,
         const RouteDefinition(
           routeId: 'orphan-review',
-          screenId: 'inventory_review',
+          screenId: 'sample_review',
           path: '/orphan/:workflowId',
           presentation: RoutePresentation.page,
           scope: RouteScope.page,
@@ -118,17 +118,16 @@ void main() {
         WorkflowDefinition(
           workflowId: workflow.workflowId,
           menuOrder: workflow.menuOrder,
-          menuLabel: const LocalizedText(ja: '', en: 'Inventory'),
+          menuLabel: const LocalizedText(ja: '', en: 'Sample'),
           iconKey: workflow.iconKey,
           rootRouteId: workflow.rootRouteId,
           step1: workflow.step1,
           step2: const ListStepDefinition(
             stepId: 'step2',
-            screenId: 'workflow_step2',
+            screenId: 'logistics_work',
             routeId: 'step2',
             title: LocalizedText(ja: '商品', en: '   '),
           ),
-          actions: workflow.actions,
         ),
       ],
       routes: base.routes,
@@ -139,7 +138,7 @@ void main() {
         invalid,
         supportedScreenIds: supportedScreenIds,
       ).where((issue) => issue.code == ConfigurationIssueCode.missingLocale).map((issue) => issue.subject),
-      containsAll(<String>['workflow:inventory:menuLabel:ja', 'workflow:inventory:step2:title:en']),
+      containsAll(<String>['workflow:sample:menuLabel:ja', 'workflow:sample:step2:title:en']),
     );
   });
 
@@ -169,37 +168,36 @@ SessionConfiguration _configuration() => const SessionConfiguration(
   currentUser: CurrentUser(userId: 'user', displayName: 'Test User'),
   workflows: [
     WorkflowDefinition(
-      workflowId: 'inventory',
+      workflowId: 'sample',
       menuOrder: 0,
-      menuLabel: LocalizedText(ja: '棚卸', en: 'Inventory'),
-      iconKey: 'inventory',
+      menuLabel: LocalizedText(ja: 'サンプル', en: 'Sample'),
+      iconKey: 'sample',
       rootRouteId: 'step1',
       step1: ListStepDefinition(
         stepId: 'step1',
-        screenId: 'workflow_step1',
+        screenId: 'logistics_hub',
         routeId: 'step1',
         title: LocalizedText(ja: 'エリア', en: 'Area'),
       ),
       step2: ListStepDefinition(
         stepId: 'step2',
-        screenId: 'workflow_step2',
+        screenId: 'logistics_work',
         routeId: 'step2',
         title: LocalizedText(ja: '商品', en: 'Items'),
       ),
-      actions: [],
     ),
   ],
   routes: [
     RouteDefinition(
       routeId: 'step1',
-      screenId: 'workflow_step1',
+      screenId: 'logistics_hub',
       path: '/workflows/:workflowId/step-1',
       presentation: RoutePresentation.page,
       scope: RouteScope.businessFlow,
     ),
     RouteDefinition(
       routeId: 'step2',
-      screenId: 'workflow_step2',
+      screenId: 'logistics_work',
       path: '/workflows/:workflowId/step-2/:step1ItemId',
       parentRouteId: 'step1',
       presentation: RoutePresentation.page,
