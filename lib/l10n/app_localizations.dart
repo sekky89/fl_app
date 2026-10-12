@@ -212,12 +212,6 @@ abstract class AppLocalizations {
   /// **'実行処理はAPI契約の確定後に接続します。'**
   String get previewMessage;
 
-  /// No description provided for @workflowSummary.
-  ///
-  /// In ja, this message translates to:
-  /// **'棚を選択 → 商品をカウント → 確認して送信'**
-  String get workflowSummary;
-
   /// No description provided for @discard.
   ///
   /// In ja, this message translates to:
@@ -937,6 +931,42 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'予期しない問題が発生しました。操作結果を再取得して確認し、問題が続く場合は管理者へ連絡してください。'**
   String get logisticsErrorUnexpected;
+
+  /// No description provided for @logisticsDiscardUnsavedSetting.
+  ///
+  /// In ja, this message translates to:
+  /// **'未保存の設定変更を破棄しますか？'**
+  String get logisticsDiscardUnsavedSetting;
+
+  /// No description provided for @logisticsChangeImportScope.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定・ファイル・取込状態をクリアして対象を変更しますか？'**
+  String get logisticsChangeImportScope;
+
+  /// No description provided for @logisticsNext.
+  ///
+  /// In ja, this message translates to:
+  /// **'次へ'**
+  String get logisticsNext;
+
+  /// No description provided for @logisticsPrintDialogOpened.
+  ///
+  /// In ja, this message translates to:
+  /// **'印刷設定を開きました。ラベリング実績は別途確認してください。'**
+  String get logisticsPrintDialogOpened;
+
+  /// No description provided for @logisticsSearchChoices.
+  ///
+  /// In ja, this message translates to:
+  /// **'候補を検索'**
+  String get logisticsSearchChoices;
+
+  /// No description provided for @logisticsLabelingUnavailableForContainerSorting.
+  ///
+  /// In ja, this message translates to:
+  /// **'この作業計画はコンテナ仕分のため、仕分ラベルの印刷・ラベリング実績登録はできません。'**
+  String get logisticsLabelingUnavailableForContainerSorting;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -4,9 +4,9 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'list_step_definition.dart';
 import 'localized_text.dart';
 import 'technical_id.dart';
+import 'workflow_step_definition.dart';
 
 part 'workflow_definition.freezed.dart';
 part 'workflow_definition.g.dart';
@@ -21,8 +21,7 @@ abstract class WorkflowDefinition with _$WorkflowDefinition {
     /// Stable icon identifier registered in the application
     required String iconKey,
     required TechnicalId rootRouteId,
-    required ListStepDefinition step1,
-    required ListStepDefinition step2,
+    required List<WorkflowStepDefinition> steps,
   }) = _WorkflowDefinition;
 
   factory WorkflowDefinition.fromJson(Map<String, Object?> json) => _$WorkflowDefinitionFromJson(json);

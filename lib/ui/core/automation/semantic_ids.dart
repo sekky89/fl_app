@@ -10,6 +10,87 @@ abstract final class ScreenSemanticIds {
 
   /// Workflow menu screen root.
   static const menu = ds.SemanticId('screen.menu');
+
+  /// Receiving partner screen root.
+  static const receivingPartner = ds.SemanticId('screen.receiving.partner');
+
+  /// Receiving item screen root.
+  static const receivingItem = ds.SemanticId('screen.receiving.item');
+
+  /// Receiving work screen root.
+  static const receivingWork = ds.SemanticId('screen.receiving.work');
+
+  /// Putaway item screen root.
+  static const putawayItem = ds.SemanticId('screen.putaway.item');
+
+  /// Putaway location screen root.
+  static const putawayLocation = ds.SemanticId('screen.putaway.location');
+
+  /// Putaway work screen root.
+  static const putawayWork = ds.SemanticId('screen.putaway.work');
+
+  /// Picking partner screen root.
+  static const pickingPartner = ds.SemanticId('screen.picking.partner');
+
+  /// Picking office screen root.
+  static const pickingOffice = ds.SemanticId('screen.picking.office');
+
+  /// Picking item screen root.
+  static const pickingItem = ds.SemanticId('screen.picking.item');
+
+  /// Picking work screen root.
+  static const pickingWork = ds.SemanticId('screen.picking.work');
+
+  /// Labeling partner screen root.
+  static const labelingPartner = ds.SemanticId('screen.labeling.partner');
+
+  /// Labeling item screen root.
+  static const labelingItem = ds.SemanticId('screen.labeling.item');
+
+  /// Labeling print screen root.
+  static const labelingPrint = ds.SemanticId('screen.labeling.print');
+
+  /// Sorting partner screen root.
+  static const sortingPartner = ds.SemanticId('screen.sorting.partner');
+
+  /// Sorting item screen root.
+  static const sortingItem = ds.SemanticId('screen.sorting.item');
+
+  /// Sorting destination screen root.
+  static const sortingDestination = ds.SemanticId('screen.sorting.destination');
+
+  /// Sorting work screen root.
+  static const sortingWork = ds.SemanticId('screen.sorting.work');
+
+  /// Shipping partner screen root.
+  static const shippingPartner = ds.SemanticId('screen.shipping.partner');
+
+  /// Shipping destination screen root.
+  static const shippingDestination = ds.SemanticId('screen.shipping.destination');
+
+  /// Shipping inspection screen root.
+  static const shippingInspection = ds.SemanticId('screen.shipping.inspection');
+
+  /// Stock overview screen root.
+  static const stockOverview = ds.SemanticId('screen.stock.overview');
+
+  /// Stock edit screen root.
+  static const stockEdit = ds.SemanticId('screen.stock.edit');
+
+  /// Stock reservations screen root.
+  static const stockReservations = ds.SemanticId('screen.stock.reservations');
+
+  /// Stock counts screen root.
+  static const stockCounts = ds.SemanticId('screen.stock.counts');
+
+  /// Imports scope screen root.
+  static const importsScope = ds.SemanticId('screen.imports.scope');
+
+  /// Imports settings screen root.
+  static const importsSettings = ds.SemanticId('screen.imports.settings');
+
+  /// Imports upload screen root.
+  static const importsUpload = ds.SemanticId('screen.imports.upload');
 }
 
 /// Stable controls and observable states for authentication and session loading.
@@ -53,6 +134,12 @@ abstract final class MenuSemanticIds {
   /// Individual workflow choice.
   static const option = ds.SemanticId('menu.option');
 
+  /// Identifies a code-registered workflow choice independently of its label.
+  static ds.SemanticId workflowOption(String workflowId) {
+    assert(RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(workflowId), 'Workflow identity must be technical');
+    return ds.SemanticId('menu.option.$workflowId');
+  }
+
   /// Menu loading feedback.
   static const loading = ds.SemanticId('menu.loading');
 
@@ -88,6 +175,39 @@ abstract final class FeedbackSemanticIds {
 
 /// Stable logistics controls and observable operation states.
 abstract final class LogisticsSemanticIds {
+  /// Confirmed workflow outcome.
+  static const notice = ds.SemanticId('logistics.notice');
+
+  /// Reload persisted partial work progress.
+  static const refreshWork = ds.SemanticId('logistics.refresh-work');
+
+  /// Load the allocations matching the current stock.
+  static const loadReservations = ds.SemanticId('logistics.load-reservations');
+
+  /// Select the allocation for an outbound result.
+  static const workReservation = ds.SemanticId('logistics.work-reservation');
+
+  /// Confirm item quantity and consignee inspection.
+  static const shipmentCheck = ds.SemanticId('logistics.shipment-check');
+
+  /// Choose the TC2 sorting method before work preparation.
+  static const sortingMethod = ds.SemanticId('logistics.sorting-method');
+
+  /// Returns to the previous stage through a typed navigation intent.
+  static const back = ds.SemanticId('logistics.back');
+
+  /// Identifies one counterparty choice without exposing its display name.
+  static ds.SemanticId partnerRow(int id) {
+    assert(id > 0, 'Partner identity must be positive');
+    return ds.SemanticId('logistics.partner.$id');
+  }
+
+  /// Identifies one office choice without exposing its display name.
+  static ds.SemanticId officeRow(int id) {
+    assert(id > 0, 'Office identity must be positive');
+    return ds.SemanticId('logistics.office.$id');
+  }
+
   /// Logistics approve count observable control.
   static const approveCount = ds.SemanticId('logistics.approve_count');
 
@@ -232,17 +352,96 @@ abstract final class LogisticsSemanticIds {
     return ds.SemanticId('logistics.stock.row.$stockBalanceId');
   }
 
+  /// Identifies one voucher-detail candidate without exposing display data.
+  static ds.SemanticId candidateRow(int voucherDetailId) {
+    assert(voucherDetailId > 0, 'Candidate identity must be positive');
+    return ds.SemanticId('logistics.candidate.row.$voucherDetailId');
+  }
+
   /// Logistics importStatus observable control.
   static const importStatus = ds.SemanticId('logistics.importStatus');
+}
+
+/// Stable row identities for stock administration screens.
+abstract final class StockSemanticIds {
+  /// Identifies a reservation without exposing quantities or labels.
+  static ds.SemanticId reservationRow(int id) {
+    assert(id > 0, 'Reservation identity must be positive');
+    return ds.SemanticId('stock.reservation.$id');
+  }
+
+  /// Identifies a saved inventory count.
+  static ds.SemanticId countRow(int id) {
+    assert(id > 0, 'Count identity must be positive');
+    return ds.SemanticId('stock.count.$id');
+  }
+}
+
+/// Confirmation controls for explicit import draft and scope changes.
+abstract final class ImportsSemanticIds {
+  /// confirm setting discard confirmation control.
+  static const confirmSettingDiscard = ds.SemanticId('imports.confirm-setting-discard');
+
+  /// confirm scope change confirmation control.
+  static const confirmScopeChange = ds.SemanticId('imports.confirm-scope-change');
+
+  /// cancel discard confirmation control.
+  static const cancelDiscard = ds.SemanticId('imports.cancel-discard');
+
+  /// discard confirmation control.
+  static const discard = ds.SemanticId('imports.discard');
+
+  /// Identifies one saved column-mapping setting.
+  static ds.SemanticId settingRow(int id) {
+    assert(id > 0, 'Setting identity must be positive');
+    return ds.SemanticId('imports.setting.$id');
+  }
+
+  /// Identifies one code-declared CSV field input independently of its column.
+  static ds.SemanticId mappingField(String fieldKey) {
+    assert(RegExp(r'^[A-Za-z][A-Za-z0-9.]*$').hasMatch(fieldKey), 'Mapping field must be technical');
+    return ds.SemanticId('imports.mapping.$fieldKey');
+  }
 }
 
 /// Catalog of application automation identifiers.
 abstract final class SemanticIds {
   /// All fixed identifiers; dynamically indexed identifiers are supplied separately.
   static const all = <ds.SemanticId>[
+    ImportsSemanticIds.confirmSettingDiscard,
+    ImportsSemanticIds.confirmScopeChange,
+    ImportsSemanticIds.cancelDiscard,
+    ImportsSemanticIds.discard,
     ScreenSemanticIds.startupFailure,
     ScreenSemanticIds.login,
     ScreenSemanticIds.menu,
+    ScreenSemanticIds.receivingPartner,
+    ScreenSemanticIds.receivingItem,
+    ScreenSemanticIds.receivingWork,
+    ScreenSemanticIds.putawayItem,
+    ScreenSemanticIds.putawayLocation,
+    ScreenSemanticIds.putawayWork,
+    ScreenSemanticIds.pickingPartner,
+    ScreenSemanticIds.pickingOffice,
+    ScreenSemanticIds.pickingItem,
+    ScreenSemanticIds.pickingWork,
+    ScreenSemanticIds.labelingPartner,
+    ScreenSemanticIds.labelingItem,
+    ScreenSemanticIds.labelingPrint,
+    ScreenSemanticIds.sortingPartner,
+    ScreenSemanticIds.sortingItem,
+    ScreenSemanticIds.sortingDestination,
+    ScreenSemanticIds.sortingWork,
+    ScreenSemanticIds.shippingPartner,
+    ScreenSemanticIds.shippingDestination,
+    ScreenSemanticIds.shippingInspection,
+    ScreenSemanticIds.stockOverview,
+    ScreenSemanticIds.stockEdit,
+    ScreenSemanticIds.stockReservations,
+    ScreenSemanticIds.stockCounts,
+    ScreenSemanticIds.importsScope,
+    ScreenSemanticIds.importsSettings,
+    ScreenSemanticIds.importsUpload,
     LoginSemanticIds.form,
     LoginSemanticIds.submit,
     LoginSemanticIds.loading,
@@ -263,7 +462,14 @@ abstract final class SemanticIds {
     FeedbackSemanticIds.dialog,
     FeedbackSemanticIds.dialogConfirm,
     FeedbackSemanticIds.dialogCancel,
+    LogisticsSemanticIds.notice,
+    LogisticsSemanticIds.refreshWork,
+    LogisticsSemanticIds.loadReservations,
+    LogisticsSemanticIds.workReservation,
+    LogisticsSemanticIds.shipmentCheck,
+    LogisticsSemanticIds.sortingMethod,
     LogisticsSemanticIds.approveCount,
+    LogisticsSemanticIds.back,
     LogisticsSemanticIds.changeReservation,
     LogisticsSemanticIds.confirmWork,
     LogisticsSemanticIds.container,

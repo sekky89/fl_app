@@ -22,7 +22,7 @@ void main() {
         targetRouteId: 'fixture-work',
         activeRoutes: const [activeStep2],
       ),
-      'logistics_work',
+      'receiving_work',
     );
   });
 
@@ -33,7 +33,7 @@ void main() {
         targetRouteId: 'fixture-work',
         activeRoutes: const [activeStep2],
       ),
-      'logistics_work',
+      'receiving_work',
     );
   });
 
@@ -44,7 +44,7 @@ void main() {
         targetRouteId: 'fixture-work',
         activeRoutes: const [activeStep2],
       ),
-      'logistics_work',
+      'receiving_work',
     );
   });
 
@@ -59,7 +59,7 @@ void main() {
         targetRouteId: 'fixture-root',
         activeRoutes: const [active],
       ),
-      'logistics_hub',
+      'receiving_partner',
     );
     expect(
       duplicateScreenId(
@@ -67,7 +67,7 @@ void main() {
         targetRouteId: 'fixture-root',
         activeRoutes: const [active],
       ),
-      'logistics_hub',
+      'receiving_partner',
     );
   });
 

@@ -3,9 +3,9 @@ import 'package:fl_app/domain/session/session_configuration_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const supportedScreenIds = {'logistics_hub', 'logistics_work', 'sample_review'};
+  const supportedScreenIds = {'receiving_partner', 'receiving_item', 'receiving_work', 'sample_review'};
 
-  test('accepts a supported two-step workflow', () {
+  test('accepts a supported multi-stage workflow', () {
     expect(SessionConfigurationValidator.validate(_configuration(), supportedScreenIds: supportedScreenIds), isEmpty);
   });
 
@@ -38,7 +38,7 @@ void main() {
         ConfigurationIssueCode.duplicateRoutePath,
         ConfigurationIssueCode.unknownScreen,
         ConfigurationIssueCode.missingParent,
-        ConfigurationIssueCode.invalidWorkflowSteps,
+        ConfigurationIssueCode.invalidRouteContract,
       ]),
     );
   });
@@ -53,7 +53,7 @@ void main() {
       routes: const [
         RouteDefinition(
           routeId: 'step1',
-          screenId: 'logistics_hub',
+          screenId: 'receiving_partner',
           path: '/step1',
           parentRouteId: 'step2',
           presentation: RoutePresentation.page,
@@ -61,7 +61,7 @@ void main() {
         ),
         RouteDefinition(
           routeId: 'step2',
-          screenId: 'logistics_work',
+          screenId: 'receiving_item',
           path: '/step2',
           parentRouteId: 'step1',
           presentation: RoutePresentation.page,
@@ -121,13 +121,16 @@ void main() {
           menuLabel: const LocalizedText(ja: '', en: 'Sample'),
           iconKey: workflow.iconKey,
           rootRouteId: workflow.rootRouteId,
-          step1: workflow.step1,
-          step2: const ListStepDefinition(
-            stepId: 'step2',
-            screenId: 'logistics_work',
-            routeId: 'step2',
-            title: LocalizedText(ja: '商品', en: '   '),
-          ),
+          steps: [
+            workflow.steps.first,
+            const WorkflowStepDefinition(
+              stepId: 'item',
+              screenId: 'receiving_item',
+              routeId: 'step2',
+              title: LocalizedText(ja: '商品', en: '   '),
+            ),
+            ...workflow.steps.skip(2),
+          ],
         ),
       ],
       routes: base.routes,
@@ -138,7 +141,7 @@ void main() {
         invalid,
         supportedScreenIds: supportedScreenIds,
       ).where((issue) => issue.code == ConfigurationIssueCode.missingLocale).map((issue) => issue.subject),
-      containsAll(<String>['workflow:sample:menuLabel:ja', 'workflow:sample:step2:title:en']),
+      containsAll(<String>['workflow:receiving:menuLabel:ja', 'workflow:receiving:item:title:en']),
     );
   });
 
@@ -163,45 +166,23 @@ void main() {
 }
 
 SessionConfiguration _configuration() => const SessionConfiguration(
-  schemaVersion: 1,
+  schemaVersion: 2,
   configurationVersion: 'test',
   currentUser: CurrentUser(userId: 'user', displayName: 'Test User'),
   workflows: [
     WorkflowDefinition(
-      workflowId: 'sample',
-      menuOrder: 0,
-      menuLabel: LocalizedText(ja: 'サンプル', en: 'Sample'),
-      iconKey: 'sample',
-      rootRouteId: 'step1',
-      step1: ListStepDefinition(
-        stepId: 'step1',
-        screenId: 'logistics_hub',
-        routeId: 'step1',
-        title: LocalizedText(ja: 'エリア', en: 'Area'),
-      ),
-      step2: ListStepDefinition(
-        stepId: 'step2',
-        screenId: 'logistics_work',
-        routeId: 'step2',
-        title: LocalizedText(ja: '商品', en: 'Items'),
-      ),
+      workflowId: 'receiving', menuOrder: 0, menuLabel: LocalizedText(ja: '入荷', en: 'Receiving'),
+      iconKey: 'sample', rootRouteId: 'step1',
+      steps: [
+        WorkflowStepDefinition(stepId: 'partner', screenId: 'receiving_partner', routeId: 'step1', title: LocalizedText(ja: '取引先', en: 'Partner')),
+        WorkflowStepDefinition(stepId: 'item', screenId: 'receiving_item', routeId: 'step2', title: LocalizedText(ja: '商品', en: 'Items')),
+        WorkflowStepDefinition(stepId: 'work', screenId: 'receiving_work', routeId: 'step3', title: LocalizedText(ja: '実績', en: 'Work')),
+      ],
     ),
   ],
   routes: [
-    RouteDefinition(
-      routeId: 'step1',
-      screenId: 'logistics_hub',
-      path: '/workflows/:workflowId/step-1',
-      presentation: RoutePresentation.page,
-      scope: RouteScope.businessFlow,
-    ),
-    RouteDefinition(
-      routeId: 'step2',
-      screenId: 'logistics_work',
-      path: '/workflows/:workflowId/step-2/:step1ItemId',
-      parentRouteId: 'step1',
-      presentation: RoutePresentation.page,
-      scope: RouteScope.page,
-    ),
+    RouteDefinition(routeId: 'step1', screenId: 'receiving_partner', path: '/receiving', presentation: RoutePresentation.page, scope: RouteScope.businessFlow),
+    RouteDefinition(routeId: 'step2', screenId: 'receiving_item', path: '/receiving/items', parentRouteId: 'step1', presentation: RoutePresentation.page, scope: RouteScope.page),
+    RouteDefinition(routeId: 'step3', screenId: 'receiving_work', path: '/receiving/items/work', parentRouteId: 'step2', presentation: RoutePresentation.page, scope: RouteScope.page),
   ],
 );

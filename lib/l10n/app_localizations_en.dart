@@ -82,9 +82,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previewMessage => 'Action execution will be connected after its API contract is finalized.';
 
   @override
-  String get workflowSummary => 'Select shelf → Count items → Review and submit';
-
-  @override
   String get discard => 'Discard';
 
   @override
@@ -452,4 +449,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logisticsErrorUnexpected =>
       'An unexpected problem occurred. Reload and verify the operation result. Contact your administrator if the problem continues.';
+
+  @override
+  String get logisticsDiscardUnsavedSetting => 'Discard unsaved setting changes?';
+
+  @override
+  String get logisticsChangeImportScope => 'Clear the current setting, file and import status to change scope?';
+
+  @override
+  String get logisticsNext => 'Next';
+
+  @override
+  String get logisticsPrintDialogOpened => 'The print dialog was opened. Confirm labeling work separately.';
+
+  @override
+  String get logisticsSearchChoices => 'Search choices';
+
+  @override
+  String get logisticsLabelingUnavailableForContainerSorting =>
+      'This work plan uses container sorting. Label printing and labeling results are unavailable.';
 }

@@ -120,11 +120,10 @@ void main() {
       menuLabel: workflows.single.menuLabel,
       iconKey: workflows.single.iconKey,
       rootRouteId: workflows.single.rootRouteId,
-      step1: workflows.single.step1,
-      step2: workflows.single.step2,
+      steps: workflows.single.steps,
     );
     final configuration = SessionConfiguration(
-      schemaVersion: 1,
+      schemaVersion: 2,
       configurationVersion: 'mutable-fixture',
       currentUser: fixtureSessionConfiguration.currentUser,
       workflows: workflows,

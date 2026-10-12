@@ -37,8 +37,7 @@ final class ApiSessionRepository implements SessionRepository {
                 menuLabel: _localized(workflow.menuLabel),
                 iconKey: workflow.iconKey,
                 rootRouteId: workflow.rootRouteId,
-                step1: _step(workflow.step1),
-                step2: _step(workflow.step2),
+                steps: workflow.steps.map(_step).toList(growable: false),
               ),
             )
             .toList(growable: false),
@@ -72,8 +71,8 @@ final class ApiSessionRepository implements SessionRepository {
 
 domain.LocalizedText _localized(api.LocalizedText source) => domain.LocalizedText(ja: source.ja, en: source.en);
 
-domain.ListStepDefinition _step(api.ListStepDefinition source) => domain.ListStepDefinition(
-  stepId: source.stepId.json ?? '',
+domain.WorkflowStepDefinition _step(api.WorkflowStepDefinition source) => domain.WorkflowStepDefinition(
+  stepId: source.stepId,
   screenId: source.screenId,
   routeId: source.routeId,
   title: _localized(source.title),

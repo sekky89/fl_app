@@ -1,4 +1,4 @@
-# ローカル Worker
+# Cloudflare Worker
 
 この Worker は Cloudflare の `cf` CLI で開発・ビルドする。Auth0 の API 向け access token を検証し、`org_id` に対応する D1 binding を選ぶ。検証用の 2 組織と接続は `auth0/tenant.yaml` に定義する。`openapi/openapi.yaml` を HTTP 契約の source of truth とし、TypeScript 型と Flutter クライアントを生成する。DB のスキーマは Drizzle、クエリは Kysely を使う。
 
@@ -10,7 +10,13 @@
 2. `mise run backend:dev` で 2 つのローカル D1 に migration と検証用レコードを適用し、`fnox` の dev profile から Auth0 設定と待受ポートを読み込み、`cf dev` で Worker を起動する。
 3. アプリは dev flavor の Auth0 組織でログインし、API 用 access token を付けて Worker に接続する。トークンがない場合は 401、未登録の組織は 403 を返す。
 
-既定のポートは `18082` で、dev profile の `API_BASE_URL` から解決する。ローカル D1 は `backend/.wrangler/` に保存する。`wrangler.jsonc` の database ID はローカル検証専用の架空値であり、そのまま Cloudflare へデプロイできない。
+devアプリの接続先は `https://fl-app-backend-dev.h4cca.workers.dev`。`backend:dev`は`dev,backend-local` profileを選び、ローカルの`http://localhost:18082`で起動する。ローカル D1 は `backend/.wrangler/` に保存する。`wrangler.jsonc` の database ID はローカル検証専用の架空値であり、そのまま Cloudflare へデプロイできない。
+
+## dev環境へのデプロイ
+
+`mise run backend:plan:dev`で公開用Workerをビルドし、`mise run backend:deploy:dev`で両D1へmigrationを適用して公開する。両taskはfnoxの`dev,cloudflare-dev` profileを使う。APIトークンはage暗号化値、復号鍵はKeychainで保持し、平文を設定ファイルへ保存しない。
+
+公開Workerは`fl-app-backend-dev`、D1は`fl-app-dev-tenant-a`／`fl-app-dev-tenant-b`。R2と取り込みQueueは`fl-app-dev-voucher-imports`、DLQは`fl-app-dev-voucher-imports-dlq`。各リソースの識別子はfnox profileで管理する。R2の`voucher-imports/`へObjectCreated通知を設定済み。通常のデプロイはローカルデータやサンプルマスタをリモートDBへコピーしない。
 
 ## 契約とスキーマ
 

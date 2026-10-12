@@ -215,7 +215,7 @@ return $default(_that.id,_that.label,_that.orgId);case _:
 
 class _LogisticsMaster implements LogisticsMaster {
   const _LogisticsMaster({required this.id, required this.label, this.orgId});
-
+  
 
 @override final  int id;
 @override final  String label;
@@ -488,7 +488,7 @@ return $default(_that.organizations,_that.offices,_that.items,_that.locations,_t
 
 class _LogisticsMasters implements LogisticsMasters {
   const _LogisticsMasters({ List<LogisticsMaster> organizations = const [],  List<LogisticsMaster> offices = const [],  List<LogisticsMaster> items = const [],  List<LogisticsMaster> locations = const [],  List<LogisticsMaster> lots = const [],  List<LogisticsMaster> stockStatuses = const []}): _organizations = organizations,_offices = offices,_items = items,_locations = locations,_lots = lots,_stockStatuses = stockStatuses;
-
+  
 
  final  List<LogisticsMaster> _organizations;
 @override@JsonKey() List<LogisticsMaster> get organizations {
@@ -808,7 +808,7 @@ return $default(_that.id,_that.voucherId,_that.voucherNumber,_that.itemVariantId
 
 class _LogisticsCandidate implements LogisticsCandidate {
   const _LogisticsCandidate({required this.id, required this.voucherId, required this.voucherNumber, required this.itemVariantId, required this.itemLabel, required this.quantity, this.workOrderId, this.deliveryToOfficeId, this.deliveryFromOfficeId, this.voucherType = '', this.stockType = ''});
-
+  
 
 @override final  int id;
 @override final  int voucherId;
@@ -1093,7 +1093,7 @@ return $default(_that.kind,_that.completedQuantity);case _:
 
 class _LogisticsWorkStep implements LogisticsWorkStep {
   const _LogisticsWorkStep({required this.kind, required this.completedQuantity});
-
+  
 
 @override final  String kind;
 @override final  num completedQuantity;
@@ -1362,7 +1362,7 @@ return $default(_that.id,_that.quantity,_that.version,_that.steps);case _:
 
 class _LogisticsWorkOrder implements LogisticsWorkOrder {
   const _LogisticsWorkOrder({required this.id, required this.quantity, required this.version,  List<LogisticsWorkStep> steps = const []}): _steps = steps;
-
+  
 
 @override final  int id;
 @override final  num quantity;
@@ -1646,7 +1646,7 @@ return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_
 
 class _LogisticsStock implements LogisticsStock {
   const _LogisticsStock({required this.id, required this.ownerOrgId, required this.itemVariantId, required this.locationId, required this.lotId, required this.stockStatusId, required this.quantity, required this.reservedQuantity, required this.availableQuantity});
-
+  
 
 @override final  int id;
 @override final  int ownerOrgId;
@@ -1927,7 +1927,7 @@ return $default(_that.stockBalanceId,_that.quantity);case _:
 
 class _LogisticsReservationAllocation implements LogisticsReservationAllocation {
   const _LogisticsReservationAllocation({required this.stockBalanceId, required this.quantity});
-
+  
 
 @override final  int stockBalanceId;
 @override final  num quantity;
@@ -2200,7 +2200,7 @@ return $default(_that.id,_that.stockBalanceId,_that.voucherDetailId,_that.quanti
 
 class _LogisticsReservation implements LogisticsReservation {
   const _LogisticsReservation({required this.id, required this.stockBalanceId, required this.voucherDetailId, required this.quantity, required this.consumedQuantity, required this.released, required this.version,  List<LogisticsReservationAllocation> allocations = const []}): _allocations = allocations;
-
+  
 
 @override final  int id;
 @override final  int stockBalanceId;
@@ -2489,7 +2489,7 @@ return $default(_that.id,_that.stockBalanceId,_that.baselineQuantity,_that.versi
 
 class _LogisticsCount implements LogisticsCount {
   const _LogisticsCount({required this.id, required this.stockBalanceId, required this.baselineQuantity, required this.version, this.countedQuantity, this.approvedAt});
-
+  
 
 @override final  int id;
 @override final  int stockBalanceId;
@@ -2764,7 +2764,7 @@ return $default(_that.number,_that.field);case _:
 
 class _LogisticsCsvColumn implements LogisticsCsvColumn {
   const _LogisticsCsvColumn({required this.number, required this.field});
-
+  
 
 @override final  int number;
 @override final  String field;
@@ -3031,7 +3031,7 @@ return $default(_that.voucherType,_that.columns);case _:
 
 class _LogisticsCsvMapping implements LogisticsCsvMapping {
   const _LogisticsCsvMapping({required this.voucherType, required  List<LogisticsCsvColumn> columns}): _columns = columns;
-
+  
 
 @override final  String voucherType;
  final  List<LogisticsCsvColumn> _columns;
@@ -3310,7 +3310,7 @@ return $default(_that.orgId,_that.code,_that.name,_that.skipRecords,_that.mappin
 
 class _LogisticsCsvSetting implements LogisticsCsvSetting {
   const _LogisticsCsvSetting({required this.orgId, required this.code, required this.name, required this.skipRecords, required  List<LogisticsCsvMapping> mappings, this.id, this.officeId, this.version = 1}): _mappings = mappings;
-
+  
 
 @override final  int orgId;
 @override final  String code;
@@ -3597,7 +3597,7 @@ return $default(_that.id,_that.state,_that.failureCode,_that.processedRecordCoun
 
 class _LogisticsImportJob implements LogisticsImportJob {
   const _LogisticsImportJob({required this.id, required this.state, this.failureCode, this.processedRecordCount = 0});
-
+  
 
 @override final  int id;
 @override final  String state;
@@ -3868,7 +3868,7 @@ return $default(_that.name,_that.bytes);case _:
 
 class _LogisticsCsvFile implements LogisticsCsvFile {
   const _LogisticsCsvFile({required this.name, required  List<int> bytes}): _bytes = bytes;
-
+  
 
 @override final  String name;
  final  List<int> _bytes;
@@ -4150,7 +4150,7 @@ return $default(_that.workOrderId,_that.kind,_that.quantity,_that.ownerOrgId,_th
 
 class _LogisticsWorkCommand implements LogisticsWorkCommand {
   const _LogisticsWorkCommand({required this.workOrderId, required this.kind, required this.quantity, required this.ownerOrgId, required this.lotId, required this.stockStatusId, this.sourceLocationId, this.destinationLocationId, this.deliveryToOfficeId, this.containerCode, this.reservationId});
-
+  
 
 @override final  int workOrderId;
 @override final  String kind;

@@ -1,18 +1,17 @@
 import 'package:fl_app/app/composition/api/api_client_factory_provider.dart';
 import 'package:fl_app/app/locale/app_locale_provider.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/domain/logistics/logistics_repository.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
-import 'package:fl_app/infrastructure/logistics/api_logistics_repository.dart';
 import 'package:fl_app/infrastructure/logistics/api_logistics_service.dart';
+import 'package:fl_app/infrastructure/logistics/logistics_api_gateway.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
 part 'logistics_providers.g.dart';
 
-/// Owns the authenticated transport for the active logistics flow only.
-@riverpod
-LogisticsRepository logisticsRepository(Ref ref) {
+/// Creates a stateless gateway whose transport belongs to the calling feature provider.
+/// Each flow cancels its own requests when its repository is disposed.
+LogisticsApiGateway createLogisticsApiGateway(Ref ref) {
   final session = ref.watch(sessionViewProvider);
   if (session is! SessionReady) throw StateError('Logistics requires an active login session');
   final configuration = session.appConfig;
@@ -24,7 +23,7 @@ LogisticsRepository logisticsRepository(Ref ref) {
       ..dispose();
     connection.close(force: true);
   });
-  return ApiLogisticsRepository(
+  return LogisticsApiGateway(
     ApiLogisticsService(
       connection,
       () => ref.read(appLocaleControllerProvider).acceptLanguage,

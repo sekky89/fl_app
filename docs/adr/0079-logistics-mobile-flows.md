@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-10-12
+- Superseded in part by: ADR 0081（画面・Flow・Repository契約の分離、段階別ルート）
 
 ## 文脈
 

@@ -15,7 +15,8 @@ final sessionViewProvider = SessionViewProvider._();
 
 /// Combines bootstrap and session state into one read-only routing projection.
 
-final class SessionViewProvider extends $FunctionalProvider<SessionState, SessionState, SessionState>
+final class SessionViewProvider
+    extends $FunctionalProvider<SessionState, SessionState, SessionState>
     with $Provider<SessionState> {
   /// Combines bootstrap and session state into one read-only routing projection.
   SessionViewProvider._()
@@ -34,7 +35,8 @@ final class SessionViewProvider extends $FunctionalProvider<SessionState, Sessio
 
   @$internal
   @override
-  $ProviderElement<SessionState> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionState> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
   SessionState create(Ref ref) {
@@ -43,7 +45,10 @@ final class SessionViewProvider extends $FunctionalProvider<SessionState, Sessio
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionState>(value),
+    );
   }
 }
 
@@ -61,7 +66,12 @@ final loginSessionConfigurationProvider = LoginSessionConfigurationProvider._();
 /// Throws [StateError] after the authenticated session has ended.
 
 final class LoginSessionConfigurationProvider
-    extends $FunctionalProvider<SessionConfiguration, SessionConfiguration, SessionConfiguration>
+    extends
+        $FunctionalProvider<
+          SessionConfiguration,
+          SessionConfiguration,
+          SessionConfiguration
+        >
     with $Provider<SessionConfiguration> {
   /// Captures the active validated snapshot for mounted session consumers.
   ///
@@ -82,7 +92,9 @@ final class LoginSessionConfigurationProvider
 
   @$internal
   @override
-  $ProviderElement<SessionConfiguration> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionConfiguration> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SessionConfiguration create(Ref ref) {
@@ -91,11 +103,15 @@ final class LoginSessionConfigurationProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionConfiguration value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionConfiguration>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionConfiguration>(value),
+    );
   }
 }
 
-String _$loginSessionConfigurationHash() => r'00de392179a391175a78b32b20c70ba0baef9987';
+String _$loginSessionConfigurationHash() =>
+    r'00de392179a391175a78b32b20c70ba0baef9987';
 
 /// App-lifetime owner of startup and authentication.
 
@@ -103,7 +119,8 @@ String _$loginSessionConfigurationHash() => r'00de392179a391175a78b32b20c70ba0ba
 final bootstrapStoreProvider = BootstrapStoreProvider._();
 
 /// App-lifetime owner of startup and authentication.
-final class BootstrapStoreProvider extends $NotifierProvider<BootstrapStore, BootstrapState> {
+final class BootstrapStoreProvider
+    extends $NotifierProvider<BootstrapStore, BootstrapState> {
   /// App-lifetime owner of startup and authentication.
   BootstrapStoreProvider._()
     : super(
@@ -125,7 +142,10 @@ final class BootstrapStoreProvider extends $NotifierProvider<BootstrapStore, Boo
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(BootstrapState value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<BootstrapState>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BootstrapState>(value),
+    );
   }
 }
 
@@ -141,7 +161,12 @@ abstract class _$BootstrapStore extends $Notifier<BootstrapState> {
     final ref = this.ref as $Ref<BootstrapState, BootstrapState>;
     final element =
         ref.element
-            as $ClassProviderElement<AnyNotifier<BootstrapState, BootstrapState>, BootstrapState, Object?, Object?>;
+            as $ClassProviderElement<
+              AnyNotifier<BootstrapState, BootstrapState>,
+              BootstrapState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -152,7 +177,8 @@ abstract class _$BootstrapStore extends $Notifier<BootstrapState> {
 final loginSessionStoreProvider = LoginSessionStoreProvider._();
 
 /// Login-session owner of the validated immutable route/menu snapshot.
-final class LoginSessionStoreProvider extends $AsyncNotifierProvider<LoginSessionStore, LoginSessionState> {
+final class LoginSessionStoreProvider
+    extends $AsyncNotifierProvider<LoginSessionStore, LoginSessionState> {
   /// Login-session owner of the validated immutable route/menu snapshot.
   LoginSessionStoreProvider._()
     : super(
@@ -173,7 +199,7 @@ final class LoginSessionStoreProvider extends $AsyncNotifierProvider<LoginSessio
   LoginSessionStore create() => LoginSessionStore();
 }
 
-String _$loginSessionStoreHash() => r'f1bb295d3292368ece19b5e73bd89b6e8a0bd0a7';
+String _$loginSessionStoreHash() => r'12e30b3c0aaaf345639f121d7533b386eebf467c';
 
 /// Login-session owner of the validated immutable route/menu snapshot.
 
@@ -182,7 +208,8 @@ abstract class _$LoginSessionStore extends $AsyncNotifier<LoginSessionState> {
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<LoginSessionState>, LoginSessionState>;
+    final ref =
+        this.ref as $Ref<AsyncValue<LoginSessionState>, LoginSessionState>;
     final element =
         ref.element
             as $ClassProviderElement<

@@ -20,19 +20,19 @@ abstract class CurrentUser with _$CurrentUser {
   const factory CurrentUser({required String userId, required String displayName}) = _CurrentUser;
 }
 
-/// Screen, route, and title contract for one workflow list step.
+/// Screen, route, and title contract for one independently registered workflow stage.
 @freezed
-abstract class ListStepDefinition with _$ListStepDefinition {
-  /// Declares the screen and route used for this list step.
-  const factory ListStepDefinition({
+abstract class WorkflowStepDefinition with _$WorkflowStepDefinition {
+  /// Declares the screen and route used for this workflow stage.
+  const factory WorkflowStepDefinition({
     required String stepId,
     required String screenId,
     required String routeId,
     required LocalizedText title,
-  }) = _ListStepDefinition;
+  }) = _WorkflowStepDefinition;
 }
 
-/// Immutable menu entry and the configured two-step business workflow.
+/// Immutable menu entry and its ordered, independently registered workflow stages.
 @freezed
 abstract class WorkflowDefinition with _$WorkflowDefinition {
   /// Declares a menu workflow and its configured screens.
@@ -42,8 +42,7 @@ abstract class WorkflowDefinition with _$WorkflowDefinition {
     required LocalizedText menuLabel,
     required String iconKey,
     required String rootRouteId,
-    required ListStepDefinition step1,
-    required ListStepDefinition step2,
+    required List<WorkflowStepDefinition> steps,
   }) = _WorkflowDefinition;
 }
 
@@ -101,7 +100,9 @@ abstract class SessionConfiguration with _$SessionConfiguration {
     schemaVersion: schemaVersion,
     configurationVersion: configurationVersion,
     currentUser: currentUser,
-    workflows: List.unmodifiable(workflows),
+    workflows: List.unmodifiable([
+      for (final workflow in workflows) workflow.copyWith(steps: List.unmodifiable(workflow.steps)),
+    ]),
     routes: List.unmodifiable(routes),
   );
 }

@@ -16,17 +16,24 @@ final sessionRepositoryProvider = SessionRepositoryFamily._();
 /// Supplies a repository for the authenticated configuration.
 
 final class SessionRepositoryProvider
-    extends $FunctionalProvider<SessionRepository, SessionRepository, SessionRepository>
+    extends
+        $FunctionalProvider<
+          SessionRepository,
+          SessionRepository,
+          SessionRepository
+        >
     with $Provider<SessionRepository> {
   /// Supplies a repository for the authenticated configuration.
-  SessionRepositoryProvider._({required SessionRepositoryFamily super.from, required AppConfig super.argument})
-    : super(
-        retry: null,
-        name: r'sessionRepositoryProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  SessionRepositoryProvider._({
+    required SessionRepositoryFamily super.from,
+    required AppConfig super.argument,
+  }) : super(
+         retry: null,
+         name: r'sessionRepositoryProvider',
+         isAutoDispose: false,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$sessionRepositoryHash();
@@ -40,7 +47,9 @@ final class SessionRepositoryProvider
 
   @$internal
   @override
-  $ProviderElement<SessionRepository> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
+  $ProviderElement<SessionRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SessionRepository create(Ref ref) {
@@ -50,7 +59,10 @@ final class SessionRepositoryProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SessionRepository value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SessionRepository>(value));
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionRepository>(value),
+    );
   }
 
   @override
@@ -68,7 +80,8 @@ String _$sessionRepositoryHash() => r'4e524cb2c7c4758acc1994774b548f6efcb66129';
 
 /// Supplies a repository for the authenticated configuration.
 
-final class SessionRepositoryFamily extends $Family with $FunctionalFamilyOverride<SessionRepository, AppConfig> {
+final class SessionRepositoryFamily extends $Family
+    with $FunctionalFamilyOverride<SessionRepository, AppConfig> {
   SessionRepositoryFamily._()
     : super(
         retry: null,

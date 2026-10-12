@@ -119,14 +119,11 @@ class _WorkflowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final label = workflow.menuLabel.resolve(Localizations.localeOf(context).languageCode);
     void openWorkflow() {
-      onOpenRoute(
-        routeId: workflow.rootRouteId,
-        pathParameters: [RouteParameter(name: 'workflowId', value: workflow.workflowId)],
-      );
+      onOpenRoute(routeId: workflow.rootRouteId);
     }
 
     return Semantics(
-      identifier: MenuSemanticIds.option.value,
+      identifier: MenuSemanticIds.workflowOption(workflow.workflowId).value,
       button: true,
       label: label,
       onTap: openWorkflow,
@@ -146,7 +143,9 @@ class _WorkflowCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        AppLocalizations.of(context).workflowSummary,
+                        workflow.steps
+                            .map((step) => step.title.resolve(Localizations.localeOf(context).languageCode))
+                            .join(' · '),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),

@@ -74,7 +74,16 @@ class NavigationIntentExecutor extends StatelessWidget {
             {for (final parameter in intent.pathParameters) parameter.name: parameter.value},
             queryParameters: {for (final parameter in intent.queryParameters) parameter.name: parameter.value},
           );
-          await context.push(location);
+          final activeRoutes = activeRouteLocations(GoRouter.of(context).routerDelegate.currentConfiguration.matches);
+          if (opensDifferentBusinessFlow(
+            configuration: activeConfiguration,
+            targetRouteId: intent.routeId,
+            activeRoutes: activeRoutes,
+          )) {
+            context.go(location);
+          } else {
+            await context.push(location);
+          }
         case BackNavigationIntent():
           if (!context.canPop()) {
             logger.warning(

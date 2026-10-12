@@ -214,6 +214,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - 同じ業務上の事実を表すmutableなsource of truthを複数箇所へ複製しない。表示用のfilter、sort、集計等は正本から導出し、独立したmutable fieldとして同期しない。未保存入力、楽観更新差分、処理開始時snapshot等は、正本とは意味と寿命が異なることを型と所有scopeで明示する。性能目的でprojectionをmemoizeする場合も、正本のrevisionに追従して無効化できる派生cacheとする。
 - 同じ寿命・業務責務のmutable stateは一つのStore／ViewModelへ集める。画面固有のNavigation IntentやDialog効果だけを別の画面状態ownerへ分散しない。Flow Storeの読み取り専用projectionは`ref.watch`で導出し、Screen ViewModelのmutable stateへコピーして同期しない。
 - Screen ViewModel／Storeは画面固有の表示・入力操作を担当し、共有業務stateのactionはFlow Storeへ委譲する。同じView／ViewModelを複数のFlow Storeから再利用できるよう、ViewModelは具体的なFlow Store型ではなく、その画面に必要な最小限の型付きscreen-facing契約へ依存する。画面固有のmutable stateがない場合、Viewはその読み取り専用projectionとactionを型付き契約から直接利用できる。契約を結線するproviderを不要な別providerで再公開しない。全画面共通の万能interfaceは作らない。Screen ViewModelからbusiness Repositoryを直接read／watchしない。Flow StoreはdomainのRepository契約を利用し、読み取りsnapshot、更新中状態、再試行を所有する。
+- 入荷・入庫・出庫・仕分ラベル作成・仕分・出荷・在庫管理・伝票取り込みは、それぞれ独立したfeatureの画面、Screen ViewModel、Flow State／Store、Repository契約を持つ。選択段階も独立した画面とし、見た目の類似だけで万能Hub／Work画面や共通Flow Storeへまとめない。Design System primitive、通信基盤、同じ責務のstateless DTO変換・取得処理は下層で共有できる。各Storeは自分の業務契約だけに依存し、別flowの状態や操作を公開しない。詳細はADR 0081に従う。
 - App／Login session Storeはそれぞれの寿命で必要な認証・session actionを所有する。Storeから利用するRepository実装の選択と結線だけをcomposition providerが担当する。Storeを置くためだけに不要な中間層や委譲classを作らない。
 - Serviceは原則として外部data sourceを包むstatelessな接続境界とする。camera、画像認識、audio等で状態を持つnative sessionが不可避な場合は、session IDと所有scopeを持つresource／controllerとしてService本体から分離し、生成、停止、disposeの所有者を明示する。
 - データ更新は、画面固有stateがある場合 `View → Screen ViewModel／Store → Flow Store → Repository → Service／Storage`、ない場合は `View → 画面向けの型付き契約 → Flow Store → Repository → Service／Storage` を基本とする。認証・session actionは対応するApp／Login session StoreからRepositoryを利用する。結果は各所有者のstateへ反映し、Viewはそれを観測する。state owner同士は短い寿命から長い寿命への一方向依存とし、App／Login session StoreからFlow／Screen Storeへ依存させない。ViewからRepository／Service／Storageへの直接アクセス、ServiceからStore／ViewModel／UIへの直接通知を行わない。
@@ -427,6 +428,7 @@ Native Launch Screen（flutter_native_splash）
 
 - 業務ルートの path、親子関係、遷移可能な画面構成、メニューからの遷移先は、Login 後にロードするデータに基づいて可変とする。
 - アプリが実装済みの画面と builder は screen ID をキーとする静的 registry へ登録し、ロードデータから任意の Dart コードや未知の Widget を生成しない。ロードデータは registry 上の画面を組み合わせて route graph を構築するために使用する。
+- 現行セッション契約のschema versionは2とし、workflowは順序付きstepsで各段階のstep ID、screen ID、route ID、titleを宣言する。2画面固定のstep1／step2契約は廃止する。業務ルートは親子関係に沿って組み立て、workflowごとの専用HostがそのFlow Storeを保持する。商品・伝票等の選択値はルート引数にせず、そのFlowに保持する。詳細はADR 0081に従う。
 - route設定データはschema versionを持ち、アプリが対応するversionだけを受け入れる。route ID、screen ID、path、親子関係、表示方法、scope種別などの具体的なschemaは設計工程で定義する。
 - 動的な route graph は `GoRouter.routingConfig` と `RoutingConfig` を用いて反映し、固定ルートと同じ Router 配下で管理する。動的ルートにも必要なShellRoute、Business flow providerをwatchするlifecycle hostを構築する。
 - route graph は Login 後の Session loading でメニュー定義とともに一度だけ取得・検証し、Login session scope にimmutableな設定 snapshot と version を保持する。取得または検証に失敗した場合は Menu を表示せず、再試行可能な設定エラーとして扱う。
@@ -477,7 +479,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## バックエンドとDB契約
 
-- CSVのR2アップロード・Queue処理・受付所有tokenの復旧・全ファイルatomic保存はADR 0077に従う。UTF-8／Shift_JIS、2MiB、200レコードの上限を明示する。物流画面・列割当・印刷はADR 0079に従い、業務入力を単一Flow Store、画面状態をScreen ViewModelへ置く。
+- CSVのR2アップロード・Queue処理・受付所有tokenの復旧・全ファイルatomic保存はADR 0077に従う。UTF-8／Shift_JIS、2MiB、200レコードの上限を明示する。物流画面・列割当・印刷の外部連携はADR 0079、業務別の画面・Store・データアクセス分離と段階別遷移はADR 0081に従う。業務入力を各flowの単一Flow Store、画面固有状態を各段階のScreen ViewModelへ置く。
 
 - 物流実行では伝票明細単位の作業指示と順序付き工程、部分実績、在庫引当、在庫キー単位の棚卸を独立した記録として保存する。在庫残高には非負の整数数量と引当数量を持ち、引当数量は残高を超えない。実績・異動・条件付き在庫加減算・確定応答を一つのatomic保存境界で確定し、0行更新を成功扱いしない。棚卸の未計数と明示的ゼロを区別し、承認と差分計上を一括保存する。重量換算・新たなCASCADEは導入しない。詳細はADR 0078に従う。
 - 新しい業務テーブルはすべて`id`をINTEGER PRIMARY KEY AUTOINCREMENTの主キーとして持つ。IDはDB登録時に採番し、削除済み番号を再利用しない。外部キーもINTEGERとし、ドメインと新APIのIDはJavaScriptの安全整数範囲のnumberで扱う。新規記録のドメイン案はIDを持たず、repositoryで保存後に採番結果を取得する。IDの一意性はテナントのDB内に限定され、操作ID・冪等性キーのUUIDv7とは分ける。関連テーブルも同じ方針とし、属性は個別要件に応じて後から定義する。合意済みの初期モデルは`m_orgs`、`m_org_offices`、`m_users`、`m_user_org_relations`、`m_code_types`、`m_codes`、`m_quantity_units`、`m_items`、`m_item_packages`、`m_item_variants`、`m_item_categories`、`m_locations`、`m_location_groups`、`m_stock_statuses`、`m_logistics_stock_types`、`t_lots`、`t_transactions`、`t_vouchers`、`t_voucher_details`、`t_stock_movements`、`t_stock_movement_details`、`t_stock_balances`とする。商品は`m_items` → `m_item_packages` → `m_item_variants`の階層とし、バリエーションは必須の`item_package_id`で荷姿へ所属する。variantにはコードを設けず、産地origin・規格specificationをNULL可の文字列で直接保持する。産地・規格の専用マスタへは正規化せず、商品マスタの詳細設計はいったん区切る。新モデルの在庫・伝票明細の商品識別はvariant単位とする方針だが、参照列の追加は関連属性の設計時に行う。荷姿変換では変換元・先のvariantの対応を定義する。ロットは`t_lots`に定義し、現段階ではid、NULL可のname、必須のcreated_at・updated_atを持つ。商品のどの階層に属するか、ロット番号・期限等の属性、在庫や伝票との参照は後続設計で決める。物理的なゾーンは`m_locations`の親子階層で表現する。旧テーブル群は最終的にすべて削除し、必要な役割を新モデル側で再定義する。新APIの実装を待たず、旧業務APIと旧テーブルをまとめて廃止する。認証・セッション設定・操作記録の基盤は保持し、廃止時の空メニューをADR 0079の6業務・在庫・取り込みの8メニューと登録済み物流ルートで置き換えた。詳細はADR 0070に従う。詳細はADR 0068に従う。
@@ -513,6 +515,7 @@ Native Launch Screen（flutter_native_splash）
 - 検証用Auth0テナント内で新規作成するこのアプリのNative Application名は`fl-camel`とする。
 - 検証用Worker APIのAuth0 audienceは`urn:com:h4cca:camel:api:dev`とし、Native Applicationとは別のresource serverとして管理する。
 - Drizzle、Drizzle Kit、Kysely、D1 dialectの互換versionを固定する。生成差分、Kysely型検査、local D1へのmigration再生、実際のD1 bindingを使う代表クエリを品質ゲートで検証する。開発者向け操作は`mise` taskを入口とし、CloudflareのWorker開発・ビルドには`cf` CLIを使用する。環境依存値は選択した`fnox` profileから解決する。現行の`cf` betaでローカルD1操作が正常終了しない環境では、migrationとseedに限りWranglerを使用して適用結果を検証する。
+- devアプリはCloudflareのdev Workerを接続先とする。`backend:plan:dev`／`backend:deploy:dev`は`dev,cloudflare-dev`のfnox profileから認証とリソース識別子を解決し、実D1のmigrationとWorker公開を行う。ローカルWorkerは`dev,backend-local`で起動し、公開dev環境とは分離する。R2とQueueのbinding、Queue consumer、定期処理を同じWorker設定で管理する。詳細はADR 0082に従う。
 
 ## 通信とパース処理
 

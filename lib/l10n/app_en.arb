@@ -41,7 +41,6 @@
   },
   "previewAction": "Preview action",
   "previewMessage": "Action execution will be connected after its API contract is finalized.",
-  "workflowSummary": "Select shelf → Count items → Review and submit",
   "discard": "Discard",
   "cancel": "Cancel",
   "backToEdit": "Back to edit",
@@ -161,5 +160,11 @@
   "logisticsErrorReservationTransferred": "This reservation has moved to the next work step. To change its quantity, release it and reserve the current stock again.",
   "logisticsErrorInProgress": "The same operation is still processing. Wait, then retry without changing its contents.",
   "logisticsErrorExpiredOperation": "The retry period for this operation has expired. It may already have completed. Refresh the work, stock or import status and verify the result before starting a new operation.",
-  "logisticsErrorUnexpected": "An unexpected problem occurred. Reload and verify the operation result. Contact your administrator if the problem continues."
+  "logisticsErrorUnexpected": "An unexpected problem occurred. Reload and verify the operation result. Contact your administrator if the problem continues.",
+  "logisticsDiscardUnsavedSetting": "Discard unsaved setting changes?",
+  "logisticsChangeImportScope": "Clear the current setting, file and import status to change scope?",
+  "logisticsNext": "Next",
+  "logisticsPrintDialogOpened": "The print dialog was opened. Confirm labeling work separately.",
+  "logisticsSearchChoices": "Search choices",
+  "logisticsLabelingUnavailableForContainerSorting": "This work plan uses container sorting. Label printing and labeling results are unavailable."
 }

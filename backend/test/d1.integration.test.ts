@@ -118,7 +118,7 @@ test("verified org_id selects only its registered D1 and rejects other tokens", 
   assert.equal(forB.database, tenantB);
   const session = await (await handleApi(request(await token("org_A")), forA)).json() as { workflows: unknown[]; routes: unknown[] };
   assert.equal(session.workflows.length, 8);
-  assert.equal(session.routes.length, 2);
+  assert.equal(session.routes.length, 27);
 
   assert.equal((await authenticate(request(await token("org_unknown")), env, keys) as Response).status, 403);
   assert.equal((await authenticate(request(await token("org_A", "wrong-audience")), env, keys) as Response).status, 401);

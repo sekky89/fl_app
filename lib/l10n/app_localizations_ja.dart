@@ -75,9 +75,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get previewMessage => '実行処理はAPI契約の確定後に接続します。';
 
   @override
-  String get workflowSummary => '棚を選択 → 商品をカウント → 確認して送信';
-
-  @override
   String get discard => '破棄';
 
   @override
@@ -437,4 +434,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get logisticsErrorUnexpected => '予期しない問題が発生しました。操作結果を再取得して確認し、問題が続く場合は管理者へ連絡してください。';
+
+  @override
+  String get logisticsDiscardUnsavedSetting => '未保存の設定変更を破棄しますか？';
+
+  @override
+  String get logisticsChangeImportScope => '設定・ファイル・取込状態をクリアして対象を変更しますか？';
+
+  @override
+  String get logisticsNext => '次へ';
+
+  @override
+  String get logisticsPrintDialogOpened => '印刷設定を開きました。ラベリング実績は別途確認してください。';
+
+  @override
+  String get logisticsSearchChoices => '候補を検索';
+
+  @override
+  String get logisticsLabelingUnavailableForContainerSorting => 'この作業計画はコンテナ仕分のため、仕分ラベルの印刷・ラベリング実績登録はできません。';
 }

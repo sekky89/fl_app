@@ -38,26 +38,289 @@ function error(status: number, code: string, retryable = false): Response {
   return json(body, status);
 }
 
+type StageDefinition = readonly [stepId: string, ja: string, en: string, path: string, parentStepId: string | null];
+const workflowStages: readonly { workflow: string; label: readonly [string, string]; stages: readonly StageDefinition[] }[] = [
+  {
+    "workflow": "receiving",
+    "label": [
+      "入荷",
+      "Receiving"
+    ],
+    "stages": [
+      [
+        "partner",
+        "取引先選択",
+        "Select partner",
+        "/receiving",
+        null
+      ],
+      [
+        "item",
+        "商品選択",
+        "Select items",
+        "/receiving/items",
+        "partner"
+      ],
+      [
+        "work",
+        "入荷実績",
+        "Receiving result",
+        "/receiving/items/work",
+        "item"
+      ]
+    ]
+  },
+  {
+    "workflow": "putaway",
+    "label": [
+      "入庫",
+      "Putaway"
+    ],
+    "stages": [
+      [
+        "item",
+        "商品選択",
+        "Select items",
+        "/putaway",
+        null
+      ],
+      [
+        "location",
+        "保管場所選択",
+        "Select location",
+        "/putaway/location",
+        "item"
+      ],
+      [
+        "work",
+        "入庫実績",
+        "Putaway result",
+        "/putaway/location/work",
+        "location"
+      ]
+    ]
+  },
+  {
+    "workflow": "picking",
+    "label": [
+      "出庫",
+      "Picking"
+    ],
+    "stages": [
+      [
+        "partner",
+        "取引先選択",
+        "Select partner",
+        "/picking",
+        null
+      ],
+      [
+        "office",
+        "事業所選択",
+        "Select office",
+        "/picking/office",
+        "partner"
+      ],
+      [
+        "item",
+        "商品選択",
+        "Select items",
+        "/picking/office/items",
+        "office"
+      ],
+      [
+        "work",
+        "出庫実績",
+        "Picking result",
+        "/picking/office/items/work",
+        "item"
+      ]
+    ]
+  },
+  {
+    "workflow": "labeling",
+    "label": [
+      "仕分ラベル作成",
+      "Sorting labels"
+    ],
+    "stages": [
+      [
+        "partner",
+        "取引先選択",
+        "Select partner",
+        "/labeling",
+        null
+      ],
+      [
+        "item",
+        "商品選択",
+        "Select items",
+        "/labeling/items",
+        "partner"
+      ],
+      [
+        "print",
+        "ラベル印刷",
+        "Print labels",
+        "/labeling/items/print",
+        "item"
+      ]
+    ]
+  },
+  {
+    "workflow": "sorting",
+    "label": [
+      "仕分",
+      "Sorting"
+    ],
+    "stages": [
+      [
+        "partner",
+        "取引先選択",
+        "Select partner",
+        "/sorting",
+        null
+      ],
+      [
+        "item",
+        "商品選択",
+        "Select items",
+        "/sorting/items",
+        "partner"
+      ],
+      [
+        "destination",
+        "配送先選択",
+        "Select destination",
+        "/sorting/items/destination",
+        "item"
+      ],
+      [
+        "work",
+        "仕分実績",
+        "Sorting result",
+        "/sorting/items/destination/work",
+        "destination"
+      ]
+    ]
+  },
+  {
+    "workflow": "shipping",
+    "label": [
+      "出荷",
+      "Shipping"
+    ],
+    "stages": [
+      [
+        "partner",
+        "取引先選択",
+        "Select partner",
+        "/shipping",
+        null
+      ],
+      [
+        "destination",
+        "配送先選択",
+        "Select destination",
+        "/shipping/destination",
+        "partner"
+      ],
+      [
+        "inspection",
+        "商品確認・出荷実績",
+        "Inspect and ship",
+        "/shipping/destination/inspection",
+        "destination"
+      ]
+    ]
+  },
+  {
+    "workflow": "stock",
+    "label": [
+      "在庫・引当・棚卸",
+      "Stock, reservations and counts"
+    ],
+    "stages": [
+      [
+        "overview",
+        "在庫一覧",
+        "Stock overview",
+        "/stock",
+        null
+      ],
+      [
+        "edit",
+        "在庫操作",
+        "Stock operations",
+        "/stock/edit",
+        "overview"
+      ],
+      [
+        "reservations",
+        "引当管理",
+        "Reservations",
+        "/stock/reservations",
+        "overview"
+      ],
+      [
+        "counts",
+        "棚卸",
+        "Inventory counts",
+        "/stock/counts",
+        "overview"
+      ]
+    ]
+  },
+  {
+    "workflow": "imports",
+    "label": [
+      "伝票取り込み",
+      "Voucher imports"
+    ],
+    "stages": [
+      [
+        "scope",
+        "組織・事業所選択",
+        "Select scope",
+        "/imports",
+        null
+      ],
+      [
+        "settings",
+        "CSV設定",
+        "CSV settings",
+        "/imports/settings",
+        "scope"
+      ],
+      [
+        "upload",
+        "CSV取り込み",
+        "Upload CSV",
+        "/imports/settings/upload",
+        "settings"
+      ]
+    ]
+  }
+];
+
 function sessionConfiguration(subject: string): SessionConfiguration {
-  const labels = [
-    ["receiving", "入荷", "Receiving"], ["putaway", "入庫", "Putaway"],
-    ["picking", "出庫", "Picking"], ["labeling", "仕分ラベル作成", "Sorting labels"],
-    ["sorting", "仕分", "Sorting"], ["shipping", "出荷", "Shipping"],
-    ["stock", "在庫・引当・棚卸", "Stock, reservations and counts"], ["imports", "伝票取り込み", "Voucher imports"],
-  ] as const;
   return {
-    schemaVersion: 1,
-    configurationVersion: "logistics-1",
+    schemaVersion: 2,
+    configurationVersion: "logistics-stages-2",
     generatedAt: new Date().toISOString(),
     currentUser: { userId: subject, displayName: subject },
-    workflows: labels.map(([workflowId, ja, en], menuOrder) => ({ workflowId, menuOrder,
-      menuLabel: { ja, en }, iconKey: "inventory", rootRouteId: "logistics-root",
-      step1: { stepId: "step1", screenId: "logistics_hub", routeId: "logistics-root", title: { ja, en } },
-      step2: { stepId: "step2", screenId: "logistics_work", routeId: "logistics-work", title: { ja: "作業", en: "Work" } }, })),
-    routes: [
-      { routeId: "logistics-root", screenId: "logistics_hub", path: "/logistics/:workflowId", presentation: "page", scope: "business_flow", parentRouteId: null },
-      { routeId: "logistics-work", screenId: "logistics_work", path: "/logistics/:workflowId/work/:step1ItemId", presentation: "page", scope: "page", parentRouteId: "logistics-root" },
-    ],
+    workflows: workflowStages.map(({ workflow, label, stages }, menuOrder) => ({
+      workflowId: workflow, menuOrder, menuLabel: { ja: label[0], en: label[1] }, iconKey: "inventory",
+      rootRouteId: `${workflow}_${stages[0]![0]}`,
+      steps: stages.map(([stepId, ja, en]) => ({
+        stepId, screenId: `${workflow}_${stepId}`, routeId: `${workflow}_${stepId}`, title: { ja, en },
+      })),
+    })),
+    routes: workflowStages.flatMap(({ workflow, stages }) => stages.map(([stepId, _ja, _en, path, parent]) => ({
+      routeId: `${workflow}_${stepId}`, screenId: `${workflow}_${stepId}`, path, presentation: "page" as const,
+      scope: parent === null ? "business_flow" as const : "page" as const,
+      parentRouteId: parent === null ? null : `${workflow}_${parent}`,
+    }))),
   };
 }
 
@@ -86,7 +349,7 @@ for (const route of openApiRoutes) {
   knownPaths.add(honoPath);
   api.on(route.method, honoPath, async (context) => {
     if (route.tag === "Session") {
-      return json(sessionConfiguration(context.env.tenant.subject), 200, { ETag: '"logistics-1"' });
+      return json(sessionConfiguration(context.env.tenant.subject), 200, { ETag: '"logistics-stages-2"' });
     }
     if (route.operationId === "getLogisticsMasters") return json(await loadLogisticsMasters(context.get("database")));
     if (route.tag === "Logistics") return handleLogisticsApi(context.req.raw, context.env.tenant);

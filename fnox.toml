@@ -4,8 +4,13 @@ env = "exec"
 [providers.local]
 type = "plain"
 
+[providers.keychain]
+type = "keychain"
+service = "react-native-poc-fnox"
+
 [providers.age]
 type = "age"
+identity = { provider = "keychain", value = "age-identity" }
 recipients = ["age1rakkquh993qj2yg793cdh6gj7thj92pl05ywarujjsqcsej84uns8egs0q"]
 
 [profiles.auth0-dev.secrets]
@@ -19,7 +24,7 @@ AUTH0_AUDIENCE = { description = "Auth0 Worker API audience", provider = "local"
 AUTH0_ORGANIZATION_ID = { description = "Auth0 Organization for app sign-in", provider = "local", default = "org_GVq29aEwMDn1eDl3" }
 TENANT_A_ORG_ID = { description = "Organization routed to tenant A D1", provider = "local", default = "org_GVq29aEwMDn1eDl3" }
 TENANT_B_ORG_ID = { description = "Organization routed to tenant B D1", provider = "local", default = "org_dpqrbuhuq41U2Q52" }
-API_BASE_URL = { description = "API base URL", provider = "local", default = "http://localhost:18082" }
+API_BASE_URL = { description = "API base URL", provider = "local", default = "https://fl-app-backend-dev.h4cca.workers.dev" }
 ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "local", default = "com.h4cca.camel.dev" }
 IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel.dev" }
 APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "Camel Dev" }
@@ -47,3 +52,18 @@ ANDROID_APPLICATION_ID = { description = "Android application ID", provider = "l
 IOS_BUNDLE_IDENTIFIER = { description = "iOS bundle identifier", provider = "local", default = "com.h4cca.camel" }
 APP_DISPLAY_NAME_ENV = { description = "Native app display name", provider = "local", default = "Camel" }
 WEB_PORT = { description = "Flutter web development server port", provider = "local", default = "8080" }
+
+[profiles.backend-local.secrets]
+API_BASE_URL = { description = "Local Worker origin", provider = "local", default = "http://localhost:18082" }
+
+[profiles.cloudflare-dev.secrets]
+CLOUDFLARE_ACCOUNT_ID= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAvOEVUUTE3aW11UEJ3TzVMdVExNy9aRkhWNTFWZElxTVBnNTduUlB0VnhvCjhpQ3k1RUVycjNmekErcGJmb1RkcEZSclBhRDdaUU1nVEJwakdMVUJGdUEKLT4gb2VzUUpcSWgtZ3JlYXNlIGEgJncufkIKSHZJek1ncDl3cGMvZ1JNVE5WOEdYZ3cKLS0tIHUvcURCRzkxMCtPMFA1bCtDMVBPYit5Ukt6UVpBYy9MWEZKTEp0THo4QVkKmN21csYvk0hnCVirPsEYlbXMj0wto9y+//+FH+qcfjlkwDT5eP53ONaVTcgNWdo0HzcZJSKC7T57WXkMDeYbuQ==" }
+CLOUDFLARE_API_TOKEN= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBlNWUxMzZ1SHRzTTVzaHJKNWZLUDhYYTdQdWZqS3BMUlJrd0ZoRnRlQnlvClJLb3crbzFxQnRaaTZMZE5UaHA2UmpRaHlDOGlGQ2FmVFQ0VnRpbWY1RUUKLT4gQVdDLWdyZWFzZSBaIX5ZPF43ICYgfTJgPj1fIH4xeVRRZgpUOXB0RXFpbUYxUVdHNWZMaXQ2RU1RTjJZM1FMRUpnZWtyZEI3ckNrZUZXMzZ6UUp0d04rSjl3c1plNDVIWW5kClljV2wzZVJPTURJS0hkSnRqZHUxalNydXVsd1ltb2lraVBVaEJQa1ZRd2FzcWlIT2VMeTJxWkw4ZmcKLS0tIFIvREM1M2VJaldzVzVlbzQ3NVlrSXhSZEhEdzRNbmhQSHhzbHFmMTlaRkEKxRcfFozO+vwD7+n7HSAmSVFTT33W4p0+q7Kbo5SYy271HXEDFG6xl6Cbifkij03vOZV3H/wXMgQ6W74CAUAJj5ONMNAa5OBDXqB85jmbFrk6iibcQQ==" }
+WORKER_NAME = { provider = "local", default = "fl-app-backend-dev" }
+TENANT_A_DB_NAME = { provider = "local", default = "fl-app-dev-tenant-a" }
+TENANT_B_DB_NAME = { provider = "local", default = "fl-app-dev-tenant-b" }
+TENANT_A_DB_ID = { provider = "local", default = "a2aa4847-5d69-4821-94da-a85cd8af5d48" }
+TENANT_B_DB_ID = { provider = "local", default = "eca65214-8b83-419c-9a39-c6cbab421601" }
+VOUCHER_IMPORT_BUCKET_NAME = { provider = "local", default = "fl-app-dev-voucher-imports" }
+VOUCHER_IMPORT_QUEUE_NAME = { provider = "local", default = "fl-app-dev-voucher-imports" }
+VOUCHER_IMPORT_DLQ_NAME = { provider = "local", default = "fl-app-dev-voucher-imports-dlq" }

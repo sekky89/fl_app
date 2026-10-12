@@ -188,8 +188,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @POST('/v1/logistics/work-orders')
   Future<HttpResponse<LogisticsWorkOrder>> createWorkOrder({
     @Header('Accept-Language') required AcceptLanguage acceptLanguage,
@@ -219,8 +218,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @POST('/v1/logistics/work-orders/{workOrderId}/results')
   Future<HttpResponse<LogisticsWorkResult>> recordWorkResult({
     @Path('workOrderId') required int workOrderId,
@@ -269,8 +267,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @POST('/v1/stock-reservations')
   Future<HttpResponse<StockReservation>> createStockReservation({
     @Header('Accept-Language') required AcceptLanguage acceptLanguage,
@@ -288,8 +285,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @PUT('/v1/stock-reservations/{reservationId}')
   Future<HttpResponse<StockReservation>> updateStockReservation({
     @Path('reservationId') required int reservationId,
@@ -308,8 +304,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @DELETE('/v1/stock-reservations/{reservationId}')
   Future<HttpResponse<StockReservation>> releaseStockReservation({
     @Query('expectedVersion') required int expectedVersion,
@@ -342,8 +337,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @POST('/v1/inventory-counts')
   Future<HttpResponse<InventoryCount>> createInventoryCount({
     @Header('Accept-Language') required AcceptLanguage acceptLanguage,
@@ -361,8 +355,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @PUT('/v1/inventory-counts/{inventoryCountId}/count')
   Future<HttpResponse<InventoryCount>> recordInventoryCount({
     @Path('inventoryCountId') required int inventoryCountId,
@@ -381,8 +374,7 @@ abstract class LogisticsClient {
   /// [idempotencyKey] - Canonical lowercase UUIDv7 reused for every retry of the same operation.
   /// Its timestamp may be at most five minutes ahead of server time and must.
   /// be less than one hour old. Expired keys are rejected even after the.
-  /// stored result is deleted. When the request body has clientOperationId,.
-  /// this header must equal that value.
+  /// stored result is deleted.
   @POST('/v1/inventory-counts/{inventoryCountId}/approve')
   Future<HttpResponse<InventoryCount>> approveInventoryCount({
     @Path('inventoryCountId') required int inventoryCountId,

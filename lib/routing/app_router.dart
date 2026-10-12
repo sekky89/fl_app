@@ -52,11 +52,17 @@ RoutingConfig _routingConfigFor(SessionState session) {
     routes: <RouteBase>[
       ...$appRoutes,
       if (session case SessionReady(:final configuration))
-        ShellRoute(
-          builder: (context, state, child) =>
-              buildRegisteredBusinessFlowHost(child: child, workflowId: state.pathParameters['workflowId']),
-          routes: [for (final definition in configuration.routes) buildRegisteredBusinessRoute(definition)],
-        ),
+        for (final workflow in configuration.workflows)
+          ShellRoute(
+            builder: (context, state, child) =>
+                buildRegisteredBusinessFlowHost(child: child, workflowId: workflow.workflowId),
+            routes: [
+              buildRegisteredBusinessRoute(
+                configuration.routes.singleWhere((route) => route.routeId == workflow.rootRouteId),
+                definitions: configuration.routes,
+              ),
+            ],
+          ),
     ],
     redirect: (context, state) {
       final requiredFixedLocation = _fixedLocationFor(session);

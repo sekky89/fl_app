@@ -214,7 +214,7 @@ return $default(_that.ja,_that.en);case _:
 
 class _LocalizedText extends LocalizedText {
   const _LocalizedText({required this.ja, required this.en}): super._();
-
+  
 
 @override final  String ja;
 @override final  String en;
@@ -481,7 +481,7 @@ return $default(_that.userId,_that.displayName);case _:
 
 class _CurrentUser implements CurrentUser {
   const _CurrentUser({required this.userId, required this.displayName});
-
+  
 
 @override final  String userId;
 @override final  String displayName;
@@ -547,42 +547,42 @@ as String,
 }
 
 /// @nodoc
-mixin _$ListStepDefinition {
+mixin _$WorkflowStepDefinition {
 
  String get stepId; String get screenId; String get routeId; LocalizedText get title;
-/// Create a copy of ListStepDefinition
+/// Create a copy of WorkflowStepDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$ListStepDefinitionCopyWith<ListStepDefinition> get copyWith => _$ListStepDefinitionCopyWithImpl<ListStepDefinition>(this as ListStepDefinition, _$identity);
+$WorkflowStepDefinitionCopyWith<WorkflowStepDefinition> get copyWith => _$WorkflowStepDefinitionCopyWithImpl<WorkflowStepDefinition>(this as WorkflowStepDefinition, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as ListStepDefinition;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListStepDefinition&&(identical(other.stepId, _this.stepId) || other.stepId == _this.stepId)&&(identical(other.screenId, _this.screenId) || other.screenId == _this.screenId)&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&(identical(other.title, _this.title) || other.title == _this.title));
+  final _this = this as WorkflowStepDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowStepDefinition&&(identical(other.stepId, _this.stepId) || other.stepId == _this.stepId)&&(identical(other.screenId, _this.screenId) || other.screenId == _this.screenId)&&(identical(other.routeId, _this.routeId) || other.routeId == _this.routeId)&&(identical(other.title, _this.title) || other.title == _this.title));
 }
 
 
 @override
 int get hashCode {
-  final _this = this as ListStepDefinition;
+  final _this = this as WorkflowStepDefinition;
   return Object.hash(runtimeType,_this.stepId,_this.screenId,_this.routeId,_this.title);
 }
 
 @override
 String toString() {
-  final _this = this as ListStepDefinition;
-  return 'ListStepDefinition(stepId: ${_this.stepId}, screenId: ${_this.screenId}, routeId: ${_this.routeId}, title: ${_this.title})';
+  final _this = this as WorkflowStepDefinition;
+  return 'WorkflowStepDefinition(stepId: ${_this.stepId}, screenId: ${_this.screenId}, routeId: ${_this.routeId}, title: ${_this.title})';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $ListStepDefinitionCopyWith<$Res>  {
-  factory $ListStepDefinitionCopyWith(ListStepDefinition value, $Res Function(ListStepDefinition) _then) = _$ListStepDefinitionCopyWithImpl;
+abstract mixin class $WorkflowStepDefinitionCopyWith<$Res>  {
+  factory $WorkflowStepDefinitionCopyWith(WorkflowStepDefinition value, $Res Function(WorkflowStepDefinition) _then) = _$WorkflowStepDefinitionCopyWithImpl;
 @useResult
 $Res call({
  String stepId, String screenId, String routeId, LocalizedText title
@@ -593,17 +593,17 @@ $LocalizedTextCopyWith<$Res> get title;
 
 }
 /// @nodoc
-class _$ListStepDefinitionCopyWithImpl<$Res>
-    implements $ListStepDefinitionCopyWith<$Res> {
-  _$ListStepDefinitionCopyWithImpl(this._self, this._then);
+class _$WorkflowStepDefinitionCopyWithImpl<$Res>
+    implements $WorkflowStepDefinitionCopyWith<$Res> {
+  _$WorkflowStepDefinitionCopyWithImpl(this._self, this._then);
 
-  final ListStepDefinition _self;
-  final $Res Function(ListStepDefinition) _then;
+  final WorkflowStepDefinition _self;
+  final $Res Function(WorkflowStepDefinition) _then;
 
-/// Create a copy of ListStepDefinition
+/// Create a copy of WorkflowStepDefinition
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? stepId = null,Object? screenId = null,Object? routeId = null,Object? title = null,}) {
-  return _then(ListStepDefinition(
+  return _then(WorkflowStepDefinition(
 stepId: null == stepId ? _self.stepId : stepId // ignore: cast_nullable_to_non_nullable
 as String,screenId: null == screenId ? _self.screenId : screenId // ignore: cast_nullable_to_non_nullable
 as String,routeId: null == routeId ? _self.routeId : routeId // ignore: cast_nullable_to_non_nullable
@@ -611,12 +611,12 @@ as String,title: null == title ? _self.title : title // ignore: cast_nullable_to
 as LocalizedText,
   ));
 }
-/// Create a copy of ListStepDefinition
+/// Create a copy of WorkflowStepDefinition
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
 $LocalizedTextCopyWith<$Res> get title {
-
+  
   return $LocalizedTextCopyWith<$Res>(_self.title, (value) {
     return _then(_self.copyWith(title: value));
   });
@@ -624,8 +624,8 @@ $LocalizedTextCopyWith<$Res> get title {
 }
 
 
-/// Adds pattern-matching-related methods to [ListStepDefinition].
-extension ListStepDefinitionPatterns on ListStepDefinition {
+/// Adds pattern-matching-related methods to [WorkflowStepDefinition].
+extension WorkflowStepDefinitionPatterns on WorkflowStepDefinition {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -638,10 +638,10 @@ extension ListStepDefinitionPatterns on ListStepDefinition {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ListStepDefinition value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WorkflowStepDefinition value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _ListStepDefinition() when $default != null:
+case _WorkflowStepDefinition() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -660,10 +660,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ListStepDefinition value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WorkflowStepDefinition value)  $default,){
 final _that = this;
 switch (_that) {
-case _ListStepDefinition():
+case _WorkflowStepDefinition():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -681,10 +681,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ListStepDefinition value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WorkflowStepDefinition value)?  $default,){
 final _that = this;
 switch (_that) {
-case _ListStepDefinition() when $default != null:
+case _WorkflowStepDefinition() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -704,7 +704,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String stepId,  String screenId,  String routeId,  LocalizedText title)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _ListStepDefinition() when $default != null:
+case _WorkflowStepDefinition() when $default != null:
 return $default(_that.stepId,_that.screenId,_that.routeId,_that.title);case _:
   return orElse();
 
@@ -725,7 +725,7 @@ return $default(_that.stepId,_that.screenId,_that.routeId,_that.title);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String stepId,  String screenId,  String routeId,  LocalizedText title)  $default,) {final _that = this;
 switch (_that) {
-case _ListStepDefinition():
+case _WorkflowStepDefinition():
 return $default(_that.stepId,_that.screenId,_that.routeId,_that.title);case _:
   throw StateError('Unexpected subclass');
 
@@ -745,7 +745,7 @@ return $default(_that.stepId,_that.screenId,_that.routeId,_that.title);case _:
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String stepId,  String screenId,  String routeId,  LocalizedText title)?  $default,) {final _that = this;
 switch (_that) {
-case _ListStepDefinition() when $default != null:
+case _WorkflowStepDefinition() when $default != null:
 return $default(_that.stepId,_that.screenId,_that.routeId,_that.title);case _:
   return null;
 
@@ -757,26 +757,26 @@ return $default(_that.stepId,_that.screenId,_that.routeId,_that.title);case _:
 /// @nodoc
 
 
-class _ListStepDefinition implements ListStepDefinition {
-  const _ListStepDefinition({required this.stepId, required this.screenId, required this.routeId, required this.title});
-
+class _WorkflowStepDefinition implements WorkflowStepDefinition {
+  const _WorkflowStepDefinition({required this.stepId, required this.screenId, required this.routeId, required this.title});
+  
 
 @override final  String stepId;
 @override final  String screenId;
 @override final  String routeId;
 @override final  LocalizedText title;
 
-/// Create a copy of ListStepDefinition
+/// Create a copy of WorkflowStepDefinition
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$ListStepDefinitionCopyWith<_ListStepDefinition> get copyWith => __$ListStepDefinitionCopyWithImpl<_ListStepDefinition>(this, _$identity);
+_$WorkflowStepDefinitionCopyWith<_WorkflowStepDefinition> get copyWith => __$WorkflowStepDefinitionCopyWithImpl<_WorkflowStepDefinition>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowStepDefinition&&(identical(other.stepId, stepId) || other.stepId == stepId)&&(identical(other.screenId, screenId) || other.screenId == screenId)&&(identical(other.routeId, routeId) || other.routeId == routeId)&&(identical(other.title, title) || other.title == title));
 }
 
 
@@ -787,15 +787,15 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'ListStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title)';
+    return 'WorkflowStepDefinition(stepId: $stepId, screenId: $screenId, routeId: $routeId, title: $title)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$ListStepDefinitionCopyWith<$Res> implements $ListStepDefinitionCopyWith<$Res> {
-  factory _$ListStepDefinitionCopyWith(_ListStepDefinition value, $Res Function(_ListStepDefinition) _then) = __$ListStepDefinitionCopyWithImpl;
+abstract mixin class _$WorkflowStepDefinitionCopyWith<$Res> implements $WorkflowStepDefinitionCopyWith<$Res> {
+  factory _$WorkflowStepDefinitionCopyWith(_WorkflowStepDefinition value, $Res Function(_WorkflowStepDefinition) _then) = __$WorkflowStepDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
  String stepId, String screenId, String routeId, LocalizedText title
@@ -806,17 +806,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$ListStepDefinitionCopyWithImpl<$Res>
-    implements _$ListStepDefinitionCopyWith<$Res> {
-  __$ListStepDefinitionCopyWithImpl(this._self, this._then);
+class __$WorkflowStepDefinitionCopyWithImpl<$Res>
+    implements _$WorkflowStepDefinitionCopyWith<$Res> {
+  __$WorkflowStepDefinitionCopyWithImpl(this._self, this._then);
 
-  final _ListStepDefinition _self;
-  final $Res Function(_ListStepDefinition) _then;
+  final _WorkflowStepDefinition _self;
+  final $Res Function(_WorkflowStepDefinition) _then;
 
-/// Create a copy of ListStepDefinition
+/// Create a copy of WorkflowStepDefinition
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? stepId = null,Object? screenId = null,Object? routeId = null,Object? title = null,}) {
-  return _then(_ListStepDefinition(
+  return _then(_WorkflowStepDefinition(
 stepId: null == stepId ? _self.stepId : stepId // ignore: cast_nullable_to_non_nullable
 as String,screenId: null == screenId ? _self.screenId : screenId // ignore: cast_nullable_to_non_nullable
 as String,routeId: null == routeId ? _self.routeId : routeId // ignore: cast_nullable_to_non_nullable
@@ -825,12 +825,12 @@ as LocalizedText,
   ));
 }
 
-/// Create a copy of ListStepDefinition
+/// Create a copy of WorkflowStepDefinition
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
 $LocalizedTextCopyWith<$Res> get title {
-
+  
   return $LocalizedTextCopyWith<$Res>(_self.title, (value) {
     return _then(_self.copyWith(title: value));
   });
@@ -840,7 +840,7 @@ $LocalizedTextCopyWith<$Res> get title {
 /// @nodoc
 mixin _$WorkflowDefinition {
 
- String get workflowId; int get menuOrder; LocalizedText get menuLabel; String get iconKey; String get rootRouteId; ListStepDefinition get step1; ListStepDefinition get step2;
+ String get workflowId; int get menuOrder; LocalizedText get menuLabel; String get iconKey; String get rootRouteId; List<WorkflowStepDefinition> get steps;
 /// Create a copy of WorkflowDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -852,20 +852,20 @@ $WorkflowDefinitionCopyWith<WorkflowDefinition> get copyWith => _$WorkflowDefini
 @override
 bool operator ==(Object other) {
   final _this = this as WorkflowDefinition;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowDefinition&&(identical(other.workflowId, _this.workflowId) || other.workflowId == _this.workflowId)&&(identical(other.menuOrder, _this.menuOrder) || other.menuOrder == _this.menuOrder)&&(identical(other.menuLabel, _this.menuLabel) || other.menuLabel == _this.menuLabel)&&(identical(other.iconKey, _this.iconKey) || other.iconKey == _this.iconKey)&&(identical(other.rootRouteId, _this.rootRouteId) || other.rootRouteId == _this.rootRouteId)&&(identical(other.step1, _this.step1) || other.step1 == _this.step1)&&(identical(other.step2, _this.step2) || other.step2 == _this.step2));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkflowDefinition&&(identical(other.workflowId, _this.workflowId) || other.workflowId == _this.workflowId)&&(identical(other.menuOrder, _this.menuOrder) || other.menuOrder == _this.menuOrder)&&(identical(other.menuLabel, _this.menuLabel) || other.menuLabel == _this.menuLabel)&&(identical(other.iconKey, _this.iconKey) || other.iconKey == _this.iconKey)&&(identical(other.rootRouteId, _this.rootRouteId) || other.rootRouteId == _this.rootRouteId)&&const DeepCollectionEquality().equals(other.steps, _this.steps));
 }
 
 
 @override
 int get hashCode {
   final _this = this as WorkflowDefinition;
-  return Object.hash(runtimeType,_this.workflowId,_this.menuOrder,_this.menuLabel,_this.iconKey,_this.rootRouteId,_this.step1,_this.step2);
+  return Object.hash(runtimeType,_this.workflowId,_this.menuOrder,_this.menuLabel,_this.iconKey,_this.rootRouteId,const DeepCollectionEquality().hash(_this.steps));
 }
 
 @override
 String toString() {
   final _this = this as WorkflowDefinition;
-  return 'WorkflowDefinition(workflowId: ${_this.workflowId}, menuOrder: ${_this.menuOrder}, menuLabel: ${_this.menuLabel}, iconKey: ${_this.iconKey}, rootRouteId: ${_this.rootRouteId}, step1: ${_this.step1}, step2: ${_this.step2})';
+  return 'WorkflowDefinition(workflowId: ${_this.workflowId}, menuOrder: ${_this.menuOrder}, menuLabel: ${_this.menuLabel}, iconKey: ${_this.iconKey}, rootRouteId: ${_this.rootRouteId}, steps: ${_this.steps})';
 }
 
 
@@ -876,11 +876,11 @@ abstract mixin class $WorkflowDefinitionCopyWith<$Res>  {
   factory $WorkflowDefinitionCopyWith(WorkflowDefinition value, $Res Function(WorkflowDefinition) _then) = _$WorkflowDefinitionCopyWithImpl;
 @useResult
 $Res call({
- String workflowId, int menuOrder, LocalizedText menuLabel, String iconKey, String rootRouteId, ListStepDefinition step1, ListStepDefinition step2
+ String workflowId, int menuOrder, LocalizedText menuLabel, String iconKey, String rootRouteId, List<WorkflowStepDefinition> steps
 });
 
 
-$LocalizedTextCopyWith<$Res> get menuLabel;$ListStepDefinitionCopyWith<$Res> get step1;$ListStepDefinitionCopyWith<$Res> get step2;
+$LocalizedTextCopyWith<$Res> get menuLabel;
 
 }
 /// @nodoc
@@ -893,16 +893,15 @@ class _$WorkflowDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of WorkflowDefinition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? workflowId = null,Object? menuOrder = null,Object? menuLabel = null,Object? iconKey = null,Object? rootRouteId = null,Object? step1 = null,Object? step2 = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? workflowId = null,Object? menuOrder = null,Object? menuLabel = null,Object? iconKey = null,Object? rootRouteId = null,Object? steps = null,}) {
   return _then(WorkflowDefinition(
 workflowId: null == workflowId ? _self.workflowId : workflowId // ignore: cast_nullable_to_non_nullable
 as String,menuOrder: null == menuOrder ? _self.menuOrder : menuOrder // ignore: cast_nullable_to_non_nullable
 as int,menuLabel: null == menuLabel ? _self.menuLabel : menuLabel // ignore: cast_nullable_to_non_nullable
 as LocalizedText,iconKey: null == iconKey ? _self.iconKey : iconKey // ignore: cast_nullable_to_non_nullable
 as String,rootRouteId: null == rootRouteId ? _self.rootRouteId : rootRouteId // ignore: cast_nullable_to_non_nullable
-as String,step1: null == step1 ? _self.step1 : step1 // ignore: cast_nullable_to_non_nullable
-as ListStepDefinition,step2: null == step2 ? _self.step2 : step2 // ignore: cast_nullable_to_non_nullable
-as ListStepDefinition,
+as String,steps: null == steps ? _self.steps : steps // ignore: cast_nullable_to_non_nullable
+as List<WorkflowStepDefinition>,
   ));
 }
 /// Create a copy of WorkflowDefinition
@@ -910,27 +909,9 @@ as ListStepDefinition,
 @override
 @pragma('vm:prefer-inline')
 $LocalizedTextCopyWith<$Res> get menuLabel {
-
+  
   return $LocalizedTextCopyWith<$Res>(_self.menuLabel, (value) {
     return _then(_self.copyWith(menuLabel: value));
-  });
-}/// Create a copy of WorkflowDefinition
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ListStepDefinitionCopyWith<$Res> get step1 {
-
-  return $ListStepDefinitionCopyWith<$Res>(_self.step1, (value) {
-    return _then(_self.copyWith(step1: value));
-  });
-}/// Create a copy of WorkflowDefinition
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ListStepDefinitionCopyWith<$Res> get step2 {
-
-  return $ListStepDefinitionCopyWith<$Res>(_self.step2, (value) {
-    return _then(_self.copyWith(step2: value));
   });
 }
 }
@@ -1014,10 +995,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String workflowId,  int menuOrder,  LocalizedText menuLabel,  String iconKey,  String rootRouteId,  ListStepDefinition step1,  ListStepDefinition step2)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String workflowId,  int menuOrder,  LocalizedText menuLabel,  String iconKey,  String rootRouteId,  List<WorkflowStepDefinition> steps)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WorkflowDefinition() when $default != null:
-return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_that.rootRouteId,_that.step1,_that.step2);case _:
+return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_that.rootRouteId,_that.steps);case _:
   return orElse();
 
 }
@@ -1035,10 +1016,10 @@ return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String workflowId,  int menuOrder,  LocalizedText menuLabel,  String iconKey,  String rootRouteId,  ListStepDefinition step1,  ListStepDefinition step2)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String workflowId,  int menuOrder,  LocalizedText menuLabel,  String iconKey,  String rootRouteId,  List<WorkflowStepDefinition> steps)  $default,) {final _that = this;
 switch (_that) {
 case _WorkflowDefinition():
-return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_that.rootRouteId,_that.step1,_that.step2);case _:
+return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_that.rootRouteId,_that.steps);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1055,10 +1036,10 @@ return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String workflowId,  int menuOrder,  LocalizedText menuLabel,  String iconKey,  String rootRouteId,  ListStepDefinition step1,  ListStepDefinition step2)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String workflowId,  int menuOrder,  LocalizedText menuLabel,  String iconKey,  String rootRouteId,  List<WorkflowStepDefinition> steps)?  $default,) {final _that = this;
 switch (_that) {
 case _WorkflowDefinition() when $default != null:
-return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_that.rootRouteId,_that.step1,_that.step2);case _:
+return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_that.rootRouteId,_that.steps);case _:
   return null;
 
 }
@@ -1070,16 +1051,21 @@ return $default(_that.workflowId,_that.menuOrder,_that.menuLabel,_that.iconKey,_
 
 
 class _WorkflowDefinition implements WorkflowDefinition {
-  const _WorkflowDefinition({required this.workflowId, required this.menuOrder, required this.menuLabel, required this.iconKey, required this.rootRouteId, required this.step1, required this.step2});
-
+  const _WorkflowDefinition({required this.workflowId, required this.menuOrder, required this.menuLabel, required this.iconKey, required this.rootRouteId, required  List<WorkflowStepDefinition> steps}): _steps = steps;
+  
 
 @override final  String workflowId;
 @override final  int menuOrder;
 @override final  LocalizedText menuLabel;
 @override final  String iconKey;
 @override final  String rootRouteId;
-@override final  ListStepDefinition step1;
-@override final  ListStepDefinition step2;
+ final  List<WorkflowStepDefinition> _steps;
+@override List<WorkflowStepDefinition> get steps {
+  if (_steps is EqualUnmodifiableListView) return _steps;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_steps);
+}
+
 
 /// Create a copy of WorkflowDefinition
 /// with the given fields replaced by the non-null parameter values.
@@ -1091,18 +1077,18 @@ _$WorkflowDefinitionCopyWith<_WorkflowDefinition> get copyWith => __$WorkflowDef
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&(identical(other.step1, step1) || other.step1 == step1)&&(identical(other.step2, step2) || other.step2 == step2));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkflowDefinition&&(identical(other.workflowId, workflowId) || other.workflowId == workflowId)&&(identical(other.menuOrder, menuOrder) || other.menuOrder == menuOrder)&&(identical(other.menuLabel, menuLabel) || other.menuLabel == menuLabel)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.rootRouteId, rootRouteId) || other.rootRouteId == rootRouteId)&&const DeepCollectionEquality().equals(other.steps, _steps));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,step1,step2);
+    return Object.hash(runtimeType,workflowId,menuOrder,menuLabel,iconKey,rootRouteId,const DeepCollectionEquality().hash(_steps));
 }
 
 @override
 String toString() {
-    return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, step1: $step1, step2: $step2)';
+    return 'WorkflowDefinition(workflowId: $workflowId, menuOrder: $menuOrder, menuLabel: $menuLabel, iconKey: $iconKey, rootRouteId: $rootRouteId, steps: $steps)';
 }
 
 
@@ -1113,11 +1099,11 @@ abstract mixin class _$WorkflowDefinitionCopyWith<$Res> implements $WorkflowDefi
   factory _$WorkflowDefinitionCopyWith(_WorkflowDefinition value, $Res Function(_WorkflowDefinition) _then) = __$WorkflowDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
- String workflowId, int menuOrder, LocalizedText menuLabel, String iconKey, String rootRouteId, ListStepDefinition step1, ListStepDefinition step2
+ String workflowId, int menuOrder, LocalizedText menuLabel, String iconKey, String rootRouteId, List<WorkflowStepDefinition> steps
 });
 
 
-@override $LocalizedTextCopyWith<$Res> get menuLabel;@override $ListStepDefinitionCopyWith<$Res> get step1;@override $ListStepDefinitionCopyWith<$Res> get step2;
+@override $LocalizedTextCopyWith<$Res> get menuLabel;
 
 }
 /// @nodoc
@@ -1130,16 +1116,15 @@ class __$WorkflowDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of WorkflowDefinition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? workflowId = null,Object? menuOrder = null,Object? menuLabel = null,Object? iconKey = null,Object? rootRouteId = null,Object? step1 = null,Object? step2 = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? workflowId = null,Object? menuOrder = null,Object? menuLabel = null,Object? iconKey = null,Object? rootRouteId = null,Object? steps = null,}) {
   return _then(_WorkflowDefinition(
 workflowId: null == workflowId ? _self.workflowId : workflowId // ignore: cast_nullable_to_non_nullable
 as String,menuOrder: null == menuOrder ? _self.menuOrder : menuOrder // ignore: cast_nullable_to_non_nullable
 as int,menuLabel: null == menuLabel ? _self.menuLabel : menuLabel // ignore: cast_nullable_to_non_nullable
 as LocalizedText,iconKey: null == iconKey ? _self.iconKey : iconKey // ignore: cast_nullable_to_non_nullable
 as String,rootRouteId: null == rootRouteId ? _self.rootRouteId : rootRouteId // ignore: cast_nullable_to_non_nullable
-as String,step1: null == step1 ? _self.step1 : step1 // ignore: cast_nullable_to_non_nullable
-as ListStepDefinition,step2: null == step2 ? _self.step2 : step2 // ignore: cast_nullable_to_non_nullable
-as ListStepDefinition,
+as String,steps: null == steps ? _self._steps : steps // ignore: cast_nullable_to_non_nullable
+as List<WorkflowStepDefinition>,
   ));
 }
 
@@ -1148,27 +1133,9 @@ as ListStepDefinition,
 @override
 @pragma('vm:prefer-inline')
 $LocalizedTextCopyWith<$Res> get menuLabel {
-
+  
   return $LocalizedTextCopyWith<$Res>(_self.menuLabel, (value) {
     return _then(_self.copyWith(menuLabel: value));
-  });
-}/// Create a copy of WorkflowDefinition
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ListStepDefinitionCopyWith<$Res> get step1 {
-
-  return $ListStepDefinitionCopyWith<$Res>(_self.step1, (value) {
-    return _then(_self.copyWith(step1: value));
-  });
-}/// Create a copy of WorkflowDefinition
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ListStepDefinitionCopyWith<$Res> get step2 {
-
-  return $ListStepDefinitionCopyWith<$Res>(_self.step2, (value) {
-    return _then(_self.copyWith(step2: value));
   });
 }
 }
@@ -1379,7 +1346,7 @@ return $default(_that.routeId,_that.screenId,_that.path,_that.presentation,_that
 
 class _RouteDefinition implements RouteDefinition {
   const _RouteDefinition({required this.routeId, required this.screenId, required this.path, required this.presentation, required this.scope, this.parentRouteId});
-
+  
 
 @override final  String routeId;
 @override final  String screenId;
@@ -1523,7 +1490,7 @@ as List<RouteDefinition>,
 @override
 @pragma('vm:prefer-inline')
 $CurrentUserCopyWith<$Res> get currentUser {
-
+  
   return $CurrentUserCopyWith<$Res>(_self.currentUser, (value) {
     return _then(_self.copyWith(currentUser: value));
   });
@@ -1666,7 +1633,7 @@ return $default(_that.schemaVersion,_that.configurationVersion,_that.currentUser
 
 class _SessionConfiguration extends SessionConfiguration {
   const _SessionConfiguration({required this.schemaVersion, required this.configurationVersion, required this.currentUser, required  List<WorkflowDefinition> workflows, required  List<RouteDefinition> routes}): _workflows = workflows,_routes = routes,super._();
-
+  
 
 @override final  int schemaVersion;
 @override final  String configurationVersion;
@@ -1751,7 +1718,7 @@ as List<RouteDefinition>,
 @override
 @pragma('vm:prefer-inline')
 $CurrentUserCopyWith<$Res> get currentUser {
-
+  
   return $CurrentUserCopyWith<$Res>(_self.currentUser, (value) {
     return _then(_self.copyWith(currentUser: value));
   });

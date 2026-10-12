@@ -1920,7 +1920,7 @@ components:
       properties:
         schemaVersion:
           type: integer
-          minimum: 1
+          minimum: 2
         configurationVersion:
           type: string
           minLength: 1
@@ -1965,8 +1965,7 @@ components:
         - menuLabel
         - iconKey
         - rootRouteId
-        - step1
-        - step2
+        - steps
       properties:
         workflowId:
           $ref: '#/components/schemas/TechnicalId'
@@ -1982,31 +1981,26 @@ components:
           pattern: '^[a-z][a-z0-9._-]{0,63}$'
         rootRouteId:
           $ref: '#/components/schemas/TechnicalId'
-        step1:
-          $ref: '#/components/schemas/ListStepDefinition'
-        step2:
-          $ref: '#/components/schemas/ListStepDefinition'
+        steps:
+          type: array
+          minItems: 1
+          maxItems: 16
+          items:
+            $ref: '#/components/schemas/WorkflowStepDefinition'
 
-    ListStepDefinition:
+    WorkflowStepDefinition:
       type: object
       additionalProperties: false
       required: [stepId, screenId, routeId, title]
       properties:
         stepId:
-          type: string
-          enum: [step1, step2]
+          $ref: '#/components/schemas/TechnicalId'
         screenId:
           $ref: '#/components/schemas/TechnicalId'
         routeId:
           $ref: '#/components/schemas/TechnicalId'
         title:
           $ref: '#/components/schemas/LocalizedText'
-        filterIds:
-          type: array
-          maxItems: 16
-          uniqueItems: true
-          items:
-            $ref: '#/components/schemas/TechnicalId'
 
     RouteDefinition:
       type: object

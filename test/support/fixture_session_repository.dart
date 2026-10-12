@@ -21,7 +21,7 @@ final class FixtureSessionRepository implements SessionRepository {
 
 /// Minimal current logistics graph for authentication and routing tests.
 const fixtureSessionConfiguration = SessionConfiguration(
-  schemaVersion: 1,
+  schemaVersion: 2,
   configurationVersion: 'fixture-1',
   currentUser: CurrentUser(userId: 'fixture-user', displayName: 'Test User'),
   workflows: [
@@ -31,33 +31,49 @@ const fixtureSessionConfiguration = SessionConfiguration(
       menuLabel: LocalizedText(ja: '入荷', en: 'Receiving'),
       iconKey: 'logistics',
       rootRouteId: 'fixture-root',
-      step1: ListStepDefinition(
-        stepId: 'step1',
-        screenId: BusinessScreenIds.logisticsHub,
-        routeId: 'fixture-root',
-        title: LocalizedText(ja: '商品選択', en: 'Select items'),
-      ),
-      step2: ListStepDefinition(
-        stepId: 'step2',
-        screenId: BusinessScreenIds.logisticsWork,
-        routeId: 'fixture-work',
-        title: LocalizedText(ja: '作業', en: 'Work'),
-      ),
+      steps: [
+        WorkflowStepDefinition(
+          stepId: 'partner',
+          screenId: BusinessScreenIds.receivingPartner,
+          routeId: 'fixture-root',
+          title: LocalizedText(ja: '商品選択', en: 'Select items'),
+        ),
+        WorkflowStepDefinition(
+          stepId: 'item',
+          screenId: BusinessScreenIds.receivingItem,
+          routeId: 'fixture-item',
+          title: LocalizedText(ja: '商品', en: 'Items'),
+        ),
+        WorkflowStepDefinition(
+          stepId: 'work',
+          screenId: BusinessScreenIds.receivingWork,
+          routeId: 'fixture-work',
+          title: LocalizedText(ja: '実績', en: 'Result'),
+        ),
+      ],
     ),
   ],
   routes: [
     RouteDefinition(
       routeId: 'fixture-root',
-      screenId: BusinessScreenIds.logisticsHub,
-      path: '/workflows/:workflowId/step-1',
+      screenId: BusinessScreenIds.receivingPartner,
+      path: '/receiving',
       presentation: RoutePresentation.page,
       scope: RouteScope.businessFlow,
     ),
     RouteDefinition(
-      routeId: 'fixture-work',
-      screenId: BusinessScreenIds.logisticsWork,
-      path: '/workflows/:workflowId/step-2/:step1ItemId',
+      routeId: 'fixture-item',
+      screenId: BusinessScreenIds.receivingItem,
+      path: '/receiving/items',
       parentRouteId: 'fixture-root',
+      presentation: RoutePresentation.page,
+      scope: RouteScope.page,
+    ),
+    RouteDefinition(
+      routeId: 'fixture-work',
+      screenId: BusinessScreenIds.receivingWork,
+      path: '/receiving/items/work',
+      parentRouteId: 'fixture-item',
       presentation: RoutePresentation.page,
       scope: RouteScope.page,
     ),

@@ -29,15 +29,19 @@ organizations:
     display_name: Camel Dev Tenant A
     connections:
       - name: Username-Password-Authentication
+        is_enabled: true
         assign_membership_on_login: true
         is_signup_enabled: true
       - name: google-oauth2
+        is_enabled: true
         assign_membership_on_login: true
   - name: camel-dev-tenant-b
     display_name: Camel Dev Tenant B
     connections:
       - name: Username-Password-Authentication
+        is_enabled: true
         assign_membership_on_login: true
         is_signup_enabled: true
       - name: google-oauth2
+        is_enabled: true
         assign_membership_on_login: true

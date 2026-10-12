@@ -1,3 +1,4 @@
+import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -44,7 +45,7 @@ enum ConfigurationIssueCode {
   /// A workflow root references a route absent from the snapshot.
   missingWorkflowRoute,
 
-  /// Workflow step routes do not form the required root-and-child relationship.
+  /// Workflow stages do not form a declared rooted graph.
   invalidWorkflowSteps,
 
   /// A workflow route has incompatible screen, scope, presentation, or parameters.
@@ -67,7 +68,7 @@ abstract class ConfigurationIssue with _$ConfigurationIssue {
 /// Checks the loaded menu and route graph before session activation.
 abstract final class SessionConfigurationValidator {
   /// Configuration schema version accepted by this application.
-  static const supportedSchemaVersion = 1;
+  static const supportedSchemaVersion = 2;
 
   /// Collects schema, menu, localization, and route-contract violations.
   static List<ConfigurationIssue> validate(
@@ -117,15 +118,6 @@ abstract final class SessionConfigurationValidator {
     }
     for (final workflow in configuration.workflows) {
       _validateLocalizedText(workflow.menuLabel, 'workflow:${workflow.workflowId}:menuLabel', issues);
-      _validateLocalizedText(workflow.step1.title, 'workflow:${workflow.workflowId}:step1:title', issues);
-      _validateLocalizedText(workflow.step2.title, 'workflow:${workflow.workflowId}:step2:title', issues);
-      for (final step in [workflow.step1, workflow.step2]) {
-        final supported = supportedWorkflowIdsByScreenId[step.screenId];
-        if (supported != null && !supported.contains(workflow.workflowId)) {
-          issues.add(ConfigurationIssue(ConfigurationIssueCode.unsupportedWorkflowId, workflow.workflowId));
-          break;
-        }
-      }
       if (workflow.menuOrder < 0 || workflow.menuOrder > 7) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidMenuOrder, workflow.workflowId));
       }
@@ -134,32 +126,77 @@ abstract final class SessionConfigurationValidator {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.missingWorkflowRoute, workflow.rootRouteId));
         continue;
       }
-      final step1 = routesById[workflow.step1.routeId];
-      final step2 = routesById[workflow.step2.routeId];
-      if (root.routeId != step1?.routeId || step2?.parentRouteId != step1?.routeId) {
+      final steps = workflow.steps;
+      final contract = BusinessScreenIds.workflowStages[workflow.workflowId];
+      if (contract == null) {
+        issues.add(ConfigurationIssue(ConfigurationIssueCode.unsupportedWorkflowId, workflow.workflowId));
+      } else {
+        if (contract.length != steps.length ||
+            [for (final step in steps) step.stepId].join('|') !=
+                [for (final stage in contract) stage.stepId].join('|')) {
+          issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidWorkflowSteps, workflow.workflowId));
+        }
+        final declarations = {for (final step in steps) step.stepId: step};
+        for (final stage in contract) {
+          final step = declarations[stage.stepId];
+          final route = step == null ? null : routesById[step.routeId];
+          final parentId = stage.parentStepId == null ? null : declarations[stage.parentStepId]?.routeId;
+          if (step == null ||
+              step.screenId != stage.screenId ||
+              route == null ||
+              route.parentRouteId != parentId ||
+              (stage.parentStepId == null && step.routeId != root.routeId)) {
+            issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidRouteContract, workflow.workflowId));
+          }
+        }
+      }
+      final stepIds = steps.map((step) => step.stepId).toSet();
+      final stepRouteIds = steps.map((step) => step.routeId).toSet();
+      if (steps.isEmpty ||
+          steps.length > 16 ||
+          stepIds.length != steps.length ||
+          stepRouteIds.length != steps.length ||
+          steps.first.routeId != root.routeId) {
         issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidWorkflowSteps, workflow.workflowId));
       }
-      if (step1 == null ||
-          step2 == null ||
-          step1.screenId != workflow.step1.screenId ||
-          step2.screenId != workflow.step2.screenId ||
-          step1.parentRouteId != null ||
-          step1.scope != RouteScope.businessFlow ||
-          step2.scope != RouteScope.page ||
-          step1.presentation != RoutePresentation.page ||
-          step2.presentation != RoutePresentation.page ||
-          !_hasPathParameters(step1.path, const {'workflowId'}) ||
-          !_hasPathParameters(step2.path, const {'workflowId', 'step1ItemId'})) {
-        issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidRouteContract, workflow.workflowId));
+      final stepPositions = {for (var index = 0; index < steps.length; index++) steps[index].routeId: index};
+      for (final step in steps) {
+        _validateLocalizedText(step.title, 'workflow:${workflow.workflowId}:${step.stepId}:title', issues);
+        final supported = supportedWorkflowIdsByScreenId[step.screenId];
+        if (supported != null && !supported.contains(workflow.workflowId)) {
+          issues.add(ConfigurationIssue(ConfigurationIssueCode.unsupportedWorkflowId, workflow.workflowId));
+        }
+        final route = routesById[step.routeId];
+        final isRoot = step.routeId == root.routeId;
+        final parent = route?.parentRouteId == null ? null : routesById[route!.parentRouteId];
+        final ownsRoute = _isReachableFromWorkflowRoot(step.routeId, {root.routeId}, routesById);
+        if (route == null ||
+            route.screenId != step.screenId ||
+            !ownsRoute ||
+            route.presentation != RoutePresentation.page ||
+            (isRoot
+                ? route.parentRouteId != null || route.scope != RouteScope.businessFlow
+                : parent == null ||
+                      route.scope != RouteScope.page ||
+                      !stepRouteIds.contains(parent.routeId) ||
+                      stepPositions[parent.routeId]! >= stepPositions[step.routeId]! ||
+                      !route.path.startsWith('${parent.path}/')) ||
+            !route.path.startsWith('/') ||
+            _hasPathParameters(route.path)) {
+          issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidRouteContract, workflow.workflowId));
+        }
+      }
+      for (final route in configuration.routes) {
+        if (_isReachableFromWorkflowRoot(route.routeId, {root.routeId}, routesById) &&
+            !stepRouteIds.contains(route.routeId)) {
+          issues.add(ConfigurationIssue(ConfigurationIssueCode.invalidWorkflowSteps, workflow.workflowId));
+        }
       }
     }
     return issues;
   }
 
-  static bool _hasPathParameters(String path, Set<String> required) {
-    final parameters = RegExp(':([A-Za-z][A-Za-z0-9_]*)').allMatches(path).map((match) => match.group(1)!).toSet();
-    return parameters.containsAll(required);
-  }
+  static bool _hasPathParameters(String path) => RegExp(':([A-Za-z][A-Za-z0-9_]*)').hasMatch(path);
 
   static bool _containsCycle(String routeId, Map<String, RouteDefinition> routesById) {
     final visited = <String>{};

@@ -3,7 +3,6 @@ import 'package:fl_app/app/composition/session/session_providers.dart';
 import 'package:fl_app/app/config/app_config.dart';
 import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
-import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
@@ -373,11 +372,8 @@ final class LoginSessionStore extends _$LoginSessionStore {
       final configuration = (await repository.loadConfiguration()).immutableCopy();
       final issues = SessionConfigurationValidator.validate(
         configuration,
-        supportedScreenIds: {BusinessScreenIds.logisticsHub, BusinessScreenIds.logisticsWork},
-        supportedWorkflowIdsByScreenId: {
-          BusinessScreenIds.logisticsHub: {for (final workflow in LogisticsWorkflow.values) workflow.name},
-          BusinessScreenIds.logisticsWork: {for (final workflow in LogisticsWorkflow.values) workflow.name},
-        },
+        supportedScreenIds: BusinessScreenIds.all,
+        supportedWorkflowIdsByScreenId: BusinessScreenIds.supportedWorkflows,
       );
       return issues.isEmpty
           ? LoginSessionState.ready(configuration)

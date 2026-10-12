@@ -62,3 +62,32 @@ String? duplicateScreenId({
   }
   return null;
 }
+
+/// Resolves the owning workflow root without inspecting business selections.
+String? workflowRootForRoute(SessionConfiguration configuration, String routeId) {
+  final routes = {for (final route in configuration.routes) route.routeId: route};
+  final roots = configuration.workflows.map((workflow) => workflow.rootRouteId).toSet();
+  final seen = <String>{};
+  String? current = routeId;
+  while (current != null && seen.add(current)) {
+    if (roots.contains(current)) return current;
+    current = routes[current]?.parentRouteId;
+  }
+  return null;
+}
+
+/// Switching business flows replaces the prior host instead of stacking two owners.
+bool opensDifferentBusinessFlow({
+  required SessionConfiguration configuration,
+  required String targetRouteId,
+  required Iterable<ActiveRouteLocation> activeRoutes,
+}) {
+  final targetRoot = workflowRootForRoute(configuration, targetRouteId);
+  if (targetRoot == null) return false;
+  return activeRoutes.any((active) {
+    final routeId = _dynamicRouteId(active.routeName);
+    if (routeId == null) return false;
+    final activeRoot = workflowRootForRoute(configuration, routeId);
+    return activeRoot != null && activeRoot != targetRoot;
+  });
+}

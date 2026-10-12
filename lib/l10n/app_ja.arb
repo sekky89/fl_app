@@ -41,7 +41,6 @@
   },
   "previewAction": "アクションを確認",
   "previewMessage": "実行処理はAPI契約の確定後に接続します。",
-  "workflowSummary": "棚を選択 → 商品をカウント → 確認して送信",
   "discard": "破棄",
   "cancel": "キャンセル",
   "backToEdit": "編集に戻る",
@@ -161,5 +160,11 @@
   "logisticsErrorReservationTransferred": "この引当は次の工程へ引き継がれています。数量を変更する場合は現在の引当を解除し、現在の在庫へ引き当て直してください。",
   "logisticsErrorInProgress": "同じ操作を処理中です。しばらく待ってから、内容を変えずに再試行してください。",
   "logisticsErrorExpiredOperation": "この操作の再送期限が過ぎました。先の処理が完了している可能性があります。作業進捗・在庫・取込状態を再取得して結果を確認してから、新しい操作を開始してください。",
-  "logisticsErrorUnexpected": "予期しない問題が発生しました。操作結果を再取得して確認し、問題が続く場合は管理者へ連絡してください。"
+  "logisticsErrorUnexpected": "予期しない問題が発生しました。操作結果を再取得して確認し、問題が続く場合は管理者へ連絡してください。",
+  "logisticsDiscardUnsavedSetting": "未保存の設定変更を破棄しますか？",
+  "logisticsChangeImportScope": "設定・ファイル・取込状態をクリアして対象を変更しますか？",
+  "logisticsNext": "次へ",
+  "logisticsPrintDialogOpened": "印刷設定を開きました。ラベリング実績は別途確認してください。",
+  "logisticsSearchChoices": "候補を検索",
+  "logisticsLabelingUnavailableForContainerSorting": "この作業計画はコンテナ仕分のため、仕分ラベルの印刷・ラベリング実績登録はできません。"
 }

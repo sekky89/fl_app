@@ -1,0 +1,80 @@
+import 'dart:async';
+
+import 'package:design_system/design_system.dart' as ds;
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/routing/navigation_intent_executor.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/picking/flow/picking_screen_flow_adapters.dart';
+import 'package:fl_app/ui/picking/screens/office/picking_office_view_model.dart';
+import 'package:fl_app/ui/picking/screens/picking_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Independent picking office screen using only its stage contract.
+class PickingOfficeScreen extends ConsumerWidget {
+  /// Creates a route-owned screen without business route parameters.
+  const PickingOfficeScreen({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final data = ref.watch(pickingOfficeDataProvider);
+    final view = ref.watch(pickingOfficeViewModelProvider);
+    final model = ref.read(pickingOfficeViewModelProvider.notifier);
+    final l10n = AppLocalizations.of(context);
+
+    return NavigationIntentExecutor(
+      configuration: ref.watch(sessionViewProvider).configuration,
+      intent: view.navigationIntent,
+      onConsumed: model.consumeNavigation,
+      logger: ref.watch(appLoggerProvider),
+      child: PickingPage(
+        id: ScreenSemanticIds.pickingOffice,
+        title: l10n.logisticsPicking,
+        busy: data.busy,
+        error: data.error,
+        back: model.back,
+        retry: () => unawaited(model.reload()),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: ds.AppSpacing.medium),
+              child: PickingField(
+                id: LogisticsSemanticIds.itemSearch,
+                label: l10n.logisticsSearchChoices,
+                value: view.search,
+                enabled: !data.busy,
+                onChanged: model.search,
+              ),
+            ),
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  final rows = data.offices
+                      .where((row) => row.label.toLowerCase().contains(view.search.toLowerCase()))
+                      .toList(growable: false);
+                  if (rows.isEmpty) return Center(child: Text(l10n.emptyList));
+                  return ListView.builder(
+                    itemCount: rows.length,
+                    itemBuilder: (context, index) {
+                      final row = rows[index];
+                      return Semantics(
+                        identifier: LogisticsSemanticIds.officeRow(row.id).value,
+                        child: ListTile(
+                          title: Text(row.label),
+                          enabled: !data.busy,
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => unawaited(model.choose(row.id)),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

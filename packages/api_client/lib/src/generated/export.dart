@@ -75,7 +75,7 @@ export 'models/stock_balance_record.dart';
 export 'models/session_configuration.dart';
 export 'models/current_user.dart';
 export 'models/workflow_definition.dart';
-export 'models/list_step_definition.dart';
+export 'models/workflow_step_definition.dart';
 export 'models/route_definition.dart';
 export 'models/localized_text.dart';
 export 'models/technical_id.dart';
@@ -97,7 +97,6 @@ export 'models/csv_column_mapping_target_field.dart';
 export 'models/voucher_upload_accepted_state.dart';
 export 'models/voucher_import_job_state.dart';
 export 'models/item_weight_type.dart';
-export 'models/list_step_definition_step_id.dart';
 export 'models/route_definition_presentation.dart';
 export 'models/route_definition_scope.dart';
 // Root client

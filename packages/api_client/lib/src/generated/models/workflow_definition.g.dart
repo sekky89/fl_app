@@ -12,8 +12,9 @@ _WorkflowDefinition _$WorkflowDefinitionFromJson(Map<String, dynamic> json) => _
   menuLabel: LocalizedText.fromJson(json['menuLabel'] as Map<String, dynamic>),
   iconKey: json['iconKey'] as String,
   rootRouteId: json['rootRouteId'] as String,
-  step1: ListStepDefinition.fromJson(json['step1'] as Map<String, dynamic>),
-  step2: ListStepDefinition.fromJson(json['step2'] as Map<String, dynamic>),
+  steps: (json['steps'] as List<dynamic>)
+      .map((e) => WorkflowStepDefinition.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$WorkflowDefinitionToJson(_WorkflowDefinition instance) => <String, dynamic>{
@@ -22,6 +23,5 @@ Map<String, dynamic> _$WorkflowDefinitionToJson(_WorkflowDefinition instance) =>
   'menuLabel': instance.menuLabel,
   'iconKey': instance.iconKey,
   'rootRouteId': instance.rootRouteId,
-  'step1': instance.step1,
-  'step2': instance.step2,
+  'steps': instance.steps,
 };

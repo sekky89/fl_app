@@ -239,7 +239,13 @@ export const validateSources = (appRoot: string): ValidationResult => {
       iosDocuments[normalizeLocale(basename(dirname(path)).replace(/\.lproj$/, ""))] = iosStringValues(path);
     });
   const iosLocales = new Set(Object.keys(iosDocuments));
-  if (difference(iosLocales, locales).length > 0 || difference(locales, iosLocales).length > 0) {
+  const iosNeedsPermissionText =
+    existsSync(resolve(app, "ios/Runner/Info.plist")) &&
+    /<key>NS[A-Za-z]+UsageDescription<\/key>/.test(readFileSync(resolve(app, "ios/Runner/Info.plist"), "utf8"));
+  if (
+    (iosLocales.size > 0 || iosNeedsPermissionText) &&
+    (difference(iosLocales, locales).length > 0 || difference(locales, iosLocales).length > 0)
+  ) {
     errors.push(`iOS InfoPlist.strings locales differ: expected ${formatList(locales)}, got ${formatList(iosLocales)}`);
   }
   if (developmentRegion !== undefined) {
@@ -253,7 +259,6 @@ export const validateSources = (appRoot: string): ValidationResult => {
 
   const androidRes = resolve(app, "android/app/src/main/res");
   const defaultStrings = resolve(androidRes, "values/strings.xml");
-  if (!existsSync(defaultStrings)) errors.push("Android default values/strings.xml is missing");
   const localizedAndroid: Record<string, Record<string, string>> = {};
   globSync("values-*/strings.xml", { absolute: true, cwd: androidRes })
     .sort()
@@ -262,8 +267,16 @@ export const validateSources = (appRoot: string): ValidationResult => {
       if (locale !== undefined) localizedAndroid[locale] = androidStringValues(path);
     });
   const androidLocales = new Set(Object.keys(localizedAndroid));
-  if (developmentRegion !== undefined) androidLocales.add(developmentRegion);
-  if (difference(androidLocales, locales).length > 0 || difference(locales, androidLocales).length > 0) {
+  const androidManifest = resolve(app, "android/app/src/main/AndroidManifest.xml");
+  const androidNeedsStrings =
+    existsSync(androidManifest) && /@string\/[A-Za-z0-9_]+/.test(readFileSync(androidManifest, "utf8"));
+  const hasAndroidStrings = existsSync(defaultStrings) || androidLocales.size > 0 || androidNeedsStrings;
+  if (hasAndroidStrings && !existsSync(defaultStrings)) errors.push("Android default values/strings.xml is missing");
+  if (hasAndroidStrings && developmentRegion !== undefined) androidLocales.add(developmentRegion);
+  if (
+    hasAndroidStrings &&
+    (difference(androidLocales, locales).length > 0 || difference(locales, androidLocales).length > 0)
+  ) {
     errors.push(
       `Android strings.xml locales differ: expected ${formatList(locales)}, got ${formatList(androidLocales)}`,
     );

@@ -9,14 +9,14 @@ import '../support/fixture_session_repository.dart';
 
 void main() {
   test('business screen registry is the complete supported screen source', () {
-    expect(businessScreenRegistry.keys.toSet(), {BusinessScreenIds.logisticsHub, BusinessScreenIds.logisticsWork});
+    expect(businessScreenRegistry.keys.toSet(), BusinessScreenIds.all);
   });
 
   test('resolves a validated route definition instead of a hard-coded path', () {
     final routes = [
       const RouteDefinition(
         routeId: 'fixture-root',
-        screenId: 'logistics_hub',
+        screenId: 'receiving_partner',
         path: '/custom/:workflowId/start',
         presentation: RoutePresentation.page,
         scope: RouteScope.businessFlow,
@@ -40,14 +40,23 @@ void main() {
   });
 
   test('delegates path encoding and missing-parameter validation to go_router', () {
-    final router = _routerFor(fixtureSessionConfiguration);
+    final configuration = _configurationWithRoute(
+      const RouteDefinition(
+        routeId: 'fixture-root',
+        screenId: 'receiving_partner',
+        path: '/custom/:workflowId/start',
+        presentation: RoutePresentation.page,
+        scope: RouteScope.businessFlow,
+      ),
+    );
+    final router = _routerFor(configuration);
     addTearDown(router.dispose);
     expect(
-      resolveRouteLocation(router, fixtureSessionConfiguration, 'fixture-root', {'workflowId': 'receiving flow'}),
-      '/workflows/receiving%20flow/step-1',
+      resolveRouteLocation(router, configuration, 'fixture-root', {'workflowId': 'receiving flow'}),
+      '/custom/receiving%20flow/start',
     );
     expect(
-      () => resolveRouteLocation(router, fixtureSessionConfiguration, 'fixture-root', const {}),
+      () => resolveRouteLocation(router, configuration, 'fixture-root', const {}),
       throwsA(anyOf(isA<GoException>(), isA<AssertionError>())),
     );
   });
@@ -60,10 +69,10 @@ void main() {
         router,
         fixtureSessionConfiguration,
         'fixture-root',
-        {'workflowId': 'receiving'},
+        const {},
         queryParameters: {'filter': 'open items', 'cursor': 'a/b'},
       ),
-      '/workflows/receiving/step-1?filter=open+items&cursor=a%2Fb',
+      '/receiving?filter=open+items&cursor=a%2Fb',
     );
   });
 
@@ -71,7 +80,7 @@ void main() {
     final configuration = _configurationWithRoute(
       const RouteDefinition(
         routeId: 'prefix-route',
-        screenId: 'logistics_hub',
+        screenId: 'receiving_partner',
         path: '/prefix/:id/:idLong',
         presentation: RoutePresentation.page,
         scope: RouteScope.page,

@@ -349,13 +349,27 @@ description = "Run the local Worker through cf with the dev profile's API_BASE_U
 dir = "{{config_root}}/backend"
 depends = ["backend:seed:local"]
 env = { XDG_CONFIG_HOME = "{{config_root}}/backend/.wrangler/config", WRANGLER_SEND_METRICS = "false" }
-run = "fnox -P dev exec -- bun scripts/local-dev.ts"
+run = "fnox -P dev,backend-local exec -- bun scripts/local-dev.ts"
 
 [tasks."backend:migration:generate"]
 description = "Generate SQL migration from the Drizzle schema"
 dir = "{{config_root}}/backend"
 depends = ["backend:install"]
 run = "bun run db:generate"
+
+[tasks."backend:plan:dev"]
+description = "Build and validate the dev Worker with fnox Cloudflare credentials"
+dir = "{{config_root}}/backend"
+depends = ["backend:install"]
+env = { WRANGLER_SEND_METRICS = "false", CI = "true" }
+run = "fnox -P dev,cloudflare-dev exec -- bun scripts/deploy-dev.ts plan"
+
+[tasks."backend:deploy:dev"]
+description = "Apply dev D1 migrations and deploy the Worker, R2 and Queue bindings"
+dir = "{{config_root}}/backend"
+depends = ["backend:install"]
+env = { WRANGLER_SEND_METRICS = "false", CI = "true" }
+run = "fnox -P dev,cloudflare-dev exec -- bun scripts/deploy-dev.ts apply"
 
 
 [tasks."api:client:generate"]
