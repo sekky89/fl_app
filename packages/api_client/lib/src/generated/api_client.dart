@@ -4,6 +4,7 @@
 
 import 'package:dio/dio.dart';
 
+import 'clients/voucher_imports_client.dart';
 import 'clients/session_client.dart';
 import 'clients/operations_client.dart';
 
@@ -28,8 +29,11 @@ class ApiClient {
 
   static String get version => '0.2.0';
 
+  VoucherImportsClient? _voucherImports;
   SessionClient? _session;
   OperationsClient? _operations;
+
+  VoucherImportsClient get voucherImports => _voucherImports ??= VoucherImportsClient(_dio, baseUrl: _baseUrl);
 
   SessionClient get session => _session ??= SessionClient(_dio, baseUrl: _baseUrl);
 

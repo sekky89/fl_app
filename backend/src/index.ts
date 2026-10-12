@@ -4,11 +4,13 @@ import { authenticate, type AuthenticatedTenant, type WorkerEnv } from "./auth.t
 import { handleApi } from "./api.ts";
 import { expiredKeyUpperBound, IDEMPOTENCY_WINDOW_MS } from "./application/idempotency_window.ts";
 import { cleanupExpiredOperationResults } from "./infrastructure/operation_retention_repository.ts";
+import { cleanupExpiredApiRequests } from "./infrastructure/request_admission_repository.ts";
+import { createDatabase } from "./db/client.ts";
 
 const app = new Hono<{ Bindings: WorkerEnv; Variables: { tenant: AuthenticatedTenant } }>();
 app.use("*", cors({
   origin: "*",
-  allowMethods: ["GET", "POST", "PATCH", "OPTIONS"],
+  allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowHeaders: ["Accept-Language", "Authorization", "Content-Type", "Idempotency-Key", "X-Request-Id"],
 }));
 app.use("*", async (context, next) => {
@@ -32,5 +34,10 @@ export default {
       cleanupExpiredOperationResults(env.TENANT_A_DB, upperBound, legacyCutoff),
       cleanupExpiredOperationResults(env.TENANT_B_DB, upperBound, legacyCutoff),
     ]);
+    await Promise.all([env.TENANT_A_DB, env.TENANT_B_DB].map(async (binding) => {
+      const database = createDatabase(binding);
+      try { await cleanupExpiredApiRequests(database, now); }
+      finally { await database.destroy(); }
+    }));
   },
 };

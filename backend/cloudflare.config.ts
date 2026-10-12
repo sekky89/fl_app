@@ -11,7 +11,7 @@ export default defineConfig({
 		name: "fl-app-backend-poc",
 		compatibilityDate: "2026-10-04",
 		entrypoint: "src/index.ts",
-		triggers: [triggers.scheduled({ schedule: "0 * * * *" })],
+		triggers: [triggers.scheduled({ schedule: "*/5 * * * *" })],
 		env: {
 			AUTH0_DOMAIN: bindings.text(required("AUTH0_DOMAIN")),
 			AUTH0_AUDIENCE: bindings.text(required("AUTH0_AUDIENCE")),

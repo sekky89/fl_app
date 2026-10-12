@@ -2,6 +2,11 @@ import { Hono } from "hono";
 import type { Kysely } from "kysely";
 import type { components } from "./generated/openapi.d.ts";
 import { openApiRoutes } from "./generated/hono_routes.ts";
+import { requestBodyValidators } from "./generated/request_validators.ts";
+import { startVoucherImport } from "./application/voucher_import_actions.ts";
+import { findCsvImportSetting } from "./infrastructure/csv_import_setting_repository.ts";
+import { admitRequest, completeRequestError } from "./infrastructure/request_admission_repository.ts";
+import { createVoucherImportJob, findVoucherImportJob } from "./infrastructure/voucher_import_repository.ts";
 import type { Database } from "./db/client.ts";
 import { createDatabase } from "./db/client.ts";
 import type { AuthenticatedTenant } from "./auth.ts";
@@ -47,7 +52,7 @@ api.use("*", async (context, next) => {
   if (context.req.header("Accept-Language") !== "ja" && context.req.header("Accept-Language") !== "en") {
     return error(400, "request.invalid_language");
   }
-  if (context.req.method === "POST" || context.req.method === "PATCH") {
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(context.req.method)) {
     const keyError = idempotencyKeyError(context.req.header("Idempotency-Key") ?? null);
     if (keyError) return error(keyError === "request.expired_idempotency_key" ? 410 : 400, keyError);
   }
@@ -64,6 +69,32 @@ for (const route of openApiRoutes) {
   api.on(route.method, honoPath, async (context) => {
     if (route.tag === "Session") {
       return json(sessionConfiguration(context.env.tenant.subject), 200, { ETag: '"worker-business-reset-1"' });
+    }
+    if (route.tag === "VoucherImports") {
+      if (route.method === "POST") {
+        let body: unknown;
+        try { body = await context.req.json(); } catch { return error(400, "request.invalid_body"); }
+        const validate = (requestBodyValidators as Record<string, ((input: unknown) => boolean) | undefined>)[route.operationId];
+        if (!validate?.(body)) return error(400, "request.invalid_body");
+        const input = body as Schemas["CreateVoucherImportJobRequest"];
+        const database = context.get("database");
+        const result = await startVoucherImport({
+          admit: (key, fingerprint, expiresAt) => admitRequest(database, key, fingerprint, expiresAt),
+          loadCsvSetting: (id) => findCsvImportSetting(database, id),
+          fail: (claim, status, code) => completeRequestError(database, claim, status, code),
+          create: (claim, plan, objectKey, setting) => createVoucherImportJob(database, context.env.tenant.database, claim, plan, objectKey, setting),
+        }, context.env.tenant.subject, context.env.tenant.organizationId,
+          context.req.header("Idempotency-Key")!, { fileName: input.fileName, sourceFormat: input.sourceFormat ?? null, csvSettingId: input.csvSettingId, voucherType: context.req.param("voucherType")! });
+        if (result.status !== 201) {
+          return error(result.status, (result.body as { code: string }).code, result.retryable);
+        }
+        return json(result.body, result.status);
+      }
+      const value = context.req.param("jobId");
+      const id = Number(value);
+      if (!value || !/^[1-9][0-9]*$/.test(value) || !Number.isSafeInteger(id)) return error(400, "request.invalid_job_id");
+      const job = await findVoucherImportJob(context.get("database"), id);
+      return job ? json(job) : error(404, "import_job.not_found");
     }
     if (route.tag === "Operations") {
       const operationId = context.req.param("operationId");
@@ -86,7 +117,7 @@ for (const route of openApiRoutes) {
 }
 for (const path of knownPaths) api.all(path, () => error(405, "request.method_not_allowed"));
 api.notFound(() => error(404, "route.not_found"));
-api.onError(() => new Response("Service Unavailable", { status: 503 }));
+api.onError(() => error(503, "server.unavailable", true));
 
 /** Direct authenticated entry point retained for Worker integration tests. */
 export async function handleApi(request: Request, tenant: AuthenticatedTenant): Promise<Response> {

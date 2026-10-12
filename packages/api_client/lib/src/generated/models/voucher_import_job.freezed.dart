@@ -1,0 +1,309 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'voucher_import_job.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$VoucherImportJob {
+
+ int get jobId; String get fileName; String? get sourceFormat; String get objectKey; int? get csvSettingId; String? get voucherType; VoucherImportJobState get state; DateTime get createdAt; DateTime get updatedAt;
+/// Create a copy of VoucherImportJob
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$VoucherImportJobCopyWith<VoucherImportJob> get copyWith => _$VoucherImportJobCopyWithImpl<VoucherImportJob>(this as VoucherImportJob, _$identity);
+
+  /// Serializes this VoucherImportJob to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as VoucherImportJob;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoucherImportJob&&(identical(other.jobId, _this.jobId) || other.jobId == _this.jobId)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.sourceFormat, _this.sourceFormat) || other.sourceFormat == _this.sourceFormat)&&(identical(other.objectKey, _this.objectKey) || other.objectKey == _this.objectKey)&&(identical(other.csvSettingId, _this.csvSettingId) || other.csvSettingId == _this.csvSettingId)&&(identical(other.voucherType, _this.voucherType) || other.voucherType == _this.voucherType)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as VoucherImportJob;
+  return Object.hash(runtimeType,_this.jobId,_this.fileName,_this.sourceFormat,_this.objectKey,_this.csvSettingId,_this.voucherType,_this.state,_this.createdAt,_this.updatedAt);
+}
+
+@override
+String toString() {
+  final _this = this as VoucherImportJob;
+  return 'VoucherImportJob(jobId: ${_this.jobId}, fileName: ${_this.fileName}, sourceFormat: ${_this.sourceFormat}, objectKey: ${_this.objectKey}, csvSettingId: ${_this.csvSettingId}, voucherType: ${_this.voucherType}, state: ${_this.state}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $VoucherImportJobCopyWith<$Res>  {
+  factory $VoucherImportJobCopyWith(VoucherImportJob value, $Res Function(VoucherImportJob) _then) = _$VoucherImportJobCopyWithImpl;
+@useResult
+$Res call({
+ int jobId, String fileName, String? sourceFormat, String objectKey, int? csvSettingId, String? voucherType, VoucherImportJobState state, DateTime createdAt, DateTime updatedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$VoucherImportJobCopyWithImpl<$Res>
+    implements $VoucherImportJobCopyWith<$Res> {
+  _$VoucherImportJobCopyWithImpl(this._self, this._then);
+
+  final VoucherImportJob _self;
+  final $Res Function(VoucherImportJob) _then;
+
+/// Create a copy of VoucherImportJob
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? jobId = null,Object? fileName = null,Object? sourceFormat = freezed,Object? objectKey = null,Object? csvSettingId = freezed,Object? voucherType = freezed,Object? state = null,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(VoucherImportJob(
+jobId: null == jobId ? _self.jobId : jobId // ignore: cast_nullable_to_non_nullable
+as int,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
+as String,sourceFormat: freezed == sourceFormat ? _self.sourceFormat : sourceFormat // ignore: cast_nullable_to_non_nullable
+as String?,objectKey: null == objectKey ? _self.objectKey : objectKey // ignore: cast_nullable_to_non_nullable
+as String,csvSettingId: freezed == csvSettingId ? _self.csvSettingId : csvSettingId // ignore: cast_nullable_to_non_nullable
+as int?,voucherType: freezed == voucherType ? _self.voucherType : voucherType // ignore: cast_nullable_to_non_nullable
+as String?,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as VoucherImportJobState,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [VoucherImportJob].
+extension VoucherImportJobPatterns on VoucherImportJob {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _VoucherImportJob value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _VoucherImportJob() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _VoucherImportJob value)  $default,){
+final _that = this;
+switch (_that) {
+case _VoucherImportJob():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _VoucherImportJob value)?  $default,){
+final _that = this;
+switch (_that) {
+case _VoucherImportJob() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _VoucherImportJob() when $default != null:
+return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.state,_that.createdAt,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _VoucherImportJob():
+return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.state,_that.createdAt,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int jobId,  String fileName,  String? sourceFormat,  String objectKey,  int? csvSettingId,  String? voucherType,  VoucherImportJobState state,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _VoucherImportJob() when $default != null:
+return $default(_that.jobId,_that.fileName,_that.sourceFormat,_that.objectKey,_that.csvSettingId,_that.voucherType,_that.state,_that.createdAt,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _VoucherImportJob implements VoucherImportJob {
+  const _VoucherImportJob({required this.jobId, required this.fileName, required this.sourceFormat, required this.objectKey, required this.csvSettingId, required this.voucherType, required this.state, required this.createdAt, required this.updatedAt});
+  factory _VoucherImportJob.fromJson(Map<String, dynamic> json) => _$VoucherImportJobFromJson(json);
+
+@override final  int jobId;
+@override final  String fileName;
+@override final  String? sourceFormat;
+@override final  String objectKey;
+@override final  int? csvSettingId;
+@override final  String? voucherType;
+@override final  VoucherImportJobState state;
+@override final  DateTime createdAt;
+@override final  DateTime updatedAt;
+
+/// Create a copy of VoucherImportJob
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$VoucherImportJobCopyWith<_VoucherImportJob> get copyWith => __$VoucherImportJobCopyWithImpl<_VoucherImportJob>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$VoucherImportJobToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoucherImportJob&&(identical(other.jobId, jobId) || other.jobId == jobId)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.sourceFormat, sourceFormat) || other.sourceFormat == sourceFormat)&&(identical(other.objectKey, objectKey) || other.objectKey == objectKey)&&(identical(other.csvSettingId, csvSettingId) || other.csvSettingId == csvSettingId)&&(identical(other.voucherType, voucherType) || other.voucherType == voucherType)&&(identical(other.state, state) || other.state == state)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,jobId,fileName,sourceFormat,objectKey,csvSettingId,voucherType,state,createdAt,updatedAt);
+}
+
+@override
+String toString() {
+    return 'VoucherImportJob(jobId: $jobId, fileName: $fileName, sourceFormat: $sourceFormat, objectKey: $objectKey, csvSettingId: $csvSettingId, voucherType: $voucherType, state: $state, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$VoucherImportJobCopyWith<$Res> implements $VoucherImportJobCopyWith<$Res> {
+  factory _$VoucherImportJobCopyWith(_VoucherImportJob value, $Res Function(_VoucherImportJob) _then) = __$VoucherImportJobCopyWithImpl;
+@override @useResult
+$Res call({
+ int jobId, String fileName, String? sourceFormat, String objectKey, int? csvSettingId, String? voucherType, VoucherImportJobState state, DateTime createdAt, DateTime updatedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$VoucherImportJobCopyWithImpl<$Res>
+    implements _$VoucherImportJobCopyWith<$Res> {
+  __$VoucherImportJobCopyWithImpl(this._self, this._then);
+
+  final _VoucherImportJob _self;
+  final $Res Function(_VoucherImportJob) _then;
+
+/// Create a copy of VoucherImportJob
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? jobId = null,Object? fileName = null,Object? sourceFormat = freezed,Object? objectKey = null,Object? csvSettingId = freezed,Object? voucherType = freezed,Object? state = null,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_VoucherImportJob(
+jobId: null == jobId ? _self.jobId : jobId // ignore: cast_nullable_to_non_nullable
+as int,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
+as String,sourceFormat: freezed == sourceFormat ? _self.sourceFormat : sourceFormat // ignore: cast_nullable_to_non_nullable
+as String?,objectKey: null == objectKey ? _self.objectKey : objectKey // ignore: cast_nullable_to_non_nullable
+as String,csvSettingId: freezed == csvSettingId ? _self.csvSettingId : csvSettingId // ignore: cast_nullable_to_non_nullable
+as int?,voucherType: freezed == voucherType ? _self.voucherType : voucherType // ignore: cast_nullable_to_non_nullable
+as String?,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as VoucherImportJobState,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+// dart format on

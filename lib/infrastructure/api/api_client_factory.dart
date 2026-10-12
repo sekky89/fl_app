@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
+import 'package:fl_app/infrastructure/api/runtime/api_update_retry_interceptor.dart';
 import 'package:fl_app/infrastructure/api/runtime/backend_authentication_interceptor.dart';
 import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
 
@@ -58,6 +59,9 @@ final class ApiClientFactory {
     if (tokenReader != null) {
       dio.interceptors.add(BearerAuthorizationInterceptor(tokenReader));
     }
+    dio.interceptors.add(
+      ApiUpdateRetryInterceptor(dio, currentAuthenticationGeneration: currentAuthenticationGeneration),
+    );
     final appLogger = logger;
     if (appLogger != null) {
       dio.transformer = _ResponseDecodeLoggingTransformer(dio.transformer, appLogger);

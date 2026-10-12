@@ -3,9 +3,12 @@
 // ignore_for_file: type=lint, unused_import, invalid_annotation_target, unnecessary_import
 
 // Clients
+export 'clients/voucher_imports_client.dart';
 export 'clients/session_client.dart';
 export 'clients/operations_client.dart';
 // Data classes
+export 'models/create_voucher_import_job_request.dart';
+export 'models/voucher_import_job.dart';
 export 'models/org_setting.dart';
 export 'models/org_office_setting.dart';
 export 'models/user_setting.dart';
@@ -58,6 +61,7 @@ export 'models/validation_error_response.dart';
 export 'models/error_parameter.dart';
 export 'models/field_error.dart';
 export 'models/accept_language.dart';
+export 'models/voucher_import_job_state.dart';
 export 'models/item_weight_type.dart';
 export 'models/list_step_definition_step_id.dart';
 export 'models/action_definition_target.dart';

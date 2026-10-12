@@ -4,6 +4,93 @@
   "id": "d14a5d23-31e1-44f8-b4a6-fd3a48f29aed",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
+    "api_request_records": {
+      "name": "api_request_records",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_fingerprint": {
+          "name": "request_fingerprint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "response_status": {
+          "name": "response_status",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "response_body_json": {
+          "name": "response_body_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "api_request_records_idempotency_key_unique": {
+          "name": "api_request_records_idempotency_key_unique",
+          "columns": [
+            "idempotency_key"
+          ],
+          "isUnique": true
+        },
+        "api_request_records_expires_at_idx": {
+          "name": "api_request_records_expires_at_idx",
+          "columns": [
+            "expires_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "api_request_records_state_check": {
+          "name": "api_request_records_state_check",
+          "value": "\"api_request_records\".\"state\" in ('processing', 'completed')"
+        }
+      }
+    },
     "m_code_types": {
       "name": "m_code_types",
       "columns": {
@@ -716,7 +803,16 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "m_org_offices_org_id_id_unique": {
+          "name": "m_org_offices_org_id_id_unique",
+          "columns": [
+            "org_id",
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {
         "m_org_offices_org_id_m_orgs_id_fk": {
           "name": "m_org_offices_org_id_m_orgs_id_fk",
@@ -1146,6 +1242,285 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
+    },
+    "s_csv_import_mapping_columns": {
+      "name": "s_csv_import_mapping_columns",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "mapping_id": {
+          "name": "mapping_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "column_number": {
+          "name": "column_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "target_field": {
+          "name": "target_field",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "s_csv_import_mapping_columns_target_unique": {
+          "name": "s_csv_import_mapping_columns_target_unique",
+          "columns": [
+            "mapping_id",
+            "target_field"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "s_csv_import_mapping_columns_mapping_id_s_csv_import_mappings_id_fk": {
+          "name": "s_csv_import_mapping_columns_mapping_id_s_csv_import_mappings_id_fk",
+          "tableFrom": "s_csv_import_mapping_columns",
+          "tableTo": "s_csv_import_mappings",
+          "columnsFrom": [
+            "mapping_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "s_csv_import_mapping_columns_number_check": {
+          "name": "s_csv_import_mapping_columns_number_check",
+          "value": "typeof(\"s_csv_import_mapping_columns\".\"column_number\") = 'integer' and \"s_csv_import_mapping_columns\".\"column_number\" >= 1"
+        },
+        "s_csv_import_mapping_columns_target_check": {
+          "name": "s_csv_import_mapping_columns_target_check",
+          "value": "target_field in ('transaction.voucherNumber', 'voucher.plannedShipmentDate', 'voucher.plannedReceiptDate', 'voucher.plannedWorkDate', 'voucher.deliveryFromOfficeId', 'voucher.deliveryToOfficeId', 'voucher.finalDeliveryToOfficeId', 'voucher.remarks', 'detail.itemVariantId', 'detail.packageQuantity', 'detail.looseQuantity', 'detail.unitsPerPackage', 'detail.unitWeight', 'detail.transactionLineNumber', 'detail.logisticsStockTypeCode', 'transaction.importKey', 'voucher.importKey', 'detail.importKey')"
+        }
+      }
+    },
+    "s_csv_import_mappings": {
+      "name": "s_csv_import_mappings",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "setting_id": {
+          "name": "setting_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "voucher_type": {
+          "name": "voucher_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "s_csv_import_mappings_type_unique": {
+          "name": "s_csv_import_mappings_type_unique",
+          "columns": [
+            "setting_id",
+            "voucher_type"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "s_csv_import_mappings_setting_id_s_csv_import_settings_id_fk": {
+          "name": "s_csv_import_mappings_setting_id_s_csv_import_settings_id_fk",
+          "tableFrom": "s_csv_import_mappings",
+          "tableTo": "s_csv_import_settings",
+          "columnsFrom": [
+            "setting_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "s_csv_import_settings": {
+      "name": "s_csv_import_settings",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "org_id": {
+          "name": "org_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "org_office_id": {
+          "name": "org_office_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "skip_records": {
+          "name": "skip_records",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "s_csv_import_settings_org_code_unique": {
+          "name": "s_csv_import_settings_org_code_unique",
+          "columns": [
+            "org_id",
+            "code"
+          ],
+          "isUnique": true,
+          "where": "\"s_csv_import_settings\".\"org_office_id\" is null"
+        },
+        "s_csv_import_settings_office_code_unique": {
+          "name": "s_csv_import_settings_office_code_unique",
+          "columns": [
+            "org_id",
+            "org_office_id",
+            "code"
+          ],
+          "isUnique": true,
+          "where": "\"s_csv_import_settings\".\"org_office_id\" is not null"
+        }
+      },
+      "foreignKeys": {
+        "s_csv_import_settings_org_id_m_orgs_id_fk": {
+          "name": "s_csv_import_settings_org_id_m_orgs_id_fk",
+          "tableFrom": "s_csv_import_settings",
+          "tableTo": "m_orgs",
+          "columnsFrom": [
+            "org_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "s_csv_import_settings_org_id_org_office_id_m_org_offices_org_id_id_fk": {
+          "name": "s_csv_import_settings_org_id_org_office_id_m_org_offices_org_id_id_fk",
+          "tableFrom": "s_csv_import_settings",
+          "tableTo": "m_org_offices",
+          "columnsFrom": [
+            "org_id",
+            "org_office_id"
+          ],
+          "columnsTo": [
+            "org_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "s_csv_import_settings_skip_records_check": {
+          "name": "s_csv_import_settings_skip_records_check",
+          "value": "typeof(\"s_csv_import_settings\".\"skip_records\") = 'integer' and \"s_csv_import_settings\".\"skip_records\" >= 0"
+        }
+      }
     },
     "s_org_offices": {
       "name": "s_org_offices",
@@ -1786,6 +2161,129 @@
         "t_voucher_details_transaction_line_check": {
           "name": "t_voucher_details_transaction_line_check",
           "value": "typeof(\"t_voucher_details\".\"transaction_line_number\") = 'integer' and \"t_voucher_details\".\"transaction_line_number\" >= 1"
+        }
+      }
+    },
+    "t_voucher_import_jobs": {
+      "name": "t_voucher_import_jobs",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "creation_key": {
+          "name": "creation_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "file_name": {
+          "name": "file_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source_format": {
+          "name": "source_format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "csv_setting_id": {
+          "name": "csv_setting_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "voucher_type": {
+          "name": "voucher_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "csv_mapping_snapshot_json": {
+          "name": "csv_mapping_snapshot_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "object_key": {
+          "name": "object_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsec') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "t_voucher_import_jobs_creation_key_unique": {
+          "name": "t_voucher_import_jobs_creation_key_unique",
+          "columns": [
+            "creation_key"
+          ],
+          "isUnique": true
+        },
+        "t_voucher_import_jobs_object_key_unique": {
+          "name": "t_voucher_import_jobs_object_key_unique",
+          "columns": [
+            "object_key"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "t_voucher_import_jobs_csv_setting_id_s_csv_import_settings_id_fk": {
+          "name": "t_voucher_import_jobs_csv_setting_id_s_csv_import_settings_id_fk",
+          "tableFrom": "t_voucher_import_jobs",
+          "tableTo": "s_csv_import_settings",
+          "columnsFrom": [
+            "csv_setting_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "t_voucher_import_jobs_state_check": {
+          "name": "t_voucher_import_jobs_state_check",
+          "value": "\"t_voucher_import_jobs\".\"state\" in ('pending_upload', 'queued', 'processing', 'completed', 'failed')"
         }
       }
     },

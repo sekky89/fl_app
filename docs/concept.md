@@ -458,7 +458,7 @@ Native Launch Screen（flutter_native_splash）
 
 ## データモデルとコード生成
 
-- アプリおよびWorkerが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、一般の外部IDをUUIDの形式だけでv7へ限定しない。ただしWorker更新APIの`Idempotency-Key`は発行時刻で1日の再送期限を判定するため、正規化された小文字のUUIDv7を要求する。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
+- アプリおよびWorkerが新規発行するUUIDはv7へ統一し、既存ライブラリを使用する。同一更新の再試行では発行済みのoperation ID／idempotency keyを再利用する。受信済みIDや固定fixtureを生成し直さず、一般の外部IDをUUIDの形式だけでv7へ限定しない。ただしWorker更新APIの`Idempotency-Key`は発行時刻で1時間の再送期限を判定するため、正規化された小文字のUUIDv7を要求する。Login session／Flow／Screenの寿命を表すためのUUIDは発行しない。
 
 - `freezed` と `freezed_annotation` を利用する。
 - JSON シリアライズには `json_serializable` を利用する。
@@ -479,6 +479,7 @@ Native Launch Screen（flutter_native_splash）
 
 - 新しい業務テーブルはすべて`id`をINTEGER PRIMARY KEY AUTOINCREMENTの主キーとして持つ。IDはDB登録時に採番し、削除済み番号を再利用しない。外部キーもINTEGERとし、ドメインと新APIのIDはJavaScriptの安全整数範囲のnumberで扱う。新規記録のドメイン案はIDを持たず、repositoryで保存後に採番結果を取得する。IDの一意性はテナントのDB内に限定され、操作ID・冪等性キーのUUIDv7とは分ける。関連テーブルも同じ方針とし、属性は個別要件に応じて後から定義する。合意済みの初期モデルは`m_orgs`、`m_org_offices`、`m_users`、`m_user_org_relations`、`m_code_types`、`m_codes`、`m_quantity_units`、`m_items`、`m_item_packages`、`m_item_variants`、`m_item_categories`、`m_locations`、`m_location_groups`、`m_stock_statuses`、`m_logistics_stock_types`、`t_lots`、`t_transactions`、`t_vouchers`、`t_voucher_details`、`t_stock_movements`、`t_stock_movement_details`、`t_stock_balances`とする。商品は`m_items` → `m_item_packages` → `m_item_variants`の階層とし、バリエーションは必須の`item_package_id`で荷姿へ所属する。variantにはコードを設けず、産地origin・規格specificationをNULL可の文字列で直接保持する。産地・規格の専用マスタへは正規化せず、商品マスタの詳細設計はいったん区切る。新モデルの在庫・伝票明細の商品識別はvariant単位とする方針だが、参照列の追加は関連属性の設計時に行う。荷姿変換では変換元・先のvariantの対応を定義する。ロットは`t_lots`に定義し、現段階ではid、NULL可のname、必須のcreated_at・updated_atを持つ。商品のどの階層に属するか、ロット番号・期限等の属性、在庫や伝票との参照は後続設計で決める。物理的なゾーンは`m_locations`の親子階層で表現する。旧テーブル群は最終的にすべて削除し、必要な役割を新モデル側で再定義する。新APIの実装を待たず、旧業務APIと旧テーブルをまとめて廃止する。認証・セッション設定・操作記録の基盤は保持し、セッションの業務メニューとルートは空にする。詳細はADR 0070に従う。詳細はADR 0068に従う。
 - 物理削除時のCASCADEはm_items → m_item_packages → m_item_variantsと、t_transactions → t_vouchers → t_voucher_detailsの親子関係に限定する。マスタのdeleted_at更新による論理削除はCASCADEを発動しない。在庫・伝票明細などからvariantへの参照はNO ACTIONを維持し、参照が残る商品の物理削除は拒否する。詳細はADR 0071に従う。
+- 伝票CSVの登録はPOST /v1/voucher-imports/{voucherType}/jobs、照会はGET /v1/voucher-import-jobs/{jobId}。CSV設定IDを選び、伝票種類はファイル全体のパス・ジョブ属性として持つ。CSV列に種類を持たせず、列の値で種類を判定しない。R2キーはテナント・設定の組織／事業所・種類を含むサーバー発行パスとし、処理時にジョブの期待キーと照合する。設定はs_csv_import_settings（組織必須・事業所任意）、s_csv_import_mappings（設定ごとの伝票種類）、s_csv_import_mapping_columns（1始まりの列番号と許可項目）の3段階。設定を受付時にsnapshot保存し、後の設定編集で待機中のファイルの解釈が変わらない。組織共通／事業所専用は明示的に設定IDを選び、優先順位・自動継承はまだ設けない。詳細はADR 0075に従う。
 - 設定はs_orgs（org_id）、s_org_offices（org_office_id）、s_users（user_id）に分け、対応するマスタへの必須FK、auto-incrementのid、必須TEXTのcode・value、created_at・updated_atを持つ。日時はm_・t_と同じDB自動設定を使う。valueは現段階の保持型を文字列とし、設定コードの一意性、型付け、継承・優先順位、API操作は後続設計で決める。詳細はADR 0070に従う。
 - 組織m_orgs・事業所m_org_offices・コード区分m_code_types・コードm_codesに必須のcodeとnameを持たせる。コード区分はNULL可のparent_code_type_idで同テーブルの親を参照し、ルートはNULLとする。コードの一意性範囲、空文字・桁数、階層の循環防止や削除波及は後続設計で決める。詳細はADR 0068に従う。
 - 新伝票t_vouchersは取引FK・伝票種別を必須、出荷予定日・入荷予定日・作業予定日・納品元／納品先／最終納品先の事業所FK・備考をNULL可で持つ。伝票番号は取引t_transactionsの必須TEXT列voucher_numberで保持し、伝票には持たせない。採番方法・一意性範囲・形式は後続設計で決める。状態は必要になった時点で追加し、現段階では定義しない。予定日は時刻・タイムゾーンのないYYYY-MM-DDの日付文字列とし、日時のDateとは区別する。名称・住所の振り下ろしは行わない。伝票種別の値と種別ごとの必須条件は後続設計で決める。詳細はADR 0068に従う。
@@ -499,7 +500,9 @@ Native Launch Screen（flutter_native_splash）
 - 在庫の正本は、確定後に更新・削除しない在庫異動と符号付き赤黒行とする。異動行の勘定区分で倉庫内ロケーション、外部、調整を区別し、期首と棚卸差異は異動種別で区別する。同じ荷姿の商品は符号付き数量を釣り合わせ、荷姿変換では確定時の親子商品ID・子数量倍率・親数量scaleを異動ヘッダーに保存して検証する。倉庫在庫はロケーション行から導出する。商品は荷姿ごとのIDを持ち、ロットは荷姿をまたぐ商品系列に属する。荷主、階層ロケーション、自組織・取引先と各事業所は別の業務マスタとして扱う。詳細は`docs/inventory_domain_design.md`とADR 0057に従う。
 - 入荷・出荷伝票は予定を表し、作業指示・作業実績とは分ける。初期APIは伝票の下書き・発行、作業の下書き・リリース、伝票明細から作業明細への割当、作業明細の部分実績確定を扱う。入荷・出荷作業は発行済み伝票の数量を全量割り当ててからリリースし、ロケーション移動は伝票なしで扱う。一つの作業明細の割当先は一つの伝票明細に限定する。実績と赤黒在庫異動は一つのDB処理で確定し、計画数量を超える実績を拒否する。詳細はADR 0058に従う。
 - 在庫更新APIではクライアントの操作IDを再送時に維持し、サーバーは同一キー・同一内容に確定済み結果を返す。別キーによる同一作業の二重確定も業務対象の一意性で防ぐ。マイナス在庫を禁じるキーでは、残数の条件付き判定、赤黒行、操作記録をDBで原子的に確定する。条件付き更新0行を成功と扱わず、D1 bindingでロールバック可能性を確認できない処理は公開しない。
-- 操作結果の冪等性記録はUUIDv7操作キーの発行時刻から1日を再送期限とし、毎時のWorkerで期限切れを削除する。期限切れキーは記録削除後も再実行せず410を返す。在庫異動などの業務事実と監査用操作IDは残す。詳細はADR 0060に従う。
+- 更新APIはモバイルが発行したUUIDv7のIdempotency-Keyを使い、同じ論理操作の再試行ではキーを維持する。発行時刻から1時間を期限とし、APIで即時失効判定、5分ごとのWorkerで期限切れ応答を削除する。期限切れキーは記録削除後も再実行せず410を返す。受付時にテナントDBのUNIQUE制約で処理権を獲得してから業務処理へ進む。同じキー・同じ内容は処理中なら重複実行を抑止し、完了済みなら同じ結果を返す。同じキー・異なる内容は409とする。指紋には認証主体・HTTP操作・対象・意味上の入力を含める。KVのTTL・eventual consistencyを排他の根拠にしない。在庫異動などの業務事実と監査用操作IDは保持期限とは独立して残す。詳細はADR 0072に従う。
+- 更新系はatomicを原則とし、業務上ひとまとまりの更新と冪等性の確定結果を同じDBの原子的な処理で保存する。HTTP・R2・印刷をDBトランザクションへ含めず、外部処理はジョブ等で調整する。受付記録の獲得は業務確定に先行する別の原子的な操作であり、実績確定とは区別する。
+- 排他制御は必要な箇所だけ楽観ロックを使う。加算可能な在庫差分はquantity = quantity + deltaでDB側の値を更新し、二重適用は冪等性と業務対象の一意性で抑止する。版の一致を全在庫更新に要求しない。非負在庫・引当可能残数・作業上限等の条件はDB内の条件付き更新・制約で同じ原子的処理に含め、0行更新を成功として確定しない。差分の加算が可換でも、過不足等の条件付き受理まで順序非依存とはみなさない。読み取った状態に依存する所属・設定・状態遷移等では必要に応じてversionによる楽観ロックを行う。詳細はADR 0072に従う。
 - `openapi/openapi.yaml`をHTTP request／responseのsource of truthとし、Worker側の契約型も同じ定義から生成する。APIは業務操作と利用目的に適した形を独立して定義し、DB行型・ドメインモデル・ドメインサービスの入出力をそのまま公開しない。applicationがAPI入力と取得した正本からドメインサービスの入力を組み立て、判断後の一括確定結果をHTTP境界でAPI応答へ明示的に変換する。型生成に加え、実行時の入力検証と契約testを行う。
 - 設計中のmigration履歴は0000_initial_schema.sqlの1本に統合する。既存DBへの基準切替はバックアップ・データ保持を伴う別作業とし、リモートDBへそのまま追加適用しない。D1はCOMMENT ONをサポートしないため、テーブル説明はDrizzleとSQLのコメントに記載する。詳細はADR 0070に従う。
 - D1のスキーマはDrizzleのTypeScript定義をsource of truthとする。Drizzle KitでSQL migrationを生成し、内容をレビューしたうえでWranglerのD1 migration履歴を使って適用する。運用環境へスキーマを直接pushしない。
@@ -518,9 +521,9 @@ Native Launch Screen（flutter_native_splash）
 - isolate閾値を変更する場合は、機能要件と実機検証計画を別途定義し、恒常的なアプリ内計測器は追加しない。
 - タイムアウト、キャンセル、リトライ、認証更新、transport error正規化の責務を`lib/infrastructure/api/runtime`へ集約する。HTTP status／response bodyを業務errorへ変換する責務はinfrastructure adapterへ残し、OpenAPI再生成対象の`api_client`へ手書き処理を置かない。独立した再利用先が生じるまでは、アプリ専用通信基盤をpackageへ分割しない。
 - バックエンドの401は共通API clientで検出する。Auth0 SDKからAPI用access tokenを取得する際はSDKの期限前更新を利用し、それでも401になった場合はSDKに強制更新を1回要求する。バックエンドのauthorizerは業務handlerより前に401を返す契約のため、更新に成功した要求だけ同じ認証世代で1回再送できる。再送後も401、または更新不能と確定した場合だけAppの認証ownerへ通知して現在のLogin sessionを終了する。更新時の一時的な通信失敗ではsessionを維持する。旧認証世代の遅延401は新しいsessionへ作用させない。403はsessionを終了せず、各adapterが権限不足として扱う。API clientの結線は共通composition providerに集め、各Repository／業務Serviceへ認証終了処理を重複実装しない。
-- 更新系 API は一律に自動リトライせず、Store／Repository などの利用側が操作ごとに型付きの retry policy を指定できるようにする。View や ViewModel から Dio 固有の設定を直接渡さない。
-- retry policy は少なくともリトライなし、一時的な通信／サーバー障害、悲観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、jitter、timeout、キャンセル条件を定義できるものとする。
-- 悲観ロックの取得競合など業務上再試行が必要な処理は専用 policy を選択する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。
+- モバイルの更新系APIでは業務エラーを各呼び出し側が扱う。UUIDv7のIdempotency-Keyを持つPOST／PUT／PATCH／DELETEの通信エラーは通信層で100msから倍増する指数バックオフを最大5回行う（初回を含め最大6送信）。同じキー・対象・本文を維持する。接続エラーと接続／送信／受信タイムアウトだけを対象にし、HTTP応答・業務エラー、キャンセル、証明書・デコードエラーは再送しない。キャンセル・Login sessionの認証世代変更で待機後の再送を中止する。読取APIへこの更新用の自動再送を適用しない。ViewやViewModelからDio固有設定を渡さない。詳細はADR 0073に従う。
+- retry policy は少なくともリトライなし、一時的な通信／サーバー障害、受付済み処理中、楽観ロック競合などを区別し、対象となるエラー種別、最大試行回数、backoff、timeout、キャンセル条件を定義できるものとする。更新APIの通信再送は100・200・400・800・1600msを使い、今回jitterは追加しない。楽観ロック競合は最新状態を確認して再評価し、古い更新を無条件に自動再送しない。
+- 楽観ロックの競合など業務上再試行が必要な処理は専用 policy を選択し、最新状態を確認して操作を再評価する。更新処理そのものを再送する場合は、operation ID／idempotency key とサーバー側の保証によって二重更新を防止できることを前提とする。
 - online の即時送信と offline queue からの再送で同じ retry policy とエラー分類を利用し、経路によって再試行判断が変わらないようにする。
 
 ## エラー処理と観測性

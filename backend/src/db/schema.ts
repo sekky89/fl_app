@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import { check, foreignKey, index, integer, numeric, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
+import { VOUCHER_CSV_TARGET_FIELDS } from "../domain/voucher_csv_mapping.ts";
+
 // Agreed master/transaction model. Attributes and runtime adoption are deferred.
 // These organization IDs are business IDs, separate from Auth0 tenant claims.
 // 組織
@@ -35,7 +37,7 @@ export const mOrgOffices = sqliteTable("m_org_offices", {
   deletedAt: integer("deleted_at"),
   // 組織ID（m_orgs参照）
   orgId: integer("org_id").notNull().references(() => mOrgs.id),
-});
+}, (t) => [uniqueIndex("m_org_offices_org_id_id_unique").on(t.orgId, t.id)]);
 
 // ユーザー
 export const mUsers = sqliteTable("m_users", {
@@ -463,3 +465,113 @@ export const operationRecords = sqliteTable("operation_records", {
   // 記録作成日時（UTC Unix epochミリ秒・挿入triggerで自動設定）
   createdAt: integer("created_at").notNull().default(0),
 }, (t) => [index("operation_records_created_at_idx").on(t.createdAt)]);
+
+// API受付の冪等性記録（業務履歴とは独立して期限切れ清掃）
+export const apiRequestRecords = sqliteTable("api_request_records", {
+  // ID（DB自動採番）
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // モバイル発行の冪等性キー
+  idempotencyKey: text("idempotency_key").notNull().unique(),
+  // 認証主体・操作・入力の指紋
+  requestFingerprint: text("request_fingerprint").notNull(),
+  // 受付状態
+  state: text("state", { enum: ["processing", "completed"] }).notNull(),
+  // 保存済みHTTPステータス
+  responseStatus: integer("response_status"),
+  // 保存済みJSON応答
+  responseBodyJson: text("response_body_json"),
+  // 受付日時（UTC Unix epochミリ秒）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // キー発行から1時間の失効日時
+  expiresAt: integer("expires_at").notNull(),
+}, (t) => [
+  index("api_request_records_expires_at_idx").on(t.expiresAt),
+  check("api_request_records_state_check", sql`${t.state} in ('processing', 'completed')`),
+]);
+
+// 伝票ファイル取り込みジョブ
+export const tVoucherImportJobs = sqliteTable("t_voucher_import_jobs", {
+  // ID（DB自動採番）
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // ジョブ作成操作キー（受付記録清掃後も保持）
+  creationKey: text("creation_key").notNull().unique(),
+  // 元ファイル名
+  fileName: text("file_name").notNull(),
+  // 外部形式識別（未指定はNULL）
+  sourceFormat: text("source_format"),
+  // 選択したCSV設定（旧ジョブはNULL）
+  csvSettingId: integer("csv_setting_id").references(() => sCsvImportSettings.id),
+  // ファイル全体の伝票種別（旧ジョブはNULL）
+  voucherType: text("voucher_type"),
+  // 受付時に確定した組織・事業所とマッピング定義のJSON
+  csvMappingSnapshotJson: text("csv_mapping_snapshot_json"),
+  // サーバーが発行するR2オブジェクトキー
+  objectKey: text("object_key").notNull().unique(),
+  // ジョブ状態
+  state: text("state", { enum: ["pending_upload", "queued", "processing", "completed", "failed"] }).notNull(),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [check("t_voucher_import_jobs_state_check", sql`${t.state} in ('pending_upload', 'queued', 'processing', 'completed', 'failed')`)]);
+
+// 組織共通または事業所専用のCSV取り込み設定
+export const sCsvImportSettings = sqliteTable("s_csv_import_settings", {
+  // ID（DB自動採番）
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // 設定の所属組織
+  orgId: integer("org_id").notNull().references(() => mOrgs.id),
+  // 設定の所属事業所（NULLなら組織共通）
+  orgOfficeId: integer("org_office_id"),
+  // 同じ設定範囲内の識別コード
+  code: text("code").notNull(),
+  // 設定名称
+  name: text("name").notNull(),
+  // 先頭から読み飛ばすCSVレコード数
+  skipRecords: integer("skip_records").notNull().default(0),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  foreignKey({ columns: [t.orgId, t.orgOfficeId], foreignColumns: [mOrgOffices.orgId, mOrgOffices.id] }),
+  uniqueIndex("s_csv_import_settings_org_code_unique").on(t.orgId, t.code).where(sql`${t.orgOfficeId} is null`),
+  uniqueIndex("s_csv_import_settings_office_code_unique").on(t.orgId, t.orgOfficeId, t.code).where(sql`${t.orgOfficeId} is not null`),
+  check("s_csv_import_settings_skip_records_check", sql`typeof(${t.skipRecords}) = 'integer' and ${t.skipRecords} >= 0`),
+]);
+
+// ファイル全体に指定する伝票種別ごとのCSVマッピング
+export const sCsvImportMappings = sqliteTable("s_csv_import_mappings", {
+  // ID（DB自動採番）
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // 親のCSV取り込み設定
+  settingId: integer("setting_id").notNull().references(() => sCsvImportSettings.id),
+  // ファイル全体に指定する内部伝票種別
+  voucherType: text("voucher_type").notNull(),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  uniqueIndex("s_csv_import_mappings_type_unique").on(t.settingId, t.voucherType),
+]);
+
+// 指定した伝票種別に適用するCSV列と業務項目の割当
+export const sCsvImportMappingColumns = sqliteTable("s_csv_import_mapping_columns", {
+  // ID（DB自動採番）
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // 親の種別マッピング
+  mappingId: integer("mapping_id").notNull().references(() => sCsvImportMappings.id),
+  // 値を取り出すCSV列番号（1始まり）
+  columnNumber: integer("column_number").notNull(),
+  // 許可された業務項目キー
+  targetField: text("target_field", { enum: VOUCHER_CSV_TARGET_FIELDS }).notNull(),
+  // 作成日時（UTC Unix epochミリ秒・自動設定）
+  createdAt: integer("created_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+  // 更新日時（UTC Unix epochミリ秒・自動設定）
+  updatedAt: integer("updated_at").notNull().default(sql`(cast(unixepoch('subsec') * 1000 as integer))`),
+}, (t) => [
+  uniqueIndex("s_csv_import_mapping_columns_target_unique").on(t.mappingId, t.targetField),
+  check("s_csv_import_mapping_columns_number_check", sql`typeof(${t.columnNumber}) = 'integer' and ${t.columnNumber} >= 1`),
+  check("s_csv_import_mapping_columns_target_check", sql.raw(`target_field in (${VOUCHER_CSV_TARGET_FIELDS.map((field) => `'${field}'`).join(", ")})`)),
+]);

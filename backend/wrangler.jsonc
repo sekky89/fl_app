@@ -2,7 +2,7 @@
   "name": "fl-app-backend-poc",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-04",
-  "triggers": { "crons": ["0 * * * *"] },
+  "triggers": { "crons": ["*/5 * * * *"] },
   "d1_databases": [
     {
       "binding": "TENANT_A_DB",

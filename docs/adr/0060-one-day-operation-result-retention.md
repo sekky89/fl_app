@@ -4,6 +4,8 @@
 - Date: 2026-10-05
 - Supersedes: なし
 
+受付方式・期限・競合制御の現行方針は[ADR 0072](0072-one-hour-admission-idempotency-and-atomic-updates.md)で更新した。以下は採用当時の記録。
+
 ## 文脈
 
 `operation_records`には更新APIの要求識別子、要求の照合値、応答全体が保存される。無期限に保持すると、在庫異動や伝票の正本とは別に応答データが増え続ける。D1には行ごとの自動TTLがない。現在の在庫異動は`operation_records.operation_id`を外部キー参照しており、このままでは操作結果を削除できない。

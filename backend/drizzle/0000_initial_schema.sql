@@ -709,3 +709,148 @@ WHEN NEW.created_at = 0 BEGIN
   UPDATE `operation_records` SET `created_at` = CAST(strftime('%s', 'now') AS INTEGER) * 1000
   WHERE `operation_id` = NEW.operation_id;
 END;
+
+--> statement-breakpoint
+-- API受付の冪等性記録
+CREATE TABLE `api_request_records` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- モバイル発行の冪等性キー
+	`idempotency_key` text NOT NULL,
+	-- 認証主体・操作・入力の指紋
+	`request_fingerprint` text NOT NULL,
+	-- 処理状態
+	`state` text NOT NULL,
+	-- 保存済みHTTPステータス
+	`response_status` integer,
+	-- 保存済みJSON応答
+	`response_body_json` text,
+	-- 作成日時（UTC Unix epochミリ秒・自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- キー発行から1時間の失効日時
+	`expires_at` integer NOT NULL,
+	CONSTRAINT "api_request_records_state_check" CHECK("api_request_records"."state" in ('processing', 'completed'))
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `api_request_records_idempotency_key_unique` ON `api_request_records` (`idempotency_key`);--> statement-breakpoint
+CREATE INDEX `api_request_records_expires_at_idx` ON `api_request_records` (`expires_at`);--> statement-breakpoint
+-- 伝票ファイル取り込みジョブ
+CREATE TABLE `t_voucher_import_jobs` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- ジョブ作成操作キー（受付記録清掃後も保持）
+	`creation_key` text NOT NULL,
+	-- 元ファイル名
+	`file_name` text NOT NULL,
+	-- 外部形式識別（未指定はNULL）
+	`source_format` text,
+	-- サーバー発行R2オブジェクトキー
+	`object_key` text NOT NULL,
+	-- 処理状態
+	`state` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	CONSTRAINT "t_voucher_import_jobs_state_check" CHECK("t_voucher_import_jobs"."state" in ('pending_upload', 'queued', 'processing', 'completed', 'failed'))
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `t_voucher_import_jobs_creation_key_unique` ON `t_voucher_import_jobs` (`creation_key`);--> statement-breakpoint
+CREATE UNIQUE INDEX `t_voucher_import_jobs_object_key_unique` ON `t_voucher_import_jobs` (`object_key`);
+--> statement-breakpoint
+CREATE TRIGGER `t_voucher_import_jobs_updated_at` AFTER UPDATE ON `t_voucher_import_jobs`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `t_voucher_import_jobs` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+-- CSV列番号と業務項目の割当
+CREATE TABLE `s_csv_import_mapping_columns` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 親の種別マッピングID
+	`mapping_id` integer NOT NULL,
+	-- CSV列番号（1始まり）
+	`column_number` integer NOT NULL,
+	-- 許可された業務項目キー
+	`target_field` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`mapping_id`) REFERENCES `s_csv_import_mappings`(`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "s_csv_import_mapping_columns_number_check" CHECK(typeof("s_csv_import_mapping_columns"."column_number") = 'integer' and "s_csv_import_mapping_columns"."column_number" >= 1),
+	CONSTRAINT "s_csv_import_mapping_columns_target_check" CHECK(target_field in ('transaction.voucherNumber', 'voucher.plannedShipmentDate', 'voucher.plannedReceiptDate', 'voucher.plannedWorkDate', 'voucher.deliveryFromOfficeId', 'voucher.deliveryToOfficeId', 'voucher.finalDeliveryToOfficeId', 'voucher.remarks', 'detail.itemVariantId', 'detail.packageQuantity', 'detail.looseQuantity', 'detail.unitsPerPackage', 'detail.unitWeight', 'detail.transactionLineNumber', 'detail.logisticsStockTypeCode', 'transaction.importKey', 'voucher.importKey', 'detail.importKey'))
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `s_csv_import_mapping_columns_target_unique` ON `s_csv_import_mapping_columns` (`mapping_id`,`target_field`);--> statement-breakpoint
+-- ファイル全体の伝票種別ごとのマッピング
+CREATE TABLE `s_csv_import_mappings` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 親のCSV設定ID
+	`setting_id` integer NOT NULL,
+	-- ファイル全体に指定する内部伝票種別
+	`voucher_type` text NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`setting_id`) REFERENCES `s_csv_import_settings`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `s_csv_import_mappings_type_unique` ON `s_csv_import_mappings` (`setting_id`,`voucher_type`);--> statement-breakpoint
+-- 組織・事業所別CSV取り込み設定
+CREATE TABLE `s_csv_import_settings` (
+	-- ID（DB自動採番）
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	-- 設定の所属組織ID
+	`org_id` integer NOT NULL,
+	-- 設定の所属事業所ID（NULLは組織共通）
+	`org_office_id` integer,
+	-- 設定範囲内の識別コード
+	`code` text NOT NULL,
+	-- 設定名称
+	`name` text NOT NULL,
+	-- 先頭から読み飛ばすCSVレコード数
+	`skip_records` integer DEFAULT 0 NOT NULL,
+	-- 作成日時（UTC Unix epochミリ秒・自動設定）
+	`created_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	-- 更新日時（UTC Unix epochミリ秒・自動設定）
+	`updated_at` integer DEFAULT (cast(unixepoch('subsec') * 1000 as integer)) NOT NULL,
+	FOREIGN KEY (`org_id`) REFERENCES `m_orgs`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`org_id`,`org_office_id`) REFERENCES `m_org_offices`(`org_id`,`id`) ON UPDATE no action ON DELETE no action,
+	CONSTRAINT "s_csv_import_settings_skip_records_check" CHECK(typeof("s_csv_import_settings"."skip_records") = 'integer' and "s_csv_import_settings"."skip_records" >= 0)
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `s_csv_import_settings_org_code_unique` ON `s_csv_import_settings` (`org_id`,`code`) WHERE "s_csv_import_settings"."org_office_id" is null;--> statement-breakpoint
+CREATE UNIQUE INDEX `s_csv_import_settings_office_code_unique` ON `s_csv_import_settings` (`org_id`,`org_office_id`,`code`) WHERE "s_csv_import_settings"."org_office_id" is not null;--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `csv_setting_id` integer REFERENCES s_csv_import_settings(id);--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `voucher_type` text;--> statement-breakpoint
+ALTER TABLE `t_voucher_import_jobs` ADD `csv_mapping_snapshot_json` text;--> statement-breakpoint
+CREATE UNIQUE INDEX `m_org_offices_org_id_id_unique` ON `m_org_offices` (`org_id`,`id`);
+--> statement-breakpoint
+CREATE TRIGGER `s_csv_import_settings_updated_at` AFTER UPDATE ON `s_csv_import_settings`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `s_csv_import_settings` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `s_csv_import_mappings_updated_at` AFTER UPDATE ON `s_csv_import_mappings`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `s_csv_import_mappings` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;
+
+--> statement-breakpoint
+CREATE TRIGGER `s_csv_import_mapping_columns_updated_at` AFTER UPDATE ON `s_csv_import_mapping_columns`
+WHEN NEW.updated_at = OLD.updated_at
+ AND NEW.updated_at <> cast(unixepoch('subsec') * 1000 as integer)
+BEGIN
+ UPDATE `s_csv_import_mapping_columns` SET updated_at = cast(unixepoch('subsec') * 1000 as integer) WHERE id = NEW.id;
+END;

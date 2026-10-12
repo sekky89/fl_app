@@ -6,7 +6,7 @@ import {
   mQuantityUnits, mItems, mItemPackages, mItemVariants, mItemCategories, mLocations, mLocationGroups, mStockStatuses, mLogisticsStockTypes,
   tLots, tTransactions, tVouchers, tVoucherDetails,
   tStockMovements, tStockMovementDetails, tStockBalances,
-  sOrgs, sOrgOffices, sUsers, probeRecords, operationRecords,
+  sOrgs, sOrgOffices, sUsers, probeRecords, operationRecords, apiRequestRecords, tVoucherImportJobs, sCsvImportSettings, sCsvImportMappings, sCsvImportMappingColumns,
 } from "./schema.ts";
 
 const tables = {
@@ -21,6 +21,8 @@ const tables = {
   t_stock_balances: tStockBalances,
   s_orgs: sOrgs, s_org_offices: sOrgOffices, s_users: sUsers,
   probe_records: probeRecords, operation_records: operationRecords,
+  api_request_records: apiRequestRecords, t_voucher_import_jobs: tVoucherImportJobs,
+  s_csv_import_settings: sCsvImportSettings, s_csv_import_mappings: sCsvImportMappings, s_csv_import_mapping_columns: sCsvImportMappingColumns,
 } as const;
 
 // A table key must match the actual Drizzle SQL table name at compile time.

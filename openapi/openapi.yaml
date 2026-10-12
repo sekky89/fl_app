@@ -23,8 +23,80 @@ security:
 tags:
   - name: Session
   - name: Operations
+  - name: VoucherImports
 
 paths:
+  /v1/voucher-imports/{voucherType}/jobs:
+    post:
+      tags: [VoucherImports]
+      operationId: createVoucherImportJob
+      summary: Register a voucher CSV with one type and one selected mapping setting
+      description: Issues a type-specific object key and snapshots the organization/office CSV mapping. File upload and business persistence are pending.
+      parameters:
+        - name: voucherType
+          in: path
+          required: true
+          schema: { type: string, minLength: 1 }
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVoucherImportJobRequest'
+      responses:
+        '201':
+          description: Created job; identical retries return the same response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoucherImportJob'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/ExpiredIdempotencyKey'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/voucher-import-jobs/{jobId}:
+    get:
+      tags: [VoucherImports]
+      operationId: getVoucherImportJob
+      summary: Read the tenant-scoped voucher import job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Import job
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoucherImportJob'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
   /v1/session/configuration:
     get:
       tags: [Session]
@@ -124,7 +196,7 @@ components:
       description: |
         Canonical lowercase UUIDv7 reused for every retry of the same operation.
         Its timestamp may be at most five minutes ahead of server time and must
-        be less than 24 hours old. Expired keys are rejected even after the
+        be less than one hour old. Expired keys are rejected even after the
         stored result is deleted. When the request body has clientOperationId,
         this header must equal that value.
       schema:
@@ -140,7 +212,7 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
     ExpiredIdempotencyKey:
-      description: The Idempotency-Key is older than the 24-hour replay window
+      description: The Idempotency-Key is older than the one-hour replay window
       content:
         application/json:
           schema:
@@ -164,7 +236,7 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
     Conflict:
-      description: Version conflict, pessimistic lock conflict, or idempotency conflict
+      description: Optimistic version conflict or idempotency conflict
       headers:
         Retry-After:
           description: Optional number of seconds before retrying a retryable conflict
@@ -207,6 +279,28 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
 
   schemas:
+    CreateVoucherImportJobRequest:
+      type: object
+      additionalProperties: false
+      required: [fileName, csvSettingId]
+      properties:
+        csvSettingId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        fileName: { type: string, minLength: 1, maxLength: 255 }
+        sourceFormat: { type: [string, 'null'], pattern: '^csv$' }
+    VoucherImportJob:
+      type: object
+      additionalProperties: false
+      required: [jobId, fileName, sourceFormat, objectKey, state, csvSettingId, voucherType, createdAt, updatedAt]
+      properties:
+        jobId: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
+        fileName: { type: string }
+        sourceFormat: { type: [string, 'null'] }
+        objectKey: { type: string }
+        csvSettingId: { type: [integer, 'null'], format: int64, minimum: 1, maximum: 9007199254740991 }
+        voucherType: { type: [string, 'null'] }
+        state: { type: string, enum: [pending_upload, queued, processing, completed, failed] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
     OrgSetting:
       type: object
       description: Initial design for s_orgs; HTTP operations are deferred.

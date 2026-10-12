@@ -33,3 +33,13 @@ seedは検証用の架空データであり、定貫／不定貫、ケース／�
 設計段階の履歴を`drizzle/0000_initial_schema.sql`の1本に統合した。現行のm_・t_・s_と疎通確認・操作記録のテーブルを作成し、旧業務テーブルは作成しない。既に旧履歴を適用したDBへ、そのまま追加適用するファイルではない。ローカルDBはバックアップから新テーブルのデータと採番を保持して基準を切り替えた。既存リモートDBの切替方法は適用前に別途決める。
 
 m_・t_・s_のcreated_at・updated_atは作成時にDBのDEFAULTで入り、更新時にはtriggerがupdated_atだけを更新する。created_atは維持する。値はUTC Unix epochミリ秒。D1はDBメタデータとしてのCOMMENT ONを持たないため、テーブル説明はDrizzle定義とSQLのコメントへ記載する。
+
+## 更新要求の期限と受付設計
+
+Idempotency-Keyはモバイル発行の正規形UUIDv7。発行から1時間で失効させ、5分ごとに期限切れの操作応答を清掃する。APIの判定が期限を保証し、清掃の遅延で再実行しない。取り込みジョブ登録APIには受付時のUNIQUE claimと、ジョブ・応答記録を一括するatomic確定を接続済み。詳細はADR 0072に従う。
+
+## 伝票取り込みジョブAPI
+
+POST /v1/voucher-imports/{voucherType}/jobsはfileName・csvSettingIdと任意のsourceFormatを受け、アップロード待ちジョブを登録する。GET /v1/voucher-import-jobs/{jobId}でテナント内の詳細を読む。同一Idempotency-Keyでの再送は同じ201応答となる。ファイルのR2転送、Queue通知・consumer、CSV/XML等の形式処理は未接続。
+
+CSV列マッピングはs_csv_import_settings → s_csv_import_mappings → s_csv_import_mapping_columnsに保存する。組織・任意の事業所に所属し、列番号は1始まり。ジョブ登録時に設定snapshotとファイル全体の種類を保存する。CSVには種類列を要求しない。設定登録・編集APIとR2イベントconsumerは未接続。

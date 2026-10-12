@@ -136,8 +136,8 @@ for (const [path, operations] of Object.entries(contract.paths)) {
 }
 
 const generated = standaloneCode(ajv, validators)
-  .replaceAll('require("ajv/dist/runtime/ucs2length").default', "ucs2lengthRuntime.default")
-  .replaceAll('require("ajv/dist/runtime/equal").default', "equalRuntime.default")
+  .replaceAll('require("ajv/dist/runtime/ucs2length").default', "(ucs2lengthRuntime.default ?? ucs2lengthRuntime)")
+  .replaceAll('require("ajv/dist/runtime/equal").default', "(equalRuntime.default ?? equalRuntime)")
   .replaceAll('require("ajv-formats/dist/formats").fullFormats', "ajvFormatsRuntime.fullFormats");
 if (generated.includes("require("))
   throw new Error(

@@ -1,4 +1,4 @@
-export const IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000;
+export const IDEMPOTENCY_WINDOW_MS = 60 * 60 * 1000;
 export const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 // Canonical lowercase UUIDv7. Its first 12 hex digits encode Unix milliseconds.

@@ -8,7 +8,7 @@ import { operationIdAt } from "./support/operation_id.ts";
 
 const now = Date.UTC(2026, 9, 5, 10, 0, 0);
 
-test("UUIDv7 operation keys are valid only in the one-day replay window", () => {
+test("UUIDv7 operation keys are valid only in the one-hour replay window", () => {
   assert.equal(idempotencyKeyError(operationIdAt(now), now), null);
   assert.equal(idempotencyKeyError(operationIdAt(now + MAX_CLOCK_SKEW_MS), now), null);
   assert.equal(idempotencyKeyError(operationIdAt(now + MAX_CLOCK_SKEW_MS + 1), now), "request.future_idempotency_key");
