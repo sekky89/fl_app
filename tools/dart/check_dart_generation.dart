@@ -63,11 +63,10 @@ Future<void> main(List<String> arguments) async {
     generatedPaths.add(file.path);
   }
   if (generatedPaths.isNotEmpty) {
-    final formatter = await Process.start(
-      Platform.resolvedExecutable,
-      ['format', ...generatedPaths],
-      mode: ProcessStartMode.inheritStdio,
-    );
+    final formatter = await Process.start(Platform.resolvedExecutable, [
+      'format',
+      ...generatedPaths,
+    ], mode: ProcessStartMode.inheritStdio);
     final formatExitCode = await formatter.exitCode;
     if (formatExitCode != 0) exit(formatExitCode);
   }

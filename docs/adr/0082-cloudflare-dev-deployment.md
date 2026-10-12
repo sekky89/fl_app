@@ -18,6 +18,11 @@ devアプリのAPI_BASE_URLを公開HTTPS originとする。`backend-local` prof
 
 R2の`voucher-imports/` prefixへObjectCreated通知を設定し、取り込みQueueへ送る。API経由の通知との重複は既存の取り込み処理で抑止する。直接配置も登録済みジョブのobject keyとの一致を要求する。
 
+## 却下案
+
+- localhostをdev端末の接続先として維持する案は、実機からMac上のAPIへ接続できないため採用しない。
+- ブラウザ認証のみでデプロイする案は、既存の暗号化APIトークンをfnoxで利用できるため採用しない。
+
 ## 帰結
 
 リモートdevとローカル検証が分離され、端末からlocalhostに接続せずAPIを利用できる。リソース作成とR2通知設定は初回準備であり、通常のデプロイtaskが既存DBのデータを複製したりサンプルデータを投入したりすることはない。stg／prodの公開は別途設定する。

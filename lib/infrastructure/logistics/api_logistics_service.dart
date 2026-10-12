@@ -6,6 +6,7 @@ import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
 import 'package:fl_app/infrastructure/logistics/logistics_label_printer.dart';
 import 'package:flutter/services.dart';
+
 /// Stateless transport adapter sharing authentication, retries and cancellation.
 final class ApiLogisticsService {
   /// Captures the session transport and its owning cancellation lifecycle.
@@ -48,7 +49,6 @@ final class ApiLogisticsService {
       );
     } on FormatException {
       throw const LogisticsFailure('invalid_response');
-
     }
   }
 

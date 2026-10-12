@@ -50,7 +50,6 @@ abstract interface class StockEditData {
   /// notice.
   String? get notice;
 
-
   /// selectedStock.
   LogisticsStock? get selectedStock;
 
