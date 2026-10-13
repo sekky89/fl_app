@@ -3,6 +3,7 @@ import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:flutter/material.dart';
 
 /// Presentation primitives shared only by this flow's screens.
@@ -40,44 +41,39 @@ class FlowFrame extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return PopScope(
       canPop: !busy,
-      child: Scaffold(
-        appBar: AppBar(title: ds.AppBarTitle(child: Text(title))),
-        body: Semantics(
-          identifier: screenId.value,
-          container: true,
-          child: CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.all(ds.AppSpacing.medium),
-                sliver: SliverList.list(
-                  children: [
-                    if (busy)
-                      ds.LoadingIndicator(
-                        semanticId: LoginSemanticIds.sessionLoading,
-                        semanticsLabel: l10n.loadingSession,
+      child: AppScreenFrame(
+        semanticId: screenId,
+        title: Text(title),
+        loading: busy
+            ? AppScreenLoading(semanticId: LoginSemanticIds.sessionLoading, semanticsLabel: l10n.loadingSession)
+            : null,
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.all(ds.AppSpacing.medium),
+              sliver: SliverList.list(
+                children: [
+                  if (error != null)
+                    ds.StateCard(
+                      semanticId: LogisticsSemanticIds.error,
+                      variant: ds.StateCardVariant.error,
+                      title: flowErrorMessage(error!, l10n),
+                    ),
+                  if (notice != null)
+                    Semantics(
+                      identifier: LogisticsSemanticIds.success.value,
+                      liveRegion: true,
+                      child: Text(
+                        notice == 'submitted'
+                            ? l10n.logisticsCsvSubmittedCheckImportStatus
+                            : l10n.logisticsSavedSuccessfully,
                       ),
-                    if (error != null)
-                      ds.StateCard(
-                        semanticId: LogisticsSemanticIds.error,
-                        variant: ds.StateCardVariant.error,
-                        title: flowErrorMessage(error!, l10n),
-                      ),
-                    if (notice != null)
-                      Semantics(
-                        identifier: LogisticsSemanticIds.success.value,
-                        liveRegion: true,
-                        child: Text(
-                          notice == 'submitted'
-                              ? l10n.logisticsCsvSubmittedCheckImportStatus
-                              : l10n.logisticsSavedSuccessfully,
-                        ),
-                      ),
-                  ],
-                ),
+                    ),
+                ],
               ),
-              ...slivers,
-            ],
-          ),
+            ),
+            ...slivers,
+          ],
         ),
       ),
     );

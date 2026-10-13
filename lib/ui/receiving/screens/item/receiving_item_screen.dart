@@ -63,12 +63,11 @@ class ReceivingItemScreen extends ConsumerWidget {
                       final row = rows[index];
                       return Semantics(
                         identifier: LogisticsSemanticIds.candidateRow(row.id).value,
-                        child: ListTile(
+                        child: ds.ListTile(
                           title: Text(row.itemLabel),
                           subtitle: Text('${row.voucherNumber} · ${row.quantity}'),
-                          enabled: !data.busy,
                           trailing: const Icon(Icons.chevron_right),
-                          onTap: () => unawaited(model.choose(row)),
+                          onTap: data.busy ? null : () => unawaited(model.choose(row)),
                         ),
                       );
                     },

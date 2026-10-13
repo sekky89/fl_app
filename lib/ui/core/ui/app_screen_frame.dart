@@ -76,7 +76,11 @@ class AppScreenFrame extends StatelessWidget {
           AbsorbPointer(
             absorbing: loading != null,
             child: Scaffold(
-              appBar: AppBar(title: title, leading: leading, actions: actions),
+              appBar: AppBar(
+                title: ds.AppBarTitle(child: title),
+                leading: leading,
+                actions: actions,
+              ),
               floatingActionButton: floatingActionButton,
               bottomNavigationBar: bottomNavigationBar,
               body: SafeArea(

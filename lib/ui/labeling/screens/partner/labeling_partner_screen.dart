@@ -60,11 +60,10 @@ class LabelingPartnerScreen extends ConsumerWidget {
                       final row = rows[index];
                       return Semantics(
                         identifier: LogisticsSemanticIds.partnerRow(row.id).value,
-                        child: ListTile(
+                        child: ds.ListTile(
                           title: Text(row.label),
-                          enabled: !data.busy,
                           trailing: const Icon(Icons.chevron_right),
-                          onTap: () => unawaited(model.choose(row.id)),
+                          onTap: data.busy ? null : () => unawaited(model.choose(row.id)),
                         ),
                       );
                     },

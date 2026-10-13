@@ -4,6 +4,7 @@ import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
+import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
 import 'package:flutter/material.dart';
@@ -47,63 +48,57 @@ class MenuScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final workflows = [...configuration.workflows]..sort((a, b) => a.menuOrder.compareTo(b.menuOrder));
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.menuTitle),
-        actions: [
-          ds.IconButton(
-            semanticId: MenuSemanticIds.logout,
-            tooltip: l10n.logout,
-            onPressed: () => unawaited(_logout(context)),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: Semantics(
-        identifier: ScreenSemanticIds.menu.value,
-        container: true,
-        child: ResponsiveContent(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.menuGreeting(configuration.currentUser.displayName),
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: ds.AppSpacing.xSmall),
-              Text(l10n.menuDescription, style: Theme.of(context).textTheme.bodyLarge),
-              const SizedBox(height: ds.AppSpacing.large),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final useIntrinsicList = constraints.maxWidth < 400 || MediaQuery.textScalerOf(context).scale(1) >= 2;
-                  if (useIntrinsicList) {
-                    return Column(
-                      children: [
-                        for (final workflow in workflows) ...[
-                          _WorkflowCard(workflow: workflow, onOpenRoute: onOpenRoute),
-                          const SizedBox(height: ds.AppSpacing.medium),
-                        ],
+    return AppScreenFrame(
+      semanticId: ScreenSemanticIds.menu,
+      title: Text(l10n.menuTitle),
+      actions: [
+        ds.IconButton(
+          semanticId: MenuSemanticIds.logout,
+          tooltip: l10n.logout,
+          onPressed: () => unawaited(_logout(context)),
+          icon: const Icon(Icons.logout),
+        ),
+      ],
+      child: ResponsiveContent(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.menuGreeting(configuration.currentUser.displayName),
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: ds.AppSpacing.xSmall),
+            Text(l10n.menuDescription, style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: ds.AppSpacing.large),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final useIntrinsicList = constraints.maxWidth < 400 || MediaQuery.textScalerOf(context).scale(1) >= 2;
+                if (useIntrinsicList) {
+                  return Column(
+                    children: [
+                      for (final workflow in workflows) ...[
+                        _WorkflowCard(workflow: workflow, onOpenRoute: onOpenRoute),
+                        const SizedBox(height: ds.AppSpacing.medium),
                       ],
-                    );
-                  }
-                  final columns = constraints.maxWidth >= 760 ? 3 : (constraints.maxWidth >= 480 ? 2 : 1);
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: workflows.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      crossAxisSpacing: ds.AppSpacing.medium,
-                      mainAxisSpacing: ds.AppSpacing.medium,
-                      mainAxisExtent: 200,
-                    ),
-                    itemBuilder: (context, index) =>
-                        _WorkflowCard(workflow: workflows[index], onOpenRoute: onOpenRoute),
+                    ],
                   );
-                },
-              ),
-            ],
-          ),
+                }
+                final columns = constraints.maxWidth >= 760 ? 3 : (constraints.maxWidth >= 480 ? 2 : 1);
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: workflows.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: ds.AppSpacing.medium,
+                    mainAxisSpacing: ds.AppSpacing.medium,
+                    mainAxisExtent: 200,
+                  ),
+                  itemBuilder: (context, index) => _WorkflowCard(workflow: workflows[index], onOpenRoute: onOpenRoute),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );
