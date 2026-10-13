@@ -139,7 +139,7 @@ void main() {
     routes.clear();
 
     expect(snapshot.workflows, hasLength(1));
-    expect(snapshot.routes, hasLength(2));
+    expect(snapshot.routes, orderedEquals(fixtureSessionConfiguration.routes));
     expect(() => snapshot.routes.clear(), throwsUnsupportedError);
     expect(() => snapshot.workflows.clear(), throwsUnsupportedError);
   });

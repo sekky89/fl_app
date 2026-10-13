@@ -7,10 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final frames = <({String name, Widget Function(bool, VoidCallback) build})>[
+  final frames = <({String name, Widget Function({required bool busy, required VoidCallback onPressed}) build})>[
     (
       name: 'stock',
-      build: (busy, onPressed) => stock.FlowFrame(
+      build: ({required busy, required onPressed}) => stock.FlowFrame(
         title: 'Stock',
         screenId: ScreenSemanticIds.stockOverview,
         busy: busy,
@@ -25,7 +25,7 @@ void main() {
     ),
     (
       name: 'imports',
-      build: (busy, onPressed) => imports.FlowFrame(
+      build: ({required busy, required onPressed}) => imports.FlowFrame(
         title: 'Imports',
         screenId: ScreenSemanticIds.importsScope,
         busy: busy,
@@ -43,20 +43,20 @@ void main() {
   for (final frame in frames) {
     testWidgets('${frame.name} keeps content mounted and blocks actions while busy', (tester) async {
       var taps = 0;
-      Widget app(bool busy) => MaterialApp(
+      Widget app({required bool busy}) => MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: frame.build(busy, () => taps++),
+        home: frame.build(busy: busy, onPressed: () => taps++),
       );
 
-      await tester.pumpWidget(app(true));
+      await tester.pumpWidget(app(busy: true));
       expect(find.byType(AppScreenFrame), findsOneWidget);
       final action = tester.element(find.text('Continue'));
       await tester.tap(find.text('Continue'), warnIfMissed: false);
       await tester.pump();
       expect(taps, 0);
 
-      await tester.pumpWidget(app(false));
+      await tester.pumpWidget(app(busy: false));
       expect(tester.element(find.text('Continue')), same(action));
       await tester.tap(find.text('Continue'));
       expect(taps, 1);
