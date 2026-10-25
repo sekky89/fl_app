@@ -14,8 +14,7 @@ part of 'stock_flow_store.dart';
 final stockFlowStoreProvider = StockFlowStoreProvider._();
 
 /// Owns the stock flow and its retry identities.
-final class StockFlowStoreProvider
-    extends $NotifierProvider<StockFlowStore, StockFlowState> {
+final class StockFlowStoreProvider extends $NotifierProvider<StockFlowStore, StockFlowState> {
   /// Owns the stock flow and its retry identities.
   StockFlowStoreProvider._()
     : super(
@@ -37,14 +36,11 @@ final class StockFlowStoreProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StockFlowState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StockFlowState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StockFlowState>(value));
   }
 }
 
-String _$stockFlowStoreHash() => r'ec9b399c1c1f546fbfa1e9eb14a822c580c311d4';
+String _$stockFlowStoreHash() => r'2e675060cc9c11872fee84de71b0851aa011ee1e';
 
 /// Owns the stock flow and its retry identities.
 
@@ -56,12 +52,7 @@ abstract class _$StockFlowStore extends $Notifier<StockFlowState> {
     final ref = this.ref as $Ref<StockFlowState, StockFlowState>;
     final element =
         ref.element
-            as $ClassProviderElement<
-              AnyNotifier<StockFlowState, StockFlowState>,
-              StockFlowState,
-              Object?,
-              Object?
-            >;
+            as $ClassProviderElement<AnyNotifier<StockFlowState, StockFlowState>, StockFlowState, Object?, Object?>;
     return element.handleCreate(ref, build);
   }
 }

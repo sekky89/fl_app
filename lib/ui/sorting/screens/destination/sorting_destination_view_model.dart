@@ -1,6 +1,6 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/sorting/flow/sorting_screen_flow_adapters.dart';
+import 'package:fl_app/ui/sorting/flow/sorting_flow_store.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,14 +19,14 @@ abstract class SortingDestinationViewState with _$SortingDestinationViewState {
   }) = _SortingDestinationViewState;
 }
 
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class SortingDestinationViewModel extends _$SortingDestinationViewModel {
   final _effects = UiEffectIdSequence('sorting-destination');
   @override
   SortingDestinationViewState build() {
-    ref.watch(sortingDestinationFlowProvider);
-    final data = ref.read(sortingDestinationDataProvider);
+    ref.watch(sortingFlowStoreProvider.notifier);
+    final data = ref.read(sortingFlowStoreProvider);
     return SortingDestinationViewState(
       destinationOfficeId: data.destinationOfficeId,
       containerSorting: data.containerSorting,
@@ -45,11 +45,14 @@ final class SortingDestinationViewModel extends _$SortingDestinationViewModel {
   /// Commits this stage and emits navigation only after acceptance.
   Future<void> choose() async {
     if (state.destinationOfficeId == null) return;
-    final port = ref.read(sortingDestinationFlowProvider);
-    final accepted = await port.choose(state.destinationOfficeId!, containerSorting: state.containerSorting);
+    final port = ref.read(sortingFlowStoreProvider.notifier);
+    final accepted = await port.chooseDestination(state.destinationOfficeId!, containerSorting: state.containerSorting);
     if (ref.mounted && accepted) {
       state = state.copyWith(
-        navigationIntent: OpenRouteNavigationIntent(id: _effects.next(), routeId: port.nextRouteId),
+        navigationIntent: OpenRouteNavigationIntent(
+          id: _effects.next(),
+          routeId: port.routeForStage(SortingStage.work),
+        ),
       );
     }
   }
@@ -59,7 +62,7 @@ final class SortingDestinationViewModel extends _$SortingDestinationViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(sortingDestinationFlowProvider).reload();
+    await ref.read(sortingFlowStoreProvider.notifier).initialize();
   }
 
   /// Consumes only the effect observed by the navigation executor.

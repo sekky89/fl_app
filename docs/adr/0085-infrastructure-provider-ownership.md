@@ -42,7 +42,18 @@ GoRouterは通信接続とは利用者・設定・解放責任が異なり、独
 - Session設定取得用Repositoryはfactoryを注入され、取得操作内で接続を生成し、`finally`でcloseする。Repository instanceの寿命と通信接続の寿命は一致しない。
 - `routerProvider`はGoRouterとrouting configを所有し、Sessionの導出状態をlistenして設定を更新する。provider破棄時に両方をdisposeする。
 
-本変更は基準の文書化であり、単一のApp共用Dioへの変更、接続の寿命変更、provider追加・統廃合、API契約変更は行わない。既存の各Dependency providerが新基準を満たすかの全件監査も、記載した経路の確認とは別の作業とする。
+決定時は基準の文書化に留めた。実装移行ではcompositionの20個、routingの1個、startupの基盤依存3個を上記四条件で調査した。Session等の業務state ownerはこの個数に含めない。
+
+### 実装移行の対象
+
+- 8業務のRepository、Session Repository、API factoryは独立した契約、注入、通信の所有責任を持つため維持する。
+- logger、navigator observers、開発用通信diagnostics、audio初期化、startupの設定取得・認証・SDK初期化は実際の共有・差し替え・資源所有に必要なため維持する。
+- Stock／Importsのoperation ID転送providerは除き、既存の共通factoryを直接利用する。
+- 利用者のないclockとhapticのprovider、bootstrapで既定と同じSession Repositoryを生成するoverride、startup認証ownerへの転送だけのAuth0 providerを除く。Haptic adapterの契約自体は維持する。
+- Routerの遅延callbackはprovider破棄後に実行しない。Session設定の反映では同じRouter instanceを維持する。
+- ADR 0086の短期処理の取消はdomainの取消契約でRepositoryへ渡し、infrastructureでFlowの通信取消scopeに結び付ける。子処理の取消でFlow接続をcloseせず、後続処理を継続できるようにする。
+
+単一のApp共用Dioやwire API契約への変更は行わない。Session設定取得は従来どおり遅延結果を破棄し、操作完了時に接続をcloseする。今回の短期処理の物理取消をSession設定取得へ拡張することは対象に含めない。
 
 ## 却下案
 

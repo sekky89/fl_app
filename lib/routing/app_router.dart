@@ -36,6 +36,7 @@ GoRouter router(Ref ref) {
       // the previous graph's redirect cannot send the new destination back to
       // the old session route.
       scheduleMicrotask(() {
+        if (!ref.mounted) return;
         if (_fixedLocationFor(ref.read(sessionViewProvider)) == destination) router.go(destination);
       });
     }

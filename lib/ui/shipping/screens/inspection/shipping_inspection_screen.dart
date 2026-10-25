@@ -6,25 +6,23 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/shipping/flow/shipping_screen_flow_adapters.dart';
+import 'package:fl_app/ui/shipping/flow/shipping_flow_store.dart';
 import 'package:fl_app/ui/shipping/screens/inspection/shipping_inspection_view_model.dart';
 import 'package:fl_app/ui/shipping/screens/shipping_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent shipping inspection screen using only its stage contract.
+/// Independent shipping inspection screen connected to its dedicated flow.
 class ShippingInspectionScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const ShippingInspectionScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(shippingInspectionDataProvider);
+    final data = ref.watch(shippingFlowStoreProvider);
     final view = ref.watch(shippingInspectionViewModelProvider);
     final model = ref.read(shippingInspectionViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);
-    final rows = data.candidates
-        .where((row) => '${row.itemLabel} ${row.voucherNumber}'.toLowerCase().contains(view.search.toLowerCase()))
-        .toList(growable: false);
+    final rows = model.visibleRows();
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,

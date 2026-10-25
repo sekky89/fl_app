@@ -5,10 +5,8 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/picking/picking_repository.dart';
-import 'package:fl_app/ui/picking/flow/contracts/item_flow_contract.dart';
-import 'package:fl_app/ui/picking/flow/contracts/office_flow_contract.dart';
-import 'package:fl_app/ui/picking/flow/contracts/partner_flow_contract.dart';
-import 'package:fl_app/ui/picking/flow/contracts/work_flow_contract.dart';
+import 'package:fl_app/ui/core/ui/selection/item_selection_contract.dart';
+import 'package:fl_app/ui/core/ui/selection/partner_selection_contract.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -32,9 +30,7 @@ enum PickingStage {
 
 /// Immutable business selections belonging only to picking.
 @freezed
-abstract class PickingFlowState
-    with _$PickingFlowState
-    implements PickingPartnerData, PickingOfficeData, PickingItemData, PickingWorkData {
+abstract class PickingFlowState with _$PickingFlowState implements PartnerSelectionData, ItemSelectionData {
   /// Creates this flow's transient business snapshot.
   const factory PickingFlowState({
     LogisticsMasters? masters,
@@ -54,19 +50,15 @@ abstract class PickingFlowState
   List<LogisticsMaster> get organizations => masters?.organizations ?? const [];
 
   /// Referenced location choices.
-  @override
   List<LogisticsMaster> get locations => masters?.locations ?? const [];
 
   /// Referenced lot choices, including unnamed lots.
-  @override
   List<LogisticsMaster> get lots => masters?.lots ?? const [];
 
   /// Stock-state choices independent of TC/DC.
-  @override
   List<LogisticsMaster> get statuses => masters?.stockStatuses ?? const [];
 
   /// Offices of the selected counterparty.
-  @override
   List<LogisticsMaster> get offices =>
       masters?.offices.where((row) => row.orgId == partnerId).toList(growable: false) ?? const [];
 }

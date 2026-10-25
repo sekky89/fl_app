@@ -8,15 +8,14 @@ part of 'picking_office_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum office contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(PickingOfficeViewModel)
 final pickingOfficeViewModelProvider = PickingOfficeViewModelProvider._();
 
-/// Uses only the minimum office contract supplied by its owning flow.
-final class PickingOfficeViewModelProvider
-    extends $NotifierProvider<PickingOfficeViewModel, PickingOfficeViewState> {
-  /// Uses only the minimum office contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
+final class PickingOfficeViewModelProvider extends $NotifierProvider<PickingOfficeViewModel, PickingOfficeViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   PickingOfficeViewModelProvider._()
     : super(
         from: null,
@@ -37,26 +36,20 @@ final class PickingOfficeViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(PickingOfficeViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<PickingOfficeViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<PickingOfficeViewState>(value));
   }
 }
 
-String _$pickingOfficeViewModelHash() =>
-    r'44c555f81d1f0385190d1c1fbb86d291f1bd223b';
+String _$pickingOfficeViewModelHash() => r'76a192528590c2aeee0403265be1c9b14f9dc439';
 
-/// Uses only the minimum office contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
-abstract class _$PickingOfficeViewModel
-    extends $Notifier<PickingOfficeViewState> {
+abstract class _$PickingOfficeViewModel extends $Notifier<PickingOfficeViewState> {
   PickingOfficeViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<PickingOfficeViewState, PickingOfficeViewState>;
+    final ref = this.ref as $Ref<PickingOfficeViewState, PickingOfficeViewState>;
     final element =
         ref.element
             as $ClassProviderElement<

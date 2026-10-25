@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 import 'package:api_client/api_client.dart' as api;
+import 'package:fl_app/domain/core/operation_cancellation.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/infrastructure/logistics/api_logistics_service.dart';
 
@@ -196,79 +197,81 @@ final class LogisticsApiGateway {
   });
 
   /// Stocks.
-  Future<List<LogisticsStock>> stocks(int ownerOrgId) => service.request((options) async {
-    final result = <LogisticsStock>[];
-    {
-      /// After.
-      int? after;
-      do {
-        final page = (await service.logistics.listStockBalances(
-          ownerOrgId: ownerOrgId,
-          acceptLanguage: service.acceptLanguage,
-          afterId: after,
-          limit: 100,
-          options: options,
-        )).data;
-        result.addAll(
-          page.items.map(
-            (row) => LogisticsStock(
-              id: row.stockBalanceId,
-              ownerOrgId: row.ownerOrgId,
-              itemVariantId: row.itemVariantId,
-              locationId: row.locationId,
-              lotId: row.lotId,
-              stockStatusId: row.stockStatusId,
-              quantity: row.quantity,
-              reservedQuantity: row.reservedQuantity,
-              availableQuantity: row.availableQuantity,
-            ),
-          ),
-        );
-        if (page.nextAfterId == after && after != null) throw const FormatException('Pagination failed to advance');
-        after = page.nextAfterId;
-      } while (after != null);
-    }
-    return List.unmodifiable(result);
-  });
+  Future<List<LogisticsStock>> stocks(int ownerOrgId, {OperationCancellation? cancellation}) =>
+      service.request((options) async {
+        final result = <LogisticsStock>[];
+        {
+          /// After.
+          int? after;
+          do {
+            final page = (await service.logistics.listStockBalances(
+              ownerOrgId: ownerOrgId,
+              acceptLanguage: service.acceptLanguage,
+              afterId: after,
+              limit: 100,
+              options: options,
+            )).data;
+            result.addAll(
+              page.items.map(
+                (row) => LogisticsStock(
+                  id: row.stockBalanceId,
+                  ownerOrgId: row.ownerOrgId,
+                  itemVariantId: row.itemVariantId,
+                  locationId: row.locationId,
+                  lotId: row.lotId,
+                  stockStatusId: row.stockStatusId,
+                  quantity: row.quantity,
+                  reservedQuantity: row.reservedQuantity,
+                  availableQuantity: row.availableQuantity,
+                ),
+              ),
+            );
+            if (page.nextAfterId == after && after != null) throw const FormatException('Pagination failed to advance');
+            after = page.nextAfterId;
+          } while (after != null);
+        }
+        return List.unmodifiable(result);
+      }, cancellation: cancellation);
 
   /// Reservations.
-  Future<List<LogisticsReservation>> reservations() => service.request((options) async {
-    final result = <LogisticsReservation>[];
+  Future<List<LogisticsReservation>> reservations({OperationCancellation? cancellation}) =>
+      service.request((options) async {
+        final result = <LogisticsReservation>[];
 
-    /// After.
-    int? after;
-    do {
-      final page = (await service.logistics.listStockReservations(
-        acceptLanguage: service.acceptLanguage,
-        afterId: after,
-        limit: 100,
-        options: options,
-      )).data;
-      result.addAll(
-        page.items.map(
-          (row) => LogisticsReservation(
-            id: row.reservationId,
-            stockBalanceId: row.stockBalanceId,
-            voucherDetailId: row.voucherDetailId,
-            quantity: row.quantity,
-            consumedQuantity: row.consumedQuantity,
-            released: row.released,
-            version: row.version,
-            allocations: [
-              for (final allocation in row.allocations)
-                LogisticsReservationAllocation(
-                  stockBalanceId: allocation.stockBalanceId,
-                  quantity: allocation.quantity,
-                ),
-            ],
-          ),
-        ),
-      );
-      if (page.nextAfterId == after && after != null) throw const FormatException('Pagination failed to advance');
-      after = page.nextAfterId;
-    } while (after != null);
-    return List.unmodifiable(result);
-  });
+        /// After.
+        int? after;
+        do {
+          final page = (await service.logistics.listStockReservations(
+            acceptLanguage: service.acceptLanguage,
+            afterId: after,
+            limit: 100,
+            options: options,
+          )).data;
+          result.addAll(
+            page.items.map(
+              (row) => LogisticsReservation(
+                id: row.reservationId,
+                stockBalanceId: row.stockBalanceId,
+                voucherDetailId: row.voucherDetailId,
+                quantity: row.quantity,
+                consumedQuantity: row.consumedQuantity,
+                released: row.released,
+                version: row.version,
+                allocations: [
+                  for (final allocation in row.allocations)
+                    LogisticsReservationAllocation(
+                      stockBalanceId: allocation.stockBalanceId,
+                      quantity: allocation.quantity,
+                    ),
+                ],
+              ),
+            ),
+          );
+          if (page.nextAfterId == after && after != null) throw const FormatException('Pagination failed to advance');
+          after = page.nextAfterId;
+        } while (after != null);
+        return List.unmodifiable(result);
+      }, cancellation: cancellation);
 
   /// Reserve.
   Future<void> reserve(int stockId, int detailId, num quantity, String operationKey) =>
@@ -298,7 +301,7 @@ final class LogisticsApiGateway {
       });
 
   /// Counts.
-  Future<List<LogisticsCount>> counts() => service.request((options) async {
+  Future<List<LogisticsCount>> counts({OperationCancellation? cancellation}) => service.request((options) async {
     final result = <LogisticsCount>[];
 
     /// After.
@@ -315,22 +318,29 @@ final class LogisticsApiGateway {
       after = page.nextAfterId;
     } while (after != null);
     return List.unmodifiable(result);
-  });
+  }, cancellation: cancellation);
 
   /// Start count.
-  Future<LogisticsCount> startCount(int stockId, String operationKey) => service.request(
-    (options) async => _count(
-      (await service.logistics.createInventoryCount(
-        acceptLanguage: service.acceptLanguage,
-        idempotencyKey: operationKey,
-        body: api.CreateInventoryCountRequest(stockBalanceId: stockId),
-        options: options,
-      )).data,
-    ),
-  );
+  Future<LogisticsCount> startCount(int stockId, String operationKey, {OperationCancellation? cancellation}) =>
+      service.request(
+        (options) async => _count(
+          (await service.logistics.createInventoryCount(
+            acceptLanguage: service.acceptLanguage,
+            idempotencyKey: operationKey,
+            body: api.CreateInventoryCountRequest(stockBalanceId: stockId),
+            options: options,
+          )).data,
+        ),
+        cancellation: cancellation,
+      );
 
   /// Record count.
-  Future<LogisticsCount> recordCount(LogisticsCount count, num quantity, String operationKey) => service.request(
+  Future<LogisticsCount> recordCount(
+    LogisticsCount count,
+    num quantity,
+    String operationKey, {
+    OperationCancellation? cancellation,
+  }) => service.request(
     (options) async => _count(
       (await service.logistics.recordInventoryCount(
         inventoryCountId: count.id,
@@ -340,18 +350,20 @@ final class LogisticsApiGateway {
         options: options,
       )).data,
     ),
+    cancellation: cancellation,
   );
 
   /// Approve count.
-  Future<void> approveCount(LogisticsCount count, String operationKey) => service.request((options) async {
-    await service.logistics.approveInventoryCount(
-      inventoryCountId: count.id,
-      acceptLanguage: service.acceptLanguage,
-      idempotencyKey: operationKey,
-      body: api.ApproveInventoryCountRequest(expectedVersion: count.version),
-      options: options,
-    );
-  });
+  Future<void> approveCount(LogisticsCount count, String operationKey, {OperationCancellation? cancellation}) =>
+      service.request((options) async {
+        await service.logistics.approveInventoryCount(
+          inventoryCountId: count.id,
+          acceptLanguage: service.acceptLanguage,
+          idempotencyKey: operationKey,
+          body: api.ApproveInventoryCountRequest(expectedVersion: count.version),
+          options: options,
+        );
+      }, cancellation: cancellation);
 
   /// Csv settings.
   Future<List<LogisticsCsvSetting>> csvSettings(int orgId, int? officeId) => service.request((options) async {
@@ -441,8 +453,9 @@ final class LogisticsApiGateway {
     Uint8List bytes,
     String createKey,
     String uploadKey,
-    LogisticsCsvEncoding encoding,
-  ) => service.request((options) async {
+    LogisticsCsvEncoding encoding, {
+    OperationCancellation? cancellation,
+  }) => service.request((options) async {
     final job = (await service.connection.client.voucherImports.createVoucherImportJob(
       voucherType: voucherType,
       acceptLanguage: service.acceptLanguage,
@@ -450,24 +463,25 @@ final class LogisticsApiGateway {
       body: api.CreateVoucherImportJobRequest(fileName: fileName, csvSettingId: setting.id!, sourceFormat: 'csv'),
       options: options,
     )).data;
-    await service.upload(job.jobId, bytes, uploadKey, encoding);
-    return await importStatus(job.jobId);
-  });
+    await service.upload(job.jobId, bytes, uploadKey, encoding, cancellation: cancellation);
+    return await importStatus(job.jobId, cancellation: cancellation);
+  }, cancellation: cancellation);
 
   /// Import status.
-  Future<LogisticsImportJob> importStatus(int id) => service.request((options) async {
-    final dto = (await service.connection.client.voucherImports.getVoucherImportJob(
-      jobId: id,
-      acceptLanguage: service.acceptLanguage,
-      options: options,
-    )).data;
-    return LogisticsImportJob(
-      id: dto.jobId,
-      state: dto.state.json ?? '',
-      failureCode: dto.errorCode,
-      processedRecordCount: dto.processedRecordCount,
-    );
-  });
+  Future<LogisticsImportJob> importStatus(int id, {OperationCancellation? cancellation}) =>
+      service.request((options) async {
+        final dto = (await service.connection.client.voucherImports.getVoucherImportJob(
+          jobId: id,
+          acceptLanguage: service.acceptLanguage,
+          options: options,
+        )).data;
+        return LogisticsImportJob(
+          id: dto.jobId,
+          state: dto.state.json ?? '',
+          failureCode: dto.errorCode,
+          processedRecordCount: dto.processedRecordCount,
+        );
+      }, cancellation: cancellation);
 
   /// Print label.
   Future<void> printLabel({

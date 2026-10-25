@@ -8,20 +8,15 @@ part of 'shipping_destination_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(ShippingDestinationViewModel)
-final shippingDestinationViewModelProvider =
-    ShippingDestinationViewModelProvider._();
+final shippingDestinationViewModelProvider = ShippingDestinationViewModelProvider._();
 
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 final class ShippingDestinationViewModelProvider
-    extends
-        $NotifierProvider<
-          ShippingDestinationViewModel,
-          ShippingDestinationViewState
-        > {
-  /// Uses only the minimum destination contract supplied by its owning flow.
+    extends $NotifierProvider<ShippingDestinationViewModel, ShippingDestinationViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   ShippingDestinationViewModelProvider._()
     : super(
         from: null,
@@ -42,34 +37,24 @@ final class ShippingDestinationViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ShippingDestinationViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ShippingDestinationViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ShippingDestinationViewState>(value));
   }
 }
 
-String _$shippingDestinationViewModelHash() =>
-    r'bf7eb43b64414a4bc5ef709fd5a5bf9841d1a48f';
+String _$shippingDestinationViewModelHash() => r'39237de942df2a764dfeda1fd767daa380b18bbf';
 
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
-abstract class _$ShippingDestinationViewModel
-    extends $Notifier<ShippingDestinationViewState> {
+abstract class _$ShippingDestinationViewModel extends $Notifier<ShippingDestinationViewState> {
   ShippingDestinationViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref
-            as $Ref<ShippingDestinationViewState, ShippingDestinationViewState>;
+    final ref = this.ref as $Ref<ShippingDestinationViewState, ShippingDestinationViewState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<
-                ShippingDestinationViewState,
-                ShippingDestinationViewState
-              >,
+              AnyNotifier<ShippingDestinationViewState, ShippingDestinationViewState>,
               ShippingDestinationViewState,
               Object?,
               Object?

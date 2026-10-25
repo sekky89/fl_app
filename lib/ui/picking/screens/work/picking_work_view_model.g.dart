@@ -8,15 +8,14 @@ part of 'picking_work_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(PickingWorkViewModel)
 final pickingWorkViewModelProvider = PickingWorkViewModelProvider._();
 
-/// Uses only the minimum work contract supplied by its owning flow.
-final class PickingWorkViewModelProvider
-    extends $NotifierProvider<PickingWorkViewModel, PickingWorkViewState> {
-  /// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
+final class PickingWorkViewModelProvider extends $NotifierProvider<PickingWorkViewModel, PickingWorkViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   PickingWorkViewModelProvider._()
     : super(
         from: null,
@@ -37,17 +36,13 @@ final class PickingWorkViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(PickingWorkViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<PickingWorkViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<PickingWorkViewState>(value));
   }
 }
 
-String _$pickingWorkViewModelHash() =>
-    r'cc9ba3dd7cb4fc52460d2931a002e567b8e7fe31';
+String _$pickingWorkViewModelHash() => r'4a75206696ca7347b70058efc318cf4c46576a20';
 
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 abstract class _$PickingWorkViewModel extends $Notifier<PickingWorkViewState> {
   PickingWorkViewState build();

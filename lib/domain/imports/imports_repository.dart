@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'package:fl_app/domain/core/operation_cancellation.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 
 /// Stateless data access for the imports flow.
@@ -23,9 +24,10 @@ abstract interface class ImportsRepository {
     Uint8List bytes,
     String createKey,
     String uploadKey,
-    LogisticsCsvEncoding encoding,
-  );
+    LogisticsCsvEncoding encoding, {
+    OperationCancellation? cancellation,
+  });
 
   /// importStatus.
-  Future<LogisticsImportJob> importStatus(int id);
+  Future<LogisticsImportJob> importStatus(int id, {OperationCancellation? cancellation});
 }

@@ -1,6 +1,6 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/receiving/flow/receiving_screen_flow_adapters.dart';
+import 'package:fl_app/ui/receiving/flow/receiving_flow_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -24,20 +24,20 @@ abstract class ReceivingWorkViewState with _$ReceivingWorkViewState {
   }) = _ReceivingWorkViewState;
 }
 
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class ReceivingWorkViewModel extends _$ReceivingWorkViewModel {
   final _effects = UiEffectIdSequence('receiving-work');
   @override
   ReceivingWorkViewState build() {
-    ref.watch(receivingWorkFlowProvider);
-    ref.listen<int?>(receivingWorkDataProvider.select((data) => data.candidate?.id), (previous, next) {
+    ref.watch(receivingFlowStoreProvider.notifier);
+    ref.listen<int?>(receivingFlowStoreProvider.select((data) => data.candidate?.id), (previous, next) {
       if (previous == next || !ref.mounted) return;
 
-      final candidate = ref.read(receivingWorkDataProvider).candidate;
+      final candidate = ref.read(receivingFlowStoreProvider).candidate;
       state = ReceivingWorkViewState(quantity: candidate == null ? '' : candidate.quantity.round().toString());
     });
-    final data = ref.read(receivingWorkDataProvider);
+    final data = ref.read(receivingFlowStoreProvider);
     return ReceivingWorkViewState(quantity: data.candidate == null ? '' : data.candidate!.quantity.round().toString());
   }
 
@@ -71,17 +71,17 @@ final class ReceivingWorkViewModel extends _$ReceivingWorkViewModel {
 
   /// Creates or reads the work plan without recording a result.
   Future<void> prepare() async {
-    await ref.read(receivingWorkFlowProvider).prepare(containerSorting: state.containerSorting);
+    await ref.read(receivingFlowStoreProvider.notifier).prepare(containerSorting: state.containerSorting);
   }
 
   /// Reloads persisted partial progress rather than resubmitting work.
   Future<void> refresh() async {
-    await ref.read(receivingWorkFlowProvider).refresh();
+    await ref.read(receivingFlowStoreProvider.notifier).refresh();
   }
 
   /// Creates an unnamed lot through the flow and selects the returned reference.
   Future<void> createLot() async {
-    final id = await ref.read(receivingWorkFlowProvider).createLot();
+    final id = await ref.read(receivingFlowStoreProvider.notifier).createLot();
     if (ref.mounted && id != null) state = state.copyWith(lotId: id);
   }
 
@@ -100,7 +100,7 @@ final class ReceivingWorkViewModel extends _$ReceivingWorkViewModel {
     }
 
     final accepted = await ref
-        .read(receivingWorkFlowProvider)
+        .read(receivingFlowStoreProvider.notifier)
         .submit(
           quantity: quantity,
           ownerOrgId: state.ownerOrgId!,
@@ -116,7 +116,7 @@ final class ReceivingWorkViewModel extends _$ReceivingWorkViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(receivingWorkFlowProvider).reload();
+    await ref.read(receivingFlowStoreProvider.notifier).refresh();
   }
 
   /// Consumes only the effect observed by the navigation executor.

@@ -1,8 +1,8 @@
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/imports/flow/contracts/imports_screen_contracts.dart';
-import 'package:fl_app/ui/imports/flow/imports_screen_adapters.dart';
+import 'package:fl_app/ui/imports/flow/imports_flow_store.dart';
+import 'package:fl_app/ui/imports/flow/imports_stages.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'imports_upload_view_model.freezed.dart';
@@ -15,11 +15,11 @@ abstract class ImportsUploadViewState with _$ImportsUploadViewState {
   const factory ImportsUploadViewState({NavigationIntent? navigationIntent}) = _ImportsUploadViewState;
 }
 
-/// Depends exclusively on the upload port.
+/// Owns screen interaction and delegates business actions to its Flow.
 @riverpod
 final class ImportsUploadViewModel extends _$ImportsUploadViewModel {
   final _effects = UiEffectIdSequence('imports-upload');
-  ImportsUploadFlow get _flow => ref.read(importsUploadFlowProvider);
+  ImportsFlowStore get _flow => ref.read(importsFlowStoreProvider.notifier);
   @override
   ImportsUploadViewState build() => const ImportsUploadViewState();
 

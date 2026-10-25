@@ -8,16 +8,15 @@ part of 'imports_settings_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the settings port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(ImportsSettingsViewModel)
 final importsSettingsViewModelProvider = ImportsSettingsViewModelProvider._();
 
-/// Depends exclusively on the settings port.
+/// Owns screen interaction and delegates business actions to its Flow.
 final class ImportsSettingsViewModelProvider
-    extends
-        $NotifierProvider<ImportsSettingsViewModel, ImportsSettingsViewState> {
-  /// Depends exclusively on the settings port.
+    extends $NotifierProvider<ImportsSettingsViewModel, ImportsSettingsViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   ImportsSettingsViewModelProvider._()
     : super(
         from: null,
@@ -38,26 +37,20 @@ final class ImportsSettingsViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ImportsSettingsViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ImportsSettingsViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ImportsSettingsViewState>(value));
   }
 }
 
-String _$importsSettingsViewModelHash() =>
-    r'd8ec03e1dc55239fbc9432b18717008bd67fd5d0';
+String _$importsSettingsViewModelHash() => r'c031fa55e7f025de79a258c63e95e32f098e65a8';
 
-/// Depends exclusively on the settings port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
-abstract class _$ImportsSettingsViewModel
-    extends $Notifier<ImportsSettingsViewState> {
+abstract class _$ImportsSettingsViewModel extends $Notifier<ImportsSettingsViewState> {
   ImportsSettingsViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<ImportsSettingsViewState, ImportsSettingsViewState>;
+    final ref = this.ref as $Ref<ImportsSettingsViewState, ImportsSettingsViewState>;
     final element =
         ref.element
             as $ClassProviderElement<

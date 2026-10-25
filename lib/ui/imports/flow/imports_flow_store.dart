@@ -1,12 +1,15 @@
 import 'dart:convert';
 import 'dart:typed_data';
-
 import 'package:fl_app/app/composition/imports/imports_providers.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/app/composition/logistics/logistics_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/imports/imports_repository.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
-import 'package:fl_app/ui/imports/flow/contracts/imports_screen_contracts.dart';
+import 'package:fl_app/ui/imports/flow/imports_stages.dart';
+import 'package:fl_app/ui/imports/flow/imports_upload_store.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -29,9 +32,7 @@ abstract class CsvTypeDraft with _$CsvTypeDraft {
 
 /// State owned exclusively by one imports business flow.
 @freezed
-abstract class ImportsFlowState
-    with _$ImportsFlowState
-    implements ImportsScopeData, ImportsSettingsData, ImportsUploadData {
+abstract class ImportsFlowState with _$ImportsFlowState {
   /// Creates the imports flow state value.
   const factory ImportsFlowState({
     LogisticsMasters? masters,
@@ -51,12 +52,11 @@ abstract class ImportsFlowState
     @Default('') String csvText,
     LogisticsCsvFile? csvFile,
     @Default(LogisticsCsvEncoding.utf8) LogisticsCsvEncoding csvEncoding,
-    LogisticsImportJob? importJob,
+    @Default(false) bool uploadActive,
   }) = _ImportsFlowState;
   const ImportsFlowState._();
 
   /// A file may only use the saved mapping, never an unsaved draft.
-  @override
   bool get canUpload {
     final saved = setting;
     if (saved?.id == null ||
@@ -80,7 +80,6 @@ abstract class ImportsFlowState
   }
 
   /// Whether choosing another setting would discard entered configuration.
-  @override
   bool get hasSettingChanges =>
       !canUpload &&
       (setting != null ||
@@ -90,24 +89,11 @@ abstract class ImportsFlowState
           mappingDrafts.any((draft) => draft.columns.isNotEmpty));
 
   /// Upload content belongs to the currently selected saved setting.
-  @override
-  bool get hasUploadContent => csvFile != null || csvText.isNotEmpty || importJob != null;
+  bool get hasUploadContent => csvFile != null || csvText.isNotEmpty || uploadActive;
 
   /// Scope changes clear only this flow's local draft and status.
-  @override
   bool get hasScopeContent =>
-      hasSettingChanges || setting != null || csvFile != null || csvText.isNotEmpty || importJob != null;
-
-  /// Current field projection derived from the authoritative per-type drafts.
-  @override
-  String get mappingText =>
-      mappingDrafts
-          .where((draft) => draft.voucherType == voucherType)
-          .firstOrNull
-          ?.columns
-          .map((column) => '${column.rawNumber}=${column.field.wireKey}')
-          .join('\n') ??
-      '';
+      hasSettingChanges || setting != null || csvFile != null || csvText.isNotEmpty || uploadActive;
 }
 
 /// Owns the imports flow and its retry identities.
@@ -116,7 +102,43 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
   int _generation = 0;
   String? _pendingSignature;
   String? _pendingKey;
-  final Map<String, String> _importKeys = {};
+  ProviderSubscription<ImportsUploadState>? _uploadSubscription;
+  ImportsUploadStore? _uploadOwner;
+
+  void _endUpload() {
+    final subscription = _uploadSubscription;
+    if (subscription == null) return;
+    if (ref.read(importsUploadStoreProvider).busy) _generation++;
+    ref.read(importsUploadStoreProvider.notifier).end();
+    state = state.copyWith(uploadActive: false, busy: false, error: null, notice: null);
+    _uploadSubscription = null;
+    _uploadOwner = null;
+    subscription.close();
+  }
+
+  ImportsUploadStore _holdUpload() {
+    if (_uploadSubscription == null) {
+      _uploadSubscription = ref.listen(importsUploadStoreProvider, (_, _) {});
+      ref.read(importsUploadStoreProvider.notifier).begin();
+      state = state.copyWith(uploadActive: true);
+    }
+    final owner = ref.read(importsUploadStoreProvider.notifier);
+    _uploadOwner = owner;
+    return owner;
+  }
+
+  /// Resolves a declared stage in the immutable session workflow snapshot.
+  String? routeForStage(ImportsStage stage) {
+    final session = ref.read(sessionViewProvider);
+    if (session is! SessionReady) return null;
+    return session.configuration.workflows
+        .where((w) => w.workflowId == 'imports')
+        .firstOrNull
+        ?.steps
+        .where((step) => step.stepId == stage.name)
+        .firstOrNull
+        ?.routeId;
+  }
 
   ImportsRepository get _repository => ref.read(importsRepositoryProvider);
   @override
@@ -124,7 +146,13 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
     _generation++;
     _pendingSignature = null;
     _pendingKey = null;
-    _importKeys.clear();
+    ref.onDispose(() {
+      _generation++;
+      _uploadOwner?.stopResources();
+      _uploadOwner = null;
+      _uploadSubscription?.close();
+      _uploadSubscription = null;
+    });
     ref.watch(importsRepositoryProvider);
     return const ImportsFlowState();
   }
@@ -172,17 +200,32 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
   }
 
   /// Changes the displayed voucher type without losing its mapping draft.
-  void setVoucherType(String value) => state = state.copyWith(voucherType: value);
+  void setVoucherType(String value) {
+    if (state.voucherType == value) return;
+    _endUpload();
+    state = state.copyWith(voucherType: value);
+  }
 
   /// Updates the upload filename.
-  void setFileName(String value) => state = state.copyWith(fileName: value);
+  void setFileName(String value) {
+    if (state.fileName == value) return;
+    _endUpload();
+    state = state.copyWith(fileName: value);
+  }
 
   /// Selects entered UTF-8 content instead of the picked file.
-  void setCsv(String value) =>
-      state = state.copyWith(csvText: value, csvFile: null, csvEncoding: LogisticsCsvEncoding.utf8);
+  void setCsv(String value) {
+    if (state.csvText == value && state.csvFile == null) return;
+    _endUpload();
+    state = state.copyWith(csvText: value, csvFile: null, csvEncoding: LogisticsCsvEncoding.utf8);
+  }
 
   /// Declares the encoding of the selected file bytes.
-  void setEncoding(LogisticsCsvEncoding value) => state = state.copyWith(csvEncoding: value);
+  void setEncoding(LogisticsCsvEncoding value) {
+    if (state.csvEncoding == value) return;
+    _endUpload();
+    state = state.copyWith(csvEncoding: value);
+  }
 
   /// Loads saved settings in the chosen organization and office scope.
   Future<bool> loadSettings() async {
@@ -206,11 +249,11 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
 
   /// Initializes the editable definition from a saved setting or a new draft.
   void editSetting(LogisticsCsvSetting? setting) {
-    final changingSetting = state.setting?.id != setting?.id;
+    final changingSetting = state.setting?.id != setting?.id || state.setting?.version != setting?.version;
+    if (changingSetting) _endUpload();
     state = state.copyWith(
       csvFile: changingSetting ? null : state.csvFile,
       csvText: changingSetting ? '' : state.csvText,
-      importJob: changingSetting ? null : state.importJob,
       setting: setting,
       settingCode: setting?.code ?? '',
       settingName: setting?.name ?? '',
@@ -284,6 +327,7 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
   Future<void> selectFile() => _read((generation) async {
     final file = await _repository.selectCsvFile();
     if (ref.mounted && generation == _generation && file != null) {
+      _endUpload();
       state = state.copyWith(csvFile: file, fileName: file.name, csvText: '');
     }
   });
@@ -304,43 +348,35 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
     final bytes = state.csvFile == null
         ? Uint8List.fromList(utf8.encode(state.csvText))
         : Uint8List.fromList(state.csvFile!.bytes);
-    final signature =
-        '${setting.id}:${setting.version}:${state.voucherType}:${state.fileName}:${state.csvEncoding.name}:${base64Encode(bytes)}';
-    final createKey = _importKeys.putIfAbsent('create:$signature', ref.read(importsOperationIdFactoryProvider));
-    final uploadKey = _importKeys.putIfAbsent('upload:$signature', ref.read(importsOperationIdFactoryProvider));
+    final child = _holdUpload();
     await _read((generation) async {
-      final job = await _repository.importCsv(
-        setting,
-        state.voucherType,
-        state.fileName,
-        bytes,
-        createKey,
-        uploadKey,
-        state.csvEncoding,
-      );
-      if (ref.mounted && generation == _generation) state = state.copyWith(importJob: job, notice: 'submitted');
+      final job = await child.upload(setting, state.voucherType, state.fileName, bytes, state.csvEncoding);
+      if (ref.mounted && generation == _generation && job != null) state = state.copyWith(notice: 'submitted');
     });
   }
 
-  /// Refreshes the selected import job status.
+  /// Refreshes the current child job without creating a new upload attempt.
   Future<void> refreshImport() async {
-    final job = state.importJob;
-    if (job == null) return;
+    if (_uploadSubscription == null || ref.read(importsUploadStoreProvider).job == null) return;
+    final child = ref.read(importsUploadStoreProvider.notifier);
     await _read((generation) async {
-      final result = await _repository.importStatus(job.id);
-      if (ref.mounted && generation == _generation) state = state.copyWith(importJob: result);
+      await child.refresh();
     });
   }
 
   /// Changes organization scope and clears its local work.
   void setPartner(int? value) {
     if (state.busy || state.partnerId == value) return;
+    _endUpload();
+    _pendingSignature = _pendingKey = null;
     state = ImportsFlowState(masters: state.masters, partnerId: value);
   }
 
   /// Changes office scope and clears its local work.
   void setOffice(int? value) {
     if (state.busy || state.officeId == value) return;
+    _endUpload();
+    _pendingSignature = _pendingKey = null;
     state = ImportsFlowState(masters: state.masters, partnerId: state.partnerId, officeId: value);
   }
 
@@ -360,7 +396,7 @@ final class ImportsFlowStore extends _$ImportsFlowStore {
     if (state.busy) return;
     if (_pendingSignature != signature) {
       _pendingSignature = signature;
-      _pendingKey = ref.read(importsOperationIdFactoryProvider)();
+      _pendingKey = ref.read(logisticsOperationIdFactoryProvider)();
     }
     await _read((generation) async {
       await action(_pendingKey!, generation);

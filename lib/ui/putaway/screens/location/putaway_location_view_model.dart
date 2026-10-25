@@ -1,6 +1,6 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/putaway/flow/putaway_screen_flow_adapters.dart';
+import 'package:fl_app/ui/putaway/flow/putaway_flow_store.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,14 +19,14 @@ abstract class PutawayLocationViewState with _$PutawayLocationViewState {
   }) = _PutawayLocationViewState;
 }
 
-/// Uses only the minimum location contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class PutawayLocationViewModel extends _$PutawayLocationViewModel {
   final _effects = UiEffectIdSequence('putaway-location');
   @override
   PutawayLocationViewState build() {
-    ref.watch(putawayLocationFlowProvider);
-    final data = ref.read(putawayLocationDataProvider);
+    ref.watch(putawayFlowStoreProvider.notifier);
+    final data = ref.read(putawayFlowStoreProvider);
     return PutawayLocationViewState(
       sourceLocationId: data.sourceLocationId,
       destinationLocationId: data.destinationLocationId,
@@ -45,11 +45,14 @@ final class PutawayLocationViewModel extends _$PutawayLocationViewModel {
       state = state.copyWith(error: 'invalid_input');
       return;
     }
-    final port = ref.read(putawayLocationFlowProvider);
-    final accepted = await port.choose(state.sourceLocationId!, state.destinationLocationId!);
+    final port = ref.read(putawayFlowStoreProvider.notifier);
+    final accepted = await port.chooseLocations(state.sourceLocationId!, state.destinationLocationId!);
     if (ref.mounted && accepted) {
       state = state.copyWith(
-        navigationIntent: OpenRouteNavigationIntent(id: _effects.next(), routeId: port.nextRouteId),
+        navigationIntent: OpenRouteNavigationIntent(
+          id: _effects.next(),
+          routeId: port.routeForStage(PutawayStage.work),
+        ),
       );
     }
   }
@@ -59,7 +62,7 @@ final class PutawayLocationViewModel extends _$PutawayLocationViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(putawayLocationFlowProvider).reload();
+    await ref.read(putawayFlowStoreProvider.notifier).initialize();
   }
 
   /// Consumes only the effect observed by the navigation executor.

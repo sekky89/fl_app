@@ -7,7 +7,3 @@ part 'stock_providers.g.dart';
 /// The stock flow's independent access boundary.
 @riverpod
 StockRepository stockRepository(Ref ref) => ApiStockRepository(createLogisticsApiGateway(ref));
-
-/// Supplies identities retained by the flow for explicit retries.
-@riverpod
-LogisticsOperationIdFactory stockOperationIdFactory(Ref ref) => ref.watch(logisticsOperationIdFactoryProvider);

@@ -8,15 +8,14 @@ part of 'labeling_print_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum print contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(LabelingPrintViewModel)
 final labelingPrintViewModelProvider = LabelingPrintViewModelProvider._();
 
-/// Uses only the minimum print contract supplied by its owning flow.
-final class LabelingPrintViewModelProvider
-    extends $NotifierProvider<LabelingPrintViewModel, LabelingPrintViewState> {
-  /// Uses only the minimum print contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
+final class LabelingPrintViewModelProvider extends $NotifierProvider<LabelingPrintViewModel, LabelingPrintViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   LabelingPrintViewModelProvider._()
     : super(
         from: null,
@@ -37,26 +36,20 @@ final class LabelingPrintViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(LabelingPrintViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<LabelingPrintViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<LabelingPrintViewState>(value));
   }
 }
 
-String _$labelingPrintViewModelHash() =>
-    r'a738e2d544feb197c296509185aeb6de0f812469';
+String _$labelingPrintViewModelHash() => r'2b6186d11aafbc70c247a076c40f1733b5b94b3c';
 
-/// Uses only the minimum print contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
-abstract class _$LabelingPrintViewModel
-    extends $Notifier<LabelingPrintViewState> {
+abstract class _$LabelingPrintViewModel extends $Notifier<LabelingPrintViewState> {
   LabelingPrintViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<LabelingPrintViewState, LabelingPrintViewState>;
+    final ref = this.ref as $Ref<LabelingPrintViewState, LabelingPrintViewState>;
     final element =
         ref.element
             as $ClassProviderElement<

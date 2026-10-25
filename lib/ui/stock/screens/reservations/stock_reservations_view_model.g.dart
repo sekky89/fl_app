@@ -8,20 +8,15 @@ part of 'stock_reservations_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the reservations port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(StockReservationsViewModel)
-final stockReservationsViewModelProvider =
-    StockReservationsViewModelProvider._();
+final stockReservationsViewModelProvider = StockReservationsViewModelProvider._();
 
-/// Depends exclusively on the reservations port.
+/// Owns screen interaction and delegates business actions to its Flow.
 final class StockReservationsViewModelProvider
-    extends
-        $NotifierProvider<
-          StockReservationsViewModel,
-          StockReservationsViewState
-        > {
-  /// Depends exclusively on the reservations port.
+    extends $NotifierProvider<StockReservationsViewModel, StockReservationsViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   StockReservationsViewModelProvider._()
     : super(
         from: null,
@@ -42,34 +37,24 @@ final class StockReservationsViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StockReservationsViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StockReservationsViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StockReservationsViewState>(value));
   }
 }
 
-String _$stockReservationsViewModelHash() =>
-    r'de20996d40911092e9e31c0df908d3a27e32e063';
+String _$stockReservationsViewModelHash() => r'55468b0f19d28053c9f1e3ebea0963df94f78419';
 
-/// Depends exclusively on the reservations port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
-abstract class _$StockReservationsViewModel
-    extends $Notifier<StockReservationsViewState> {
+abstract class _$StockReservationsViewModel extends $Notifier<StockReservationsViewState> {
   StockReservationsViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref
-            as $Ref<StockReservationsViewState, StockReservationsViewState>;
+    final ref = this.ref as $Ref<StockReservationsViewState, StockReservationsViewState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<
-                StockReservationsViewState,
-                StockReservationsViewState
-              >,
+              AnyNotifier<StockReservationsViewState, StockReservationsViewState>,
               StockReservationsViewState,
               Object?,
               Object?

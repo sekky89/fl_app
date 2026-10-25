@@ -15,9 +15,7 @@ final routerProvider = RouterProvider._();
 
 /// Owns routing resources and replaces the graph when the session snapshot changes.
 
-final class RouterProvider
-    extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
-    with $Provider<GoRouter> {
+final class RouterProvider extends $FunctionalProvider<GoRouter, GoRouter, GoRouter> with $Provider<GoRouter> {
   /// Owns routing resources and replaces the graph when the session snapshot changes.
   RouterProvider._()
     : super(
@@ -35,8 +33,7 @@ final class RouterProvider
 
   @$internal
   @override
-  $ProviderElement<GoRouter> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<GoRouter> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
   GoRouter create(Ref ref) {
@@ -45,11 +42,8 @@ final class RouterProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(GoRouter value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<GoRouter>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<GoRouter>(value));
   }
 }
 
-String _$routerHash() => r'29ff5d0fd125915ce25ab1dc59cdb24359a80d52';
+String _$routerHash() => r'339316a521d7bcff0e3762b211bec85c503e373d';

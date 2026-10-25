@@ -5,9 +5,8 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/receiving/receiving_repository.dart';
-import 'package:fl_app/ui/receiving/flow/contracts/item_flow_contract.dart';
-import 'package:fl_app/ui/receiving/flow/contracts/partner_flow_contract.dart';
-import 'package:fl_app/ui/receiving/flow/contracts/work_flow_contract.dart';
+import 'package:fl_app/ui/core/ui/selection/item_selection_contract.dart';
+import 'package:fl_app/ui/core/ui/selection/partner_selection_contract.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -28,9 +27,7 @@ enum ReceivingStage {
 
 /// Immutable business selections belonging only to receiving.
 @freezed
-abstract class ReceivingFlowState
-    with _$ReceivingFlowState
-    implements ReceivingPartnerData, ReceivingItemData, ReceivingWorkData {
+abstract class ReceivingFlowState with _$ReceivingFlowState implements PartnerSelectionData, ItemSelectionData {
   /// Creates this flow's transient business snapshot.
   const factory ReceivingFlowState({
     LogisticsMasters? masters,
@@ -49,15 +46,12 @@ abstract class ReceivingFlowState
   List<LogisticsMaster> get organizations => masters?.organizations ?? const [];
 
   /// Referenced location choices.
-  @override
   List<LogisticsMaster> get locations => masters?.locations ?? const [];
 
   /// Referenced lot choices, including unnamed lots.
-  @override
   List<LogisticsMaster> get lots => masters?.lots ?? const [];
 
   /// Stock-state choices independent of TC/DC.
-  @override
   List<LogisticsMaster> get statuses => masters?.stockStatuses ?? const [];
 }
 

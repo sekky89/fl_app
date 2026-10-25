@@ -4,7 +4,7 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/stock/flow/stock_screen_adapters.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_data.dart';
 import 'package:fl_app/ui/stock/screens/counts/stock_counts_view_model.dart';
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +18,7 @@ class StockCountsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(stockCountsViewModelProvider);
     final vm = ref.read(stockCountsViewModelProvider.notifier);
-    final state = ref.watch(stockCountsDataProvider);
+    final state = ref.watch(stockFlowDataProvider);
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,

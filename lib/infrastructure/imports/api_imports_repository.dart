@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:fl_app/domain/core/operation_cancellation.dart';
 import 'package:fl_app/domain/imports/imports_repository.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/infrastructure/logistics/logistics_api_gateway.dart';
@@ -26,8 +27,19 @@ final class ApiImportsRepository implements ImportsRepository {
     Uint8List bytes,
     String createKey,
     String uploadKey,
-    LogisticsCsvEncoding encoding,
-  ) => _gateway.importCsv(setting, voucherType, fileName, bytes, createKey, uploadKey, encoding);
+    LogisticsCsvEncoding encoding, {
+    OperationCancellation? cancellation,
+  }) => _gateway.importCsv(
+    setting,
+    voucherType,
+    fileName,
+    bytes,
+    createKey,
+    uploadKey,
+    encoding,
+    cancellation: cancellation,
+  );
   @override
-  Future<LogisticsImportJob> importStatus(int id) => _gateway.importStatus(id);
+  Future<LogisticsImportJob> importStatus(int id, {OperationCancellation? cancellation}) =>
+      _gateway.importStatus(id, cancellation: cancellation);
 }

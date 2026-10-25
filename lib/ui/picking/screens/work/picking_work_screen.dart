@@ -6,19 +6,19 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/picking/flow/picking_screen_flow_adapters.dart';
+import 'package:fl_app/ui/picking/flow/picking_flow_store.dart';
 import 'package:fl_app/ui/picking/screens/picking_widgets.dart';
 import 'package:fl_app/ui/picking/screens/work/picking_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent picking work screen using only its stage contract.
+/// Independent picking work screen connected to its dedicated flow.
 class PickingWorkScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const PickingWorkScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(pickingWorkDataProvider);
+    final data = ref.watch(pickingFlowStoreProvider);
     final view = ref.watch(pickingWorkViewModelProvider);
     final model = ref.read(pickingWorkViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);

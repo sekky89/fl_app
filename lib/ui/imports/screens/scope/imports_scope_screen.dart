@@ -1,13 +1,11 @@
 import 'dart:async';
-
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/imports/flow/contracts/imports_screen_contracts.dart';
-import 'package:fl_app/ui/imports/flow/imports_screen_adapters.dart';
+import 'package:fl_app/ui/imports/flow/imports_flow_data.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart';
 import 'package:fl_app/ui/imports/screens/scope/imports_scope_view_model.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +19,7 @@ class ImportsScopeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(importsScopeViewModelProvider);
     final vm = ref.read(importsScopeViewModelProvider.notifier);
-    final state = ref.watch(importsScopeDataProvider);
+    final state = ref.watch(importsFlowDataProvider);
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
@@ -56,7 +54,7 @@ class ImportsScopeScreen extends ConsumerWidget {
               FlowSelect(
                 id: LogisticsSemanticIds.office,
                 label: l10n.logisticsOffice,
-                values: masters.offices.where((o) => o.orgId == state.partnerId).toList(),
+                values: vm.availableOffices(),
                 value: state.officeId,
                 enabled: !state.busy && state.partnerId != null,
                 onChanged: (value) =>
@@ -75,7 +73,7 @@ class ImportsScopeScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _changeScope(BuildContext context, ImportsScopeData state, VoidCallback change, bool changed) async {
+  Future<void> _changeScope(BuildContext context, ImportsFlowData state, VoidCallback change, bool changed) async {
     if (!changed) return;
     if (state.hasScopeContent) {
       final l10n = AppLocalizations.of(context);

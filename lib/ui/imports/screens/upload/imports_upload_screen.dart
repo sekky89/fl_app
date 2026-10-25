@@ -4,7 +4,7 @@ import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/imports/flow/imports_screen_adapters.dart';
+import 'package:fl_app/ui/imports/flow/imports_flow_data.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart';
 import 'package:fl_app/ui/imports/screens/upload/imports_upload_view_model.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +18,7 @@ class ImportsUploadScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(importsUploadViewModelProvider);
     final vm = ref.read(importsUploadViewModelProvider.notifier);
-    final state = ref.watch(importsUploadDataProvider);
+    final state = ref.watch(importsFlowDataProvider);
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,

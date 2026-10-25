@@ -1,8 +1,8 @@
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/stock/flow/contracts/stock_screen_contracts.dart';
-import 'package:fl_app/ui/stock/flow/stock_screen_adapters.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_store.dart';
+import 'package:fl_app/ui/stock/flow/stock_stages.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'stock_reservations_view_model.freezed.dart';
@@ -16,20 +16,20 @@ abstract class StockReservationsViewState with _$StockReservationsViewState {
       _StockReservationsViewState;
 }
 
-/// Depends exclusively on the reservations port.
+/// Owns screen interaction and delegates business actions to its Flow.
 @riverpod
 final class StockReservationsViewModel extends _$StockReservationsViewModel {
   final _effects = UiEffectIdSequence('stock-reservations');
-  StockReservationsFlow get _flow => ref.read(stockReservationsFlowProvider);
+  StockFlowStore get _flow => ref.read(stockFlowStoreProvider.notifier);
   @override
   StockReservationsViewState build() {
-    ref.listen(stockReservationsDataProvider, (previous, next) {
+    ref.listen(stockFlowStoreProvider, (previous, next) {
       if (previous?.selectedReservation?.id != next.selectedReservation?.id) {
         state = state.copyWith(quantity: next.selectedReservation?.quantity.toInt().toString() ?? '');
       }
     });
     return StockReservationsViewState(
-      quantity: ref.read(stockReservationsDataProvider).selectedReservation?.quantity.toInt().toString() ?? '',
+      quantity: ref.read(stockFlowStoreProvider).selectedReservation?.quantity.toInt().toString() ?? '',
     );
   }
 

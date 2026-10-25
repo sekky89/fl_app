@@ -8,15 +8,14 @@ part of 'imports_scope_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the scope port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(ImportsScopeViewModel)
 final importsScopeViewModelProvider = ImportsScopeViewModelProvider._();
 
-/// Depends exclusively on the scope port.
-final class ImportsScopeViewModelProvider
-    extends $NotifierProvider<ImportsScopeViewModel, ImportsScopeViewState> {
-  /// Depends exclusively on the scope port.
+/// Owns screen interaction and delegates business actions to its Flow.
+final class ImportsScopeViewModelProvider extends $NotifierProvider<ImportsScopeViewModel, ImportsScopeViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   ImportsScopeViewModelProvider._()
     : super(
         from: null,
@@ -37,20 +36,15 @@ final class ImportsScopeViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ImportsScopeViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ImportsScopeViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ImportsScopeViewState>(value));
   }
 }
 
-String _$importsScopeViewModelHash() =>
-    r'2e05c9260ccff0b29d45572a7885727ac7006bf0';
+String _$importsScopeViewModelHash() => r'efda838ad9bf2218f76f7b8971c0876ce5fb586b';
 
-/// Depends exclusively on the scope port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
-abstract class _$ImportsScopeViewModel
-    extends $Notifier<ImportsScopeViewState> {
+abstract class _$ImportsScopeViewModel extends $Notifier<ImportsScopeViewState> {
   ImportsScopeViewState build();
   @$mustCallSuper
   @override

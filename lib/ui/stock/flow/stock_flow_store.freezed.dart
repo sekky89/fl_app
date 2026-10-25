@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StockFlowState {
 
- LogisticsMasters? get masters; bool get busy; String? get error; String? get notice; int? get ownerOrgId; List<LogisticsStock> get stocks; List<LogisticsReservation> get reservations; List<LogisticsCount> get counts; int? get selectedStockId; int? get selectedCountId; int? get selectedReservationId; List<LogisticsCandidate> get candidates; int? get selectedCandidateId;
+ LogisticsMasters? get masters; bool get busy; String? get error; String? get notice; int? get ownerOrgId; List<LogisticsStock> get stocks; List<LogisticsReservation> get reservations; List<LogisticsCount> get counts; int? get selectedStockId; bool get countActive; int? get selectedReservationId; List<LogisticsCandidate> get candidates; int? get selectedCandidateId;
 /// Create a copy of StockFlowState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $StockFlowStateCopyWith<StockFlowState> get copyWith => _$StockFlowStateCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as StockFlowState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StockFlowState&&(identical(other.masters, _this.masters) || other.masters == _this.masters)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.ownerOrgId, _this.ownerOrgId) || other.ownerOrgId == _this.ownerOrgId)&&const DeepCollectionEquality().equals(other.stocks, _this.stocks)&&const DeepCollectionEquality().equals(other.reservations, _this.reservations)&&const DeepCollectionEquality().equals(other.counts, _this.counts)&&(identical(other.selectedStockId, _this.selectedStockId) || other.selectedStockId == _this.selectedStockId)&&(identical(other.selectedCountId, _this.selectedCountId) || other.selectedCountId == _this.selectedCountId)&&(identical(other.selectedReservationId, _this.selectedReservationId) || other.selectedReservationId == _this.selectedReservationId)&&const DeepCollectionEquality().equals(other.candidates, _this.candidates)&&(identical(other.selectedCandidateId, _this.selectedCandidateId) || other.selectedCandidateId == _this.selectedCandidateId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StockFlowState&&(identical(other.masters, _this.masters) || other.masters == _this.masters)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.ownerOrgId, _this.ownerOrgId) || other.ownerOrgId == _this.ownerOrgId)&&const DeepCollectionEquality().equals(other.stocks, _this.stocks)&&const DeepCollectionEquality().equals(other.reservations, _this.reservations)&&const DeepCollectionEquality().equals(other.counts, _this.counts)&&(identical(other.selectedStockId, _this.selectedStockId) || other.selectedStockId == _this.selectedStockId)&&(identical(other.countActive, _this.countActive) || other.countActive == _this.countActive)&&(identical(other.selectedReservationId, _this.selectedReservationId) || other.selectedReservationId == _this.selectedReservationId)&&const DeepCollectionEquality().equals(other.candidates, _this.candidates)&&(identical(other.selectedCandidateId, _this.selectedCandidateId) || other.selectedCandidateId == _this.selectedCandidateId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as StockFlowState;
-  return Object.hash(runtimeType,_this.masters,_this.busy,_this.error,_this.notice,_this.ownerOrgId,const DeepCollectionEquality().hash(_this.stocks),const DeepCollectionEquality().hash(_this.reservations),const DeepCollectionEquality().hash(_this.counts),_this.selectedStockId,_this.selectedCountId,_this.selectedReservationId,const DeepCollectionEquality().hash(_this.candidates),_this.selectedCandidateId);
+  return Object.hash(runtimeType,_this.masters,_this.busy,_this.error,_this.notice,_this.ownerOrgId,const DeepCollectionEquality().hash(_this.stocks),const DeepCollectionEquality().hash(_this.reservations),const DeepCollectionEquality().hash(_this.counts),_this.selectedStockId,_this.countActive,_this.selectedReservationId,const DeepCollectionEquality().hash(_this.candidates),_this.selectedCandidateId);
 }
 
 @override
 String toString() {
   final _this = this as StockFlowState;
-  return 'StockFlowState(masters: ${_this.masters}, busy: ${_this.busy}, error: ${_this.error}, notice: ${_this.notice}, ownerOrgId: ${_this.ownerOrgId}, stocks: ${_this.stocks}, reservations: ${_this.reservations}, counts: ${_this.counts}, selectedStockId: ${_this.selectedStockId}, selectedCountId: ${_this.selectedCountId}, selectedReservationId: ${_this.selectedReservationId}, candidates: ${_this.candidates}, selectedCandidateId: ${_this.selectedCandidateId})';
+  return 'StockFlowState(masters: ${_this.masters}, busy: ${_this.busy}, error: ${_this.error}, notice: ${_this.notice}, ownerOrgId: ${_this.ownerOrgId}, stocks: ${_this.stocks}, reservations: ${_this.reservations}, counts: ${_this.counts}, selectedStockId: ${_this.selectedStockId}, countActive: ${_this.countActive}, selectedReservationId: ${_this.selectedReservationId}, candidates: ${_this.candidates}, selectedCandidateId: ${_this.selectedCandidateId})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $StockFlowStateCopyWith<$Res>  {
   factory $StockFlowStateCopyWith(StockFlowState value, $Res Function(StockFlowState) _then) = _$StockFlowStateCopyWithImpl;
 @useResult
 $Res call({
- LogisticsMasters? masters, bool busy, String? error, String? notice, int? ownerOrgId, List<LogisticsStock> stocks, List<LogisticsReservation> reservations, List<LogisticsCount> counts, int? selectedStockId, int? selectedCountId, int? selectedReservationId, List<LogisticsCandidate> candidates, int? selectedCandidateId
+ LogisticsMasters? masters, bool busy, String? error, String? notice, int? ownerOrgId, List<LogisticsStock> stocks, List<LogisticsReservation> reservations, List<LogisticsCount> counts, int? selectedStockId, bool countActive, int? selectedReservationId, List<LogisticsCandidate> candidates, int? selectedCandidateId
 });
 
 
@@ -68,7 +68,7 @@ class _$StockFlowStateCopyWithImpl<$Res>
 
 /// Create a copy of StockFlowState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? ownerOrgId = freezed,Object? stocks = null,Object? reservations = null,Object? counts = null,Object? selectedStockId = freezed,Object? selectedCountId = freezed,Object? selectedReservationId = freezed,Object? candidates = null,Object? selectedCandidateId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? ownerOrgId = freezed,Object? stocks = null,Object? reservations = null,Object? counts = null,Object? selectedStockId = freezed,Object? countActive = null,Object? selectedReservationId = freezed,Object? candidates = null,Object? selectedCandidateId = freezed,}) {
   return _then(StockFlowState(
 masters: freezed == masters ? _self.masters : masters // ignore: cast_nullable_to_non_nullable
 as LogisticsMasters?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
@@ -79,8 +79,8 @@ as int?,stocks: null == stocks ? _self.stocks : stocks // ignore: cast_nullable_
 as List<LogisticsStock>,reservations: null == reservations ? _self.reservations : reservations // ignore: cast_nullable_to_non_nullable
 as List<LogisticsReservation>,counts: null == counts ? _self.counts : counts // ignore: cast_nullable_to_non_nullable
 as List<LogisticsCount>,selectedStockId: freezed == selectedStockId ? _self.selectedStockId : selectedStockId // ignore: cast_nullable_to_non_nullable
-as int?,selectedCountId: freezed == selectedCountId ? _self.selectedCountId : selectedCountId // ignore: cast_nullable_to_non_nullable
-as int?,selectedReservationId: freezed == selectedReservationId ? _self.selectedReservationId : selectedReservationId // ignore: cast_nullable_to_non_nullable
+as int?,countActive: null == countActive ? _self.countActive : countActive // ignore: cast_nullable_to_non_nullable
+as bool,selectedReservationId: freezed == selectedReservationId ? _self.selectedReservationId : selectedReservationId // ignore: cast_nullable_to_non_nullable
 as int?,candidates: null == candidates ? _self.candidates : candidates // ignore: cast_nullable_to_non_nullable
 as List<LogisticsCandidate>,selectedCandidateId: freezed == selectedCandidateId ? _self.selectedCandidateId : selectedCandidateId // ignore: cast_nullable_to_non_nullable
 as int?,
@@ -180,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? ownerOrgId,  List<LogisticsStock> stocks,  List<LogisticsReservation> reservations,  List<LogisticsCount> counts,  int? selectedStockId,  int? selectedCountId,  int? selectedReservationId,  List<LogisticsCandidate> candidates,  int? selectedCandidateId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? ownerOrgId,  List<LogisticsStock> stocks,  List<LogisticsReservation> reservations,  List<LogisticsCount> counts,  int? selectedStockId,  bool countActive,  int? selectedReservationId,  List<LogisticsCandidate> candidates,  int? selectedCandidateId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StockFlowState() when $default != null:
-return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrgId,_that.stocks,_that.reservations,_that.counts,_that.selectedStockId,_that.selectedCountId,_that.selectedReservationId,_that.candidates,_that.selectedCandidateId);case _:
+return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrgId,_that.stocks,_that.reservations,_that.counts,_that.selectedStockId,_that.countActive,_that.selectedReservationId,_that.candidates,_that.selectedCandidateId);case _:
   return orElse();
 
 }
@@ -201,10 +201,10 @@ return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrg
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? ownerOrgId,  List<LogisticsStock> stocks,  List<LogisticsReservation> reservations,  List<LogisticsCount> counts,  int? selectedStockId,  int? selectedCountId,  int? selectedReservationId,  List<LogisticsCandidate> candidates,  int? selectedCandidateId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? ownerOrgId,  List<LogisticsStock> stocks,  List<LogisticsReservation> reservations,  List<LogisticsCount> counts,  int? selectedStockId,  bool countActive,  int? selectedReservationId,  List<LogisticsCandidate> candidates,  int? selectedCandidateId)  $default,) {final _that = this;
 switch (_that) {
 case _StockFlowState():
-return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrgId,_that.stocks,_that.reservations,_that.counts,_that.selectedStockId,_that.selectedCountId,_that.selectedReservationId,_that.candidates,_that.selectedCandidateId);case _:
+return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrgId,_that.stocks,_that.reservations,_that.counts,_that.selectedStockId,_that.countActive,_that.selectedReservationId,_that.candidates,_that.selectedCandidateId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -221,10 +221,10 @@ return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrg
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? ownerOrgId,  List<LogisticsStock> stocks,  List<LogisticsReservation> reservations,  List<LogisticsCount> counts,  int? selectedStockId,  int? selectedCountId,  int? selectedReservationId,  List<LogisticsCandidate> candidates,  int? selectedCandidateId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? ownerOrgId,  List<LogisticsStock> stocks,  List<LogisticsReservation> reservations,  List<LogisticsCount> counts,  int? selectedStockId,  bool countActive,  int? selectedReservationId,  List<LogisticsCandidate> candidates,  int? selectedCandidateId)?  $default,) {final _that = this;
 switch (_that) {
 case _StockFlowState() when $default != null:
-return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrgId,_that.stocks,_that.reservations,_that.counts,_that.selectedStockId,_that.selectedCountId,_that.selectedReservationId,_that.candidates,_that.selectedCandidateId);case _:
+return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrgId,_that.stocks,_that.reservations,_that.counts,_that.selectedStockId,_that.countActive,_that.selectedReservationId,_that.candidates,_that.selectedCandidateId);case _:
   return null;
 
 }
@@ -236,8 +236,8 @@ return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.ownerOrg
 
 
 class _StockFlowState extends StockFlowState {
-  const _StockFlowState({this.masters, this.busy = false, this.error, this.notice, this.ownerOrgId,  List<LogisticsStock> stocks = const [],  List<LogisticsReservation> reservations = const [],  List<LogisticsCount> counts = const [], this.selectedStockId, this.selectedCountId, this.selectedReservationId,  List<LogisticsCandidate> candidates = const [], this.selectedCandidateId}): _stocks = stocks,_reservations = reservations,_counts = counts,_candidates = candidates,super._();
-  
+  const _StockFlowState({this.masters, this.busy = false, this.error, this.notice, this.ownerOrgId,  List<LogisticsStock> stocks = const [],  List<LogisticsReservation> reservations = const [],  List<LogisticsCount> counts = const [], this.selectedStockId, this.countActive = false, this.selectedReservationId,  List<LogisticsCandidate> candidates = const [], this.selectedCandidateId}): _stocks = stocks,_reservations = reservations,_counts = counts,_candidates = candidates,super._();
+
 
 @override final  LogisticsMasters? masters;
 @override@JsonKey() final  bool busy;
@@ -266,7 +266,7 @@ class _StockFlowState extends StockFlowState {
 }
 
 @override final  int? selectedStockId;
-@override final  int? selectedCountId;
+@override@JsonKey() final  bool countActive;
 @override final  int? selectedReservationId;
  final  List<LogisticsCandidate> _candidates;
 @override@JsonKey() List<LogisticsCandidate> get candidates {
@@ -287,18 +287,18 @@ _$StockFlowStateCopyWith<_StockFlowState> get copyWith => __$StockFlowStateCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StockFlowState&&(identical(other.masters, masters) || other.masters == masters)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.error, error) || other.error == error)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.ownerOrgId, ownerOrgId) || other.ownerOrgId == ownerOrgId)&&const DeepCollectionEquality().equals(other.stocks, _stocks)&&const DeepCollectionEquality().equals(other.reservations, _reservations)&&const DeepCollectionEquality().equals(other.counts, _counts)&&(identical(other.selectedStockId, selectedStockId) || other.selectedStockId == selectedStockId)&&(identical(other.selectedCountId, selectedCountId) || other.selectedCountId == selectedCountId)&&(identical(other.selectedReservationId, selectedReservationId) || other.selectedReservationId == selectedReservationId)&&const DeepCollectionEquality().equals(other.candidates, _candidates)&&(identical(other.selectedCandidateId, selectedCandidateId) || other.selectedCandidateId == selectedCandidateId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StockFlowState&&(identical(other.masters, masters) || other.masters == masters)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.error, error) || other.error == error)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.ownerOrgId, ownerOrgId) || other.ownerOrgId == ownerOrgId)&&const DeepCollectionEquality().equals(other.stocks, _stocks)&&const DeepCollectionEquality().equals(other.reservations, _reservations)&&const DeepCollectionEquality().equals(other.counts, _counts)&&(identical(other.selectedStockId, selectedStockId) || other.selectedStockId == selectedStockId)&&(identical(other.countActive, countActive) || other.countActive == countActive)&&(identical(other.selectedReservationId, selectedReservationId) || other.selectedReservationId == selectedReservationId)&&const DeepCollectionEquality().equals(other.candidates, _candidates)&&(identical(other.selectedCandidateId, selectedCandidateId) || other.selectedCandidateId == selectedCandidateId));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,masters,busy,error,notice,ownerOrgId,const DeepCollectionEquality().hash(_stocks),const DeepCollectionEquality().hash(_reservations),const DeepCollectionEquality().hash(_counts),selectedStockId,selectedCountId,selectedReservationId,const DeepCollectionEquality().hash(_candidates),selectedCandidateId);
+    return Object.hash(runtimeType,masters,busy,error,notice,ownerOrgId,const DeepCollectionEquality().hash(_stocks),const DeepCollectionEquality().hash(_reservations),const DeepCollectionEquality().hash(_counts),selectedStockId,countActive,selectedReservationId,const DeepCollectionEquality().hash(_candidates),selectedCandidateId);
 }
 
 @override
 String toString() {
-    return 'StockFlowState(masters: $masters, busy: $busy, error: $error, notice: $notice, ownerOrgId: $ownerOrgId, stocks: $stocks, reservations: $reservations, counts: $counts, selectedStockId: $selectedStockId, selectedCountId: $selectedCountId, selectedReservationId: $selectedReservationId, candidates: $candidates, selectedCandidateId: $selectedCandidateId)';
+    return 'StockFlowState(masters: $masters, busy: $busy, error: $error, notice: $notice, ownerOrgId: $ownerOrgId, stocks: $stocks, reservations: $reservations, counts: $counts, selectedStockId: $selectedStockId, countActive: $countActive, selectedReservationId: $selectedReservationId, candidates: $candidates, selectedCandidateId: $selectedCandidateId)';
 }
 
 
@@ -309,7 +309,7 @@ abstract mixin class _$StockFlowStateCopyWith<$Res> implements $StockFlowStateCo
   factory _$StockFlowStateCopyWith(_StockFlowState value, $Res Function(_StockFlowState) _then) = __$StockFlowStateCopyWithImpl;
 @override @useResult
 $Res call({
- LogisticsMasters? masters, bool busy, String? error, String? notice, int? ownerOrgId, List<LogisticsStock> stocks, List<LogisticsReservation> reservations, List<LogisticsCount> counts, int? selectedStockId, int? selectedCountId, int? selectedReservationId, List<LogisticsCandidate> candidates, int? selectedCandidateId
+ LogisticsMasters? masters, bool busy, String? error, String? notice, int? ownerOrgId, List<LogisticsStock> stocks, List<LogisticsReservation> reservations, List<LogisticsCount> counts, int? selectedStockId, bool countActive, int? selectedReservationId, List<LogisticsCandidate> candidates, int? selectedCandidateId
 });
 
 
@@ -326,7 +326,7 @@ class __$StockFlowStateCopyWithImpl<$Res>
 
 /// Create a copy of StockFlowState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? ownerOrgId = freezed,Object? stocks = null,Object? reservations = null,Object? counts = null,Object? selectedStockId = freezed,Object? selectedCountId = freezed,Object? selectedReservationId = freezed,Object? candidates = null,Object? selectedCandidateId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? ownerOrgId = freezed,Object? stocks = null,Object? reservations = null,Object? counts = null,Object? selectedStockId = freezed,Object? countActive = null,Object? selectedReservationId = freezed,Object? candidates = null,Object? selectedCandidateId = freezed,}) {
   return _then(_StockFlowState(
 masters: freezed == masters ? _self.masters : masters // ignore: cast_nullable_to_non_nullable
 as LogisticsMasters?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
@@ -337,8 +337,8 @@ as int?,stocks: null == stocks ? _self._stocks : stocks // ignore: cast_nullable
 as List<LogisticsStock>,reservations: null == reservations ? _self._reservations : reservations // ignore: cast_nullable_to_non_nullable
 as List<LogisticsReservation>,counts: null == counts ? _self._counts : counts // ignore: cast_nullable_to_non_nullable
 as List<LogisticsCount>,selectedStockId: freezed == selectedStockId ? _self.selectedStockId : selectedStockId // ignore: cast_nullable_to_non_nullable
-as int?,selectedCountId: freezed == selectedCountId ? _self.selectedCountId : selectedCountId // ignore: cast_nullable_to_non_nullable
-as int?,selectedReservationId: freezed == selectedReservationId ? _self.selectedReservationId : selectedReservationId // ignore: cast_nullable_to_non_nullable
+as int?,countActive: null == countActive ? _self.countActive : countActive // ignore: cast_nullable_to_non_nullable
+as bool,selectedReservationId: freezed == selectedReservationId ? _self.selectedReservationId : selectedReservationId // ignore: cast_nullable_to_non_nullable
 as int?,candidates: null == candidates ? _self._candidates : candidates // ignore: cast_nullable_to_non_nullable
 as List<LogisticsCandidate>,selectedCandidateId: freezed == selectedCandidateId ? _self.selectedCandidateId : selectedCandidateId // ignore: cast_nullable_to_non_nullable
 as int?,

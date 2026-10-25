@@ -1,6 +1,7 @@
 import 'package:api_client/api_client.dart' as api;
 import 'package:dio/dio.dart';
 import 'package:file_selector/file_selector.dart';
+import 'package:fl_app/domain/core/operation_cancellation.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
@@ -28,11 +29,13 @@ final class ApiLogisticsService {
   api.AcceptLanguage get acceptLanguage => api.AcceptLanguage.fromJson(language());
 
   /// Function.
-  Future<T> request<T>(Future<T> Function(RequestOptions options) action) async {
+  Future<T> request<T>(Future<T> Function(RequestOptions options) action, {OperationCancellation? cancellation}) async {
+    final scope = ApiRequestCancellationScope(parent: this.cancellation);
+    final removeChild = cancellation?.addListener(scope.cancel);
     try {
       return await ApiRequestExecutor().execute(
         (token) => action(RequestOptions(cancelToken: token)),
-        cancellation: cancellation,
+        cancellation: scope.cancellation,
       );
     } on ApiTransportException catch (error) {
       if (error.kind == ApiTransportFailureKind.unknown) {
@@ -49,6 +52,9 @@ final class ApiLogisticsService {
       );
     } on FormatException {
       throw const LogisticsFailure('invalid_response');
+    } finally {
+      removeChild?.call();
+      scope.dispose();
     }
   }
 
@@ -58,8 +64,9 @@ final class ApiLogisticsService {
     int jobId,
     Uint8List bytes,
     String operationKey,
-    LogisticsCsvEncoding encoding,
-  ) => request((options) async {
+    LogisticsCsvEncoding encoding, {
+    OperationCancellation? cancellation,
+  }) => request((options) async {
     final response = await connection.dio.put<Map<String, dynamic>>(
       '/v1/voucher-import-jobs/$jobId/file',
       data: bytes,
@@ -74,7 +81,7 @@ final class ApiLogisticsService {
       cancelToken: options.cancelToken,
     );
     return api.VoucherUploadAccepted.fromJson(response.data!);
-  });
+  }, cancellation: cancellation);
 
   /// Selects and copies a bounded file without retaining an OS file handle.
   Future<LogisticsCsvFile?> selectCsvFile() async {

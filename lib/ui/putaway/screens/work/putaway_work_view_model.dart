@@ -1,6 +1,6 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/putaway/flow/putaway_screen_flow_adapters.dart';
+import 'package:fl_app/ui/putaway/flow/putaway_flow_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -22,21 +22,33 @@ abstract class PutawayWorkViewState with _$PutawayWorkViewState {
   }) = _PutawayWorkViewState;
 }
 
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class PutawayWorkViewModel extends _$PutawayWorkViewModel {
   final _effects = UiEffectIdSequence('putaway-work');
   @override
   PutawayWorkViewState build() {
-    ref.watch(putawayWorkFlowProvider);
-    ref.listen<int?>(putawayWorkDataProvider.select((data) => data.candidate?.id), (previous, next) {
+    ref.watch(putawayFlowStoreProvider.notifier);
+    ref.listen<int?>(putawayFlowStoreProvider.select((data) => data.candidate?.id), (previous, next) {
       if (previous == next || !ref.mounted) return;
 
-      final candidate = ref.read(putawayWorkDataProvider).candidate;
+      final candidate = ref.read(putawayFlowStoreProvider).candidate;
       state = PutawayWorkViewState(quantity: candidate == null ? '' : candidate.quantity.round().toString());
     });
-    final data = ref.read(putawayWorkDataProvider);
+    final data = ref.read(putawayFlowStoreProvider);
     return PutawayWorkViewState(quantity: data.candidate == null ? '' : data.candidate!.quantity.round().toString());
+  }
+
+  /// Current source location label derived from the authoritative flow snapshot.
+  String sourceLocationLabel() {
+    final data = ref.read(putawayFlowStoreProvider);
+    return data.locations.where((row) => row.id == data.sourceLocationId).firstOrNull?.label ?? '';
+  }
+
+  /// Current destination location label derived from the authoritative flow snapshot.
+  String destinationLocationLabel() {
+    final data = ref.read(putawayFlowStoreProvider);
+    return data.locations.where((row) => row.id == data.destinationLocationId).firstOrNull?.label ?? '';
   }
 
   /// Edits the screen-owned quantity input.
@@ -61,17 +73,17 @@ final class PutawayWorkViewModel extends _$PutawayWorkViewModel {
 
   /// Creates or reads the work plan without recording a result.
   Future<void> prepare() async {
-    await ref.read(putawayWorkFlowProvider).prepare();
+    await ref.read(putawayFlowStoreProvider.notifier).prepare();
   }
 
   /// Reloads persisted partial progress rather than resubmitting work.
   Future<void> refresh() async {
-    await ref.read(putawayWorkFlowProvider).refresh();
+    await ref.read(putawayFlowStoreProvider.notifier).refresh();
   }
 
   /// Creates an unnamed lot through the flow and selects the returned reference.
   Future<void> createLot() async {
-    final id = await ref.read(putawayWorkFlowProvider).createLot();
+    final id = await ref.read(putawayFlowStoreProvider.notifier).createLot();
     if (ref.mounted && id != null) state = state.copyWith(lotId: id);
   }
 
@@ -89,7 +101,7 @@ final class PutawayWorkViewModel extends _$PutawayWorkViewModel {
     }
 
     final accepted = await ref
-        .read(putawayWorkFlowProvider)
+        .read(putawayFlowStoreProvider.notifier)
         .submit(
           quantity: quantity,
           ownerOrgId: state.ownerOrgId!,
@@ -104,7 +116,7 @@ final class PutawayWorkViewModel extends _$PutawayWorkViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(putawayWorkFlowProvider).reload();
+    await ref.read(putawayFlowStoreProvider.notifier).refresh();
   }
 
   /// Consumes only the effect observed by the navigation executor.

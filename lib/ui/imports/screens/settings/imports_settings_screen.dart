@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -7,8 +6,8 @@ import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/imports/flow/contracts/imports_screen_contracts.dart';
-import 'package:fl_app/ui/imports/flow/imports_screen_adapters.dart';
+import 'package:fl_app/ui/imports/flow/imports_flow_data.dart';
+import 'package:fl_app/ui/imports/flow/imports_stages.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart';
 import 'package:fl_app/ui/imports/screens/settings/imports_settings_view_model.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +21,7 @@ class ImportsSettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(importsSettingsViewModelProvider);
     final vm = ref.read(importsSettingsViewModelProvider.notifier);
-    final state = ref.watch(importsSettingsDataProvider);
+    final state = ref.watch(importsFlowDataProvider);
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
@@ -101,14 +100,7 @@ class ImportsSettingsScreen extends ConsumerWidget {
               FlowInput(
                 id: ImportsSemanticIds.mappingField(field.wireKey),
                 label: csvFieldLabel(field, l10n),
-                value:
-                    state.mappingText
-                        .split('\n')
-                        .where((line) => line.endsWith('=${field.wireKey}'))
-                        .firstOrNull
-                        ?.split('=')
-                        .first ??
-                    '',
+                value: vm.mappingColumn(field),
                 enabled: !state.busy && state.voucherType.isNotEmpty,
                 numeric: true,
                 onChanged: (value) => vm.setMappingColumn(field, value),
@@ -132,7 +124,7 @@ class ImportsSettingsScreen extends ConsumerWidget {
   Future<void> _chooseSetting(
     BuildContext context,
     ImportsSettingsViewModel vm,
-    ImportsSettingsData state,
+    ImportsFlowData state,
     LogisticsCsvSetting? setting,
   ) async {
     if (state.setting?.id == setting?.id && setting != null) return;

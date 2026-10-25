@@ -6,19 +6,19 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/labeling/flow/labeling_screen_flow_adapters.dart';
+import 'package:fl_app/ui/labeling/flow/labeling_flow_store.dart';
 import 'package:fl_app/ui/labeling/screens/labeling_widgets.dart';
 import 'package:fl_app/ui/labeling/screens/print/labeling_print_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent labeling print screen using only its stage contract.
+/// Independent labeling print screen connected to its dedicated flow.
 class LabelingPrintScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const LabelingPrintScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(labelingPrintDataProvider);
+    final data = ref.watch(labelingFlowStoreProvider);
     final view = ref.watch(labelingPrintViewModelProvider);
     final model = ref.read(labelingPrintViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);

@@ -1,8 +1,8 @@
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/stock/flow/contracts/stock_screen_contracts.dart';
-import 'package:fl_app/ui/stock/flow/stock_screen_adapters.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_store.dart';
+import 'package:fl_app/ui/stock/flow/stock_stages.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'stock_edit_view_model.freezed.dart';
@@ -16,14 +16,14 @@ abstract class StockEditViewState with _$StockEditViewState {
       _StockEditViewState;
 }
 
-/// Depends exclusively on the edit port.
+/// Owns screen interaction and delegates business actions to its Flow.
 @riverpod
 final class StockEditViewModel extends _$StockEditViewModel {
   final _effects = UiEffectIdSequence('stock-edit');
-  StockEditFlow get _flow => ref.read(stockEditFlowProvider);
+  StockFlowStore get _flow => ref.read(stockFlowStoreProvider.notifier);
   @override
   StockEditViewState build() {
-    ref.listen(stockEditDataProvider, (previous, next) {
+    ref.listen(stockFlowStoreProvider, (previous, next) {
       if (previous?.selectedStock?.id != next.selectedStock?.id) state = state.copyWith(quantity: '');
     });
     return const StockEditViewState();

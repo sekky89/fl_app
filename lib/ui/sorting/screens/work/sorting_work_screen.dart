@@ -6,19 +6,19 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/sorting/flow/sorting_screen_flow_adapters.dart';
+import 'package:fl_app/ui/sorting/flow/sorting_flow_store.dart';
 import 'package:fl_app/ui/sorting/screens/sorting_widgets.dart';
 import 'package:fl_app/ui/sorting/screens/work/sorting_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent sorting work screen using only its stage contract.
+/// Independent sorting work screen connected to its dedicated flow.
 class SortingWorkScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const SortingWorkScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(sortingWorkDataProvider);
+    final data = ref.watch(sortingFlowStoreProvider);
     final view = ref.watch(sortingWorkViewModelProvider);
     final model = ref.read(sortingWorkViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);

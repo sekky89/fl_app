@@ -49,7 +49,25 @@ ViewModelは画面の表示制御、draft、UI効果を所有する。Storeの�
 
 専用画面では依存経路と変更箇所を減らせる代わりに、ViewModelは専用Flowの公開APIの変更に追従する。共通画面ではinterfaceを維持するコストを受け入れ、View／ViewModelを複数Flowから利用できる境界を確保する。
 
-本変更ではADR、`docs/concept.md`、依存図を更新する。既存契約の撤去、Viewの表示導出のViewModelへの移動、共通画面の抽出、providerの結線変更、テストと生成出力の移行は後続の実装作業とする。既存の全契約を機械的に削除せず、専用画面の直接依存と実際の共通化対象を個別に分類する。ADR 0083のSession命名変更とは別の決定として扱う。
+決定時はADR、`docs/concept.md`、依存図を更新した。実装移行では下記の分類に従い、既存契約の撤去、表示導出の移動、共通画面の抽出、providerの結線、テストと生成出力を変更する。ADR 0083のSession命名変更とは別の決定として扱う。
+
+## 実装対象とIF設計
+
+ユーザーが指定した対応対象はADR 0084・0085・0086であり、対象の洗い出し、IF設計、テスト、実装の順に進める。既存コードの調査対象は8業務・27画面である。
+
+| 分類 | 対象 | 接続 |
+| --- | --- | --- |
+| 共通取引先選択 | 入荷、出庫、仕分ラベル、仕分、出荷 | 共通View／ViewModelと画面所有のdata／actions契約 |
+| 共通商品選択 | 入荷、入庫、出庫、仕分ラベル、仕分 | 共通View／ViewModelと画面所有のdata／actions契約 |
+| 専用画面 | 上記以外の17画面 | 自featureのFlow State／Storeへ直接接続 |
+
+専用17画面の内訳は、receivingのwork、putawayのlocation／work、pickingのoffice／work、labelingのprint、sortingのdestination／work、shippingのdestination／inspection、stockのoverview／edit／reservations／counts、importsのscope／settings／uploadである。各featureの既存Screen wrapperとroute登録は維持する。
+
+取引先選択のdata契約はbusy、error、organizations、actions契約はchoose、reload、nextRouteIdとする。商品選択も表示に必要な候補と選択・再取得・次の遷移先に限定する。既存featureのScreenを結線の入口として残し、Flowの読み取り状態と操作を共通Viewへconstructorで渡す。操作名や遷移先が異なる箇所だけstateless adapterを使い、結線用providerやmutable overrideを追加しない。
+
+共通ViewModelのfamily keyは安定した画面種別のみとし、検索draftとNavigation Intentを所有する。最新のdataとdraftから表示行を導出し、業務リストを可変コピーしない。kindに基づく業務処理の分岐や具体的Flowへのimportは置かない。
+
+事業所選択は出庫専用のままとする。取り込みのscope画面は取引先と事業所を組み合わせて編集するため、同じ責務の再利用先とは扱わない。専用画面内の検索、選択ラベル、取込mappingの表示導出はViewModelへ移す。
 
 ## 検証
 

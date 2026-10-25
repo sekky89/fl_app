@@ -6,19 +6,19 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/receiving/flow/receiving_screen_flow_adapters.dart';
+import 'package:fl_app/ui/receiving/flow/receiving_flow_store.dart';
 import 'package:fl_app/ui/receiving/screens/receiving_widgets.dart';
 import 'package:fl_app/ui/receiving/screens/work/receiving_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent receiving work screen using only its stage contract.
+/// Independent receiving work screen connected to its dedicated flow.
 class ReceivingWorkScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const ReceivingWorkScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(receivingWorkDataProvider);
+    final data = ref.watch(receivingFlowStoreProvider);
     final view = ref.watch(receivingWorkViewModelProvider);
     final model = ref.read(receivingWorkViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);

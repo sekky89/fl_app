@@ -8,15 +8,14 @@ part of 'receiving_work_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(ReceivingWorkViewModel)
 final receivingWorkViewModelProvider = ReceivingWorkViewModelProvider._();
 
-/// Uses only the minimum work contract supplied by its owning flow.
-final class ReceivingWorkViewModelProvider
-    extends $NotifierProvider<ReceivingWorkViewModel, ReceivingWorkViewState> {
-  /// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
+final class ReceivingWorkViewModelProvider extends $NotifierProvider<ReceivingWorkViewModel, ReceivingWorkViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   ReceivingWorkViewModelProvider._()
     : super(
         from: null,
@@ -37,26 +36,20 @@ final class ReceivingWorkViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ReceivingWorkViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ReceivingWorkViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ReceivingWorkViewState>(value));
   }
 }
 
-String _$receivingWorkViewModelHash() =>
-    r'9a0a6b398126173c723e5587e6cef68e84ea08aa';
+String _$receivingWorkViewModelHash() => r'08ed07f2c461f3c28babc96f6c98bb0c616b9523';
 
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
-abstract class _$ReceivingWorkViewModel
-    extends $Notifier<ReceivingWorkViewState> {
+abstract class _$ReceivingWorkViewModel extends $Notifier<ReceivingWorkViewState> {
   ReceivingWorkViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<ReceivingWorkViewState, ReceivingWorkViewState>;
+    final ref = this.ref as $Ref<ReceivingWorkViewState, ReceivingWorkViewState>;
     final element =
         ref.element
             as $ClassProviderElement<

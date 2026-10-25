@@ -1,8 +1,8 @@
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/imports/flow/contracts/imports_screen_contracts.dart';
-import 'package:fl_app/ui/imports/flow/imports_screen_adapters.dart';
+import 'package:fl_app/ui/imports/flow/imports_flow_store.dart';
+import 'package:fl_app/ui/imports/flow/imports_stages.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'imports_settings_view_model.freezed.dart';
@@ -15,13 +15,26 @@ abstract class ImportsSettingsViewState with _$ImportsSettingsViewState {
   const factory ImportsSettingsViewState({NavigationIntent? navigationIntent}) = _ImportsSettingsViewState;
 }
 
-/// Depends exclusively on the settings port.
+/// Owns screen interaction and delegates business actions to its Flow.
 @riverpod
 final class ImportsSettingsViewModel extends _$ImportsSettingsViewModel {
   final _effects = UiEffectIdSequence('imports-settings');
-  ImportsSettingsFlow get _flow => ref.read(importsSettingsFlowProvider);
+  ImportsFlowStore get _flow => ref.read(importsFlowStoreProvider.notifier);
   @override
   ImportsSettingsViewState build() => const ImportsSettingsViewState();
+
+  /// Raw input for one mapping control in the displayed voucher type.
+  String mappingColumn(LogisticsCsvField field) {
+    final flow = ref.read(importsFlowStoreProvider);
+    return flow.mappingDrafts
+            .where((draft) => draft.voucherType == flow.voucherType)
+            .firstOrNull
+            ?.columns
+            .where((column) => column.field == field)
+            .firstOrNull
+            ?.rawNumber ??
+        '';
+  }
 
   /// editSetting.
   void editSetting(LogisticsCsvSetting? value) => _flow.editSetting(value);

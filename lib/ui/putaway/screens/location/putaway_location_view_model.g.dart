@@ -8,16 +8,15 @@ part of 'putaway_location_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum location contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(PutawayLocationViewModel)
 final putawayLocationViewModelProvider = PutawayLocationViewModelProvider._();
 
-/// Uses only the minimum location contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 final class PutawayLocationViewModelProvider
-    extends
-        $NotifierProvider<PutawayLocationViewModel, PutawayLocationViewState> {
-  /// Uses only the minimum location contract supplied by its owning flow.
+    extends $NotifierProvider<PutawayLocationViewModel, PutawayLocationViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   PutawayLocationViewModelProvider._()
     : super(
         from: null,
@@ -38,26 +37,20 @@ final class PutawayLocationViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(PutawayLocationViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<PutawayLocationViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<PutawayLocationViewState>(value));
   }
 }
 
-String _$putawayLocationViewModelHash() =>
-    r'77e9ecf5eba14e4526daca87aa6111a5229b335d';
+String _$putawayLocationViewModelHash() => r'517dbfed5428edb1e088917a91a96c559f52d279';
 
-/// Uses only the minimum location contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
-abstract class _$PutawayLocationViewModel
-    extends $Notifier<PutawayLocationViewState> {
+abstract class _$PutawayLocationViewModel extends $Notifier<PutawayLocationViewState> {
   PutawayLocationViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<PutawayLocationViewState, PutawayLocationViewState>;
+    final ref = this.ref as $Ref<PutawayLocationViewState, PutawayLocationViewState>;
     final element =
         ref.element
             as $ClassProviderElement<

@@ -1,7 +1,8 @@
+import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/imports/flow/contracts/imports_screen_contracts.dart';
-import 'package:fl_app/ui/imports/flow/imports_screen_adapters.dart';
+import 'package:fl_app/ui/imports/flow/imports_flow_store.dart';
+import 'package:fl_app/ui/imports/flow/imports_stages.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'imports_scope_view_model.freezed.dart';
@@ -14,13 +15,19 @@ abstract class ImportsScopeViewState with _$ImportsScopeViewState {
   const factory ImportsScopeViewState({NavigationIntent? navigationIntent}) = _ImportsScopeViewState;
 }
 
-/// Depends exclusively on the scope port.
+/// Owns screen interaction and delegates business actions to its Flow.
 @riverpod
 final class ImportsScopeViewModel extends _$ImportsScopeViewModel {
   final _effects = UiEffectIdSequence('imports-scope');
-  ImportsScopeFlow get _flow => ref.read(importsScopeFlowProvider);
+  ImportsFlowStore get _flow => ref.read(importsFlowStoreProvider.notifier);
   @override
   ImportsScopeViewState build() => const ImportsScopeViewState();
+
+  /// Offices shown for the selected organization.
+  List<LogisticsMaster> availableOffices() {
+    final flow = ref.read(importsFlowStoreProvider);
+    return flow.masters?.offices.where((office) => office.orgId == flow.partnerId).toList() ?? [];
+  }
 
   /// setPartner.
   void setPartner(int? value) => _flow.setPartner(value);

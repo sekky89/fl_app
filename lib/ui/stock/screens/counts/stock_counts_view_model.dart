@@ -1,8 +1,9 @@
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/stock/flow/contracts/stock_screen_contracts.dart';
-import 'package:fl_app/ui/stock/flow/stock_screen_adapters.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_data.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_store.dart';
+import 'package:fl_app/ui/stock/flow/stock_stages.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'stock_counts_view_model.freezed.dart';
@@ -16,20 +17,20 @@ abstract class StockCountsViewState with _$StockCountsViewState {
       _StockCountsViewState;
 }
 
-/// Depends exclusively on the counts port.
+/// Owns screen interaction and delegates business actions to its Flow.
 @riverpod
 final class StockCountsViewModel extends _$StockCountsViewModel {
   final _effects = UiEffectIdSequence('stock-counts');
-  StockCountsFlow get _flow => ref.read(stockCountsFlowProvider);
+  StockFlowStore get _flow => ref.read(stockFlowStoreProvider.notifier);
   @override
   StockCountsViewState build() {
-    ref.listen(stockCountsDataProvider, (previous, next) {
+    ref.listen(stockFlowDataProvider, (previous, next) {
       if (previous?.selectedCount?.id != next.selectedCount?.id) {
         state = state.copyWith(quantity: next.selectedCount?.countedQuantity?.toInt().toString() ?? '');
       }
     });
     return StockCountsViewState(
-      quantity: ref.read(stockCountsDataProvider).selectedCount?.countedQuantity?.toInt().toString() ?? '',
+      quantity: ref.read(stockFlowDataProvider).selectedCount?.countedQuantity?.toInt().toString() ?? '',
     );
   }
 

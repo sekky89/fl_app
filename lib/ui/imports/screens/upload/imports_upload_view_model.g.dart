@@ -8,15 +8,14 @@ part of 'imports_upload_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the upload port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(ImportsUploadViewModel)
 final importsUploadViewModelProvider = ImportsUploadViewModelProvider._();
 
-/// Depends exclusively on the upload port.
-final class ImportsUploadViewModelProvider
-    extends $NotifierProvider<ImportsUploadViewModel, ImportsUploadViewState> {
-  /// Depends exclusively on the upload port.
+/// Owns screen interaction and delegates business actions to its Flow.
+final class ImportsUploadViewModelProvider extends $NotifierProvider<ImportsUploadViewModel, ImportsUploadViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   ImportsUploadViewModelProvider._()
     : super(
         from: null,
@@ -37,26 +36,20 @@ final class ImportsUploadViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ImportsUploadViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ImportsUploadViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ImportsUploadViewState>(value));
   }
 }
 
-String _$importsUploadViewModelHash() =>
-    r'83b9f33e49449674492b109c64faad204188c4a4';
+String _$importsUploadViewModelHash() => r'ae5ee2deac6c0105cfe35627df47e95accd7a1b8';
 
-/// Depends exclusively on the upload port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
-abstract class _$ImportsUploadViewModel
-    extends $Notifier<ImportsUploadViewState> {
+abstract class _$ImportsUploadViewModel extends $Notifier<ImportsUploadViewState> {
   ImportsUploadViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<ImportsUploadViewState, ImportsUploadViewState>;
+    final ref = this.ref as $Ref<ImportsUploadViewState, ImportsUploadViewState>;
     final element =
         ref.element
             as $ClassProviderElement<

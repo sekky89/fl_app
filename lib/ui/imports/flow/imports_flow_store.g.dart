@@ -14,8 +14,7 @@ part of 'imports_flow_store.dart';
 final importsFlowStoreProvider = ImportsFlowStoreProvider._();
 
 /// Owns the imports flow and its retry identities.
-final class ImportsFlowStoreProvider
-    extends $NotifierProvider<ImportsFlowStore, ImportsFlowState> {
+final class ImportsFlowStoreProvider extends $NotifierProvider<ImportsFlowStore, ImportsFlowState> {
   /// Owns the imports flow and its retry identities.
   ImportsFlowStoreProvider._()
     : super(
@@ -37,14 +36,11 @@ final class ImportsFlowStoreProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ImportsFlowState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ImportsFlowState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ImportsFlowState>(value));
   }
 }
 
-String _$importsFlowStoreHash() => r'eff1659d7a9119ad2a06e090a6b3a5bf21ccbbd2';
+String _$importsFlowStoreHash() => r'fe3ba59d1da745bdede5a13132c13bc8ca48e355';
 
 /// Owns the imports flow and its retry identities.
 

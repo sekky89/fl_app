@@ -1,6 +1,6 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/sorting/flow/sorting_screen_flow_adapters.dart';
+import 'package:fl_app/ui/sorting/flow/sorting_flow_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -25,20 +25,20 @@ abstract class SortingWorkViewState with _$SortingWorkViewState {
   }) = _SortingWorkViewState;
 }
 
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class SortingWorkViewModel extends _$SortingWorkViewModel {
   final _effects = UiEffectIdSequence('sorting-work');
   @override
   SortingWorkViewState build() {
-    ref.watch(sortingWorkFlowProvider);
-    ref.listen<int?>(sortingWorkDataProvider.select((data) => data.candidate?.id), (previous, next) {
+    ref.watch(sortingFlowStoreProvider.notifier);
+    ref.listen<int?>(sortingFlowStoreProvider.select((data) => data.candidate?.id), (previous, next) {
       if (previous == next || !ref.mounted) return;
 
-      final candidate = ref.read(sortingWorkDataProvider).candidate;
+      final candidate = ref.read(sortingFlowStoreProvider).candidate;
       state = SortingWorkViewState(quantity: candidate == null ? '' : candidate.quantity.round().toString());
     });
-    final data = ref.read(sortingWorkDataProvider);
+    final data = ref.read(sortingFlowStoreProvider);
     return SortingWorkViewState(quantity: data.candidate == null ? '' : data.candidate!.quantity.round().toString());
   }
 
@@ -79,17 +79,17 @@ final class SortingWorkViewModel extends _$SortingWorkViewModel {
 
   /// Creates or reads the work plan without recording a result.
   Future<void> prepare() async {
-    await ref.read(sortingWorkFlowProvider).prepare();
+    await ref.read(sortingFlowStoreProvider.notifier).prepare();
   }
 
   /// Reloads persisted partial progress rather than resubmitting work.
   Future<void> refresh() async {
-    await ref.read(sortingWorkFlowProvider).refresh();
+    await ref.read(sortingFlowStoreProvider.notifier).refresh();
   }
 
   /// Creates an unnamed lot through the flow and selects the returned reference.
   Future<void> createLot() async {
-    final id = await ref.read(sortingWorkFlowProvider).createLot();
+    final id = await ref.read(sortingFlowStoreProvider.notifier).createLot();
     if (ref.mounted && id != null) state = state.copyWith(lotId: id);
   }
 
@@ -110,7 +110,7 @@ final class SortingWorkViewModel extends _$SortingWorkViewModel {
     }
 
     final accepted = await ref
-        .read(sortingWorkFlowProvider)
+        .read(sortingFlowStoreProvider.notifier)
         .submit(
           quantity: quantity,
           ownerOrgId: state.ownerOrgId!,
@@ -128,7 +128,7 @@ final class SortingWorkViewModel extends _$SortingWorkViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(sortingWorkFlowProvider).reload();
+    await ref.read(sortingFlowStoreProvider.notifier).refresh();
   }
 
   /// Consumes only the effect observed by the navigation executor.

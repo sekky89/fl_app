@@ -1,13 +1,42 @@
+import 'package:fl_app/app/config/app_config.dart';
+import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/app_router.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../support/fixture_session_repository.dart';
 
 void main() {
+  test('queued session navigation is discarded after router disposal', () async {
+    var session = const SessionState.bootstrap();
+    final container = ProviderContainer(overrides: [sessionViewProvider.overrideWith((ref) => session)])
+      ..read(routerProvider);
+    session = SessionState.unauthenticated(appConfig: _configuration);
+    container
+      ..invalidate(sessionViewProvider)
+      ..read(sessionViewProvider)
+      ..dispose();
+    await Future<void>.delayed(Duration.zero);
+  });
+
+  test('session graph changes preserve the router instance', () async {
+    var session = const SessionState.bootstrap();
+    final container = ProviderContainer(overrides: [sessionViewProvider.overrideWith((ref) => session)]);
+    addTearDown(container.dispose);
+    final router = container.read(routerProvider);
+    session = SessionState.ready(appConfig: _configuration, configuration: fixtureSessionConfiguration);
+    container
+      ..invalidate(sessionViewProvider)
+      ..read(sessionViewProvider);
+    await Future<void>.delayed(Duration.zero);
+    expect(container.read(routerProvider), same(router));
+    expect(resolveRouteLocation(router, fixtureSessionConfiguration, 'fixture-root', const {}), '/receiving');
+  });
+
   test('business screen registry is the complete supported screen source', () {
     expect(businessScreenRegistry.keys.toSet(), BusinessScreenIds.all);
   });
@@ -115,3 +144,10 @@ SessionConfiguration _configurationWithRoute(RouteDefinition route) => SessionCo
 
 GoRouter _routerFor(SessionConfiguration configuration) =>
     GoRouter(routes: [for (final route in configuration.routes) buildRegisteredBusinessRoute(route)]);
+
+final _configuration = AppConfig(
+  flavor: AppFlavor.dev,
+  apiBaseUrl: Uri.parse('https://example.invalid'),
+  auth0Domain: 'example.auth0.com',
+  auth0ClientId: 'client',
+);

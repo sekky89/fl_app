@@ -3,7 +3,7 @@ import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/shipping/flow/shipping_screen_flow_adapters.dart';
+import 'package:fl_app/ui/shipping/flow/shipping_flow_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -34,7 +34,7 @@ abstract class ShippingInspectionViewState with _$ShippingInspectionViewState {
   }) = _ShippingInspectionViewState;
 }
 
-/// Uses only the minimum inspection contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
   final _effects = UiEffectIdSequence('shipping-inspection');
@@ -42,18 +42,25 @@ final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
   @override
   ShippingInspectionViewState build() {
     _allocationGeneration++;
-    ref.watch(shippingInspectionFlowProvider);
-    ref.listen<int?>(shippingInspectionDataProvider.select((data) => data.candidate?.id), (previous, next) {
+    ref.watch(shippingFlowStoreProvider.notifier);
+    ref.listen<int?>(shippingFlowStoreProvider.select((data) => data.candidate?.id), (previous, next) {
       if (previous == next || !ref.mounted) return;
       _allocationGeneration++;
-      final candidate = ref.read(shippingInspectionDataProvider).candidate;
+      final candidate = ref.read(shippingFlowStoreProvider).candidate;
       state = ShippingInspectionViewState(quantity: candidate == null ? '' : candidate.quantity.round().toString());
     });
-    final data = ref.read(shippingInspectionDataProvider);
+    final data = ref.read(shippingFlowStoreProvider);
     return ShippingInspectionViewState(
       quantity: data.candidate == null ? '' : data.candidate!.quantity.round().toString(),
     );
   }
+
+  /// Derives visible choices from the current flow snapshot and local search.
+  List<LogisticsCandidate> visibleRows() => ref
+      .read(shippingFlowStoreProvider)
+      .candidates
+      .where((row) => '${row.itemLabel} ${row.voucherNumber}'.toLowerCase().contains(state.search.toLowerCase()))
+      .toList(growable: false);
 
   /// Filters only the visible screen list.
   void search(String value) => state = state.copyWith(search: value);
@@ -121,23 +128,23 @@ final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
 
   /// Selects a single candidate inside the inspection screen.
   Future<void> choose(LogisticsCandidate candidate) async {
-    await ref.read(shippingInspectionFlowProvider).choose(candidate);
+    await ref.read(shippingFlowStoreProvider.notifier).chooseCandidate(candidate);
   }
 
   /// Creates or reads the work plan without recording a result.
   Future<void> prepare() async {
-    await ref.read(shippingInspectionFlowProvider).prepare(upstreamOrderId: state.upstreamOrderId);
+    await ref.read(shippingFlowStoreProvider.notifier).prepare(upstreamOrderId: state.upstreamOrderId);
   }
 
   /// Reloads persisted partial progress rather than resubmitting work.
   Future<void> refresh() async {
-    await ref.read(shippingInspectionFlowProvider).refresh();
+    await ref.read(shippingFlowStoreProvider.notifier).refresh();
     if (ref.mounted) state = state.copyWith(shipmentConfirmed: false, confirmationRequired: false);
   }
 
   /// Creates an unnamed lot through the flow and selects the returned reference.
   Future<void> createLot() async {
-    final id = await ref.read(shippingInspectionFlowProvider).createLot();
+    final id = await ref.read(shippingFlowStoreProvider.notifier).createLot();
     if (ref.mounted && id != null) {
       state = state.copyWith(lotId: id, reservationId: null, shipmentConfirmed: false, confirmationRequired: false);
     }
@@ -165,7 +172,7 @@ final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
       return;
     }
     final accepted = await ref
-        .read(shippingInspectionFlowProvider)
+        .read(shippingFlowStoreProvider.notifier)
         .submit(
           quantity: quantity,
           ownerOrgId: state.ownerOrgId!,
@@ -187,7 +194,7 @@ final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
 
   /// Derives reservations that still own the selected source stock dimensions.
   List<LogisticsReservation> eligibleReservations() {
-    final candidate = ref.read(shippingInspectionDataProvider).candidate;
+    final candidate = ref.read(shippingFlowStoreProvider).candidate;
     if (candidate == null) return const [];
     return state.reservations
         .where(
@@ -224,7 +231,7 @@ final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
     final generation = ++_allocationGeneration;
     state = state.copyWith(allocationBusy: true, error: null, reservationId: null);
     try {
-      final result = await ref.read(shippingInspectionFlowProvider).allocations(owner);
+      final result = await ref.read(shippingFlowStoreProvider.notifier).allocations(owner);
       if (ref.mounted && generation == _allocationGeneration) {
         state = state.copyWith(stocks: result.stocks, reservations: result.reservations, allocationBusy: false);
       }
@@ -252,7 +259,7 @@ final class ShippingInspectionViewModel extends _$ShippingInspectionViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(shippingInspectionFlowProvider).reload();
+    await ref.read(shippingFlowStoreProvider.notifier).reloadCandidates();
   }
 
   /// Consumes only the effect observed by the navigation executor.

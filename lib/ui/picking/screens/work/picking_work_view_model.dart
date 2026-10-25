@@ -3,7 +3,7 @@ import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/picking/flow/picking_screen_flow_adapters.dart';
+import 'package:fl_app/ui/picking/flow/picking_flow_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -31,7 +31,7 @@ abstract class PickingWorkViewState with _$PickingWorkViewState {
   }) = _PickingWorkViewState;
 }
 
-/// Uses only the minimum work contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class PickingWorkViewModel extends _$PickingWorkViewModel {
   final _effects = UiEffectIdSequence('picking-work');
@@ -39,14 +39,14 @@ final class PickingWorkViewModel extends _$PickingWorkViewModel {
   @override
   PickingWorkViewState build() {
     _allocationGeneration++;
-    ref.watch(pickingWorkFlowProvider);
-    ref.listen<int?>(pickingWorkDataProvider.select((data) => data.candidate?.id), (previous, next) {
+    ref.watch(pickingFlowStoreProvider.notifier);
+    ref.listen<int?>(pickingFlowStoreProvider.select((data) => data.candidate?.id), (previous, next) {
       if (previous == next || !ref.mounted) return;
       _allocationGeneration++;
-      final candidate = ref.read(pickingWorkDataProvider).candidate;
+      final candidate = ref.read(pickingFlowStoreProvider).candidate;
       state = PickingWorkViewState(quantity: candidate == null ? '' : candidate.quantity.round().toString());
     });
-    final data = ref.read(pickingWorkDataProvider);
+    final data = ref.read(pickingFlowStoreProvider);
     return PickingWorkViewState(quantity: data.candidate == null ? '' : data.candidate!.quantity.round().toString());
   }
 
@@ -90,17 +90,17 @@ final class PickingWorkViewModel extends _$PickingWorkViewModel {
 
   /// Creates or reads the work plan without recording a result.
   Future<void> prepare() async {
-    await ref.read(pickingWorkFlowProvider).prepare();
+    await ref.read(pickingFlowStoreProvider.notifier).prepare();
   }
 
   /// Reloads persisted partial progress rather than resubmitting work.
   Future<void> refresh() async {
-    await ref.read(pickingWorkFlowProvider).refresh();
+    await ref.read(pickingFlowStoreProvider.notifier).refresh();
   }
 
   /// Creates an unnamed lot through the flow and selects the returned reference.
   Future<void> createLot() async {
-    final id = await ref.read(pickingWorkFlowProvider).createLot();
+    final id = await ref.read(pickingFlowStoreProvider.notifier).createLot();
     if (ref.mounted && id != null) state = state.copyWith(lotId: id, reservationId: null);
   }
 
@@ -124,7 +124,7 @@ final class PickingWorkViewModel extends _$PickingWorkViewModel {
       return;
     }
     final accepted = await ref
-        .read(pickingWorkFlowProvider)
+        .read(pickingFlowStoreProvider.notifier)
         .submit(
           quantity: quantity,
           ownerOrgId: state.ownerOrgId!,
@@ -139,7 +139,7 @@ final class PickingWorkViewModel extends _$PickingWorkViewModel {
 
   /// Derives reservations that still own the selected source stock dimensions.
   List<LogisticsReservation> eligibleReservations() {
-    final candidate = ref.read(pickingWorkDataProvider).candidate;
+    final candidate = ref.read(pickingFlowStoreProvider).candidate;
     if (candidate == null) return const [];
     return state.reservations
         .where(
@@ -176,7 +176,7 @@ final class PickingWorkViewModel extends _$PickingWorkViewModel {
     final generation = ++_allocationGeneration;
     state = state.copyWith(allocationBusy: true, error: null, reservationId: null);
     try {
-      final result = await ref.read(pickingWorkFlowProvider).allocations(owner);
+      final result = await ref.read(pickingFlowStoreProvider.notifier).allocations(owner);
       if (ref.mounted && generation == _allocationGeneration) {
         state = state.copyWith(stocks: result.stocks, reservations: result.reservations, allocationBusy: false);
       }
@@ -204,7 +204,7 @@ final class PickingWorkViewModel extends _$PickingWorkViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(pickingWorkFlowProvider).reload();
+    await ref.read(pickingFlowStoreProvider.notifier).refresh();
   }
 
   /// Consumes only the effect observed by the navigation executor.

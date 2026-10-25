@@ -8,15 +8,14 @@ part of 'stock_edit_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the edit port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(StockEditViewModel)
 final stockEditViewModelProvider = StockEditViewModelProvider._();
 
-/// Depends exclusively on the edit port.
-final class StockEditViewModelProvider
-    extends $NotifierProvider<StockEditViewModel, StockEditViewState> {
-  /// Depends exclusively on the edit port.
+/// Owns screen interaction and delegates business actions to its Flow.
+final class StockEditViewModelProvider extends $NotifierProvider<StockEditViewModel, StockEditViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   StockEditViewModelProvider._()
     : super(
         from: null,
@@ -37,17 +36,13 @@ final class StockEditViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StockEditViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StockEditViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StockEditViewState>(value));
   }
 }
 
-String _$stockEditViewModelHash() =>
-    r'b344f24d7ed094ed6b3e08cc0417fd0e141738e3';
+String _$stockEditViewModelHash() => r'591bc438a62b8925abca6a7295a8f6274e45c804';
 
-/// Depends exclusively on the edit port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 abstract class _$StockEditViewModel extends $Notifier<StockEditViewState> {
   StockEditViewState build();

@@ -1,12 +1,11 @@
 import 'dart:async';
-
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/stock/flow/stock_screen_adapters.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_data.dart';
 import 'package:fl_app/ui/stock/screens/reservations/stock_reservations_view_model.dart';
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,7 @@ class StockReservationsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(stockReservationsViewModelProvider);
     final vm = ref.read(stockReservationsViewModelProvider.notifier);
-    final state = ref.watch(stockReservationsDataProvider);
+    final state = ref.watch(stockFlowDataProvider);
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,

@@ -1,6 +1,6 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/labeling/flow/labeling_screen_flow_adapters.dart';
+import 'package:fl_app/ui/labeling/flow/labeling_flow_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -25,20 +25,20 @@ abstract class LabelingPrintViewState with _$LabelingPrintViewState {
   }) = _LabelingPrintViewState;
 }
 
-/// Uses only the minimum print contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 @riverpod
 final class LabelingPrintViewModel extends _$LabelingPrintViewModel {
   final _effects = UiEffectIdSequence('labeling-print');
   @override
   LabelingPrintViewState build() {
-    ref.watch(labelingPrintFlowProvider);
-    ref.listen<int?>(labelingPrintDataProvider.select((data) => data.candidate?.id), (previous, next) {
+    ref.watch(labelingFlowStoreProvider.notifier);
+    ref.listen<int?>(labelingFlowStoreProvider.select((data) => data.candidate?.id), (previous, next) {
       if (previous == next || !ref.mounted) return;
 
-      final candidate = ref.read(labelingPrintDataProvider).candidate;
+      final candidate = ref.read(labelingFlowStoreProvider).candidate;
       state = LabelingPrintViewState(quantity: candidate == null ? '' : candidate.quantity.round().toString());
     });
-    final data = ref.read(labelingPrintDataProvider);
+    final data = ref.read(labelingFlowStoreProvider);
     return LabelingPrintViewState(quantity: data.candidate == null ? '' : data.candidate!.quantity.round().toString());
   }
 
@@ -74,23 +74,23 @@ final class LabelingPrintViewModel extends _$LabelingPrintViewModel {
 
   /// Creates or reads the work plan without recording a result.
   Future<void> prepare() async {
-    await ref.read(labelingPrintFlowProvider).prepare();
+    await ref.read(labelingFlowStoreProvider.notifier).prepare();
   }
 
   /// Reloads persisted partial progress rather than resubmitting work.
   Future<void> refresh() async {
-    await ref.read(labelingPrintFlowProvider).refresh();
+    await ref.read(labelingFlowStoreProvider.notifier).refresh();
   }
 
   /// Creates an unnamed lot through the flow and selects the returned reference.
   Future<void> createLot() async {
-    final id = await ref.read(labelingPrintFlowProvider).createLot();
+    final id = await ref.read(labelingFlowStoreProvider.notifier).createLot();
     if (ref.mounted && id != null) state = state.copyWith(lotId: id);
   }
 
   /// Opens a print dialog; it never confirms labeling work automatically.
   Future<void> print() async {
-    if (!(ref.read(labelingPrintDataProvider).order?.steps.any((step) => step.kind == 'labeling') ?? false)) {
+    if (!(ref.read(labelingFlowStoreProvider).order?.steps.any((step) => step.kind == 'labeling') ?? false)) {
       state = state.copyWith(error: 'invalid_input');
       return;
     }
@@ -101,14 +101,14 @@ final class LabelingPrintViewModel extends _$LabelingPrintViewModel {
       return;
     }
     final opened = await ref
-        .read(labelingPrintFlowProvider)
+        .read(labelingFlowStoreProvider.notifier)
         .print(destinationOfficeId: state.destinationOfficeId!, copies: copies);
     if (ref.mounted) state = state.copyWith(printDialogOpened: opened);
   }
 
   /// Validates local input and confirms exactly one partial result.
   Future<void> submit() async {
-    if (!(ref.read(labelingPrintDataProvider).order?.steps.any((step) => step.kind == 'labeling') ?? false)) {
+    if (!(ref.read(labelingFlowStoreProvider).order?.steps.any((step) => step.kind == 'labeling') ?? false)) {
       state = state.copyWith(error: 'invalid_input');
       return;
     }
@@ -125,7 +125,7 @@ final class LabelingPrintViewModel extends _$LabelingPrintViewModel {
     }
 
     final accepted = await ref
-        .read(labelingPrintFlowProvider)
+        .read(labelingFlowStoreProvider.notifier)
         .submit(
           quantity: quantity,
           ownerOrgId: state.ownerOrgId!,
@@ -140,7 +140,7 @@ final class LabelingPrintViewModel extends _$LabelingPrintViewModel {
 
   /// Retries the current stage's read without creating a new result.
   Future<void> reload() async {
-    await ref.read(labelingPrintFlowProvider).reload();
+    await ref.read(labelingFlowStoreProvider.notifier).refresh();
   }
 
   /// Consumes only the effect observed by the navigation executor.

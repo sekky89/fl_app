@@ -6,19 +6,19 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/picking/flow/picking_screen_flow_adapters.dart';
+import 'package:fl_app/ui/picking/flow/picking_flow_store.dart';
 import 'package:fl_app/ui/picking/screens/office/picking_office_view_model.dart';
 import 'package:fl_app/ui/picking/screens/picking_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent picking office screen using only its stage contract.
+/// Independent picking office screen connected to its dedicated flow.
 class PickingOfficeScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const PickingOfficeScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(pickingOfficeDataProvider);
+    final data = ref.watch(pickingFlowStoreProvider);
     final view = ref.watch(pickingOfficeViewModelProvider);
     final model = ref.read(pickingOfficeViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);
@@ -50,9 +50,7 @@ class PickingOfficeScreen extends ConsumerWidget {
             Expanded(
               child: Builder(
                 builder: (context) {
-                  final rows = data.offices
-                      .where((row) => row.label.toLowerCase().contains(view.search.toLowerCase()))
-                      .toList(growable: false);
+                  final rows = model.visibleRows();
                   if (rows.isEmpty) return Center(child: Text(l10n.emptyList));
                   return ListView.builder(
                     itemCount: rows.length,

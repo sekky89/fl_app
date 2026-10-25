@@ -6,19 +6,19 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/shipping/flow/shipping_screen_flow_adapters.dart';
+import 'package:fl_app/ui/shipping/flow/shipping_flow_store.dart';
 import 'package:fl_app/ui/shipping/screens/destination/shipping_destination_view_model.dart';
 import 'package:fl_app/ui/shipping/screens/shipping_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent shipping destination screen using only its stage contract.
+/// Independent shipping destination screen connected to its dedicated flow.
 class ShippingDestinationScreen extends ConsumerWidget {
   /// Creates a route-owned screen without business route parameters.
   const ShippingDestinationScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(shippingDestinationDataProvider);
+    final data = ref.watch(shippingFlowStoreProvider);
     final view = ref.watch(shippingDestinationViewModelProvider);
     final model = ref.read(shippingDestinationViewModelProvider.notifier);
     final l10n = AppLocalizations.of(context);
@@ -50,9 +50,7 @@ class ShippingDestinationScreen extends ConsumerWidget {
             Expanded(
               child: Builder(
                 builder: (context) {
-                  final rows = data.destinations
-                      .where((row) => row.label.toLowerCase().contains(view.search.toLowerCase()))
-                      .toList(growable: false);
+                  final rows = model.visibleRows();
                   if (rows.isEmpty) return Center(child: Text(l10n.emptyList));
                   return ListView.builder(
                     itemCount: rows.length,

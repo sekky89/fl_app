@@ -8,20 +8,15 @@ part of 'sorting_destination_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
 @ProviderFor(SortingDestinationViewModel)
-final sortingDestinationViewModelProvider =
-    SortingDestinationViewModelProvider._();
+final sortingDestinationViewModelProvider = SortingDestinationViewModelProvider._();
 
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 final class SortingDestinationViewModelProvider
-    extends
-        $NotifierProvider<
-          SortingDestinationViewModel,
-          SortingDestinationViewState
-        > {
-  /// Uses only the minimum destination contract supplied by its owning flow.
+    extends $NotifierProvider<SortingDestinationViewModel, SortingDestinationViewState> {
+  /// Owns local screen behavior and delegates business actions to its dedicated flow.
   SortingDestinationViewModelProvider._()
     : super(
         from: null,
@@ -42,34 +37,24 @@ final class SortingDestinationViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SortingDestinationViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<SortingDestinationViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SortingDestinationViewState>(value));
   }
 }
 
-String _$sortingDestinationViewModelHash() =>
-    r'96b73dec11b98baae7cb56738e24b0f90c9faa9c';
+String _$sortingDestinationViewModelHash() => r'e784c3264730a57fc13b9f0457389b2a7cfb43b7';
 
-/// Uses only the minimum destination contract supplied by its owning flow.
+/// Owns local screen behavior and delegates business actions to its dedicated flow.
 
-abstract class _$SortingDestinationViewModel
-    extends $Notifier<SortingDestinationViewState> {
+abstract class _$SortingDestinationViewModel extends $Notifier<SortingDestinationViewState> {
   SortingDestinationViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref
-            as $Ref<SortingDestinationViewState, SortingDestinationViewState>;
+    final ref = this.ref as $Ref<SortingDestinationViewState, SortingDestinationViewState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<
-                SortingDestinationViewState,
-                SortingDestinationViewState
-              >,
+              AnyNotifier<SortingDestinationViewState, SortingDestinationViewState>,
               SortingDestinationViewState,
               Object?,
               Object?

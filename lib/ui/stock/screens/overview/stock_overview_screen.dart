@@ -1,12 +1,11 @@
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/stock/flow/contracts/stock_screen_contracts.dart';
-import 'package:fl_app/ui/stock/flow/stock_screen_adapters.dart';
+import 'package:fl_app/ui/stock/flow/stock_flow_data.dart';
+import 'package:fl_app/ui/stock/flow/stock_stages.dart';
 import 'package:fl_app/ui/stock/screens/overview/stock_overview_view_model.dart';
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,7 @@ class StockOverviewScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(stockOverviewViewModelProvider);
     final vm = ref.read(stockOverviewViewModelProvider.notifier);
-    final state = ref.watch(stockOverviewDataProvider);
+    final state = ref.watch(stockFlowDataProvider);
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
@@ -70,17 +69,12 @@ class StockOverviewScreen extends ConsumerWidget {
             itemCount: state.stocks.length,
             itemBuilder: (context, index) {
               final stock = state.stocks[index];
-              final masters = state.masters;
-              String name(List<LogisticsMaster>? values, int? id) =>
-                  values?.where((v) => v.id == id).firstOrNull?.label ?? '';
               return Semantics(
                 identifier: LogisticsSemanticIds.stockRow(stock.id).value,
                 child: ds.ListTile(
-                  title: Text(
-                    '${name(masters?.items, stock.itemVariantId)} · ${name(masters?.locations, stock.locationId)}',
-                  ),
+                  title: Text('${vm.itemLabel(stock)} · ${vm.locationLabel(stock)}'),
                   subtitle: Text(
-                    '${l10n.logisticsLot}: ${name(masters?.lots, stock.lotId)} · ${l10n.logisticsStockStatus}: ${name(masters?.stockStatuses, stock.stockStatusId)}\n${l10n.logisticsOnHandReservedAvailable}: ${stock.quantity} / ${stock.reservedQuantity} / ${stock.availableQuantity}',
+                    '${l10n.logisticsLot}: ${vm.lotLabel(stock)} · ${l10n.logisticsStockStatus}: ${vm.statusLabel(stock)}\n${l10n.logisticsOnHandReservedAvailable}: ${stock.quantity} / ${stock.reservedQuantity} / ${stock.availableQuantity}',
                   ),
                   onTap: state.busy
                       ? null

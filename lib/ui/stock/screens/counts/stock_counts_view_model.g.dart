@@ -8,15 +8,14 @@ part of 'stock_counts_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the counts port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(StockCountsViewModel)
 final stockCountsViewModelProvider = StockCountsViewModelProvider._();
 
-/// Depends exclusively on the counts port.
-final class StockCountsViewModelProvider
-    extends $NotifierProvider<StockCountsViewModel, StockCountsViewState> {
-  /// Depends exclusively on the counts port.
+/// Owns screen interaction and delegates business actions to its Flow.
+final class StockCountsViewModelProvider extends $NotifierProvider<StockCountsViewModel, StockCountsViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   StockCountsViewModelProvider._()
     : super(
         from: null,
@@ -37,17 +36,13 @@ final class StockCountsViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StockCountsViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StockCountsViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StockCountsViewState>(value));
   }
 }
 
-String _$stockCountsViewModelHash() =>
-    r'0a91a3ae94518d939554654a00dc62828f037f57';
+String _$stockCountsViewModelHash() => r'eac5e6849fefd9f7a116731f6c20e4e954f8d55c';
 
-/// Depends exclusively on the counts port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 abstract class _$StockCountsViewModel extends $Notifier<StockCountsViewState> {
   StockCountsViewState build();

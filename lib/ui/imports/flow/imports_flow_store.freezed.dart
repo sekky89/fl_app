@@ -214,7 +214,7 @@ return $default(_that.field,_that.rawNumber);case _:
 
 class _CsvColumnDraft implements CsvColumnDraft {
   const _CsvColumnDraft({required this.field, required this.rawNumber});
-  
+
 
 @override final  LogisticsCsvField field;
 @override final  String rawNumber;
@@ -481,7 +481,7 @@ return $default(_that.voucherType,_that.columns);case _:
 
 class _CsvTypeDraft implements CsvTypeDraft {
   const _CsvTypeDraft({required this.voucherType, required  List<CsvColumnDraft> columns}): _columns = columns;
-  
+
 
 @override final  String voucherType;
  final  List<CsvColumnDraft> _columns;
@@ -555,7 +555,7 @@ as List<CsvColumnDraft>,
 /// @nodoc
 mixin _$ImportsFlowState {
 
- LogisticsMasters? get masters; bool get busy; String? get error; String? get notice; int? get partnerId; int? get officeId; List<LogisticsCsvSetting> get settings; LogisticsCsvSetting? get setting; String get settingCode; String get settingName; String get skipRecords; List<CsvTypeDraft> get mappingDrafts; String get voucherType; String get fileName; String get csvText; LogisticsCsvFile? get csvFile; LogisticsCsvEncoding get csvEncoding; LogisticsImportJob? get importJob;
+ LogisticsMasters? get masters; bool get busy; String? get error; String? get notice; int? get partnerId; int? get officeId; List<LogisticsCsvSetting> get settings; LogisticsCsvSetting? get setting; String get settingCode; String get settingName; String get skipRecords; List<CsvTypeDraft> get mappingDrafts; String get voucherType; String get fileName; String get csvText; LogisticsCsvFile? get csvFile; LogisticsCsvEncoding get csvEncoding; bool get uploadActive;
 /// Create a copy of ImportsFlowState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -567,20 +567,20 @@ $ImportsFlowStateCopyWith<ImportsFlowState> get copyWith => _$ImportsFlowStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as ImportsFlowState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportsFlowState&&(identical(other.masters, _this.masters) || other.masters == _this.masters)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.partnerId, _this.partnerId) || other.partnerId == _this.partnerId)&&(identical(other.officeId, _this.officeId) || other.officeId == _this.officeId)&&const DeepCollectionEquality().equals(other.settings, _this.settings)&&(identical(other.setting, _this.setting) || other.setting == _this.setting)&&(identical(other.settingCode, _this.settingCode) || other.settingCode == _this.settingCode)&&(identical(other.settingName, _this.settingName) || other.settingName == _this.settingName)&&(identical(other.skipRecords, _this.skipRecords) || other.skipRecords == _this.skipRecords)&&const DeepCollectionEquality().equals(other.mappingDrafts, _this.mappingDrafts)&&(identical(other.voucherType, _this.voucherType) || other.voucherType == _this.voucherType)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.csvText, _this.csvText) || other.csvText == _this.csvText)&&(identical(other.csvFile, _this.csvFile) || other.csvFile == _this.csvFile)&&(identical(other.csvEncoding, _this.csvEncoding) || other.csvEncoding == _this.csvEncoding)&&(identical(other.importJob, _this.importJob) || other.importJob == _this.importJob));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportsFlowState&&(identical(other.masters, _this.masters) || other.masters == _this.masters)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.partnerId, _this.partnerId) || other.partnerId == _this.partnerId)&&(identical(other.officeId, _this.officeId) || other.officeId == _this.officeId)&&const DeepCollectionEquality().equals(other.settings, _this.settings)&&(identical(other.setting, _this.setting) || other.setting == _this.setting)&&(identical(other.settingCode, _this.settingCode) || other.settingCode == _this.settingCode)&&(identical(other.settingName, _this.settingName) || other.settingName == _this.settingName)&&(identical(other.skipRecords, _this.skipRecords) || other.skipRecords == _this.skipRecords)&&const DeepCollectionEquality().equals(other.mappingDrafts, _this.mappingDrafts)&&(identical(other.voucherType, _this.voucherType) || other.voucherType == _this.voucherType)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.csvText, _this.csvText) || other.csvText == _this.csvText)&&(identical(other.csvFile, _this.csvFile) || other.csvFile == _this.csvFile)&&(identical(other.csvEncoding, _this.csvEncoding) || other.csvEncoding == _this.csvEncoding)&&(identical(other.uploadActive, _this.uploadActive) || other.uploadActive == _this.uploadActive));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ImportsFlowState;
-  return Object.hash(runtimeType,_this.masters,_this.busy,_this.error,_this.notice,_this.partnerId,_this.officeId,const DeepCollectionEquality().hash(_this.settings),_this.setting,_this.settingCode,_this.settingName,_this.skipRecords,const DeepCollectionEquality().hash(_this.mappingDrafts),_this.voucherType,_this.fileName,_this.csvText,_this.csvFile,_this.csvEncoding,_this.importJob);
+  return Object.hash(runtimeType,_this.masters,_this.busy,_this.error,_this.notice,_this.partnerId,_this.officeId,const DeepCollectionEquality().hash(_this.settings),_this.setting,_this.settingCode,_this.settingName,_this.skipRecords,const DeepCollectionEquality().hash(_this.mappingDrafts),_this.voucherType,_this.fileName,_this.csvText,_this.csvFile,_this.csvEncoding,_this.uploadActive);
 }
 
 @override
 String toString() {
   final _this = this as ImportsFlowState;
-  return 'ImportsFlowState(masters: ${_this.masters}, busy: ${_this.busy}, error: ${_this.error}, notice: ${_this.notice}, partnerId: ${_this.partnerId}, officeId: ${_this.officeId}, settings: ${_this.settings}, setting: ${_this.setting}, settingCode: ${_this.settingCode}, settingName: ${_this.settingName}, skipRecords: ${_this.skipRecords}, mappingDrafts: ${_this.mappingDrafts}, voucherType: ${_this.voucherType}, fileName: ${_this.fileName}, csvText: ${_this.csvText}, csvFile: ${_this.csvFile}, csvEncoding: ${_this.csvEncoding}, importJob: ${_this.importJob})';
+  return 'ImportsFlowState(masters: ${_this.masters}, busy: ${_this.busy}, error: ${_this.error}, notice: ${_this.notice}, partnerId: ${_this.partnerId}, officeId: ${_this.officeId}, settings: ${_this.settings}, setting: ${_this.setting}, settingCode: ${_this.settingCode}, settingName: ${_this.settingName}, skipRecords: ${_this.skipRecords}, mappingDrafts: ${_this.mappingDrafts}, voucherType: ${_this.voucherType}, fileName: ${_this.fileName}, csvText: ${_this.csvText}, csvFile: ${_this.csvFile}, csvEncoding: ${_this.csvEncoding}, uploadActive: ${_this.uploadActive})';
 }
 
 
@@ -591,11 +591,11 @@ abstract mixin class $ImportsFlowStateCopyWith<$Res>  {
   factory $ImportsFlowStateCopyWith(ImportsFlowState value, $Res Function(ImportsFlowState) _then) = _$ImportsFlowStateCopyWithImpl;
 @useResult
 $Res call({
- LogisticsMasters? masters, bool busy, String? error, String? notice, int? partnerId, int? officeId, List<LogisticsCsvSetting> settings, LogisticsCsvSetting? setting, String settingCode, String settingName, String skipRecords, List<CsvTypeDraft> mappingDrafts, String voucherType, String fileName, String csvText, LogisticsCsvFile? csvFile, LogisticsCsvEncoding csvEncoding, LogisticsImportJob? importJob
+ LogisticsMasters? masters, bool busy, String? error, String? notice, int? partnerId, int? officeId, List<LogisticsCsvSetting> settings, LogisticsCsvSetting? setting, String settingCode, String settingName, String skipRecords, List<CsvTypeDraft> mappingDrafts, String voucherType, String fileName, String csvText, LogisticsCsvFile? csvFile, LogisticsCsvEncoding csvEncoding, bool uploadActive
 });
 
 
-$LogisticsMastersCopyWith<$Res>? get masters;$LogisticsCsvSettingCopyWith<$Res>? get setting;$LogisticsCsvFileCopyWith<$Res>? get csvFile;$LogisticsImportJobCopyWith<$Res>? get importJob;
+$LogisticsMastersCopyWith<$Res>? get masters;$LogisticsCsvSettingCopyWith<$Res>? get setting;$LogisticsCsvFileCopyWith<$Res>? get csvFile;
 
 }
 /// @nodoc
@@ -608,7 +608,7 @@ class _$ImportsFlowStateCopyWithImpl<$Res>
 
 /// Create a copy of ImportsFlowState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? partnerId = freezed,Object? officeId = freezed,Object? settings = null,Object? setting = freezed,Object? settingCode = null,Object? settingName = null,Object? skipRecords = null,Object? mappingDrafts = null,Object? voucherType = null,Object? fileName = null,Object? csvText = null,Object? csvFile = freezed,Object? csvEncoding = null,Object? importJob = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? partnerId = freezed,Object? officeId = freezed,Object? settings = null,Object? setting = freezed,Object? settingCode = null,Object? settingName = null,Object? skipRecords = null,Object? mappingDrafts = null,Object? voucherType = null,Object? fileName = null,Object? csvText = null,Object? csvFile = freezed,Object? csvEncoding = null,Object? uploadActive = null,}) {
   return _then(ImportsFlowState(
 masters: freezed == masters ? _self.masters : masters // ignore: cast_nullable_to_non_nullable
 as LogisticsMasters?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
@@ -627,8 +627,8 @@ as String,fileName: null == fileName ? _self.fileName : fileName // ignore: cast
 as String,csvText: null == csvText ? _self.csvText : csvText // ignore: cast_nullable_to_non_nullable
 as String,csvFile: freezed == csvFile ? _self.csvFile : csvFile // ignore: cast_nullable_to_non_nullable
 as LogisticsCsvFile?,csvEncoding: null == csvEncoding ? _self.csvEncoding : csvEncoding // ignore: cast_nullable_to_non_nullable
-as LogisticsCsvEncoding,importJob: freezed == importJob ? _self.importJob : importJob // ignore: cast_nullable_to_non_nullable
-as LogisticsImportJob?,
+as LogisticsCsvEncoding,uploadActive: null == uploadActive ? _self.uploadActive : uploadActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of ImportsFlowState
@@ -666,18 +666,6 @@ $LogisticsCsvFileCopyWith<$Res>? get csvFile {
 
   return $LogisticsCsvFileCopyWith<$Res>(_self.csvFile!, (value) {
     return _then(_self.copyWith(csvFile: value));
-  });
-}/// Create a copy of ImportsFlowState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$LogisticsImportJobCopyWith<$Res>? get importJob {
-    if (_self.importJob == null) {
-    return null;
-  }
-
-  return $LogisticsImportJobCopyWith<$Res>(_self.importJob!, (value) {
-    return _then(_self.copyWith(importJob: value));
   });
 }
 }
@@ -761,10 +749,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? partnerId,  int? officeId,  List<LogisticsCsvSetting> settings,  LogisticsCsvSetting? setting,  String settingCode,  String settingName,  String skipRecords,  List<CsvTypeDraft> mappingDrafts,  String voucherType,  String fileName,  String csvText,  LogisticsCsvFile? csvFile,  LogisticsCsvEncoding csvEncoding,  LogisticsImportJob? importJob)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? partnerId,  int? officeId,  List<LogisticsCsvSetting> settings,  LogisticsCsvSetting? setting,  String settingCode,  String settingName,  String skipRecords,  List<CsvTypeDraft> mappingDrafts,  String voucherType,  String fileName,  String csvText,  LogisticsCsvFile? csvFile,  LogisticsCsvEncoding csvEncoding,  bool uploadActive)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ImportsFlowState() when $default != null:
-return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerId,_that.officeId,_that.settings,_that.setting,_that.settingCode,_that.settingName,_that.skipRecords,_that.mappingDrafts,_that.voucherType,_that.fileName,_that.csvText,_that.csvFile,_that.csvEncoding,_that.importJob);case _:
+return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerId,_that.officeId,_that.settings,_that.setting,_that.settingCode,_that.settingName,_that.skipRecords,_that.mappingDrafts,_that.voucherType,_that.fileName,_that.csvText,_that.csvFile,_that.csvEncoding,_that.uploadActive);case _:
   return orElse();
 
 }
@@ -782,10 +770,10 @@ return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerI
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? partnerId,  int? officeId,  List<LogisticsCsvSetting> settings,  LogisticsCsvSetting? setting,  String settingCode,  String settingName,  String skipRecords,  List<CsvTypeDraft> mappingDrafts,  String voucherType,  String fileName,  String csvText,  LogisticsCsvFile? csvFile,  LogisticsCsvEncoding csvEncoding,  LogisticsImportJob? importJob)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? partnerId,  int? officeId,  List<LogisticsCsvSetting> settings,  LogisticsCsvSetting? setting,  String settingCode,  String settingName,  String skipRecords,  List<CsvTypeDraft> mappingDrafts,  String voucherType,  String fileName,  String csvText,  LogisticsCsvFile? csvFile,  LogisticsCsvEncoding csvEncoding,  bool uploadActive)  $default,) {final _that = this;
 switch (_that) {
 case _ImportsFlowState():
-return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerId,_that.officeId,_that.settings,_that.setting,_that.settingCode,_that.settingName,_that.skipRecords,_that.mappingDrafts,_that.voucherType,_that.fileName,_that.csvText,_that.csvFile,_that.csvEncoding,_that.importJob);case _:
+return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerId,_that.officeId,_that.settings,_that.setting,_that.settingCode,_that.settingName,_that.skipRecords,_that.mappingDrafts,_that.voucherType,_that.fileName,_that.csvText,_that.csvFile,_that.csvEncoding,_that.uploadActive);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -802,10 +790,10 @@ return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerI
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? partnerId,  int? officeId,  List<LogisticsCsvSetting> settings,  LogisticsCsvSetting? setting,  String settingCode,  String settingName,  String skipRecords,  List<CsvTypeDraft> mappingDrafts,  String voucherType,  String fileName,  String csvText,  LogisticsCsvFile? csvFile,  LogisticsCsvEncoding csvEncoding,  LogisticsImportJob? importJob)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LogisticsMasters? masters,  bool busy,  String? error,  String? notice,  int? partnerId,  int? officeId,  List<LogisticsCsvSetting> settings,  LogisticsCsvSetting? setting,  String settingCode,  String settingName,  String skipRecords,  List<CsvTypeDraft> mappingDrafts,  String voucherType,  String fileName,  String csvText,  LogisticsCsvFile? csvFile,  LogisticsCsvEncoding csvEncoding,  bool uploadActive)?  $default,) {final _that = this;
 switch (_that) {
 case _ImportsFlowState() when $default != null:
-return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerId,_that.officeId,_that.settings,_that.setting,_that.settingCode,_that.settingName,_that.skipRecords,_that.mappingDrafts,_that.voucherType,_that.fileName,_that.csvText,_that.csvFile,_that.csvEncoding,_that.importJob);case _:
+return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerId,_that.officeId,_that.settings,_that.setting,_that.settingCode,_that.settingName,_that.skipRecords,_that.mappingDrafts,_that.voucherType,_that.fileName,_that.csvText,_that.csvFile,_that.csvEncoding,_that.uploadActive);case _:
   return null;
 
 }
@@ -817,8 +805,8 @@ return $default(_that.masters,_that.busy,_that.error,_that.notice,_that.partnerI
 
 
 class _ImportsFlowState extends ImportsFlowState {
-  const _ImportsFlowState({this.masters, this.busy = false, this.error, this.notice, this.partnerId, this.officeId,  List<LogisticsCsvSetting> settings = const [], this.setting, this.settingCode = '', this.settingName = '', this.skipRecords = '0',  List<CsvTypeDraft> mappingDrafts = const [], this.voucherType = '', this.fileName = 'import.csv', this.csvText = '', this.csvFile, this.csvEncoding = LogisticsCsvEncoding.utf8, this.importJob}): _settings = settings,_mappingDrafts = mappingDrafts,super._();
-  
+  const _ImportsFlowState({this.masters, this.busy = false, this.error, this.notice, this.partnerId, this.officeId,  List<LogisticsCsvSetting> settings = const [], this.setting, this.settingCode = '', this.settingName = '', this.skipRecords = '0',  List<CsvTypeDraft> mappingDrafts = const [], this.voucherType = '', this.fileName = 'import.csv', this.csvText = '', this.csvFile, this.csvEncoding = LogisticsCsvEncoding.utf8, this.uploadActive = false}): _settings = settings,_mappingDrafts = mappingDrafts,super._();
+
 
 @override final  LogisticsMasters? masters;
 @override@JsonKey() final  bool busy;
@@ -849,7 +837,7 @@ class _ImportsFlowState extends ImportsFlowState {
 @override@JsonKey() final  String csvText;
 @override final  LogisticsCsvFile? csvFile;
 @override@JsonKey() final  LogisticsCsvEncoding csvEncoding;
-@override final  LogisticsImportJob? importJob;
+@override@JsonKey() final  bool uploadActive;
 
 /// Create a copy of ImportsFlowState
 /// with the given fields replaced by the non-null parameter values.
@@ -861,18 +849,18 @@ _$ImportsFlowStateCopyWith<_ImportsFlowState> get copyWith => __$ImportsFlowStat
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImportsFlowState&&(identical(other.masters, masters) || other.masters == masters)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.error, error) || other.error == error)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.partnerId, partnerId) || other.partnerId == partnerId)&&(identical(other.officeId, officeId) || other.officeId == officeId)&&const DeepCollectionEquality().equals(other.settings, _settings)&&(identical(other.setting, setting) || other.setting == setting)&&(identical(other.settingCode, settingCode) || other.settingCode == settingCode)&&(identical(other.settingName, settingName) || other.settingName == settingName)&&(identical(other.skipRecords, skipRecords) || other.skipRecords == skipRecords)&&const DeepCollectionEquality().equals(other.mappingDrafts, _mappingDrafts)&&(identical(other.voucherType, voucherType) || other.voucherType == voucherType)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.csvText, csvText) || other.csvText == csvText)&&(identical(other.csvFile, csvFile) || other.csvFile == csvFile)&&(identical(other.csvEncoding, csvEncoding) || other.csvEncoding == csvEncoding)&&(identical(other.importJob, importJob) || other.importJob == importJob));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImportsFlowState&&(identical(other.masters, masters) || other.masters == masters)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.error, error) || other.error == error)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.partnerId, partnerId) || other.partnerId == partnerId)&&(identical(other.officeId, officeId) || other.officeId == officeId)&&const DeepCollectionEquality().equals(other.settings, _settings)&&(identical(other.setting, setting) || other.setting == setting)&&(identical(other.settingCode, settingCode) || other.settingCode == settingCode)&&(identical(other.settingName, settingName) || other.settingName == settingName)&&(identical(other.skipRecords, skipRecords) || other.skipRecords == skipRecords)&&const DeepCollectionEquality().equals(other.mappingDrafts, _mappingDrafts)&&(identical(other.voucherType, voucherType) || other.voucherType == voucherType)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.csvText, csvText) || other.csvText == csvText)&&(identical(other.csvFile, csvFile) || other.csvFile == csvFile)&&(identical(other.csvEncoding, csvEncoding) || other.csvEncoding == csvEncoding)&&(identical(other.uploadActive, uploadActive) || other.uploadActive == uploadActive));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,masters,busy,error,notice,partnerId,officeId,const DeepCollectionEquality().hash(_settings),setting,settingCode,settingName,skipRecords,const DeepCollectionEquality().hash(_mappingDrafts),voucherType,fileName,csvText,csvFile,csvEncoding,importJob);
+    return Object.hash(runtimeType,masters,busy,error,notice,partnerId,officeId,const DeepCollectionEquality().hash(_settings),setting,settingCode,settingName,skipRecords,const DeepCollectionEquality().hash(_mappingDrafts),voucherType,fileName,csvText,csvFile,csvEncoding,uploadActive);
 }
 
 @override
 String toString() {
-    return 'ImportsFlowState(masters: $masters, busy: $busy, error: $error, notice: $notice, partnerId: $partnerId, officeId: $officeId, settings: $settings, setting: $setting, settingCode: $settingCode, settingName: $settingName, skipRecords: $skipRecords, mappingDrafts: $mappingDrafts, voucherType: $voucherType, fileName: $fileName, csvText: $csvText, csvFile: $csvFile, csvEncoding: $csvEncoding, importJob: $importJob)';
+    return 'ImportsFlowState(masters: $masters, busy: $busy, error: $error, notice: $notice, partnerId: $partnerId, officeId: $officeId, settings: $settings, setting: $setting, settingCode: $settingCode, settingName: $settingName, skipRecords: $skipRecords, mappingDrafts: $mappingDrafts, voucherType: $voucherType, fileName: $fileName, csvText: $csvText, csvFile: $csvFile, csvEncoding: $csvEncoding, uploadActive: $uploadActive)';
 }
 
 
@@ -883,11 +871,11 @@ abstract mixin class _$ImportsFlowStateCopyWith<$Res> implements $ImportsFlowSta
   factory _$ImportsFlowStateCopyWith(_ImportsFlowState value, $Res Function(_ImportsFlowState) _then) = __$ImportsFlowStateCopyWithImpl;
 @override @useResult
 $Res call({
- LogisticsMasters? masters, bool busy, String? error, String? notice, int? partnerId, int? officeId, List<LogisticsCsvSetting> settings, LogisticsCsvSetting? setting, String settingCode, String settingName, String skipRecords, List<CsvTypeDraft> mappingDrafts, String voucherType, String fileName, String csvText, LogisticsCsvFile? csvFile, LogisticsCsvEncoding csvEncoding, LogisticsImportJob? importJob
+ LogisticsMasters? masters, bool busy, String? error, String? notice, int? partnerId, int? officeId, List<LogisticsCsvSetting> settings, LogisticsCsvSetting? setting, String settingCode, String settingName, String skipRecords, List<CsvTypeDraft> mappingDrafts, String voucherType, String fileName, String csvText, LogisticsCsvFile? csvFile, LogisticsCsvEncoding csvEncoding, bool uploadActive
 });
 
 
-@override $LogisticsMastersCopyWith<$Res>? get masters;@override $LogisticsCsvSettingCopyWith<$Res>? get setting;@override $LogisticsCsvFileCopyWith<$Res>? get csvFile;@override $LogisticsImportJobCopyWith<$Res>? get importJob;
+@override $LogisticsMastersCopyWith<$Res>? get masters;@override $LogisticsCsvSettingCopyWith<$Res>? get setting;@override $LogisticsCsvFileCopyWith<$Res>? get csvFile;
 
 }
 /// @nodoc
@@ -900,7 +888,7 @@ class __$ImportsFlowStateCopyWithImpl<$Res>
 
 /// Create a copy of ImportsFlowState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? partnerId = freezed,Object? officeId = freezed,Object? settings = null,Object? setting = freezed,Object? settingCode = null,Object? settingName = null,Object? skipRecords = null,Object? mappingDrafts = null,Object? voucherType = null,Object? fileName = null,Object? csvText = null,Object? csvFile = freezed,Object? csvEncoding = null,Object? importJob = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? masters = freezed,Object? busy = null,Object? error = freezed,Object? notice = freezed,Object? partnerId = freezed,Object? officeId = freezed,Object? settings = null,Object? setting = freezed,Object? settingCode = null,Object? settingName = null,Object? skipRecords = null,Object? mappingDrafts = null,Object? voucherType = null,Object? fileName = null,Object? csvText = null,Object? csvFile = freezed,Object? csvEncoding = null,Object? uploadActive = null,}) {
   return _then(_ImportsFlowState(
 masters: freezed == masters ? _self.masters : masters // ignore: cast_nullable_to_non_nullable
 as LogisticsMasters?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
@@ -919,8 +907,8 @@ as String,fileName: null == fileName ? _self.fileName : fileName // ignore: cast
 as String,csvText: null == csvText ? _self.csvText : csvText // ignore: cast_nullable_to_non_nullable
 as String,csvFile: freezed == csvFile ? _self.csvFile : csvFile // ignore: cast_nullable_to_non_nullable
 as LogisticsCsvFile?,csvEncoding: null == csvEncoding ? _self.csvEncoding : csvEncoding // ignore: cast_nullable_to_non_nullable
-as LogisticsCsvEncoding,importJob: freezed == importJob ? _self.importJob : importJob // ignore: cast_nullable_to_non_nullable
-as LogisticsImportJob?,
+as LogisticsCsvEncoding,uploadActive: null == uploadActive ? _self.uploadActive : uploadActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -959,18 +947,6 @@ $LogisticsCsvFileCopyWith<$Res>? get csvFile {
 
   return $LogisticsCsvFileCopyWith<$Res>(_self.csvFile!, (value) {
     return _then(_self.copyWith(csvFile: value));
-  });
-}/// Create a copy of ImportsFlowState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$LogisticsImportJobCopyWith<$Res>? get importJob {
-    if (_self.importJob == null) {
-    return null;
-  }
-
-  return $LogisticsImportJobCopyWith<$Res>(_self.importJob!, (value) {
-    return _then(_self.copyWith(importJob: value));
   });
 }
 }

@@ -8,15 +8,14 @@ part of 'stock_overview_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Depends exclusively on the overview port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
 @ProviderFor(StockOverviewViewModel)
 final stockOverviewViewModelProvider = StockOverviewViewModelProvider._();
 
-/// Depends exclusively on the overview port.
-final class StockOverviewViewModelProvider
-    extends $NotifierProvider<StockOverviewViewModel, StockOverviewViewState> {
-  /// Depends exclusively on the overview port.
+/// Owns screen interaction and delegates business actions to its Flow.
+final class StockOverviewViewModelProvider extends $NotifierProvider<StockOverviewViewModel, StockOverviewViewState> {
+  /// Owns screen interaction and delegates business actions to its Flow.
   StockOverviewViewModelProvider._()
     : super(
         from: null,
@@ -37,26 +36,20 @@ final class StockOverviewViewModelProvider
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(StockOverviewViewState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<StockOverviewViewState>(value),
-    );
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<StockOverviewViewState>(value));
   }
 }
 
-String _$stockOverviewViewModelHash() =>
-    r'6bf39f73a0ab8ed595fc3d95234593a715b7544f';
+String _$stockOverviewViewModelHash() => r'2cfc245fac83ae303e73fd00a1934d2d1f38c778';
 
-/// Depends exclusively on the overview port.
+/// Owns screen interaction and delegates business actions to its Flow.
 
-abstract class _$StockOverviewViewModel
-    extends $Notifier<StockOverviewViewState> {
+abstract class _$StockOverviewViewModel extends $Notifier<StockOverviewViewState> {
   StockOverviewViewState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref =
-        this.ref as $Ref<StockOverviewViewState, StockOverviewViewState>;
+    final ref = this.ref as $Ref<StockOverviewViewState, StockOverviewViewState>;
     final element =
         ref.element
             as $ClassProviderElement<
