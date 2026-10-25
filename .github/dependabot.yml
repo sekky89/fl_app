@@ -37,10 +37,6 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    ignore:
-      # openapi-typescript requires the JavaScript compiler API removed in TS 7.
-      - dependency-name: typescript
-        versions: [">=7"]
 
   - package-ecosystem: gradle
     directory: /android

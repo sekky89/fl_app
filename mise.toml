@@ -96,8 +96,7 @@ run = "bun update --latest --exact"
 [tasks."backend:upgrade"]
 description = "Upgrade backend dependencies to latest versions"
 dir = "{{config_root}}/backend"
-# openapi-typescript uses the JavaScript compiler API removed in TypeScript 7.
-run = ["bun update --latest --exact '!typescript'", "bun update --exact typescript@6"]
+run = "bun update --latest --exact"
 
 [tasks."auth0:upgrade"]
 description = "Upgrade the Auth0 Deploy CLI"

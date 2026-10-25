@@ -6,7 +6,7 @@
 
 リポジトリのルートから `mise` task を実行する。
 
-TypeScript は JavaScript Compiler API を提供する 6.0.3 に固定する。`openapi-typescript` 7.13.0 が使う `ts.factory` は TypeScript 7.0 では提供されず、OpenAPI 型の生成・検証が失敗するため、generator が対応するまで TypeScript 7 への更新を保留する。更新時は `mise run backend:check` で生成差分と型検査を確認する。
+TypeScript は公式のnpm aliasによる併用構成とする。`@typescript/native`を`typescript` 7系へ割り当て、型検査の`tsc`にはTS 7を使う。`typescript`は互換packageの`@typescript/typescript6`へ割り当て、`openapi-typescript`がimportするJavaScript Compiler APIを提供する。互換packageのCLI名は`tsc6`なので、`tsc`と衝突しない。更新時は`mise run backend:upgrade`の後、`mise run backend:check`で生成差分と型検査を確認する。[公式の併用方法](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0)を参照。
 
 1. `mise run backend:check` で OpenAPI 型の生成差分、TypeScript 型、2 つの D1 と認証・組織分離の統合テストを確認する。
 2. `mise run backend:dev` で 2 つのローカル D1 に migration と検証用レコードを適用し、`fnox` の dev profile から Auth0 設定と待受ポートを読み込み、`cf dev` で Worker を起動する。

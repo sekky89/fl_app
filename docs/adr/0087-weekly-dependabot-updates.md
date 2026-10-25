@@ -16,7 +16,7 @@ repositoryにはルートPub workspace、独立した`tools/architecture_lints`�
 - Pubはworkspace rootと独立したAnalyzer Pluginに別々の更新設定を置く。workspace memberごとの重複jobは作らない。
 - Riverpod関連packageはversion更新とsecurity更新のそれぞれでgroup化し、互換解決とコード生成を一組として確認する。group化だけで互換性の保証とはしない。
 - Bunには`bun` ecosystemを使い、3つのprojectを明示する。Androidは`gradle` ecosystemで検出する。
-- backendのTypeScriptは6系までとする。7系ではJavaScript compiler APIが削除され、現行の`openapi-typescript`が実行時に失敗することを確認したため、更新taskとDependabotの両方で7以上を除外する。generatorが対応した時点で再評価する。
+- backendは公式のnpm alias構成でTS 7と互換API用TS 6を併用する。`@typescript/native`を`npm:typescript`へ割り当てて`tsc`による型検査に使い、`typescript`を`npm:@typescript/typescript6`へ割り当てて`openapi-typescript`のJavaScript Compiler APIを維持する。当初のTS 6固定はユーザー提示の併用方法を確認して撤回し、DependabotのTS 7除外も解除する。generatorが新APIに対応した時点で互換packageの必要性を再評価する。
 - `target-branch`は指定せず、現在のdefault branchである`develop`を使用する。security updatesにも適用される設定を非default branch向け設定と分離してしまうことを避ける。
 - 存在しないworkflow、Gemfile、`Package.swift`向けのjobは作らない。対応する管理対象を導入した際に追加する。
 
@@ -51,3 +51,4 @@ repositoryにはルートPub workspace、独立した`tools/architecture_lints`�
 - [Dependabot supported ecosystems](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories)
 - [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
 - [Pub workspace manifest fetcher](https://github.com/dependabot/dependabot-core/blob/main/pub/lib/dependabot/pub/file_fetcher.rb)
+- [TypeScript公式のTS 6／7併用方法](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0)
