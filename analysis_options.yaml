@@ -1,4 +1,4 @@
-include: package:very_good_analysis/analysis_options.10.3.0.yaml
+include: package:very_good_analysis/analysis_options.11.0.0.yaml
 
 analyzer:
   exclude:
@@ -43,8 +43,8 @@ plugins:
       no_mutable_field_in_repository: true
       no_direct_repository_provider_read_in_screen: true
   # Analyzer plugins resolve outside pubspec.lock. Keep this aligned with the
-  # analyzer 13 / Riverpod 3.4 dependency generation used by this workspace.
-  riverpod_lint: 3.1.8
+  # analyzer 14 / Riverpod 3.4 plugin resolution used by this workspace.
+  riverpod_lint: 3.1.9
 
 formatter:
   page_width: 120

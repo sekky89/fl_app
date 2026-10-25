@@ -9,6 +9,6 @@ Official Dart analysis-server plugin. The application explicitly enables four li
 
 Only handwritten production lib sources are checked. Tests, generated folders, generated suffixes, generated localization files, and files with a generated-code header are excluded. Same-name local container/Ref classes are not Riverpod.
 
-The independent package pins analysis_server_plugin 0.3.18 and analyzer 13.3.0, with its own dependency lockfile, avoiding application dependency coupling. Run the repository mise architecture tasks; the test task exercises real resolved diagnostics with analyzer_testing.
+The independent package pins analysis_server_plugin 0.3.25 and analyzer 14.6.0, with its own dependency lockfile, avoiding application dependency coupling. Run the repository mise architecture tasks; the test task exercises real resolved diagnostics with analyzer_testing.
 
 When an intentional exception is necessary, use the plugin-namespaced ignore (for example `// ignore: architecture_lints/no_mutable_field_in_repository`) with a preceding reason. Do not suppress an entire rule to accommodate mutable business state. No automatic fix is provided: moving ownership or dependencies requires semantic judgment.

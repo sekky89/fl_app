@@ -158,7 +158,7 @@ final class _FakeSdk {
 
   Future<Credentials> renew() async {
     renewCalls++;
-    return renewFuture ?? current!;
+    return await (renewFuture ?? current!);
   }
 
   Future<Credentials?> restore() async {

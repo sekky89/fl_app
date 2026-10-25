@@ -316,7 +316,7 @@ final class BootstrapStore extends _$BootstrapStore {
       await expiry;
       return true;
     }
-    return _logoutRun ??= _signOut().whenComplete(() => _logoutRun = null);
+    return await (_logoutRun ??= _signOut().whenComplete(() => _logoutRun = null));
   }
 
   /// Clears SDK credentials and tears down an expired session.

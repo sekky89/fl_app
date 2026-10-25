@@ -234,7 +234,7 @@ final class _FakeAuthenticationService implements AuthenticationService {
   @override
   Future<AuthenticationState> restore() async {
     onRestore?.call();
-    if (restoreFuture case final future?) return future;
+    if (restoreFuture case final future?) return await future;
     final error = restoreError;
     restoreError = null;
     if (error != null) throw error;

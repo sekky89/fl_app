@@ -1,0 +1,49 @@
+version: 2
+
+# Follow the repository default branch (develop), including security updates.
+updates:
+  # Workspace members share the root pubspec.lock and update together.
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      riverpod:
+        patterns:
+          - '*riverpod*'
+      riverpod-security:
+        applies-to: security-updates
+        patterns:
+          - '*riverpod*'
+
+  # The Analyzer Plugin is a separate Pub resolution, outside the workspace.
+  - package-ecosystem: pub
+    directory: /tools/architecture_lints
+    schedule:
+      interval: weekly
+      day: monday
+
+  - package-ecosystem: bun
+    directories:
+      - /auth0
+      - /tools/checks
+    schedule:
+      interval: weekly
+      day: monday
+
+  - package-ecosystem: bun
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    ignore:
+      # openapi-typescript requires the JavaScript compiler API removed in TS 7.
+      - dependency-name: typescript
+        versions: [">=7"]
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+      day: monday

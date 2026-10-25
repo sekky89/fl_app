@@ -123,7 +123,7 @@ final class PickingFlowStore extends _$PickingFlowStore {
     if (state.busy || state.partnerId == null || !state.offices.any((row) => row.id == id)) return false;
     _generation++;
     state = state.copyWith(officeId: id, candidates: [], candidate: null, order: null, error: null, resultSaved: false);
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.retrievals(state.partnerId!, id);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -132,7 +132,7 @@ final class PickingFlowStore extends _$PickingFlowStore {
   /// Reloads this flow's current candidate scope after an explicit retry.
   Future<bool> reloadCandidates() async {
     if (state.partnerId == null || state.officeId == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.retrievals(state.partnerId!, state.officeId!);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -143,7 +143,7 @@ final class PickingFlowStore extends _$PickingFlowStore {
     if (state.busy || !state.candidates.any((row) => row.id == candidate.id)) return false;
     _generation++;
     state = state.copyWith(candidate: candidate, order: null, error: null, resultSaved: false);
-    return prepare();
+    return await prepare();
   }
 
   /// Creates a plan only after this flow's prerequisite selections.
@@ -151,7 +151,7 @@ final class PickingFlowStore extends _$PickingFlowStore {
     final candidate = state.candidate;
     if (candidate == null || state.busy) return false;
 
-    return _update('prepare:${candidate.id}', (key, generation) async {
+    return await _update('prepare:${candidate.id}', (key, generation) async {
       final order = await _repository.prepare(candidate, key);
       if (_active(generation)) {
         state = state.copyWith(
@@ -167,7 +167,7 @@ final class PickingFlowStore extends _$PickingFlowStore {
     final candidate = state.candidate;
     final order = state.order;
     if (candidate == null || order == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final updated = await _repository.prepare(
         candidate.copyWith(workOrderId: order.id),
         ref.read(logisticsOperationIdFactoryProvider)(),

@@ -10,22 +10,22 @@
     "test": "node --test --test-concurrency=1 test/*.test.ts"
   },
   "dependencies": {
-    "@notsplol/kysely-d1": "0.6.0",
+    "@notsplol/kysely-d1": "0.6.1",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "csv-parse": "7.0.3",
-    "drizzle-orm": "0.45.3",
-    "hono": "4.13.13",
-    "jose": "6.2.12",
-    "kysely": "0.29.6"
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.14",
+    "jose": "6.2.13",
+    "kysely": "0.29.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261004.1",
-    "@types/node": "26.6.4",
-    "cf": "1.0.0-beta.12",
+    "@cloudflare/workers-types": "5.20261025.1",
+    "@types/node": "26.6.5",
+    "cf": "1.0.0-beta.21",
     "drizzle-kit": "0.31.11",
     "openapi-typescript": "7.13.0",
-    "typescript": "5.9.3",
-    "wrangler": "4.147.0"
+    "typescript": "6.0.3",
+    "wrangler": "4.152.0"
   }
 }

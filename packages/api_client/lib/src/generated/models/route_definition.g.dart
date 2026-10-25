@@ -7,12 +7,12 @@ part of 'route_definition.dart';
 // **************************************************************************
 
 _RouteDefinition _$RouteDefinitionFromJson(Map<String, dynamic> json) => _RouteDefinition(
-  routeId: json['routeId'] as String,
-  screenId: json['screenId'] as String,
+  routeId: json['routeId'] as TechnicalId,
+  screenId: json['screenId'] as TechnicalId,
   path: json['path'] as String,
   presentation: RouteDefinitionPresentation.fromJson(json['presentation'] as String),
   scope: RouteDefinitionScope.fromJson(json['scope'] as String),
-  parentRouteId: json['parentRouteId'] as String?,
+  parentRouteId: json['parentRouteId'] as TechnicalId?,
 );
 
 Map<String, dynamic> _$RouteDefinitionToJson(_RouteDefinition instance) => <String, dynamic>{

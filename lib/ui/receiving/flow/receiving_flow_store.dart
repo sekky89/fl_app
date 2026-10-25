@@ -104,7 +104,7 @@ final class ReceivingFlowStore extends _$ReceivingFlowStore {
       error: null,
       resultSaved: false,
     );
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.arrivals(id);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -113,7 +113,7 @@ final class ReceivingFlowStore extends _$ReceivingFlowStore {
   /// Reloads this flow's current candidate scope after an explicit retry.
   Future<bool> reloadCandidates() async {
     if (state.partnerId == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.arrivals(state.partnerId!);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -132,7 +132,7 @@ final class ReceivingFlowStore extends _$ReceivingFlowStore {
     final candidate = state.candidate;
     if (candidate == null || state.busy) return false;
 
-    return _update('prepare:${candidate.id}:$containerSorting', (key, generation) async {
+    return await _update('prepare:${candidate.id}:$containerSorting', (key, generation) async {
       final order = await _repository.prepare(candidate, key, containerSorting: containerSorting);
       if (_active(generation)) {
         state = state.copyWith(
@@ -148,7 +148,7 @@ final class ReceivingFlowStore extends _$ReceivingFlowStore {
     final candidate = state.candidate;
     final order = state.order;
     if (candidate == null || order == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final updated = await _repository.prepare(
         candidate.copyWith(workOrderId: order.id),
         ref.read(logisticsOperationIdFactoryProvider)(),

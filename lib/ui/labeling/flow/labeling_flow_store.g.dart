@@ -44,7 +44,7 @@ final class LabelingFlowStoreProvider
   }
 }
 
-String _$labelingFlowStoreHash() => r'53d09f80ed98a04f1cc27d27ccfae231bb83c71f';
+String _$labelingFlowStoreHash() => r'c782b122c6ee829655acbf115cd0e4e71830b8c5';
 
 /// Owns labeling selections and logical mutation identities until flow exit.
 

@@ -24,11 +24,11 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
       final initial = await initialize();
       if (initial != null) return initial;
       if (!await auth0.hasValidCredentials()) return null;
-      return auth0.credentials(audience: configuration.audience, scopes: configuration.scopes);
+      return await auth0.credentials(audience: configuration.audience, scopes: configuration.scopes);
     }),
     signInCredentials: () => _runSdk(() async {
       await initialize();
-      return auth0.loginWithPopup(audience: configuration.audience, scopes: configuration.scopes);
+      return await auth0.loginWithPopup(audience: configuration.audience, scopes: configuration.scopes);
     }),
     signOutSdk: () => _runSdk(() => auth0.logout(returnToUrl: configuration.webReturnToUrl)),
     // The Web SDK exposes logout as its cache-clearing operation.
@@ -36,11 +36,15 @@ Auth0AuthenticationService createPlatformAuth0AuthenticationService(
     readCredentials: () => _runSdk(() async {
       await initialize();
       if (!await auth0.hasValidCredentials()) return null;
-      return auth0.credentials(audience: configuration.audience, scopes: configuration.scopes, cacheMode: CacheMode.on);
+      return await auth0.credentials(
+        audience: configuration.audience,
+        scopes: configuration.scopes,
+        cacheMode: CacheMode.on,
+      );
     }),
     renewCredentials: () => _runSdk(() async {
       await initialize();
-      return auth0.credentials(
+      return await auth0.credentials(
         audience: configuration.audience,
         scopes: configuration.scopes,
         cacheMode: CacheMode.off,

@@ -6,6 +6,8 @@
 
 リポジトリのルートから `mise` task を実行する。
 
+TypeScript は JavaScript Compiler API を提供する 6.0.3 に固定する。`openapi-typescript` 7.13.0 が使う `ts.factory` は TypeScript 7.0 では提供されず、OpenAPI 型の生成・検証が失敗するため、generator が対応するまで TypeScript 7 への更新を保留する。更新時は `mise run backend:check` で生成差分と型検査を確認する。
+
 1. `mise run backend:check` で OpenAPI 型の生成差分、TypeScript 型、2 つの D1 と認証・組織分離の統合テストを確認する。
 2. `mise run backend:dev` で 2 つのローカル D1 に migration と検証用レコードを適用し、`fnox` の dev profile から Auth0 設定と待受ポートを読み込み、`cf dev` で Worker を起動する。
 3. アプリは dev flavor の Auth0 組織でログインし、API 用 access token を付けて Worker に接続する。トークンがない場合は 401、未登録の組織は 403 を返す。

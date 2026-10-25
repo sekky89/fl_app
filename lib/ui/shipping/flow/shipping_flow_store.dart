@@ -128,7 +128,7 @@ final class ShippingFlowStore extends _$ShippingFlowStore {
       error: null,
       resultSaved: false,
     );
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.shipments(state.partnerId!, id);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -137,7 +137,7 @@ final class ShippingFlowStore extends _$ShippingFlowStore {
   /// Reloads this flow's current candidate scope after an explicit retry.
   Future<bool> reloadCandidates() async {
     if (state.partnerId == null || state.destinationOfficeId == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.shipments(state.partnerId!, state.destinationOfficeId!);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -148,8 +148,8 @@ final class ShippingFlowStore extends _$ShippingFlowStore {
     if (state.busy || !state.candidates.any((row) => row.id == candidate.id)) return false;
     _generation++;
     state = state.copyWith(candidate: candidate, order: null, upstreamOrders: [], error: null, resultSaved: false);
-    if (candidate.workOrderId != null || candidate.stockType == 'DC') return prepare();
-    return _read((generation) async {
+    if (candidate.workOrderId != null || candidate.stockType == 'DC') return await prepare();
+    return await _read((generation) async {
       final orders = await _repository.receiptOrders(candidate);
       if (_active(generation)) state = state.copyWith(upstreamOrders: orders);
     });
@@ -163,7 +163,7 @@ final class ShippingFlowStore extends _$ShippingFlowStore {
       state = state.copyWith(error: 'invalid_input');
       return false;
     }
-    return _update('prepare:${candidate.id}:$upstreamOrderId', (key, generation) async {
+    return await _update('prepare:${candidate.id}:$upstreamOrderId', (key, generation) async {
       final order = await _repository.prepare(candidate, key, upstreamWorkOrderId: upstreamOrderId);
       if (_active(generation)) {
         state = state.copyWith(
@@ -179,7 +179,7 @@ final class ShippingFlowStore extends _$ShippingFlowStore {
     final candidate = state.candidate;
     final order = state.order;
     if (candidate == null || order == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final updated = await _repository.prepare(
         candidate.copyWith(workOrderId: order.id),
         ref.read(logisticsOperationIdFactoryProvider)(),

@@ -7,7 +7,7 @@ part of 'field_error.dart';
 // **************************************************************************
 
 _FieldError _$FieldErrorFromJson(Map<String, dynamic> json) => _FieldError(
-  fieldId: json['fieldId'] as String,
+  fieldId: json['fieldId'] as TechnicalId,
   code: json['code'] as String,
   parameters: (json['parameters'] as List<dynamic>)
       .map((e) => ErrorParameter.fromJson(e as Map<String, dynamic>))

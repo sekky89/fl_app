@@ -112,11 +112,7 @@ test("structure validator accepts the contract and reports missing or unowned pa
 test("import boundaries reject layer, cross-feature, and production Widgetbook imports", () =>
   withRoot((root) => {
     const appLib = createAppStructure(root);
-    write(
-      appLib,
-      "infrastructure/sample/repository.dart",
-      "import 'package:fl_app/app/providers/repository.dart';\n",
-    );
+    write(appLib, "infrastructure/sample/repository.dart", "import 'package:fl_app/app/providers/repository.dart';\n");
     write(appLib, "app/session/controller.dart", "import 'package:fl_app/routing/business_screen_registry.dart';\n");
     write(appLib, "ui/sample/page.dart", "import 'package:fl_app/ui/workflow/page.dart';\n");
     write(appLib, "ui/menu/page.dart", "import 'package:fl_app/infrastructure/session/repository.dart';\n");

@@ -12,6 +12,11 @@ Flutterを中心としたDart Pub workspaceです。
 依存関係はルートの`pubspec.yaml`と`pubspec.lock`で一元管理します。初回セットアップと依存更新はリポジトリルートで
 `mise run pub:get`を実行してください。
 
+依存packageをmajor versionも含めて更新する場合は`mise run dependencies:upgrade`を実行します。
+Pub workspace、独立したarchitecture lint、3つのBun projectのmanifestとlockfileを更新するため、
+差分を確認し、`FNOX_PROFILE=dev mise run verify:poc`と変更対象のnative buildを検証してください。
+toolchainは`mise upgrade --local --bump --no-prune`で更新し、JavaとGradle等の互換性も確認します。
+
 ## 開発コマンド
 
 すべてリポジトリルートから実行します。
@@ -42,8 +47,8 @@ Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリ�
 
 ## Dart／Flutter lint
 
-全workspaceで`very_good_analysis 10.3.0`を共通の基準にします。Very Good CLIはテスト等の実行ツールで、
-lintルールは別パッケージのVery Good Analysisが提供します。10.3.0はこのworkspaceのDart 3.12と互換性があり、
+全workspaceで`very_good_analysis 11.0.0`を共通の基準にします。Very Good CLIはテスト等の実行ツールで、
+lintルールは別パッケージのVery Good Analysisが提供します。11.0.0はこのworkspaceのDart 3.13と互換性があり、
 依存とincludeを固定してルールの意図しない変更を防ぎます。
 
 - 型安全性: strict casts／inference／raw types、dynamic呼び出しの検出

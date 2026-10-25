@@ -44,7 +44,7 @@ final class ShippingFlowStoreProvider
   }
 }
 
-String _$shippingFlowStoreHash() => r'4e55e7668c4c9da0e9e8fcbfba6592c783fb3494';
+String _$shippingFlowStoreHash() => r'44a15e44afca151d6d2401aa55e161166270221b';
 
 /// Owns shipping selections and logical mutation identities until flow exit.
 

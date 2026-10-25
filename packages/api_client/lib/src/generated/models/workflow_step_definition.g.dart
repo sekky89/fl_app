@@ -7,9 +7,9 @@ part of 'workflow_step_definition.dart';
 // **************************************************************************
 
 _WorkflowStepDefinition _$WorkflowStepDefinitionFromJson(Map<String, dynamic> json) => _WorkflowStepDefinition(
-  stepId: json['stepId'] as String,
-  screenId: json['screenId'] as String,
-  routeId: json['routeId'] as String,
+  stepId: json['stepId'] as TechnicalId,
+  screenId: json['screenId'] as TechnicalId,
+  routeId: json['routeId'] as TechnicalId,
   title: LocalizedText.fromJson(json['title'] as Map<String, dynamic>),
 );
 

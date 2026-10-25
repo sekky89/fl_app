@@ -115,7 +115,7 @@ final class SortingFlowStore extends _$SortingFlowStore {
       error: null,
       resultSaved: false,
     );
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.sortingTargets(id);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -129,13 +129,13 @@ final class SortingFlowStore extends _$SortingFlowStore {
       return false;
     }
     state = state.copyWith(destinationOfficeId: id, containerSorting: containerSorting, error: null);
-    return prepare();
+    return await prepare();
   }
 
   /// Reloads this flow's current candidate scope after an explicit retry.
   Future<bool> reloadCandidates() async {
     if (state.partnerId == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final candidates = await _repository.sortingTargets(state.partnerId!);
       if (_active(generation)) state = state.copyWith(candidates: candidates);
     });
@@ -166,7 +166,7 @@ final class SortingFlowStore extends _$SortingFlowStore {
     final candidate = state.candidate;
     if (candidate == null || state.busy) return false;
 
-    return _update('prepare:${candidate.id}:${state.containerSorting}', (key, generation) async {
+    return await _update('prepare:${candidate.id}:${state.containerSorting}', (key, generation) async {
       final order = await _repository.prepare(candidate, key, containerSorting: state.containerSorting);
       if (_active(generation)) {
         state = state.copyWith(
@@ -182,7 +182,7 @@ final class SortingFlowStore extends _$SortingFlowStore {
     final candidate = state.candidate;
     final order = state.order;
     if (candidate == null || order == null) return false;
-    return _read((generation) async {
+    return await _read((generation) async {
       final updated = await _repository.prepare(
         candidate.copyWith(workOrderId: order.id),
         ref.read(logisticsOperationIdFactoryProvider)(),

@@ -21,4 +21,4 @@ dev_dependencies:
   json_serializable: ^6.11.2
   retrofit_generator: ^10.2.9
   swagger_parser: ^1.44.3
-  very_good_analysis: 10.3.0
+  very_good_analysis: 11.0.0

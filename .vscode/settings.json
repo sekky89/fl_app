@@ -1,4 +1,4 @@
 {
-    "git.enabled": false,
+    "git.enabled": true,
     "dart.lineLength": 120
 }

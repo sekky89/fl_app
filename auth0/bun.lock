@@ -5,7 +5,7 @@
     "": {
       "name": "@fl-app/auth0-config",
       "devDependencies": {
-        "auth0-deploy-cli": "8.44.0",
+        "auth0-deploy-cli": "9.2.0",
       },
     },
   },
@@ -32,9 +32,9 @@
 
     "async": ["async@3.2.6", "", {}, "sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA=="],
 
-    "auth0": ["auth0@6.4.0", "", { "dependencies": { "auth0-legacy": "npm:auth0@^4.37.1", "jose": "^5.0.0", "uuid": "^11.1.1" } }, "sha512-5F63B8R1s+CasVQXDcxVhSZiDcJSFHqCcCAgHkHfIdNrD/buON0FoQrAlVtZ8q3Z51UlIx6///1ef6YUhwkZIw=="],
+    "auth0": ["auth0@7.6.0", "", { "dependencies": { "auth0-legacy": "npm:auth0@^4.37.1", "jose": "^5.0.0", "uuid": "^11.1.1" } }, "sha512-EBkk9LgFF1d5KlpL6Zy4J13g6DJcXJgw4FOOFwMeK/EFpFOiq1ALlbVKJSg/xHbTikaxDG+htzJzwCXbrkae4Q=="],
 
-    "auth0-deploy-cli": ["auth0-deploy-cli@8.44.0", "", { "dependencies": { "@clack/prompts": "1.4.0", "ajv": "^6.12.6", "auth0": "^6.3.0", "chalk": "5.6.2", "dot-prop": "^5.3.0", "fs-extra": "^10.1.0", "js-yaml": "^4.1.1", "lodash": "^4.18.1", "mkdirp": "^1.0.4", "nconf": "^0.13.0", "promise-pool-executor": "^1.1.1", "sanitize-filename": "^1.6.4", "undici": "^7.24.3", "winston": "^3.19.0", "yargs": "^15.4.1" }, "bin": { "a0deploy": "lib/index.js" } }, "sha512-pMK156gfLFRgkCcd93vETDuXiCA4fQeVcj9Z2CSr1YZvpDB0+qBWpQtyJt1A6848eDzo0wpKe9XVDN8Ub/+xFg=="],
+    "auth0-deploy-cli": ["auth0-deploy-cli@9.2.0", "", { "dependencies": { "@clack/prompts": "1.4.0", "ajv": "^6.12.6", "auth0": "^7.6.0", "chalk": "5.6.2", "dot-prop": "^5.3.0", "fs-extra": "^10.1.0", "js-yaml": "^4.1.1", "lodash": "^4.18.1", "mkdirp": "^1.0.4", "nconf": "^0.13.0", "promise-pool-executor": "^1.1.1", "sanitize-filename": "^1.6.4", "undici": "^7.24.3", "winston": "^3.19.0", "yargs": "^15.4.1" }, "bin": { "a0deploy": "lib/index.js" } }, "sha512-C1NMM0XI+NPds/bTmsKB8Vf96uWK82t9dtSEm3n7nbAN8FIFXOjINTL6ekRjTuiZJtkHW6tywjFYnZXpTIon/A=="],
 
     "auth0-legacy": ["auth0@4.37.1", "", { "dependencies": { "jose": "^4.13.2", "undici-types": "^6.15.0", "uuid": "11.1.1" } }, "sha512-o9ca0P+hHSUbiwOSFW+DS2GmCA5c6T6E1UJZhWcgKmjAI2Aid16wLzY4/y+XNFb7Im1rM+wQc5YkkNZuTy5FOw=="],
 
@@ -170,9 +170,9 @@
 
     "truncate-utf8-bytes": ["truncate-utf8-bytes@1.0.2", "", { "dependencies": { "utf8-byte-length": "^1.0.1" } }, "sha512-95Pu1QXQvruGEhv62XCMO3Mm90GscOCClvrIUwCM0PYOXK3kaF3l3sIHxx71ThJfcbM2O5Au6SO3AWCSEfW4mQ=="],
 
-    "undici": ["undici@7.30.0", "", {}, "sha512-dkrQXeHSaoamnItlYbmzG0wFYrM0ZwDxCIg0A7aKjTyyhh9svRzCNFEzV+Vm05/yehjCzjDZ31KXfGEjYSztDQ=="],
+    "undici": ["undici@7.30.1", "", {}, "sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg=="],
 
-    "undici-types": ["undici-types@6.29.0", "", {}, "sha512-yzE4aF6qGj7fE8lu8fE8LonY07kmMXs20QR1bG3JGJ+jXrVTLtgUBieEr74AQRChYyqHrhJm9IktT337qOQhng=="],
+    "undici-types": ["undici-types@6.29.1", "", {}, "sha512-8ewZRMhr1pEZVOUITV/cBrtH8iz6juS76jNqam5zXA1LQuTjM5CcidoAEIp8u+3OJc7EWKfMhW7CBD2xJJVh4A=="],
 
     "universalify": ["universalify@2.0.1", "", {}, "sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw=="],
 

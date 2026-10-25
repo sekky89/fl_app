@@ -451,7 +451,7 @@ final class LogisticsApiGateway {
       options: options,
     )).data;
     await service.upload(job.jobId, bytes, uploadKey, encoding);
-    return importStatus(job.jobId);
+    return await importStatus(job.jobId);
   });
 
   /// Import status.

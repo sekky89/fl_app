@@ -655,7 +655,8 @@ Native Launch Screen（flutter_native_splash）
 
 ## 依存関係管理／Architecture Decision
 
-- DependabotまたはRenovateを用いて、Pub package、GitHub Actions、Bundler、Gradle、SwiftPMの更新を継続的に検出する。利用するbotと更新頻度はCI導入時に一つへ統一する。
+- Dependabotを依存更新botとし、毎週月曜日に既存のPub workspace、独立したAnalyzer Plugin、Bun project、Android Gradleの更新を検出する（ADR 0087）。設定は`.github/dependabot.yml`で管理し、更新PRはrepositoryのdefault branchへ向ける。
+- GitHub Actions、Bundler、SwiftPMは、botが更新できる管理対象manifestの導入時に検出対象へ追加する。`mise`管理のtoolchainとXcode／Flutter生成物だけで管理されるSwiftPM依存は現状のDependabot設定の対象外とし、`mise`経由の更新とplatform検証を継続する。設定のdefault branch反映、GitHub側の実行結果とsecurity updates設定の確認をもって稼働確認とする。
 - dependencyのmajor updateは自動mergeせず、migration note、最低OS、SPM、Privacy Manifest、権限、ライセンス、native binary／asset、release sizeへの影響を確認する。
 - Flutter、Riverpod、go_router、Drift、認証、画像認識、audio、OTA等の基盤dependencyを更新した場合は、関連するarchitecture contract test、Web build、対象native buildを実行する。
 - Semgrepは`mise`でversionを固定し、Dart AST／patternで判定できる単純なarchitecture違反をrule test付きで検査する。所有scope、同じ意味のstateの二重保持、Storeへのaction配置の妥当性等の意味判断はSemgrepへ委ねず、architecture testとreviewで補完する。
