@@ -2,6 +2,8 @@
 
 Flutterを中心としたDart Pub workspaceです。
 
+設計文書は[設計・開発ドキュメント](docs/concept.md)から参照してください。共通ガイドと、このリポジトリの採用設定・業務仕様を分けて記載しています。
+
 ## 構成
 
 - repository root: iOS／Androidを主対象とするFlutterアプリ兼Pub workspace root
@@ -104,7 +106,7 @@ flavorは`FNOX_PROFILE`で`dev`、`stg`、`prod`のいずれかを必ず選択�
 Auth0について静的に検証するのは、fnox上のdomain/client ID宣言とnative application ID／bundle ID、callback schemeの
 対応材料までです。tenantに登録された完全なcallback URLとの一致は、実Auth0環境を用いる統合検証で別途確認します。
 
-検証項目と実機計測条件は[`docs/poc_verification_runbook.md`](docs/poc_verification_runbook.md)を参照してください。
+検証項目と実機計測条件は[品質基盤と移行状況](docs/project/quality.md)を参照してください。
 
 ## Marionette／Patrol MCP
 
