@@ -2,6 +2,9 @@ import 'package:design_system/design_system.dart' as ds;
 
 /// Identifiers that establish which screen is currently visible.
 abstract final class ScreenSemanticIds {
+  /// Invalid scalar route arguments, before a business screen is initialized.
+  static const invalidRoute = ds.SemanticId('screen.invalid-route');
+
   /// Startup failure screen root.
   static const startupFailure = ds.SemanticId('screen.startup-failure');
 

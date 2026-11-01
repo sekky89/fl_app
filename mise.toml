@@ -1,13 +1,13 @@
 [tools]
 "vfox:jdx/vfox-android-sdk" = "23.0"
-flutter = { version = "3.47.8", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_date_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ [replace(#.version, "-stable", ""), #.release_date] })', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
-fnox = { version = "1", workflow = "release.yml" }
-age = "1"
-java = "27"
+flutter = { version = "3.47.9", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_date_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ [replace(#.version, "-stable", ""), #.release_date] })', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
+fnox = { version = "1.45.0", workflow = "release.yml" }
+age = "1.3.2"
+java = "27.0.1+0"
 lefthook = "2.2.2"
 ruby = "4.0.9"
 bun = "1.4.4"
-node = "26.12.1"
+node = "26.13.0"
 
 [settings.ruby]
 compile = false
@@ -116,7 +116,17 @@ run = "sdkmanager --install"
 description = "Analyze every package in the Dart workspace"
 dir = "{{config_root}}"
 depends = ["architecture:lints:prepare", "generate:dart:fixture"]
-run = "dart analyze --fatal-infos"
+run = ["dart analyze --fatal-infos", "mise run analyze:dcl", "mise run analyze:dcl:verify"]
+
+[tasks."analyze:dcl"]
+description = "Enforce policy-derived DCL rules across hand-written workspace Dart sources"
+dir = "{{config_root}}"
+run = "dart run tools/dart/check_dcl.dart"
+
+[tasks."analyze:dcl:verify"]
+description = "Verify DCL IDE/CLI parity, intentional violation failures and generated-source exclusion"
+dir = "{{config_root}}"
+run = "dart run tools/dart/check_dcl.dart --verify"
 
 [tasks."change:impact"]
 description = "Report dependency impact and verification cost for paths or the current Git changes"

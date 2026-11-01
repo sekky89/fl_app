@@ -14,6 +14,8 @@ void main() {
     copiedAttributes['routeId'] = 'changed';
     expect(copiedContext.attributes['routeId'], 'next');
 
+    // Contexts contain only observed attributes; this sparse map intentionally omits other enum keys.
+    // ignore: dart_code_linter/avoid-missing-enum-constant-in-map
     final fingerprints = {ReleaseTelemetryContextKey.routeId: 'h_12345678'};
     final record = ReleaseTelemetryRecord(
       event: AppLogEvent.navigationIntentRejected,
@@ -24,6 +26,8 @@ void main() {
     fingerprints[ReleaseTelemetryContextKey.routeId] = 'changed';
     expect(record.context[ReleaseTelemetryContextKey.routeId], 'h_12345678');
     expect(() => record.context[ReleaseTelemetryContextKey.flavor] = 'value', throwsUnsupportedError);
+    // The replacement context is another sparse snapshot, not an exhaustive enum lookup.
+    // ignore: dart_code_linter/avoid-missing-enum-constant-in-map
     final copiedFingerprints = {ReleaseTelemetryContextKey.routeId: 'h_87654321'};
     final copiedRecord = record.copyWith(context: copiedFingerprints);
     copiedFingerprints[ReleaseTelemetryContextKey.routeId] = 'changed';

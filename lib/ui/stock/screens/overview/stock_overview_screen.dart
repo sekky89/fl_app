@@ -1,12 +1,12 @@
+import 'dart:async';
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/stock/flow/stock_flow_data.dart';
-import 'package:fl_app/ui/stock/flow/stock_stages.dart';
 import 'package:fl_app/ui/stock/screens/overview/stock_overview_view_model.dart';
+import 'package:fl_app/ui/stock/screens/stock_stages.dart';
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,16 +15,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class StockOverviewScreen extends ConsumerWidget {
   /// Creates the stock overview screen value.
   const StockOverviewScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(stockOverviewViewModelProvider);
     final vm = ref.read(stockOverviewViewModelProvider.notifier);
-    final state = ref.watch(stockFlowDataProvider);
+    final state = view;
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,
       onConsumed: vm.consumeNavigation,
+      onChildReturned: () => unawaited(vm.refreshStock()),
       logger: ref.watch(appLoggerProvider),
       child: FlowFrame(
         screenId: ScreenSemanticIds.stockOverview,

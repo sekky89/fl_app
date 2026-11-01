@@ -1,32 +1,50 @@
 import 'dart:async';
-
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/putaway/flow/putaway_flow_store.dart';
 import 'package:fl_app/ui/putaway/screens/putaway_widgets.dart';
 import 'package:fl_app/ui/putaway/screens/work/putaway_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent putaway work screen connected to its dedicated flow.
+/// Independent putaway work screen with route-owned state.
 class PutawayWorkScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const PutawayWorkScreen({super.key});
+  /// Creates a route-owned screen from validated scalar route parameters.
+  const PutawayWorkScreen({
+    required this.candidateId,
+    required this.sourceLocationId,
+    required this.destinationLocationId,
+    super.key,
+  });
+
+  /// Validated route identity.
+  final int candidateId;
+
+  /// Validated route identity.
+  final int sourceLocationId;
+
+  /// Validated route identity.
+  final int destinationLocationId;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(putawayFlowStoreProvider);
-    final view = ref.watch(putawayWorkViewModelProvider);
-    final model = ref.read(putawayWorkViewModelProvider.notifier);
+    final input = PutawayWorkInput(
+      candidateId: candidateId,
+      sourceLocationId: sourceLocationId,
+      destinationLocationId: destinationLocationId,
+    );
+    final view = ref.watch(putawayWorkViewModelProvider(input));
+    final model = ref.read(putawayWorkViewModelProvider(input).notifier);
+    final data = view;
     final l10n = AppLocalizations.of(context);
 
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,
       onConsumed: model.consumeNavigation,
+      onChildReturned: () => unawaited(model.reload()),
       logger: ref.watch(appLoggerProvider),
       child: PutawayPage(
         id: ScreenSemanticIds.putawayWork,

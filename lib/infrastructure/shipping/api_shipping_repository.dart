@@ -30,8 +30,8 @@ final class ApiShippingRepository implements ShippingRepository {
   Future<void> ship(LogisticsWorkCommand command, String operationKey) =>
       gateway.executeWork(command.copyWith(kind: 'shipping'), operationKey);
   @override
-  Future<({List<LogisticsStock> stocks, List<LogisticsReservation> reservations})> allocations(int ownerOrgId) async =>
-      (stocks: await gateway.stocks(ownerOrgId), reservations: await gateway.reservations());
+  Future<LogisticsAllocations> allocations(int ownerOrgId) async =>
+      LogisticsAllocations(stocks: await gateway.stocks(ownerOrgId), reservations: await gateway.reservations());
   @override
   Future<List<LogisticsWorkOrder>> receiptOrders(LogisticsCandidate candidate) async {
     final orders = await gateway.upstreamOrders(candidate.itemVariantId);

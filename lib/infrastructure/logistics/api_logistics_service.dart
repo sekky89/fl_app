@@ -5,6 +5,7 @@ import 'package:fl_app/domain/core/operation_cancellation.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
+import 'package:fl_app/infrastructure/api/runtime/api_request_coalescing_interceptor.dart';
 import 'package:fl_app/infrastructure/logistics/logistics_label_printer.dart';
 import 'package:flutter/services.dart';
 
@@ -34,7 +35,18 @@ final class ApiLogisticsService {
     final removeChild = cancellation?.addListener(scope.cancel);
     try {
       return await ApiRequestExecutor().execute(
-        (token) => action(RequestOptions(cancelToken: token)),
+        (token) => action(
+          RequestOptions(
+            cancelToken: token,
+            extra: {
+              if (cancellation != null)
+                ApiRequestCoalescingInterceptor.ownerCancellationKey: ApiRequestCancellation(
+                  isCancelled: () => cancellation.isCancelled,
+                  addListener: cancellation.addListener,
+                ),
+            },
+          ),
+        ),
         cancellation: scope.cancellation,
       );
     } on ApiTransportException catch (error) {
@@ -44,11 +56,28 @@ final class ApiLogisticsService {
         if (cause is Error) throw cause;
         rethrow;
       }
+      if (error.kind == ApiTransportFailureKind.requestIdentityConflict) {
+        throw const LogisticsFailure('request.idempotency_conflict');
+      }
+      if (error.kind == ApiTransportFailureKind.requestSnapshotUnsupported) {
+        throw const LogisticsFailure('invalid_input', outcome: LogisticsFailureOutcome.notApplied);
+      }
       final body = error.responseBody;
       final code = body is Map && body['code'] is String ? body['code'] as String : 'unavailable';
+      final status = error.statusCode;
+      final rejected =
+          status != null &&
+          status >= 400 &&
+          status < 500 &&
+          !const {
+            'request.in_progress',
+            'request.expired_idempotency_key',
+            'request.idempotency_conflict',
+          }.contains(code);
       throw LogisticsFailure(
         code,
         retryable: error.statusCode == null || error.statusCode == 503 || error.statusCode == 409,
+        outcome: rejected ? LogisticsFailureOutcome.notApplied : LogisticsFailureOutcome.unknown,
       );
     } on FormatException {
       throw const LogisticsFailure('invalid_response');
@@ -72,6 +101,7 @@ final class ApiLogisticsService {
       data: bytes,
       options: Options(
         contentType: 'text/csv',
+        extra: options.extra,
         headers: {
           'Accept-Language': language(),
           'Idempotency-Key': operationKey,

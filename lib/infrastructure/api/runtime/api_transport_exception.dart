@@ -15,6 +15,12 @@ enum ApiTransportFailureKind {
   /// The server returned an unsuccessful HTTP response.
   httpResponse,
 
+  /// The same logical identity was reused with a different request.
+  requestIdentityConflict,
+
+  /// The update body cannot be detached for safe replay.
+  requestSnapshotUnsupported,
+
   /// The failure could not be classified more precisely.
   unknown,
 }

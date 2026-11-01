@@ -1,32 +1,41 @@
 import 'dart:async';
-
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/picking/flow/picking_flow_store.dart';
 import 'package:fl_app/ui/picking/screens/picking_widgets.dart';
 import 'package:fl_app/ui/picking/screens/work/picking_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent picking work screen connected to its dedicated flow.
+/// Independent picking work screen with route-owned state.
 class PickingWorkScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const PickingWorkScreen({super.key});
+  /// Creates a route-owned screen from validated scalar route parameters.
+  const PickingWorkScreen({required this.partnerId, required this.officeId, required this.candidateId, super.key});
+
+  /// Validated route identity.
+  final int partnerId;
+
+  /// Validated route identity.
+  final int officeId;
+
+  /// Validated route identity.
+  final int candidateId;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(pickingFlowStoreProvider);
-    final view = ref.watch(pickingWorkViewModelProvider);
-    final model = ref.read(pickingWorkViewModelProvider.notifier);
+    final input = PickingWorkInput(partnerId: partnerId, officeId: officeId, candidateId: candidateId);
+    final view = ref.watch(pickingWorkViewModelProvider(input));
+    final model = ref.read(pickingWorkViewModelProvider(input).notifier);
+    final data = view;
     final l10n = AppLocalizations.of(context);
 
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,
       onConsumed: model.consumeNavigation,
+      onChildReturned: () => unawaited(model.reload()),
       logger: ref.watch(appLoggerProvider),
       child: PickingPage(
         id: ScreenSemanticIds.pickingWork,

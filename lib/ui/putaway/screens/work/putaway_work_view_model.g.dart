@@ -8,27 +8,34 @@ part of 'putaway_work_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 
 @ProviderFor(PutawayWorkViewModel)
-final putawayWorkViewModelProvider = PutawayWorkViewModelProvider._();
+final putawayWorkViewModelProvider = PutawayWorkViewModelFamily._();
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 final class PutawayWorkViewModelProvider extends $NotifierProvider<PutawayWorkViewModel, PutawayWorkViewState> {
-  /// Owns local screen behavior and delegates business actions to its dedicated flow.
-  PutawayWorkViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'putawayWorkViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Owns this screen's reads, updates, retry identities and immutable draft.
+  PutawayWorkViewModelProvider._({
+    required PutawayWorkViewModelFamily super.from,
+    required PutawayWorkInput super.argument,
+  }) : super(
+         retry: null,
+         name: r'putawayWorkViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$putawayWorkViewModelHash();
+
+  @override
+  String toString() {
+    return r'putawayWorkViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -38,14 +45,56 @@ final class PutawayWorkViewModelProvider extends $NotifierProvider<PutawayWorkVi
   Override overrideWithValue(PutawayWorkViewState value) {
     return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<PutawayWorkViewState>(value));
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PutawayWorkViewModelProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
-String _$putawayWorkViewModelHash() => r'bf7c3fcf09c66b75332ed2b6963f361619839950';
+String _$putawayWorkViewModelHash() => r'35cd5ec3cf2cda770240fc7a3e620e57c900c6ab';
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
+
+final class PutawayWorkViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          PutawayWorkViewModel,
+          PutawayWorkViewState,
+          PutawayWorkViewState,
+          PutawayWorkViewState,
+          PutawayWorkInput
+        > {
+  PutawayWorkViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'putawayWorkViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Owns this screen's reads, updates, retry identities and immutable draft.
+
+  PutawayWorkViewModelProvider call(PutawayWorkInput input) =>
+      PutawayWorkViewModelProvider._(argument: input, from: this);
+
+  @override
+  String toString() => r'putawayWorkViewModelProvider';
+}
+
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 
 abstract class _$PutawayWorkViewModel extends $Notifier<PutawayWorkViewState> {
-  PutawayWorkViewState build();
+  late final _$args = ref.$arg as PutawayWorkInput;
+  PutawayWorkInput get input => _$args;
+
+  PutawayWorkViewState build(PutawayWorkInput input);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -58,6 +107,6 @@ abstract class _$PutawayWorkViewModel extends $Notifier<PutawayWorkViewState> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

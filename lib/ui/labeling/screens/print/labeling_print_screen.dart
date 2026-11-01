@@ -6,21 +6,28 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/labeling/flow/labeling_flow_store.dart';
 import 'package:fl_app/ui/labeling/screens/labeling_widgets.dart';
 import 'package:fl_app/ui/labeling/screens/print/labeling_print_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent labeling print screen connected to its dedicated flow.
+/// Independent labeling print screen with screen-owned reads, input, and updates.
 class LabelingPrintScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const LabelingPrintScreen({super.key});
+  /// Creates a screen from validated scalar route arguments.
+  const LabelingPrintScreen({required this.partnerId, required this.candidateId, super.key});
+
+  /// Route-owned partnerId.
+  final int partnerId;
+
+  /// Route-owned candidateId.
+  final int candidateId;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(labelingFlowStoreProvider);
-    final view = ref.watch(labelingPrintViewModelProvider);
-    final model = ref.read(labelingPrintViewModelProvider.notifier);
+    final input = LabelingPrintInput(partnerId: partnerId, candidateId: candidateId);
+    final view = ref.watch(labelingPrintViewModelProvider(input));
+    final model = ref.read(labelingPrintViewModelProvider(input).notifier);
+    final data = view;
     final l10n = AppLocalizations.of(context);
     final labelingAllowed = data.order?.steps.any((step) => step.kind == 'labeling') ?? false;
 

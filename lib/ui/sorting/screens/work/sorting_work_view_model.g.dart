@@ -8,27 +8,34 @@ part of 'sorting_work_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns screen reads and updates through its Repository Interface.
 
 @ProviderFor(SortingWorkViewModel)
-final sortingWorkViewModelProvider = SortingWorkViewModelProvider._();
+final sortingWorkViewModelProvider = SortingWorkViewModelFamily._();
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns screen reads and updates through its Repository Interface.
 final class SortingWorkViewModelProvider extends $NotifierProvider<SortingWorkViewModel, SortingWorkViewState> {
-  /// Owns local screen behavior and delegates business actions to its dedicated flow.
-  SortingWorkViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'sortingWorkViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Owns screen reads and updates through its Repository Interface.
+  SortingWorkViewModelProvider._({
+    required SortingWorkViewModelFamily super.from,
+    required SortingWorkInput super.argument,
+  }) : super(
+         retry: null,
+         name: r'sortingWorkViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$sortingWorkViewModelHash();
+
+  @override
+  String toString() {
+    return r'sortingWorkViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -38,14 +45,56 @@ final class SortingWorkViewModelProvider extends $NotifierProvider<SortingWorkVi
   Override overrideWithValue(SortingWorkViewState value) {
     return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<SortingWorkViewState>(value));
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is SortingWorkViewModelProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
-String _$sortingWorkViewModelHash() => r'01c6b89d799594dab0f6a1300aa4dec2148e27aa';
+String _$sortingWorkViewModelHash() => r'b6040e77df3f3b5e5a78640a6f87165b55acdd90';
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns screen reads and updates through its Repository Interface.
+
+final class SortingWorkViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          SortingWorkViewModel,
+          SortingWorkViewState,
+          SortingWorkViewState,
+          SortingWorkViewState,
+          SortingWorkInput
+        > {
+  SortingWorkViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'sortingWorkViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Owns screen reads and updates through its Repository Interface.
+
+  SortingWorkViewModelProvider call(SortingWorkInput input) =>
+      SortingWorkViewModelProvider._(argument: input, from: this);
+
+  @override
+  String toString() => r'sortingWorkViewModelProvider';
+}
+
+/// Owns screen reads and updates through its Repository Interface.
 
 abstract class _$SortingWorkViewModel extends $Notifier<SortingWorkViewState> {
-  SortingWorkViewState build();
+  late final _$args = ref.$arg as SortingWorkInput;
+  SortingWorkInput get input => _$args;
+
+  SortingWorkViewState build(SortingWorkInput input);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -58,6 +107,6 @@ abstract class _$SortingWorkViewModel extends $Notifier<SortingWorkViewState> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

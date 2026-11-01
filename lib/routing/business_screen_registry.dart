@@ -1,21 +1,16 @@
 import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
+import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/routing/business_route_parameters.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
-import 'package:fl_app/ui/imports/flow/imports_flow_host.dart';
+import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/imports/screens/imports_screens.dart';
-import 'package:fl_app/ui/labeling/flow/labeling_flow_host.dart';
 import 'package:fl_app/ui/labeling/screens/labeling_screens.dart';
-import 'package:fl_app/ui/picking/flow/picking_flow_host.dart';
 import 'package:fl_app/ui/picking/screens/picking_screens.dart';
-import 'package:fl_app/ui/putaway/flow/putaway_flow_host.dart';
 import 'package:fl_app/ui/putaway/screens/putaway_screens.dart';
-import 'package:fl_app/ui/receiving/flow/receiving_flow_host.dart';
 import 'package:fl_app/ui/receiving/screens/receiving_screens.dart';
-import 'package:fl_app/ui/shipping/flow/shipping_flow_host.dart';
 import 'package:fl_app/ui/shipping/screens/shipping_screens.dart';
-import 'package:fl_app/ui/sorting/flow/sorting_flow_host.dart';
 import 'package:fl_app/ui/sorting/screens/sorting_screens.dart';
-import 'package:fl_app/ui/stock/flow/stock_flow_host.dart';
 import 'package:fl_app/ui/stock/screens/stock_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,35 +19,74 @@ import 'package:go_router/go_router.dart';
 typedef BusinessScreenBuilder = Widget Function(BuildContext context, GoRouterState state);
 
 /// Screens implemented by independently owned workflow features.
-final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map.unmodifiable({
-  BusinessScreenIds.receivingPartner: (context, state) => const ReceivingPartnerScreen(),
-  BusinessScreenIds.receivingItem: (context, state) => const ReceivingItemScreen(),
-  BusinessScreenIds.receivingWork: (context, state) => const ReceivingWorkScreen(),
-  BusinessScreenIds.putawayItem: (context, state) => const PutawayItemScreen(),
-  BusinessScreenIds.putawayLocation: (context, state) => const PutawayLocationScreen(),
-  BusinessScreenIds.putawayWork: (context, state) => const PutawayWorkScreen(),
-  BusinessScreenIds.pickingPartner: (context, state) => const PickingPartnerScreen(),
-  BusinessScreenIds.pickingOffice: (context, state) => const PickingOfficeScreen(),
-  BusinessScreenIds.pickingItem: (context, state) => const PickingItemScreen(),
-  BusinessScreenIds.pickingWork: (context, state) => const PickingWorkScreen(),
-  BusinessScreenIds.labelingPartner: (context, state) => const LabelingPartnerScreen(),
-  BusinessScreenIds.labelingItem: (context, state) => const LabelingItemScreen(),
-  BusinessScreenIds.labelingPrint: (context, state) => const LabelingPrintScreen(),
-  BusinessScreenIds.sortingPartner: (context, state) => const SortingPartnerScreen(),
-  BusinessScreenIds.sortingItem: (context, state) => const SortingItemScreen(),
-  BusinessScreenIds.sortingDestination: (context, state) => const SortingDestinationScreen(),
-  BusinessScreenIds.sortingWork: (context, state) => const SortingWorkScreen(),
-  BusinessScreenIds.shippingPartner: (context, state) => const ShippingPartnerScreen(),
-  BusinessScreenIds.shippingDestination: (context, state) => const ShippingDestinationScreen(),
-  BusinessScreenIds.shippingInspection: (context, state) => const ShippingInspectionScreen(),
-  BusinessScreenIds.stockOverview: (context, state) => const StockOverviewScreen(),
-  BusinessScreenIds.stockEdit: (context, state) => const StockEditScreen(),
-  BusinessScreenIds.stockReservations: (context, state) => const StockReservationsScreen(),
-  BusinessScreenIds.stockCounts: (context, state) => const StockCountsScreen(),
-  BusinessScreenIds.importsScope: (context, state) => const ImportsScopeScreen(),
-  BusinessScreenIds.importsSettings: (context, state) => const ImportsSettingsScreen(),
-  BusinessScreenIds.importsUpload: (context, state) => const ImportsUploadScreen(),
-});
+final Map<String, BusinessScreenBuilder> businessScreenRegistry = Map<String, BusinessScreenBuilder>.unmodifiable(
+  <String, BusinessScreenBuilder>{
+    BusinessScreenIds.receivingPartner: (context, state) => const ReceivingPartnerScreen(),
+    BusinessScreenIds.receivingItem: (context, state) =>
+        ReceivingItemScreen(partnerId: _requiredId(state, 'partnerId')),
+    BusinessScreenIds.receivingWork: (context, state) =>
+        ReceivingWorkScreen(partnerId: _requiredId(state, 'partnerId'), candidateId: _requiredId(state, 'candidateId')),
+    BusinessScreenIds.putawayItem: (context, state) => const PutawayItemScreen(),
+    BusinessScreenIds.putawayLocation: (context, state) =>
+        PutawayLocationScreen(candidateId: _requiredId(state, 'candidateId')),
+    BusinessScreenIds.putawayWork: (context, state) => PutawayWorkScreen(
+      candidateId: _requiredId(state, 'candidateId'),
+      sourceLocationId: _requiredId(state, 'sourceLocationId'),
+      destinationLocationId: _requiredId(state, 'destinationLocationId'),
+    ),
+    BusinessScreenIds.pickingPartner: (context, state) => const PickingPartnerScreen(),
+    BusinessScreenIds.pickingOffice: (context, state) =>
+        PickingOfficeScreen(partnerId: _requiredId(state, 'partnerId')),
+    BusinessScreenIds.pickingItem: (context, state) =>
+        PickingItemScreen(partnerId: _requiredId(state, 'partnerId'), officeId: _requiredId(state, 'officeId')),
+    BusinessScreenIds.pickingWork: (context, state) => PickingWorkScreen(
+      partnerId: _requiredId(state, 'partnerId'),
+      officeId: _requiredId(state, 'officeId'),
+      candidateId: _requiredId(state, 'candidateId'),
+    ),
+    BusinessScreenIds.labelingPartner: (context, state) => const LabelingPartnerScreen(),
+    BusinessScreenIds.labelingItem: (context, state) => LabelingItemScreen(partnerId: _requiredId(state, 'partnerId')),
+    BusinessScreenIds.labelingPrint: (context, state) =>
+        LabelingPrintScreen(partnerId: _requiredId(state, 'partnerId'), candidateId: _requiredId(state, 'candidateId')),
+    BusinessScreenIds.sortingPartner: (context, state) => const SortingPartnerScreen(),
+    BusinessScreenIds.sortingItem: (context, state) => SortingItemScreen(partnerId: _requiredId(state, 'partnerId')),
+    BusinessScreenIds.sortingDestination: (context, state) => SortingDestinationScreen(
+      partnerId: _requiredId(state, 'partnerId'),
+      candidateId: _requiredId(state, 'candidateId'),
+    ),
+    BusinessScreenIds.sortingWork: (context, state) => SortingWorkScreen(
+      partnerId: _requiredId(state, 'partnerId'),
+      candidateId: _requiredId(state, 'candidateId'),
+      destinationOfficeId: _requiredId(state, 'destinationOfficeId'),
+      containerSorting: _requiredFlag(state, 'containerSorting'),
+    ),
+    BusinessScreenIds.shippingPartner: (context, state) => const ShippingPartnerScreen(),
+    BusinessScreenIds.shippingDestination: (context, state) =>
+        ShippingDestinationScreen(partnerId: _requiredId(state, 'partnerId')),
+    BusinessScreenIds.shippingInspection: (context, state) => ShippingInspectionScreen(
+      partnerId: _requiredId(state, 'partnerId'),
+      destinationOfficeId: _requiredId(state, 'destinationOfficeId'),
+    ),
+    BusinessScreenIds.stockOverview: (context, state) => const StockOverviewScreen(),
+    BusinessScreenIds.stockEdit: (context, state) =>
+        StockEditScreen(ownerOrgId: _requiredId(state, 'ownerOrgId'), stockId: _requiredId(state, 'stockId')),
+    BusinessScreenIds.stockReservations: (context, state) =>
+        StockReservationsScreen(ownerOrgId: _requiredId(state, 'ownerOrgId')),
+    BusinessScreenIds.stockCounts: (context, state) => StockCountsScreen(
+      ownerOrgId: _requiredId(state, 'ownerOrgId'),
+      stockId: _optionalId(state, 'stockId'),
+      countId: _optionalId(state, 'countId'),
+    ),
+    BusinessScreenIds.importsScope: (context, state) => const ImportsScopeScreen(),
+    BusinessScreenIds.importsSettings: (context, state) =>
+        ImportsSettingsScreen(partnerId: _requiredId(state, 'partnerId'), officeId: _optionalId(state, 'officeId')),
+    BusinessScreenIds.importsUpload: (context, state) => ImportsUploadScreen(
+      partnerId: _requiredId(state, 'partnerId'),
+      settingId: _requiredId(state, 'settingId'),
+      officeId: _optionalId(state, 'officeId'),
+    ),
+  },
+);
 
 /// Builds a route and its declared descendants from a validated route graph.
 GoRoute buildRegisteredBusinessRoute(
@@ -66,7 +100,19 @@ GoRoute buildRegisteredBusinessRoute(
   return GoRoute(
     path: path,
     name: dynamicRouteName(definition.routeId),
-    builder: builder,
+    builder: (context, state) {
+      try {
+        validateBusinessRouteParameters(definition.screenId, state.uri, pathParameters: state.pathParameters);
+        return builder(context, state);
+      } on FormatException {
+        return Semantics(
+          identifier: ScreenSemanticIds.invalidRoute.value,
+          child: Scaffold(
+            body: Center(child: Text(AppLocalizations.of(context).logisticsCheckTheRequiredSelectionsAndQuantity)),
+          ),
+        );
+      }
+    },
     routes: [
       for (final child in definitions.where((route) => route.parentRouteId == definition.routeId))
         buildRegisteredBusinessRoute(child, definitions: definitions, parentPath: definition.path),
@@ -74,15 +120,9 @@ GoRoute buildRegisteredBusinessRoute(
   );
 }
 
-/// Retains only the feature state belonging to the active business route subtree.
-Widget buildRegisteredBusinessFlowHost({required Widget child, required String workflowId}) => switch (workflowId) {
-  'receiving' => ReceivingFlowHost(child: child),
-  'putaway' => PutawayFlowHost(child: child),
-  'picking' => PickingFlowHost(child: child),
-  'labeling' => LabelingFlowHost(child: child),
-  'sorting' => SortingFlowHost(child: child),
-  'shipping' => ShippingFlowHost(child: child),
-  'stock' => StockFlowHost(child: child),
-  'imports' => ImportsFlowHost(child: child),
-  _ => throw StateError('Unsupported workflow: $workflowId'),
-};
+int _requiredId(GoRouterState state, String name) =>
+    BusinessRouteParameters(state.uri, state.pathParameters).requiredId(name);
+int? _optionalId(GoRouterState state, String name) =>
+    BusinessRouteParameters(state.uri, state.pathParameters).optionalId(name);
+bool _requiredFlag(GoRouterState state, String name) =>
+    BusinessRouteParameters(state.uri, state.pathParameters).requiredFlag(name);

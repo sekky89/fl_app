@@ -15,12 +15,10 @@ import 'package:fl_app/domain/session/business_screen_id.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/stock/stock_repository.dart';
 import 'package:fl_app/routing/app_router.dart';
-import 'package:fl_app/ui/imports/flow/imports_flow_data.dart';
-import 'package:fl_app/ui/imports/flow/imports_flow_store.dart';
-import 'package:fl_app/ui/imports/flow/imports_upload_store.dart';
-import 'package:fl_app/ui/stock/flow/stock_count_store.dart';
-import 'package:fl_app/ui/stock/flow/stock_flow_data.dart';
-import 'package:fl_app/ui/stock/flow/stock_flow_store.dart';
+import 'package:fl_app/ui/imports/screens/scope/imports_scope_view_model.dart';
+import 'package:fl_app/ui/imports/screens/upload/imports_upload_view_model.dart';
+import 'package:fl_app/ui/stock/screens/counts/stock_counts_view_model.dart';
+import 'package:fl_app/ui/stock/screens/overview/stock_overview_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,7 +28,7 @@ import '../support/fixture_session_repository.dart';
 void main() {
   for (final workflow in ['stock', 'imports']) {
     for (final exit in ['menu', 'logout', 'expiry']) {
-      testWidgets('$workflow child survives pop, cancels on $exit, and re-enters cleanly', (tester) async {
+      testWidgets('$workflow preserves parent input on pop and cancels child work on $exit', (tester) async {
         final stock = _StockRepository();
         final imports = _ImportsRepository();
         final configuration = _configuration(workflow);
@@ -47,65 +45,51 @@ void main() {
         addTearDown(container.dispose);
         await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const App()));
         await tester.pumpAndSettle();
-        expect(container.read(sessionViewProvider), isA<SessionReady>());
         final router = container.read(routerProvider)..go('/$workflow');
         await tester.pumpAndSettle();
-
-        late final Future<void> pending;
-        late final Object owner;
         if (workflow == 'stock') {
-          final flow = container.read(stockFlowStoreProvider.notifier);
-          owner = flow;
-          flow.setOwner(1);
-          await flow.refreshStock();
-          flow.selectCount(_count);
+          container.read(stockOverviewViewModelProvider.notifier).setOwner(1);
         } else {
-          final flow = container.read(importsFlowStoreProvider.notifier);
-          owner = flow;
-          flow
-            ..setPartner(1)
-            ..editSetting(_setting)
-            ..setCsv('value');
-          await flow.importCsv();
+          container.read(importsScopeViewModelProvider.notifier).setPartner(1);
         }
-        await tester.pump();
-        unawaited(router.push<void>('/$workflow/${workflow == 'stock' ? 'counts' : 'settings'}'));
+        await tester.pumpAndSettle();
+        final screen = workflow == 'stock' ? BusinessScreenIds.stockCounts : BusinessScreenIds.importsUpload;
+        final path = configuration.routes.singleWhere((route) => route.screenId == screen).path;
+        final destination = workflow == 'stock' ? '$path?ownerOrgId=1&countId=1' : '$path?partnerId=1&settingId=1';
+        unawaited(router.push<void>(destination));
         await tester.pumpAndSettle();
         router.pop();
         await tester.pumpAndSettle();
-        expect(
-          workflow == 'stock'
-              ? container.read(stockFlowStoreProvider.notifier)
-              : container.read(importsFlowStoreProvider.notifier),
-          same(owner),
-        );
-
         if (workflow == 'stock') {
-          expect(container.read(stockFlowDataProvider).selectedCount, _count);
-          pending = container.read(stockFlowStoreProvider.notifier).recordCount(2);
+          expect(container.read(stockOverviewViewModelProvider).ownerOrgId, 1);
         } else {
-          expect(container.read(importsFlowDataProvider).importJob?.id, 1);
-          pending = container.read(importsFlowStoreProvider.notifier).refreshImport();
+          expect(container.read(importsScopeViewModelProvider).partnerId, 1);
+        }
+        unawaited(router.push<void>(destination));
+        await tester.pumpAndSettle();
+        late Future<void> pending;
+        if (workflow == 'stock') {
+          final vm = container.read(stockCountsViewModelProvider(1, countId: 1).notifier)..setQuantity('2');
+          pending = vm.recordCount();
+        } else {
+          final vm = container.read(importsUploadViewModelProvider(1, 1).notifier)..setCsv('value');
+          await vm.importCsv();
+          pending = vm.refreshImport();
         }
         await tester.pump();
         final cancellation = workflow == 'stock' ? stock.cancellation : imports.cancellation;
         expect(cancellation, isNotNull);
         expect(cancellation!.isCancelled, isFalse);
-
         switch (exit) {
           case 'menu':
             router.go('/menu');
           case 'logout':
-            expect(await container.read(bootstrapStoreProvider.notifier).logout(), isTrue);
+            await container.read(bootstrapStoreProvider.notifier).logout();
           case 'expiry':
             await container.read(bootstrapStoreProvider.notifier).authenticationExpired();
         }
         await tester.pumpAndSettle();
         expect(cancellation.isCancelled, isTrue);
-        expect(container.exists(stockFlowStoreProvider), isFalse);
-        expect(container.exists(importsFlowStoreProvider), isFalse);
-        expect(container.exists(stockCountStoreProvider), isFalse);
-        expect(container.exists(importsUploadStoreProvider), isFalse);
         if (workflow == 'stock') {
           stock.pending.complete(_count.copyWith(countedQuantity: 2, version: 2));
         } else {
@@ -121,11 +105,9 @@ void main() {
         router.go('/$workflow');
         await tester.pumpAndSettle();
         if (workflow == 'stock') {
-          expect(container.read(stockFlowStoreProvider.notifier), isNot(same(owner)));
-          expect(container.read(stockFlowDataProvider).selectedCount, isNull);
+          expect(container.read(stockOverviewViewModelProvider).ownerOrgId, isNull);
         } else {
-          expect(container.read(importsFlowStoreProvider.notifier), isNot(same(owner)));
-          expect(container.read(importsFlowDataProvider).importJob, isNull);
+          expect(container.read(importsScopeViewModelProvider).partnerId, isNull);
         }
         await tester.pumpWidget(const SizedBox());
         await tester.pumpAndSettle();
@@ -226,7 +208,8 @@ class _StockRepository implements StockRepository {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  Never noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Unexpected test dependency call: ${invocation.memberName}');
 }
 
 class _ImportsRepository implements ImportsRepository {
@@ -234,6 +217,8 @@ class _ImportsRepository implements ImportsRepository {
   OperationCancellation? cancellation;
   @override
   Future<LogisticsMasters> masters() async => _masters;
+  @override
+  Future<List<LogisticsCsvSetting>> csvSettings(int orgId, int? officeId) async => [_setting];
   @override
   Future<LogisticsImportJob> importCsv(
     LogisticsCsvSetting setting,
@@ -256,7 +241,8 @@ class _ImportsRepository implements ImportsRepository {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  Never noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Unexpected test dependency call: ${invocation.memberName}');
 }
 
 class _Authentication implements AuthenticationService {

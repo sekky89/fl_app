@@ -1,6 +1,8 @@
 // Auth0Configuration is an immutable, value-equal startup snapshot and is a stable family key.
 // ignore_for_file: provider_parameters
 
+import 'dart:async';
+
 import 'package:fl_app/app/app.dart';
 import 'package:fl_app/app/composition/feedback/user_feedback_providers.dart';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
@@ -59,7 +61,7 @@ Future<void> bootstrap({AppConfigLoader configLoader = const PlatformAppConfigLo
         ),
         startupRequiredSdkInitializerProvider.overrideWith((ref) => ref.read(audioFeedbackServiceProvider).initialize),
         audioFeedbackServiceProvider.overrideWith((ref) {
-          ref.onDispose(feedback.audio.dispose);
+          ref.onDispose(() => unawaited(feedback.audio.dispose()));
           return feedback.audio;
         }),
         if (logging != null) appLoggerProvider.overrideWithValue(logging.logger),

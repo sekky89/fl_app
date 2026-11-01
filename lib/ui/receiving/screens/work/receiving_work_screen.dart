@@ -1,32 +1,38 @@
 import 'dart:async';
-
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/receiving/flow/receiving_flow_store.dart';
 import 'package:fl_app/ui/receiving/screens/receiving_widgets.dart';
 import 'package:fl_app/ui/receiving/screens/work/receiving_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent receiving work screen connected to its dedicated flow.
+/// Independent receiving work screen with route-owned state.
 class ReceivingWorkScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const ReceivingWorkScreen({super.key});
+  /// Creates a route-owned screen from validated scalar route parameters.
+  const ReceivingWorkScreen({required this.partnerId, required this.candidateId, super.key});
+
+  /// Validated route identity.
+  final int partnerId;
+
+  /// Validated route identity.
+  final int candidateId;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(receivingFlowStoreProvider);
-    final view = ref.watch(receivingWorkViewModelProvider);
-    final model = ref.read(receivingWorkViewModelProvider.notifier);
+    final input = ReceivingWorkInput(partnerId: partnerId, candidateId: candidateId);
+    final view = ref.watch(receivingWorkViewModelProvider(input));
+    final model = ref.read(receivingWorkViewModelProvider(input).notifier);
+    final data = view;
     final l10n = AppLocalizations.of(context);
 
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,
       onConsumed: model.consumeNavigation,
+      onChildReturned: () => unawaited(model.reload()),
       logger: ref.watch(appLoggerProvider),
       child: ReceivingPage(
         id: ScreenSemanticIds.receivingWork,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -92,12 +94,14 @@ class _UiEffectListenerState<T extends UiEffect> extends State<UiEffectListener<
 
   void _schedule(T? effect) {
     if (effect == null || !_handled.add(effect.id)) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) return;
-      if (widget.consumption == UiEffectConsumption.beforeHandling) widget.onConsumed(effect.id);
-      await widget.onEffect(context, effect);
-      if (mounted && widget.consumption == UiEffectConsumption.afterHandling) widget.onConsumed(effect.id);
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_deliver(effect)));
+  }
+
+  Future<void> _deliver(T effect) async {
+    if (!mounted) return;
+    if (widget.consumption == UiEffectConsumption.beforeHandling) widget.onConsumed(effect.id);
+    await widget.onEffect(context, effect);
+    if (mounted && widget.consumption == UiEffectConsumption.afterHandling) widget.onConsumed(effect.id);
   }
 
   @override

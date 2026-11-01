@@ -27,7 +27,11 @@ class _StartupSessionHostState extends ConsumerState<StartupSessionHost> {
     final session = ref.watch(sessionViewProvider);
     return switch (session) {
       SessionBootstrap(failure: final failure?) => StartupFailureScreen(failure: failure),
-      _ => const SessionLoadingScreen(),
+      SessionBootstrap(failure: null) ||
+      SessionUnauthenticated() ||
+      SessionLoading() ||
+      SessionReady() ||
+      SessionLoadError() => const SessionLoadingScreen(),
     };
   }
 }

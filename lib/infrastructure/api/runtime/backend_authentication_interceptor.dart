@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:fl_app/domain/auth/authentication.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
+import 'package:fl_app/infrastructure/api/runtime/api_request_coalescing_interceptor.dart';
 
 /// Refreshes rejected credentials once before ending the active login session.
 final class BackendAuthenticationInterceptor extends Interceptor {
@@ -26,7 +27,7 @@ final class BackendAuthenticationInterceptor extends Interceptor {
   /// Identifies the authentication attempt that started each request.
   final int Function()? currentAuthenticationGeneration;
 
-  static const _requestGenerationKey = '_fl_app_authentication_generation';
+  static const String _requestGenerationKey = apiAuthenticationGenerationKey;
   static const _retriedKey = '_fl_app_authentication_retried';
 
   /// Receives an unexpected teardown failure without replacing the HTTP error.
@@ -35,7 +36,7 @@ final class BackendAuthenticationInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     if (currentAuthenticationGeneration case final current?) {
-      options.extra[_requestGenerationKey] = current();
+      options.extra.putIfAbsent(_requestGenerationKey, current);
     }
     handler.next(options);
   }
@@ -72,7 +73,7 @@ final class BackendAuthenticationInterceptor extends Interceptor {
       // Backend authorization runs before the operation handler, so its 401
       // guarantees that this request has not applied a business update.
       err.requestOptions.extra[_retriedKey] = true;
-      handler.resolve(await _dio.fetch<dynamic>(err.requestOptions));
+      handler.resolve(await _dio.fetch<Object?>(err.requestOptions));
     } on AuthenticationException catch (error) {
       if (error.kind == AuthenticationFailureKind.expired) {
         if (current == null || requestGeneration == current()) await _expireSession();

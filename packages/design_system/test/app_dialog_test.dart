@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart' as ds;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +43,7 @@ void main() {
       MaterialApp(
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () async {
+            onPressed: () => unawaited(() async {
               await ds.showNotificationDialog(
                 context: context,
                 semanticId: const ds.SemanticId('dialog.notice'),
@@ -51,7 +53,7 @@ void main() {
                 okLabel: 'OK',
               );
               acknowledged = true;
-            },
+            }()),
             child: const Text('Open'),
           ),
         ),

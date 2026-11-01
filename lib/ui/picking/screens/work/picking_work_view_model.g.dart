@@ -8,27 +8,34 @@ part of 'picking_work_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 
 @ProviderFor(PickingWorkViewModel)
-final pickingWorkViewModelProvider = PickingWorkViewModelProvider._();
+final pickingWorkViewModelProvider = PickingWorkViewModelFamily._();
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 final class PickingWorkViewModelProvider extends $NotifierProvider<PickingWorkViewModel, PickingWorkViewState> {
-  /// Owns local screen behavior and delegates business actions to its dedicated flow.
-  PickingWorkViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'pickingWorkViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Owns this screen's reads, updates, retry identities and immutable draft.
+  PickingWorkViewModelProvider._({
+    required PickingWorkViewModelFamily super.from,
+    required PickingWorkInput super.argument,
+  }) : super(
+         retry: null,
+         name: r'pickingWorkViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$pickingWorkViewModelHash();
+
+  @override
+  String toString() {
+    return r'pickingWorkViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -38,14 +45,56 @@ final class PickingWorkViewModelProvider extends $NotifierProvider<PickingWorkVi
   Override overrideWithValue(PickingWorkViewState value) {
     return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<PickingWorkViewState>(value));
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PickingWorkViewModelProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
-String _$pickingWorkViewModelHash() => r'4a75206696ca7347b70058efc318cf4c46576a20';
+String _$pickingWorkViewModelHash() => r'27e952dd1938bf5daddf2938669fc30f93b9b06f';
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
+
+final class PickingWorkViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          PickingWorkViewModel,
+          PickingWorkViewState,
+          PickingWorkViewState,
+          PickingWorkViewState,
+          PickingWorkInput
+        > {
+  PickingWorkViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'pickingWorkViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Owns this screen's reads, updates, retry identities and immutable draft.
+
+  PickingWorkViewModelProvider call(PickingWorkInput input) =>
+      PickingWorkViewModelProvider._(argument: input, from: this);
+
+  @override
+  String toString() => r'pickingWorkViewModelProvider';
+}
+
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 
 abstract class _$PickingWorkViewModel extends $Notifier<PickingWorkViewState> {
-  PickingWorkViewState build();
+  late final _$args = ref.$arg as PickingWorkInput;
+  PickingWorkInput get input => _$args;
+
+  PickingWorkViewState build(PickingWorkInput input);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -58,6 +107,6 @@ abstract class _$PickingWorkViewModel extends $Notifier<PickingWorkViewState> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

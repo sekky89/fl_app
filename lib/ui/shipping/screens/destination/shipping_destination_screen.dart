@@ -1,77 +1,19 @@
-import 'dart:async';
-
-import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/app/composition/logging/logging_providers.dart';
-import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/shipping/flow/shipping_flow_store.dart';
-import 'package:fl_app/ui/shipping/screens/destination/shipping_destination_view_model.dart';
-import 'package:fl_app/ui/shipping/screens/shipping_widgets.dart';
+import 'package:fl_app/ui/shipping/screens/selection/shipping_selection_screen.dart';
+import 'package:fl_app/ui/shipping/screens/selection/shipping_selection_view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent shipping destination screen connected to its dedicated flow.
-class ShippingDestinationScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const ShippingDestinationScreen({super.key});
+/// Connects scalar route arguments to this screen's independent owner.
+class ShippingDestinationScreen extends StatelessWidget {
+  /// Creates a screen from validated route input.
+  const ShippingDestinationScreen({required this.partnerId, super.key});
+
+  /// Validated route scope.
+  final int partnerId;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(shippingFlowStoreProvider);
-    final view = ref.watch(shippingDestinationViewModelProvider);
-    final model = ref.read(shippingDestinationViewModelProvider.notifier);
-    final l10n = AppLocalizations.of(context);
-
-    return NavigationIntentExecutor(
-      configuration: ref.watch(sessionViewProvider).configuration,
-      intent: view.navigationIntent,
-      onConsumed: model.consumeNavigation,
-      logger: ref.watch(appLoggerProvider),
-      child: ShippingPage(
-        id: ScreenSemanticIds.shippingDestination,
-        title: l10n.logisticsShipping,
-        busy: data.busy,
-        error: data.error,
-        back: model.back,
-        retry: () => unawaited(model.reload()),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: ds.AppSpacing.medium),
-              child: ShippingField(
-                id: LogisticsSemanticIds.itemSearch,
-                label: l10n.logisticsSearchChoices,
-                value: view.search,
-                enabled: !data.busy,
-                onChanged: model.search,
-              ),
-            ),
-            Expanded(
-              child: Builder(
-                builder: (context) {
-                  final rows = model.visibleRows();
-                  if (rows.isEmpty) return Center(child: Text(l10n.emptyList));
-                  return ListView.builder(
-                    itemCount: rows.length,
-                    itemBuilder: (context, index) {
-                      final row = rows[index];
-                      return Semantics(
-                        identifier: LogisticsSemanticIds.officeRow(row.id).value,
-                        child: ds.ListTile(
-                          title: Text(row.label),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: data.busy ? null : () => unawaited(model.choose(row.id)),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ShippingSelectionScreen(
+    input: ShippingSelectionInput.destination(partnerId: partnerId),
+    semanticId: ScreenSemanticIds.shippingDestination,
+  );
 }

@@ -18,5 +18,5 @@ abstract interface class PickingRepository {
   Future<void> pick(LogisticsWorkCommand command, String operationKey);
 
   /// Reads only outbound allocations for this selected owner.
-  Future<({List<LogisticsStock> stocks, List<LogisticsReservation> reservations})> allocations(int ownerOrgId);
+  Future<LogisticsAllocations> allocations(int ownerOrgId);
 }

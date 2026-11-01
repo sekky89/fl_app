@@ -484,20 +484,21 @@ export const validateStateOwnerPlacement = (appLib = join(REPOSITORY_ROOT, "lib"
     const isCoreOwner = parts[1] === "core";
     const isScreenOwner = parts.includes("screens");
     const isFlowOwner = parts.includes("flow");
+    const isResponsibilityOwner = parts[2] === "stores" && parts.length >= 5;
     return [
-      ...(parts.includes("view_models") || (!isCoreOwner && !isScreenOwner && !isFlowOwner)
+      ...(parts.includes("view_models") || (!isCoreOwner && !isScreenOwner && !isFlowOwner && !isResponsibilityOwner)
         ? [
-            `${relativePath}: UI state owner ${ownerClasses.join(", ")} must be placed under screens/<screen>, flow, or ui/core`,
+            `${relativePath}: UI state owner ${ownerClasses.join(", ")} must be placed under screens/<screen>, stores/<responsibility>, flow (migration), or ui/core`,
           ]
         : []),
       ...(isFlowOwner && !/\bbuild\s*\(\s*\)/.test(content)
         ? [`${relativePath}: the single active Business flow state owner must use a parameterless build`]
         : []),
-      ...(isFlowOwner &&
+      ...((isFlowOwner || isResponsibilityOwner) &&
       /@Riverpod\s*\([^)]*keepAlive\s*:\s*true[^)]*\)\s*(?:(?:final|abstract|base)\s+)*class\s+\w+(?:Store|Controller|ViewModel)\b/.test(
         content,
       )
-        ? [`${relativePath}: Business flow state owners must auto-dispose when their route host leaves`]
+        ? [`${relativePath}: Short-lived state owners must auto-dispose when their owner leaves`]
         : []),
     ];
   });

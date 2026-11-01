@@ -6,21 +6,27 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/sorting/flow/sorting_flow_store.dart';
 import 'package:fl_app/ui/sorting/screens/destination/sorting_destination_view_model.dart';
 import 'package:fl_app/ui/sorting/screens/sorting_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent sorting destination screen connected to its dedicated flow.
+/// Independent sorting destination screen with screen-owned reads, input, and updates.
 class SortingDestinationScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const SortingDestinationScreen({super.key});
+  /// Creates a screen from validated scalar route arguments.
+  const SortingDestinationScreen({required this.partnerId, required this.candidateId, super.key});
+
+  /// Selected partner scope.
+  final int partnerId;
+
+  /// Selected candidate identity.
+  final int candidateId;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(sortingFlowStoreProvider);
-    final view = ref.watch(sortingDestinationViewModelProvider);
-    final model = ref.read(sortingDestinationViewModelProvider.notifier);
+    final input = SortingDestinationInput(partnerId: partnerId, candidateId: candidateId);
+    final view = ref.watch(sortingDestinationViewModelProvider(input));
+    final model = ref.read(sortingDestinationViewModelProvider(input).notifier);
+    final data = view;
     final l10n = AppLocalizations.of(context);
 
     return NavigationIntentExecutor(
@@ -51,7 +57,7 @@ class SortingDestinationScreen extends ConsumerWidget {
               child: SwitchListTile(
                 title: Text(l10n.logisticsContainerSorting),
                 value: view.containerSorting,
-                onChanged: data.busy || data.order != null ? null : (value) => model.containerSorting(value: value),
+                onChanged: data.busy ? null : (value) => model.containerSorting(value: value),
               ),
             ),
             SortingAction(

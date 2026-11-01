@@ -12,15 +12,20 @@ import '../support/fixture_session_repository.dart';
 
 void main() {
   test('queued session navigation is discarded after router disposal', () async {
-    var session = const SessionState.bootstrap();
-    final container = ProviderContainer(overrides: [sessionViewProvider.overrideWith((ref) => session)])
-      ..read(routerProvider);
-    session = SessionState.unauthenticated(appConfig: _configuration);
-    container
-      ..invalidate(sessionViewProvider)
-      ..read(sessionViewProvider)
-      ..dispose();
-    await Future<void>.delayed(Duration.zero);
+    await expectLater(
+      Future<void>.sync(() async {
+        var session = const SessionState.bootstrap();
+        final container = ProviderContainer(overrides: [sessionViewProvider.overrideWith((ref) => session)])
+          ..read(routerProvider);
+        session = SessionState.unauthenticated(appConfig: _configuration);
+        container
+          ..invalidate(sessionViewProvider)
+          ..read(sessionViewProvider)
+          ..dispose();
+        await Future<void>.delayed(Duration.zero);
+      }),
+      completes,
+    );
   });
 
   test('session graph changes preserve the router instance', () async {

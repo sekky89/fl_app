@@ -42,6 +42,28 @@ plugins:
       no_provider_container_in_production: true
       no_mutable_field_in_repository: true
       no_direct_repository_provider_read_in_screen: true
+  # Keep modern Analysis Server diagnostics and CLI rules aligned.
+  dart_code_linter:
+    version: 4.4.4
+    diagnostics:
+      avoid-cascade-after-if-null: warning
+      avoid-double-slash-imports: warning
+      avoid-dynamic: warning
+      avoid-global-state: warning
+      avoid-missing-enum-constant-in-map: warning
+      avoid-non-exhaustive-switch-on-sealed-classes: warning
+      avoid-passing-async-when-sync-expected: warning
+      avoid-unrelated-type-assertions: warning
+      no-equal-then-else: warning
+      prefer-commenting-analyzer-ignores: warning
+      missing-test-assertion: warning
+      always-remove-listener: warning
+      avoid-shrink-wrap-in-lists: warning
+      avoid-unnecessary-setstate: warning
+      use-setstate-synchronously: warning
+      check-for-equals-in-render-object-setters: warning
+      consistent-update-render-object: warning
+      avoid-non-configurable-callbacks-in-init-state: warning
   # Analyzer plugins resolve outside pubspec.lock. Keep this aligned with the
   # analyzer 14 / Riverpod 3.4 plugin resolution used by this workspace.
   riverpod_lint: 3.1.9
@@ -49,3 +71,52 @@ plugins:
 formatter:
   page_width: 120
   trailing_commas: automate
+
+# Correctness/lifecycle rules supplement VGA; formatting remains dart format's responsibility.
+dart_code_linter:
+  rules-exclude:
+    - "**/generated/**"
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gen.dart"
+    - "**/*.drift.dart"
+    - "**/*.mocks.dart"
+    - "**/*.gr.dart"
+    - lib/l10n/app_localizations*.dart
+  rules:
+    - avoid-cascade-after-if-null:
+        severity: warning
+    - avoid-double-slash-imports:
+        severity: warning
+    - avoid-dynamic:
+        severity: warning
+    - avoid-global-state:
+        severity: warning
+    - avoid-missing-enum-constant-in-map:
+        severity: warning
+    - avoid-non-exhaustive-switch-on-sealed-classes:
+        severity: warning
+    - avoid-passing-async-when-sync-expected:
+        severity: warning
+    - avoid-unrelated-type-assertions:
+        severity: warning
+    - no-equal-then-else:
+        severity: warning
+    - prefer-commenting-analyzer-ignores:
+        severity: warning
+    - missing-test-assertion:
+        severity: warning
+    - always-remove-listener:
+        severity: warning
+    - avoid-shrink-wrap-in-lists:
+        severity: warning
+    - avoid-unnecessary-setstate:
+        severity: warning
+    - use-setstate-synchronously:
+        severity: warning
+    - check-for-equals-in-render-object-setters:
+        severity: warning
+    - consistent-update-render-object:
+        severity: warning
+    - avoid-non-configurable-callbacks-in-init-state:
+        severity: warning

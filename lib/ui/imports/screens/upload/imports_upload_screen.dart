@@ -1,10 +1,10 @@
+import 'dart:async';
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/imports/flow/imports_flow_data.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart';
 import 'package:fl_app/ui/imports/screens/upload/imports_upload_view_model.dart';
 import 'package:flutter/material.dart';
@@ -13,17 +13,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Independent upload stage of the imports flow.
 class ImportsUploadScreen extends ConsumerWidget {
   /// Creates the imports upload screen value.
-  const ImportsUploadScreen({super.key});
+  const ImportsUploadScreen({required this.partnerId, required this.settingId, this.officeId, super.key});
+
+  /// Organization supplied by the route.
+  final int partnerId;
+
+  /// Saved setting supplied by the route.
+  final int settingId;
+
+  /// Optional office supplied by the route.
+  final int? officeId;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final view = ref.watch(importsUploadViewModelProvider);
-    final vm = ref.read(importsUploadViewModelProvider.notifier);
-    final state = ref.watch(importsFlowDataProvider);
+    final view = ref.watch(importsUploadViewModelProvider(partnerId, settingId, officeId: officeId));
+    final vm = ref.read(importsUploadViewModelProvider(partnerId, settingId, officeId: officeId).notifier);
+    final state = view;
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,
       onConsumed: vm.consumeNavigation,
+      onChildReturned: () => unawaited(vm.refresh()),
       logger: ref.watch(appLoggerProvider),
       child: FlowFrame(
         screenId: ScreenSemanticIds.importsUpload,
@@ -88,9 +99,9 @@ class ImportsUploadScreen extends ConsumerWidget {
             ),
             FlowAction(
               id: LogisticsSemanticIds.importCsv,
-              label: l10n.logisticsUploadAndImportCsv,
+              label: view.hasPendingUpload ? l10n.retry : l10n.logisticsUploadAndImportCsv,
               enabled: !state.busy && state.setting?.id != null,
-              action: vm.importCsv,
+              action: view.hasPendingUpload ? vm.retryPending : vm.importCsv,
             ),
             if (state.importJob case final job?) ...[
               Semantics(

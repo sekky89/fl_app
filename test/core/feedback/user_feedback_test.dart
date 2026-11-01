@@ -11,14 +11,14 @@ void main() {
     const audio = NoOpAudioFeedbackService();
     const haptic = NoOpHapticFeedbackService();
 
-    await audio.initialize();
+    await expectLater(audio.initialize(), completes);
     for (final cue in AudioFeedbackCue.values) {
-      await audio.play(cue);
+      await expectLater(audio.play(cue), completes);
     }
     for (final cue in HapticFeedbackCue.values) {
-      await haptic.perform(cue);
+      await expectLater(haptic.perform(cue), completes);
     }
-    await audio.dispose();
+    await expectLater(audio.dispose(), completes);
   });
 
   test('unsupported Web selects no-op adapters without initializing native plugins', () async {

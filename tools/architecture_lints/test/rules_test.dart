@@ -44,6 +44,7 @@ abstract class _RuleTest extends AnalysisRuleTest {
   void setUp() {
     rule = ArchitectureRule(kind);
     newPackage('riverpod').addFile('lib/riverpod.dart', _riverpod);
+    newPackage('flutter').addFile('lib/widgets.dart', 'class Widget {}\nclass State<T> {}');
     super.setUp();
   }
 
@@ -153,7 +154,7 @@ import 'package:riverpod/riverpod.dart';
 class ExampleRepository {}
 final repository = Provider<ExampleRepository>();
 ProviderListenable<int> transform(ExampleRepository value) => Provider<int>();
-void run(Ref ref) { ref.watch(transform(ref.read(repository))); }
+void run(WidgetRef ref) { ref.watch(transform(ref.read(repository))); }
 ''',
       ['repository'],
     );
@@ -165,7 +166,7 @@ void run(Ref ref) { ref.watch(transform(ref.read(repository))); }
 import 'package:riverpod/riverpod.dart';
 class ExampleRepository {}
 final arbitrary = NotifierProvider<ExampleRepository>();
-void run(Ref ref) { ref.read(arbitrary.notifier); }
+void run(WidgetRef ref) { ref.read(arbitrary.notifier); }
 ''',
       ['arbitrary.notifier'],
     );
@@ -177,7 +178,7 @@ void run(Ref ref) { ref.read(arbitrary.notifier); }
 import 'package:riverpod/riverpod.dart';
 class ExampleRepository { int get count => 0; }
 final arbitrary = Provider<ExampleRepository>();
-void run(Ref ref) {
+void run(WidgetRef ref) {
   ref.watch(arbitrary.select((repository) => repository.count));
   ref.watch(arbitrary.selectAsync((repository) => repository.count));
 }
@@ -215,11 +216,74 @@ void run(Ref ref, LocalRef local) {
 ''');
   }
 
-  Future<void> test_flowException() async {
-    await noDiagnosticsAt('$testPackageLibPath/ui/example/flow/store.dart', '''
+  Future<void> test_storeAccessAllowed() async {
+    await noDiagnosticsAt('$testPackageLibPath/ui/example/stores/load/store.dart', '''
 import 'package:riverpod/riverpod.dart';
 class ExampleRepository {}
 void run(Ref ref) { ref.read(Provider<ExampleRepository>()); }
+''');
+  }
+
+  Future<void> test_generatedNotifierViewModelAllowed() async {
+    await assertNoDiagnostics(r'''
+import 'package:riverpod/riverpod.dart';
+class ExampleRepository {}
+abstract class _$ExampleViewModel { final ref = Ref(); }
+class ExampleViewModel extends _$ExampleViewModel {
+  void load() { ref.read(Provider<ExampleRepository>()); }
+}
+''');
+  }
+
+  Future<void> test_widgetInFlowStillRejected() async {
+    const source = '''
+import 'package:riverpod/riverpod.dart';
+class ExampleRepository {}
+void run(WidgetRef ref) { ref.read(Provider<ExampleRepository>()); }
+''';
+    final path = '$testPackageLibPath/ui/example/flow/widget.dart';
+    newFile(path, source);
+    await assertDiagnosticsInFile(path, [
+      lint(source.indexOf('Provider<ExampleRepository>()'), 'Provider<ExampleRepository>()'.length),
+    ]);
+  }
+
+  Future<void> test_widgetWithPlainRefRejected() async {
+    await expectMarkers(
+      '''
+import 'package:riverpod/riverpod.dart';
+import 'package:flutter/widgets.dart';
+class ExampleRepository {}
+final repository = Provider<ExampleRepository>();
+class ExampleView extends Widget {
+  void load(Ref ref) { ref.read(repository); }
+}
+''',
+      ['repository'],
+    );
+  }
+
+  Future<void> test_stateDirectRepositoryCallRejected() async {
+    await expectMarkers(
+      '''
+import 'package:flutter/widgets.dart';
+abstract interface class ExampleRepository { void load(); }
+class ExampleState extends State<Widget> {
+  void refresh(ExampleRepository repository) { repository.load(); }
+}
+''',
+      ['repository'],
+    );
+  }
+
+  Future<void> test_localWidgetNameIsNotFlutter() async {
+    await assertNoDiagnostics('''
+import 'package:riverpod/riverpod.dart';
+class Widget {}
+class ExampleRepository {}
+class ExampleStore extends Widget {
+  void load(Ref ref) { ref.read(Provider<ExampleRepository>()); }
+}
 ''');
   }
 }

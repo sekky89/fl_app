@@ -8,28 +8,35 @@ part of 'putaway_location_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Reads through a Repository Interface and passes only selected identities.
 
 @ProviderFor(PutawayLocationViewModel)
-final putawayLocationViewModelProvider = PutawayLocationViewModelProvider._();
+final putawayLocationViewModelProvider = PutawayLocationViewModelFamily._();
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Reads through a Repository Interface and passes only selected identities.
 final class PutawayLocationViewModelProvider
     extends $NotifierProvider<PutawayLocationViewModel, PutawayLocationViewState> {
-  /// Owns local screen behavior and delegates business actions to its dedicated flow.
-  PutawayLocationViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'putawayLocationViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Reads through a Repository Interface and passes only selected identities.
+  PutawayLocationViewModelProvider._({
+    required PutawayLocationViewModelFamily super.from,
+    required PutawayLocationInput super.argument,
+  }) : super(
+         retry: null,
+         name: r'putawayLocationViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$putawayLocationViewModelHash();
+
+  @override
+  String toString() {
+    return r'putawayLocationViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -39,14 +46,56 @@ final class PutawayLocationViewModelProvider
   Override overrideWithValue(PutawayLocationViewState value) {
     return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<PutawayLocationViewState>(value));
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PutawayLocationViewModelProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
-String _$putawayLocationViewModelHash() => r'517dbfed5428edb1e088917a91a96c559f52d279';
+String _$putawayLocationViewModelHash() => r'fe3b7f7f5d3bbd25a6ddf56fb6d011f205ef46de';
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Reads through a Repository Interface and passes only selected identities.
+
+final class PutawayLocationViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          PutawayLocationViewModel,
+          PutawayLocationViewState,
+          PutawayLocationViewState,
+          PutawayLocationViewState,
+          PutawayLocationInput
+        > {
+  PutawayLocationViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'putawayLocationViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Reads through a Repository Interface and passes only selected identities.
+
+  PutawayLocationViewModelProvider call(PutawayLocationInput input) =>
+      PutawayLocationViewModelProvider._(argument: input, from: this);
+
+  @override
+  String toString() => r'putawayLocationViewModelProvider';
+}
+
+/// Reads through a Repository Interface and passes only selected identities.
 
 abstract class _$PutawayLocationViewModel extends $Notifier<PutawayLocationViewState> {
-  PutawayLocationViewState build();
+  late final _$args = ref.$arg as PutawayLocationInput;
+  PutawayLocationInput get input => _$args;
+
+  PutawayLocationViewState build(PutawayLocationInput input);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -59,6 +108,6 @@ abstract class _$PutawayLocationViewModel extends $Notifier<PutawayLocationViewS
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

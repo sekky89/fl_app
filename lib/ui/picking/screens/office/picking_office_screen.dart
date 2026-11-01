@@ -1,77 +1,18 @@
-import 'dart:async';
-
-import 'package:design_system/design_system.dart' as ds;
-import 'package:fl_app/app/composition/logging/logging_providers.dart';
-import 'package:fl_app/app/session/session_controller.dart';
-import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/picking/flow/picking_flow_store.dart';
-import 'package:fl_app/ui/picking/screens/office/picking_office_view_model.dart';
-import 'package:fl_app/ui/picking/screens/picking_widgets.dart';
+import 'package:fl_app/ui/picking/screens/selection/picking_selection_screen.dart';
+import 'package:fl_app/ui/picking/screens/selection/picking_selection_view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent picking office screen connected to its dedicated flow.
-class PickingOfficeScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const PickingOfficeScreen({super.key});
+/// Binds scalar route input to an independent selection screen.
+class PickingOfficeScreen extends StatelessWidget {
+  /// Creates this screen from validated route arguments.
+  const PickingOfficeScreen({required this.partnerId, super.key});
+
+  /// Validated route identity.
+  final int partnerId;
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(pickingFlowStoreProvider);
-    final view = ref.watch(pickingOfficeViewModelProvider);
-    final model = ref.read(pickingOfficeViewModelProvider.notifier);
-    final l10n = AppLocalizations.of(context);
-
-    return NavigationIntentExecutor(
-      configuration: ref.watch(sessionViewProvider).configuration,
-      intent: view.navigationIntent,
-      onConsumed: model.consumeNavigation,
-      logger: ref.watch(appLoggerProvider),
-      child: PickingPage(
-        id: ScreenSemanticIds.pickingOffice,
-        title: l10n.logisticsPicking,
-        busy: data.busy,
-        error: data.error,
-        back: model.back,
-        retry: () => unawaited(model.reload()),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: ds.AppSpacing.medium),
-              child: PickingField(
-                id: LogisticsSemanticIds.itemSearch,
-                label: l10n.logisticsSearchChoices,
-                value: view.search,
-                enabled: !data.busy,
-                onChanged: model.search,
-              ),
-            ),
-            Expanded(
-              child: Builder(
-                builder: (context) {
-                  final rows = model.visibleRows();
-                  if (rows.isEmpty) return Center(child: Text(l10n.emptyList));
-                  return ListView.builder(
-                    itemCount: rows.length,
-                    itemBuilder: (context, index) {
-                      final row = rows[index];
-                      return Semantics(
-                        identifier: LogisticsSemanticIds.officeRow(row.id).value,
-                        child: ds.ListTile(
-                          title: Text(row.label),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: data.busy ? null : () => unawaited(model.choose(row.id)),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PickingSelectionScreen(
+    input: PickingSelectionInput.office(partnerId: partnerId),
+    semanticId: ScreenSemanticIds.pickingOffice,
+  );
 }

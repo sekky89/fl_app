@@ -27,7 +27,8 @@ android {
         manifestPlaceholders["appDisplayName"] = appDisplayName
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Auth0 Flutter 3.x requires Android 8.0 (API 26); see ADR 0095.
+        minSdk = 26
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

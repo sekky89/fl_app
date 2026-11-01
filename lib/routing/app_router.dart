@@ -54,15 +54,9 @@ RoutingConfig _routingConfigFor(SessionState session) {
       ...$appRoutes,
       if (session case SessionReady(:final configuration))
         for (final workflow in configuration.workflows)
-          ShellRoute(
-            builder: (context, state, child) =>
-                buildRegisteredBusinessFlowHost(child: child, workflowId: workflow.workflowId),
-            routes: [
-              buildRegisteredBusinessRoute(
-                configuration.routes.singleWhere((route) => route.routeId == workflow.rootRouteId),
-                definitions: configuration.routes,
-              ),
-            ],
+          buildRegisteredBusinessRoute(
+            configuration.routes.singleWhere((route) => route.routeId == workflow.rootRouteId),
+            definitions: configuration.routes,
           ),
     ],
     redirect: (context, state) {

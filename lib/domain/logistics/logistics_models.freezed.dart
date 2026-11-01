@@ -215,7 +215,7 @@ return $default(_that.id,_that.label,_that.orgId);case _:
 
 class _LogisticsMaster implements LogisticsMaster {
   const _LogisticsMaster({required this.id, required this.label, this.orgId});
-  
+
 
 @override final  int id;
 @override final  String label;
@@ -488,7 +488,7 @@ return $default(_that.organizations,_that.offices,_that.items,_that.locations,_t
 
 class _LogisticsMasters implements LogisticsMasters {
   const _LogisticsMasters({ List<LogisticsMaster> organizations = const [],  List<LogisticsMaster> offices = const [],  List<LogisticsMaster> items = const [],  List<LogisticsMaster> locations = const [],  List<LogisticsMaster> lots = const [],  List<LogisticsMaster> stockStatuses = const []}): _organizations = organizations,_offices = offices,_items = items,_locations = locations,_lots = lots,_stockStatuses = stockStatuses;
-  
+
 
  final  List<LogisticsMaster> _organizations;
 @override@JsonKey() List<LogisticsMaster> get organizations {
@@ -806,9 +806,9 @@ return $default(_that.id,_that.voucherId,_that.voucherNumber,_that.itemVariantId
 /// @nodoc
 
 
-class _LogisticsCandidate implements LogisticsCandidate {
-  const _LogisticsCandidate({required this.id, required this.voucherId, required this.voucherNumber, required this.itemVariantId, required this.itemLabel, required this.quantity, this.workOrderId, this.deliveryToOfficeId, this.deliveryFromOfficeId, this.voucherType = '', this.stockType = ''});
-  
+class _LogisticsCandidate extends LogisticsCandidate {
+  const _LogisticsCandidate({required this.id, required this.voucherId, required this.voucherNumber, required this.itemVariantId, required this.itemLabel, required this.quantity, this.workOrderId, this.deliveryToOfficeId, this.deliveryFromOfficeId, this.voucherType = '', this.stockType = ''}): super._();
+
 
 @override final  int id;
 @override final  int voucherId;
@@ -1093,7 +1093,7 @@ return $default(_that.kind,_that.completedQuantity);case _:
 
 class _LogisticsWorkStep implements LogisticsWorkStep {
   const _LogisticsWorkStep({required this.kind, required this.completedQuantity});
-  
+
 
 @override final  String kind;
 @override final  num completedQuantity;
@@ -1362,7 +1362,7 @@ return $default(_that.id,_that.quantity,_that.version,_that.steps);case _:
 
 class _LogisticsWorkOrder implements LogisticsWorkOrder {
   const _LogisticsWorkOrder({required this.id, required this.quantity, required this.version,  List<LogisticsWorkStep> steps = const []}): _steps = steps;
-  
+
 
 @override final  int id;
 @override final  num quantity;
@@ -1646,7 +1646,7 @@ return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_
 
 class _LogisticsStock implements LogisticsStock {
   const _LogisticsStock({required this.id, required this.ownerOrgId, required this.itemVariantId, required this.locationId, required this.lotId, required this.stockStatusId, required this.quantity, required this.reservedQuantity, required this.availableQuantity});
-  
+
 
 @override final  int id;
 @override final  int ownerOrgId;
@@ -1927,7 +1927,7 @@ return $default(_that.stockBalanceId,_that.quantity);case _:
 
 class _LogisticsReservationAllocation implements LogisticsReservationAllocation {
   const _LogisticsReservationAllocation({required this.stockBalanceId, required this.quantity});
-  
+
 
 @override final  int stockBalanceId;
 @override final  num quantity;
@@ -2200,7 +2200,7 @@ return $default(_that.id,_that.stockBalanceId,_that.voucherDetailId,_that.quanti
 
 class _LogisticsReservation implements LogisticsReservation {
   const _LogisticsReservation({required this.id, required this.stockBalanceId, required this.voucherDetailId, required this.quantity, required this.consumedQuantity, required this.released, required this.version,  List<LogisticsReservationAllocation> allocations = const []}): _allocations = allocations;
-  
+
 
 @override final  int id;
 @override final  int stockBalanceId;
@@ -2277,6 +2277,285 @@ as num,released: null == released ? _self.released : released // ignore: cast_nu
 as bool,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,allocations: null == allocations ? _self._allocations : allocations // ignore: cast_nullable_to_non_nullable
 as List<LogisticsReservationAllocation>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$LogisticsAllocations {
+
+ List<LogisticsStock> get stocks; List<LogisticsReservation> get reservations;
+/// Create a copy of LogisticsAllocations
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LogisticsAllocationsCopyWith<LogisticsAllocations> get copyWith => _$LogisticsAllocationsCopyWithImpl<LogisticsAllocations>(this as LogisticsAllocations, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LogisticsAllocations;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LogisticsAllocations&&const DeepCollectionEquality().equals(other.stocks, _this.stocks)&&const DeepCollectionEquality().equals(other.reservations, _this.reservations));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as LogisticsAllocations;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.stocks),const DeepCollectionEquality().hash(_this.reservations));
+}
+
+@override
+String toString() {
+  final _this = this as LogisticsAllocations;
+  return 'LogisticsAllocations(stocks: ${_this.stocks}, reservations: ${_this.reservations})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LogisticsAllocationsCopyWith<$Res>  {
+  factory $LogisticsAllocationsCopyWith(LogisticsAllocations value, $Res Function(LogisticsAllocations) _then) = _$LogisticsAllocationsCopyWithImpl;
+@useResult
+$Res call({
+ List<LogisticsStock> stocks, List<LogisticsReservation> reservations
+});
+
+
+
+
+}
+/// @nodoc
+class _$LogisticsAllocationsCopyWithImpl<$Res>
+    implements $LogisticsAllocationsCopyWith<$Res> {
+  _$LogisticsAllocationsCopyWithImpl(this._self, this._then);
+
+  final LogisticsAllocations _self;
+  final $Res Function(LogisticsAllocations) _then;
+
+/// Create a copy of LogisticsAllocations
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? stocks = null,Object? reservations = null,}) {
+  return _then(LogisticsAllocations(
+stocks: null == stocks ? _self.stocks : stocks // ignore: cast_nullable_to_non_nullable
+as List<LogisticsStock>,reservations: null == reservations ? _self.reservations : reservations // ignore: cast_nullable_to_non_nullable
+as List<LogisticsReservation>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LogisticsAllocations].
+extension LogisticsAllocationsPatterns on LogisticsAllocations {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LogisticsAllocations value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LogisticsAllocations() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LogisticsAllocations value)  $default,){
+final _that = this;
+switch (_that) {
+case _LogisticsAllocations():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LogisticsAllocations value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LogisticsAllocations() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LogisticsStock> stocks,  List<LogisticsReservation> reservations)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LogisticsAllocations() when $default != null:
+return $default(_that.stocks,_that.reservations);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LogisticsStock> stocks,  List<LogisticsReservation> reservations)  $default,) {final _that = this;
+switch (_that) {
+case _LogisticsAllocations():
+return $default(_that.stocks,_that.reservations);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LogisticsStock> stocks,  List<LogisticsReservation> reservations)?  $default,) {final _that = this;
+switch (_that) {
+case _LogisticsAllocations() when $default != null:
+return $default(_that.stocks,_that.reservations);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _LogisticsAllocations implements LogisticsAllocations {
+  const _LogisticsAllocations({required  List<LogisticsStock> stocks, required  List<LogisticsReservation> reservations}): _stocks = stocks,_reservations = reservations;
+
+
+ final  List<LogisticsStock> _stocks;
+@override List<LogisticsStock> get stocks {
+  if (_stocks is EqualUnmodifiableListView) return _stocks;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_stocks);
+}
+
+ final  List<LogisticsReservation> _reservations;
+@override List<LogisticsReservation> get reservations {
+  if (_reservations is EqualUnmodifiableListView) return _reservations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_reservations);
+}
+
+
+/// Create a copy of LogisticsAllocations
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LogisticsAllocationsCopyWith<_LogisticsAllocations> get copyWith => __$LogisticsAllocationsCopyWithImpl<_LogisticsAllocations>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LogisticsAllocations&&const DeepCollectionEquality().equals(other.stocks, _stocks)&&const DeepCollectionEquality().equals(other.reservations, _reservations));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_stocks),const DeepCollectionEquality().hash(_reservations));
+}
+
+@override
+String toString() {
+    return 'LogisticsAllocations(stocks: $stocks, reservations: $reservations)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LogisticsAllocationsCopyWith<$Res> implements $LogisticsAllocationsCopyWith<$Res> {
+  factory _$LogisticsAllocationsCopyWith(_LogisticsAllocations value, $Res Function(_LogisticsAllocations) _then) = __$LogisticsAllocationsCopyWithImpl;
+@override @useResult
+$Res call({
+ List<LogisticsStock> stocks, List<LogisticsReservation> reservations
+});
+
+
+
+
+}
+/// @nodoc
+class __$LogisticsAllocationsCopyWithImpl<$Res>
+    implements _$LogisticsAllocationsCopyWith<$Res> {
+  __$LogisticsAllocationsCopyWithImpl(this._self, this._then);
+
+  final _LogisticsAllocations _self;
+  final $Res Function(_LogisticsAllocations) _then;
+
+/// Create a copy of LogisticsAllocations
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? stocks = null,Object? reservations = null,}) {
+  return _then(_LogisticsAllocations(
+stocks: null == stocks ? _self._stocks : stocks // ignore: cast_nullable_to_non_nullable
+as List<LogisticsStock>,reservations: null == reservations ? _self._reservations : reservations // ignore: cast_nullable_to_non_nullable
+as List<LogisticsReservation>,
   ));
 }
 
@@ -2489,7 +2768,7 @@ return $default(_that.id,_that.stockBalanceId,_that.baselineQuantity,_that.versi
 
 class _LogisticsCount implements LogisticsCount {
   const _LogisticsCount({required this.id, required this.stockBalanceId, required this.baselineQuantity, required this.version, this.countedQuantity, this.approvedAt});
-  
+
 
 @override final  int id;
 @override final  int stockBalanceId;
@@ -2764,7 +3043,7 @@ return $default(_that.number,_that.field);case _:
 
 class _LogisticsCsvColumn implements LogisticsCsvColumn {
   const _LogisticsCsvColumn({required this.number, required this.field});
-  
+
 
 @override final  int number;
 @override final  String field;
@@ -3031,7 +3310,7 @@ return $default(_that.voucherType,_that.columns);case _:
 
 class _LogisticsCsvMapping implements LogisticsCsvMapping {
   const _LogisticsCsvMapping({required this.voucherType, required  List<LogisticsCsvColumn> columns}): _columns = columns;
-  
+
 
 @override final  String voucherType;
  final  List<LogisticsCsvColumn> _columns;
@@ -3310,7 +3589,7 @@ return $default(_that.orgId,_that.code,_that.name,_that.skipRecords,_that.mappin
 
 class _LogisticsCsvSetting implements LogisticsCsvSetting {
   const _LogisticsCsvSetting({required this.orgId, required this.code, required this.name, required this.skipRecords, required  List<LogisticsCsvMapping> mappings, this.id, this.officeId, this.version = 1}): _mappings = mappings;
-  
+
 
 @override final  int orgId;
 @override final  String code;
@@ -3597,7 +3876,7 @@ return $default(_that.id,_that.state,_that.failureCode,_that.processedRecordCoun
 
 class _LogisticsImportJob implements LogisticsImportJob {
   const _LogisticsImportJob({required this.id, required this.state, this.failureCode, this.processedRecordCount = 0});
-  
+
 
 @override final  int id;
 @override final  String state;
@@ -3868,7 +4147,7 @@ return $default(_that.name,_that.bytes);case _:
 
 class _LogisticsCsvFile implements LogisticsCsvFile {
   const _LogisticsCsvFile({required this.name, required  List<int> bytes}): _bytes = bytes;
-  
+
 
 @override final  String name;
  final  List<int> _bytes;
@@ -4150,7 +4429,7 @@ return $default(_that.workOrderId,_that.kind,_that.quantity,_that.ownerOrgId,_th
 
 class _LogisticsWorkCommand implements LogisticsWorkCommand {
   const _LogisticsWorkCommand({required this.workOrderId, required this.kind, required this.quantity, required this.ownerOrgId, required this.lotId, required this.stockStatusId, this.sourceLocationId, this.destinationLocationId, this.deliveryToOfficeId, this.containerCode, this.reservationId});
-  
+
 
 @override final  int workOrderId;
 @override final  String kind;

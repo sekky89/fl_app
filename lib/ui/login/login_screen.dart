@@ -68,10 +68,10 @@ class LoginScreen extends ConsumerWidget {
                         identifier: LoginSemanticIds.submit.value,
                         label: l10n.loginAction,
                         button: true,
-                        onTap: ref.read(bootstrapStoreProvider.notifier).authenticate,
+                        onTap: () => unawaited(ref.read(bootstrapStoreProvider.notifier).authenticate()),
                         excludeSemantics: true,
                         child: FilledButton.icon(
-                          onPressed: ref.read(bootstrapStoreProvider.notifier).authenticate,
+                          onPressed: () => unawaited(ref.read(bootstrapStoreProvider.notifier).authenticate()),
                           icon: const Icon(Icons.login),
                           label: Text(l10n.loginAction),
                         ),

@@ -6,8 +6,7 @@ import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/imports/flow/imports_flow_data.dart';
-import 'package:fl_app/ui/imports/flow/imports_stages.dart';
+import 'package:fl_app/ui/imports/screens/imports_stages.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart';
 import 'package:fl_app/ui/imports/screens/settings/imports_settings_view_model.dart';
 import 'package:flutter/material.dart';
@@ -16,17 +15,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Independent settings stage of the imports flow.
 class ImportsSettingsScreen extends ConsumerWidget {
   /// Creates the imports settings screen value.
-  const ImportsSettingsScreen({super.key});
+  const ImportsSettingsScreen({required this.partnerId, this.officeId, super.key});
+
+  /// Organization supplied by the route.
+  final int partnerId;
+
+  /// Optional office supplied by the route.
+  final int? officeId;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final view = ref.watch(importsSettingsViewModelProvider);
-    final vm = ref.read(importsSettingsViewModelProvider.notifier);
-    final state = ref.watch(importsFlowDataProvider);
+    final view = ref.watch(importsSettingsViewModelProvider(partnerId, officeId: officeId));
+    final vm = ref.read(importsSettingsViewModelProvider(partnerId, officeId: officeId).notifier);
+    final state = view;
     final l10n = AppLocalizations.of(context);
     return NavigationIntentExecutor(
       configuration: ref.watch(sessionViewProvider).configuration,
       intent: view.navigationIntent,
       onConsumed: vm.consumeNavigation,
+      onChildReturned: () => unawaited(vm.refresh()),
       logger: ref.watch(appLoggerProvider),
       child: FlowFrame(
         screenId: ScreenSemanticIds.importsSettings,
@@ -51,6 +58,13 @@ class ImportsSettingsScreen extends ConsumerWidget {
             },
           ),
           flowControls([
+            if (state.hasPendingUpdate)
+              FlowAction(
+                id: FeedbackSemanticIds.errorRetry,
+                label: l10n.retry,
+                enabled: !state.busy,
+                action: vm.retryPending,
+              ),
             TextButton(
               onPressed: state.busy ? null : () => unawaited(_chooseSetting(context, vm, state, null)),
               child: Text(l10n.logisticsNewSetting),
@@ -124,7 +138,7 @@ class ImportsSettingsScreen extends ConsumerWidget {
   Future<void> _chooseSetting(
     BuildContext context,
     ImportsSettingsViewModel vm,
-    ImportsFlowData state,
+    ImportsSettingsViewState state,
     LogisticsCsvSetting? setting,
   ) async {
     if (state.setting?.id == setting?.id && setting != null) return;

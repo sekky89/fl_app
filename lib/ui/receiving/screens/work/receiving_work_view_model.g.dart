@@ -8,27 +8,34 @@ part of 'receiving_work_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 
 @ProviderFor(ReceivingWorkViewModel)
-final receivingWorkViewModelProvider = ReceivingWorkViewModelProvider._();
+final receivingWorkViewModelProvider = ReceivingWorkViewModelFamily._();
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 final class ReceivingWorkViewModelProvider extends $NotifierProvider<ReceivingWorkViewModel, ReceivingWorkViewState> {
-  /// Owns local screen behavior and delegates business actions to its dedicated flow.
-  ReceivingWorkViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'receivingWorkViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Owns this screen's reads, updates, retry identities and immutable draft.
+  ReceivingWorkViewModelProvider._({
+    required ReceivingWorkViewModelFamily super.from,
+    required ReceivingWorkInput super.argument,
+  }) : super(
+         retry: null,
+         name: r'receivingWorkViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$receivingWorkViewModelHash();
+
+  @override
+  String toString() {
+    return r'receivingWorkViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -38,14 +45,56 @@ final class ReceivingWorkViewModelProvider extends $NotifierProvider<ReceivingWo
   Override overrideWithValue(ReceivingWorkViewState value) {
     return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<ReceivingWorkViewState>(value));
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ReceivingWorkViewModelProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
-String _$receivingWorkViewModelHash() => r'08ed07f2c461f3c28babc96f6c98bb0c616b9523';
+String _$receivingWorkViewModelHash() => r'0c4dbd4cfd623cb9f0e8d2e3d3821c60af431bc1';
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns this screen's reads, updates, retry identities and immutable draft.
+
+final class ReceivingWorkViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          ReceivingWorkViewModel,
+          ReceivingWorkViewState,
+          ReceivingWorkViewState,
+          ReceivingWorkViewState,
+          ReceivingWorkInput
+        > {
+  ReceivingWorkViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'receivingWorkViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Owns this screen's reads, updates, retry identities and immutable draft.
+
+  ReceivingWorkViewModelProvider call(ReceivingWorkInput input) =>
+      ReceivingWorkViewModelProvider._(argument: input, from: this);
+
+  @override
+  String toString() => r'receivingWorkViewModelProvider';
+}
+
+/// Owns this screen's reads, updates, retry identities and immutable draft.
 
 abstract class _$ReceivingWorkViewModel extends $Notifier<ReceivingWorkViewState> {
-  ReceivingWorkViewState build();
+  late final _$args = ref.$arg as ReceivingWorkInput;
+  ReceivingWorkInput get input => _$args;
+
+  ReceivingWorkViewState build(ReceivingWorkInput input);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -58,6 +107,6 @@ abstract class _$ReceivingWorkViewModel extends $Notifier<ReceivingWorkViewState
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

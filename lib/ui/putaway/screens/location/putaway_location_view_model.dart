@@ -1,71 +1,134 @@
+import 'dart:async';
+import 'package:fl_app/app/composition/logging/logging_providers.dart';
+import 'package:fl_app/app/composition/putaway/putaway_providers.dart';
+import 'package:fl_app/app/session/session_controller.dart';
+import 'package:fl_app/domain/logistics/logistics_models.dart';
+import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:fl_app/ui/putaway/flow/putaway_flow_store.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'putaway_location_view_model.freezed.dart';
 part 'putaway_location_view_model.g.dart';
 
-/// Inputs and navigation effects scoped to the putaway location screen.
+/// Immutable selected detail identity supplied by routing.
+@freezed
+abstract class PutawayLocationInput with _$PutawayLocationInput {
+  /// Creates the validated location-screen input.
+  const factory PutawayLocationInput({required int candidateId}) = _PutawayLocationInput;
+}
+
+/// Choices, draft and effects owned only by the location screen.
 @freezed
 abstract class PutawayLocationViewState with _$PutawayLocationViewState {
-  /// Creates screen-local input state without copying the flow's business snapshot.
+  /// Creates a location selection without shared workflow state.
   const factory PutawayLocationViewState({
     NavigationIntent? navigationIntent,
+    @Default([]) List<LogisticsMaster> locations,
+    @Default(false) bool busy,
+    @Default(false) bool candidateAvailable,
     int? sourceLocationId,
     int? destinationLocationId,
     String? error,
   }) = _PutawayLocationViewState;
 }
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Reads through a Repository Interface and passes only selected identities.
 @riverpod
 final class PutawayLocationViewModel extends _$PutawayLocationViewModel {
   final _effects = UiEffectIdSequence('putaway-location');
+  int _generation = 0;
   @override
-  PutawayLocationViewState build() {
-    ref.watch(putawayFlowStoreProvider.notifier);
-    final data = ref.read(putawayFlowStoreProvider);
-    return PutawayLocationViewState(
-      sourceLocationId: data.sourceLocationId,
-      destinationLocationId: data.destinationLocationId,
-    );
+  PutawayLocationViewState build(PutawayLocationInput input) {
+    ref.watch(putawayRepositoryProvider);
+    ref.onDispose(() {
+      _generation++;
+    });
+    final generation = _generation;
+    scheduleMicrotask(() {
+      if (ref.mounted && generation == _generation) unawaited(reload());
+    });
+    return const PutawayLocationViewState();
   }
 
-  /// Edits this location screen's uncommitted source selection.
+  /// Loads this screen independently and preserves its location draft.
+  Future<void> reload() async {
+    final generation = ++_generation;
+    state = state.copyWith(busy: true, error: null);
+    try {
+      final repository = ref.read(putawayRepositoryProvider);
+      final masters = await repository.masters();
+      if (!ref.mounted || generation != _generation) return;
+      final candidates = await repository.placements();
+      if (!ref.mounted || generation != _generation) return;
+      final available = candidates.any((row) => row.id == input.candidateId);
+      state = state.copyWith(
+        locations: masters.locations,
+        candidateAvailable: available,
+        busy: false,
+        error: available ? null : 'invalid_input',
+      );
+    } on LogisticsFailure catch (error) {
+      if (ref.mounted && generation == _generation) state = state.copyWith(busy: false, error: error.code);
+    } on Object catch (error, stackTrace) {
+      if (!ref.mounted || generation != _generation) return;
+      ref
+          .read(appLoggerProvider)
+          .error(
+            AppLogEvent.logisticsOperationUnexpected,
+            error,
+            stackTrace,
+            context: AppLogContext(attributes: {'workflow': 'putaway', 'phase': 'read'}),
+          );
+      state = state.copyWith(busy: false, error: 'unexpected_failure');
+    }
+  }
+
+  /// Edits the source location draft.
   void source(int? value) => state = state.copyWith(sourceLocationId: value, error: null);
 
-  /// Edits this location screen's uncommitted destination selection.
+  /// Edits the destination location draft.
   void destination(int? value) => state = state.copyWith(destinationLocationId: value, error: null);
 
-  /// Commits this stage and emits navigation only after acceptance.
+  /// Validates locations and requests the work screen without creating a plan.
   Future<void> choose() async {
-    if (state.sourceLocationId == null || state.destinationLocationId == null) {
+    final source = state.sourceLocationId;
+    final destination = state.destinationLocationId;
+    if (state.busy ||
+        !state.candidateAvailable ||
+        source == null ||
+        destination == null ||
+        source == destination ||
+        !state.locations.any((row) => row.id == source) ||
+        !state.locations.any((row) => row.id == destination)) {
       state = state.copyWith(error: 'invalid_input');
       return;
     }
-    final port = ref.read(putawayFlowStoreProvider.notifier);
-    final accepted = await port.chooseLocations(state.sourceLocationId!, state.destinationLocationId!);
-    if (ref.mounted && accepted) {
-      state = state.copyWith(
-        navigationIntent: OpenRouteNavigationIntent(
-          id: _effects.next(),
-          routeId: port.routeForStage(PutawayStage.work),
-        ),
-      );
-    }
+    final session = ref.read(sessionViewProvider);
+    if (session is! SessionReady) return;
+    final routeId = session.configuration.workflows
+        .singleWhere((entry) => entry.workflowId == 'putaway')
+        .steps
+        .singleWhere((step) => step.stepId == 'work')
+        .routeId;
+    state = state.copyWith(
+      navigationIntent: OpenRouteNavigationIntent(
+        id: _effects.next(),
+        routeId: routeId,
+        queryParameters: [
+          RouteParameter(name: 'candidateId', value: '${input.candidateId}'),
+          RouteParameter(name: 'sourceLocationId', value: '$source'),
+          RouteParameter(name: 'destinationLocationId', value: '$destination'),
+        ],
+      ),
+    );
   }
 
-  /// Requests a typed back operation executed by the View.
+  /// Requests normal back navigation.
   void back() => state = state.copyWith(navigationIntent: BackNavigationIntent(id: _effects.next()));
 
-  /// Retries the current stage's read without creating a new result.
-  Future<void> reload() async {
-    await ref.read(putawayFlowStoreProvider.notifier).initialize();
-  }
-
-  /// Consumes only the effect observed by the navigation executor.
+  /// Consumes just the observed effect.
   void consumeNavigation(UiEffectId id) {
     if (state.navigationIntent?.id == id) state = state.copyWith(navigationIntent: null);
   }

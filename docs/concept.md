@@ -8,7 +8,7 @@
 | --- | --- |
 | [Webアプリケーション設計・開発ガイド](guidelines/README.md) | 業務・製品・リポジトリに依存しない共通ポリシー |
 | [Flutterへの適用規約](project/flutter.md) | ディレクトリ、生成規約、Riverpod、UI、routing、Model |
-| [実行環境・通信設定・配布規約](project/runtime-and-delivery.md) | 対象platform、環境、認証、具体的な通信条件、native連携、配布 |
+| [実行環境・通信設定・配布規約](project/runtime-and-delivery.md) | 対象platform・最低OS、環境、認証、具体的な通信条件、native連携、配布 |
 | [プロダクト・バックエンド仕様](project/backend.md) | PoCの目的、業務モデル、API・DBの固有契約、対象外 |
 | [品質基盤と移行状況](project/quality.md) | 採用ツール、検証手順、未実装・未検証の差 |
 | [ADR](adr/README.md) | 重要な設計判断の理由と履歴 |

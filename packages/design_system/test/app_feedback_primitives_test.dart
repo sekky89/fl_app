@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:ui' as ui;
 
 import 'package:design_system/design_system.dart' as ds;
@@ -33,7 +35,7 @@ void main() {
       MaterialApp(
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () async {
+            onPressed: () => unawaited(() async {
               result = await ds.showConfirmDialog(
                 context: context,
                 semanticId: TestSemanticIds.dialog,
@@ -45,7 +47,7 @@ void main() {
                 confirmLabel: 'Discard',
                 isDestructive: true,
               );
-            },
+            }()),
             child: const Text('Open'),
           ),
         ),

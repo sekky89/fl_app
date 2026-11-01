@@ -40,7 +40,6 @@ class FlowFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return PopScope(
-      canPop: !busy,
       child: AppScreenFrame(
         semanticId: screenId,
         title: Text(title),

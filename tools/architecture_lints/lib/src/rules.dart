@@ -24,10 +24,10 @@ enum ArchitectureCheck {
     'Repositories are stateless; move mutable state into its Store or ViewModel.',
   ),
 
-  /// Prevents screens from bypassing their Flow Store.
+  /// Keeps Repository access in ViewModels and Stores rather than Widgets.
   screenRepository(
     'no_direct_repository_provider_read_in_screen',
-    'Screen code must access repositories through its Flow Store.',
+    'Widgets must access data through a ViewModel or Store interface, not a Repository.',
   );
 
   const ArchitectureCheck(this.ruleName, this.message);
@@ -157,12 +157,14 @@ class _ArchitectureVisitor extends SimpleAstVisitor<void> {
 
   @override
   void visitMethodInvocation(MethodInvocation node) {
-    if (kind == ArchitectureCheck.screenRepository &&
-        active &&
-        segments.contains('ui') &&
-        !segments.contains('flow') &&
-        const ['read', 'watch', 'listen'].contains(node.methodName.name) &&
-        node.argumentList.arguments.isNotEmpty) {
+    if (kind == ArchitectureCheck.screenRepository && active && segments.contains('ui') && _isViewAccess(node)) {
+      final target = node.realTarget;
+      if (target != null && _repository(target.staticType)) {
+        report(target);
+      }
+      if (!const ['read', 'watch', 'listen'].contains(node.methodName.name) || node.argumentList.arguments.isEmpty) {
+        return;
+      }
       final owner = node.methodName.element?.enclosingElement;
       if (owner is InterfaceElement && const ['Ref', 'WidgetRef'].contains(owner.name) && _riverpod(owner)) {
         final argument = node.argumentList.arguments.first;
@@ -226,4 +228,23 @@ bool _repositoryProviderExpression(Expression expression) {
     }
   }
   return false;
+}
+
+bool _isViewAccess(MethodInvocation node) {
+  final receiver = node.realTarget?.staticType;
+  if (receiver is InterfaceType &&
+      [
+        receiver,
+        ...receiver.allSupertypes,
+      ].any((type) => type.element.name == 'WidgetRef' && _riverpod(type.element))) {
+    return true;
+  }
+  final owner = node.thisOrAncestorOfType<ClassDeclaration>()?.declaredFragment?.element.thisType;
+  return owner != null &&
+      [owner, ...owner.allSupertypes].any((type) {
+        final uri = type.element.library.uri;
+        return uri.scheme == 'package' &&
+            uri.pathSegments.first == 'flutter' &&
+            const ['Widget', 'State'].contains(type.element.name);
+      });
 }

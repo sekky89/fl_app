@@ -23,7 +23,11 @@ final class ApiRequestExecutor {
   final Duration timeout;
 
   /// Executes a request with deadline, cancellation, and normalized failures.
-  Future<T> execute<T>(ApiRequest<T> request, {ApiRequestCancellation? cancellation}) async {
+  Future<T> execute<T>(
+    ApiRequest<T> request, {
+    ApiRequestCancellation? cancellation,
+    bool normalizeDioErrors = true,
+  }) async {
     final cancelToken = CancelToken();
     final removeCancellationListener = cancellation?.addListener(() => cancelToken.cancel('caller cancelled'));
     try {
@@ -40,6 +44,7 @@ final class ApiRequestExecutor {
     } on ApiTransportException {
       rethrow;
     } on DioException catch (error) {
+      if (!normalizeDioErrors) rethrow;
       throw _normalizeDioException(error);
     } finally {
       removeCancellationListener?.call();
@@ -48,6 +53,7 @@ final class ApiRequestExecutor {
 }
 
 ApiTransportException _normalizeDioException(DioException error) {
+  if (error.error case final ApiTransportException failure) return failure;
   final response = error.response;
   final kind = switch (error.type) {
     DioExceptionType.cancel => ApiTransportFailureKind.cancelled,

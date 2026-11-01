@@ -67,6 +67,10 @@ abstract class LogisticsCandidate with _$LogisticsCandidate {
     @Default('') String voucherType,
     @Default('') String stockType,
   }) = _LogisticsCandidate;
+  const LogisticsCandidate._();
+
+  /// Plain quantity text used to initialize a whole-unit input.
+  String get quantityText => quantity.round().toString();
 }
 
 /// Typed logistics work step.
@@ -127,6 +131,16 @@ abstract class LogisticsReservation with _$LogisticsReservation {
     required int version,
     @Default([]) List<LogisticsReservationAllocation> allocations,
   }) = _LogisticsReservation;
+}
+
+/// Named snapshot of stock and reservations used to select an allocation.
+@freezed
+abstract class LogisticsAllocations with _$LogisticsAllocations {
+  /// Creates a typed Repository result with read-only collections.
+  const factory LogisticsAllocations({
+    required List<LogisticsStock> stocks,
+    required List<LogisticsReservation> reservations,
+  }) = _LogisticsAllocations;
 }
 
 /// Typed logistics count.
@@ -212,16 +226,28 @@ abstract class LogisticsWorkCommand with _$LogisticsWorkCommand {
   }) = _LogisticsWorkCommand;
 }
 
-/// Normalized API failure without exposing transport or generated DTOs.
+/// Whether a failed update can be proven not to have committed.
+enum LogisticsFailureOutcome {
+  /// The operation was rejected before any business update was committed.
+  notApplied,
+
+  /// The response cannot establish whether the update was committed.
+  unknown,
+}
+
+/// Typed operation failure, including whether starting a new update is safe.
 final class LogisticsFailure implements Exception {
   /// Creates the logistics failure value.
-  const LogisticsFailure(this.code, {this.retryable = false});
+  const LogisticsFailure(this.code, {this.retryable = false, this.outcome = LogisticsFailureOutcome.unknown});
 
   /// Code.
   final String code;
 
   /// Retryable.
   final bool retryable;
+
+  /// Application status is independent of transport retry eligibility.
+  final LogisticsFailureOutcome outcome;
 }
 
 /// Supported semantic CSV fields; wire keys remain at the adapter boundary.

@@ -98,7 +98,7 @@ extension SessionStateValues on SessionState {
   /// Validated menu and route snapshot, available only in the ready state.
   SessionConfiguration? get configuration => switch (this) {
     SessionReady(:final configuration) => configuration,
-    _ => null,
+    SessionBootstrap() || SessionUnauthenticated() || SessionLoading() || SessionLoadError() => null,
   };
 }
 
@@ -154,7 +154,7 @@ SessionState sessionView(Ref ref) {
         kind: kind,
         issues: issues,
       ),
-      _ => SessionState.loading(appConfig: appConfig),
+      AsyncData(value: LoginSessionInactive()) || AsyncLoading() || AsyncError() => SessionState.loading(appConfig: appConfig),
     },
   };
 }

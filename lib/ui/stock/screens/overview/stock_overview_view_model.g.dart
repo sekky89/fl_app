@@ -8,14 +8,14 @@ part of 'stock_overview_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns screen interaction and delegates business actions to its Flow.
+/// Owns this screen’s reads, actions and navigation effects.
 
 @ProviderFor(StockOverviewViewModel)
 final stockOverviewViewModelProvider = StockOverviewViewModelProvider._();
 
-/// Owns screen interaction and delegates business actions to its Flow.
+/// Owns this screen’s reads, actions and navigation effects.
 final class StockOverviewViewModelProvider extends $NotifierProvider<StockOverviewViewModel, StockOverviewViewState> {
-  /// Owns screen interaction and delegates business actions to its Flow.
+  /// Owns this screen’s reads, actions and navigation effects.
   StockOverviewViewModelProvider._()
     : super(
         from: null,
@@ -40,9 +40,9 @@ final class StockOverviewViewModelProvider extends $NotifierProvider<StockOvervi
   }
 }
 
-String _$stockOverviewViewModelHash() => r'2cfc245fac83ae303e73fd00a1934d2d1f38c778';
+String _$stockOverviewViewModelHash() => r'9a463d30be78f8b53a934b55b46d88793e3258b1';
 
-/// Owns screen interaction and delegates business actions to its Flow.
+/// Owns this screen’s reads, actions and navigation effects.
 
 abstract class _$StockOverviewViewModel extends $Notifier<StockOverviewViewState> {
   StockOverviewViewState build();

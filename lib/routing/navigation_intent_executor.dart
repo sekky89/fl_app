@@ -1,6 +1,7 @@
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/routing/app_router.dart';
+import 'package:fl_app/routing/business_route_parameters.dart';
 import 'package:fl_app/routing/fixed_routes.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
@@ -19,6 +20,7 @@ class NavigationIntentExecutor extends StatelessWidget {
     required this.logger,
     required this.child,
     this.onBackResult,
+    this.onChildReturned,
     super.key,
   });
 
@@ -39,6 +41,9 @@ class NavigationIntentExecutor extends StatelessWidget {
 
   /// Reports whether back navigation actually popped a route.
   final ValueChanged<bool>? onBackResult;
+
+  /// Lets the originating screen decide whether its own data needs refreshing.
+  final VoidCallback? onChildReturned;
 
   @override
   Widget build(BuildContext context) => UiEffectListener<NavigationIntent>(
@@ -74,6 +79,11 @@ class NavigationIntentExecutor extends StatelessWidget {
             {for (final parameter in intent.pathParameters) parameter.name: parameter.value},
             queryParameters: {for (final parameter in intent.queryParameters) parameter.name: parameter.value},
           );
+          validateBusinessRouteParameters(
+            activeConfiguration.routes.singleWhere((route) => route.routeId == intent.routeId).screenId,
+            Uri.parse(location),
+            pathParameters: {for (final parameter in intent.pathParameters) parameter.name: parameter.value},
+          );
           final activeRoutes = activeRouteLocations(GoRouter.of(context).routerDelegate.currentConfiguration.matches);
           if (opensDifferentBusinessFlow(
             configuration: activeConfiguration,
@@ -83,6 +93,7 @@ class NavigationIntentExecutor extends StatelessWidget {
             context.go(location);
           } else {
             await context.push(location);
+            if (context.mounted) onChildReturned?.call();
           }
         case BackNavigationIntent():
           if (!context.canPop()) {

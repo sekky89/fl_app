@@ -8,27 +8,34 @@ part of 'labeling_print_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns screen reads and updates through its Repository Interface.
 
 @ProviderFor(LabelingPrintViewModel)
-final labelingPrintViewModelProvider = LabelingPrintViewModelProvider._();
+final labelingPrintViewModelProvider = LabelingPrintViewModelFamily._();
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns screen reads and updates through its Repository Interface.
 final class LabelingPrintViewModelProvider extends $NotifierProvider<LabelingPrintViewModel, LabelingPrintViewState> {
-  /// Owns local screen behavior and delegates business actions to its dedicated flow.
-  LabelingPrintViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'labelingPrintViewModelProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Owns screen reads and updates through its Repository Interface.
+  LabelingPrintViewModelProvider._({
+    required LabelingPrintViewModelFamily super.from,
+    required LabelingPrintInput super.argument,
+  }) : super(
+         retry: null,
+         name: r'labelingPrintViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$labelingPrintViewModelHash();
+
+  @override
+  String toString() {
+    return r'labelingPrintViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -38,14 +45,56 @@ final class LabelingPrintViewModelProvider extends $NotifierProvider<LabelingPri
   Override overrideWithValue(LabelingPrintViewState value) {
     return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<LabelingPrintViewState>(value));
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LabelingPrintViewModelProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
-String _$labelingPrintViewModelHash() => r'2b6186d11aafbc70c247a076c40f1733b5b94b3c';
+String _$labelingPrintViewModelHash() => r'de7488c58a28b232a001e2c316c1e469b24908a5';
 
-/// Owns local screen behavior and delegates business actions to its dedicated flow.
+/// Owns screen reads and updates through its Repository Interface.
+
+final class LabelingPrintViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          LabelingPrintViewModel,
+          LabelingPrintViewState,
+          LabelingPrintViewState,
+          LabelingPrintViewState,
+          LabelingPrintInput
+        > {
+  LabelingPrintViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'labelingPrintViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Owns screen reads and updates through its Repository Interface.
+
+  LabelingPrintViewModelProvider call(LabelingPrintInput input) =>
+      LabelingPrintViewModelProvider._(argument: input, from: this);
+
+  @override
+  String toString() => r'labelingPrintViewModelProvider';
+}
+
+/// Owns screen reads and updates through its Repository Interface.
 
 abstract class _$LabelingPrintViewModel extends $Notifier<LabelingPrintViewState> {
-  LabelingPrintViewState build();
+  late final _$args = ref.$arg as LabelingPrintInput;
+  LabelingPrintInput get input => _$args;
+
+  LabelingPrintViewState build(LabelingPrintInput input);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -58,6 +107,6 @@ abstract class _$LabelingPrintViewModel extends $Notifier<LabelingPrintViewState
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

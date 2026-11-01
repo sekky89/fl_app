@@ -391,7 +391,7 @@ test("automation identifiers must come from the typed catalog", () =>
     expect(validateSemanticIds(appLib)).toEqual([]);
   }));
 
-test("UI state owners expose Screen or Business flow lifetime in their path", () =>
+test("UI state owners expose Screen or responsibility ownership in their path", () =>
   withRoot((root) => {
     const annotation = "@riverpod\n";
     const owner = "final class SampleViewModel extends _$SampleViewModel {";
@@ -403,6 +403,7 @@ test("UI state owners expose Screen or Business flow lifetime in their path", ()
 
     write(appLib, "ui/sample/screens/counting/sample_screen_controller.dart", screenSource);
     write(appLib, "ui/sample/flow/sample_flow_view_model.dart", flowSource);
+    write(appLib, "ui/sample/stores/preload/preload_store.dart", screenSource);
     expect(validateStateOwnerPlacement(appLib)).toEqual([]);
 
     write(appLib, "ui/sample/view_models/legacy_view_model.dart", screenSource);
@@ -410,7 +411,9 @@ test("UI state owners expose Screen or Business flow lifetime in their path", ()
     expect(validateStateOwnerPlacement(appLib)).toEqual(
       expect.arrayContaining([
         expect.stringContaining("must use a parameterless build"),
-        expect.stringContaining("must be placed under screens/<screen>, flow, or ui/core"),
+        expect.stringContaining(
+          "must be placed under screens/<screen>, stores/<responsibility>, flow (migration), or ui/core",
+        ),
       ]),
     );
   }));
@@ -428,6 +431,19 @@ test("flow owners auto-dispose while unrelated dependency providers may stay ali
       `@Riverpod(keepAlive: true)\nObject operationIdFactory(Ref ref) => Object();\n@riverpod\n${source}`,
     );
     expect(validateStateOwnerPlacement(appLib)).toEqual([]);
+  }));
+
+test("responsibility Stores require a named ownership directory and auto-dispose", () =>
+  withRoot((root) => {
+    const appLib = createAppStructure(root);
+    const source = "final class LoadStore extends _$LoadStore { Object build(int targetId) => Object(); }\n";
+    write(appLib, "ui/sample/stores/load/load_store.dart", `@riverpod\n${source}`);
+    expect(validateStateOwnerPlacement(appLib)).toEqual([]);
+    write(appLib, "ui/sample/stores/load/load_store.dart", `@Riverpod(keepAlive: true)\n${source}`);
+    expect(validateStateOwnerPlacement(appLib)).toEqual([expect.stringContaining("must auto-dispose")]);
+    write(appLib, "ui/sample/stores/load/load_store.dart", `@riverpod\n${source}`);
+    write(appLib, "ui/sample/stores/misplaced_store.dart", `@riverpod\n${source}`);
+    expect(validateStateOwnerPlacement(appLib)).toEqual([expect.stringContaining("stores/<responsibility>")]);
   }));
 
 test("code generation validator rejects handwritten providers, states, and missing generated outputs", () =>

@@ -8,14 +8,14 @@ part of 'imports_scope_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns screen interaction and delegates business actions to its Flow.
+/// Owns this screen’s reads, actions and navigation effects.
 
 @ProviderFor(ImportsScopeViewModel)
 final importsScopeViewModelProvider = ImportsScopeViewModelProvider._();
 
-/// Owns screen interaction and delegates business actions to its Flow.
+/// Owns this screen’s reads, actions and navigation effects.
 final class ImportsScopeViewModelProvider extends $NotifierProvider<ImportsScopeViewModel, ImportsScopeViewState> {
-  /// Owns screen interaction and delegates business actions to its Flow.
+  /// Owns this screen’s reads, actions and navigation effects.
   ImportsScopeViewModelProvider._()
     : super(
         from: null,
@@ -40,9 +40,9 @@ final class ImportsScopeViewModelProvider extends $NotifierProvider<ImportsScope
   }
 }
 
-String _$importsScopeViewModelHash() => r'efda838ad9bf2218f76f7b8971c0876ce5fb586b';
+String _$importsScopeViewModelHash() => r'9b9a105a0130628cf245f17cca2e76f31e10caa2';
 
-/// Owns screen interaction and delegates business actions to its Flow.
+/// Owns this screen’s reads, actions and navigation effects.
 
 abstract class _$ImportsScopeViewModel extends $Notifier<ImportsScopeViewState> {
   ImportsScopeViewState build();

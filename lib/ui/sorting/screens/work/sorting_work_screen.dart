@@ -6,21 +6,45 @@ import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:fl_app/ui/sorting/flow/sorting_flow_store.dart';
 import 'package:fl_app/ui/sorting/screens/sorting_widgets.dart';
 import 'package:fl_app/ui/sorting/screens/work/sorting_work_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Independent sorting work screen connected to its dedicated flow.
+/// Independent sorting work screen with screen-owned reads, input, and updates.
 class SortingWorkScreen extends ConsumerWidget {
-  /// Creates a route-owned screen without business route parameters.
-  const SortingWorkScreen({super.key});
+  /// Creates a screen from validated scalar route arguments.
+  const SortingWorkScreen({
+    required this.partnerId,
+    required this.candidateId,
+    required this.destinationOfficeId,
+    required this.containerSorting,
+    super.key,
+  });
+
+  /// Route-owned partnerId.
+  final int partnerId;
+
+  /// Route-owned candidateId.
+  final int candidateId;
+
+  /// Route-owned destinationOfficeId.
+  final int destinationOfficeId;
+
+  /// Route-owned containerSorting.
+  final bool containerSorting;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(sortingFlowStoreProvider);
-    final view = ref.watch(sortingWorkViewModelProvider);
-    final model = ref.read(sortingWorkViewModelProvider.notifier);
+    final input = SortingWorkInput(
+      partnerId: partnerId,
+      candidateId: candidateId,
+      destinationOfficeId: destinationOfficeId,
+      containerSorting: containerSorting,
+    );
+    final view = ref.watch(sortingWorkViewModelProvider(input));
+    final model = ref.read(sortingWorkViewModelProvider(input).notifier);
+    final data = view;
     final l10n = AppLocalizations.of(context);
 
     return NavigationIntentExecutor(

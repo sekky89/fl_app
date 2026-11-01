@@ -18,7 +18,7 @@ abstract interface class ShippingRepository {
   Future<void> ship(LogisticsWorkCommand command, String operationKey);
 
   /// Reads only outbound allocations for this selected owner.
-  Future<({List<LogisticsStock> stocks, List<LogisticsReservation> reservations})> allocations(int ownerOrgId);
+  Future<LogisticsAllocations> allocations(int ownerOrgId);
 
   /// Lists compatible receipt orders for the selected outbound detail.
   Future<List<LogisticsWorkOrder>> receiptOrders(LogisticsCandidate candidate);

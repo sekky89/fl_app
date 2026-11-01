@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:fl_app/domain/observability/app_observability.dart';
 import 'package:fl_app/infrastructure/api/api_client_connection.dart';
 import 'package:fl_app/infrastructure/api/api_runtime.dart';
+import 'package:fl_app/infrastructure/api/runtime/api_request_coalescing_interceptor.dart';
 import 'package:fl_app/infrastructure/api/runtime/api_update_retry_interceptor.dart';
 import 'package:fl_app/infrastructure/api/runtime/backend_authentication_interceptor.dart';
 import 'package:fl_app/infrastructure/logging/development_dio_diagnostics.dart';
@@ -20,6 +21,8 @@ final class ApiClientFactory {
     this.refreshAccessToken,
     this.onUnauthorized,
     this.currentAuthenticationGeneration,
+    this.coordinator,
+    this.retryWait,
   });
 
   /// Optional detailed local-development transport diagnostics.
@@ -40,9 +43,22 @@ final class ApiClientFactory {
   /// Distinguishes responses from earlier authentication attempts.
   final int Function()? currentAuthenticationGeneration;
 
+  /// Session-shared execution registry supplied by application composition.
+  final ApiRequestCoordinator? coordinator;
+
+  /// Replaceable retry waiting for deterministic transport tests.
+  final ApiRetryWait? retryWait;
+
   /// Creates a connection whose transport lifecycle belongs to the caller.
   ApiClientConnection create(String baseUrl) {
     final dio = Dio(BaseOptions(baseUrl: baseUrl));
+    dio.interceptors.add(
+      ApiRequestCoalescingInterceptor(
+        dio,
+        coordinator ?? InMemoryApiRequestCoordinator(),
+        currentAuthenticationGeneration: currentAuthenticationGeneration,
+      ),
+    );
     if (onUnauthorized case final callback?) {
       dio.interceptors.add(
         BackendAuthenticationInterceptor(
@@ -57,10 +73,12 @@ final class ApiClientFactory {
     }
     final tokenReader = accessToken;
     if (tokenReader != null) {
-      dio.interceptors.add(BearerAuthorizationInterceptor(tokenReader));
+      dio.interceptors.add(
+        BearerAuthorizationInterceptor(tokenReader, currentAuthenticationGeneration: currentAuthenticationGeneration),
+      );
     }
     dio.interceptors.add(
-      ApiUpdateRetryInterceptor(dio, currentAuthenticationGeneration: currentAuthenticationGeneration),
+      ApiUpdateRetryInterceptor(dio, currentAuthenticationGeneration: currentAuthenticationGeneration, wait: retryWait),
     );
     final appLogger = logger;
     if (appLogger != null) {

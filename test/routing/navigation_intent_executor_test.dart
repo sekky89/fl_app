@@ -12,6 +12,84 @@ import 'package:go_router/go_router.dart';
 import '../support/fixture_session_repository.dart';
 
 void main() {
+  testWidgets('invalid input for a registered destination keeps the parent and stack', (tester) async {
+    final logger = _RecordingLogger();
+    final consumed = <UiEffectId>[];
+    final router = GoRouter(
+      initialLocation: '/receiving',
+      routes: [
+        GoRoute(
+          path: '/receiving',
+          name: dynamicRouteName('fixture-root'),
+          builder: (context, state) => NavigationIntentExecutor(
+            configuration: fixtureSessionConfiguration,
+            intent: OpenRouteNavigationIntent(
+              id: const UiEffectId('invalid-child'),
+              routeId: 'fixture-work',
+              queryParameters: const [
+                RouteParameter(name: 'partnerId', value: '7'),
+                RouteParameter(name: 'candidateId', value: '-1'),
+              ],
+            ),
+            onConsumed: consumed.add,
+            logger: logger,
+            child: const Text('parent'),
+          ),
+          routes: [
+            GoRoute(path: 'items/work', name: dynamicRouteName('fixture-work'), builder: (_, _) => const Text('child')),
+          ],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpAndSettle();
+    expect(find.text('parent'), findsOneWidget);
+    expect(find.text('child'), findsNothing);
+    expect(router.canPop(), isFalse);
+    expect(logger.errors, [AppLogEvent.navigationIntentRejected]);
+    expect(consumed, [const UiEffectId('invalid-child')]);
+  });
+
+  testWidgets('child return notifies only the originating mounted screen once', (tester) async {
+    var returned = 0;
+    final router = GoRouter(
+      initialLocation: '/receiving',
+      routes: [
+        GoRoute(
+          path: '/receiving',
+          name: dynamicRouteName('fixture-root'),
+          builder: (context, state) => NavigationIntentExecutor(
+            configuration: fixtureSessionConfiguration,
+            intent: OpenRouteNavigationIntent(
+              id: const UiEffectId('open-child'),
+              routeId: 'fixture-item',
+              queryParameters: const [RouteParameter(name: 'partnerId', value: '7')],
+            ),
+            onConsumed: (_) {},
+            onChildReturned: () => returned++,
+            logger: _RecordingLogger(),
+            child: const Text('parent'),
+          ),
+          routes: [
+            GoRoute(path: 'items', name: dynamicRouteName('fixture-item'), builder: (_, _) => const Text('child')),
+          ],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpAndSettle();
+    expect(find.text('child'), findsOneWidget);
+    expect(returned, 0);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.text('parent'), findsOneWidget);
+    expect(returned, 1);
+    await tester.pump();
+    expect(returned, 1);
+  });
+
   testWidgets('invalid route intent is logged, consumed, and keeps the current screen', (tester) async {
     final logger = _RecordingLogger();
     final consumed = <UiEffectId>[];

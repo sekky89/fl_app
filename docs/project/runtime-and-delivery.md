@@ -5,6 +5,7 @@
 ## 対象プラットフォーム
 
 - iOS／Androidを本番アプリの主対象とし、機能、UI／UX、アクセシビリティ、性能、ネイティブ連携、配布および品質保証は両モバイルプラットフォームを基準に設計・実装・検証する。
+- 最低対応OSはAndroid 8.0（API 26）とiOS 15.0とする。AndroidはAuth0 Flutter 3系の要件に合わせ、全Flavor共通の`minSdk`を26へ固定する。Android 7系以前は対象外とし、iOSの最低値は変更しない（[ADR 0095](../adr/0095-android-minimum-api-26-for-auth0-v3.md)）。
 - Webは開発補助プラットフォームとする。ネイティブ連携を伴わないUI、状態遷移、Dartロジック、ポータビリティおよびスタブ実装を容易に確認するために利用する。macOS／Windows／Linux向けアプリは対象に含めない。
 - 開発補助プラットフォームはモバイルとの完全な機能同等性や専用UXを目標とせず、動作確認に必要な最低限を超える固有実装・性能最適化・配布対応を行わない。
 - カメラ、画像認識、音声、Haptic Feedback、secure storage、background処理等のネイティブ固有機能と最終的な品質保証は、iOS／Android実機のintegration testおよびprofile計測で行う。
