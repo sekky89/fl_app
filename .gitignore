@@ -70,5 +70,6 @@ mise.local.toml
 !.env.example
 /lib/app/config/envied_app_config.g.dart
 .tokensave
+**/.gauge/
 # Widget Preview related
 .widget_preview/

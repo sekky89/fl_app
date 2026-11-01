@@ -1,0 +1,7 @@
+{
+  "name": "@fl-app/gauge-poc",
+  "private": true,
+  "dependencies": {
+    "webdriverio": "10.1.0"
+  }
+}

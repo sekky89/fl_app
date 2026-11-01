@@ -1,4 +1,7 @@
 [tools]
+"github:getgauge/gauge" = "1.6.42"
+"npm:appium" = "3.9.0"
+"conda:ffmpeg" = "9.0.2"
 "vfox:jdx/vfox-android-sdk" = "23.0"
 flutter = { version = "3.47.9", checksum_expr = '"sha256:" + filter(fromJSON(body).releases, { #.archive endsWith filename })[0].sha256', platforms = { linux-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{{ version }}-stable.tar.xz" }, macos-arm64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_{{ version }}-stable.zip" }, macos-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_{{ version }}-stable.zip" }, windows-x64 = { url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{{ version }}-stable.zip" } }, version_date_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ [replace(#.version, "-stable", ""), #.release_date] })', version_expr = 'fromJSON(body).releases | filter({ #.channel == "stable" }) | map({ replace(#.version, "-stable", "") }) | sortVersions()', version_list_url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json" }
 fnox = { version = "1.45.0", workflow = "release.yml" }
@@ -214,6 +217,37 @@ depends = ["install:very-good", "generate:dart:fixture"]
 env = { PUB_CACHE = "{{config_root}}/.pub-cache" }
 raw_args = true
 run = "dart pub global run very_good_cli:very_good test"
+
+[tasks."install:gauge"]
+description = "Install the official Gauge JavaScript runner for the scenario PoC"
+dir = "{{config_root}}/tools/gauge"
+env = { GAUGE_HOME = "{{config_root}}/.mise/gauge" }
+run = "gauge install js --version 2.4.0"
+
+[tasks."test:gauge"]
+description = "Run Japanese Gauge scenarios backed by host Flutter widget tests (not device E2E)"
+dir = "{{config_root}}/tools/gauge"
+env = { GAUGE_HOME = "{{config_root}}/.mise/gauge" }
+raw_args = true
+run = "gauge run specs"
+
+[tasks."test:gauge:widget"]
+description = "Execute the Flutter widget test selected by a Gauge step"
+dir = "{{config_root}}"
+raw_args = true
+run = "flutter test --no-pub"
+
+[tasks."install:appium"]
+description = "Install the pinned Appium iOS driver and Gauge device client"
+dir = "{{config_root}}/tools/gauge"
+env = { APPIUM_HOME = "{{config_root}}/.mise/appium" }
+run = ["node support/install-appium.cjs", "bun install --frozen-lockfile"]
+
+[tasks."test:gauge:appium"]
+description = "Run Gauge on a dedicated booted iOS Simulator (GAUGE_IOS_UDID and GAUGE_IOS_APP required)"
+dir = "{{config_root}}/tools/gauge"
+env = { GAUGE_HOME = "{{config_root}}/.mise/gauge", APPIUM_HOME = "{{config_root}}/.mise/appium", GAUGE_DEVICE_TEST = "1" }
+run = "gauge run --env device device-specs"
 
 [tasks."test:widgetbook"]
 description = "Run the single Widgetbook project tests"
