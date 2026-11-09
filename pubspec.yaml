@@ -17,7 +17,7 @@ dependencies:
     path: packages/api_client
   audio_session: ^0.2.4
   auth0_flutter: ^3.1.0
-  auth0_flutter_platform_interface: ^3.1.0
+  auth0_flutter_platform_interface: ^3.2.0
   clock: ^1.1.2
   design_system:
     path: packages/design_system
