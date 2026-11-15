@@ -1,6 +1,6 @@
 import 'package:design_system/src/automation/semantic_id.dart';
-import 'package:flutter/material.dart' as material show IconButton;
-import 'package:flutter/material.dart' hide IconButton;
+import 'package:material_ui/material_ui.dart' as material show IconButton;
+import 'package:material_ui/material_ui.dart' hide IconButton;
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';

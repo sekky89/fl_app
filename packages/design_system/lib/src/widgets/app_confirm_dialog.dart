@@ -1,9 +1,9 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:design_system/src/automation/semantic_id.dart';
 import 'package:design_system/src/widgets/app_dialog.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Center, FilledButton, Scaffold, Text;
+import 'package:material_ui/material_ui.dart' show Center, FilledButton, Scaffold, Text;
 // Dev-only catalog support; Widgetbook remains package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';

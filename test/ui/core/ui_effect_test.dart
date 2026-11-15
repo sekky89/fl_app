@@ -1,7 +1,7 @@
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('effect ID sequence preserves its owner prefix and increments monotonically', () {

@@ -33,7 +33,7 @@ void main() {
     masters.complete(const LogisticsMasters());
     await request;
     expect(repository.listReads, readCount);
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 
   test('route input alone loads the work screen without preparing and preserves its draft', () async {
@@ -156,7 +156,7 @@ void main() {
     await container.pump();
     completion.complete([_candidate]);
     await request;
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 }
 

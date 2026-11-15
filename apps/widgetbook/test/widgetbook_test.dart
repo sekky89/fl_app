@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_catalog/src/app.dart';
 
@@ -17,7 +18,7 @@ void main() {
 
     expect(find.byType(Widgetbook), findsOneWidget);
     final widgetbook = tester.widget<Widgetbook>(find.byType(Widgetbook));
-    final themeAddon = widgetbook.addons!.whereType<MaterialThemeAddon>().single;
+    final themeAddon = widgetbook.addons!.whereType<ThemeAddon<ThemeData>>().single;
     expect(themeAddon.themes.map((theme) => theme.name), orderedEquals(const ['Light', 'Light variant', 'Dark']));
     expect(themeAddon.initialTheme?.name, 'Light variant');
   });

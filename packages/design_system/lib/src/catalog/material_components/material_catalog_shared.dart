@@ -1,5 +1,5 @@
 import 'package:design_system/src/foundations/app_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Scrollable catalog page that supplies fallback bounds in unbounded previews.
 class MaterialCatalogPage extends StatelessWidget {

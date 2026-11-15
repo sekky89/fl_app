@@ -56,8 +56,7 @@ Future<void> withGaugeEvidence(
       await capture('failure');
     } on Object catch (error) {
       // The original assertion remains the primary failure.
-      // ignore: avoid_print
-      print('Could not capture failure evidence: $error');
+      stderr.writeln('Could not capture failure evidence: $error');
     }
     rethrow;
   }

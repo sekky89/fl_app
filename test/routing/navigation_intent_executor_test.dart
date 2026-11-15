@@ -5,9 +5,9 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/routing/navigation_stack_policy.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/ui_effect.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/fixture_session_repository.dart';
 

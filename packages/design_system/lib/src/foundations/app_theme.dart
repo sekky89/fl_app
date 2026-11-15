@@ -1,6 +1,6 @@
 import 'package:design_system/src/foundations/app_light_variant_theme.dart';
 import 'package:design_system/src/foundations/app_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Creates the standard application themes and exposes the custom light theme.
 abstract final class AppTheme {

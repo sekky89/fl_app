@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -8,8 +9,8 @@ import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/stock/screens/overview/stock_overview_view_model.dart';
 import 'package:fl_app/ui/stock/screens/stock_stages.dart';
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent overview stage of the stock flow.
 class StockOverviewScreen extends ConsumerWidget {

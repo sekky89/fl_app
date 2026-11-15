@@ -1,5 +1,5 @@
 import 'package:design_system/src/automation/semantic_id.dart';
-import 'package:flutter/material.dart' hide ProgressIndicator;
+import 'package:material_ui/material_ui.dart' hide ProgressIndicator;
 // Dev-only catalog support; Widgetbook remains a package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook/widgetbook.dart';

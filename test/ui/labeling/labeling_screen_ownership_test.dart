@@ -186,7 +186,7 @@ void main() {
     await container.pump();
     completion.complete([_candidate]);
     await request;
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 }
 

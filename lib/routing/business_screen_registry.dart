@@ -12,8 +12,8 @@ import 'package:fl_app/ui/receiving/screens/receiving_screens.dart';
 import 'package:fl_app/ui/shipping/screens/shipping_screens.dart';
 import 'package:fl_app/ui/sorting/screens/sorting_screens.dart';
 import 'package:fl_app/ui/stock/screens/stock_screens.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds one registered business screen without carrying business data in routes.
 typedef BusinessScreenBuilder = Widget Function(BuildContext context, GoRouterState state);

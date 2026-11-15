@@ -7,8 +7,8 @@ import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/core/ui/navigation_intent.dart';
 import 'package:fl_app/ui/core/ui/responsive_content.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// View-owned callback that executes menu navigation with named route parameters.
 typedef MenuOpenRoute =

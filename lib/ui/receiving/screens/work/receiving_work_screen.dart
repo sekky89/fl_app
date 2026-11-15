@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -7,8 +8,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/receiving/screens/receiving_widgets.dart';
 import 'package:fl_app/ui/receiving/screens/work/receiving_work_view_model.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent receiving work screen with route-owned state.
 class ReceivingWorkScreen extends ConsumerWidget {

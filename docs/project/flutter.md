@@ -7,6 +7,7 @@
 ### 多言語化
 
 - 多言語化は初期要件とし、画面実装の開始時点からFlutter標準の`flutter_localizations`、`intl`、`gen_l10n`を導入する。初期対応言語は日本語`ja`と英語`en`とし、未対応言語に対するfallbackは英語とする。
+- Flutter 3.50以降のUI package分割に従い、Material／Cupertino Widgetは`material_ui`／`cupertino_ui`からimportする。Material Widget向けlocalization delegateは`lib/l10n/app_localizations_delegates.dart`で生成app delegateと`GlobalMaterialLocalizations.delegates`を合成し、生成`AppLocalizations.localizationsDelegates`を直接使用しない（[ADR 0096](../adr/0096-adopt-split-flutter-ui-packages.md)）。
 - 翻訳sourceはARBで管理し、日本語ARBを原文および`gen_l10n`のtemplateとする。リポジトリ管理する`l10n.yaml`に入力先、生成先、template locale、未翻訳一覧等の生成条件を集約する。生成された型付きAPIから参照し、利用者向け文言をWidget、ViewModel、例外、validationへ文字列literalとして散在させない。
 - localeはBCP 47のlanguage／script／regionを保持できる形で扱い、`ja`と`ja-JP`、将来の`zh-Hans`と`zh-Hant`等を単純なlanguage codeだけで同一視しない。対応localeの正規化と照合は共通resolverへ集約する。
 - 初期実装ではアプリ独自の言語選択を設けず、端末の優先言語設定へ追従する。端末で選択されている言語のlanguage codeが`ja`なら日本語を使用し、それ以外は英語を使用する。regionが異なる`ja-*`は日本語、`en-*`は英語として扱い、未対応のOS localeでも起動不能にしない。
@@ -128,7 +129,7 @@ repository rootを実行可能アプリ兼Pub workspace rootとし、再利用 p
 - `ui/core`: 同一アプリの複数featureで使用するWidgetとThemeを配置する。別アプリでも再利用する要素は `design_system`へ昇格する。
 - `domain`: 業務領域または上位層が利用する技術契約の単位に、業務モデル、pureなpolicy、抽象Repository／Serviceを配置する。Flutter、Riverpod、infrastructure実装、Storeへ依存させない。
 - `infrastructure`: data source、外部SDK adapterまたは業務領域単位のディレクトリに、statelessなRepository実装、Service、Storage、API DTOを配置する。Repositoryは上位層とdata accessの境界、Service／adapterは外部システムとの接続、Storageは永続状態の所有を担当する。`repositories`／`services`／`models`だけで全領域を横断する巨大な分類ディレクトリにはしない。
-- `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。
+- `packages`: アプリから独立してテスト・再利用できる境界を置く。packageの公開APIは `lib/<package_name>.dart` など明示したexportに限定する。`design_system`は`material_ui`／`cupertino_ui`を通常依存として利用できるが、Widgetbookはdev dependencyに限定する（[ADR 0096](../adr/0096-adopt-split-flutter-ui-packages.md)）。
 - `tools`: コード生成、検証、CI補助など、アプリ本体へ含めない開発toolを集約する。汎用checkは`tools/checks`のBun／TypeScript projectで所有し、tsgoで型検査、Biomeでlint／formatする。Flutter／Dart toolchainに密接なlauncherは`tools/dart`、OpenAPI生成設定は`tools/openapi`に置き、rootに`tool`／`tooling`を併設しない。
 - repository rootの`pubspec.yaml`はbusiness appとworkspace定義を兼ねる。単一アプリを`apps/`へ一段深く置くためだけのwrapper packageは作らない。
 - UIはfeature単位、infrastructure／domainは共有される型・責務単位とするハイブリッド構成を採用する。

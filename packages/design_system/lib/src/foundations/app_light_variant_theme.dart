@@ -1,7 +1,7 @@
 import 'package:design_system/src/foundations/app_choice_chip_theme.dart';
 import 'package:design_system/src/foundations/app_layout_theme.dart';
 import 'package:design_system/src/foundations/app_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds the independently owned custom light theme.
 ///

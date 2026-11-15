@@ -1,7 +1,7 @@
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/shipping/screens/selection/shipping_selection_screen.dart';
 import 'package:fl_app/ui/shipping/screens/selection/shipping_selection_view_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Connects scalar route arguments to this screen's independent owner.
 class ShippingPartnerScreen extends StatelessWidget {

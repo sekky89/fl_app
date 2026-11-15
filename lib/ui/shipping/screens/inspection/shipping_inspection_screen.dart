@@ -8,8 +8,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/shipping/screens/inspection/shipping_inspection_view_model.dart';
 import 'package:fl_app/ui/shipping/screens/shipping_widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent shipping inspection screen with screen-owned reads, input, and updates.
 class ShippingInspectionScreen extends ConsumerWidget {

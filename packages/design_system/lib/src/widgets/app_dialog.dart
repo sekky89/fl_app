@@ -1,8 +1,6 @@
-import 'dart:async';
-
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:design_system/src/automation/semantic_id.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Center, FilledButton, Scaffold;
+import 'package:material_ui/material_ui.dart' show Center, FilledButton, Scaffold;
 // Dev-only catalog support; Widgetbook remains package dev dependency.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -96,22 +94,20 @@ class AppDialog extends StatelessWidget {
 Widget appDialogUseCase(BuildContext context) => Scaffold(
   body: Center(
     child: FilledButton(
-      onPressed: () => unawaited(
-        showCupertinoDialog<void>(
-          context: context,
-          builder: (dialogContext) => AppDialog(
-            semanticId: const SemanticId('catalog.dialog.multiple'),
-            title: 'Choose an option',
-            message: 'Each action can have its own style and handler.',
-            actions: [
-              for (var index = 0; index < 3; index++)
-                AppDialogAction(
-                  semanticId: SemanticId('catalog.dialog.multiple.$index'),
-                  label: 'Option ${index + 1}',
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                ),
-            ],
-          ),
+      onPressed: () => showCupertinoDialog<void>(
+        context: context,
+        builder: (dialogContext) => AppDialog(
+          semanticId: const SemanticId('catalog.dialog.multiple'),
+          title: 'Choose an option',
+          message: 'Each action can have its own style and handler.',
+          actions: [
+            for (var index = 0; index < 3; index++)
+              AppDialogAction(
+                semanticId: SemanticId('catalog.dialog.multiple.$index'),
+                label: 'Option ${index + 1}',
+                onPressed: () => Navigator.of(dialogContext).pop(),
+              ),
+          ],
         ),
       ),
       child: const Text('Open multiple actions'),

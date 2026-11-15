@@ -1,7 +1,7 @@
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/labeling/screens/selection/labeling_selection_screen.dart';
 import 'package:fl_app/ui/labeling/screens/selection/labeling_selection_view_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Connects scalar route arguments to this screen's independent owner.
 class LabelingItemScreen extends StatelessWidget {

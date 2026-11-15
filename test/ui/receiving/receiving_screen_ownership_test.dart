@@ -34,7 +34,7 @@ void main() {
     masters.complete(const LogisticsMasters());
     await request;
     expect(repository.listReads, readCount);
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 
   test('selection scopes are explicit and search drafts remain independent', () async {
@@ -228,7 +228,7 @@ void main() {
     await container.pump();
     completion.complete([_candidate]);
     await request;
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 }
 

@@ -7,6 +7,7 @@ import 'package:fl_app/domain/core/operation_cancellation.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/stock/stock_repository.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/l10n/app_localizations_delegates.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/stock/screens/counts/stock_counts_view_model.dart';
 import 'package:fl_app/ui/stock/screens/edit/stock_edit_screen.dart';
@@ -14,9 +15,9 @@ import 'package:fl_app/ui/stock/screens/edit/stock_edit_view_model.dart';
 import 'package:fl_app/ui/stock/screens/overview/stock_overview_view_model.dart';
 import 'package:fl_app/ui/stock/screens/reservations/stock_reservations_view_model.dart';
 import 'package:fl_app/ui/stock/stores/count/stock_count_store.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('owner replacement ignores an old response without another screen owner', () async {
@@ -104,7 +105,7 @@ void main() {
     expect(repository.countCancellation?.isCancelled, isTrue);
     repository.started.complete(_count);
     await container.pump();
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 
   test('changing count route target cannot cancel the replacement owner', () async {
@@ -336,7 +337,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: StockEditScreen(ownerOrgId: 1, stockId: 1),
         ),

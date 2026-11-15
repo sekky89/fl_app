@@ -8,8 +8,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/labeling/screens/labeling_widgets.dart';
 import 'package:fl_app/ui/labeling/screens/print/labeling_print_view_model.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent labeling print screen with screen-owned reads, input, and updates.
 class LabelingPrintScreen extends ConsumerWidget {

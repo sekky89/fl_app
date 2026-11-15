@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/domain/logistics/logistics_models.dart';
@@ -7,8 +8,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart';
 import 'package:fl_app/ui/imports/screens/upload/imports_upload_view_model.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent upload stage of the imports flow.
 class ImportsUploadScreen extends ConsumerWidget {

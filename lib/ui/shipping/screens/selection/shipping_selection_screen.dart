@@ -8,8 +8,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/selection/selection_widgets.dart';
 import 'package:fl_app/ui/shipping/screens/selection/shipping_selection_view_model.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Presents one independently owned feature selection screen.
 class ShippingSelectionScreen extends ConsumerWidget {

@@ -1,8 +1,9 @@
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/l10n/app_localizations_delegates.dart';
 import 'package:fl_app/ui/menu/screens/menu/menu_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../support/fixture_session_repository.dart';
 
@@ -12,7 +13,7 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: MenuScreen(
             configuration: fixtureSessionConfiguration,

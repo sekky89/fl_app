@@ -1,5 +1,5 @@
 import 'package:design_system/src/foundations/app_layout_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // Dev-only catalog metadata; production exports only [AppBarTitle].
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

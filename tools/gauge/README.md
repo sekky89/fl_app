@@ -1,7 +1,7 @@
 # Gauge 日本語シナリオ PoC
 
 Gauge の日本語ステップから、既存の Flutter widget test を実行する最小構成。
-自由文を AI が解釈する方式ではなく、`tests/startup.js` に登録した文が実行対象となる。
+自由文を AI が解釈する方式ではなく、`tests/startup.ts` に登録した文が実行対象となる。
 各ステップは独立した一連の操作・検証であり、別ステップと画面状態を共有しない。
 
 ## 実行
@@ -14,7 +14,17 @@ mise run install:gauge
 mise run test:gauge
 ```
 
-Gauge 本体は mise で固定し、公式 JavaScript plugin は 2.4.0 を使用する。
+ステップと補助処理は TypeScript で管理する。Gauge の `ts` plugin と npm の
+`gauge-ts` はともに 0.5.1 に固定し、`manifest.json` の `Language` は `ts` とする。
+`gauge-ts` / `ts-node` が TypeScript ソースを読み込み、`@Step` と各 hook の
+デコレーターを実行する。JavaScript の事前生成は不要。
+`gauge-ts` が対応する TypeScript 5.9.3 と ts-node 10.9.2 を固定して使用する。
+
+`mise run check:gauge` で strict な型チェックを行う。
+`test:gauge`、`test:gauge:appium`、`install:appium` は実行前にこのチェックを行う。
+`env/default/ts.properties` は `STEP_IMPL_DIR = tests`、device 環境は
+`STEP_IMPL_DIR = device-tests` を指定し、ホスト実行時に Appium の hook を読み込まない。
+ランナーの起動にはプロジェクト内の依存を `GAUGE_TS_PACKAGE_RUNNER = bun` で使う。
 plugin はリポジトリ内の無視対象 `.mise/gauge` に配置する。
 シナリオは `specs/startup.spec`、既存の操作・画面検証は
 `test/ui/startup/startup_failure_test.dart` にある。
@@ -101,3 +111,14 @@ Appium 版は dev ビルドと実際の Auth0 画面を使用する。Android �
   キャンセル後のログイン画面表示も待つよう修正。修正後は約 34 秒で成功。
   続く再実行も約 26 秒で成功し、2 回連続の成功と各回の PNG 5 枚・動画を確認。
 - 業務ログイン、データ更新、Android、物理端末、profile / release は対象外。
+
+## TypeScript 移行の検証（2026-11-01）
+
+- ホスト・Appium のステップと補助処理を TypeScript 化。日本語 `.spec` は維持。
+- `mise run check:gauge` の型チェック成功。
+- gauge-ts 0.5.1 で `mise run test:gauge` が 2 シナリオ成功、skip なし。
+  Linux / host widget test / debug / fixture の診断証拠として、3 枚の PNG と完了 manifest を確認。
+- device 環境の `gauge validate` で Appium シナリオのステップ解決成功。
+  端末操作や hook の実行を確認するものではない。
+- iOS Simulator / Appium と実機は未検証。
+  上記の Simulator 成功記録は移行前の JavaScript 版に対するもの。

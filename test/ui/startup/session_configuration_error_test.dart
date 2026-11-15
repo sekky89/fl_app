@@ -4,9 +4,9 @@ import 'package:fl_app/app/startup/startup_providers.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/domain/session/session_repository.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../support/business_app_test_harness.dart';
 import '../../support/fixture_session_repository.dart';

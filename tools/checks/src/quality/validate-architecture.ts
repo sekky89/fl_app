@@ -35,8 +35,19 @@ export const APPLICATION_LAYER_DEPENDENCIES = new Map<string, ReadonlySet<string
   ["ui", new Set(["app", "domain", "l10n", "routing"])],
 ]);
 const CATALOG_REQUIRED_DEPENDENCIES = new Set(["flutter"]);
-const CATALOG_ALLOWED_DEPENDENCIES = new Set([...CATALOG_REQUIRED_DEPENDENCIES, "freezed_annotation"]);
-const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set(["design_system", "flutter", "freezed_annotation"]);
+const CATALOG_ALLOWED_DEPENDENCIES = new Set([
+  ...CATALOG_REQUIRED_DEPENDENCIES,
+  "freezed_annotation",
+  "cupertino_ui",
+  "material_ui",
+]);
+const CATALOG_ALLOWED_PACKAGE_IMPORTS = new Set([
+  "design_system",
+  "flutter",
+  "freezed_annotation",
+  "cupertino_ui",
+  "material_ui",
+]);
 const CATALOG_ALLOWED_COMPONENT_PACKAGE_IMPORTS = new Set([
   ...CATALOG_ALLOWED_PACKAGE_IMPORTS,
   "widgetbook",

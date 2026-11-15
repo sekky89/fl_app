@@ -1,7 +1,7 @@
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/receiving/screens/selection/receiving_selection_screen.dart';
 import 'package:fl_app/ui/receiving/screens/selection/receiving_selection_view_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Binds scalar route input to an independent selection screen.
 class ReceivingItemScreen extends StatelessWidget {

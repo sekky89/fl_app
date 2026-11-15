@@ -1,6 +1,6 @@
 import 'package:design_system/src/catalog/material_components/material_catalog_shared.dart';
 import 'package:design_system/src/foundations/app_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

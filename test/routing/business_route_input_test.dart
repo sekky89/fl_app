@@ -5,12 +5,13 @@ import 'package:fl_app/domain/logistics/logistics_models.dart';
 import 'package:fl_app/domain/receiving/receiving_repository.dart';
 import 'package:fl_app/domain/session/session_configuration.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/l10n/app_localizations_delegates.dart';
 import 'package:fl_app/routing/business_screen_registry.dart';
 import 'package:fl_app/ui/receiving/screens/work/receiving_work_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/fixture_session_repository.dart';
 
@@ -77,7 +78,7 @@ Future<void> _show(WidgetTester tester, _Repository repository, String location)
       ],
       child: MaterialApp.router(
         routerConfig: router,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
       ),
     ),

@@ -19,9 +19,9 @@ import 'package:fl_app/ui/imports/screens/scope/imports_scope_view_model.dart';
 import 'package:fl_app/ui/imports/screens/upload/imports_upload_view_model.dart';
 import 'package:fl_app/ui/stock/screens/counts/stock_counts_view_model.dart';
 import 'package:fl_app/ui/stock/screens/overview/stock_overview_view_model.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/fixture_session_repository.dart';
 

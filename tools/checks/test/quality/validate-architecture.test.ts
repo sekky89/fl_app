@@ -289,15 +289,18 @@ test("design-system accepts Widgetbook in dev dependencies and colocated owner s
     write(
       root,
       "packages/design_system/pubspec.yaml",
-      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\ndev_dependencies:\n" +
+      "name: design_system\nresolution: workspace\ndependencies:\n  flutter: any\n  cupertino_ui: any\n  material_ui: any\n" +
+        "dev_dependencies:\n" +
         "  build_runner: any\n  very_good_analysis: any\n  flutter_localizations: any\n  flutter_test: any\n" +
         "  widgetbook: any\n  widgetbook_annotation: any\n  widgetbook_generator: any\n",
     );
     write(
       root,
       "packages/design_system/lib/src/widgets/example.dart",
-      "import 'package:design_system/design_system.dart';\n" +
+      "import 'package:cupertino_ui/cupertino_ui.dart';\n" +
+        "import 'package:design_system/design_system.dart';\n" +
         "import 'package:flutter/widgets.dart';\n" +
+        "import 'package:material_ui/material_ui.dart';\n" +
         "import 'package:widgetbook/widgetbook.dart';\n" +
         "import 'package:widgetbook_annotation/widgetbook_annotation.dart';\n" +
         "@widgetbook.UseCase(name: 'Default', type: Example)\nWidget preview(context) => Example();\n",

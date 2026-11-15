@@ -1,7 +1,7 @@
 import 'package:fl_app/app/locale/app_locale_provider.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('resolves Japanese only when the preferred platform locale is Japanese', () {

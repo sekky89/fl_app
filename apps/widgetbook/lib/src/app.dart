@@ -1,7 +1,8 @@
 import 'package:design_system/design_system.dart' as ds;
 import 'package:design_system/widgetbook_catalog.dart' as design_system_catalog;
 import 'package:fl_app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:fl_app/l10n/app_localizations_delegates.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 import 'package:widgetbook_catalog/src/app.directories.g.dart';
@@ -14,9 +15,10 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lightVariantTheme = WidgetbookTheme(name: 'Light variant', data: ds.AppTheme.lightVariant());
-    return Widgetbook.material(
+    final lightVariantTheme = WidgetbookTheme<ThemeData>(name: 'Light variant', data: ds.AppTheme.lightVariant());
+    return Widgetbook(
       directories: aggregateCatalogDirectories,
+      appBuilder: _catalogAppBuilder,
       addons: [
         ViewportAddon([
           IosViewports.iPhone13,
@@ -24,27 +26,37 @@ class App extends StatelessWidget {
         ]),
         LocalizationAddon(
           locales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           initialLocale: const Locale('ja'),
         ),
-        MaterialThemeAddon(
+        ThemeAddon<ThemeData>(
           themes: [
-            WidgetbookTheme(name: 'Light', data: ds.AppTheme.light()),
+            WidgetbookTheme<ThemeData>(name: 'Light', data: ds.AppTheme.light()),
             lightVariantTheme,
-            WidgetbookTheme(name: 'Dark', data: ds.AppTheme.dark()),
+            WidgetbookTheme<ThemeData>(name: 'Dark', data: ds.AppTheme.dark()),
           ],
           initialTheme: lightVariantTheme,
+          themeBuilder: (context, theme, child) => Theme(
+            data: theme,
+            child: ColoredBox(
+              color: theme.scaffoldBackgroundColor,
+              child: DefaultTextStyle(style: theme.textTheme.bodyMedium!, child: child),
+            ),
+          ),
         ),
         TextScaleAddon(min: 1, max: 3, divisions: 4),
         AlignmentAddon(),
         InspectorAddon(),
       ],
-      lightTheme: ds.AppTheme.light(),
-      darkTheme: ds.AppTheme.dark(),
       header: const Text('Application Catalog', style: TextStyle(fontWeight: FontWeight.w700)),
       headerPadding: const EdgeInsets.all(16),
     );
   }
+}
+
+/// Hosts catalog use cases in the Material UI application shell used by the product.
+Widget _catalogAppBuilder(BuildContext context, Widget child) {
+  return MaterialApp(debugShowCheckedModeBanner: false, home: Scaffold(body: child));
 }
 
 /// Generated catalog entries contributed by application screens.

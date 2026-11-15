@@ -3,5 +3,14 @@
   "private": true,
   "dependencies": {
     "webdriverio": "10.1.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "5.9.3",
+    "gauge-ts": "0.5.1",
+    "ts-node": "10.9.2"
   }
 }

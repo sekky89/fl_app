@@ -1,10 +1,11 @@
 import 'package:fl_app/l10n/app_localizations.dart';
+import 'package:fl_app/l10n/app_localizations_delegates.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/core/ui/app_screen_frame.dart';
 import 'package:fl_app/ui/imports/screens/imports_widgets.dart' as imports;
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart' as stock;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   final frames = <({String name, Widget Function({required bool busy, required VoidCallback onPressed}) build})>[
@@ -44,7 +45,7 @@ void main() {
     testWidgets('${frame.name} keeps content mounted and blocks actions while busy', (tester) async {
       var taps = 0;
       Widget app({required bool busy}) => MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: frame.build(busy: busy, onPressed: () => taps++),
       );

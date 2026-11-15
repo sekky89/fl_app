@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
@@ -6,8 +7,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/stock/screens/edit/stock_edit_view_model.dart';
 import 'package:fl_app/ui/stock/screens/stock_widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent edit stage of the stock flow.
 class StockEditScreen extends ConsumerWidget {

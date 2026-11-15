@@ -4,8 +4,8 @@ import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/session/session_controller.dart';
 import 'package:fl_app/l10n/app_localizations.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Presents recovery actions only when application startup fails.
 class StartupFailureScreen extends ConsumerWidget {

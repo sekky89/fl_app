@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart' as ds;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Scrollable content constrained to a readable width inside the safe area.
 class ResponsiveContent extends StatelessWidget {

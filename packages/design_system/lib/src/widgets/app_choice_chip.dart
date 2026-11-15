@@ -1,7 +1,7 @@
 import 'package:design_system/src/automation/semantic_id.dart';
 import 'package:design_system/src/foundations/app_choice_chip_theme.dart';
-import 'package:flutter/material.dart' as material show ChoiceChip;
-import 'package:flutter/material.dart' hide ChoiceChip;
+import 'package:material_ui/material_ui.dart' as material show ChoiceChip;
+import 'package:material_ui/material_ui.dart' hide ChoiceChip;
 // Catalog metadata stays in dev dependencies and is excluded from production exports.
 // ignore: depend_on_referenced_packages
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

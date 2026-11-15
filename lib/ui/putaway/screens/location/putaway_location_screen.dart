@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:design_system/design_system.dart' as ds;
 import 'package:fl_app/app/composition/logging/logging_providers.dart';
 import 'package:fl_app/app/session/session_controller.dart';
@@ -7,8 +8,8 @@ import 'package:fl_app/routing/navigation_intent_executor.dart';
 import 'package:fl_app/ui/core/automation/semantic_ids.dart';
 import 'package:fl_app/ui/putaway/screens/location/putaway_location_view_model.dart';
 import 'package:fl_app/ui/putaway/screens/putaway_widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Independent putaway location screen connected to its dedicated flow.
 class PutawayLocationScreen extends ConsumerWidget {

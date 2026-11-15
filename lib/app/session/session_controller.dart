@@ -154,7 +154,9 @@ SessionState sessionView(Ref ref) {
         kind: kind,
         issues: issues,
       ),
-      AsyncData(value: LoginSessionInactive()) || AsyncLoading() || AsyncError() => SessionState.loading(appConfig: appConfig),
+      AsyncData(value: LoginSessionInactive()) ||
+      AsyncLoading() ||
+      AsyncError() => SessionState.loading(appConfig: appConfig),
     },
   };
 }
