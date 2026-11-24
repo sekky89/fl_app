@@ -12,19 +12,16 @@ part of 'user_org_relation.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$UserOrgRelation {
 
- int get id; int get orgId; int get userId;
+
 /// Create a copy of UserOrgRelation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $UserOrgRelationCopyWith<UserOrgRelation> get copyWith => _$UserOrgRelationCopyWithImpl<UserOrgRelation>(this as UserOrgRelation, _$identity);
 
-  /// Serializes this UserOrgRelation to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is UserOrgRelation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.orgId, _this.orgId) || other.orgId == _this.orgId)&&(identical(other.userId, _this.userId) || other.userId == _this.userId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as UserOrgRelation;
@@ -54,7 +51,7 @@ abstract mixin class $UserOrgRelationCopyWith<$Res>  {
   factory $UserOrgRelationCopyWith(UserOrgRelation value, $Res Function(UserOrgRelation) _then) = _$UserOrgRelationCopyWithImpl;
 @useResult
 $Res call({
- int id, int orgId, int userId
+@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId) int orgId,@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId) int userId
 });
 
 
@@ -161,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int orgId,  int userId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId)  int orgId, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId)  int userId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserOrgRelation() when $default != null:
 return $default(_that.id,_that.orgId,_that.userId);case _:
@@ -182,7 +179,7 @@ return $default(_that.id,_that.orgId,_that.userId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int orgId,  int userId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId)  int orgId, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId)  int userId)  $default,) {final _that = this;
 switch (_that) {
 case _UserOrgRelation():
 return $default(_that.id,_that.orgId,_that.userId);case _:
@@ -202,7 +199,7 @@ return $default(_that.id,_that.orgId,_that.userId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int orgId,  int userId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId)  int orgId, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId)  int userId)?  $default,) {final _that = this;
 switch (_that) {
 case _UserOrgRelation() when $default != null:
 return $default(_that.id,_that.orgId,_that.userId);case _:
@@ -214,15 +211,15 @@ return $default(_that.id,_that.orgId,_that.userId);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _UserOrgRelation implements UserOrgRelation {
-  const _UserOrgRelation({required this.id, required this.orgId, required this.userId});
-  factory _UserOrgRelation.fromJson(Map<String, dynamic> json) => _$UserOrgRelationFromJson(json);
 
-@override final  int id;
-@override final  int orgId;
-@override final  int userId;
+class _UserOrgRelation extends UserOrgRelation {
+  const _UserOrgRelation({@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId) required this.orgId, @JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId) required this.userId}): super(id: id, orgId: orgId, userId: userId);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId) final  int orgId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId) final  int userId;
 
 /// Create a copy of UserOrgRelation
 /// with the given fields replaced by the non-null parameter values.
@@ -230,17 +227,14 @@ class _UserOrgRelation implements UserOrgRelation {
 @pragma('vm:prefer-inline')
 _$UserOrgRelationCopyWith<_UserOrgRelation> get copyWith => __$UserOrgRelationCopyWithImpl<_UserOrgRelation>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$UserOrgRelationToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserOrgRelation&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.userId, userId) || other.userId == userId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,orgId,userId);
@@ -259,7 +253,7 @@ abstract mixin class _$UserOrgRelationCopyWith<$Res> implements $UserOrgRelation
   factory _$UserOrgRelationCopyWith(_UserOrgRelation value, $Res Function(_UserOrgRelation) _then) = __$UserOrgRelationCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int orgId, int userId
+@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_id, toJson: UserOrgRelation._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_orgId, toJson: UserOrgRelation._write_orgId) int orgId,@JsonKey(required: true, disallowNullValue: true, fromJson: UserOrgRelation._read_userId, toJson: UserOrgRelation._write_userId) int userId
 });
 
 

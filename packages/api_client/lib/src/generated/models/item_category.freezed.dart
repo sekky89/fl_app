@@ -12,19 +12,16 @@ part of 'item_category.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$ItemCategory {
 
- int get id;
+
 /// Create a copy of ItemCategory
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $ItemCategoryCopyWith<ItemCategory> get copyWith => _$ItemCategoryCopyWithImpl<ItemCategory>(this as ItemCategory, _$identity);
 
-  /// Serializes this ItemCategory to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemCategory&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as ItemCategory;
@@ -54,7 +51,7 @@ abstract mixin class $ItemCategoryCopyWith<$Res>  {
   factory $ItemCategoryCopyWith(ItemCategory value, $Res Function(ItemCategory) _then) = _$ItemCategoryCopyWithImpl;
 @useResult
 $Res call({
- int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id) int id
 });
 
 
@@ -159,7 +156,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id)  int id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ItemCategory() when $default != null:
 return $default(_that.id);case _:
@@ -180,7 +177,7 @@ return $default(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id)  int id)  $default,) {final _that = this;
 switch (_that) {
 case _ItemCategory():
 return $default(_that.id);case _:
@@ -200,7 +197,7 @@ return $default(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id)  int id)?  $default,) {final _that = this;
 switch (_that) {
 case _ItemCategory() when $default != null:
 return $default(_that.id);case _:
@@ -212,13 +209,13 @@ return $default(_that.id);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _ItemCategory implements ItemCategory {
-  const _ItemCategory({required this.id});
-  factory _ItemCategory.fromJson(Map<String, dynamic> json) => _$ItemCategoryFromJson(json);
 
-@override final  int id;
+class _ItemCategory extends ItemCategory {
+  const _ItemCategory({@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id) required this.id}): super(id: id);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id) final  int id;
 
 /// Create a copy of ItemCategory
 /// with the given fields replaced by the non-null parameter values.
@@ -226,17 +223,14 @@ class _ItemCategory implements ItemCategory {
 @pragma('vm:prefer-inline')
 _$ItemCategoryCopyWith<_ItemCategory> get copyWith => __$ItemCategoryCopyWithImpl<_ItemCategory>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$ItemCategoryToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemCategory&&(identical(other.id, id) || other.id == id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id);
@@ -255,7 +249,7 @@ abstract mixin class _$ItemCategoryCopyWith<$Res> implements $ItemCategoryCopyWi
   factory _$ItemCategoryCopyWith(_ItemCategory value, $Res Function(_ItemCategory) _then) = __$ItemCategoryCopyWithImpl;
 @override @useResult
 $Res call({
- int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: ItemCategory._read_id, toJson: ItemCategory._write_id) int id
 });
 
 

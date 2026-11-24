@@ -12,20 +12,16 @@ part of 'item_package.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$ItemPackage {
 
- int get id; int get itemId; int get packageUnitId;/// Content quantity per package; fractional values are forbidden.
- int get packageQuantity; int get contentUnitId; String? get janCode; String? get itfCode; String? get gtin;
+
 /// Create a copy of ItemPackage
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $ItemPackageCopyWith<ItemPackage> get copyWith => _$ItemPackageCopyWithImpl<ItemPackage>(this as ItemPackage, _$identity);
 
-  /// Serializes this ItemPackage to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -34,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemPackage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.packageUnitId, _this.packageUnitId) || other.packageUnitId == _this.packageUnitId)&&(identical(other.packageQuantity, _this.packageQuantity) || other.packageQuantity == _this.packageQuantity)&&(identical(other.contentUnitId, _this.contentUnitId) || other.contentUnitId == _this.contentUnitId)&&(identical(other.janCode, _this.janCode) || other.janCode == _this.janCode)&&(identical(other.itfCode, _this.itfCode) || other.itfCode == _this.itfCode)&&(identical(other.gtin, _this.gtin) || other.gtin == _this.gtin));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as ItemPackage;
@@ -55,7 +51,7 @@ abstract mixin class $ItemPackageCopyWith<$Res>  {
   factory $ItemPackageCopyWith(ItemPackage value, $Res Function(ItemPackage) _then) = _$ItemPackageCopyWithImpl;
 @useResult
 $Res call({
- int id, int itemId, int packageUnitId, int packageQuantity, int contentUnitId, String? janCode, String? itfCode, String? gtin
+@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId) int itemId,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId) int packageUnitId,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity) int packageQuantity,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId) int contentUnitId,@JsonKey(required: true) String? janCode,@JsonKey(required: true) String? itfCode,@JsonKey(required: true) String? gtin
 });
 
 
@@ -167,7 +163,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int itemId,  int packageUnitId,  int packageQuantity,  int contentUnitId,  String? janCode,  String? itfCode,  String? gtin)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId)  int itemId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId)  int packageUnitId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity)  int packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId)  int contentUnitId, @JsonKey(required: true)  String? janCode, @JsonKey(required: true)  String? itfCode, @JsonKey(required: true)  String? gtin)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ItemPackage() when $default != null:
 return $default(_that.id,_that.itemId,_that.packageUnitId,_that.packageQuantity,_that.contentUnitId,_that.janCode,_that.itfCode,_that.gtin);case _:
@@ -188,7 +184,7 @@ return $default(_that.id,_that.itemId,_that.packageUnitId,_that.packageQuantity,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int itemId,  int packageUnitId,  int packageQuantity,  int contentUnitId,  String? janCode,  String? itfCode,  String? gtin)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId)  int itemId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId)  int packageUnitId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity)  int packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId)  int contentUnitId, @JsonKey(required: true)  String? janCode, @JsonKey(required: true)  String? itfCode, @JsonKey(required: true)  String? gtin)  $default,) {final _that = this;
 switch (_that) {
 case _ItemPackage():
 return $default(_that.id,_that.itemId,_that.packageUnitId,_that.packageQuantity,_that.contentUnitId,_that.janCode,_that.itfCode,_that.gtin);case _:
@@ -208,7 +204,7 @@ return $default(_that.id,_that.itemId,_that.packageUnitId,_that.packageQuantity,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int itemId,  int packageUnitId,  int packageQuantity,  int contentUnitId,  String? janCode,  String? itfCode,  String? gtin)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId)  int itemId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId)  int packageUnitId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity)  int packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId)  int contentUnitId, @JsonKey(required: true)  String? janCode, @JsonKey(required: true)  String? itfCode, @JsonKey(required: true)  String? gtin)?  $default,) {final _that = this;
 switch (_that) {
 case _ItemPackage() when $default != null:
 return $default(_that.id,_that.itemId,_that.packageUnitId,_that.packageQuantity,_that.contentUnitId,_that.janCode,_that.itfCode,_that.gtin);case _:
@@ -220,21 +216,21 @@ return $default(_that.id,_that.itemId,_that.packageUnitId,_that.packageQuantity,
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _ItemPackage implements ItemPackage {
-  const _ItemPackage({required this.id, required this.itemId, required this.packageUnitId, required this.packageQuantity, required this.contentUnitId, required this.janCode, required this.itfCode, required this.gtin});
-  factory _ItemPackage.fromJson(Map<String, dynamic> json) => _$ItemPackageFromJson(json);
 
-@override final  int id;
-@override final  int itemId;
-@override final  int packageUnitId;
+class _ItemPackage extends ItemPackage {
+  const _ItemPackage({@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId) required this.itemId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId) required this.packageUnitId, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity) required this.packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId) required this.contentUnitId, @JsonKey(required: true) required this.janCode, @JsonKey(required: true) required this.itfCode, @JsonKey(required: true) required this.gtin}): super(id: id, itemId: itemId, packageUnitId: packageUnitId, packageQuantity: packageQuantity, contentUnitId: contentUnitId, janCode: janCode, itfCode: itfCode, gtin: gtin);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId) final  int itemId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId) final  int packageUnitId;
 /// Content quantity per package; fractional values are forbidden.
-@override final  int packageQuantity;
-@override final  int contentUnitId;
-@override final  String? janCode;
-@override final  String? itfCode;
-@override final  String? gtin;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity) final  int packageQuantity;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId) final  int contentUnitId;
+@override@JsonKey(required: true) final  String? janCode;
+@override@JsonKey(required: true) final  String? itfCode;
+@override@JsonKey(required: true) final  String? gtin;
 
 /// Create a copy of ItemPackage
 /// with the given fields replaced by the non-null parameter values.
@@ -242,17 +238,14 @@ class _ItemPackage implements ItemPackage {
 @pragma('vm:prefer-inline')
 _$ItemPackageCopyWith<_ItemPackage> get copyWith => __$ItemPackageCopyWithImpl<_ItemPackage>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$ItemPackageToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemPackage&&(identical(other.id, id) || other.id == id)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.packageUnitId, packageUnitId) || other.packageUnitId == packageUnitId)&&(identical(other.packageQuantity, packageQuantity) || other.packageQuantity == packageQuantity)&&(identical(other.contentUnitId, contentUnitId) || other.contentUnitId == contentUnitId)&&(identical(other.janCode, janCode) || other.janCode == janCode)&&(identical(other.itfCode, itfCode) || other.itfCode == itfCode)&&(identical(other.gtin, gtin) || other.gtin == gtin));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,itemId,packageUnitId,packageQuantity,contentUnitId,janCode,itfCode,gtin);
@@ -271,7 +264,7 @@ abstract mixin class _$ItemPackageCopyWith<$Res> implements $ItemPackageCopyWith
   factory _$ItemPackageCopyWith(_ItemPackage value, $Res Function(_ItemPackage) _then) = __$ItemPackageCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int itemId, int packageUnitId, int packageQuantity, int contentUnitId, String? janCode, String? itfCode, String? gtin
+@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_id, toJson: ItemPackage._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_itemId, toJson: ItemPackage._write_itemId) int itemId,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageUnitId, toJson: ItemPackage._write_packageUnitId) int packageUnitId,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_packageQuantity, toJson: ItemPackage._write_packageQuantity) int packageQuantity,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemPackage._read_contentUnitId, toJson: ItemPackage._write_contentUnitId) int contentUnitId,@JsonKey(required: true) String? janCode,@JsonKey(required: true) String? itfCode,@JsonKey(required: true) String? gtin
 });
 
 

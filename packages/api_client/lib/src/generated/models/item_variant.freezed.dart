@@ -12,19 +12,16 @@ part of 'item_variant.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$ItemVariant {
 
- int get id; int get itemPackageId; String? get origin; String? get specification;
+
 /// Create a copy of ItemVariant
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $ItemVariantCopyWith<ItemVariant> get copyWith => _$ItemVariantCopyWithImpl<ItemVariant>(this as ItemVariant, _$identity);
 
-  /// Serializes this ItemVariant to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemVariant&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.itemPackageId, _this.itemPackageId) || other.itemPackageId == _this.itemPackageId)&&(identical(other.origin, _this.origin) || other.origin == _this.origin)&&(identical(other.specification, _this.specification) || other.specification == _this.specification));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as ItemVariant;
@@ -54,7 +51,7 @@ abstract mixin class $ItemVariantCopyWith<$Res>  {
   factory $ItemVariantCopyWith(ItemVariant value, $Res Function(ItemVariant) _then) = _$ItemVariantCopyWithImpl;
 @useResult
 $Res call({
- int id, int itemPackageId, String? origin, String? specification
+@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId) int itemPackageId,@JsonKey(required: true) String? origin,@JsonKey(required: true) String? specification
 });
 
 
@@ -162,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int itemPackageId,  String? origin,  String? specification)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId)  int itemPackageId, @JsonKey(required: true)  String? origin, @JsonKey(required: true)  String? specification)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ItemVariant() when $default != null:
 return $default(_that.id,_that.itemPackageId,_that.origin,_that.specification);case _:
@@ -183,7 +180,7 @@ return $default(_that.id,_that.itemPackageId,_that.origin,_that.specification);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int itemPackageId,  String? origin,  String? specification)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId)  int itemPackageId, @JsonKey(required: true)  String? origin, @JsonKey(required: true)  String? specification)  $default,) {final _that = this;
 switch (_that) {
 case _ItemVariant():
 return $default(_that.id,_that.itemPackageId,_that.origin,_that.specification);case _:
@@ -203,7 +200,7 @@ return $default(_that.id,_that.itemPackageId,_that.origin,_that.specification);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int itemPackageId,  String? origin,  String? specification)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId)  int itemPackageId, @JsonKey(required: true)  String? origin, @JsonKey(required: true)  String? specification)?  $default,) {final _that = this;
 switch (_that) {
 case _ItemVariant() when $default != null:
 return $default(_that.id,_that.itemPackageId,_that.origin,_that.specification);case _:
@@ -215,16 +212,16 @@ return $default(_that.id,_that.itemPackageId,_that.origin,_that.specification);c
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _ItemVariant implements ItemVariant {
-  const _ItemVariant({required this.id, required this.itemPackageId, required this.origin, required this.specification});
-  factory _ItemVariant.fromJson(Map<String, dynamic> json) => _$ItemVariantFromJson(json);
 
-@override final  int id;
-@override final  int itemPackageId;
-@override final  String? origin;
-@override final  String? specification;
+class _ItemVariant extends ItemVariant {
+  const _ItemVariant({@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId) required this.itemPackageId, @JsonKey(required: true) required this.origin, @JsonKey(required: true) required this.specification}): super(id: id, itemPackageId: itemPackageId, origin: origin, specification: specification);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId) final  int itemPackageId;
+@override@JsonKey(required: true) final  String? origin;
+@override@JsonKey(required: true) final  String? specification;
 
 /// Create a copy of ItemVariant
 /// with the given fields replaced by the non-null parameter values.
@@ -232,17 +229,14 @@ class _ItemVariant implements ItemVariant {
 @pragma('vm:prefer-inline')
 _$ItemVariantCopyWith<_ItemVariant> get copyWith => __$ItemVariantCopyWithImpl<_ItemVariant>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$ItemVariantToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemVariant&&(identical(other.id, id) || other.id == id)&&(identical(other.itemPackageId, itemPackageId) || other.itemPackageId == itemPackageId)&&(identical(other.origin, origin) || other.origin == origin)&&(identical(other.specification, specification) || other.specification == specification));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,itemPackageId,origin,specification);
@@ -261,7 +255,7 @@ abstract mixin class _$ItemVariantCopyWith<$Res> implements $ItemVariantCopyWith
   factory _$ItemVariantCopyWith(_ItemVariant value, $Res Function(_ItemVariant) _then) = __$ItemVariantCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int itemPackageId, String? origin, String? specification
+@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_id, toJson: ItemVariant._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: ItemVariant._read_itemPackageId, toJson: ItemVariant._write_itemPackageId) int itemPackageId,@JsonKey(required: true) String? origin,@JsonKey(required: true) String? specification
 });
 
 

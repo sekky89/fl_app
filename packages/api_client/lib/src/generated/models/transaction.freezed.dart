@@ -12,19 +12,16 @@ part of 'transaction.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Transaction {
 
- String get voucherNumber; int get id;
+
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $TransactionCopyWith<Transaction> get copyWith => _$TransactionCopyWithImpl<Transaction>(this as Transaction, _$identity);
 
-  /// Serializes this Transaction to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Transaction&&(identical(other.voucherNumber, _this.voucherNumber) || other.voucherNumber == _this.voucherNumber)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as Transaction;
@@ -54,7 +51,7 @@ abstract mixin class $TransactionCopyWith<$Res>  {
   factory $TransactionCopyWith(Transaction value, $Res Function(Transaction) _then) = _$TransactionCopyWithImpl;
 @useResult
 $Res call({
- String voucherNumber, int id
+@JsonKey(required: true, disallowNullValue: true) String voucherNumber,@JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id) int id
 });
 
 
@@ -160,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String voucherNumber,  int id)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true)  String voucherNumber, @JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id)  int id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Transaction() when $default != null:
 return $default(_that.voucherNumber,_that.id);case _:
@@ -181,7 +178,7 @@ return $default(_that.voucherNumber,_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String voucherNumber,  int id)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true)  String voucherNumber, @JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id)  int id)  $default,) {final _that = this;
 switch (_that) {
 case _Transaction():
 return $default(_that.voucherNumber,_that.id);case _:
@@ -201,7 +198,7 @@ return $default(_that.voucherNumber,_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String voucherNumber,  int id)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true)  String voucherNumber, @JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id)  int id)?  $default,) {final _that = this;
 switch (_that) {
 case _Transaction() when $default != null:
 return $default(_that.voucherNumber,_that.id);case _:
@@ -213,14 +210,14 @@ return $default(_that.voucherNumber,_that.id);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _Transaction implements Transaction {
-  const _Transaction({required this.voucherNumber, required this.id});
-  factory _Transaction.fromJson(Map<String, dynamic> json) => _$TransactionFromJson(json);
 
-@override final  String voucherNumber;
-@override final  int id;
+class _Transaction extends Transaction {
+  const _Transaction({@JsonKey(required: true, disallowNullValue: true) required this.voucherNumber, @JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id) required this.id}): super(voucherNumber: voucherNumber, id: id);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true) final  String voucherNumber;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id) final  int id;
 
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
@@ -228,17 +225,14 @@ class _Transaction implements Transaction {
 @pragma('vm:prefer-inline')
 _$TransactionCopyWith<_Transaction> get copyWith => __$TransactionCopyWithImpl<_Transaction>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$TransactionToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _Transaction&&(identical(other.voucherNumber, voucherNumber) || other.voucherNumber == voucherNumber)&&(identical(other.id, id) || other.id == id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,voucherNumber,id);
@@ -257,7 +251,7 @@ abstract mixin class _$TransactionCopyWith<$Res> implements $TransactionCopyWith
   factory _$TransactionCopyWith(_Transaction value, $Res Function(_Transaction) _then) = __$TransactionCopyWithImpl;
 @override @useResult
 $Res call({
- String voucherNumber, int id
+@JsonKey(required: true, disallowNullValue: true) String voucherNumber,@JsonKey(required: true, disallowNullValue: true, fromJson: Transaction._read_id, toJson: Transaction._write_id) int id
 });
 
 

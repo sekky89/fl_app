@@ -12,19 +12,16 @@ part of 'quantity_unit.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$QuantityUnit {
 
- int get id; String get code; String get name;
+
 /// Create a copy of QuantityUnit
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $QuantityUnitCopyWith<QuantityUnit> get copyWith => _$QuantityUnitCopyWithImpl<QuantityUnit>(this as QuantityUnit, _$identity);
 
-  /// Serializes this QuantityUnit to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is QuantityUnit&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as QuantityUnit;
@@ -54,7 +51,7 @@ abstract mixin class $QuantityUnitCopyWith<$Res>  {
   factory $QuantityUnitCopyWith(QuantityUnit value, $Res Function(QuantityUnit) _then) = _$QuantityUnitCopyWithImpl;
 @useResult
 $Res call({
- int id, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id) int id,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 
@@ -161,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _QuantityUnit() when $default != null:
 return $default(_that.id,_that.code,_that.name);case _:
@@ -182,7 +179,7 @@ return $default(_that.id,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)  $default,) {final _that = this;
 switch (_that) {
 case _QuantityUnit():
 return $default(_that.id,_that.code,_that.name);case _:
@@ -202,7 +199,7 @@ return $default(_that.id,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,) {final _that = this;
 switch (_that) {
 case _QuantityUnit() when $default != null:
 return $default(_that.id,_that.code,_that.name);case _:
@@ -214,15 +211,15 @@ return $default(_that.id,_that.code,_that.name);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _QuantityUnit implements QuantityUnit {
-  const _QuantityUnit({required this.id, required this.code, required this.name});
-  factory _QuantityUnit.fromJson(Map<String, dynamic> json) => _$QuantityUnitFromJson(json);
 
-@override final  int id;
-@override final  String code;
-@override final  String name;
+class _QuantityUnit extends QuantityUnit {
+  const _QuantityUnit({@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required this.name}): super(id: id, code: code, name: name);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
+@override@JsonKey(required: true, disallowNullValue: true) final  String name;
 
 /// Create a copy of QuantityUnit
 /// with the given fields replaced by the non-null parameter values.
@@ -230,17 +227,14 @@ class _QuantityUnit implements QuantityUnit {
 @pragma('vm:prefer-inline')
 _$QuantityUnitCopyWith<_QuantityUnit> get copyWith => __$QuantityUnitCopyWithImpl<_QuantityUnit>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$QuantityUnitToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuantityUnit&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,code,name);
@@ -259,7 +253,7 @@ abstract mixin class _$QuantityUnitCopyWith<$Res> implements $QuantityUnitCopyWi
   factory _$QuantityUnitCopyWith(_QuantityUnit value, $Res Function(_QuantityUnit) _then) = __$QuantityUnitCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: QuantityUnit._read_id, toJson: QuantityUnit._write_id) int id,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 

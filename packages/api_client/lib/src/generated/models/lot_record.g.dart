@@ -6,10 +6,17 @@ part of 'lot_record.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_LotRecord _$LotRecordFromJson(Map<String, dynamic> json) =>
-    _LotRecord(name: json['name'] as String?, id: (json['id'] as num).toInt());
+LotRecord _$LotRecordFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const ['name', 'id'],
+    requiredKeys: const ['name', 'id'],
+    disallowNullValues: const ['id'],
+  );
+  return LotRecord(name: json['name'] as String?, id: LotRecord._read_id(json['id']));
+}
 
-Map<String, dynamic> _$LotRecordToJson(_LotRecord instance) => <String, dynamic>{
+Map<String, dynamic> _$LotRecordToJson(LotRecord instance) => <String, dynamic>{
   'name': instance.name,
-  'id': instance.id,
+  'id': ?LotRecord._write_id(instance.id),
 };

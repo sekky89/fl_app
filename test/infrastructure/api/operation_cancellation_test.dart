@@ -172,7 +172,12 @@ final class _ImportAdapter implements HttpClientAdapter {
           };
     return ResponseBody.fromString(
       jsonEncode(body),
-      200,
+      // The generated client accepts only each operation's declared success status.
+      switch (options.method) {
+        'POST' => 201,
+        'PUT' => 202,
+        _ => 200,
+      },
       headers: {
         Headers.contentTypeHeader: ['application/json'],
       },

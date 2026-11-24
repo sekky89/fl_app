@@ -12,19 +12,16 @@ part of 'location_group.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$LocationGroup {
 
- int get id;
+
 /// Create a copy of LocationGroup
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $LocationGroupCopyWith<LocationGroup> get copyWith => _$LocationGroupCopyWithImpl<LocationGroup>(this as LocationGroup, _$identity);
 
-  /// Serializes this LocationGroup to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is LocationGroup&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as LocationGroup;
@@ -54,7 +51,7 @@ abstract mixin class $LocationGroupCopyWith<$Res>  {
   factory $LocationGroupCopyWith(LocationGroup value, $Res Function(LocationGroup) _then) = _$LocationGroupCopyWithImpl;
 @useResult
 $Res call({
- int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id) int id
 });
 
 
@@ -159,7 +156,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id)  int id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LocationGroup() when $default != null:
 return $default(_that.id);case _:
@@ -180,7 +177,7 @@ return $default(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id)  int id)  $default,) {final _that = this;
 switch (_that) {
 case _LocationGroup():
 return $default(_that.id);case _:
@@ -200,7 +197,7 @@ return $default(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id)  int id)?  $default,) {final _that = this;
 switch (_that) {
 case _LocationGroup() when $default != null:
 return $default(_that.id);case _:
@@ -212,13 +209,13 @@ return $default(_that.id);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _LocationGroup implements LocationGroup {
-  const _LocationGroup({required this.id});
-  factory _LocationGroup.fromJson(Map<String, dynamic> json) => _$LocationGroupFromJson(json);
 
-@override final  int id;
+class _LocationGroup extends LocationGroup {
+  const _LocationGroup({@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id) required this.id}): super(id: id);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id) final  int id;
 
 /// Create a copy of LocationGroup
 /// with the given fields replaced by the non-null parameter values.
@@ -226,17 +223,14 @@ class _LocationGroup implements LocationGroup {
 @pragma('vm:prefer-inline')
 _$LocationGroupCopyWith<_LocationGroup> get copyWith => __$LocationGroupCopyWithImpl<_LocationGroup>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$LocationGroupToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationGroup&&(identical(other.id, id) || other.id == id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id);
@@ -255,7 +249,7 @@ abstract mixin class _$LocationGroupCopyWith<$Res> implements $LocationGroupCopy
   factory _$LocationGroupCopyWith(_LocationGroup value, $Res Function(_LocationGroup) _then) = __$LocationGroupCopyWithImpl;
 @override @useResult
 $Res call({
- int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: LocationGroup._read_id, toJson: LocationGroup._write_id) int id
 });
 
 

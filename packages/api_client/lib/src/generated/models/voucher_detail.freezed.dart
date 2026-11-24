@@ -12,20 +12,16 @@ part of 'voucher_detail.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$VoucherDetail {
 
- int get id; int get voucherId; int get itemVariantId; int get logisticsStockTypeId; int get packageQuantity; int get looseQuantity; int get unitsPerPackage; int get transactionLineNumber;/// Planned unit weight; measurement unit and precision are deferred.
- num? get unitWeight;
+
 /// Create a copy of VoucherDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $VoucherDetailCopyWith<VoucherDetail> get copyWith => _$VoucherDetailCopyWithImpl<VoucherDetail>(this as VoucherDetail, _$identity);
 
-  /// Serializes this VoucherDetail to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -34,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is VoucherDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.voucherId, _this.voucherId) || other.voucherId == _this.voucherId)&&(identical(other.itemVariantId, _this.itemVariantId) || other.itemVariantId == _this.itemVariantId)&&(identical(other.logisticsStockTypeId, _this.logisticsStockTypeId) || other.logisticsStockTypeId == _this.logisticsStockTypeId)&&(identical(other.packageQuantity, _this.packageQuantity) || other.packageQuantity == _this.packageQuantity)&&(identical(other.looseQuantity, _this.looseQuantity) || other.looseQuantity == _this.looseQuantity)&&(identical(other.unitsPerPackage, _this.unitsPerPackage) || other.unitsPerPackage == _this.unitsPerPackage)&&(identical(other.transactionLineNumber, _this.transactionLineNumber) || other.transactionLineNumber == _this.transactionLineNumber)&&(identical(other.unitWeight, _this.unitWeight) || other.unitWeight == _this.unitWeight));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as VoucherDetail;
@@ -55,7 +51,7 @@ abstract mixin class $VoucherDetailCopyWith<$Res>  {
   factory $VoucherDetailCopyWith(VoucherDetail value, $Res Function(VoucherDetail) _then) = _$VoucherDetailCopyWithImpl;
 @useResult
 $Res call({
- int id, int voucherId, int itemVariantId, int logisticsStockTypeId, int packageQuantity, int looseQuantity, int unitsPerPackage, int transactionLineNumber, num? unitWeight
+@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId) int voucherId,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId) int itemVariantId,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId) int logisticsStockTypeId,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity) int packageQuantity,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity) int looseQuantity,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage) int unitsPerPackage,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber) int transactionLineNumber,@JsonKey(required: true) num? unitWeight
 });
 
 
@@ -168,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int voucherId,  int itemVariantId,  int logisticsStockTypeId,  int packageQuantity,  int looseQuantity,  int unitsPerPackage,  int transactionLineNumber,  num? unitWeight)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId)  int voucherId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId)  int itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId)  int logisticsStockTypeId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity)  int packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity)  int looseQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage)  int unitsPerPackage, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber)  int transactionLineNumber, @JsonKey(required: true)  num? unitWeight)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VoucherDetail() when $default != null:
 return $default(_that.id,_that.voucherId,_that.itemVariantId,_that.logisticsStockTypeId,_that.packageQuantity,_that.looseQuantity,_that.unitsPerPackage,_that.transactionLineNumber,_that.unitWeight);case _:
@@ -189,7 +185,7 @@ return $default(_that.id,_that.voucherId,_that.itemVariantId,_that.logisticsStoc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int voucherId,  int itemVariantId,  int logisticsStockTypeId,  int packageQuantity,  int looseQuantity,  int unitsPerPackage,  int transactionLineNumber,  num? unitWeight)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId)  int voucherId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId)  int itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId)  int logisticsStockTypeId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity)  int packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity)  int looseQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage)  int unitsPerPackage, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber)  int transactionLineNumber, @JsonKey(required: true)  num? unitWeight)  $default,) {final _that = this;
 switch (_that) {
 case _VoucherDetail():
 return $default(_that.id,_that.voucherId,_that.itemVariantId,_that.logisticsStockTypeId,_that.packageQuantity,_that.looseQuantity,_that.unitsPerPackage,_that.transactionLineNumber,_that.unitWeight);case _:
@@ -209,7 +205,7 @@ return $default(_that.id,_that.voucherId,_that.itemVariantId,_that.logisticsStoc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int voucherId,  int itemVariantId,  int logisticsStockTypeId,  int packageQuantity,  int looseQuantity,  int unitsPerPackage,  int transactionLineNumber,  num? unitWeight)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId)  int voucherId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId)  int itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId)  int logisticsStockTypeId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity)  int packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity)  int looseQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage)  int unitsPerPackage, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber)  int transactionLineNumber, @JsonKey(required: true)  num? unitWeight)?  $default,) {final _that = this;
 switch (_that) {
 case _VoucherDetail() when $default != null:
 return $default(_that.id,_that.voucherId,_that.itemVariantId,_that.logisticsStockTypeId,_that.packageQuantity,_that.looseQuantity,_that.unitsPerPackage,_that.transactionLineNumber,_that.unitWeight);case _:
@@ -221,22 +217,22 @@ return $default(_that.id,_that.voucherId,_that.itemVariantId,_that.logisticsStoc
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _VoucherDetail implements VoucherDetail {
-  const _VoucherDetail({required this.id, required this.voucherId, required this.itemVariantId, required this.logisticsStockTypeId, required this.packageQuantity, required this.looseQuantity, required this.unitsPerPackage, required this.transactionLineNumber, required this.unitWeight});
-  factory _VoucherDetail.fromJson(Map<String, dynamic> json) => _$VoucherDetailFromJson(json);
 
-@override final  int id;
-@override final  int voucherId;
-@override final  int itemVariantId;
-@override final  int logisticsStockTypeId;
-@override final  int packageQuantity;
-@override final  int looseQuantity;
-@override final  int unitsPerPackage;
-@override final  int transactionLineNumber;
+class _VoucherDetail extends VoucherDetail {
+  const _VoucherDetail({@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId) required this.voucherId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId) required this.itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId) required this.logisticsStockTypeId, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity) required this.packageQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity) required this.looseQuantity, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage) required this.unitsPerPackage, @JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber) required this.transactionLineNumber, @JsonKey(required: true) required this.unitWeight}): super(id: id, voucherId: voucherId, itemVariantId: itemVariantId, logisticsStockTypeId: logisticsStockTypeId, packageQuantity: packageQuantity, looseQuantity: looseQuantity, unitsPerPackage: unitsPerPackage, transactionLineNumber: transactionLineNumber, unitWeight: unitWeight);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId) final  int voucherId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId) final  int itemVariantId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId) final  int logisticsStockTypeId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity) final  int packageQuantity;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity) final  int looseQuantity;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage) final  int unitsPerPackage;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber) final  int transactionLineNumber;
 /// Planned unit weight; measurement unit and precision are deferred.
-@override final  num? unitWeight;
+@override@JsonKey(required: true) final  num? unitWeight;
 
 /// Create a copy of VoucherDetail
 /// with the given fields replaced by the non-null parameter values.
@@ -244,17 +240,14 @@ class _VoucherDetail implements VoucherDetail {
 @pragma('vm:prefer-inline')
 _$VoucherDetailCopyWith<_VoucherDetail> get copyWith => __$VoucherDetailCopyWithImpl<_VoucherDetail>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$VoucherDetailToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoucherDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.voucherId, voucherId) || other.voucherId == voucherId)&&(identical(other.itemVariantId, itemVariantId) || other.itemVariantId == itemVariantId)&&(identical(other.logisticsStockTypeId, logisticsStockTypeId) || other.logisticsStockTypeId == logisticsStockTypeId)&&(identical(other.packageQuantity, packageQuantity) || other.packageQuantity == packageQuantity)&&(identical(other.looseQuantity, looseQuantity) || other.looseQuantity == looseQuantity)&&(identical(other.unitsPerPackage, unitsPerPackage) || other.unitsPerPackage == unitsPerPackage)&&(identical(other.transactionLineNumber, transactionLineNumber) || other.transactionLineNumber == transactionLineNumber)&&(identical(other.unitWeight, unitWeight) || other.unitWeight == unitWeight));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,voucherId,itemVariantId,logisticsStockTypeId,packageQuantity,looseQuantity,unitsPerPackage,transactionLineNumber,unitWeight);
@@ -273,7 +266,7 @@ abstract mixin class _$VoucherDetailCopyWith<$Res> implements $VoucherDetailCopy
   factory _$VoucherDetailCopyWith(_VoucherDetail value, $Res Function(_VoucherDetail) _then) = __$VoucherDetailCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int voucherId, int itemVariantId, int logisticsStockTypeId, int packageQuantity, int looseQuantity, int unitsPerPackage, int transactionLineNumber, num? unitWeight
+@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_id, toJson: VoucherDetail._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_voucherId, toJson: VoucherDetail._write_voucherId) int voucherId,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_itemVariantId, toJson: VoucherDetail._write_itemVariantId) int itemVariantId,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_logisticsStockTypeId, toJson: VoucherDetail._write_logisticsStockTypeId) int logisticsStockTypeId,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_packageQuantity, toJson: VoucherDetail._write_packageQuantity) int packageQuantity,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_looseQuantity, toJson: VoucherDetail._write_looseQuantity) int looseQuantity,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_unitsPerPackage, toJson: VoucherDetail._write_unitsPerPackage) int unitsPerPackage,@JsonKey(required: true, disallowNullValue: true, fromJson: VoucherDetail._read_transactionLineNumber, toJson: VoucherDetail._write_transactionLineNumber) int transactionLineNumber,@JsonKey(required: true) num? unitWeight
 });
 
 

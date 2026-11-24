@@ -6,16 +6,24 @@ part of 'code_type.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_CodeType _$CodeTypeFromJson(Map<String, dynamic> json) => _CodeType(
-  id: (json['id'] as num).toInt(),
-  code: json['code'] as String,
-  name: json['name'] as String,
-  parentCodeTypeId: (json['parentCodeTypeId'] as num?)?.toInt(),
-);
+CodeType _$CodeTypeFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const ['id', 'code', 'name', 'parentCodeTypeId'],
+    requiredKeys: const ['id', 'code', 'name', 'parentCodeTypeId'],
+    disallowNullValues: const ['id', 'code', 'name'],
+  );
+  return CodeType(
+    id: CodeType._read_id(json['id']),
+    code: json['code'] as String,
+    name: json['name'] as String,
+    parentCodeTypeId: CodeType._read_parentCodeTypeId(json['parentCodeTypeId']),
+  );
+}
 
-Map<String, dynamic> _$CodeTypeToJson(_CodeType instance) => <String, dynamic>{
-  'id': instance.id,
+Map<String, dynamic> _$CodeTypeToJson(CodeType instance) => <String, dynamic>{
+  'id': ?CodeType._write_id(instance.id),
   'code': instance.code,
   'name': instance.name,
-  'parentCodeTypeId': instance.parentCodeTypeId,
+  'parentCodeTypeId': CodeType._write_parentCodeTypeId(instance.parentCodeTypeId),
 };

@@ -12,19 +12,16 @@ part of 'stock_balance_record.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$StockBalanceRecord {
 
- int get id; int get ownerOrgId; int get itemVariantId; int get locationId; int get lotId; int get stockStatusId;
+
 /// Create a copy of StockBalanceRecord
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $StockBalanceRecordCopyWith<StockBalanceRecord> get copyWith => _$StockBalanceRecordCopyWithImpl<StockBalanceRecord>(this as StockBalanceRecord, _$identity);
 
-  /// Serializes this StockBalanceRecord to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is StockBalanceRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.ownerOrgId, _this.ownerOrgId) || other.ownerOrgId == _this.ownerOrgId)&&(identical(other.itemVariantId, _this.itemVariantId) || other.itemVariantId == _this.itemVariantId)&&(identical(other.locationId, _this.locationId) || other.locationId == _this.locationId)&&(identical(other.lotId, _this.lotId) || other.lotId == _this.lotId)&&(identical(other.stockStatusId, _this.stockStatusId) || other.stockStatusId == _this.stockStatusId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as StockBalanceRecord;
@@ -54,7 +51,7 @@ abstract mixin class $StockBalanceRecordCopyWith<$Res>  {
   factory $StockBalanceRecordCopyWith(StockBalanceRecord value, $Res Function(StockBalanceRecord) _then) = _$StockBalanceRecordCopyWithImpl;
 @useResult
 $Res call({
- int id, int ownerOrgId, int itemVariantId, int locationId, int lotId, int stockStatusId
+@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId) int ownerOrgId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId) int itemVariantId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId) int locationId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId) int lotId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId) int stockStatusId
 });
 
 
@@ -164,7 +161,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int ownerOrgId,  int itemVariantId,  int locationId,  int lotId,  int stockStatusId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId)  int ownerOrgId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId)  int itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId)  int locationId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId)  int lotId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId)  int stockStatusId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StockBalanceRecord() when $default != null:
 return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_that.lotId,_that.stockStatusId);case _:
@@ -185,7 +182,7 @@ return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int ownerOrgId,  int itemVariantId,  int locationId,  int lotId,  int stockStatusId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId)  int ownerOrgId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId)  int itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId)  int locationId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId)  int lotId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId)  int stockStatusId)  $default,) {final _that = this;
 switch (_that) {
 case _StockBalanceRecord():
 return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_that.lotId,_that.stockStatusId);case _:
@@ -205,7 +202,7 @@ return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int ownerOrgId,  int itemVariantId,  int locationId,  int lotId,  int stockStatusId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId)  int ownerOrgId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId)  int itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId)  int locationId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId)  int lotId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId)  int stockStatusId)?  $default,) {final _that = this;
 switch (_that) {
 case _StockBalanceRecord() when $default != null:
 return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_that.lotId,_that.stockStatusId);case _:
@@ -217,18 +214,18 @@ return $default(_that.id,_that.ownerOrgId,_that.itemVariantId,_that.locationId,_
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _StockBalanceRecord implements StockBalanceRecord {
-  const _StockBalanceRecord({required this.id, required this.ownerOrgId, required this.itemVariantId, required this.locationId, required this.lotId, required this.stockStatusId});
-  factory _StockBalanceRecord.fromJson(Map<String, dynamic> json) => _$StockBalanceRecordFromJson(json);
 
-@override final  int id;
-@override final  int ownerOrgId;
-@override final  int itemVariantId;
-@override final  int locationId;
-@override final  int lotId;
-@override final  int stockStatusId;
+class _StockBalanceRecord extends StockBalanceRecord {
+  const _StockBalanceRecord({@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId) required this.ownerOrgId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId) required this.itemVariantId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId) required this.locationId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId) required this.lotId, @JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId) required this.stockStatusId}): super(id: id, ownerOrgId: ownerOrgId, itemVariantId: itemVariantId, locationId: locationId, lotId: lotId, stockStatusId: stockStatusId);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId) final  int ownerOrgId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId) final  int itemVariantId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId) final  int locationId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId) final  int lotId;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId) final  int stockStatusId;
 
 /// Create a copy of StockBalanceRecord
 /// with the given fields replaced by the non-null parameter values.
@@ -236,17 +233,14 @@ class _StockBalanceRecord implements StockBalanceRecord {
 @pragma('vm:prefer-inline')
 _$StockBalanceRecordCopyWith<_StockBalanceRecord> get copyWith => __$StockBalanceRecordCopyWithImpl<_StockBalanceRecord>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$StockBalanceRecordToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _StockBalanceRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.ownerOrgId, ownerOrgId) || other.ownerOrgId == ownerOrgId)&&(identical(other.itemVariantId, itemVariantId) || other.itemVariantId == itemVariantId)&&(identical(other.locationId, locationId) || other.locationId == locationId)&&(identical(other.lotId, lotId) || other.lotId == lotId)&&(identical(other.stockStatusId, stockStatusId) || other.stockStatusId == stockStatusId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,ownerOrgId,itemVariantId,locationId,lotId,stockStatusId);
@@ -265,7 +259,7 @@ abstract mixin class _$StockBalanceRecordCopyWith<$Res> implements $StockBalance
   factory _$StockBalanceRecordCopyWith(_StockBalanceRecord value, $Res Function(_StockBalanceRecord) _then) = __$StockBalanceRecordCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int ownerOrgId, int itemVariantId, int locationId, int lotId, int stockStatusId
+@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_id, toJson: StockBalanceRecord._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_ownerOrgId, toJson: StockBalanceRecord._write_ownerOrgId) int ownerOrgId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_itemVariantId, toJson: StockBalanceRecord._write_itemVariantId) int itemVariantId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_locationId, toJson: StockBalanceRecord._write_locationId) int locationId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_lotId, toJson: StockBalanceRecord._write_lotId) int lotId,@JsonKey(required: true, disallowNullValue: true, fromJson: StockBalanceRecord._read_stockStatusId, toJson: StockBalanceRecord._write_stockStatusId) int stockStatusId
 });
 
 

@@ -12,19 +12,16 @@ part of 'stock_movement_detail.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$StockMovementDetail {
 
- int get id;
+
 /// Create a copy of StockMovementDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $StockMovementDetailCopyWith<StockMovementDetail> get copyWith => _$StockMovementDetailCopyWithImpl<StockMovementDetail>(this as StockMovementDetail, _$identity);
 
-  /// Serializes this StockMovementDetail to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is StockMovementDetail&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as StockMovementDetail;
@@ -54,7 +51,7 @@ abstract mixin class $StockMovementDetailCopyWith<$Res>  {
   factory $StockMovementDetailCopyWith(StockMovementDetail value, $Res Function(StockMovementDetail) _then) = _$StockMovementDetailCopyWithImpl;
 @useResult
 $Res call({
- int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id) int id
 });
 
 
@@ -159,7 +156,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id)  int id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StockMovementDetail() when $default != null:
 return $default(_that.id);case _:
@@ -180,7 +177,7 @@ return $default(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id)  int id)  $default,) {final _that = this;
 switch (_that) {
 case _StockMovementDetail():
 return $default(_that.id);case _:
@@ -200,7 +197,7 @@ return $default(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id)  int id)?  $default,) {final _that = this;
 switch (_that) {
 case _StockMovementDetail() when $default != null:
 return $default(_that.id);case _:
@@ -212,13 +209,13 @@ return $default(_that.id);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _StockMovementDetail implements StockMovementDetail {
-  const _StockMovementDetail({required this.id});
-  factory _StockMovementDetail.fromJson(Map<String, dynamic> json) => _$StockMovementDetailFromJson(json);
 
-@override final  int id;
+class _StockMovementDetail extends StockMovementDetail {
+  const _StockMovementDetail({@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id) required this.id}): super(id: id);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id) final  int id;
 
 /// Create a copy of StockMovementDetail
 /// with the given fields replaced by the non-null parameter values.
@@ -226,17 +223,14 @@ class _StockMovementDetail implements StockMovementDetail {
 @pragma('vm:prefer-inline')
 _$StockMovementDetailCopyWith<_StockMovementDetail> get copyWith => __$StockMovementDetailCopyWithImpl<_StockMovementDetail>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$StockMovementDetailToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _StockMovementDetail&&(identical(other.id, id) || other.id == id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id);
@@ -255,7 +249,7 @@ abstract mixin class _$StockMovementDetailCopyWith<$Res> implements $StockMoveme
   factory _$StockMovementDetailCopyWith(_StockMovementDetail value, $Res Function(_StockMovementDetail) _then) = __$StockMovementDetailCopyWithImpl;
 @override @useResult
 $Res call({
- int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: StockMovementDetail._read_id, toJson: StockMovementDetail._write_id) int id
 });
 
 

@@ -12,19 +12,16 @@ part of 'user_setting.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$UserSetting {
 
- int get id; int get userId; String get code; String get value;
+
 /// Create a copy of UserSetting
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $UserSettingCopyWith<UserSetting> get copyWith => _$UserSettingCopyWithImpl<UserSetting>(this as UserSetting, _$identity);
 
-  /// Serializes this UserSetting to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is UserSetting&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as UserSetting;
@@ -54,7 +51,7 @@ abstract mixin class $UserSettingCopyWith<$Res>  {
   factory $UserSettingCopyWith(UserSetting value, $Res Function(UserSetting) _then) = _$UserSettingCopyWithImpl;
 @useResult
 $Res call({
- int id, int userId, String code, String value
+@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId) int userId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String value
 });
 
 
@@ -162,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String code,  String value)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId)  int userId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String value)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserSetting() when $default != null:
 return $default(_that.id,_that.userId,_that.code,_that.value);case _:
@@ -183,7 +180,7 @@ return $default(_that.id,_that.userId,_that.code,_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String code,  String value)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId)  int userId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String value)  $default,) {final _that = this;
 switch (_that) {
 case _UserSetting():
 return $default(_that.id,_that.userId,_that.code,_that.value);case _:
@@ -203,7 +200,7 @@ return $default(_that.id,_that.userId,_that.code,_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String code,  String value)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId)  int userId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String value)?  $default,) {final _that = this;
 switch (_that) {
 case _UserSetting() when $default != null:
 return $default(_that.id,_that.userId,_that.code,_that.value);case _:
@@ -215,16 +212,16 @@ return $default(_that.id,_that.userId,_that.code,_that.value);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _UserSetting implements UserSetting {
-  const _UserSetting({required this.id, required this.userId, required this.code, required this.value});
-  factory _UserSetting.fromJson(Map<String, dynamic> json) => _$UserSettingFromJson(json);
 
-@override final  int id;
-@override final  int userId;
-@override final  String code;
-@override final  String value;
+class _UserSetting extends UserSetting {
+  const _UserSetting({@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId) required this.userId, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required this.value}): super(id: id, userId: userId, code: code, value: value);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId) final  int userId;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
+@override@JsonKey(required: true, disallowNullValue: true) final  String value;
 
 /// Create a copy of UserSetting
 /// with the given fields replaced by the non-null parameter values.
@@ -232,17 +229,14 @@ class _UserSetting implements UserSetting {
 @pragma('vm:prefer-inline')
 _$UserSettingCopyWith<_UserSetting> get copyWith => __$UserSettingCopyWithImpl<_UserSetting>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$UserSettingToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserSetting&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.code, code) || other.code == code)&&(identical(other.value, value) || other.value == value));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,userId,code,value);
@@ -261,7 +255,7 @@ abstract mixin class _$UserSettingCopyWith<$Res> implements $UserSettingCopyWith
   factory _$UserSettingCopyWith(_UserSetting value, $Res Function(_UserSetting) _then) = __$UserSettingCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int userId, String code, String value
+@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_id, toJson: UserSetting._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: UserSetting._read_userId, toJson: UserSetting._write_userId) int userId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String value
 });
 
 

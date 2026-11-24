@@ -12,19 +12,16 @@ part of 'user.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$User {
 
- int get id; int get orgId;
+
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $UserCopyWith<User> get copyWith => _$UserCopyWithImpl<User>(this as User, _$identity);
 
-  /// Serializes this User to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.orgId, _this.orgId) || other.orgId == _this.orgId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as User;
@@ -54,7 +51,7 @@ abstract mixin class $UserCopyWith<$Res>  {
   factory $UserCopyWith(User value, $Res Function(User) _then) = _$UserCopyWithImpl;
 @useResult
 $Res call({
- int id, int orgId
+@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId) int orgId
 });
 
 
@@ -160,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int orgId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId)  int orgId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _User() when $default != null:
 return $default(_that.id,_that.orgId);case _:
@@ -181,7 +178,7 @@ return $default(_that.id,_that.orgId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int orgId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId)  int orgId)  $default,) {final _that = this;
 switch (_that) {
 case _User():
 return $default(_that.id,_that.orgId);case _:
@@ -201,7 +198,7 @@ return $default(_that.id,_that.orgId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int orgId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId)  int orgId)?  $default,) {final _that = this;
 switch (_that) {
 case _User() when $default != null:
 return $default(_that.id,_that.orgId);case _:
@@ -213,14 +210,14 @@ return $default(_that.id,_that.orgId);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _User implements User {
-  const _User({required this.id, required this.orgId});
-  factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
-@override final  int id;
-@override final  int orgId;
+class _User extends User {
+  const _User({@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId) required this.orgId}): super(id: id, orgId: orgId);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId) final  int orgId;
 
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
@@ -228,17 +225,14 @@ class _User implements User {
 @pragma('vm:prefer-inline')
 _$UserCopyWith<_User> get copyWith => __$UserCopyWithImpl<_User>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$UserToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,orgId);
@@ -257,7 +251,7 @@ abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
   factory _$UserCopyWith(_User value, $Res Function(_User) _then) = __$UserCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int orgId
+@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_id, toJson: User._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: User._read_orgId, toJson: User._write_orgId) int orgId
 });
 
 

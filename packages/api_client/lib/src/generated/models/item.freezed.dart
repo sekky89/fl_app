@@ -12,20 +12,16 @@ part of 'item.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Item {
 
- int get itemCategoryId; String get code;/// Fixed-weight or variable-weight item.
- ItemWeightType get weightType; int get id;
+
 /// Create a copy of Item
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $ItemCopyWith<Item> get copyWith => _$ItemCopyWithImpl<Item>(this as Item, _$identity);
 
-  /// Serializes this Item to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -34,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Item&&(identical(other.itemCategoryId, _this.itemCategoryId) || other.itemCategoryId == _this.itemCategoryId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.weightType, _this.weightType) || other.weightType == _this.weightType)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as Item;
@@ -55,7 +51,7 @@ abstract mixin class $ItemCopyWith<$Res>  {
   factory $ItemCopyWith(Item value, $Res Function(Item) _then) = _$ItemCopyWithImpl;
 @useResult
 $Res call({
- int itemCategoryId, String code, ItemWeightType weightType, int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId) int itemCategoryId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType) ItemWeightType weightType,@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id) int id
 });
 
 
@@ -163,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int itemCategoryId,  String code,  ItemWeightType weightType,  int id)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId)  int itemCategoryId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType)  ItemWeightType weightType, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id)  int id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Item() when $default != null:
 return $default(_that.itemCategoryId,_that.code,_that.weightType,_that.id);case _:
@@ -184,7 +180,7 @@ return $default(_that.itemCategoryId,_that.code,_that.weightType,_that.id);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int itemCategoryId,  String code,  ItemWeightType weightType,  int id)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId)  int itemCategoryId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType)  ItemWeightType weightType, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id)  int id)  $default,) {final _that = this;
 switch (_that) {
 case _Item():
 return $default(_that.itemCategoryId,_that.code,_that.weightType,_that.id);case _:
@@ -204,7 +200,7 @@ return $default(_that.itemCategoryId,_that.code,_that.weightType,_that.id);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int itemCategoryId,  String code,  ItemWeightType weightType,  int id)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId)  int itemCategoryId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType)  ItemWeightType weightType, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id)  int id)?  $default,) {final _that = this;
 switch (_that) {
 case _Item() when $default != null:
 return $default(_that.itemCategoryId,_that.code,_that.weightType,_that.id);case _:
@@ -216,17 +212,17 @@ return $default(_that.itemCategoryId,_that.code,_that.weightType,_that.id);case 
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _Item implements Item {
-  const _Item({required this.itemCategoryId, required this.code, required this.weightType, required this.id});
-  factory _Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);
 
-@override final  int itemCategoryId;
-@override final  String code;
+class _Item extends Item {
+  const _Item({@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId) required this.itemCategoryId, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType) required this.weightType, @JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id) required this.id}): super(itemCategoryId: itemCategoryId, code: code, weightType: weightType, id: id);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId) final  int itemCategoryId;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
 /// Fixed-weight or variable-weight item.
-@override final  ItemWeightType weightType;
-@override final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType) final  ItemWeightType weightType;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id) final  int id;
 
 /// Create a copy of Item
 /// with the given fields replaced by the non-null parameter values.
@@ -234,17 +230,14 @@ class _Item implements Item {
 @pragma('vm:prefer-inline')
 _$ItemCopyWith<_Item> get copyWith => __$ItemCopyWithImpl<_Item>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$ItemToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _Item&&(identical(other.itemCategoryId, itemCategoryId) || other.itemCategoryId == itemCategoryId)&&(identical(other.code, code) || other.code == code)&&(identical(other.weightType, weightType) || other.weightType == weightType)&&(identical(other.id, id) || other.id == id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,itemCategoryId,code,weightType,id);
@@ -263,7 +256,7 @@ abstract mixin class _$ItemCopyWith<$Res> implements $ItemCopyWith<$Res> {
   factory _$ItemCopyWith(_Item value, $Res Function(_Item) _then) = __$ItemCopyWithImpl;
 @override @useResult
 $Res call({
- int itemCategoryId, String code, ItemWeightType weightType, int id
+@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_itemCategoryId, toJson: Item._write_itemCategoryId) int itemCategoryId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_weightType, toJson: Item._write_weightType) ItemWeightType weightType,@JsonKey(required: true, disallowNullValue: true, fromJson: Item._read_id, toJson: Item._write_id) int id
 });
 
 

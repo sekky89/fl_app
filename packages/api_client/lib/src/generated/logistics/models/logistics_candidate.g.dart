@@ -1,0 +1,108 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'logistics_candidate.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+LogisticsCandidate _$LogisticsCandidateFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const [
+      'voucherDetailId',
+      'voucherId',
+      'transactionId',
+      'voucherNumber',
+      'voucherType',
+      'itemVariantId',
+      'itemCode',
+      'origin',
+      'specification',
+      'packageQuantity',
+      'looseQuantity',
+      'unitsPerPackage',
+      'quantity',
+      'logisticsStockTypeCode',
+      'deliveryFromOfficeId',
+      'deliveryToOfficeId',
+      'finalDeliveryToOfficeId',
+      'workOrderId',
+    ],
+    requiredKeys: const [
+      'voucherDetailId',
+      'voucherId',
+      'transactionId',
+      'voucherNumber',
+      'voucherType',
+      'itemVariantId',
+      'itemCode',
+      'origin',
+      'specification',
+      'packageQuantity',
+      'looseQuantity',
+      'unitsPerPackage',
+      'quantity',
+      'logisticsStockTypeCode',
+      'deliveryFromOfficeId',
+      'deliveryToOfficeId',
+      'finalDeliveryToOfficeId',
+      'workOrderId',
+    ],
+    disallowNullValues: const [
+      'voucherDetailId',
+      'voucherId',
+      'transactionId',
+      'voucherNumber',
+      'voucherType',
+      'itemVariantId',
+      'itemCode',
+      'packageQuantity',
+      'looseQuantity',
+      'unitsPerPackage',
+      'quantity',
+      'logisticsStockTypeCode',
+    ],
+  );
+  return LogisticsCandidate(
+    voucherDetailId: LogisticsCandidate._read_voucherDetailId(json['voucherDetailId']),
+    voucherId: LogisticsCandidate._read_voucherId(json['voucherId']),
+    transactionId: LogisticsCandidate._read_transactionId(json['transactionId']),
+    voucherNumber: json['voucherNumber'] as String,
+    voucherType: json['voucherType'] as String,
+    itemVariantId: LogisticsCandidate._read_itemVariantId(json['itemVariantId']),
+    itemCode: json['itemCode'] as String,
+    origin: json['origin'] as String?,
+    specification: json['specification'] as String?,
+    packageQuantity: LogisticsCandidate._read_packageQuantity(json['packageQuantity']),
+    looseQuantity: LogisticsCandidate._read_looseQuantity(json['looseQuantity']),
+    unitsPerPackage: LogisticsCandidate._read_unitsPerPackage(json['unitsPerPackage']),
+    quantity: LogisticsCandidate._read_quantity(json['quantity']),
+    logisticsStockTypeCode: LogisticsCandidate._read_logisticsStockTypeCode(json['logisticsStockTypeCode']),
+    deliveryFromOfficeId: LogisticsCandidate._read_deliveryFromOfficeId(json['deliveryFromOfficeId']),
+    deliveryToOfficeId: LogisticsCandidate._read_deliveryToOfficeId(json['deliveryToOfficeId']),
+    finalDeliveryToOfficeId: LogisticsCandidate._read_finalDeliveryToOfficeId(json['finalDeliveryToOfficeId']),
+    workOrderId: LogisticsCandidate._read_workOrderId(json['workOrderId']),
+  );
+}
+
+Map<String, dynamic> _$LogisticsCandidateToJson(LogisticsCandidate instance) => <String, dynamic>{
+  'voucherDetailId': ?LogisticsCandidate._write_voucherDetailId(instance.voucherDetailId),
+  'voucherId': ?LogisticsCandidate._write_voucherId(instance.voucherId),
+  'transactionId': ?LogisticsCandidate._write_transactionId(instance.transactionId),
+  'voucherNumber': instance.voucherNumber,
+  'voucherType': instance.voucherType,
+  'itemVariantId': ?LogisticsCandidate._write_itemVariantId(instance.itemVariantId),
+  'itemCode': instance.itemCode,
+  'origin': instance.origin,
+  'specification': instance.specification,
+  'packageQuantity': ?LogisticsCandidate._write_packageQuantity(instance.packageQuantity),
+  'looseQuantity': ?LogisticsCandidate._write_looseQuantity(instance.looseQuantity),
+  'unitsPerPackage': ?LogisticsCandidate._write_unitsPerPackage(instance.unitsPerPackage),
+  'quantity': ?LogisticsCandidate._write_quantity(instance.quantity),
+  'logisticsStockTypeCode': ?LogisticsCandidate._write_logisticsStockTypeCode(instance.logisticsStockTypeCode),
+  'deliveryFromOfficeId': LogisticsCandidate._write_deliveryFromOfficeId(instance.deliveryFromOfficeId),
+  'deliveryToOfficeId': LogisticsCandidate._write_deliveryToOfficeId(instance.deliveryToOfficeId),
+  'finalDeliveryToOfficeId': LogisticsCandidate._write_finalDeliveryToOfficeId(instance.finalDeliveryToOfficeId),
+  'workOrderId': LogisticsCandidate._write_workOrderId(instance.workOrderId),
+};

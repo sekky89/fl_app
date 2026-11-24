@@ -1,1 +1,1 @@
-export 'src/generated/export.dart';
+export 'src/generated/api_client.dart';

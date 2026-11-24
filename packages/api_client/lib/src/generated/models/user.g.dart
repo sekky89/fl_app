@@ -6,7 +6,17 @@ part of 'user.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_User _$UserFromJson(Map<String, dynamic> json) =>
-    _User(id: (json['id'] as num).toInt(), orgId: (json['orgId'] as num).toInt());
+User _$UserFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const ['id', 'orgId'],
+    requiredKeys: const ['id', 'orgId'],
+    disallowNullValues: const ['id', 'orgId'],
+  );
+  return User(id: User._read_id(json['id']), orgId: User._read_orgId(json['orgId']));
+}
 
-Map<String, dynamic> _$UserToJson(_User instance) => <String, dynamic>{'id': instance.id, 'orgId': instance.orgId};
+Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
+  'id': ?User._write_id(instance.id),
+  'orgId': ?User._write_orgId(instance.orgId),
+};

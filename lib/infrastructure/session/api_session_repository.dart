@@ -32,11 +32,11 @@ final class ApiSessionRepository implements SessionRepository {
         workflows: source.workflows
             .map(
               (workflow) => domain.WorkflowDefinition(
-                workflowId: workflow.workflowId,
+                workflowId: workflow.workflowId.value,
                 menuOrder: workflow.menuOrder,
                 menuLabel: _localized(workflow.menuLabel),
                 iconKey: workflow.iconKey,
-                rootRouteId: workflow.rootRouteId,
+                rootRouteId: workflow.rootRouteId.value,
                 steps: workflow.steps.map(_step).toList(growable: false),
               ),
             )
@@ -44,20 +44,24 @@ final class ApiSessionRepository implements SessionRepository {
         routes: source.routes
             .map(
               (route) => domain.RouteDefinition(
-                routeId: route.routeId,
-                screenId: route.screenId,
+                routeId: route.routeId.value,
+                screenId: route.screenId.value,
                 path: route.path,
-                parentRouteId: route.parentRouteId,
+                parentRouteId: route.parentRouteId?.value,
                 presentation: switch (route.presentation) {
-                  api.RouteDefinitionPresentation.page => domain.RoutePresentation.page,
-                  api.RouteDefinitionPresentation.fullscreenDialog => domain.RoutePresentation.fullscreenDialog,
-                  api.RouteDefinitionPresentation.$unknown => throw const FormatException('Unknown route presentation'),
+                  api.RouteDefinitionPresentationKnown(value: api.RouteDefinitionPresentationValue.page) =>
+                    domain.RoutePresentation.page,
+                  api.RouteDefinitionPresentationKnown(value: api.RouteDefinitionPresentationValue.fullscreenDialog) =>
+                    domain.RoutePresentation.fullscreenDialog,
+                  api.RouteDefinitionPresentationUnknown() => throw const FormatException('Unknown route presentation'),
                 },
                 scope: switch (route.scope) {
-                  api.RouteDefinitionScope.loginSession => domain.RouteScope.loginSession,
-                  api.RouteDefinitionScope.businessFlow => domain.RouteScope.businessFlow,
-                  api.RouteDefinitionScope.page => domain.RouteScope.page,
-                  api.RouteDefinitionScope.$unknown => throw const FormatException('Unknown route scope'),
+                  api.RouteDefinitionScopeKnown(value: api.RouteDefinitionScopeValue.loginSession) =>
+                    domain.RouteScope.loginSession,
+                  api.RouteDefinitionScopeKnown(value: api.RouteDefinitionScopeValue.businessFlow) =>
+                    domain.RouteScope.businessFlow,
+                  api.RouteDefinitionScopeKnown(value: api.RouteDefinitionScopeValue.page) => domain.RouteScope.page,
+                  api.RouteDefinitionScopeUnknown() => throw const FormatException('Unknown route scope'),
                 },
               ),
             )
@@ -72,8 +76,8 @@ final class ApiSessionRepository implements SessionRepository {
 domain.LocalizedText _localized(api.LocalizedText source) => domain.LocalizedText(ja: source.ja, en: source.en);
 
 domain.WorkflowStepDefinition _step(api.WorkflowStepDefinition source) => domain.WorkflowStepDefinition(
-  stepId: source.stepId,
-  screenId: source.screenId,
-  routeId: source.routeId,
+  stepId: source.stepId.value,
+  screenId: source.screenId.value,
+  routeId: source.routeId.value,
   title: _localized(source.title),
 );

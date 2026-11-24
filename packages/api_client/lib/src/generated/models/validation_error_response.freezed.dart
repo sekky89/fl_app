@@ -12,19 +12,16 @@ part of 'validation_error_response.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$ValidationErrorResponse {
 
- String get errorId; String get code; List<ErrorParameter> get parameters; bool get retryable; List<FieldError> get fieldErrors;
+
 /// Create a copy of ValidationErrorResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $ValidationErrorResponseCopyWith<ValidationErrorResponse> get copyWith => _$ValidationErrorResponseCopyWithImpl<ValidationErrorResponse>(this as ValidationErrorResponse, _$identity);
 
-  /// Serializes this ValidationErrorResponse to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationErrorResponse&&(identical(other.errorId, _this.errorId) || other.errorId == _this.errorId)&&(identical(other.code, _this.code) || other.code == _this.code)&&const DeepCollectionEquality().equals(other.parameters, _this.parameters)&&(identical(other.retryable, _this.retryable) || other.retryable == _this.retryable)&&const DeepCollectionEquality().equals(other.fieldErrors, _this.fieldErrors));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as ValidationErrorResponse;
@@ -54,7 +51,7 @@ abstract mixin class $ValidationErrorResponseCopyWith<$Res>  {
   factory $ValidationErrorResponseCopyWith(ValidationErrorResponse value, $Res Function(ValidationErrorResponse) _then) = _$ValidationErrorResponseCopyWithImpl;
 @useResult
 $Res call({
- String errorId, String code, List<ErrorParameter> parameters, bool retryable, List<FieldError> fieldErrors
+@JsonKey(required: true, disallowNullValue: true) String errorId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) List<ErrorParameter> parameters,@JsonKey(required: true, disallowNullValue: true) bool retryable,@JsonKey(required: true, disallowNullValue: true) List<FieldError> fieldErrors
 });
 
 
@@ -163,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String errorId,  String code,  List<ErrorParameter> parameters,  bool retryable,  List<FieldError> fieldErrors)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true)  String errorId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  List<ErrorParameter> parameters, @JsonKey(required: true, disallowNullValue: true)  bool retryable, @JsonKey(required: true, disallowNullValue: true)  List<FieldError> fieldErrors)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ValidationErrorResponse() when $default != null:
 return $default(_that.errorId,_that.code,_that.parameters,_that.retryable,_that.fieldErrors);case _:
@@ -184,7 +181,7 @@ return $default(_that.errorId,_that.code,_that.parameters,_that.retryable,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String errorId,  String code,  List<ErrorParameter> parameters,  bool retryable,  List<FieldError> fieldErrors)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true)  String errorId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  List<ErrorParameter> parameters, @JsonKey(required: true, disallowNullValue: true)  bool retryable, @JsonKey(required: true, disallowNullValue: true)  List<FieldError> fieldErrors)  $default,) {final _that = this;
 switch (_that) {
 case _ValidationErrorResponse():
 return $default(_that.errorId,_that.code,_that.parameters,_that.retryable,_that.fieldErrors);case _:
@@ -204,7 +201,7 @@ return $default(_that.errorId,_that.code,_that.parameters,_that.retryable,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String errorId,  String code,  List<ErrorParameter> parameters,  bool retryable,  List<FieldError> fieldErrors)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true)  String errorId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  List<ErrorParameter> parameters, @JsonKey(required: true, disallowNullValue: true)  bool retryable, @JsonKey(required: true, disallowNullValue: true)  List<FieldError> fieldErrors)?  $default,) {final _that = this;
 switch (_that) {
 case _ValidationErrorResponse() when $default != null:
 return $default(_that.errorId,_that.code,_that.parameters,_that.retryable,_that.fieldErrors);case _:
@@ -216,24 +213,24 @@ return $default(_that.errorId,_that.code,_that.parameters,_that.retryable,_that.
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _ValidationErrorResponse implements ValidationErrorResponse {
-  const _ValidationErrorResponse({required this.errorId, required this.code, required  List<ErrorParameter> parameters, required this.retryable, required  List<FieldError> fieldErrors}): _parameters = parameters,_fieldErrors = fieldErrors;
-  factory _ValidationErrorResponse.fromJson(Map<String, dynamic> json) => _$ValidationErrorResponseFromJson(json);
 
-@override final  String errorId;
-@override final  String code;
+class _ValidationErrorResponse extends ValidationErrorResponse {
+  const _ValidationErrorResponse({@JsonKey(required: true, disallowNullValue: true) required this.errorId, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required  List<ErrorParameter> parameters, @JsonKey(required: true, disallowNullValue: true) required this.retryable, @JsonKey(required: true, disallowNullValue: true) required  List<FieldError> fieldErrors}): _parameters = parameters,_fieldErrors = fieldErrors,super(errorId: errorId, code: code, parameters: parameters, retryable: retryable, fieldErrors: fieldErrors);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true) final  String errorId;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
  final  List<ErrorParameter> _parameters;
-@override List<ErrorParameter> get parameters {
+@override@JsonKey(required: true, disallowNullValue: true) List<ErrorParameter> get parameters {
   if (_parameters is EqualUnmodifiableListView) return _parameters;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_parameters);
 }
 
-@override final  bool retryable;
+@override@JsonKey(required: true, disallowNullValue: true) final  bool retryable;
  final  List<FieldError> _fieldErrors;
-@override List<FieldError> get fieldErrors {
+@override@JsonKey(required: true, disallowNullValue: true) List<FieldError> get fieldErrors {
   if (_fieldErrors is EqualUnmodifiableListView) return _fieldErrors;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_fieldErrors);
@@ -246,17 +243,14 @@ class _ValidationErrorResponse implements ValidationErrorResponse {
 @pragma('vm:prefer-inline')
 _$ValidationErrorResponseCopyWith<_ValidationErrorResponse> get copyWith => __$ValidationErrorResponseCopyWithImpl<_ValidationErrorResponse>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$ValidationErrorResponseToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidationErrorResponse&&(identical(other.errorId, errorId) || other.errorId == errorId)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.parameters, _parameters)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&const DeepCollectionEquality().equals(other.fieldErrors, _fieldErrors));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,errorId,code,const DeepCollectionEquality().hash(_parameters),retryable,const DeepCollectionEquality().hash(_fieldErrors));
@@ -275,7 +269,7 @@ abstract mixin class _$ValidationErrorResponseCopyWith<$Res> implements $Validat
   factory _$ValidationErrorResponseCopyWith(_ValidationErrorResponse value, $Res Function(_ValidationErrorResponse) _then) = __$ValidationErrorResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String errorId, String code, List<ErrorParameter> parameters, bool retryable, List<FieldError> fieldErrors
+@JsonKey(required: true, disallowNullValue: true) String errorId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) List<ErrorParameter> parameters,@JsonKey(required: true, disallowNullValue: true) bool retryable,@JsonKey(required: true, disallowNullValue: true) List<FieldError> fieldErrors
 });
 
 

@@ -6,7 +6,11 @@ part of 'stock_movement_detail.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_StockMovementDetail _$StockMovementDetailFromJson(Map<String, dynamic> json) =>
-    _StockMovementDetail(id: (json['id'] as num).toInt());
+StockMovementDetail _$StockMovementDetailFromJson(Map<String, dynamic> json) {
+  $checkKeys(json, allowedKeys: const ['id'], requiredKeys: const ['id'], disallowNullValues: const ['id']);
+  return StockMovementDetail(id: StockMovementDetail._read_id(json['id']));
+}
 
-Map<String, dynamic> _$StockMovementDetailToJson(_StockMovementDetail instance) => <String, dynamic>{'id': instance.id};
+Map<String, dynamic> _$StockMovementDetailToJson(StockMovementDetail instance) => <String, dynamic>{
+  'id': ?StockMovementDetail._write_id(instance.id),
+};

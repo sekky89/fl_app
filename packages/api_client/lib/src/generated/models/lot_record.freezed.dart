@@ -12,19 +12,16 @@ part of 'lot_record.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$LotRecord {
 
- String? get name; int get id;
+
 /// Create a copy of LotRecord
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $LotRecordCopyWith<LotRecord> get copyWith => _$LotRecordCopyWithImpl<LotRecord>(this as LotRecord, _$identity);
 
-  /// Serializes this LotRecord to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is LotRecord&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as LotRecord;
@@ -54,7 +51,7 @@ abstract mixin class $LotRecordCopyWith<$Res>  {
   factory $LotRecordCopyWith(LotRecord value, $Res Function(LotRecord) _then) = _$LotRecordCopyWithImpl;
 @useResult
 $Res call({
- String? name, int id
+@JsonKey(required: true) String? name,@JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id) int id
 });
 
 
@@ -160,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  int id)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true)  String? name, @JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id)  int id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LotRecord() when $default != null:
 return $default(_that.name,_that.id);case _:
@@ -181,7 +178,7 @@ return $default(_that.name,_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  int id)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true)  String? name, @JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id)  int id)  $default,) {final _that = this;
 switch (_that) {
 case _LotRecord():
 return $default(_that.name,_that.id);case _:
@@ -201,7 +198,7 @@ return $default(_that.name,_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  int id)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true)  String? name, @JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id)  int id)?  $default,) {final _that = this;
 switch (_that) {
 case _LotRecord() when $default != null:
 return $default(_that.name,_that.id);case _:
@@ -213,14 +210,14 @@ return $default(_that.name,_that.id);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _LotRecord implements LotRecord {
-  const _LotRecord({required this.name, required this.id});
-  factory _LotRecord.fromJson(Map<String, dynamic> json) => _$LotRecordFromJson(json);
 
-@override final  String? name;
-@override final  int id;
+class _LotRecord extends LotRecord {
+  const _LotRecord({@JsonKey(required: true) required this.name, @JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id) required this.id}): super(name: name, id: id);
+  
+
+@override@JsonKey(required: true) final  String? name;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id) final  int id;
 
 /// Create a copy of LotRecord
 /// with the given fields replaced by the non-null parameter values.
@@ -228,17 +225,14 @@ class _LotRecord implements LotRecord {
 @pragma('vm:prefer-inline')
 _$LotRecordCopyWith<_LotRecord> get copyWith => __$LotRecordCopyWithImpl<_LotRecord>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$LotRecordToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _LotRecord&&(identical(other.name, name) || other.name == name)&&(identical(other.id, id) || other.id == id));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,name,id);
@@ -257,7 +251,7 @@ abstract mixin class _$LotRecordCopyWith<$Res> implements $LotRecordCopyWith<$Re
   factory _$LotRecordCopyWith(_LotRecord value, $Res Function(_LotRecord) _then) = __$LotRecordCopyWithImpl;
 @override @useResult
 $Res call({
- String? name, int id
+@JsonKey(required: true) String? name,@JsonKey(required: true, disallowNullValue: true, fromJson: LotRecord._read_id, toJson: LotRecord._write_id) int id
 });
 
 

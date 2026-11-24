@@ -12,22 +12,16 @@ part of 'voucher.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Voucher {
 
- int get id; int get transactionId; String get voucherType;/// Calendar date in YYYY-MM-DD format without a time or time zone.
- String? get plannedShipmentDate;/// Calendar date in YYYY-MM-DD format without a time or time zone.
- String? get plannedReceiptDate;/// Calendar date in YYYY-MM-DD format without a time or time zone.
- String? get plannedWorkDate; int? get deliveryFromOfficeId; int? get deliveryToOfficeId; int? get finalDeliveryToOfficeId; String? get remarks;
+
 /// Create a copy of Voucher
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $VoucherCopyWith<Voucher> get copyWith => _$VoucherCopyWithImpl<Voucher>(this as Voucher, _$identity);
 
-  /// Serializes this Voucher to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -36,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Voucher&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.transactionId, _this.transactionId) || other.transactionId == _this.transactionId)&&(identical(other.voucherType, _this.voucherType) || other.voucherType == _this.voucherType)&&(identical(other.plannedShipmentDate, _this.plannedShipmentDate) || other.plannedShipmentDate == _this.plannedShipmentDate)&&(identical(other.plannedReceiptDate, _this.plannedReceiptDate) || other.plannedReceiptDate == _this.plannedReceiptDate)&&(identical(other.plannedWorkDate, _this.plannedWorkDate) || other.plannedWorkDate == _this.plannedWorkDate)&&(identical(other.deliveryFromOfficeId, _this.deliveryFromOfficeId) || other.deliveryFromOfficeId == _this.deliveryFromOfficeId)&&(identical(other.deliveryToOfficeId, _this.deliveryToOfficeId) || other.deliveryToOfficeId == _this.deliveryToOfficeId)&&(identical(other.finalDeliveryToOfficeId, _this.finalDeliveryToOfficeId) || other.finalDeliveryToOfficeId == _this.finalDeliveryToOfficeId)&&(identical(other.remarks, _this.remarks) || other.remarks == _this.remarks));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as Voucher;
@@ -57,7 +51,7 @@ abstract mixin class $VoucherCopyWith<$Res>  {
   factory $VoucherCopyWith(Voucher value, $Res Function(Voucher) _then) = _$VoucherCopyWithImpl;
 @useResult
 $Res call({
- int id, int transactionId, String voucherType, String? plannedShipmentDate, String? plannedReceiptDate, String? plannedWorkDate, int? deliveryFromOfficeId, int? deliveryToOfficeId, int? finalDeliveryToOfficeId, String? remarks
+@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId) int transactionId,@JsonKey(required: true, disallowNullValue: true) String voucherType,@JsonKey(required: true) String? plannedShipmentDate,@JsonKey(required: true) String? plannedReceiptDate,@JsonKey(required: true) String? plannedWorkDate,@JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId) int? deliveryFromOfficeId,@JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId) int? deliveryToOfficeId,@JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId) int? finalDeliveryToOfficeId,@JsonKey(required: true) String? remarks
 });
 
 
@@ -171,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int transactionId,  String voucherType,  String? plannedShipmentDate,  String? plannedReceiptDate,  String? plannedWorkDate,  int? deliveryFromOfficeId,  int? deliveryToOfficeId,  int? finalDeliveryToOfficeId,  String? remarks)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId)  int transactionId, @JsonKey(required: true, disallowNullValue: true)  String voucherType, @JsonKey(required: true)  String? plannedShipmentDate, @JsonKey(required: true)  String? plannedReceiptDate, @JsonKey(required: true)  String? plannedWorkDate, @JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId)  int? deliveryFromOfficeId, @JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId)  int? deliveryToOfficeId, @JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId)  int? finalDeliveryToOfficeId, @JsonKey(required: true)  String? remarks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Voucher() when $default != null:
 return $default(_that.id,_that.transactionId,_that.voucherType,_that.plannedShipmentDate,_that.plannedReceiptDate,_that.plannedWorkDate,_that.deliveryFromOfficeId,_that.deliveryToOfficeId,_that.finalDeliveryToOfficeId,_that.remarks);case _:
@@ -192,7 +186,7 @@ return $default(_that.id,_that.transactionId,_that.voucherType,_that.plannedShip
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int transactionId,  String voucherType,  String? plannedShipmentDate,  String? plannedReceiptDate,  String? plannedWorkDate,  int? deliveryFromOfficeId,  int? deliveryToOfficeId,  int? finalDeliveryToOfficeId,  String? remarks)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId)  int transactionId, @JsonKey(required: true, disallowNullValue: true)  String voucherType, @JsonKey(required: true)  String? plannedShipmentDate, @JsonKey(required: true)  String? plannedReceiptDate, @JsonKey(required: true)  String? plannedWorkDate, @JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId)  int? deliveryFromOfficeId, @JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId)  int? deliveryToOfficeId, @JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId)  int? finalDeliveryToOfficeId, @JsonKey(required: true)  String? remarks)  $default,) {final _that = this;
 switch (_that) {
 case _Voucher():
 return $default(_that.id,_that.transactionId,_that.voucherType,_that.plannedShipmentDate,_that.plannedReceiptDate,_that.plannedWorkDate,_that.deliveryFromOfficeId,_that.deliveryToOfficeId,_that.finalDeliveryToOfficeId,_that.remarks);case _:
@@ -212,7 +206,7 @@ return $default(_that.id,_that.transactionId,_that.voucherType,_that.plannedShip
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int transactionId,  String voucherType,  String? plannedShipmentDate,  String? plannedReceiptDate,  String? plannedWorkDate,  int? deliveryFromOfficeId,  int? deliveryToOfficeId,  int? finalDeliveryToOfficeId,  String? remarks)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId)  int transactionId, @JsonKey(required: true, disallowNullValue: true)  String voucherType, @JsonKey(required: true)  String? plannedShipmentDate, @JsonKey(required: true)  String? plannedReceiptDate, @JsonKey(required: true)  String? plannedWorkDate, @JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId)  int? deliveryFromOfficeId, @JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId)  int? deliveryToOfficeId, @JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId)  int? finalDeliveryToOfficeId, @JsonKey(required: true)  String? remarks)?  $default,) {final _that = this;
 switch (_that) {
 case _Voucher() when $default != null:
 return $default(_that.id,_that.transactionId,_that.voucherType,_that.plannedShipmentDate,_that.plannedReceiptDate,_that.plannedWorkDate,_that.deliveryFromOfficeId,_that.deliveryToOfficeId,_that.finalDeliveryToOfficeId,_that.remarks);case _:
@@ -224,25 +218,25 @@ return $default(_that.id,_that.transactionId,_that.voucherType,_that.plannedShip
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _Voucher implements Voucher {
-  const _Voucher({required this.id, required this.transactionId, required this.voucherType, required this.plannedShipmentDate, required this.plannedReceiptDate, required this.plannedWorkDate, required this.deliveryFromOfficeId, required this.deliveryToOfficeId, required this.finalDeliveryToOfficeId, required this.remarks});
-  factory _Voucher.fromJson(Map<String, dynamic> json) => _$VoucherFromJson(json);
 
-@override final  int id;
-@override final  int transactionId;
-@override final  String voucherType;
+class _Voucher extends Voucher {
+  const _Voucher({@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId) required this.transactionId, @JsonKey(required: true, disallowNullValue: true) required this.voucherType, @JsonKey(required: true) required this.plannedShipmentDate, @JsonKey(required: true) required this.plannedReceiptDate, @JsonKey(required: true) required this.plannedWorkDate, @JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId) required this.deliveryFromOfficeId, @JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId) required this.deliveryToOfficeId, @JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId) required this.finalDeliveryToOfficeId, @JsonKey(required: true) required this.remarks}): super(id: id, transactionId: transactionId, voucherType: voucherType, plannedShipmentDate: plannedShipmentDate, plannedReceiptDate: plannedReceiptDate, plannedWorkDate: plannedWorkDate, deliveryFromOfficeId: deliveryFromOfficeId, deliveryToOfficeId: deliveryToOfficeId, finalDeliveryToOfficeId: finalDeliveryToOfficeId, remarks: remarks);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId) final  int transactionId;
+@override@JsonKey(required: true, disallowNullValue: true) final  String voucherType;
 /// Calendar date in YYYY-MM-DD format without a time or time zone.
-@override final  String? plannedShipmentDate;
+@override@JsonKey(required: true) final  String? plannedShipmentDate;
 /// Calendar date in YYYY-MM-DD format without a time or time zone.
-@override final  String? plannedReceiptDate;
+@override@JsonKey(required: true) final  String? plannedReceiptDate;
 /// Calendar date in YYYY-MM-DD format without a time or time zone.
-@override final  String? plannedWorkDate;
-@override final  int? deliveryFromOfficeId;
-@override final  int? deliveryToOfficeId;
-@override final  int? finalDeliveryToOfficeId;
-@override final  String? remarks;
+@override@JsonKey(required: true) final  String? plannedWorkDate;
+@override@JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId) final  int? deliveryFromOfficeId;
+@override@JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId) final  int? deliveryToOfficeId;
+@override@JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId) final  int? finalDeliveryToOfficeId;
+@override@JsonKey(required: true) final  String? remarks;
 
 /// Create a copy of Voucher
 /// with the given fields replaced by the non-null parameter values.
@@ -250,17 +244,14 @@ class _Voucher implements Voucher {
 @pragma('vm:prefer-inline')
 _$VoucherCopyWith<_Voucher> get copyWith => __$VoucherCopyWithImpl<_Voucher>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$VoucherToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _Voucher&&(identical(other.id, id) || other.id == id)&&(identical(other.transactionId, transactionId) || other.transactionId == transactionId)&&(identical(other.voucherType, voucherType) || other.voucherType == voucherType)&&(identical(other.plannedShipmentDate, plannedShipmentDate) || other.plannedShipmentDate == plannedShipmentDate)&&(identical(other.plannedReceiptDate, plannedReceiptDate) || other.plannedReceiptDate == plannedReceiptDate)&&(identical(other.plannedWorkDate, plannedWorkDate) || other.plannedWorkDate == plannedWorkDate)&&(identical(other.deliveryFromOfficeId, deliveryFromOfficeId) || other.deliveryFromOfficeId == deliveryFromOfficeId)&&(identical(other.deliveryToOfficeId, deliveryToOfficeId) || other.deliveryToOfficeId == deliveryToOfficeId)&&(identical(other.finalDeliveryToOfficeId, finalDeliveryToOfficeId) || other.finalDeliveryToOfficeId == finalDeliveryToOfficeId)&&(identical(other.remarks, remarks) || other.remarks == remarks));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,transactionId,voucherType,plannedShipmentDate,plannedReceiptDate,plannedWorkDate,deliveryFromOfficeId,deliveryToOfficeId,finalDeliveryToOfficeId,remarks);
@@ -279,7 +270,7 @@ abstract mixin class _$VoucherCopyWith<$Res> implements $VoucherCopyWith<$Res> {
   factory _$VoucherCopyWith(_Voucher value, $Res Function(_Voucher) _then) = __$VoucherCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int transactionId, String voucherType, String? plannedShipmentDate, String? plannedReceiptDate, String? plannedWorkDate, int? deliveryFromOfficeId, int? deliveryToOfficeId, int? finalDeliveryToOfficeId, String? remarks
+@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_id, toJson: Voucher._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: Voucher._read_transactionId, toJson: Voucher._write_transactionId) int transactionId,@JsonKey(required: true, disallowNullValue: true) String voucherType,@JsonKey(required: true) String? plannedShipmentDate,@JsonKey(required: true) String? plannedReceiptDate,@JsonKey(required: true) String? plannedWorkDate,@JsonKey(required: true, fromJson: Voucher._read_deliveryFromOfficeId, toJson: Voucher._write_deliveryFromOfficeId) int? deliveryFromOfficeId,@JsonKey(required: true, fromJson: Voucher._read_deliveryToOfficeId, toJson: Voucher._write_deliveryToOfficeId) int? deliveryToOfficeId,@JsonKey(required: true, fromJson: Voucher._read_finalDeliveryToOfficeId, toJson: Voucher._write_finalDeliveryToOfficeId) int? finalDeliveryToOfficeId,@JsonKey(required: true) String? remarks
 });
 
 

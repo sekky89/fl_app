@@ -6,10 +6,17 @@ part of 'transaction.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_Transaction _$TransactionFromJson(Map<String, dynamic> json) =>
-    _Transaction(voucherNumber: json['voucherNumber'] as String, id: (json['id'] as num).toInt());
+Transaction _$TransactionFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const ['voucherNumber', 'id'],
+    requiredKeys: const ['voucherNumber', 'id'],
+    disallowNullValues: const ['voucherNumber', 'id'],
+  );
+  return Transaction(voucherNumber: json['voucherNumber'] as String, id: Transaction._read_id(json['id']));
+}
 
-Map<String, dynamic> _$TransactionToJson(_Transaction instance) => <String, dynamic>{
+Map<String, dynamic> _$TransactionToJson(Transaction instance) => <String, dynamic>{
   'voucherNumber': instance.voucherNumber,
-  'id': instance.id,
+  'id': ?Transaction._write_id(instance.id),
 };

@@ -97,7 +97,7 @@ Appium 版は dev ビルドと実際の Auth0 画面を使用する。Android �
 
 ## 検証記録（2026-11-01）
 
-- Appium 3.9.0 / XCUITest 12.22.8 / WebdriverIO 10.1.0 / Xcode 27.2。
+- Appium 4.0.0 / XCUITest 13.7.0 / WebdriverIO 10.2.0 / Xcode 27.2。
 - 初回は Appium 接続後の MJPEG 録画開始でタイムアウト。失敗として保存。
 - Simulator 標準録画へ切替後、OS の要素名「閉じる」とラベル「キャンセル」の相違により
   キャンセル操作が失敗。PNG・XML・約 63 秒の動画を保存し、原因を特定。

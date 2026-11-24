@@ -12,19 +12,16 @@ part of 'location_master.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$LocationMaster {
 
- String? get name; int get id; int? get parentLocationId;
+
 /// Create a copy of LocationMaster
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $LocationMasterCopyWith<LocationMaster> get copyWith => _$LocationMasterCopyWithImpl<LocationMaster>(this as LocationMaster, _$identity);
 
-  /// Serializes this LocationMaster to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is LocationMaster&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.parentLocationId, _this.parentLocationId) || other.parentLocationId == _this.parentLocationId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as LocationMaster;
@@ -54,7 +51,7 @@ abstract mixin class $LocationMasterCopyWith<$Res>  {
   factory $LocationMasterCopyWith(LocationMaster value, $Res Function(LocationMaster) _then) = _$LocationMasterCopyWithImpl;
 @useResult
 $Res call({
- String? name, int id, int? parentLocationId
+@JsonKey(required: true) String? name,@JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id) int id,@JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId) int? parentLocationId
 });
 
 
@@ -161,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  int id,  int? parentLocationId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true)  String? name, @JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id)  int id, @JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId)  int? parentLocationId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LocationMaster() when $default != null:
 return $default(_that.name,_that.id,_that.parentLocationId);case _:
@@ -182,7 +179,7 @@ return $default(_that.name,_that.id,_that.parentLocationId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  int id,  int? parentLocationId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true)  String? name, @JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id)  int id, @JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId)  int? parentLocationId)  $default,) {final _that = this;
 switch (_that) {
 case _LocationMaster():
 return $default(_that.name,_that.id,_that.parentLocationId);case _:
@@ -202,7 +199,7 @@ return $default(_that.name,_that.id,_that.parentLocationId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  int id,  int? parentLocationId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true)  String? name, @JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id)  int id, @JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId)  int? parentLocationId)?  $default,) {final _that = this;
 switch (_that) {
 case _LocationMaster() when $default != null:
 return $default(_that.name,_that.id,_that.parentLocationId);case _:
@@ -214,15 +211,15 @@ return $default(_that.name,_that.id,_that.parentLocationId);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _LocationMaster implements LocationMaster {
-  const _LocationMaster({required this.name, required this.id, required this.parentLocationId});
-  factory _LocationMaster.fromJson(Map<String, dynamic> json) => _$LocationMasterFromJson(json);
 
-@override final  String? name;
-@override final  int id;
-@override final  int? parentLocationId;
+class _LocationMaster extends LocationMaster {
+  const _LocationMaster({@JsonKey(required: true) required this.name, @JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id) required this.id, @JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId) required this.parentLocationId}): super(name: name, id: id, parentLocationId: parentLocationId);
+  
+
+@override@JsonKey(required: true) final  String? name;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id) final  int id;
+@override@JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId) final  int? parentLocationId;
 
 /// Create a copy of LocationMaster
 /// with the given fields replaced by the non-null parameter values.
@@ -230,17 +227,14 @@ class _LocationMaster implements LocationMaster {
 @pragma('vm:prefer-inline')
 _$LocationMasterCopyWith<_LocationMaster> get copyWith => __$LocationMasterCopyWithImpl<_LocationMaster>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$LocationMasterToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationMaster&&(identical(other.name, name) || other.name == name)&&(identical(other.id, id) || other.id == id)&&(identical(other.parentLocationId, parentLocationId) || other.parentLocationId == parentLocationId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,name,id,parentLocationId);
@@ -259,7 +253,7 @@ abstract mixin class _$LocationMasterCopyWith<$Res> implements $LocationMasterCo
   factory _$LocationMasterCopyWith(_LocationMaster value, $Res Function(_LocationMaster) _then) = __$LocationMasterCopyWithImpl;
 @override @useResult
 $Res call({
- String? name, int id, int? parentLocationId
+@JsonKey(required: true) String? name,@JsonKey(required: true, disallowNullValue: true, fromJson: LocationMaster._read_id, toJson: LocationMaster._write_id) int id,@JsonKey(required: true, fromJson: LocationMaster._read_parentLocationId, toJson: LocationMaster._write_parentLocationId) int? parentLocationId
 });
 
 

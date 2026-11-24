@@ -12,19 +12,16 @@ part of 'org.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Org {
 
- int get id; String get code; String get name;
+
 /// Create a copy of Org
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $OrgCopyWith<Org> get copyWith => _$OrgCopyWithImpl<Org>(this as Org, _$identity);
 
-  /// Serializes this Org to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Org&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as Org;
@@ -54,7 +51,7 @@ abstract mixin class $OrgCopyWith<$Res>  {
   factory $OrgCopyWith(Org value, $Res Function(Org) _then) = _$OrgCopyWithImpl;
 @useResult
 $Res call({
- int id, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id) int id,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 
@@ -161,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Org() when $default != null:
 return $default(_that.id,_that.code,_that.name);case _:
@@ -182,7 +179,7 @@ return $default(_that.id,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)  $default,) {final _that = this;
 switch (_that) {
 case _Org():
 return $default(_that.id,_that.code,_that.name);case _:
@@ -202,7 +199,7 @@ return $default(_that.id,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,) {final _that = this;
 switch (_that) {
 case _Org() when $default != null:
 return $default(_that.id,_that.code,_that.name);case _:
@@ -214,15 +211,15 @@ return $default(_that.id,_that.code,_that.name);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _Org implements Org {
-  const _Org({required this.id, required this.code, required this.name});
-  factory _Org.fromJson(Map<String, dynamic> json) => _$OrgFromJson(json);
 
-@override final  int id;
-@override final  String code;
-@override final  String name;
+class _Org extends Org {
+  const _Org({@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required this.name}): super(id: id, code: code, name: name);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
+@override@JsonKey(required: true, disallowNullValue: true) final  String name;
 
 /// Create a copy of Org
 /// with the given fields replaced by the non-null parameter values.
@@ -230,17 +227,14 @@ class _Org implements Org {
 @pragma('vm:prefer-inline')
 _$OrgCopyWith<_Org> get copyWith => __$OrgCopyWithImpl<_Org>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$OrgToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _Org&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,code,name);
@@ -259,7 +253,7 @@ abstract mixin class _$OrgCopyWith<$Res> implements $OrgCopyWith<$Res> {
   factory _$OrgCopyWith(_Org value, $Res Function(_Org) _then) = __$OrgCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: Org._read_id, toJson: Org._write_id) int id,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 

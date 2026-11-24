@@ -6,28 +6,58 @@ part of 'voucher.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_Voucher _$VoucherFromJson(Map<String, dynamic> json) => _Voucher(
-  id: (json['id'] as num).toInt(),
-  transactionId: (json['transactionId'] as num).toInt(),
-  voucherType: json['voucherType'] as String,
-  plannedShipmentDate: json['plannedShipmentDate'] as String?,
-  plannedReceiptDate: json['plannedReceiptDate'] as String?,
-  plannedWorkDate: json['plannedWorkDate'] as String?,
-  deliveryFromOfficeId: (json['deliveryFromOfficeId'] as num?)?.toInt(),
-  deliveryToOfficeId: (json['deliveryToOfficeId'] as num?)?.toInt(),
-  finalDeliveryToOfficeId: (json['finalDeliveryToOfficeId'] as num?)?.toInt(),
-  remarks: json['remarks'] as String?,
-);
+Voucher _$VoucherFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const [
+      'id',
+      'transactionId',
+      'voucherType',
+      'plannedShipmentDate',
+      'plannedReceiptDate',
+      'plannedWorkDate',
+      'deliveryFromOfficeId',
+      'deliveryToOfficeId',
+      'finalDeliveryToOfficeId',
+      'remarks',
+    ],
+    requiredKeys: const [
+      'id',
+      'transactionId',
+      'voucherType',
+      'plannedShipmentDate',
+      'plannedReceiptDate',
+      'plannedWorkDate',
+      'deliveryFromOfficeId',
+      'deliveryToOfficeId',
+      'finalDeliveryToOfficeId',
+      'remarks',
+    ],
+    disallowNullValues: const ['id', 'transactionId', 'voucherType'],
+  );
+  return Voucher(
+    id: Voucher._read_id(json['id']),
+    transactionId: Voucher._read_transactionId(json['transactionId']),
+    voucherType: json['voucherType'] as String,
+    plannedShipmentDate: json['plannedShipmentDate'] as String?,
+    plannedReceiptDate: json['plannedReceiptDate'] as String?,
+    plannedWorkDate: json['plannedWorkDate'] as String?,
+    deliveryFromOfficeId: Voucher._read_deliveryFromOfficeId(json['deliveryFromOfficeId']),
+    deliveryToOfficeId: Voucher._read_deliveryToOfficeId(json['deliveryToOfficeId']),
+    finalDeliveryToOfficeId: Voucher._read_finalDeliveryToOfficeId(json['finalDeliveryToOfficeId']),
+    remarks: json['remarks'] as String?,
+  );
+}
 
-Map<String, dynamic> _$VoucherToJson(_Voucher instance) => <String, dynamic>{
-  'id': instance.id,
-  'transactionId': instance.transactionId,
+Map<String, dynamic> _$VoucherToJson(Voucher instance) => <String, dynamic>{
+  'id': ?Voucher._write_id(instance.id),
+  'transactionId': ?Voucher._write_transactionId(instance.transactionId),
   'voucherType': instance.voucherType,
   'plannedShipmentDate': instance.plannedShipmentDate,
   'plannedReceiptDate': instance.plannedReceiptDate,
   'plannedWorkDate': instance.plannedWorkDate,
-  'deliveryFromOfficeId': instance.deliveryFromOfficeId,
-  'deliveryToOfficeId': instance.deliveryToOfficeId,
-  'finalDeliveryToOfficeId': instance.finalDeliveryToOfficeId,
+  'deliveryFromOfficeId': Voucher._write_deliveryFromOfficeId(instance.deliveryFromOfficeId),
+  'deliveryToOfficeId': Voucher._write_deliveryToOfficeId(instance.deliveryToOfficeId),
+  'finalDeliveryToOfficeId': Voucher._write_finalDeliveryToOfficeId(instance.finalDeliveryToOfficeId),
   'remarks': instance.remarks,
 };

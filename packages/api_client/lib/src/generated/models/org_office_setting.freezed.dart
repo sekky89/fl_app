@@ -12,19 +12,16 @@ part of 'org_office_setting.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$OrgOfficeSetting {
 
- int get id; int get orgOfficeId; String get code; String get value;
+
 /// Create a copy of OrgOfficeSetting
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $OrgOfficeSettingCopyWith<OrgOfficeSetting> get copyWith => _$OrgOfficeSettingCopyWithImpl<OrgOfficeSetting>(this as OrgOfficeSetting, _$identity);
 
-  /// Serializes this OrgOfficeSetting to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is OrgOfficeSetting&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.orgOfficeId, _this.orgOfficeId) || other.orgOfficeId == _this.orgOfficeId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as OrgOfficeSetting;
@@ -54,7 +51,7 @@ abstract mixin class $OrgOfficeSettingCopyWith<$Res>  {
   factory $OrgOfficeSettingCopyWith(OrgOfficeSetting value, $Res Function(OrgOfficeSetting) _then) = _$OrgOfficeSettingCopyWithImpl;
 @useResult
 $Res call({
- int id, int orgOfficeId, String code, String value
+@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId) int orgOfficeId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String value
 });
 
 
@@ -162,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int orgOfficeId,  String code,  String value)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId)  int orgOfficeId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String value)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrgOfficeSetting() when $default != null:
 return $default(_that.id,_that.orgOfficeId,_that.code,_that.value);case _:
@@ -183,7 +180,7 @@ return $default(_that.id,_that.orgOfficeId,_that.code,_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int orgOfficeId,  String code,  String value)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId)  int orgOfficeId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String value)  $default,) {final _that = this;
 switch (_that) {
 case _OrgOfficeSetting():
 return $default(_that.id,_that.orgOfficeId,_that.code,_that.value);case _:
@@ -203,7 +200,7 @@ return $default(_that.id,_that.orgOfficeId,_that.code,_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int orgOfficeId,  String code,  String value)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId)  int orgOfficeId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String value)?  $default,) {final _that = this;
 switch (_that) {
 case _OrgOfficeSetting() when $default != null:
 return $default(_that.id,_that.orgOfficeId,_that.code,_that.value);case _:
@@ -215,16 +212,16 @@ return $default(_that.id,_that.orgOfficeId,_that.code,_that.value);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _OrgOfficeSetting implements OrgOfficeSetting {
-  const _OrgOfficeSetting({required this.id, required this.orgOfficeId, required this.code, required this.value});
-  factory _OrgOfficeSetting.fromJson(Map<String, dynamic> json) => _$OrgOfficeSettingFromJson(json);
 
-@override final  int id;
-@override final  int orgOfficeId;
-@override final  String code;
-@override final  String value;
+class _OrgOfficeSetting extends OrgOfficeSetting {
+  const _OrgOfficeSetting({@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId) required this.orgOfficeId, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required this.value}): super(id: id, orgOfficeId: orgOfficeId, code: code, value: value);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId) final  int orgOfficeId;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
+@override@JsonKey(required: true, disallowNullValue: true) final  String value;
 
 /// Create a copy of OrgOfficeSetting
 /// with the given fields replaced by the non-null parameter values.
@@ -232,17 +229,14 @@ class _OrgOfficeSetting implements OrgOfficeSetting {
 @pragma('vm:prefer-inline')
 _$OrgOfficeSettingCopyWith<_OrgOfficeSetting> get copyWith => __$OrgOfficeSettingCopyWithImpl<_OrgOfficeSetting>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$OrgOfficeSettingToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrgOfficeSetting&&(identical(other.id, id) || other.id == id)&&(identical(other.orgOfficeId, orgOfficeId) || other.orgOfficeId == orgOfficeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.value, value) || other.value == value));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,orgOfficeId,code,value);
@@ -261,7 +255,7 @@ abstract mixin class _$OrgOfficeSettingCopyWith<$Res> implements $OrgOfficeSetti
   factory _$OrgOfficeSettingCopyWith(_OrgOfficeSetting value, $Res Function(_OrgOfficeSetting) _then) = __$OrgOfficeSettingCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int orgOfficeId, String code, String value
+@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_id, toJson: OrgOfficeSetting._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: OrgOfficeSetting._read_orgOfficeId, toJson: OrgOfficeSetting._write_orgOfficeId) int orgOfficeId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String value
 });
 
 

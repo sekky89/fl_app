@@ -16,7 +16,8 @@ final class LogisticsApiGateway {
   Future<LogisticsMasters> masters() => service.request((options) async {
     final dto = (await service.logistics.getLogisticsMasters(
       acceptLanguage: service.acceptLanguage,
-      options: options,
+      cancelToken: options.cancelToken,
+      extra: options.extra,
     )).data;
     return LogisticsMasters(
       organizations: [
@@ -66,7 +67,8 @@ final class LogisticsApiGateway {
         destinationOfficeId: destinationId,
         afterId: after,
         limit: 100,
-        options: options,
+        cancelToken: options.cancelToken,
+        extra: options.extra,
       )).data;
       result.addAll(
         page.items.map(
@@ -84,7 +86,10 @@ final class LogisticsApiGateway {
             ].whereType<String>().join(' · '),
             workOrderId: row.workOrderId,
             voucherType: row.voucherType,
-            stockType: row.logisticsStockTypeCode.json ?? '',
+            stockType: switch (row.logisticsStockTypeCode) {
+              final api.LogisticsCandidateLogisticsStockTypeCodeKnown code => code.toJson(),
+              api.LogisticsCandidateLogisticsStockTypeCodeUnknown() => '',
+            },
             deliveryToOfficeId: row.deliveryToOfficeId,
             deliveryFromOfficeId: row.deliveryFromOfficeId,
           ),
@@ -116,12 +121,14 @@ final class LogisticsApiGateway {
                   : api.CreateWorkOrderRequestSortingMethod.labelingAndSorting,
               upstreamWorkOrderId: upstreamWorkOrderId,
             ),
-            options: options,
+            cancelToken: options.cancelToken,
+            extra: options.extra,
           )).data
         : (await service.logistics.getWorkOrder(
             workOrderId: candidate.workOrderId!,
             acceptLanguage: service.acceptLanguage,
-            options: options,
+            cancelToken: options.cancelToken,
+            extra: options.extra,
           )).data;
     return _order(dto);
   });
@@ -139,7 +146,8 @@ final class LogisticsApiGateway {
         acceptLanguage: service.acceptLanguage,
         afterId: after,
         limit: 100,
-        options: options,
+        cancelToken: options.cancelToken,
+        extra: options.extra,
       )).data;
       result.addAll(page.items.map(_order));
       if (page.nextAfterId == after && after != null) throw const FormatException('Pagination failed to advance');
@@ -154,7 +162,8 @@ final class LogisticsApiGateway {
       acceptLanguage: service.acceptLanguage,
       idempotencyKey: operationKey,
       body: const api.CreateLotRequest(),
-      options: options,
+      cancelToken: options.cancelToken,
+      extra: options.extra,
     )).data;
     return LogisticsMaster(id: dto.id, label: dto.name ?? '#${dto.id}');
   });
@@ -170,7 +179,8 @@ final class LogisticsApiGateway {
           acceptLanguage: service.acceptLanguage,
           idempotencyKey: operationKey,
           body: api.UpdateStockReservationRequest(expectedVersion: reservation.version, quantity: quantity.toInt()),
-          options: options,
+          cancelToken: options.cancelToken,
+          extra: options.extra,
         );
       });
 
@@ -192,7 +202,8 @@ final class LogisticsApiGateway {
         containerCode: command.containerCode,
         reservationId: command.reservationId,
       ),
-      options: options,
+      cancelToken: options.cancelToken,
+      extra: options.extra,
     );
   });
 
@@ -209,7 +220,8 @@ final class LogisticsApiGateway {
               acceptLanguage: service.acceptLanguage,
               afterId: after,
               limit: 100,
-              options: options,
+              cancelToken: options.cancelToken,
+              extra: options.extra,
             )).data;
             result.addAll(
               page.items.map(
@@ -245,7 +257,8 @@ final class LogisticsApiGateway {
             acceptLanguage: service.acceptLanguage,
             afterId: after,
             limit: 100,
-            options: options,
+            cancelToken: options.cancelToken,
+            extra: options.extra,
           )).data;
           result.addAll(
             page.items.map(
@@ -284,7 +297,8 @@ final class LogisticsApiGateway {
             stockBalanceId: stockId,
             quantity: quantity.toInt(),
           ),
-          options: options,
+          cancelToken: options.cancelToken,
+          extra: options.extra,
         );
       });
 
@@ -296,7 +310,8 @@ final class LogisticsApiGateway {
           expectedVersion: reservation.version,
           acceptLanguage: service.acceptLanguage,
           idempotencyKey: operationKey,
-          options: options,
+          cancelToken: options.cancelToken,
+          extra: options.extra,
         );
       });
 
@@ -311,7 +326,8 @@ final class LogisticsApiGateway {
         acceptLanguage: service.acceptLanguage,
         afterId: after,
         limit: 100,
-        options: options,
+        cancelToken: options.cancelToken,
+        extra: options.extra,
       )).data;
       result.addAll(page.items.map(_count));
       if (page.nextAfterId == after && after != null) throw const FormatException('Pagination failed to advance');
@@ -328,7 +344,8 @@ final class LogisticsApiGateway {
             acceptLanguage: service.acceptLanguage,
             idempotencyKey: operationKey,
             body: api.CreateInventoryCountRequest(stockBalanceId: stockId),
-            options: options,
+            cancelToken: options.cancelToken,
+            extra: options.extra,
           )).data,
         ),
         cancellation: cancellation,
@@ -347,7 +364,8 @@ final class LogisticsApiGateway {
         acceptLanguage: service.acceptLanguage,
         idempotencyKey: operationKey,
         body: api.RecordInventoryCountRequest(expectedVersion: count.version, quantity: quantity.toInt()),
-        options: options,
+        cancelToken: options.cancelToken,
+        extra: options.extra,
       )).data,
     ),
     cancellation: cancellation,
@@ -361,7 +379,8 @@ final class LogisticsApiGateway {
           acceptLanguage: service.acceptLanguage,
           idempotencyKey: operationKey,
           body: api.ApproveInventoryCountRequest(expectedVersion: count.version),
-          options: options,
+          cancelToken: options.cancelToken,
+          extra: options.extra,
         );
       }, cancellation: cancellation);
 
@@ -378,13 +397,15 @@ final class LogisticsApiGateway {
         acceptLanguage: service.acceptLanguage,
         afterId: after,
         limit: 100,
-        options: options,
+        cancelToken: options.cancelToken,
+        extra: options.extra,
       )).data;
       for (final summary in page.items) {
         final dto = (await service.connection.client.csvImportSettings.getCsvImportSetting(
           settingId: summary.settingId,
           acceptLanguage: service.acceptLanguage,
-          options: options,
+          cancelToken: options.cancelToken,
+          extra: options.extra,
         )).data;
         settings.add(_setting(dto));
       }
@@ -411,7 +432,7 @@ final class LogisticsApiGateway {
             ),
         ];
         if (mappings.any(
-          (mapping) => mapping.columns.any((column) => column.targetField == api.CsvColumnMappingTargetField.$unknown),
+          (mapping) => mapping.columns.any((column) => column.targetField is api.CsvColumnMappingTargetFieldUnknown),
         )) {
           throw const LogisticsFailure('invalid_input');
         }
@@ -427,7 +448,8 @@ final class LogisticsApiGateway {
                   skipRecords: setting.skipRecords,
                   mappings: mappings,
                 ),
-                options: options,
+                cancelToken: options.cancelToken,
+                extra: options.extra,
               )).data
             : (await service.connection.client.csvImportSettings.updateCsvImportSetting(
                 settingId: setting.id!,
@@ -440,7 +462,8 @@ final class LogisticsApiGateway {
                   skipRecords: setting.skipRecords,
                   mappings: mappings,
                 ),
-                options: options,
+                cancelToken: options.cancelToken,
+                extra: options.extra,
               )).data;
         return _setting(dto);
       });
@@ -461,7 +484,8 @@ final class LogisticsApiGateway {
       acceptLanguage: service.acceptLanguage,
       idempotencyKey: createKey,
       body: api.CreateVoucherImportJobRequest(fileName: fileName, csvSettingId: setting.id!, sourceFormat: 'csv'),
-      options: options,
+      cancelToken: options.cancelToken,
+      extra: options.extra,
     )).data;
     await service.upload(job.jobId, bytes, uploadKey, encoding, cancellation: cancellation);
     return await importStatus(job.jobId, cancellation: cancellation);
@@ -473,11 +497,15 @@ final class LogisticsApiGateway {
         final dto = (await service.connection.client.voucherImports.getVoucherImportJob(
           jobId: id,
           acceptLanguage: service.acceptLanguage,
-          options: options,
+          cancelToken: options.cancelToken,
+          extra: options.extra,
         )).data;
         return LogisticsImportJob(
           id: dto.jobId,
-          state: dto.state.json ?? '',
+          state: switch (dto.state) {
+            final api.VoucherImportJobStateKnown state => state.toJson(),
+            api.VoucherImportJobStateUnknown() => '',
+          },
           failureCode: dto.errorCode,
           processedRecordCount: dto.processedRecordCount,
         );
@@ -499,7 +527,13 @@ LogisticsWorkOrder _order(api.LogisticsWorkOrder dto) => LogisticsWorkOrder(
   steps: [
     for (final step in dto.steps)
       /// Creates the logistics work step value.
-      LogisticsWorkStep(kind: step.workKind.json ?? '', completedQuantity: step.completedQuantity),
+      LogisticsWorkStep(
+        kind: switch (step.workKind) {
+          final api.LogisticsWorkStepWorkKindKnown kind => kind.toJson(),
+          api.LogisticsWorkStepWorkKindUnknown() => '',
+        },
+        completedQuantity: step.completedQuantity,
+      ),
   ],
 );
 LogisticsCount _count(api.InventoryCount dto) => LogisticsCount(
@@ -533,7 +567,10 @@ LogisticsCsvSetting _setting(api.CsvImportSetting dto) => LogisticsCsvSetting(
 );
 
 String _csvFieldWire(api.CsvColumnMappingTargetField field) {
-  final wire = field.json;
+  final wire = switch (field) {
+    api.CsvColumnMappingTargetFieldKnown() => field.toJson(),
+    api.CsvColumnMappingTargetFieldUnknown() => null,
+  };
   if (wire == null || !LogisticsCsvField.values.any((value) => value.wireKey == wire)) {
     throw const FormatException('Unsupported CSV mapping field');
   }

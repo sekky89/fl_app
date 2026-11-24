@@ -12,19 +12,16 @@ part of 'code.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Code {
 
- int get id; int get codeTypeId; String get code; String get name;
+
 /// Create a copy of Code
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $CodeCopyWith<Code> get copyWith => _$CodeCopyWithImpl<Code>(this as Code, _$identity);
 
-  /// Serializes this Code to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Code&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.codeTypeId, _this.codeTypeId) || other.codeTypeId == _this.codeTypeId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as Code;
@@ -54,7 +51,7 @@ abstract mixin class $CodeCopyWith<$Res>  {
   factory $CodeCopyWith(Code value, $Res Function(Code) _then) = _$CodeCopyWithImpl;
 @useResult
 $Res call({
- int id, int codeTypeId, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId) int codeTypeId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 
@@ -162,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int codeTypeId,  String code,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId)  int codeTypeId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Code() when $default != null:
 return $default(_that.id,_that.codeTypeId,_that.code,_that.name);case _:
@@ -183,7 +180,7 @@ return $default(_that.id,_that.codeTypeId,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int codeTypeId,  String code,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId)  int codeTypeId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)  $default,) {final _that = this;
 switch (_that) {
 case _Code():
 return $default(_that.id,_that.codeTypeId,_that.code,_that.name);case _:
@@ -203,7 +200,7 @@ return $default(_that.id,_that.codeTypeId,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int codeTypeId,  String code,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id)  int id, @JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId)  int codeTypeId, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,) {final _that = this;
 switch (_that) {
 case _Code() when $default != null:
 return $default(_that.id,_that.codeTypeId,_that.code,_that.name);case _:
@@ -215,16 +212,16 @@ return $default(_that.id,_that.codeTypeId,_that.code,_that.name);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _Code implements Code {
-  const _Code({required this.id, required this.codeTypeId, required this.code, required this.name});
-  factory _Code.fromJson(Map<String, dynamic> json) => _$CodeFromJson(json);
 
-@override final  int id;
-@override final  int codeTypeId;
-@override final  String code;
-@override final  String name;
+class _Code extends Code {
+  const _Code({@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId) required this.codeTypeId, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required this.name}): super(id: id, codeTypeId: codeTypeId, code: code, name: name);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId) final  int codeTypeId;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
+@override@JsonKey(required: true, disallowNullValue: true) final  String name;
 
 /// Create a copy of Code
 /// with the given fields replaced by the non-null parameter values.
@@ -232,17 +229,14 @@ class _Code implements Code {
 @pragma('vm:prefer-inline')
 _$CodeCopyWith<_Code> get copyWith => __$CodeCopyWithImpl<_Code>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$CodeToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _Code&&(identical(other.id, id) || other.id == id)&&(identical(other.codeTypeId, codeTypeId) || other.codeTypeId == codeTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,codeTypeId,code,name);
@@ -261,7 +255,7 @@ abstract mixin class _$CodeCopyWith<$Res> implements $CodeCopyWith<$Res> {
   factory _$CodeCopyWith(_Code value, $Res Function(_Code) _then) = __$CodeCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int codeTypeId, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_id, toJson: Code._write_id) int id,@JsonKey(required: true, disallowNullValue: true, fromJson: Code._read_codeTypeId, toJson: Code._write_codeTypeId) int codeTypeId,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 

@@ -6,11 +6,22 @@ part of 'logistics_stock_type.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_LogisticsStockType _$LogisticsStockTypeFromJson(Map<String, dynamic> json) =>
-    _LogisticsStockType(id: (json['id'] as num).toInt(), code: json['code'] as String, name: json['name'] as String);
+LogisticsStockType _$LogisticsStockTypeFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    allowedKeys: const ['id', 'code', 'name'],
+    requiredKeys: const ['id', 'code', 'name'],
+    disallowNullValues: const ['id', 'code', 'name'],
+  );
+  return LogisticsStockType(
+    id: LogisticsStockType._read_id(json['id']),
+    code: json['code'] as String,
+    name: json['name'] as String,
+  );
+}
 
-Map<String, dynamic> _$LogisticsStockTypeToJson(_LogisticsStockType instance) => <String, dynamic>{
-  'id': instance.id,
+Map<String, dynamic> _$LogisticsStockTypeToJson(LogisticsStockType instance) => <String, dynamic>{
+  'id': ?LogisticsStockType._write_id(instance.id),
   'code': instance.code,
   'name': instance.name,
 };

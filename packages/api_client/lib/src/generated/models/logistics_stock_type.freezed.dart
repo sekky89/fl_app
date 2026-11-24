@@ -12,19 +12,16 @@ part of 'logistics_stock_type.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$LogisticsStockType {
 
- int get id; String get code; String get name;
+
 /// Create a copy of LogisticsStockType
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $LogisticsStockTypeCopyWith<LogisticsStockType> get copyWith => _$LogisticsStockTypeCopyWithImpl<LogisticsStockType>(this as LogisticsStockType, _$identity);
 
-  /// Serializes this LogisticsStockType to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -33,7 +30,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is LogisticsStockType&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as LogisticsStockType;
@@ -54,7 +51,7 @@ abstract mixin class $LogisticsStockTypeCopyWith<$Res>  {
   factory $LogisticsStockTypeCopyWith(LogisticsStockType value, $Res Function(LogisticsStockType) _then) = _$LogisticsStockTypeCopyWithImpl;
 @useResult
 $Res call({
- int id, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id) int id,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 
@@ -161,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LogisticsStockType() when $default != null:
 return $default(_that.id,_that.code,_that.name);case _:
@@ -182,7 +179,7 @@ return $default(_that.id,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)  $default,) {final _that = this;
 switch (_that) {
 case _LogisticsStockType():
 return $default(_that.id,_that.code,_that.name);case _:
@@ -202,7 +199,7 @@ return $default(_that.id,_that.code,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id)  int id, @JsonKey(required: true, disallowNullValue: true)  String code, @JsonKey(required: true, disallowNullValue: true)  String name)?  $default,) {final _that = this;
 switch (_that) {
 case _LogisticsStockType() when $default != null:
 return $default(_that.id,_that.code,_that.name);case _:
@@ -214,15 +211,15 @@ return $default(_that.id,_that.code,_that.name);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
-class _LogisticsStockType implements LogisticsStockType {
-  const _LogisticsStockType({required this.id, required this.code, required this.name});
-  factory _LogisticsStockType.fromJson(Map<String, dynamic> json) => _$LogisticsStockTypeFromJson(json);
 
-@override final  int id;
-@override final  String code;
-@override final  String name;
+class _LogisticsStockType extends LogisticsStockType {
+  const _LogisticsStockType({@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id) required this.id, @JsonKey(required: true, disallowNullValue: true) required this.code, @JsonKey(required: true, disallowNullValue: true) required this.name}): super(id: id, code: code, name: name);
+  
+
+@override@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id) final  int id;
+@override@JsonKey(required: true, disallowNullValue: true) final  String code;
+@override@JsonKey(required: true, disallowNullValue: true) final  String name;
 
 /// Create a copy of LogisticsStockType
 /// with the given fields replaced by the non-null parameter values.
@@ -230,17 +227,14 @@ class _LogisticsStockType implements LogisticsStockType {
 @pragma('vm:prefer-inline')
 _$LogisticsStockTypeCopyWith<_LogisticsStockType> get copyWith => __$LogisticsStockTypeCopyWithImpl<_LogisticsStockType>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$LogisticsStockTypeToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _LogisticsStockType&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,code,name);
@@ -259,7 +253,7 @@ abstract mixin class _$LogisticsStockTypeCopyWith<$Res> implements $LogisticsSto
   factory _$LogisticsStockTypeCopyWith(_LogisticsStockType value, $Res Function(_LogisticsStockType) _then) = __$LogisticsStockTypeCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String code, String name
+@JsonKey(required: true, disallowNullValue: true, fromJson: LogisticsStockType._read_id, toJson: LogisticsStockType._write_id) int id,@JsonKey(required: true, disallowNullValue: true) String code,@JsonKey(required: true, disallowNullValue: true) String name
 });
 
 
