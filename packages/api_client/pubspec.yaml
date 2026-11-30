@@ -20,5 +20,5 @@ dev_dependencies:
   freezed: ^4.0.0
   json_serializable: ^6.11.2
   retrofit_generator: ^10.2.9
-  swagger_parser: ^2.3.0
+  swagger_parser: ^2.4.0
   very_good_analysis: 11.0.0
