@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "auth0-deploy-cli": "9.4.0"
+    "auth0-deploy-cli": "9.5.0"
   }
 }
