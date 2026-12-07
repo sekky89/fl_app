@@ -41,7 +41,7 @@ dependencies:
   riverpod_devtools: ^1.1.2
   talker: ^5.1.19
   talker_dio_logger: ^5.1.19
-  talker_riverpod_logger: ^5.1.19
+  talker_riverpod_logger: ^5.3.0
   uuid: ^4.6.0
 
 dev_dependencies:
