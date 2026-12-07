@@ -39,7 +39,7 @@ dependencies:
   printing: ^5.15.1
   riverpod_annotation: ^4.0.6
   riverpod_devtools: ^1.1.2
-  talker: ^5.1.19
+  talker: ^5.3.0
   talker_dio_logger: ^5.1.19
   talker_riverpod_logger: ^5.1.19
   uuid: ^4.6.0
