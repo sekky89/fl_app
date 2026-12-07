@@ -5,7 +5,7 @@
     "": {
       "name": "@fl-app/auth0-config",
       "devDependencies": {
-        "auth0-deploy-cli": "9.4.0",
+        "auth0-deploy-cli": "9.5.0",
       },
     },
   },
@@ -34,7 +34,7 @@
 
     "auth0": ["auth0@7.9.0", "", { "dependencies": { "auth0-legacy": "npm:auth0@^4.37.1", "jose": "^5.0.0", "uuid": "^11.1.1" } }, "sha512-B9I3VlF4fnpUJGEauvTIn0GHiETDP/IRiGbAe86bs/2VSXLtySZH6+GS6CrdOQ2qkF1+lEdG2SmOWGVHhr0Q3A=="],
 
-    "auth0-deploy-cli": ["auth0-deploy-cli@9.4.0", "", { "dependencies": { "@clack/prompts": "1.4.0", "ajv": "^6.12.6", "auth0": "^7.7.0", "chalk": "5.6.2", "dot-prop": "^5.3.0", "fs-extra": "^10.1.0", "js-yaml": "^4.1.1", "lodash": "^4.18.1", "mkdirp": "^1.0.4", "nconf": "^0.13.0", "promise-pool-executor": "^1.1.1", "sanitize-filename": "^1.6.4", "undici": "^7.24.3", "winston": "^3.19.0", "yargs": "^15.4.1" }, "bin": { "a0deploy": "lib/index.js" } }, "sha512-pFOiz+ceq7xP+qmMAvTJxrmJXCIPwTP9UwtLBaWj4rDTtkYwnJbmz2LM0IPw18fGdbb0PAQoS20E085HNevLBg=="],
+    "auth0-deploy-cli": ["auth0-deploy-cli@9.5.0", "", { "dependencies": { "@clack/prompts": "1.4.0", "ajv": "^6.12.6", "auth0": "^7.9.0", "chalk": "5.6.2", "dot-prop": "^5.3.0", "fs-extra": "^10.1.0", "js-yaml": "^4.1.1", "lodash": "^4.18.1", "mkdirp": "^1.0.4", "nconf": "^0.13.0", "promise-pool-executor": "^1.1.1", "sanitize-filename": "^1.6.4", "undici": "^7.24.3", "winston": "^3.19.0", "yargs": "^15.4.1" }, "bin": { "a0deploy": "lib/index.js" } }, "sha512-eAgyWvsC+9gtwEASfK4H/beIsRBNHepFQBHXeS4K8WUXEl9ojMexzmvMrR77ZAxJeMMf78EPG0hUTfkJ1bY+pw=="],
 
     "auth0-legacy": ["auth0@4.37.2", "", { "dependencies": { "jose": "^4.13.2", "undici-types": "^6.15.0", "uuid": "11.1.1" } }, "sha512-NRs0Qp9KsbrVIT+ysk8TOi4YbdIhtHqRl83Q6QRzncoiUjlmKr6YbyJ5TQf+UJ9Vb6iCAlQmi5MGeJ7m5iNW9Q=="],
 
