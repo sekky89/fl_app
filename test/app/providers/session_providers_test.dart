@@ -349,7 +349,7 @@ final class _SequentialSessionRepository implements SessionRepository {
       firstStarted.complete();
       return first.future;
     }
-    return Future.value(fixtureSessionConfiguration.copyWith(configurationVersion: 'new-session'));
+    return Future.syncValue(fixtureSessionConfiguration.copyWith(configurationVersion: 'new-session'));
   }
 }
 

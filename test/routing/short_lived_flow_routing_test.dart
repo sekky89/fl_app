@@ -231,7 +231,7 @@ class _ImportsRepository implements ImportsRepository {
     OperationCancellation? cancellation,
   }) {
     this.cancellation = cancellation;
-    return Future.value(const LogisticsImportJob(id: 1, state: 'uploaded'));
+    return Future.syncValue(const LogisticsImportJob(id: 1, state: 'uploaded'));
   }
 
   @override

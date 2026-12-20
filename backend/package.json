@@ -15,18 +15,18 @@
     "ajv-formats": "3.0.1",
     "csv-parse": "7.0.3",
     "drizzle-orm": "0.45.4",
-    "hono": "4.13.21",
-    "jose": "6.2.18",
-    "kysely": "0.29.9"
+    "hono": "5.0.3",
+    "jose": "6.3.1",
+    "kysely": "0.29.10"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261124.1",
-    "@types/node": "26.6.6",
-    "@typescript/native": "npm:typescript@7.0.2",
-    "cf": "1.0.0-rc.4",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@types/node": "26.6.12",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "cf": "1.2.0",
     "drizzle-kit": "0.31.11",
     "openapi-typescript": "7.13.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "wrangler": "4.167.0"
+    "wrangler": "4.176.0"
   }
 }

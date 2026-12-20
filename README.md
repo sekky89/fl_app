@@ -49,9 +49,8 @@ Dart／Flutterのテストタスクは、miseが固定版のVery Good CLIをリ�
 
 ## Dart／Flutter lint
 
-全workspaceで`very_good_analysis 11.0.0`を共通の基準にします。Very Good CLIはテスト等の実行ツールで、
-lintルールは別パッケージのVery Good Analysisが提供します。11.0.0はこのworkspaceのDart 3.13と互換性があり、
-依存とincludeを固定してルールの意図しない変更を防ぎます。
+全workspaceで`very_good_analysis 11.1.0`を共通の基準にします。Very Good CLIはテスト等の実行ツールで、
+lintルールは別パッケージのVery Good Analysisが提供します。依存とincludeを固定してルールの意図しない変更を防ぎます。
 
 - 型安全性: strict casts／inference／raw types、dynamic呼び出しの検出
 - 非同期・リソース: Futureの待機漏れ、StreamSubscriptionのcancel漏れ、sinkのclose漏れ

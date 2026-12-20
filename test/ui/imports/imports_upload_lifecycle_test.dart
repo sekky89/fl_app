@@ -346,6 +346,6 @@ class _UploadAccess implements ImportsUploadAccess {
     LogisticsCsvEncoding encoding,
   ) async {
     sent.add((setting.id, voucherType, fileName, String.fromCharCodes(bytes)));
-    return await (pending?.future ?? Future.value(const LogisticsImportJob(id: 1, state: 'uploaded')));
+    return await (pending?.future ?? Future.syncValue(const LogisticsImportJob(id: 1, state: 'uploaded')));
   }
 }
